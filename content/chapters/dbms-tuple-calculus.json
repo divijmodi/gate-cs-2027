@@ -1,0 +1,567 @@
+{
+ "id": "dbms-tuple-calculus",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "The idea: describe, do not compute"
+  },
+  {
+   "t": "p",
+   "text": "Relational algebra is a recipe: join this, then filter that. **Tuple relational calculus (TRC)** only describes the tuples you want: \"all students s such that the city of s is Pune\". It says **what**, not **how**. It is **non-procedural**. SQL borrows most of its style from here, so this chapter also makes nested SQL easier."
+  },
+  {
+   "t": "p",
+   "text": "We use the college database: Dept(did, dname), Student(sid, name, city, did, mentor), Course(cid, title, did, credits), Enrol(sid, cid, marks). The rows are in the chapter \"Relational model\"."
+  },
+  {
+   "t": "h",
+   "text": "The form of a query"
+  },
+  {
+   "t": "formula",
+   "text": "{ t | P(t) }",
+   "where": "All tuples t for which the statement P(t) is true. t is a tuple variable. It stands for a whole row."
+  },
+  {
+   "t": "p",
+   "text": "Example: { s | s ∈ Student ∧ s.city = 'Pune' }. Take each student row in your mind, put it in place of s, and ask if the statement is true. Asha, Meena and Zoya pass."
+  },
+  {
+   "t": "p",
+   "text": "The small pieces are called **atoms**:"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "`s ∈ Student`: s is a row of Student. Some books write Student(s).",
+    "`s.did = d.did`: compare attributes of two tuples (also ≠, <, >, ≤, ≥).",
+    "`s.city = 'Pune'`: compare with a constant."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "You connect atoms with these signs:"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Sign",
+    "Read as",
+    "True when"
+   ],
+   "rows": [
+    [
+     "P ∧ Q",
+     "and",
+     "both are true"
+    ],
+    [
+     "P ∨ Q",
+     "or",
+     "at least one is true"
+    ],
+    [
+     "¬P",
+     "not",
+     "P is false"
+    ],
+    [
+     "P → Q",
+     "implies, \"if P then Q\"",
+     "P is false, or Q is true"
+    ],
+    [
+     "∃x (P)",
+     "there exists",
+     "at least one x makes P true"
+    ],
+    [
+     "∀x (P)",
+     "for all",
+     "every x makes P true"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Why is P → Q true when P is false? Think of the promise \"if it rains, I bring an umbrella\". On a dry day you cannot break it. It is broken only when P is true and Q is false."
+  },
+  {
+   "t": "h",
+   "text": "Free and bound variables"
+  },
+  {
+   "t": "p",
+   "text": "A variable inside ∃ or ∀ is **bound**. It is only a helper. The variable before the bar `|` is **free**. It carries the answer."
+  },
+  {
+   "t": "p",
+   "text": "To output only some attributes, write { s.name | ... }. Another common style is { t | ∃s ∈ Student (t.name = s.name ∧ ...) }. There t has only the attribute `name`, because name is the only attribute of t that is mentioned."
+  },
+  {
+   "t": "example",
+   "title": "A join with a filter",
+   "problem": "Names of students with more than 70 marks in course C1.",
+   "steps": [
+    "The name comes from Student, so the free variable s must be a Student tuple.",
+    "Marks are in Enrol. You need only one suitable row, so use ∃e ∈ Enrol.",
+    "Connect the two rows: e.sid = s.sid.",
+    "Filter: e.cid = 'C1' ∧ e.marks > 70.",
+    "Rows of C1 with marks above 70: sid 1 (80) and sid 3 (75)."
+   ],
+   "answer": "{ s.name | s ∈ Student ∧ ∃e ∈ Enrol (e.sid = s.sid ∧ e.cid = 'C1' ∧ e.marks > 70) } = {Asha, Meena}"
+  },
+  {
+   "t": "tree",
+   "root": {
+    "label": "∧",
+    "children": [
+     {
+      "label": "s ∈ Student",
+      "shape": "box",
+      "hl": true
+     },
+     {
+      "label": "∃e ∈ Enrol",
+      "shape": "box",
+      "children": [
+       {
+        "label": "∧",
+        "children": [
+         {
+          "label": "e.sid = s.sid",
+          "shape": "box",
+          "hl": true
+         },
+         {
+          "label": "e.cid = C1",
+          "shape": "box"
+         },
+         {
+          "label": "e.marks > 70",
+          "shape": "box"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "caption": "The formula as a tree. The free variable s appears in the two highlighted boxes. The box e.sid = s.sid is the bridge between the helper e and the answer s."
+  },
+  {
+   "t": "note",
+   "title": "The missing bridge",
+   "text": "Remove e.sid = s.sid. Now the ∃ part asks only \"is there any good row in Enrol?\". That is true for every student, so **all five** names come out. Exam options often contain this error."
+  },
+  {
+   "t": "h",
+   "text": "\"For all\" and why it needs implies"
+  },
+  {
+   "t": "p",
+   "text": "Question: students who take **every** course of the CS department (D1). Say it slowly: for every course c, **if** c is a CS course, **then** there is an Enrol row that links s and c."
+  },
+  {
+   "t": "p",
+   "text": "{ s.name | s ∈ Student ∧ ∀c ∈ Course (c.did = 'D1' → ∃e ∈ Enrol (e.sid = s.sid ∧ e.cid = c.cid)) }"
+  },
+  {
+   "t": "cells",
+   "tight": true,
+   "rows": [
+    {
+     "label": "",
+     "cells": [
+      {
+       "v": "C1 (D1)"
+      },
+      {
+       "v": "C2 (D1)"
+      },
+      {
+       "v": "C3 (D2)"
+      },
+      {
+       "v": "all true?"
+      }
+     ]
+    },
+    {
+     "label": "Asha",
+     "cells": [
+      {
+       "v": "true"
+      },
+      {
+       "v": "true"
+      },
+      {
+       "v": "true (not CS)"
+      },
+      {
+       "v": "yes",
+       "hl": true
+      }
+     ]
+    },
+    {
+     "label": "Ravi",
+     "cells": [
+      {
+       "v": "true"
+      },
+      {
+       "v": "true"
+      },
+      {
+       "v": "true (not CS)"
+      },
+      {
+       "v": "yes",
+       "hl": true
+      }
+     ]
+    },
+    {
+     "label": "Meena",
+     "cells": [
+      {
+       "v": "true"
+      },
+      {
+       "v": "false"
+      },
+      {
+       "v": "true (not CS)"
+      },
+      {
+       "v": "no",
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "Kabir",
+     "cells": [
+      {
+       "v": "false"
+      },
+      {
+       "v": "false"
+      },
+      {
+       "v": "true (not CS)"
+      },
+      {
+       "v": "no",
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "Zoya",
+     "cells": [
+      {
+       "v": "false"
+      },
+      {
+       "v": "false"
+      },
+      {
+       "v": "true (not CS)"
+      },
+      {
+       "v": "no",
+       "hl": false
+      }
+     ]
+    }
+   ],
+   "caption": "The value of the implication for each student and course. C3 is not a CS course, so its column is true for everyone. A student is in the answer if the full row is true: Asha and Ravi."
+  },
+  {
+   "t": "p",
+   "text": "What if you write ∧ in place of →? Then every course must be a CS course **and** be taken. C3 is not a CS course, so the statement is false for all students. The answer is empty."
+  },
+  {
+   "t": "p",
+   "text": "The opposite mistake is ∃ with →. \"There is a course c such that if c is a CS course, then s takes it\" is true for everybody: just choose c = C3. So remember the pairs:"
+  },
+  {
+   "t": "formula",
+   "text": "∀ goes with →        ∃ goes with ∧",
+   "where": "∀x (x ∈ R → ...) and ∃x (x ∈ R ∧ ...). The short forms ∀x ∈ R (...) and ∃x ∈ R (...) mean exactly these."
+  },
+  {
+   "t": "p",
+   "text": "**The order of ∃ and ∀ matters.** Look at the three students from Pune: Asha (C1, C2, C3), Meena (C1, C3) and Zoya (C3)."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "∃c ∀s: \"there is **one** course that all of them take\". You choose the course first, and the same course must fit everybody. True: C3.",
+    "∀s ∃c: \"each of them takes **some** course\". You may choose a new course for each student. Also true.",
+    "Now take the four students who have a course at all (Asha, Ravi, Meena, Zoya). ∀s ∃c is true, but ∃c ∀s is **false**: Ravi does not take C3, and Zoya takes only C3."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "So ∃c ∀s always gives ∀s ∃c, but not the other way round. Two signs of the same kind, such as ∃c ∃e, may be swapped freely. And \"for all\" over an **empty** set is true, because nothing breaks the rule."
+  },
+  {
+   "t": "h",
+   "text": "Changing ∀ into ∃"
+  },
+  {
+   "t": "p",
+   "text": "\"Everyone passed\" means the same as \"nobody failed\". Also, P → Q fails only when P is true and Q is false. Together:"
+  },
+  {
+   "t": "formula",
+   "text": "∀x P(x) = ¬∃x ¬P(x)\nP → Q = ¬P ∨ Q\n∀x (P(x) → Q(x)) = ¬∃x (P(x) ∧ ¬Q(x))",
+   "where": "Always valid. The last line is the pattern NOT EXISTS (... NOT EXISTS ...) in SQL, because SQL has no \"for all\"."
+  },
+  {
+   "t": "example",
+   "title": "Rewrite with \"not exists\"",
+   "problem": "Rewrite the CS query without ∀ and check it for Meena.",
+   "steps": [
+    "Read it as: there is no CS course that s does not take.",
+    "{ s.name | s ∈ Student ∧ ¬∃c ∈ Course (c.did = 'D1' ∧ ¬∃e ∈ Enrol (e.sid = s.sid ∧ e.cid = c.cid)) }",
+    "Meena (3) takes C1 and C3. The course c = C2 is a CS course and there is no row (3, C2).",
+    "So such a c exists, and ¬∃ is false. Meena is out."
+   ],
+   "answer": "Same result as before: {Asha, Ravi}"
+  },
+  {
+   "t": "h",
+   "text": "Safe expressions"
+  },
+  {
+   "t": "p",
+   "text": "Look at { t | ¬(t ∈ Student) }. It asks for everything in the world that is not a Student row. This is infinite. No computer can list it. It is **unsafe**."
+  },
+  {
+   "t": "p",
+   "text": "An expression is **safe** if every value in the result comes from the relations or constants named in the formula. The usual cure is to tie the free variable to a relation: { t | t ∈ Course ∧ ¬(...) }."
+  },
+  {
+   "t": "graph",
+   "gapX": 215,
+   "gapY": 95,
+   "nodes": [
+    {
+     "id": "a",
+     "label": "basic relational\nalgebra",
+     "x": 0,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "t",
+     "label": "safe tuple\ncalculus",
+     "x": 1,
+     "y": 0,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "d",
+     "label": "safe domain\ncalculus",
+     "x": 2,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "u",
+     "label": "unsafe calculus:\ninfinite results",
+     "x": 1,
+     "y": 1.1,
+     "shape": "box"
+    }
+   ],
+   "edges": [
+    {
+     "from": "a",
+     "to": "t",
+     "label": "=",
+     "dir": false
+    },
+    {
+     "from": "t",
+     "to": "d",
+     "label": "=",
+     "dir": false
+    },
+    {
+     "from": "t",
+     "to": "u",
+     "label": "not equal",
+     "dir": false,
+     "dash": true
+    }
+   ],
+   "caption": "The three safe languages have the same power: a query written in one can be written in the others. Unsafe expressions are outside this group."
+  },
+  {
+   "t": "p",
+   "text": "Like basic algebra, safe calculus cannot count, sum or follow a chain of any length."
+  },
+  {
+   "t": "h",
+   "text": "Domain relational calculus"
+  },
+  {
+   "t": "p",
+   "text": "Here a variable stands for **one value**, not for a row. You list one variable for each column, in the order of the schema."
+  },
+  {
+   "t": "formula",
+   "text": "{ <x₁, ..., xₙ> | P(x₁, ..., xₙ) }",
+   "where": "Each xᵢ is a single value. <x, y> ∈ R means that the row (x, y) is in R."
+  },
+  {
+   "t": "example",
+   "title": "Reading a domain query",
+   "problem": "What does this return? { <n> | ∃i, c, d, m (<i, n, c, d, m> ∈ Student ∧ <d, 'Maths'> ∈ Dept) }",
+   "steps": [
+    "Match by position: i = sid, n = name, c = city, d = did, m = mentor.",
+    "d appears again in Dept, as its first column did. The same variable means the same value. So this is the join Student.did = Dept.did.",
+    "'Maths' is in the place of dname. This is a selection.",
+    "Only n is free, so project the name."
+   ],
+   "answer": "π[name](Student ⋈ σ[dname = 'Maths'](Dept)) = {Meena, Zoya}"
+  },
+  {
+   "t": "h",
+   "text": "From calculus to algebra"
+  },
+  {
+   "t": "p",
+   "text": "Another question type gives you a calculus formula and four algebra expressions. Translate each part:"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Part of the formula",
+    "Algebra"
+   ],
+   "rows": [
+    [
+     "condition on one tuple, `r.A > 5`",
+     "selection σ"
+    ],
+    [
+     "only some attributes in the answer",
+     "projection π"
+    ],
+    [
+     "∃s ∈ S with a bridge `r.B = s.B`",
+     "join of R and S on B"
+    ],
+    [
+     "t ∈ R ∨ t ∈ S",
+     "R ∪ S"
+    ],
+    [
+     "t ∈ R ∧ ¬(t ∈ S)",
+     "R − S"
+    ],
+    [
+     "¬∃s ∈ S with a bridge",
+     "antijoin"
+    ],
+    [
+     "∀c ∈ S → ∃e ∈ R that links c to the answer (S is the same set for everybody)",
+     "division R ÷ S"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "**Not every ∀ is a division.** Take \"all courses that s takes are CS courses\". Here the set after ∀ is different for each student s. Turn it into \"no bad row exists\": all students minus those who take a course outside CS. That is π[sid](Student) − π[sid](Enrol ⋈ π[cid](σ[did ≠ 'D1'](Course))) = {1, 2, 3, 4, 5} − {1, 3, 5} = {2, 4}: Ravi and Kabir. Kabir takes no course, so he passes."
+  },
+  {
+   "t": "example",
+   "title": "Find the matching expression",
+   "problem": "Translate { t | ∃c ∈ Course ∃e ∈ Enrol (c.cid = e.cid ∧ c.credits = 4 ∧ e.marks ≥ 75 ∧ t.title = c.title ∧ t.marks = e.marks) }.",
+   "steps": [
+    "t is free. It gets title from Course and marks from Enrol. So the last step is π[title, marks].",
+    "The bridge is c.cid = e.cid. So join Course and Enrol on cid.",
+    "Filters: credits = 4 belongs to Course, marks ≥ 75 belongs to Enrol.",
+    "Rows: C1 and C2 have 4 credits. Marks from 75 up in them: (1, C1, 80) and (3, C1, 75)."
+   ],
+   "answer": "π[title, marks]( σ[credits = 4](Course) ⋈ σ[marks ≥ 75](Enrol) ) = {(DBMS, 80), (DBMS, 75)}"
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "p",
+   "text": "There are two main types: match a formula with a sentence, and match a formula with an algebra expression. For both, go through these steps:"
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "Find the free variable. It gives the output columns. The relation it belongs to must have that attribute.",
+    "Find the bridge (join condition) for every bound variable. No bridge means extra answers.",
+    "Check the filters.",
+    "Check the pairs: ∀ with →, ∃ with ∧. If there is a ¬ or ∀, rewrite it with ¬∃ and read it in words."
+   ]
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Wrong options look like this:** the bridge is missing (too many tuples), the free variable is from the wrong relation (it does not have the attribute), or ∧ stands after ∀ (almost always empty).",
+    "**For algebra options:** check first which columns are joined. Then check which column is projected. These two steps usually leave one option.",
+    "**When the short way fails:** with ¬ and ∀ inside each other, do not guess from the look. Take one tuple from the data and test the formula on it."
+   ]
+  },
+  {
+   "t": "summary",
+   "items": [
+    "Tuple calculus { t | P(t) } describes the tuples you want. It does not say how to find them, so it is non-procedural.",
+    "The variable before the bar is free and carries the answer. Variables after ∃ or ∀ are bound and only help.",
+    "Each bound variable needs a bridge (join condition) to the answer. Without it, unwanted tuples come out.",
+    "P → Q is false only when P is true and Q is false. It equals ¬P ∨ Q.",
+    "∀ goes with →, and ∃ goes with ∧. Mixing them up is the main trap.",
+    "∀x P(x) = ¬∃x ¬P(x). And ∀x (P(x) → Q(x)) = ¬∃x (P(x) ∧ ¬Q(x)), which is NOT EXISTS in SQL.",
+    "\"For all\" over an empty set is true.",
+    "∃c ∀s needs one common c for all. ∀s ∃c allows a different c for each s, so it is weaker.",
+    "An expression is safe if its result uses only values from the relations or constants in the formula. { t | ¬(t ∈ R) } is unsafe.",
+    "Safe tuple calculus, safe domain calculus and basic relational algebra have the same power. None of them can count.",
+    "In domain calculus a variable is one value. The same variable in two places means that the values are equal."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Check yourself"
+  },
+  {
+   "t": "check",
+   "q": "What does { s.name | s ∈ Student ∧ ¬∃e ∈ Enrol (e.sid = s.sid) } return?",
+   "a": "Students with no Enrol row: {Kabir}. It is the antijoin of Student and Enrol."
+  },
+  {
+   "t": "check",
+   "q": "{ c.cid | c ∈ Course ∧ ¬∃d ∈ Course (d.credits < c.credits) }. What is it?",
+   "a": "Courses for which no course has fewer credits, so the courses with the minimum credits: {C3}."
+  },
+  {
+   "t": "check",
+   "q": "Is { t | t ∈ Student ∨ t.city = 'Pune' } safe?",
+   "a": "No. The part t.city = 'Pune' alone accepts endless tuples that are in no table. With ∧ it would be safe."
+  },
+  {
+   "t": "check",
+   "q": "{ s.name | s ∈ Student ∧ ∀e ∈ Enrol (e.sid = s.sid → ∃c ∈ Course (c.cid = e.cid ∧ c.did = 'D1')) }. Who is returned?",
+   "a": "Students whose courses are all CS courses: {Ravi, Kabir}. Kabir takes no course, so there is no row that breaks the rule. \"For all\" over nothing is true."
+  }
+ ]
+}

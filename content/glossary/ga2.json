@@ -1,0 +1,716 @@
+[
+ {
+  "term": "Ratio",
+  "meaning": "A comparison of two amounts by division. In a ratio 3 : 5 the first has 3 equal parts and the second has 5.",
+  "topic": "ga-percent"
+ },
+ {
+  "term": "Percent (%)",
+  "meaning": "Out of 100. x% is the number x/100.",
+  "topic": "ga-percent"
+ },
+ {
+  "term": "Multiplier",
+  "meaning": "The number you multiply by to make a percent change. A rise of 20% has the multiplier 1.20, a fall of 10% has 0.90.",
+  "topic": "ga-percent"
+ },
+ {
+  "term": "Direct proportion",
+  "meaning": "Two amounts change by the same factor, like the number of pens and their price. Their ratio stays the same.",
+  "topic": "ga-percent"
+ },
+ {
+  "term": "Inverse proportion",
+  "meaning": "If one amount doubles, the other halves, like workers and days for one job. Their product stays the same.",
+  "topic": "ga-percent"
+ },
+ {
+  "term": "CP",
+  "full": "Cost price",
+  "meaning": "What the seller paid for the item. Profit and loss percentages are measured from it unless the question says otherwise.",
+  "topic": "ga-percent"
+ },
+ {
+  "term": "SP",
+  "full": "Selling price",
+  "meaning": "What the customer really pays, after any discount.",
+  "topic": "ga-percent"
+ },
+ {
+  "term": "MP",
+  "full": "Marked price",
+  "meaning": "The price written on the label. A discount percentage is measured from it.",
+  "topic": "ga-percent"
+ },
+ {
+  "term": "Discount",
+  "meaning": "A reduction of the marked price. Two discounts one after another must be multiplied, not added.",
+  "topic": "ga-percent"
+ },
+ {
+  "term": "Profit percent",
+  "meaning": "(selling price − cost price)/cost price × 100. A negative value is a loss.",
+  "topic": "ga-percent"
+ },
+ {
+  "term": "Average speed",
+  "meaning": "Total distance divided by total time. For two equal distances at speeds a and b it is 2ab/(a + b).",
+  "topic": "ga-percent"
+ },
+ {
+  "term": "Relative speed",
+  "meaning": "How fast the gap between two moving things changes. Add the speeds for opposite directions, subtract them for the same direction.",
+  "topic": "ga-percent"
+ },
+ {
+  "term": "Downstream and upstream",
+  "meaning": "Moving with the water and against it. The speeds are boat + stream and boat − stream.",
+  "topic": "ga-percent"
+ },
+ {
+  "term": "Alligation",
+  "meaning": "A quick method to find in what ratio two things must be mixed to get a wanted mean price or percentage.",
+  "topic": "ga-percent"
+ },
+ {
+  "term": "Simple interest",
+  "meaning": "Interest that is always calculated on the first amount only: PRT/100.",
+  "topic": "ga-percent"
+ },
+ {
+  "term": "Compound interest",
+  "meaning": "Interest calculated on the amount including earlier interest. The final amount is P(1 + R/100)ᵀ.",
+  "topic": "ga-percent"
+ },
+ {
+  "term": "Principal (P)",
+  "meaning": "The amount of money that is lent or borrowed at the start.",
+  "topic": "ga-percent"
+ },
+ {
+  "term": "Integer",
+  "meaning": "A whole number that can be positive, negative or zero: ..., −2, −1, 0, 1, 2, ...",
+  "topic": "ga-powers"
+ },
+ {
+  "term": "Rational number",
+  "meaning": "A number that can be written as a fraction of two integers, like 3/4. Numbers such as √2 and π cannot; they are irrational.",
+  "topic": "ga-powers"
+ },
+ {
+  "term": "Prime number",
+  "meaning": "A whole number above 1 whose only factors are 1 and itself: 2, 3, 5, 7, 11, ... The number 1 is not prime.",
+  "topic": "ga-powers"
+ },
+ {
+  "term": "Composite number",
+  "meaning": "A whole number above 1 that is not prime, for example 12.",
+  "topic": "ga-powers"
+ },
+ {
+  "term": "BODMAS",
+  "full": "Brackets, orders, division, multiplication, addition, subtraction",
+  "meaning": "A memory word for the order of calculation. Division and multiplication have the same rank and go from left to right; so do addition and subtraction.",
+  "topic": "ga-powers"
+ },
+ {
+  "term": "Divisible",
+  "meaning": "a is divisible by b if the division leaves no remainder.",
+  "topic": "ga-powers"
+ },
+ {
+  "term": "Factor",
+  "meaning": "A number that divides another number without a remainder. 4 is a factor of 12.",
+  "topic": "ga-powers"
+ },
+ {
+  "term": "HCF (GCD)",
+  "full": "Highest common factor (greatest common divisor)",
+  "meaning": "The largest number that divides all given numbers. Both names mean the same.",
+  "topic": "ga-powers"
+ },
+ {
+  "term": "LCM",
+  "full": "Least common multiple",
+  "meaning": "The smallest positive number that is a multiple of all given numbers.",
+  "topic": "ga-powers"
+ },
+ {
+  "term": "Euclid’s method",
+  "meaning": "A way to find the HCF by repeated division: replace the larger number by the remainder until the remainder is 0.",
+  "topic": "ga-powers"
+ },
+ {
+  "term": "Remainder",
+  "meaning": "What is left after a division with whole numbers. 47 divided by 9 leaves 2.",
+  "topic": "ga-powers"
+ },
+ {
+  "term": "Base and exponent",
+  "meaning": "In 2⁵ the base is 2 and the exponent is 5. The exponent says how many equal factors are multiplied.",
+  "topic": "ga-powers"
+ },
+ {
+  "term": "Rationalise",
+  "meaning": "To remove a root from below the fraction line by multiplying top and bottom by a suitable number.",
+  "topic": "ga-powers"
+ },
+ {
+  "term": "Logarithm (log)",
+  "meaning": "log_a x is the exponent that a needs to give x. log₂ 8 = 3 because 2³ = 8.",
+  "topic": "ga-powers"
+ },
+ {
+  "term": "ln",
+  "full": "Natural logarithm",
+  "meaning": "The logarithm with base e ≈ 2.718.",
+  "topic": "ga-powers"
+ },
+ {
+  "term": "⌊x⌋",
+  "full": "Floor of x",
+  "meaning": "The largest integer that is not above x. For positive numbers: drop the part after the decimal point.",
+  "topic": "ga-powers"
+ },
+ {
+  "term": "Identity",
+  "meaning": "An equation that is true for all values of its letters, such as (a + b)² = a² + 2ab + b².",
+  "topic": "ga-powers"
+ },
+ {
+  "term": "Quadratic equation",
+  "meaning": "An equation of the form ax² + bx + c = 0 with a ≠ 0. It has at most two real solutions.",
+  "topic": "ga-powers"
+ },
+ {
+  "term": "Root of an equation",
+  "meaning": "A value that makes the equation true. It is not the same as a square root.",
+  "topic": "ga-powers"
+ },
+ {
+  "term": "Absolute value",
+  "meaning": "Written |x|. The distance of x from 0, so it is never negative.",
+  "topic": "ga-powers"
+ },
+ {
+  "term": "Inequality",
+  "meaning": "A statement with <, >, ≤ or ≥. Multiplying both sides by a negative number turns the sign around.",
+  "topic": "ga-powers"
+ },
+ {
+  "term": "AM and GM",
+  "full": "Arithmetic mean and geometric mean",
+  "meaning": "For positive x and y they are (x + y)/2 and √(xy). AM is never less than GM, and they are equal only if x = y.",
+  "topic": "ga-powers"
+ },
+ {
+  "term": "Permutation (ⁿPᵣ)",
+  "meaning": "An arrangement in which order matters. ⁿPᵣ = n!/(n − r)! counts the ways to arrange r of n different things.",
+  "topic": "ga-pnc"
+ },
+ {
+  "term": "Combination (ⁿCᵣ or C(n, r))",
+  "meaning": "A selection in which order does not matter. ⁿCᵣ = n!/(r!(n − r)!).",
+  "topic": "ga-pnc"
+ },
+ {
+  "term": "Factorial (n!)",
+  "meaning": "The product 1 · 2 · 3 · ... · n. It counts the orders of n different things. 0! = 1.",
+  "topic": "ga-pnc"
+ },
+ {
+  "term": "AND rule and OR rule",
+  "meaning": "Choices made in stages are multiplied. Separate ways that never overlap are added.",
+  "topic": "ga-pnc"
+ },
+ {
+  "term": "Stars and bars",
+  "meaning": "A method to count selections with repeats when order does not matter: C(n + r − 1, r) for r items from n kinds.",
+  "topic": "ga-pnc"
+ },
+ {
+  "term": "Gap method",
+  "meaning": "A way to keep things apart: place the others first and put the special things into different gaps between them.",
+  "topic": "ga-pnc"
+ },
+ {
+  "term": "Circular arrangement",
+  "meaning": "Seating around a round table. Turning everybody gives the same seating, so there are (n − 1)! ways.",
+  "topic": "ga-pnc"
+ },
+ {
+  "term": "Derangement",
+  "meaning": "An arrangement in which nothing is in its own place. For 4 letters and 4 envelopes there are 9.",
+  "topic": "ga-pnc"
+ },
+ {
+  "term": "Pigeonhole principle",
+  "meaning": "If there are more things than boxes, at least one box holds two or more things.",
+  "topic": "ga-pnc"
+ },
+ {
+  "term": "Diagonal",
+  "meaning": "A line that joins two corners of a polygon that are not neighbours. A polygon with n sides has n(n − 3)/2.",
+  "topic": "ga-pnc"
+ },
+ {
+  "term": "Term (aₙ)",
+  "meaning": "One member of a series. aₙ is the member at position n.",
+  "topic": "ga-series"
+ },
+ {
+  "term": "Difference table",
+  "meaning": "The gaps between neighbouring terms written below the series, and the gaps of these gaps below that.",
+  "topic": "ga-series"
+ },
+ {
+  "term": "Arithmetic series (AP)",
+  "full": "Arithmetic progression",
+  "meaning": "Each term is the one before plus a fixed number d. The sum is n(first + last)/2.",
+  "topic": "ga-series"
+ },
+ {
+  "term": "Geometric series (GP)",
+  "full": "Geometric progression",
+  "meaning": "Each term is the one before times a fixed ratio r. The sum of n terms is a(rⁿ − 1)/(r − 1) for r ≠ 1.",
+  "topic": "ga-series"
+ },
+ {
+  "term": "Common difference (d)",
+  "meaning": "The fixed number that is added in an arithmetic series.",
+  "topic": "ga-series"
+ },
+ {
+  "term": "Common ratio (r)",
+  "meaning": "The fixed number that you multiply by in a geometric series.",
+  "topic": "ga-series"
+ },
+ {
+  "term": "Infinite sum",
+  "meaning": "The value that the sum of endlessly many terms comes closer and closer to. For a geometric series it is a/(1 − r), only if −1 < r < 1.",
+  "topic": "ga-series"
+ },
+ {
+  "term": "Telescoping",
+  "meaning": "A sum in which the middle terms cancel each other, so that only the ends stay.",
+  "topic": "ga-series"
+ },
+ {
+  "term": "Recurrence",
+  "meaning": "A rule that gives a term from earlier terms, for example Tₙ₊₁ = Tₙ + Tₙ₋₁.",
+  "topic": "ga-series"
+ },
+ {
+  "term": "Σ",
+  "full": "Sigma, the sum sign",
+  "meaning": "“Add up all terms of this form.” Σn from 1 to 4 is 1 + 2 + 3 + 4 = 10.",
+  "topic": "ga-series"
+ },
+ {
+  "term": "Mensuration",
+  "meaning": "The part of mathematics that measures lengths, areas and volumes.",
+  "topic": "ga-geometry"
+ },
+ {
+  "term": "Hypotenuse",
+  "meaning": "The longest side of a right triangle. It lies opposite the right angle.",
+  "topic": "ga-geometry"
+ },
+ {
+  "term": "Pythagoras’ theorem",
+  "meaning": "In a right triangle a² + b² = c², where c is the longest side.",
+  "topic": "ga-geometry"
+ },
+ {
+  "term": "Heron’s formula",
+  "meaning": "Area of a triangle from its three sides: √(s(s − a)(s − b)(s − c)), where s is half of the perimeter.",
+  "topic": "ga-geometry"
+ },
+ {
+  "term": "Similar",
+  "meaning": "Same shape, but perhaps another size. All angles are equal and all lengths have the same ratio k.",
+  "topic": "ga-geometry"
+ },
+ {
+  "term": "Congruent",
+  "meaning": "Same shape and same size.",
+  "topic": "ga-geometry"
+ },
+ {
+  "term": "sin, cos, tan",
+  "full": "Sine, cosine, tangent",
+  "meaning": "Side ratios in a right triangle: opposite/hypotenuse, adjacent/hypotenuse and opposite/adjacent.",
+  "topic": "ga-geometry"
+ },
+ {
+  "term": "Angle of elevation",
+  "meaning": "The angle between the horizontal and the line of sight when you look up. Looking down it is the angle of depression.",
+  "topic": "ga-geometry"
+ },
+ {
+  "term": "Median of a triangle",
+  "meaning": "A line from a corner to the middle of the opposite side. It halves the area.",
+  "topic": "ga-geometry"
+ },
+ {
+  "term": "Centroid",
+  "meaning": "The point where the three medians of a triangle meet. It divides each median 2 : 1, the longer part at the corner.",
+  "topic": "ga-geometry"
+ },
+ {
+  "term": "Perimeter",
+  "meaning": "The total length around a flat shape. For a circle it is called the circumference, 2πr.",
+  "topic": "ga-geometry"
+ },
+ {
+  "term": "Chord",
+  "meaning": "A straight line between two points of a circle. A chord through the centre is a diameter.",
+  "topic": "ga-geometry"
+ },
+ {
+  "term": "Arc and sector",
+  "meaning": "An arc is a part of the circle line. A sector is the slice between two radii and an arc.",
+  "topic": "ga-geometry"
+ },
+ {
+  "term": "Tangent (line)",
+  "meaning": "A line that touches a circle at exactly one point. It is perpendicular to the radius at that point.",
+  "topic": "ga-geometry"
+ },
+ {
+  "term": "Trapezium",
+  "meaning": "A four-sided shape with a pair of parallel sides a and b. Its area is ½(a + b)h.",
+  "topic": "ga-geometry"
+ },
+ {
+  "term": "Rhombus",
+  "meaning": "A parallelogram with four equal sides. Its diagonals are perpendicular.",
+  "topic": "ga-geometry"
+ },
+ {
+  "term": "Slope",
+  "meaning": "How much y grows when x grows by 1: (y₂ − y₁)/(x₂ − x₁).",
+  "topic": "ga-geometry"
+ },
+ {
+  "term": "Slant height (l)",
+  "meaning": "The length along the side of a cone from the tip to the base circle. l = √(r² + h²).",
+  "topic": "ga-geometry"
+ },
+ {
+  "term": "Exterior angle",
+  "meaning": "The angle between one side of a polygon and the extension of the next side. In a convex polygon they add to 360°.",
+  "topic": "ga-geometry"
+ },
+ {
+  "term": "Mean",
+  "meaning": "The total divided by the count. Also called the average.",
+  "topic": "ga-stats"
+ },
+ {
+  "term": "Median",
+  "meaning": "The middle value of the sorted list. With an even count, the mean of the two middle values.",
+  "topic": "ga-stats"
+ },
+ {
+  "term": "Mode",
+  "meaning": "The value that appears most often.",
+  "topic": "ga-stats"
+ },
+ {
+  "term": "Range",
+  "meaning": "Largest value minus smallest value.",
+  "topic": "ga-stats"
+ },
+ {
+  "term": "Outlier",
+  "meaning": "A value far away from the others. It moves the mean a lot and the median hardly.",
+  "topic": "ga-stats"
+ },
+ {
+  "term": "Frequency",
+  "meaning": "How many times a value appears.",
+  "topic": "ga-stats"
+ },
+ {
+  "term": "Variance",
+  "meaning": "The mean of the squared distances from the mean. It is also the mean of the squares minus the square of the mean.",
+  "topic": "ga-stats"
+ },
+ {
+  "term": "SD",
+  "full": "Standard deviation",
+  "meaning": "The square root of the variance. It measures the spread in the same unit as the data.",
+  "topic": "ga-stats"
+ },
+ {
+  "term": "Probability",
+  "meaning": "A number from 0 (impossible) to 1 (certain). For equally likely results it is favourable results divided by all results.",
+  "topic": "ga-stats"
+ },
+ {
+  "term": "Sample space",
+  "meaning": "The list of all possible results of an experiment. An event is a part of it.",
+  "topic": "ga-stats"
+ },
+ {
+  "term": "Independent events",
+  "meaning": "One event does not change the chance of the other. Only then P(A and B) = P(A)·P(B).",
+  "topic": "ga-stats"
+ },
+ {
+  "term": "Mutually exclusive events",
+  "meaning": "Events that cannot happen together.",
+  "topic": "ga-stats"
+ },
+ {
+  "term": "Conditional probability",
+  "meaning": "The chance of A when you already know that B happened: P(A and B)/P(B). It is written P(A | B) and read “A given B”.",
+  "topic": "ga-stats"
+ },
+ {
+  "term": "Bayes’ theorem",
+  "meaning": "The rule to turn a condition around: from P(bad given B) and the shares you get P(B given bad).",
+  "topic": "ga-stats"
+ },
+ {
+  "term": "Odds",
+  "meaning": "Good parts to bad parts. Odds of 3 : 2 mean a probability of 3/5.",
+  "topic": "ga-stats"
+ },
+ {
+  "term": "Expected value",
+  "meaning": "The average result in the long run: each value times its probability, added up.",
+  "topic": "ga-stats"
+ },
+ {
+  "term": "With and without replacement",
+  "meaning": "With replacement the drawn ball goes back and the draws are independent. Without it the contents change after each draw.",
+  "topic": "ga-stats"
+ },
+ {
+  "term": "Percentage point",
+  "meaning": "The plain difference between two percentages. From 20% to 30% is 10 percentage points, but a rise of 50 percent.",
+  "topic": "ga-data"
+ },
+ {
+  "term": "Pie chart",
+  "meaning": "A circle cut into slices. The full 360° stand for 100%, so 1% is 3.6°.",
+  "topic": "ga-data"
+ },
+ {
+  "term": "Stacked bar graph",
+  "meaning": "Parts are drawn on top of each other in one bar. The size of a part is its top reading minus its bottom reading.",
+  "topic": "ga-data"
+ },
+ {
+  "term": "Histogram",
+  "meaning": "Touching bars over intervals of a number line. The area of a bar shows how many values lie in the interval.",
+  "topic": "ga-data"
+ },
+ {
+  "term": "Scatter plot",
+  "meaning": "One point for each object, showing two measured values. It shows whether they are related, not which one is the cause.",
+  "topic": "ga-data"
+ },
+ {
+  "term": "Trend line",
+  "meaning": "A straight line through the middle of the points of a scatter plot, used for estimates.",
+  "topic": "ga-data"
+ },
+ {
+  "term": "Box plot",
+  "meaning": "A drawing of five numbers: smallest value, lower quartile, median, upper quartile and largest value. The box holds about the middle half of the values.",
+  "topic": "ga-data"
+ },
+ {
+  "term": "Cumulative",
+  "meaning": "Counted up from the beginning. A cumulative graph shows the total so far.",
+  "topic": "ga-data"
+ },
+ {
+  "term": "Contour line",
+  "meaning": "A line on a map or plot that joins points of equal value. Close lines mean a steep place.",
+  "topic": "ga-data"
+ },
+ {
+  "term": "Slice of a 3-D plot",
+  "meaning": "The ordinary curve you get if you keep one variable fixed.",
+  "topic": "ga-data"
+ },
+ {
+  "term": "Saddle point",
+  "meaning": "A point that is lowest in one direction and highest in another, like a mountain pass.",
+  "topic": "ga-data"
+ },
+ {
+  "term": "Scale 1 : 50,000",
+  "meaning": "1 cm on the map is 50,000 cm = 500 m in reality.",
+  "topic": "ga-data"
+ },
+ {
+  "term": "max(x − K, 0)",
+  "meaning": "A building block for plots: 0 up to x = K, then a line that rises with slope 1.",
+  "topic": "ga-data"
+ },
+ {
+  "term": "Translation",
+  "meaning": "A slide. Every point moves by the same arrow, nothing turns.",
+  "topic": "ga-transform"
+ },
+ {
+  "term": "Rotation",
+  "meaning": "A turn about a point. Size and handedness stay the same.",
+  "topic": "ga-transform"
+ },
+ {
+  "term": "Reflection (mirroring)",
+  "meaning": "A flip over a line. Each point goes straight to the other side at the same distance.",
+  "topic": "ga-transform"
+ },
+ {
+  "term": "Scaling",
+  "meaning": "Making a shape larger or smaller by a factor k. Areas change by k², volumes by k³.",
+  "topic": "ga-transform"
+ },
+ {
+  "term": "Handedness",
+  "meaning": "The difference between a shape and its mirror image, like left and right hand. Only a mirror changes it.",
+  "topic": "ga-transform"
+ },
+ {
+  "term": "Clockwise",
+  "meaning": "In the direction in which the hands of a clock move. Up turns to right, right to down.",
+  "topic": "ga-transform"
+ },
+ {
+  "term": "Anticlockwise",
+  "meaning": "Against the direction of the clock hands. Also called counterclockwise.",
+  "topic": "ga-transform"
+ },
+ {
+  "term": "Water image",
+  "meaning": "The image in a horizontal mirror line. Top and bottom are exchanged.",
+  "topic": "ga-transform"
+ },
+ {
+  "term": "Line of symmetry",
+  "meaning": "A line along which a shape can be folded so that both halves match.",
+  "topic": "ga-transform"
+ },
+ {
+  "term": "Rotation symmetry",
+  "meaning": "The shape looks the same after a turn of less than 360°. Its order is the number of times this happens in one full turn.",
+  "topic": "ga-transform"
+ },
+ {
+  "term": "Origin",
+  "meaning": "The point (0, 0) where the x-axis and the y-axis cross.",
+  "topic": "ga-transform"
+ },
+ {
+  "term": "Fold line",
+  "meaning": "The line along which paper is folded. It acts as a mirror line when the paper is opened.",
+  "topic": "ga-folding"
+ },
+ {
+  "term": "Layer",
+  "meaning": "One thickness of the folded paper. A hole through 4 layers gives 4 holes if it touches no fold.",
+  "topic": "ga-folding"
+ },
+ {
+  "term": "Folded edge and open edge",
+  "meaning": "At a folded edge the paper continues on the other side; at an open edge it ends. A cut opens differently at each.",
+  "topic": "ga-folding"
+ },
+ {
+  "term": "Net",
+  "meaning": "The flat shape that can be folded into a solid. A cube has 11 different nets.",
+  "topic": "ga-folding"
+ },
+ {
+  "term": "Opposite faces",
+  "meaning": "Two faces of a cube that do not touch. They can never be seen at the same time.",
+  "topic": "ga-folding"
+ },
+ {
+  "term": "Standard die",
+  "meaning": "A die whose opposite faces add to 7. The plural of die is dice.",
+  "topic": "ga-folding"
+ },
+ {
+  "term": "Zigzag fold",
+  "meaning": "Folding in opposite directions one after another. Three equal parts give 3 layers.",
+  "topic": "ga-folding"
+ },
+ {
+  "term": "Re-stacking",
+  "meaning": "Putting cut pieces on top of each other before the next cut. It can reduce the number of cuts.",
+  "topic": "ga-folding"
+ },
+ {
+  "term": "Painted cube",
+  "meaning": "A question type: a cube is painted outside, cut into n × n × n small cubes, and you count the cubes by painted faces.",
+  "topic": "ga-folding"
+ },
+ {
+  "term": "Assembling",
+  "meaning": "Putting pieces together to a given shape. Check area, then edges, then handedness.",
+  "topic": "ga-patterns"
+ },
+ {
+  "term": "Magic square",
+  "meaning": "A square table with the numbers 1 to n², each used once, in which all rows, columns and both diagonals have the same sum n(n² + 1)/2.",
+  "topic": "ga-patterns"
+ },
+ {
+  "term": "Polygon",
+  "meaning": "A closed flat shape with straight sides. In a regular polygon all sides and all angles are equal.",
+  "topic": "ga-patterns"
+ },
+ {
+  "term": "Tiling",
+  "meaning": "Covering a floor without gaps and overlaps. At each meeting point the angles add to 360°.",
+  "topic": "ga-patterns"
+ },
+ {
+  "term": "Front, side and top view",
+  "meaning": "What you see looking straight at one side of a solid. They show width and height, depth and height, width and depth.",
+  "topic": "ga-patterns"
+ },
+ {
+  "term": "Unit cube",
+  "meaning": "A cube with side 1.",
+  "topic": "ga-patterns"
+ },
+ {
+  "term": "Slice (cross-section)",
+  "meaning": "The flat shape that appears when a plane cuts a solid.",
+  "topic": "ga-patterns"
+ },
+ {
+  "term": "Convex",
+  "meaning": "Without any dent: the line between any two points of the shape stays inside it. A surface that bulges outwards is called convex.",
+  "topic": "ga-patterns"
+ },
+ {
+  "term": "Concave",
+  "meaning": "Bent inwards, like the inside of a bowl.",
+  "topic": "ga-patterns"
+ },
+ {
+  "term": "Euler’s formula",
+  "meaning": "V − E + F = 2 for convex solids with flat faces, with V corners, E edges and F faces.",
+  "topic": "ga-patterns"
+ },
+ {
+  "term": "Ellipse",
+  "meaning": "A stretched circle (oval). You get it when a slanting plane cuts through the side of a cylinder.",
+  "topic": "ga-patterns"
+ },
+ {
+  "term": "Axis",
+  "meaning": "The line around which something turns, or one of the two number lines of a graph.",
+  "topic": "ga-patterns"
+ }
+]

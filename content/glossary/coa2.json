@@ -1,0 +1,728 @@
+[
+ {
+  "term": "Memory hierarchy",
+  "meaning": "Several levels of memory, from small and fast near the CPU to big and slow far away. Often used items stay in the fast part.",
+  "topic": "coa-memory-performance"
+ },
+ {
+  "term": "Cache",
+  "meaning": "Small fast memory between the CPU and main memory. It keeps copies of blocks that were used recently.",
+  "topic": "coa-memory-performance"
+ },
+ {
+  "term": "Main memory",
+  "meaning": "The working memory (RAM) of the computer, made of DRAM. Programs and data must be there while they run.",
+  "topic": "coa-memory-performance"
+ },
+ {
+  "term": "SRAM",
+  "full": "Static random access memory",
+  "meaning": "Fast, costly memory that keeps its bits without refreshing while power is on. Caches are built from it.",
+  "topic": "coa-memory-performance"
+ },
+ {
+  "term": "DRAM",
+  "full": "Dynamic random access memory",
+  "meaning": "Cheaper, slower memory whose bits must be refreshed again and again. Main memory is built from it.",
+  "topic": "coa-memory-performance"
+ },
+ {
+  "term": "Block",
+  "meaning": "The fixed-size piece of data that moves between memory and cache, for example 64 bytes.",
+  "topic": "coa-memory-performance"
+ },
+ {
+  "term": "Locality of reference",
+  "meaning": "The habit of programs to use the same or nearby addresses again soon. Caches work because of it.",
+  "topic": "coa-memory-performance"
+ },
+ {
+  "term": "Temporal locality",
+  "meaning": "An item used now will probably be used again soon, like a loop counter.",
+  "topic": "coa-memory-performance"
+ },
+ {
+  "term": "Spatial locality",
+  "meaning": "Items near the present one will probably be used soon, like the next array element.",
+  "topic": "coa-memory-performance"
+ },
+ {
+  "term": "Cache hit",
+  "meaning": "The wanted block is found in the cache.",
+  "topic": "coa-memory-performance"
+ },
+ {
+  "term": "Cache miss",
+  "meaning": "The wanted block is not in the cache and must be brought from the level below.",
+  "topic": "coa-memory-performance"
+ },
+ {
+  "term": "Hit ratio",
+  "meaning": "Hits divided by all accesses. Also called hit rate, symbol h.",
+  "topic": "coa-memory-performance"
+ },
+ {
+  "term": "Miss ratio",
+  "meaning": "Misses divided by all accesses, equal to 1 − h. Also called miss rate, symbol MR.",
+  "topic": "coa-memory-performance"
+ },
+ {
+  "term": "Hit time",
+  "meaning": "Time to find and read an item that is in the cache.",
+  "topic": "coa-memory-performance"
+ },
+ {
+  "term": "Miss penalty",
+  "meaning": "The extra time that a miss costs on top of the hit time.",
+  "topic": "coa-memory-performance"
+ },
+ {
+  "term": "AMAT",
+  "full": "Average memory access time",
+  "meaning": "The average time of one memory access, hits and misses together: hit time + miss rate × miss penalty.",
+  "topic": "coa-memory-performance"
+ },
+ {
+  "term": "Hierarchical access",
+  "meaning": "The cache is checked first and memory starts only after a miss. A miss costs T_c + T_m.",
+  "topic": "coa-memory-performance"
+ },
+ {
+  "term": "Simultaneous access",
+  "meaning": "Cache and memory start at the same moment. A miss costs only T_m.",
+  "topic": "coa-memory-performance"
+ },
+ {
+  "term": "T_c",
+  "meaning": "Symbol for the access time of the cache.",
+  "topic": "coa-memory-performance"
+ },
+ {
+  "term": "T_m",
+  "meaning": "Symbol for the time to get the data from main memory.",
+  "topic": "coa-memory-performance"
+ },
+ {
+  "term": "T_block",
+  "meaning": "Symbol for the time to move one whole block between memory and cache.",
+  "topic": "coa-memory-performance"
+ },
+ {
+  "term": "L1 and L2 cache",
+  "meaning": "Two cache levels. L1 is small, very fast and next to the CPU; L2 is bigger and slower and catches L1 misses.",
+  "topic": "coa-memory-performance"
+ },
+ {
+  "term": "Local miss rate",
+  "meaning": "Misses of a cache level divided by the accesses that reach that level.",
+  "topic": "coa-memory-performance"
+ },
+ {
+  "term": "Global miss rate",
+  "meaning": "Misses of a cache level divided by all accesses made by the CPU.",
+  "topic": "coa-memory-performance"
+ },
+ {
+  "term": "I-cache and D-cache",
+  "full": "Instruction cache and data cache",
+  "meaning": "Two separate caches, one for instructions and one for data, so both can be used in the same cycle.",
+  "topic": "coa-memory-performance"
+ },
+ {
+  "term": "Split cache",
+  "meaning": "A cache divided into an instruction cache and a data cache. The opposite, one cache for both, is a unified cache.",
+  "topic": "coa-memory-performance"
+ },
+ {
+  "term": "Blocking cache",
+  "meaning": "A cache that makes the CPU wait on every miss until the block has come.",
+  "topic": "coa-memory-performance"
+ },
+ {
+  "term": "Compulsory miss",
+  "meaning": "A miss on the very first use of a block. Also called cold miss.",
+  "topic": "coa-memory-performance"
+ },
+ {
+  "term": "Capacity miss",
+  "meaning": "A miss that happens because the program uses more blocks than the cache can hold.",
+  "topic": "coa-memory-performance"
+ },
+ {
+  "term": "Conflict miss",
+  "meaning": "A miss that happens because too many blocks compete for the same set, although the cache could hold them if they could go anywhere.",
+  "topic": "coa-memory-performance"
+ },
+ {
+  "term": "Write buffer",
+  "meaning": "A small waiting queue in front of memory. The CPU puts a write there and goes on.",
+  "topic": "coa-memory-performance"
+ },
+ {
+  "term": "Interleaved memory",
+  "meaning": "Memory in several banks that hold neighbouring words, so the banks can work at the same time.",
+  "topic": "coa-memory-performance"
+ },
+ {
+  "term": "Speedup",
+  "meaning": "Old time divided by new time. A value above 1 means faster.",
+  "topic": "coa-memory-performance"
+ },
+ {
+  "term": "Cache line",
+  "meaning": "A place in the cache that holds one block, with its tag and control bits.",
+  "topic": "coa-cache-mapping"
+ },
+ {
+  "term": "Mapping",
+  "meaning": "The rule that says in which cache lines a memory block may be placed.",
+  "topic": "coa-cache-mapping"
+ },
+ {
+  "term": "Block number",
+  "meaning": "The byte address divided by the block size, without the rest. It is the address without its offset bits.",
+  "topic": "coa-cache-mapping"
+ },
+ {
+  "term": "Tag",
+  "meaning": "The high address bits stored with a cached block. They show which of many possible blocks is there.",
+  "topic": "coa-cache-mapping"
+ },
+ {
+  "term": "Index",
+  "meaning": "The address bits that choose the set of the cache.",
+  "topic": "coa-cache-mapping"
+ },
+ {
+  "term": "Block offset",
+  "meaning": "The lowest address bits. They choose the byte (or word) inside the block.",
+  "topic": "coa-cache-mapping"
+ },
+ {
+  "term": "Set",
+  "meaning": "A group of cache lines. A block belongs to one set, given by block number mod number of sets.",
+  "topic": "coa-cache-mapping"
+ },
+ {
+  "term": "Way",
+  "meaning": "One of the K lines of a set. The number of ways is the associativity.",
+  "topic": "coa-cache-mapping"
+ },
+ {
+  "term": "Direct mapped cache",
+  "meaning": "Each block has exactly one possible line: block number mod number of lines.",
+  "topic": "coa-cache-mapping"
+ },
+ {
+  "term": "Set associative cache",
+  "meaning": "Each block has one fixed set but may use any of the K lines in it.",
+  "topic": "coa-cache-mapping"
+ },
+ {
+  "term": "Fully associative cache",
+  "meaning": "A block may go to any line. There is one set and no index.",
+  "topic": "coa-cache-mapping"
+ },
+ {
+  "term": "Valid bit",
+  "meaning": "One bit per line that says whether the line holds real data.",
+  "topic": "coa-cache-mapping"
+ },
+ {
+  "term": "Dirty bit",
+  "meaning": "One bit per line of a write-back cache. It is 1 when the block was changed and memory still has the old value.",
+  "topic": "coa-cache-mapping"
+ },
+ {
+  "term": "Tag directory",
+  "meaning": "The store of all tags with their valid, dirty and other bits, one entry for each line.",
+  "topic": "coa-cache-mapping"
+ },
+ {
+  "term": "Comparator",
+  "meaning": "A circuit that checks if two bit patterns are equal. A K-way cache uses K of them for the tags.",
+  "topic": "coa-cache-mapping"
+ },
+ {
+  "term": "MUX",
+  "full": "Multiplexer",
+  "meaning": "A selector circuit: it passes one of several inputs to the output.",
+  "topic": "coa-cache-mapping"
+ },
+ {
+  "term": "Eviction",
+  "meaning": "Throwing a block out of the cache to make room for another.",
+  "topic": "coa-cache-mapping"
+ },
+ {
+  "term": "LRU",
+  "full": "Least recently used",
+  "meaning": "Replacement rule that removes the block whose last use is the longest time ago.",
+  "topic": "coa-cache-mapping"
+ },
+ {
+  "term": "FIFO",
+  "full": "First in, first out",
+  "meaning": "Replacement rule that removes the block that came in first. Hits do not change the order.",
+  "topic": "coa-cache-mapping"
+ },
+ {
+  "term": "Write-through",
+  "meaning": "Every write goes to the cache and to memory. No dirty bit is needed.",
+  "topic": "coa-cache-mapping"
+ },
+ {
+  "term": "Write-back",
+  "meaning": "A write changes only the cache. Memory is updated when the changed block is thrown out.",
+  "topic": "coa-cache-mapping"
+ },
+ {
+  "term": "Write-allocate",
+  "meaning": "On a write miss the block is first brought into the cache.",
+  "topic": "coa-cache-mapping"
+ },
+ {
+  "term": "No-write-allocate",
+  "meaning": "On a write miss only memory is written; the block is not brought into the cache.",
+  "topic": "coa-cache-mapping"
+ },
+ {
+  "term": "Inclusive cache",
+  "meaning": "A cache pair in which every block of L1 is also in L2.",
+  "topic": "coa-cache-mapping"
+ },
+ {
+  "term": "Exclusive cache",
+  "meaning": "A cache pair in which a block is in L1 or in L2, but never in both.",
+  "topic": "coa-cache-mapping"
+ },
+ {
+  "term": "Padding",
+  "meaning": "Unused bytes put between data, for example to stop two arrays from using the same cache lines.",
+  "topic": "coa-cache-mapping"
+ },
+ {
+  "term": "VIPT",
+  "full": "Virtually indexed, physically tagged",
+  "meaning": "The cache set is chosen with the untranslated address while the TLB finds the physical tag. Easy when cache size / K ≤ page size.",
+  "topic": "coa-cache-mapping"
+ },
+ {
+  "term": "TLB",
+  "full": "Translation lookaside buffer",
+  "meaning": "A small fast cache of page table entries. It gives the physical place of a page without reading the page table.",
+  "topic": "coa-cache-mapping"
+ },
+ {
+  "term": "Hexadecimal",
+  "meaning": "Numbers in base 16, written with 0x in front. One digit stands for 4 bits.",
+  "topic": "coa-cache-mapping"
+ },
+ {
+  "term": "I/O",
+  "full": "Input/output",
+  "meaning": "Moving data between the computer and devices such as keyboard or disk.",
+  "topic": "coa-io"
+ },
+ {
+  "term": "I/O interface",
+  "meaning": "The circuit between a device and the bus. It has data, status and control registers. Also called device controller.",
+  "topic": "coa-io"
+ },
+ {
+  "term": "System bus",
+  "meaning": "Shared wires for addresses, data and control signals that connect CPU, memory and I/O.",
+  "topic": "coa-io"
+ },
+ {
+  "term": "Programmed I/O",
+  "meaning": "The CPU checks the device again and again and moves the data itself. Also called polling.",
+  "topic": "coa-io"
+ },
+ {
+  "term": "Interrupt",
+  "meaning": "A signal that makes the CPU leave its program for a moment and run a service routine.",
+  "topic": "coa-io"
+ },
+ {
+  "term": "ISR",
+  "full": "Interrupt service routine",
+  "meaning": "The small program that runs when an interrupt is accepted and serves the device.",
+  "topic": "coa-io"
+ },
+ {
+  "term": "PC",
+  "full": "Program counter",
+  "meaning": "The CPU register with the address of the next instruction.",
+  "topic": "coa-io"
+ },
+ {
+  "term": "Vectored interrupt",
+  "meaning": "The device sends a number, the vector, that leads the CPU straight to the right ISR.",
+  "topic": "coa-io"
+ },
+ {
+  "term": "Non-vectored interrupt",
+  "meaning": "The CPU jumps to one common ISR, which must first find out which device called.",
+  "topic": "coa-io"
+ },
+ {
+  "term": "Maskable interrupt",
+  "meaning": "An interrupt that can be switched off for a while. A non-maskable one cannot.",
+  "topic": "coa-io"
+ },
+ {
+  "term": "Mask register",
+  "meaning": "A register whose bits switch single interrupt sources on or off.",
+  "topic": "coa-io"
+ },
+ {
+  "term": "Nested interrupts",
+  "meaning": "An ISR is itself interrupted by a more important request.",
+  "topic": "coa-io"
+ },
+ {
+  "term": "Interrupt latency",
+  "meaning": "Time from the interrupt request to the first instruction of the ISR.",
+  "topic": "coa-io"
+ },
+ {
+  "term": "Trap",
+  "meaning": "An interrupt caused by the running instruction itself, such as a system call.",
+  "topic": "coa-io"
+ },
+ {
+  "term": "Page fault",
+  "meaning": "The instruction needs a page that is not in memory. The page is loaded and the same instruction runs again.",
+  "topic": "coa-io"
+ },
+ {
+  "term": "Daisy chain",
+  "meaning": "Devices joined in series. The acknowledge signal passes from one to the next; the first one that asked keeps it.",
+  "topic": "coa-io"
+ },
+ {
+  "term": "Priority encoder",
+  "meaning": "A circuit that outputs the number of the active input with the highest priority. It can choose between interrupt requests.",
+  "topic": "coa-io"
+ },
+ {
+  "term": "DMA",
+  "full": "Direct memory access",
+  "meaning": "A controller moves a block of data between device and memory without the CPU.",
+  "topic": "coa-io"
+ },
+ {
+  "term": "Bus request and bus grant",
+  "meaning": "The DMA controller asks for the bus; the CPU answers that it may use it.",
+  "topic": "coa-io"
+ },
+ {
+  "term": "Burst mode",
+  "meaning": "DMA keeps the bus until the whole block has been moved.",
+  "topic": "coa-io"
+ },
+ {
+  "term": "Cycle stealing",
+  "meaning": "DMA takes the bus for one word at a time and gives it back in between.",
+  "topic": "coa-io"
+ },
+ {
+  "term": "Transparent mode",
+  "meaning": "DMA uses the bus only when the CPU does not need it.",
+  "topic": "coa-io"
+ },
+ {
+  "term": "Memory-mapped I/O",
+  "meaning": "Device registers have normal memory addresses and are used with load and store.",
+  "topic": "coa-io"
+ },
+ {
+  "term": "Isolated I/O",
+  "meaning": "Device registers have their own address space and need special instructions such as IN and OUT.",
+  "topic": "coa-io"
+ },
+ {
+  "term": "Pipelining",
+  "meaning": "Splitting the work of an instruction into stages, so that several instructions are at work at the same time.",
+  "topic": "coa-pipeline"
+ },
+ {
+  "term": "IF",
+  "full": "Instruction fetch",
+  "meaning": "First stage: read the instruction from memory.",
+  "topic": "coa-pipeline"
+ },
+ {
+  "term": "ID",
+  "full": "Instruction decode",
+  "meaning": "Second stage: find out what the instruction is and read its registers.",
+  "topic": "coa-pipeline"
+ },
+ {
+  "term": "EX",
+  "full": "Execute",
+  "meaning": "Third stage: the ALU computes a result or an address.",
+  "topic": "coa-pipeline"
+ },
+ {
+  "term": "MEM",
+  "full": "Memory access",
+  "meaning": "Fourth stage: loads read data memory and stores write it.",
+  "topic": "coa-pipeline"
+ },
+ {
+  "term": "WB",
+  "full": "Write back",
+  "meaning": "Fifth stage: the result is written into the register.",
+  "topic": "coa-pipeline"
+ },
+ {
+  "term": "RISC",
+  "full": "Reduced instruction set computer",
+  "meaning": "A processor with simple instructions of one size, where only load and store use memory.",
+  "topic": "coa-pipeline"
+ },
+ {
+  "term": "Latch",
+  "meaning": "A small store between two pipeline stages that holds the values for one cycle. Also called pipeline register.",
+  "topic": "coa-pipeline"
+ },
+ {
+  "term": "T_p",
+  "meaning": "Symbol for the clock period of the pipeline: slowest stage + latch delay.",
+  "topic": "coa-pipeline"
+ },
+ {
+  "term": "Clock cycle",
+  "meaning": "One tick of the clock. Its length is 1 / clock frequency.",
+  "topic": "coa-pipeline"
+ },
+ {
+  "term": "CPI",
+  "full": "Cycles per instruction",
+  "meaning": "Average number of clock cycles for one instruction.",
+  "topic": "coa-pipeline"
+ },
+ {
+  "term": "Throughput",
+  "meaning": "Work finished per unit of time, such as instructions per second.",
+  "topic": "coa-pipeline"
+ },
+ {
+  "term": "Latency",
+  "meaning": "Time for one piece of work from start to end.",
+  "topic": "coa-pipeline"
+ },
+ {
+  "term": "Efficiency of a pipeline",
+  "meaning": "Speedup divided by the number of stages, S / k.",
+  "topic": "coa-pipeline"
+ },
+ {
+  "term": "MIPS (rate)",
+  "full": "Million instructions per second",
+  "meaning": "A measure of speed: clock frequency / (CPI × 10⁶).",
+  "topic": "coa-pipeline"
+ },
+ {
+  "term": "Superscalar",
+  "meaning": "A processor that starts more than one instruction in a clock cycle.",
+  "topic": "coa-pipeline"
+ },
+ {
+  "term": "Superpipelining",
+  "meaning": "Cutting the stages into smaller ones so that the clock can be faster.",
+  "topic": "coa-pipeline"
+ },
+ {
+  "term": "VLIW",
+  "full": "Very long instruction word",
+  "meaning": "The compiler packs several independent operations into one long instruction.",
+  "topic": "coa-pipeline"
+ },
+ {
+  "term": "Hazard",
+  "meaning": "A situation in which the next instruction cannot safely go on in the next cycle.",
+  "topic": "coa-hazards"
+ },
+ {
+  "term": "Stall",
+  "meaning": "A cycle in which an instruction must wait. Also called bubble.",
+  "topic": "coa-hazards"
+ },
+ {
+  "term": "Structural hazard",
+  "meaning": "Two instructions need the same hardware in the same cycle.",
+  "topic": "coa-hazards"
+ },
+ {
+  "term": "Data hazard",
+  "meaning": "An instruction needs a value that is not ready yet.",
+  "topic": "coa-hazards"
+ },
+ {
+  "term": "Control hazard",
+  "meaning": "After a branch the next instruction address is not known yet.",
+  "topic": "coa-hazards"
+ },
+ {
+  "term": "Dependence",
+  "meaning": "Two instructions use the same register or memory place and at least one of them writes it, so their order matters. It belongs to the program, not to the pipeline.",
+  "topic": "coa-hazards"
+ },
+ {
+  "term": "RAW",
+  "full": "Read after write",
+  "meaning": "A later instruction reads what an earlier one writes. A true dependence.",
+  "topic": "coa-hazards"
+ },
+ {
+  "term": "WAR",
+  "full": "Write after read",
+  "meaning": "A later instruction writes a register that an earlier one reads. Also called anti-dependence.",
+  "topic": "coa-hazards"
+ },
+ {
+  "term": "WAW",
+  "full": "Write after write",
+  "meaning": "Two instructions write the same register. Also called output dependence.",
+  "topic": "coa-hazards"
+ },
+ {
+  "term": "RAR",
+  "full": "Read after read",
+  "meaning": "Two instructions only read the same register. It is never a hazard.",
+  "topic": "coa-hazards"
+ },
+ {
+  "term": "Register renaming",
+  "meaning": "The hardware gives a new register to a reused name. It removes WAR and WAW.",
+  "topic": "coa-hazards"
+ },
+ {
+  "term": "Out-of-order execution",
+  "meaning": "A later instruction may run before an earlier one if its values are ready.",
+  "topic": "coa-hazards"
+ },
+ {
+  "term": "Split-cycle register file",
+  "meaning": "Registers are written in the first half of a cycle and read in the second half.",
+  "topic": "coa-hazards"
+ },
+ {
+  "term": "Forwarding",
+  "meaning": "Sending a result straight from a pipeline latch to the ALU input, before it is written to the register. Also called bypassing.",
+  "topic": "coa-hazards"
+ },
+ {
+  "term": "Load-use hazard",
+  "meaning": "An instruction needs a value in EX that the load just before it is still reading. It costs one stall even with forwarding.",
+  "topic": "coa-hazards"
+ },
+ {
+  "term": "Branch penalty",
+  "meaning": "Cycles lost when the wrong instructions were fetched after a branch.",
+  "topic": "coa-hazards"
+ },
+ {
+  "term": "Flush",
+  "meaning": "Throwing away wrongly fetched instructions in the pipeline.",
+  "topic": "coa-hazards"
+ },
+ {
+  "term": "NOP",
+  "full": "No operation",
+  "meaning": "An instruction that does nothing. It fills a gap.",
+  "topic": "coa-hazards"
+ },
+ {
+  "term": "Delay slot",
+  "meaning": "The place after a branch whose instruction always runs.",
+  "topic": "coa-hazards"
+ },
+ {
+  "term": "Branch prediction",
+  "meaning": "Guessing the result of a branch so that fetching can go on.",
+  "topic": "coa-hazards"
+ },
+ {
+  "term": "Static prediction",
+  "meaning": "A fixed guessing rule that does not use the past of the branch.",
+  "topic": "coa-hazards"
+ },
+ {
+  "term": "Dynamic prediction",
+  "meaning": "Guessing from what the branch did before.",
+  "topic": "coa-hazards"
+ },
+ {
+  "term": "2-bit saturating counter",
+  "meaning": "A branch predictor with states 0 to 3. From a strong state it needs two wrong guesses in a row to change its guess.",
+  "topic": "coa-hazards"
+ },
+ {
+  "term": "BTB",
+  "full": "Branch target buffer",
+  "meaning": "A small table that remembers the target addresses of earlier branches.",
+  "topic": "coa-hazards"
+ },
+ {
+  "term": "HDD",
+  "full": "Hard disk drive",
+  "meaning": "A disk with turning magnetic plates and a moving arm.",
+  "topic": "coa-secondary"
+ },
+ {
+  "term": "SSD",
+  "full": "Solid state drive",
+  "meaning": "Storage made of flash memory chips. Nothing moves, so there is no seek and no rotation.",
+  "topic": "coa-secondary"
+ },
+ {
+  "term": "Platter",
+  "meaning": "One round plate of a hard disk. It usually has two usable surfaces.",
+  "topic": "coa-secondary"
+ },
+ {
+  "term": "Track",
+  "meaning": "One ring on a disk surface.",
+  "topic": "coa-secondary"
+ },
+ {
+  "term": "Sector",
+  "meaning": "A piece of a track, the smallest unit that is read or written.",
+  "topic": "coa-secondary"
+ },
+ {
+  "term": "Cylinder",
+  "meaning": "All tracks with the same number on all surfaces.",
+  "topic": "coa-secondary"
+ },
+ {
+  "term": "Seek time",
+  "meaning": "Time to move the arm to the right track.",
+  "topic": "coa-secondary"
+ },
+ {
+  "term": "Rotational latency",
+  "meaning": "Time until the wanted sector comes under the head. On average half a rotation.",
+  "topic": "coa-secondary"
+ },
+ {
+  "term": "Transfer time",
+  "meaning": "Time in which the data passes under the head and is read.",
+  "topic": "coa-secondary"
+ },
+ {
+  "term": "RPM",
+  "full": "Rotations per minute",
+  "meaning": "The speed of a disk. One rotation takes 60000 / RPM milliseconds.",
+  "topic": "coa-secondary"
+ },
+ {
+  "term": "Zoned recording",
+  "meaning": "Outer tracks hold more sectors than inner tracks because they are longer.",
+  "topic": "coa-secondary"
+ }
+]

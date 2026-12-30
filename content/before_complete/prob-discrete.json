@@ -1,0 +1,342 @@
+{
+ "id": "prob-discrete",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "Why named distributions exist"
+  },
+  {
+   "t": "p",
+   "text": "The same few situations keep coming back. How many of 10 packets arrive? How many requests come in a minute? Instead of building the probabilities from zero each time, we solve each situation once and give it a name. Your job in the exam is to recognise the story. After that, one formula gives the answer."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Story",
+    "Name",
+    "Values"
+   ],
+   "rows": [
+    [
+     "One of n equally likely numbers",
+     "Discrete uniform",
+     "1 … n"
+    ],
+    [
+     "Number of successes in n fixed trials",
+     "Binomial(n, p)",
+     "0 … n"
+    ],
+    [
+     "Number of events in a time or space, known average λ",
+     "Poisson(λ)",
+     "0, 1, 2, … (no upper limit)"
+    ],
+    [
+     "Number of trials until the first success",
+     "Geometric(p)",
+     "1, 2, 3, …"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "This chapter covers the first three. The geometric case is worked out in the chapter on random variables: its mean is 1/p."
+  },
+  {
+   "t": "h",
+   "text": "Discrete uniform"
+  },
+  {
+   "t": "p",
+   "text": "Every value from 1 to n has probability 1/n, like a fair die. The values pair up around the centre (1 with n, 2 with n−1), and each pair has average (n+1)/2. So that is the mean."
+  },
+  {
+   "t": "formula",
+   "text": "mean = (n+1)/2     variance = (n²−1)/12",
+   "where": "Equally likely values 1, 2, …, n. From E[X²] = (n+1)(2n+1)/6, subtract the square of the mean."
+  },
+  {
+   "t": "p",
+   "text": "A die has mean 3.5 and variance 35/12 ≈ 2.917. For values 10 to 15 there are also n = 6 equally likely values. The list is only shifted by 9, so the variance is again 35/12, and the mean is 3.5 + 9 = 12.5."
+  },
+  {
+   "t": "h",
+   "text": "Binomial: counting successes"
+  },
+  {
+   "t": "p",
+   "text": "You run n **trials**. Four things must hold: n is fixed, each trial is a success or a failure, the success probability p is the same each time, and the trials are independent. X = the number of successes. Then X is **binomial**."
+  },
+  {
+   "t": "p",
+   "text": "Take 3 trials with p = 0.4 and ask for exactly 2 successes. The tree shows every sequence (S = success, F = failure)."
+  },
+  {
+   "t": "tree",
+   "gap": 16,
+   "root": {
+    "label": "start",
+    "shape": "box",
+    "children": [
+     {
+      "label": "S",
+      "edge": "p",
+      "children": [
+       {
+        "label": "S",
+        "children": [
+         {
+          "label": "SSS",
+          "shape": "box"
+         },
+         {
+          "label": "SSF",
+          "shape": "box",
+          "hl": true
+         }
+        ]
+       },
+       {
+        "label": "F",
+        "children": [
+         {
+          "label": "SFS",
+          "shape": "box",
+          "hl": true
+         },
+         {
+          "label": "SFF",
+          "shape": "box"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "F",
+      "edge": "1−p",
+      "children": [
+       {
+        "label": "S",
+        "children": [
+         {
+          "label": "FSS",
+          "shape": "box",
+          "hl": true
+         },
+         {
+          "label": "FSF",
+          "shape": "box"
+         }
+        ]
+       },
+       {
+        "label": "F",
+        "children": [
+         {
+          "label": "FFS",
+          "shape": "box"
+         },
+         {
+          "label": "FFF",
+          "shape": "box"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "caption": "Every left branch is a success (p) and every right branch is a failure (1−p). Three leaves have exactly 2 successes."
+  },
+  {
+   "t": "p",
+   "text": "Each highlighted leaf has two S branches and one F branch, in some order. So each has probability p²(1−p) = 0.16 × 0.6 = 0.096. There are 3 of them, because you choose which 2 of the 3 positions are successes: C(3,2) = 3. The total is 0.288. In general:"
+  },
+  {
+   "t": "formula",
+   "text": "P(X = k) = C(n,k) · pᵏ · (1−p)ⁿ⁻ᵏ",
+   "where": "k = 0, 1, …, n. C(n,k) = n!/(k!(n−k)!) counts the arrangements. pᵏ(1−p)ⁿ⁻ᵏ is the probability of one arrangement."
+  },
+  {
+   "t": "formula",
+   "text": "mean = np     variance = np(1−p)",
+   "where": "Write X as a sum of n indicators, each 1 with probability p. Each has mean p and variance p − p² = p(1−p). Means always add. Variances add because the trials are independent."
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox='0 0 478 230' width='478' height='230'><rect x='24' y='152.5' width='60' height='31.5' class='nd'/><text x='54' y='143.5' text-anchor='middle' class='el'>0.078</text><text x='54' y='204' text-anchor='middle' class='el'>0</text><rect x='98' y='79' width='60' height='105' class='nd'/><text x='128' y='70' text-anchor='middle' class='el'>0.259</text><text x='128' y='204' text-anchor='middle' class='el'>1</text><rect x='172' y='44' width='60' height='140' class='hl'/><text x='202' y='35' text-anchor='middle' class='el'>0.346</text><text x='202' y='204' text-anchor='middle' class='el'>2</text><rect x='246' y='90.7' width='60' height='93.3' class='nd'/><text x='276' y='81.7' text-anchor='middle' class='el'>0.230</text><text x='276' y='204' text-anchor='middle' class='el'>3</text><rect x='320' y='152.9' width='60' height='31.1' class='nd'/><text x='350' y='143.9' text-anchor='middle' class='el'>0.077</text><text x='350' y='204' text-anchor='middle' class='el'>4</text><rect x='394' y='179.9' width='60' height='4.1' class='nd'/><text x='424' y='170.9' text-anchor='middle' class='el'>0.010</text><text x='424' y='204' text-anchor='middle' class='el'>5</text><path d='M8 184L470 184' class='ed'/><text x='239' y='223' text-anchor='middle' class='el'>k = number of successes</text></svg>",
+   "caption": "Binomial with n = 5, p = 0.4. The mean is 5 × 0.4 = 2, and here it is also the most likely value."
+  },
+  {
+   "t": "example",
+   "title": "Five requests",
+   "problem": "Each request succeeds with probability 0.4, independently. Five are sent. Find P(exactly 2 succeed), P(at least one) and P(at most one).",
+   "steps": [
+    "Exactly 2: C(5,2)·0.4²·0.6³ = 10 × 0.16 × 0.216 = 0.3456.",
+    "None: 0.6⁵ = 0.07776. At least one = 1 − 0.07776 = 0.92224.",
+    "Exactly 1: 5 × 0.4 × 0.6⁴ = 0.2592. At most one = 0.07776 + 0.2592."
+   ],
+   "answer": "0.3456, 0.92224, 0.33696"
+  },
+  {
+   "t": "p",
+   "text": "**Special cases.** For a fair coin p = 1/2, every sequence has probability 1/2ⁿ, so P(k heads) = C(n,k)/2ⁿ. For bit errors with probability p per bit, P(no error in n bits) = (1−p)ⁿ. If X is Binomial(n,p) and Y is Binomial(m,p), independent and with the **same p**, then X+Y is Binomial(n+m, p): it is just n+m trials."
+  },
+  {
+   "t": "h",
+   "text": "Even number of successes"
+  },
+  {
+   "t": "p",
+   "text": "Let q = 1−p. Expanding (q + p)ⁿ adds all the binomial terms. Expanding (q − p)ⁿ gives the same terms, but those with odd k have a minus sign. Add the two: odd terms cancel and even terms double. Here q + p = 1 and q − p = 1 − 2p, so twice P(even) is 1 + (1−2p)ⁿ."
+  },
+  {
+   "t": "formula",
+   "text": "P(even number of successes) = (1 + (1−2p)ⁿ)/2",
+   "where": "n independent trials with the same p. Zero counts as even."
+  },
+  {
+   "t": "example",
+   "title": "Errors that a parity check misses",
+   "problem": "A 4-bit codeword includes a parity bit. Each bit flips independently with probability 0.1. The receiver finds an error only if an odd number of bits flipped. What is the probability that the word has an error that is not found?",
+   "steps": [
+    "Not found means an even number of flips, but not zero flips.",
+    "P(even) = (1 + 0.8⁴)/2 = (1 + 0.4096)/2 = 0.7048.",
+    "P(zero flips) = 0.9⁴ = 0.6561.",
+    "Subtract: 0.7048 − 0.6561 = 0.0487.",
+    "Check: 2 flips: 6 × 0.01 × 0.81 = 0.0486. 4 flips: 0.0001. Sum 0.0487."
+   ],
+   "answer": "0.0487"
+  },
+  {
+   "t": "h",
+   "text": "Poisson: events in time or space"
+  },
+  {
+   "t": "p",
+   "text": "A server gets on average λ = 2 requests per second. How many come in the next second? There is no fixed number of trials here. But cut the second into n tiny slots, so small that two requests in one slot almost never happen."
+  },
+  {
+   "t": "cells",
+   "rows": [
+    {
+     "label": "1 second",
+     "cells": [
+      {
+       "v": ""
+      },
+      {
+       "v": "•",
+       "hl": true
+      },
+      {
+       "v": ""
+      },
+      {
+       "v": ""
+      },
+      {
+       "v": ""
+      },
+      {
+       "v": ""
+      },
+      {
+       "v": "•",
+       "hl": true
+      },
+      {
+       "v": ""
+      },
+      {
+       "v": ""
+      },
+      {
+       "v": ""
+      }
+     ]
+    }
+   ],
+   "caption": "Each tiny slot is one trial: an event (dot) or nothing. With n slots, each has success probability λ/n."
+  },
+  {
+   "t": "p",
+   "text": "Now it is a binomial with p = λ/n and mean λ. Let n grow without limit. P(0) = (1 − λ/n)ⁿ goes to e^(−λ). The other terms go to the **Poisson** formula:"
+  },
+  {
+   "t": "formula",
+   "text": "P(X = k) = e^(−λ) · λᵏ / k!",
+   "where": "k = 0, 1, 2, … λ is the average number in the interval you ask about. Events must occur independently at a constant average rate."
+  },
+  {
+   "t": "formula",
+   "text": "mean = λ     variance = λ     E[X²] = λ + λ²",
+   "where": "Why: the binomial variance np(1−p) becomes λ(1 − 0) = λ. Then E[X²] = variance + mean²."
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox='0 0 510 230' width='510' height='230'><rect x='24' y='114' width='54' height='70' class='nd'/><text x='51' y='105' text-anchor='middle' class='el'>0.135</text><text x='51' y='204' text-anchor='middle' class='el'>0</text><rect x='92' y='44' width='54' height='140' class='hl'/><text x='119' y='35' text-anchor='middle' class='el'>0.271</text><text x='119' y='204' text-anchor='middle' class='el'>1</text><rect x='160' y='44' width='54' height='140' class='hl'/><text x='187' y='35' text-anchor='middle' class='el'>0.271</text><text x='187' y='204' text-anchor='middle' class='el'>2</text><rect x='228' y='90.7' width='54' height='93.3' class='nd'/><text x='255' y='81.7' text-anchor='middle' class='el'>0.180</text><text x='255' y='204' text-anchor='middle' class='el'>3</text><rect x='296' y='137.4' width='54' height='46.6' class='nd'/><text x='323' y='128.4' text-anchor='middle' class='el'>0.090</text><text x='323' y='204' text-anchor='middle' class='el'>4</text><rect x='364' y='165.3' width='54' height='18.7' class='nd'/><text x='391' y='156.3' text-anchor='middle' class='el'>0.036</text><text x='391' y='204' text-anchor='middle' class='el'>5</text><rect x='432' y='177.8' width='54' height='6.2' class='nd'/><text x='459' y='168.8' text-anchor='middle' class='el'>0.012</text><text x='459' y='204' text-anchor='middle' class='el'>6</text><path d='M8 184L502 184' class='ed'/><text x='255' y='223' text-anchor='middle' class='el'>k = number of events</text></svg>",
+   "caption": "Poisson with λ = 2. The bars continue to the right for ever, but get tiny. For a whole number λ, the values λ−1 and λ are equally likely."
+  },
+  {
+   "t": "p",
+   "text": "A quick way to get the bars: each is the one before it times λ/k. So P(1) = P(0)·2/1, P(2) = P(1)·2/2, P(3) = P(2)·2/3."
+  },
+  {
+   "t": "note",
+   "title": "Scale λ first",
+   "text": "λ belongs to an interval. 3 per hour means 1.5 per half hour and 6 per two hours. Change λ to the interval in the question before you use the formula."
+  },
+  {
+   "t": "formula",
+   "text": "P(X ≥ 1) = 1 − e^(−λ)     P(X ≥ 2) = 1 − e^(−λ)(1 + λ)",
+   "where": "Poisson with λ already scaled. Remove the few small cases instead of adding infinitely many."
+  },
+  {
+   "t": "example",
+   "title": "Requests in 20 seconds",
+   "problem": "Requests arrive as a Poisson process at 6 per minute on average. Find the probability of at least 2 requests in a 20-second window.",
+   "steps": [
+    "20 seconds is 1/3 of a minute, so λ = 6/3 = 2.",
+    "P(0) = e⁻² and P(1) = 2e⁻². Together 3e⁻² ≈ 0.406.",
+    "P(X ≥ 2) = 1 − 0.406."
+   ],
+   "answer": "1 − 3e⁻² ≈ 0.594"
+  },
+  {
+   "t": "p",
+   "text": "**Adding.** If two independent streams have averages λ₁ and λ₂, the total is Poisson with average λ₁ + λ₂. For example, streams of 2 and 3 per second make one stream of 5 per second. Differences are not Poisson, since they can be negative."
+  },
+  {
+   "t": "p",
+   "text": "**Approximation.** For large n and small p, a binomial is close to Poisson with λ = np. Take n = 1000 and p = 0.002. The exact P(0) is 0.998¹⁰⁰⁰ ≈ 0.13506. Poisson with λ = 2 gives e⁻² ≈ 0.13534."
+  },
+  {
+   "t": "note",
+   "title": "Common mistakes",
+   "text": "Forgetting C(n,k). Using the hourly λ for a 10-minute question. Taking the Poisson variance as λ² or the standard deviation as λ (it is √λ). Using a binomial when the trials are not independent, as in drawing without replacement."
+  },
+  {
+   "t": "check",
+   "q": "A binomial variable has mean 6 and variance 2.4. Find n and p.",
+   "a": "Divide: np(1−p)/(np) = 1−p = 2.4/6 = 0.4. So p = 0.6 and n = 6/0.6 = 10."
+  },
+  {
+   "t": "check",
+   "q": "A fair coin is tossed 6 times. What is the probability of more heads than tails?",
+   "a": "You need 4, 5 or 6 heads: 15 + 6 + 1 = 22 sequences out of 64. That is 11/32 ≈ 0.344. By symmetry it is also (1 − 20/64)/2."
+  },
+  {
+   "t": "check",
+   "q": "X is Poisson and P(X = 2) = P(X = 3). Find λ and P(X = 0).",
+   "a": "P(3) = P(2)·λ/3, so λ/3 = 1 and λ = 3. P(X = 0) = e⁻³ ≈ 0.0498."
+  },
+  {
+   "t": "check",
+   "q": "A page has on average 0.5 errors, following a Poisson distribution, and different pages are independent. What is the probability that 8 pages have no error at all?",
+   "a": "Independent Poisson counts add, so for 8 pages λ = 8 × 0.5 = 4. P(0) = e⁻⁴ ≈ 0.0183."
+  }
+ ]
+}

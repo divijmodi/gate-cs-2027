@@ -1,0 +1,673 @@
+[
+ {
+  "term": "ISA",
+  "full": "Instruction set architecture",
+  "meaning": "The part of a computer that a program can see: instructions, formats, registers, addressing modes and data types.",
+  "topic": "coa-isa"
+ },
+ {
+  "term": "Organization (microarchitecture)",
+  "meaning": "How a CPU is built inside, for example its pipeline and cache. Two CPUs with the same ISA can have different organizations.",
+  "topic": "coa-isa"
+ },
+ {
+  "term": "Opcode",
+  "full": "Operation code",
+  "meaning": "The bits of an instruction that say which operation to do.",
+  "topic": "coa-isa"
+ },
+ {
+  "term": "Operand",
+  "meaning": "A value that an instruction works on, or the place where the value is.",
+  "topic": "coa-isa"
+ },
+ {
+  "term": "Immediate",
+  "meaning": "A constant written inside the instruction itself.",
+  "topic": "coa-isa"
+ },
+ {
+  "term": "Register",
+  "meaning": "A very small and very fast storage place inside the CPU, with a name such as R1.",
+  "topic": "coa-isa"
+ },
+ {
+  "term": "Word",
+  "meaning": "The natural data size of a machine, often 4 bytes. The question states the size.",
+  "topic": "coa-isa"
+ },
+ {
+  "term": "Byte-addressable",
+  "meaning": "Every byte of memory has its own address, so a 4-byte word covers four addresses.",
+  "topic": "coa-isa"
+ },
+ {
+  "term": "Word alignment",
+  "meaning": "A rule that data or instructions must start at an address that is a multiple of the word size.",
+  "topic": "coa-isa"
+ },
+ {
+  "term": "⌈x⌉",
+  "meaning": "Ceiling: round x up to the next whole number. ⌈5.6⌉ = 6.",
+  "topic": "coa-isa"
+ },
+ {
+  "term": "Accumulator (AC)",
+  "meaning": "A special register that is one input and also the result place in a 1-address machine.",
+  "topic": "coa-isa"
+ },
+ {
+  "term": "Stack",
+  "meaning": "A pile of values where you add and remove only at the top.",
+  "topic": "coa-isa"
+ },
+ {
+  "term": "SP",
+  "full": "Stack pointer",
+  "meaning": "The register that holds the address of the top of the stack.",
+  "topic": "coa-isa"
+ },
+ {
+  "term": "Postfix form",
+  "meaning": "A way to write an expression with the operator after its operands, such as A B +. A stack machine works in this order.",
+  "topic": "coa-isa"
+ },
+ {
+  "term": "Load-store architecture",
+  "meaning": "A machine where only LOAD and STORE touch memory. All arithmetic works on registers.",
+  "topic": "coa-isa"
+ },
+ {
+  "term": "RISC",
+  "full": "Reduced instruction set computer",
+  "meaning": "A CPU style with few, simple, fixed-length instructions and load-store access.",
+  "topic": "coa-isa"
+ },
+ {
+  "term": "CISC",
+  "full": "Complex instruction set computer",
+  "meaning": "A CPU style with many instructions of variable length, some of them complex and with memory operands.",
+  "topic": "coa-isa"
+ },
+ {
+  "term": "Expanding opcode",
+  "meaning": "A design where instructions with fewer operand bits get longer opcodes, so that more instructions fit.",
+  "topic": "coa-isa"
+ },
+ {
+  "term": "PC",
+  "full": "Program counter",
+  "meaning": "The register that holds the address of the next instruction. It grows by the instruction length at each fetch.",
+  "topic": "coa-isa"
+ },
+ {
+  "term": "Return address",
+  "meaning": "The address of the instruction after a CALL, or after the last instruction finished before an interrupt. The program continues there later.",
+  "topic": "coa-isa"
+ },
+ {
+  "term": "Instruction cycle",
+  "meaning": "The repeated steps for each instruction: fetch, decode, get operands, execute, write result, check for an interrupt.",
+  "topic": "coa-isa"
+ },
+ {
+  "term": "Big-endian",
+  "meaning": "Byte order with the most significant byte at the lowest address.",
+  "topic": "coa-isa"
+ },
+ {
+  "term": "Little-endian",
+  "meaning": "Byte order with the least significant byte at the lowest address.",
+  "topic": "coa-isa"
+ },
+ {
+  "term": "Sign extension",
+  "meaning": "Making a signed number longer by copying its sign bit to the left. The value does not change.",
+  "topic": "coa-isa"
+ },
+ {
+  "term": "Zero extension",
+  "meaning": "Making an unsigned number longer by adding 0s at the left. The value does not change.",
+  "topic": "coa-isa"
+ },
+ {
+  "term": "IC",
+  "full": "Instruction count",
+  "meaning": "The number of instructions that a program executes. In other topics IC can also mean integrated circuit.",
+  "topic": "coa-isa"
+ },
+ {
+  "term": "CPI",
+  "full": "Cycles per instruction",
+  "meaning": "The number of clock cycles that one instruction takes, usually an average.",
+  "topic": "coa-isa"
+ },
+ {
+  "term": "Clock period (T)",
+  "meaning": "The length of one clock cycle. It is 1 divided by the clock frequency f.",
+  "topic": "coa-isa"
+ },
+ {
+  "term": "MIPS",
+  "full": "Million instructions per second",
+  "meaning": "How many million instructions finish per second. It cannot compare machines with different ISAs.",
+  "topic": "coa-isa"
+ },
+ {
+  "term": "Amdahl's law",
+  "meaning": "Speedup = 1 / ((1 − p) + p/s), where a part p of the old time becomes s times faster.",
+  "topic": "coa-isa"
+ },
+ {
+  "term": "Speedup",
+  "meaning": "Old time divided by new time.",
+  "topic": "coa-isa"
+ },
+ {
+  "term": "Addressing mode",
+  "meaning": "The rule that tells the CPU how to find an operand.",
+  "topic": "coa-addressing"
+ },
+ {
+  "term": "EA",
+  "full": "Effective address",
+  "meaning": "The final memory address of an operand after all calculation.",
+  "topic": "coa-addressing"
+ },
+ {
+  "term": "M[x]",
+  "meaning": "The contents of the memory location with address x.",
+  "topic": "coa-addressing"
+ },
+ {
+  "term": "(R)",
+  "meaning": "The contents of register R. In an operand it often means: use this value as an address.",
+  "topic": "coa-addressing"
+ },
+ {
+  "term": "Immediate mode",
+  "meaning": "The operand is written in the instruction, so no memory read is needed for it.",
+  "topic": "coa-addressing"
+ },
+ {
+  "term": "Register mode",
+  "meaning": "The operand is in a register, so no memory read is needed for it.",
+  "topic": "coa-addressing"
+ },
+ {
+  "term": "Implied mode",
+  "meaning": "The opcode itself fixes where the operand is, for example the accumulator or the top of the stack.",
+  "topic": "coa-addressing"
+ },
+ {
+  "term": "Direct (absolute) mode",
+  "meaning": "The instruction holds the memory address of the operand. One memory read.",
+  "topic": "coa-addressing"
+ },
+ {
+  "term": "Memory indirect mode",
+  "meaning": "The instruction holds the address of a place that holds the address of the operand. Two memory reads.",
+  "topic": "coa-addressing"
+ },
+ {
+  "term": "Register indirect mode",
+  "meaning": "A register holds the address of the operand. One memory read.",
+  "topic": "coa-addressing"
+ },
+ {
+  "term": "Indexed mode",
+  "meaning": "EA = address in the instruction + index register. Good for arrays.",
+  "topic": "coa-addressing"
+ },
+ {
+  "term": "Base with displacement",
+  "meaning": "EA = base register + small constant in the instruction. Good for fields of a record.",
+  "topic": "coa-addressing"
+ },
+ {
+  "term": "Base with index",
+  "meaning": "EA = base register + index register. Good for array elements.",
+  "topic": "coa-addressing"
+ },
+ {
+  "term": "Pre-indexed and post-indexed",
+  "meaning": "Two ways to join indexing and memory indirect mode. Pre-indexed adds the index before the address is read from memory, post-indexed adds it after.",
+  "topic": "coa-addressing"
+ },
+ {
+  "term": "PC-relative mode",
+  "meaning": "EA = PC + offset, where the PC already points to the next instruction. Used in branches.",
+  "topic": "coa-addressing"
+ },
+ {
+  "term": "Autoincrement",
+  "meaning": "Use the address in the register, then add the element size to the register.",
+  "topic": "coa-addressing"
+ },
+ {
+  "term": "Autodecrement",
+  "meaning": "Subtract the element size from the register, then use it as the address.",
+  "topic": "coa-addressing"
+ },
+ {
+  "term": "Offset (displacement)",
+  "meaning": "A distance that is added to a register or to the PC to get an address.",
+  "topic": "coa-addressing"
+ },
+ {
+  "term": "Position independent code",
+  "meaning": "Code that works at any place in memory without a change, because its jumps store distances and not fixed addresses.",
+  "topic": "coa-addressing"
+ },
+ {
+  "term": "Relocation",
+  "meaning": "Moving a program to another place in memory.",
+  "topic": "coa-addressing"
+ },
+ {
+  "term": "ALU",
+  "full": "Arithmetic and logic unit",
+  "meaning": "The combinational circuit in the CPU that does arithmetic and logic operations.",
+  "topic": "coa-alu"
+ },
+ {
+  "term": "Bit slice",
+  "meaning": "The circuit for one bit position. n equal slices joined by the carry make an n-bit ALU.",
+  "topic": "coa-alu"
+ },
+ {
+  "term": "MUX",
+  "full": "Multiplexer",
+  "meaning": "A switch that sends one of its inputs to the output. Its select lines choose which one.",
+  "topic": "coa-alu"
+ },
+ {
+  "term": "Select lines",
+  "meaning": "Control bits that choose one of several inputs or operations. k lines can choose among 2^k.",
+  "topic": "coa-alu"
+ },
+ {
+  "term": "Full adder",
+  "meaning": "A circuit that adds two bits and a carry in, and gives a sum bit and a carry out.",
+  "topic": "coa-alu"
+ },
+ {
+  "term": "⊕ (XOR)",
+  "full": "Exclusive OR",
+  "meaning": "Exclusive OR: 1 when its two input bits differ.",
+  "topic": "coa-alu"
+ },
+ {
+  "term": "B′",
+  "meaning": "B with every bit inverted. −B = B′ + 1 in 2's complement.",
+  "topic": "coa-alu"
+ },
+ {
+  "term": "MSB",
+  "full": "Most significant bit",
+  "meaning": "The leftmost bit of a number. In 2's complement it shows the sign.",
+  "topic": "coa-alu"
+ },
+ {
+  "term": "Flag",
+  "meaning": "A single bit that describes the last result, for example that it was zero.",
+  "topic": "coa-alu"
+ },
+ {
+  "term": "Zero flag (Z)",
+  "meaning": "1 when all bits of the result are 0.",
+  "topic": "coa-alu"
+ },
+ {
+  "term": "Sign flag (N)",
+  "meaning": "A copy of the most significant bit of the result.",
+  "topic": "coa-alu"
+ },
+ {
+  "term": "Carry flag (C)",
+  "meaning": "The carry out of the most significant bit. It matters for unsigned numbers.",
+  "topic": "coa-alu"
+ },
+ {
+  "term": "Overflow flag (V)",
+  "meaning": "1 when a signed result does not fit. V = carry into the MSB ⊕ carry out of the MSB.",
+  "topic": "coa-alu"
+ },
+ {
+  "term": "Ripple carry adder",
+  "meaning": "An adder where each bit waits for the carry of the bit before it. The delay grows as Θ(n).",
+  "topic": "coa-alu"
+ },
+ {
+  "term": "Carry lookahead adder",
+  "meaning": "An adder that computes the carries directly from generate and propagate signals. It is faster than a ripple carry adder.",
+  "topic": "coa-alu"
+ },
+ {
+  "term": "Generate and propagate (G, P)",
+  "meaning": "Gᵢ = AᵢBᵢ says that bit i makes a carry by itself. Pᵢ = Aᵢ ⊕ Bᵢ says that bit i passes a carry on.",
+  "topic": "coa-alu"
+ },
+ {
+  "term": "Logical shift",
+  "meaning": "A shift that fills the empty places with 0.",
+  "topic": "coa-alu"
+ },
+ {
+  "term": "Arithmetic right shift",
+  "meaning": "A right shift that fills with copies of the sign bit, so it divides a signed number by a power of 2 and rounds down.",
+  "topic": "coa-alu"
+ },
+ {
+  "term": "Rotate",
+  "meaning": "A shift where the bits that fall out come back in at the other end.",
+  "topic": "coa-alu"
+ },
+ {
+  "term": "Barrel shifter",
+  "meaning": "A circuit that shifts by any amount in one pass, with log₂ n levels of MUXes.",
+  "topic": "coa-alu"
+ },
+ {
+  "term": "Carry in (Cin)",
+  "meaning": "The extra bit added at the lowest position of an adder. Setting it to 1 adds 1 to the result.",
+  "topic": "coa-alu"
+ },
+ {
+  "term": "CU",
+  "full": "Control unit",
+  "meaning": "The part of the CPU that turns on the right control signals in the right order.",
+  "topic": "coa-control"
+ },
+ {
+  "term": "Control signal",
+  "meaning": "A wire that is 1 or 0 and switches one action in the CPU, for example \"load MAR from the bus\".",
+  "topic": "coa-control"
+ },
+ {
+  "term": "Micro-operation",
+  "meaning": "One basic transfer or operation inside the CPU, such as MAR ← PC.",
+  "topic": "coa-control"
+ },
+ {
+  "term": "Hardwired control",
+  "meaning": "Control signals are made by logic gates from the opcode, the step and the flags. Fast but hard to change.",
+  "topic": "coa-control"
+ },
+ {
+  "term": "Microprogrammed control",
+  "meaning": "Control signals are stored as words in a small memory and read step by step. Slower but easy to change.",
+  "topic": "coa-control"
+ },
+ {
+  "term": "Microinstruction (control word)",
+  "meaning": "One word of the control memory. It holds the control signals for one step and how to find the next word.",
+  "topic": "coa-control"
+ },
+ {
+  "term": "Microprogram (microcode)",
+  "meaning": "The sequence of microinstructions that runs one machine instruction, or all of them together.",
+  "topic": "coa-control"
+ },
+ {
+  "term": "Control memory (control store)",
+  "meaning": "The small fast memory in the CPU that holds the microinstructions.",
+  "topic": "coa-control"
+ },
+ {
+  "term": "CAR",
+  "full": "Control address register",
+  "meaning": "The register with the address of the next microinstruction. Also called micro-PC.",
+  "topic": "coa-control"
+ },
+ {
+  "term": "CDR",
+  "full": "Control data register",
+  "meaning": "The register that holds the microinstruction just read.",
+  "topic": "coa-control"
+ },
+ {
+  "term": "Mapping",
+  "meaning": "Turning the opcode into the start address of its microprogram.",
+  "topic": "coa-control"
+ },
+ {
+  "term": "Horizontal microinstruction",
+  "meaning": "A control word with one bit per control signal. Long, no decoder, most parallel work.",
+  "topic": "coa-control"
+ },
+ {
+  "term": "Vertical microinstruction",
+  "meaning": "A control word where groups of signals are encoded as numbers. Short, but it needs decoders.",
+  "topic": "coa-control"
+ },
+ {
+  "term": "Mutually exclusive signals",
+  "meaning": "Signals that are never on in the same step, so they can share one encoded field.",
+  "topic": "coa-control"
+ },
+ {
+  "term": "Nanoprogramming",
+  "meaning": "A two-level control memory. Short words point to wide control words that are stored only once in a nano memory.",
+  "topic": "coa-control"
+ },
+ {
+  "term": "Microprogram sequencer",
+  "meaning": "The part that finds the address of the next microinstruction.",
+  "topic": "coa-control"
+ },
+ {
+  "term": "Writable control store",
+  "meaning": "A control memory that can be written, so the microcode can be changed later.",
+  "topic": "coa-control"
+ },
+ {
+  "term": "Firmware",
+  "meaning": "Program code stored in a hardware device, for example microcode in the control memory.",
+  "topic": "coa-control"
+ },
+ {
+  "term": "Step counter",
+  "meaning": "A counter that remembers in which step of an instruction the control unit is.",
+  "topic": "coa-control"
+ },
+ {
+  "term": "PCout, MARin (signal names)",
+  "meaning": "Names of control signals. A name ending in out puts a register on the bus. A name ending in in loads a register, usually from the bus.",
+  "topic": "coa-control"
+ },
+ {
+  "term": "Condition select field",
+  "meaning": "The bits of a microinstruction that choose which status bit is tested to find the next microinstruction.",
+  "topic": "coa-control"
+ },
+ {
+  "term": "Next address field",
+  "meaning": "The bits of a microinstruction that hold the address of a possible next microinstruction.",
+  "topic": "coa-control"
+ },
+ {
+  "term": "Data-path",
+  "meaning": "The registers, the ALU and the wires that carry data between them.",
+  "topic": "coa-datapath"
+ },
+ {
+  "term": "Bus",
+  "meaning": "A shared set of wires. Only one part may put a value on it at a time.",
+  "topic": "coa-datapath"
+ },
+ {
+  "term": "IR",
+  "full": "Instruction register",
+  "meaning": "The register that holds the instruction being run now.",
+  "topic": "coa-datapath"
+ },
+ {
+  "term": "MAR",
+  "full": "Memory address register",
+  "meaning": "The register that holds the address sent to memory.",
+  "topic": "coa-datapath"
+ },
+ {
+  "term": "MDR (MBR)",
+  "full": "Memory data register (memory buffer register)",
+  "meaning": "The register that holds the data going to or coming from memory.",
+  "topic": "coa-datapath"
+ },
+ {
+  "term": "Y and Z registers",
+  "meaning": "Temporary registers next to the ALU on a single bus: Y keeps the first input and Z keeps the result.",
+  "topic": "coa-datapath"
+ },
+ {
+  "term": "Register transfer (←)",
+  "meaning": "Copying a value from one place to another. R0 ← R1 means R0 gets the value of R1.",
+  "topic": "coa-datapath"
+ },
+ {
+  "term": "Single-cycle CPU",
+  "meaning": "A CPU where every instruction takes one long clock cycle, set by the slowest instruction.",
+  "topic": "coa-datapath"
+ },
+ {
+  "term": "Multi-cycle CPU",
+  "meaning": "A CPU where each instruction takes several short clock cycles, one for each step.",
+  "topic": "coa-datapath"
+ },
+ {
+  "term": "Memory interfacing",
+  "meaning": "Joining memory chips and devices to the CPU so that each address reaches the right place.",
+  "topic": "coa-memory-interface"
+ },
+ {
+  "term": "W × b chip",
+  "meaning": "A memory chip with W locations of b bits each.",
+  "topic": "coa-memory-interface"
+ },
+ {
+  "term": "Address lines",
+  "meaning": "The wires that carry the address. n lines can name 2^n locations.",
+  "topic": "coa-memory-interface"
+ },
+ {
+  "term": "Data lines",
+  "meaning": "The wires that carry the data to and from memory.",
+  "topic": "coa-memory-interface"
+ },
+ {
+  "term": "CS",
+  "full": "Chip select",
+  "meaning": "The pin that switches a chip on. A chip that is not selected leaves the data wires alone.",
+  "topic": "coa-memory-interface"
+ },
+ {
+  "term": "Tri-state output",
+  "meaning": "An output that can be 0, 1 or disconnected (high impedance), so many chips can share one wire.",
+  "topic": "coa-memory-interface"
+ },
+ {
+  "term": "Decoder",
+  "meaning": "A circuit that takes n bits and turns on exactly one of 2^n outputs.",
+  "topic": "coa-memory-interface"
+ },
+ {
+  "term": "Enable input",
+  "meaning": "An input that switches a whole circuit on or off. When a decoder is not enabled, all its outputs are off.",
+  "topic": "coa-memory-interface"
+ },
+ {
+  "term": "Full decoding",
+  "meaning": "Every address bit is used, so each location has exactly one address.",
+  "topic": "coa-memory-interface"
+ },
+ {
+  "term": "Partial decoding",
+  "meaning": "Some address bits are not connected, so one location answers at several addresses.",
+  "topic": "coa-memory-interface"
+ },
+ {
+  "term": "Alias",
+  "meaning": "An extra address that reaches the same location because of partial decoding.",
+  "topic": "coa-memory-interface"
+ },
+ {
+  "term": "Memory map",
+  "meaning": "A list or picture that shows which address range belongs to which chip or device.",
+  "topic": "coa-memory-interface"
+ },
+ {
+  "term": "ROM",
+  "full": "Read-only memory",
+  "meaning": "Memory that is normally only read. It keeps its contents without power and holds the start-up program.",
+  "topic": "coa-memory-interface"
+ },
+ {
+  "term": "RAM",
+  "full": "Random access memory",
+  "meaning": "Memory that can be read and written, used for running programs and data.",
+  "topic": "coa-memory-interface"
+ },
+ {
+  "term": "SRAM",
+  "full": "Static random access memory",
+  "meaning": "Fast, costly memory that keeps a bit in a flip-flop and needs no refresh. Used for cache.",
+  "topic": "coa-memory-interface"
+ },
+ {
+  "term": "DRAM",
+  "full": "Dynamic random access memory",
+  "meaning": "Dense, cheap memory that keeps a bit as charge on a capacitor and needs refresh. Used for main memory.",
+  "topic": "coa-memory-interface"
+ },
+ {
+  "term": "Refresh",
+  "meaning": "Reading and writing back every DRAM row again and again, because the charge leaks away.",
+  "topic": "coa-memory-interface"
+ },
+ {
+  "term": "RAS and CAS",
+  "full": "Row address strobe and column address strobe",
+  "meaning": "The two signals that tell a DRAM chip that the row address or the column address is on its pins.",
+  "topic": "coa-memory-interface"
+ },
+ {
+  "term": "Low-order interleaving",
+  "meaning": "Low address bits choose the bank, so neighbouring words are in different banks that can work at the same time.",
+  "topic": "coa-memory-interface"
+ },
+ {
+  "term": "Bank",
+  "meaning": "A part of memory that can work independently of the other parts.",
+  "topic": "coa-memory-interface"
+ },
+ {
+  "term": "Access time",
+  "meaning": "The wait from a memory request until the data is there.",
+  "topic": "coa-memory-interface"
+ },
+ {
+  "term": "Cycle time (memory)",
+  "meaning": "The shortest time between the starts of two accesses to the same memory.",
+  "topic": "coa-memory-interface"
+ },
+ {
+  "term": "Bandwidth",
+  "meaning": "The number of bytes or bits moved per second.",
+  "topic": "coa-memory-interface"
+ },
+ {
+  "term": "Memory-mapped I/O",
+  "meaning": "Device registers have normal memory addresses, so LOAD and STORE reach them.",
+  "topic": "coa-memory-interface"
+ },
+ {
+  "term": "Isolated I/O",
+  "meaning": "Devices have their own address space and need special IN and OUT instructions.",
+  "topic": "coa-memory-interface"
+ },
+ {
+  "term": "Precharge",
+  "meaning": "Getting the bit lines of a DRAM ready again after an access. It makes the cycle time longer than the access time.",
+  "topic": "coa-memory-interface"
+ }
+]

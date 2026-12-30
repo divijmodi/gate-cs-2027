@@ -1,0 +1,400 @@
+{
+ "id": "ga-reading",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "Why easy passages cost marks"
+  },
+  {
+   "t": "p",
+   "text": "A GATE passage is short, usually one paragraph, and the words are simple. Yet it is easy to lose the marks, even with good English, because the wrong options sound **sensible**. They say things that are true in real life, or that the writer might agree with. But the question asks something narrower: what does **this passage** support?"
+  },
+  {
+   "t": "p",
+   "text": "So change your role. Do not read as a person with opinions. Read as a judge who has only one document as evidence. If the document does not prove it, you reject it, even if you believe it."
+  },
+  {
+   "t": "h",
+   "text": "What kind of question is it?"
+  },
+  {
+   "t": "table",
+   "head": [
+    "The question says",
+    "It wants",
+    "Your test"
+   ],
+   "rows": [
+    [
+     "\"According to the passage\"",
+     "a fact that is written there",
+     "Can I put my finger on the line?"
+    ],
+    [
+     "\"Can be inferred\", \"follows with certainty\"",
+     "something not written but **forced** by the text",
+     "If it were false, would the text break?"
+    ],
+    [
+     "\"Main idea\", \"best summary\", \"title\"",
+     "the point of the whole paragraph",
+     "Does it cover all parts and add nothing?"
+    ],
+    [
+     "\"Tone\", \"attitude\"",
+     "how the writer feels",
+     "Which words show praise, doubt or worry?"
+    ],
+    [
+     "\"Which statements are true?\" (P, Q)",
+     "judge each one alone",
+     "Find a line for each"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "To **infer** means to reach a conclusion that is not directly stated. In daily talk an inference may be a good guess. In GATE it must be certain from the passage."
+  },
+  {
+   "t": "h",
+   "text": "Find the skeleton of the paragraph"
+  },
+  {
+   "t": "p",
+   "text": "Most sentences do one of four jobs: they make a **claim** (the point), give a **reason**, give an **example**, or make a **turn** (\"but\", \"however\"). Mark the claim and the turn. After a \"however\", the writer usually says what he really wants to say."
+  },
+  {
+   "t": "p",
+   "text": "Here is a passage written for practice. We will use it for the first two examples."
+  },
+  {
+   "t": "note",
+   "title": "Passage 1",
+   "text": "Many towns plant fast-growing trees because they give shade within a few years. Such trees, however, often have shallow roots, and some of them fall in strong storms. Slow-growing local trees take longer to give shade, but they usually stand firm. A town that plans only for the next five years may therefore pay more in the next thirty."
+  },
+  {
+   "t": "graph",
+   "caption": "The skeleton of Passage 1. The highlighted box is the point; the other sentences support it.",
+   "nodes": [
+    {
+     "id": "a",
+     "label": "fast trees:\nshade soon",
+     "x": 0,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "t",
+     "label": "however",
+     "x": 1.4,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "b",
+     "label": "some fall\nin storms",
+     "x": 2.8,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "c",
+     "label": "slow local trees:\nlate shade, firm",
+     "x": 0,
+     "y": 1.2,
+     "shape": "box"
+    },
+    {
+     "id": "d",
+     "label": "short planning\nmay cost more later",
+     "x": 2.8,
+     "y": 1.2,
+     "shape": "box",
+     "hl": true
+    }
+   ],
+   "edges": [
+    {
+     "from": "a",
+     "to": "t"
+    },
+    {
+     "from": "t",
+     "to": "b"
+    },
+    {
+     "from": "b",
+     "to": "d"
+    },
+    {
+     "from": "c",
+     "to": "d"
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Notice the small words: \"**some** of them\", \"**often**\", \"**usually**\", \"**may**\". They limit the claim. The examiner makes wrong options by removing or changing exactly these words."
+  },
+  {
+   "t": "h",
+   "text": "How strong is each word?"
+  },
+  {
+   "t": "p",
+   "text": "Think of a ladder. A passage that stands on a low step cannot support an option on a higher step. The other direction is usually safe. If \"all\" the trees in a group fell, and the group is not empty, then \"some\" fell."
+  },
+  {
+   "t": "cells",
+   "caption": "A rough ladder of strength. The passage must be at least as strong as the option.",
+   "rows": [
+    {
+     "label": "how many",
+     "cells": [
+      {
+       "v": "some"
+      },
+      {
+       "v": "many"
+      },
+      {
+       "v": "most"
+      },
+      {
+       "v": "all",
+       "hl": true
+      }
+     ]
+    },
+    {
+     "label": "how often",
+     "cells": [
+      {
+       "v": "sometimes"
+      },
+      {
+       "v": "often"
+      },
+      {
+       "v": "usually"
+      },
+      {
+       "v": "always",
+       "hl": true
+      }
+     ]
+    },
+    {
+     "label": "how sure",
+     "cells": [
+      {
+       "v": "may, can"
+      },
+      {
+       "v": "is likely to"
+      },
+      {
+       "v": "almost surely"
+      },
+      {
+       "v": "certainly will",
+       "hl": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Words such as always, never, all, none and only are called **extreme words**. An option with one of them needs a passage that is just as extreme. Do not reject it blindly, though. If the passage itself says \"no visitor may enter\", then an option with \"no visitor\" can be right."
+  },
+  {
+   "t": "example",
+   "title": "Judge two statements",
+   "problem": "Use Passage 1. P: All fast-growing trees fall in strong storms. Q: Slow-growing local trees need more time to give shade. Which is supported?",
+   "steps": [
+    "For P, find the line: \"**some** of them fall in strong storms\". P says \"all\". That is a higher step on the ladder, so P is not supported.",
+    "For Q, find the line: \"Slow-growing local trees take longer to give shade\". Q says the same in other words. Supported."
+   ],
+   "answer": "Only Q"
+  },
+  {
+   "t": "example",
+   "title": "Main idea",
+   "problem": "Use Passage 1. Best summary? (A) Storms are dangerous for towns. (B) Choosing trees only for quick shade can be costly in the long run. (C) Towns should never plant fast-growing trees. (D) Local trees have deep roots.",
+   "steps": [
+    "A is too wide. The passage is about choosing trees, not about all the dangers of storms.",
+    "C is too strong. The passage warns; it does not say \"never\".",
+    "D is one detail, and it is not even stated. We read that these trees \"stand firm\", not how deep their roots are.",
+    "B covers the quick shade, the falling trees and the later cost, and it keeps the careful word \"can\"."
+   ],
+   "answer": "(B)"
+  },
+  {
+   "t": "h",
+   "text": "Five ways an option goes wrong"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Wrong option type",
+    "How it is made",
+    "How to catch it"
+   ],
+   "rows": [
+    [
+     "Too strong",
+     "some → all, may → will",
+     "compare the strength words"
+    ],
+    [
+     "Outside knowledge",
+     "true in life, absent in text",
+     "ask \"which line?\""
+    ],
+    [
+     "False cause",
+     "two events together are made cause and effect",
+     "look for because, due to, led to"
+    ],
+    [
+     "Reversed",
+     "the relation is turned round",
+     "read who does what to whom"
+    ],
+    [
+     "Too narrow or too wide",
+     "one detail, or a new topic",
+     "only for main idea questions"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "**False cause** deserves care. Suppose a passage says \"Sales of umbrellas and the number of flu cases both rose in July.\" It does not say that umbrellas cause flu, or that flu makes people buy umbrellas. A third thing, the rainy season, may lie behind both. Unless the text states a cause, you may not add one."
+  },
+  {
+   "t": "p",
+   "text": "Also keep **belief and fact** apart. \"The company believes the plan will work\" proves only what the company believes. \"The city decided to build a bridge\" does not prove that the bridge was built or that traffic became better."
+  },
+  {
+   "t": "h",
+   "text": "The denial test for inference"
+  },
+  {
+   "t": "p",
+   "text": "To check whether an option is forced, assume the **opposite** of it. Then read the passage again. If the passage now contradicts itself or makes no sense, the option was forced. If the passage still reads well, the option was only possible."
+  },
+  {
+   "t": "graph",
+   "caption": "Testing one option in an inference question.",
+   "nodes": [
+    {
+     "id": "a",
+     "label": "Assume the\noption is false",
+     "x": 0,
+     "y": 0.6,
+     "shape": "box"
+    },
+    {
+     "id": "q",
+     "label": "Does the passage\nstill make sense?",
+     "x": 1.8,
+     "y": 0.6,
+     "shape": "box"
+    },
+    {
+     "id": "r",
+     "label": "not forced:\nreject it",
+     "x": 3.9,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "k",
+     "label": "it follows:\nkeep it",
+     "x": 3.9,
+     "y": 1.2,
+     "shape": "box",
+     "hl": true
+    }
+   ],
+   "edges": [
+    {
+     "from": "a",
+     "to": "q"
+    },
+    {
+     "from": "q",
+     "to": "r",
+     "label": "yes"
+    },
+    {
+     "from": "q",
+     "to": "k",
+     "label": "no"
+    }
+   ]
+  },
+  {
+   "t": "example",
+   "title": "GATE-level inference",
+   "problem": "\"A library noticed that few people borrowed its science books. Its staff felt that readers could not find these books easily, so the library moved them near the entrance.\" What follows with certainty? (A) More people now borrow science books. (B) The staff thought that the place of a book affects how easily readers find it. (C) Science books are less popular than novels. (D) The place of the books was the only cause of low borrowing.",
+   "steps": [
+    "Deny A: suppose borrowing did not rise. The passage still makes sense, because it tells us only about the move, not the result. Reject A.",
+    "Deny C: suppose novels are borrowed even less. The passage does not mention novels, so nothing breaks. Reject C.",
+    "Deny D: suppose there were other causes too. Nothing breaks. The word \"only\" was added by the option. Reject D.",
+    "Deny B: suppose the staff thought that place has no effect on finding books. Then moving the books because they were hard to find makes no sense. The passage breaks. So B is forced."
+   ],
+   "answer": "(B)"
+  },
+  {
+   "t": "p",
+   "text": "See how B is phrased. It speaks about what the staff **thought**, and not about what is true. Correct inferences are often modest like this. They look almost too obvious, and that is a good sign."
+  },
+  {
+   "t": "h",
+   "text": "Your method for the exam"
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "Read the question and the options first, so that you know what to look for.",
+    "Read the passage once, slowly. Mark the claim, the turn, and strength words.",
+    "For each option, find its line. No line means reject, unless the option is forced by the denial test.",
+    "If two options remain, compare them word by word. The more careful one is usually safer. Confirm it with the text."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "If a long passage comes with several questions, read the passage first. Going back and forth for each question would waste time."
+  },
+  {
+   "t": "note",
+   "title": "Common traps",
+   "text": "Choosing what you know from life. Changing \"**one of** the reasons\" into \"**the only** reason\". Reading a **plan** as a **result**."
+  },
+  {
+   "t": "check",
+   "q": "Text: \"Regular walking can reduce stress.\" Option: \"Regular walking will remove stress.\" Supported?",
+   "a": "No. There are two changes: \"can\" became \"will\", and \"reduce\" became \"remove\". Both make the claim stronger than the text."
+  },
+  {
+   "t": "check",
+   "q": "Text: \"The new bus route is used mostly by students.\" Option: \"Some users of the route may not be students.\" Is it consistent with the text?",
+   "a": "Yes. \"Mostly\" means more than half but it does not claim everyone, so there may be other users."
+  },
+  {
+   "t": "check",
+   "q": "Text: \"After the park opened, house prices in the area rose.\" Option: \"The park caused house prices to rise.\" Does it follow?",
+   "a": "No. The text gives only the order in time. \"After\" does not mean \"because of\"."
+  },
+  {
+   "t": "check",
+   "q": "Text: \"To cut waste, the canteen now charges for extra plates.\" Which must be true: waste has fallen, or the canteen thinks a charge can influence how many plates people take?",
+   "a": "The second. Deny it: if the canteen saw no such influence, charging \"to cut waste\" would make no sense. The text gives no result, so we cannot say that waste has fallen."
+  }
+ ]
+}

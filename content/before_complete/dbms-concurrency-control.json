@@ -1,0 +1,603 @@
+{
+ "id": "dbms-concurrency-control",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "The problem: keep mixed work correct, live"
+  },
+  {
+   "t": "p",
+   "text": "In the last chapter you tested a finished schedule. A real system cannot do that. Operations arrive one by one, and it must decide **now**: allow, make it wait, or roll back. A **concurrency control protocol** is a set of rules for this. If all transactions follow the rules, the schedule is serialisable."
+  },
+  {
+   "t": "h",
+   "text": "Locks"
+  },
+  {
+   "t": "p",
+   "text": "Before a transaction uses an item, it asks for a **lock**. A **shared lock (S)** allows reading. An **exclusive lock (X)** allows reading and writing. Many can read together, but a writer must be alone:"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Held by another ↓  /  asked →",
+    "S",
+    "X"
+   ],
+   "rows": [
+    [
+     "S",
+     "yes",
+     "wait"
+    ],
+    [
+     "X",
+     "wait",
+     "wait"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Are locks alone enough? No. A and B are 100 each. T1 moves 50 from A to B. T2 adds up A + B."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Step",
+    "T1",
+    "T2"
+   ],
+   "rows": [
+    [
+     "1",
+     "lock A, A = 50, **unlock A**",
+     ""
+    ],
+    [
+     "2",
+     "",
+     "lock A, read 50, unlock A"
+    ],
+    [
+     "3",
+     "",
+     "lock B, read 100, unlock B"
+    ],
+    [
+     "4",
+     "lock B, B = 150, unlock B",
+     ""
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "T2 gets 150, but the true total is 200. Every access was locked, and still the schedule W1(A) R2(A) R2(B) W1(B) has the cycle T1 → T2 → T1. The mistake: T1 released A **too early**, while it still needed another lock."
+  },
+  {
+   "t": "h",
+   "text": "Two-phase locking (2PL)"
+  },
+  {
+   "t": "p",
+   "text": "The rule is short: **after a transaction has released its first lock, it may not take any new lock.** So each transaction has two phases. In the **growing phase** it only takes locks. In the **shrinking phase** it only releases them. The moment when it has its last lock is the **lock point**."
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox=\"0 0 580 230\" width=\"580\" height=\"230\"><path d=\"M60 20V180H550\" class=\"ed\"/><path d=\"M60 180H100V140H160V100H220V60H330V100H390V140H450V180\" class=\"ed eh\"/><path d=\"M220 60V180\" class=\"ed da\"/><path d=\"M330 60V180\" class=\"ed da\"/><text x=\"70\" y=\"28\">locks held</text><text x=\"140\" y=\"204\" text-anchor=\"middle\" class=\"el\">growing</text><text x=\"275\" y=\"40\" text-anchor=\"middle\" class=\"el\">lock point at the last lock</text><text x=\"275\" y=\"204\" text-anchor=\"middle\" class=\"el\">holds all</text><text x=\"390\" y=\"204\" text-anchor=\"middle\" class=\"el\">shrinking</text><text x=\"520\" y=\"204\" text-anchor=\"middle\" class=\"el\">time</text></svg>",
+   "caption": "The number of locks of one transaction under 2PL. It goes up, then down, and never up again. The left dashed line is the lock point."
+  },
+  {
+   "t": "p",
+   "text": "**Why it works.** Suppose there is an edge T1 → T2, because T1 used item Q first. Then T1 released Q before T2 got it. So the lock point of T1 is **before** the lock point of T2. If there were a cycle T1 → T2 → … → T1, the lock point of T1 would be before itself. Impossible. So every 2PL schedule is **conflict serialisable**, and the order of the lock points is an equivalent serial order."
+  },
+  {
+   "t": "p",
+   "text": "**Lock conversion:** a transaction may upgrade S to X in the growing phase, and downgrade X to S in the shrinking phase."
+  },
+  {
+   "t": "p",
+   "text": "2PL is enough, but it is **not necessary**. Some conflict serialisable schedules cannot happen under 2PL."
+  },
+  {
+   "t": "p",
+   "text": "To test a given schedule, assume that a transaction may take a lock early, before it uses the item:"
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "If the schedule is not conflict serialisable, 2PL cannot give it. Stop.",
+    "Find each place where a transaction must release a lock because another one needs the item.",
+    "At that moment it must already hold **all** locks it needs later. So it must take these locks early.",
+    "Check that an early lock does not **clash**: from the early lock until its use, no other transaction may use that item in a conflicting way. If there is a clash, the schedule is not possible under 2PL."
+   ]
+  },
+  {
+   "t": "example",
+   "title": "Is the schedule possible under 2PL?",
+   "problem": "(a) R1(X) W2(X) W1(Y).   (b) R1(X) W2(X) W3(Y) W1(Y).",
+   "steps": [
+    "(a) Conflicts: only T1 → T2 on X. Conflict serialisable.",
+    "T1 must release X before W2(X). After that it may take no new lock. So it must already have the lock on Y. Nobody else needs Y, so it can take it early. **Possible.**",
+    "(b) Conflicts: T1 → T2 on X, T3 → T1 on Y. No cycle. The serial order is T3, T1, T2.",
+    "Again T1 must have the lock on Y before it releases X, so before W2(X). It keeps it until W1(Y).",
+    "But W3(Y) comes in between, and T3 needs an X lock on Y at that time. **Not possible.**"
+   ],
+   "answer": "(a) possible, (b) conflict serialisable, but not possible under 2PL"
+  },
+  {
+   "t": "h",
+   "text": "Variants of 2PL"
+  },
+  {
+   "t": "p",
+   "text": "Basic 2PL releases locks before commit. Then another transaction can read uncommitted data. So cascading rollbacks can happen. The stricter variants hold locks longer:"
+  },
+  {
+   "t": "gantt",
+   "unit": "steps, commit at 8",
+   "bars": [
+    {
+     "row": "Basic, A",
+     "label": "S(A)",
+     "from": 0,
+     "to": 5
+    },
+    {
+     "row": "Basic, B",
+     "label": "X(B)",
+     "from": 2,
+     "to": 6
+    },
+    {
+     "row": "Strict, A",
+     "label": "S(A)",
+     "from": 0,
+     "to": 5
+    },
+    {
+     "row": "Strict, B",
+     "label": "X(B)",
+     "from": 2,
+     "to": 8,
+     "hl": true
+    },
+    {
+     "row": "Rigorous, A",
+     "label": "S(A)",
+     "from": 0,
+     "to": 8,
+     "hl": true
+    },
+    {
+     "row": "Rigorous, B",
+     "label": "X(B)",
+     "from": 2,
+     "to": 8,
+     "hl": true
+    }
+   ],
+   "caption": "How long one transaction holds its locks. Strict 2PL holds the X locks until commit. Rigorous 2PL holds all locks until commit."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Variant",
+    "Rule",
+    "Deadlock?",
+    "Cascading rollback?"
+   ],
+   "rows": [
+    [
+     "Basic",
+     "Two phases",
+     "Possible",
+     "Possible"
+    ],
+    [
+     "Strict",
+     "And X locks until commit or abort",
+     "Possible",
+     "No"
+    ],
+    [
+     "Rigorous",
+     "And **all** locks until commit or abort",
+     "Possible",
+     "No"
+    ],
+    [
+     "Conservative (static)",
+     "Take all locks before the start",
+     "**No**",
+     "Possible"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Strict 2PL gives strict schedules, because nobody can read or write an item before its writer has ended. In rigorous 2PL the equivalent serial order is the **commit order**. Conservative 2PL has no deadlock because a transaction that holds locks never waits for another lock."
+  },
+  {
+   "t": "h",
+   "text": "Deadlock"
+  },
+  {
+   "t": "p",
+   "text": "T1 has a lock on A and wants B. T2 has a lock on B and wants A. Both wait for ever. This is a **deadlock**. In a **wait-for graph**, an edge Ti → Tj means “Ti waits for a lock that Tj holds”. There is a deadlock exactly when this graph has a **cycle**."
+  },
+  {
+   "t": "graph",
+   "gapX": 210,
+   "nodes": [
+    {
+     "id": "1",
+     "label": "T1\nholds A",
+     "x": 0,
+     "y": 0
+    },
+    {
+     "id": "2",
+     "label": "T2\nholds B",
+     "x": 1,
+     "y": 0
+    }
+   ],
+   "edges": [
+    {
+     "from": "1",
+     "to": "2",
+     "label": "waits for B",
+     "curve": -0.5
+    },
+    {
+     "from": "2",
+     "to": "1",
+     "label": "waits for A",
+     "curve": -0.5
+    }
+   ],
+   "caption": "A wait-for graph with a cycle. To break it, one transaction is chosen as the victim and rolled back."
+  },
+  {
+   "t": "p",
+   "text": "Other systems **prevent** deadlock. Each transaction gets a timestamp when it starts. A smaller timestamp means **older**. When Ti asks for a lock that Tj holds:"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Scheme",
+    "Ti is older",
+    "Ti is younger"
+   ],
+   "rows": [
+    [
+     "**Wait-die**",
+     "Ti waits",
+     "Ti dies (is rolled back)"
+    ],
+    [
+     "**Wound-wait**",
+     "Tj is rolled back (wounded)",
+     "Ti waits"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "How to remember: the first word is what the **older** one does when it asks, and the second word is what the **younger** one does. In both schemes only the younger one is ever rolled back. Why is there no deadlock? In wait-die only older ones wait for younger ones. In wound-wait only younger ones wait for older ones. All waiting goes in one direction, so no cycle can form."
+  },
+  {
+   "t": "p",
+   "text": "A rolled back transaction starts again with its **old** timestamp. So with time it becomes the oldest and cannot be rolled back any more: no starvation."
+  },
+  {
+   "t": "example",
+   "title": "Wait-die and wound-wait",
+   "problem": "TS(T1) = 5, TS(T2) = 10. (a) T2 holds A, and T1 asks for A. (b) T1 holds B, and T2 asks for B.",
+   "steps": [
+    "T1 has the smaller timestamp, so T1 is older.",
+    "(a) The older one asks. Wait-die: T1 **waits**. Wound-wait: T1 **wounds** T2, so T2 is rolled back.",
+    "(b) The younger one asks. Wait-die: T2 **dies**, so T2 is rolled back. Wound-wait: T2 **waits**."
+   ],
+   "answer": "(a) T1 waits / T2 rolled back. (b) T2 rolled back / T2 waits"
+  },
+  {
+   "t": "h",
+   "text": "Timestamp ordering"
+  },
+  {
+   "t": "p",
+   "text": "This protocol uses no locks. It fixes the serial order at the start: the order of the timestamps. Then it checks that every operation fits this order. For each item Q it stores **R-TS(Q)**, the largest timestamp of a transaction that read Q, and **W-TS(Q)**, the same for writes."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Ti wants to",
+    "Roll back Ti if",
+    "Otherwise"
+   ],
+   "rows": [
+    [
+     "Read Q",
+     "TS(Ti) < W-TS(Q)",
+     "read, R-TS(Q) = max(R-TS(Q), TS(Ti))"
+    ],
+    [
+     "Write Q",
+     "TS(Ti) < R-TS(Q), or TS(Ti) < W-TS(Q)",
+     "write, W-TS(Q) = TS(Ti)"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The reason is always “too late”. For a read: a younger transaction has already overwritten the value that Ti should see. For a write: a younger one has already read Q without seeing the write of Ti, or has already written a newer value."
+  },
+  {
+   "t": "p",
+   "text": "Results: always conflict serialisable, and **no deadlock**, because nobody waits. But a long transaction may be rolled back again and again (**starvation**). And the schedule may be not recoverable: with T1 older than T2, W1(X) R2(X) C2 C1 passes the test. After a rollback, a transaction gets a **new** timestamp here. With the old one it would be too late again."
+  },
+  {
+   "t": "h",
+   "text": "Thomas write rule"
+  },
+  {
+   "t": "p",
+   "text": "Look at the last case again: Ti writes Q, but a younger one has already written Q, and no younger one has read it. The write of Ti would be overwritten at once in the serial order. So nobody would ever see it. The **Thomas write rule** says: just **skip** this write, and go on."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "If TS(Ti) < R-TS(Q): roll back, as before.",
+    "Else if TS(Ti) < W-TS(Q): skip the write.",
+    "Else: write."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "With this rule you get some schedules that are **view serialisable but not conflict serialisable**. An example is R1(X) W2(X) W1(X) W3(X) with T1 the oldest and T3 the youngest. W1(X) is skipped, and the result is that of T1, T2, T3."
+  },
+  {
+   "t": "example",
+   "title": "Trace of timestamp ordering",
+   "problem": "TS(T1) = 10, TS(T2) = 20, TS(T3) = 30. All R-TS and W-TS are 0. Schedule: R1(A) W2(A) R3(A) W1(B) W3(B) W2(B).",
+   "steps": [
+    "R1(A): 10 ≥ W-TS(A) = 0. Fine. R-TS(A) = 10.",
+    "W2(A): 20 ≥ R-TS(A) = 10 and 20 ≥ 0. Fine. W-TS(A) = 20.",
+    "R3(A): 30 ≥ W-TS(A) = 20. Fine. R-TS(A) = 30.",
+    "W1(B): both values are 0. Fine. W-TS(B) = 10.",
+    "W3(B): 30 ≥ 10. Fine. W-TS(B) = 30.",
+    "W2(B): R-TS(B) = 0, fine. But 20 < W-TS(B) = 30. Too late. Basic rule: roll back T2. Thomas rule: nobody has read B, so skip the write."
+   ],
+   "answer": "Basic: T2 is rolled back at W2(B). Thomas: the write is skipped, and T2 goes on"
+  },
+  {
+   "t": "note",
+   "title": "Fast check",
+   "text": "For each conflicting pair, the one with the **smaller** timestamp must come first. One pair in the wrong order means a rollback. If the pair is write-write, and no younger transaction has read the item, the Thomas rule skips the write instead."
+  },
+  {
+   "t": "h",
+   "text": "Tree protocol"
+  },
+  {
+   "t": "p",
+   "text": "Here the items are arranged in a tree, and there are only X locks. The first lock may be on any node. After that, you may lock a node only if you hold a lock on its **parent**. You may unlock at any time, but never lock the same node again."
+  },
+  {
+   "t": "p",
+   "text": "It is conflict serialisable and has **no deadlock**, because all go down the tree in the same direction. It is not two-phase: you may unlock one node and lock another later. But it is not always recoverable, and you may have to lock nodes that you do not need."
+  },
+  {
+   "t": "h",
+   "text": "Locks of different sizes"
+  },
+  {
+   "t": "p",
+   "text": "If you read a whole table, one lock on the table is better than a million row locks. If you change one row, a row lock is better. **Multiple granularity** allows both."
+  },
+  {
+   "t": "tree",
+   "root": {
+    "label": "database: IX",
+    "shape": "box",
+    "children": [
+     {
+      "label": "table Emp: IX",
+      "shape": "box",
+      "children": [
+       {
+        "label": "row 1",
+        "shape": "box"
+       },
+       {
+        "label": "row 2: X",
+        "shape": "box",
+        "hl": true
+       }
+      ]
+     },
+     {
+      "label": "table Dept",
+      "shape": "box"
+     }
+    ]
+   },
+   "gap": 30,
+   "caption": "To change row 2, a transaction first puts IX locks on the way down. Now nobody can lock the whole Emp table in S or X mode without noticing."
+  },
+  {
+   "t": "p",
+   "text": "An **intention lock** on a node says “I have, or will ask for, a lock further down”. **IS**: S locks below. **IX**: X (or S) locks below. **SIX**: S on this whole node, and X locks below. Lock from the root down to the leaf. Unlock from the leaf up to the root. Before you take S or IS on a node, you must hold IS or IX on its parent. Before X, IX or SIX, you must hold IX or SIX on the parent. The two-phase rule must still be followed."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Together?",
+    "IS",
+    "IX",
+    "S / SIX",
+    "X"
+   ],
+   "rows": [
+    [
+     "**IS**",
+     "yes",
+     "yes",
+     "yes / yes",
+     "no"
+    ],
+    [
+     "**IX**",
+     "yes",
+     "yes",
+     "no / no",
+     "no"
+    ],
+    [
+     "**S**",
+     "yes",
+     "no",
+     "yes / no",
+     "no"
+    ],
+    [
+     "**SIX**",
+     "yes",
+     "no",
+     "no / no",
+     "no"
+    ],
+    [
+     "**X**",
+     "no",
+     "no",
+     "no / no",
+     "no"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "In short: IS fits with all except X. IX fits with IS and IX. S fits with IS and S. SIX fits only with IS. X fits with none. Two IX locks fit together, because the two may change different rows. The conflict, if there is one, is found lower down."
+  },
+  {
+   "t": "h",
+   "text": "Recovery with a log"
+  },
+  {
+   "t": "p",
+   "text": "Memory is lost in a crash, the disk is not. So the system writes a **log** on disk: who changed what, with the old and the new value. **Write-ahead logging (WAL)**: the log record must be on disk **before** the changed data page is. Otherwise a change could be on disk with no way to undo it. Also, a transaction counts as committed only when its commit record is in the log on disk."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Undo:** put the old value back. For transactions **without** a commit record in the log. Go through the log backwards, so that the oldest value is put back last.",
+    "**Redo:** write the new value again. For transactions **with** a commit record. Their change may have been only in memory. Go forwards, so that the newest value is written last."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "With **immediate update**, data pages may go to disk before the commit, so you need undo. Other changed pages may still be only in memory after the commit, so you also need redo. With **deferred update**, nothing is written to the database before the commit, so you need only redo. Both undo and redo are **idempotent**: doing them twice gives the same result as doing them once. So a second crash during recovery does no harm."
+  },
+  {
+   "t": "p",
+   "text": "Without help, recovery would have to read the whole log. A **checkpoint** writes the log records in memory to disk, then all changed pages, and then a checkpoint record in the log. So the changes of transactions that committed before the checkpoint are already in the database, and these transactions need nothing."
+  },
+  {
+   "t": "gantt",
+   "unit": "steps, crash at 10",
+   "bars": [
+    {
+     "row": "system",
+     "label": "up to the checkpoint",
+     "from": 0,
+     "to": 5
+    },
+    {
+     "row": "system",
+     "label": "after it",
+     "from": 5,
+     "to": 10
+    },
+    {
+     "row": "T1",
+     "label": "commit",
+     "from": 1,
+     "to": 3
+    },
+    {
+     "row": "T2",
+     "label": "commit",
+     "from": 4,
+     "to": 8
+    },
+    {
+     "row": "T3",
+     "label": "no commit",
+     "from": 2,
+     "to": 10,
+     "hl": true
+    },
+    {
+     "row": "T4",
+     "label": "commit",
+     "from": 6,
+     "to": 9
+    },
+    {
+     "row": "T5",
+     "label": "no commit",
+     "from": 7,
+     "to": 10,
+     "hl": true
+    }
+   ],
+   "caption": "Checkpoint at 5, crash at 10. T1: nothing to do. T2 and T4 committed after the checkpoint: redo. T3 and T5 have no commit: undo."
+  },
+  {
+   "t": "h",
+   "text": "Common mistakes"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "“Strict 2PL has no deadlock.” It can have one. Of the four variants here, only conservative 2PL avoids it.",
+    "“2PL allows all conflict serialisable schedules.” No.",
+    "“Timestamp ordering can deadlock.” No, nobody waits.",
+    "Giving the wrong timestamp at restart: **new** in timestamp ordering, **old** in wait-die and wound-wait.",
+    "Using the Thomas rule when a younger transaction has already **read** the item. Then it is still a rollback."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Check yourself"
+  },
+  {
+   "t": "check",
+   "q": "Is W1(X) W2(X) W2(Y) W1(Z) possible under basic 2PL? Under strict 2PL?",
+   "a": "T1 must release X before W2(X), so it must lock Z before that. Nobody else uses Z, so **basic 2PL: yes**. In strict 2PL, T1 keeps X until it commits, and that is after W1(Z). So W2(X) would have to wait. **Strict 2PL: no.**"
+  },
+  {
+   "t": "check",
+   "q": "TS(T1) = 10, TS(T2) = 20. Schedule: R2(P) W1(P) R1(Q) W2(Q). What happens under timestamp ordering, with and without the Thomas rule?",
+   "a": "R2(P) sets R-TS(P) = 20. W1(P): 10 < 20, because a younger one has already read P. **T1 is rolled back in both cases.** The Thomas rule helps only with write-write."
+  },
+  {
+   "t": "check",
+   "q": "TS(T3) = 7, TS(T4) = 3. T3 asks for a lock that T4 holds. What happens in both schemes?",
+   "a": "T4 is older and T3 is younger. The younger one asks. **Wait-die: T3 dies. Wound-wait: T3 waits.**"
+  },
+  {
+   "t": "check",
+   "q": "The log has: T1 changes A from 100 to 80, T1 commits, T2 changes B from 50 to 70, crash. Immediate update, no checkpoint. What are A and B after recovery?",
+   "a": "T1 has a commit: redo, **A = 80**. T2 has none: undo, **B = 50**."
+  }
+ ]
+}

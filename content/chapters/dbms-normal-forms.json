@@ -1,0 +1,723 @@
+{
+ "id": "dbms-normal-forms",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "The problem: one fact stored many times"
+  },
+  {
+   "t": "p",
+   "text": "A college keeps everything in one table. The key is (Roll, Course)."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Roll",
+    "Course",
+    "Name",
+    "Fee",
+    "Marks"
+   ],
+   "rows": [
+    [
+     "1",
+     "DB",
+     "Asha",
+     "500",
+     "80"
+    ],
+    [
+     "1",
+     "OS",
+     "Asha",
+     "700",
+     "65"
+    ],
+    [
+     "2",
+     "DB",
+     "Ravi",
+     "500",
+     "72"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Asha’s name is stored twice. The DB fee is stored twice. This **redundancy** causes three problems, called **anomalies**:"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Update anomaly:** the DB fee changes to 600. If you change only one row, the table contradicts itself.",
+    "**Insert anomaly:** you want to add a new course ML with fee 900. You cannot, because no student has taken it yet and Roll is part of the key.",
+    "**Delete anomaly:** student 1 drops OS. You delete the row, and the OS fee is lost too."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "**Normalisation** means splitting a table into smaller ones, so that each fact is stored once. A **normal form** is a test that tells how clean a table is. You need FDs, closures and candidate keys from the last chapter."
+  },
+  {
+   "t": "p",
+   "text": "A quick reminder. A **superkey** decides all attributes. A **candidate key** is a superkey with nothing extra. An attribute is **prime** if it is in at least one candidate key, otherwise **non-prime**. An FD is **non-trivial** if its right side is not inside its left side."
+  },
+  {
+   "t": "h",
+   "text": "The ladder of normal forms"
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox=\"0 0 560 250\" width=\"560\" height=\"250\"><rect x=\"10\" y=\"8\" width=\"540\" height=\"232\" rx=\"8\" class=\"nd\"/><text x=\"24\" y=\"30\">1NF: only atomic values</text><rect x=\"40\" y=\"42\" width=\"480\" height=\"188\" rx=\"8\" class=\"nd\"/><text x=\"54\" y=\"64\">2NF: no partial dependency</text><rect x=\"70\" y=\"76\" width=\"420\" height=\"144\" rx=\"8\" class=\"nd\"/><text x=\"84\" y=\"98\">3NF: superkey on the left, or prime on the right</text><rect x=\"100\" y=\"110\" width=\"360\" height=\"100\" rx=\"8\" class=\"nd\"/><text x=\"114\" y=\"132\">BCNF: superkey on the left</text><rect x=\"130\" y=\"146\" width=\"300\" height=\"52\" rx=\"8\" class=\"hl\"/><text x=\"144\" y=\"168\" class=\"th\">4NF: also for multivalued facts</text></svg>",
+   "caption": "Each inner form is stricter. A relation in BCNF is also in 3NF, 2NF and 1NF."
+  },
+  {
+   "t": "h",
+   "text": "1NF: atomic values"
+  },
+  {
+   "t": "p",
+   "text": "**First normal form (1NF)**: every cell has one single value. No lists such as “98100, 98222” in a Phone column, and no composite attributes with inner parts. Do not mix this up with composite **keys**: a key made of two attributes is fine in 1NF. A 1NF relation may also have several candidate keys and foreign keys. To repair a list in a cell, make a new table with one row for each value, for example (Roll, Phone)."
+  },
+  {
+   "t": "h",
+   "text": "2NF: no partial dependency"
+  },
+  {
+   "t": "p",
+   "text": "In our table, Name depends on Roll alone. Roll is only a **part** of the key (Roll, Course). So the name is repeated for every course of that student."
+  },
+  {
+   "t": "graph",
+   "gapX": 190,
+   "gapY": 62,
+   "nodes": [
+    {
+     "id": "r",
+     "label": "Roll",
+     "x": 0,
+     "y": 0,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "c",
+     "label": "Course",
+     "x": 0,
+     "y": 2,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "k",
+     "label": "Roll, Course",
+     "x": 1,
+     "y": 1,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "n",
+     "label": "Name",
+     "x": 2,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "m",
+     "label": "Marks",
+     "x": 2,
+     "y": 1,
+     "shape": "box"
+    },
+    {
+     "id": "f",
+     "label": "Fee",
+     "x": 2,
+     "y": 2,
+     "shape": "box"
+    }
+   ],
+   "edges": [
+    {
+     "from": "r",
+     "to": "n",
+     "label": "partial"
+    },
+    {
+     "from": "c",
+     "to": "f",
+     "label": "partial"
+    },
+    {
+     "from": "k",
+     "to": "m",
+     "label": "full"
+    },
+    {
+     "from": "r",
+     "to": "k",
+     "dir": false,
+     "dash": true
+    },
+    {
+     "from": "c",
+     "to": "k",
+     "dir": false,
+     "dash": true
+    }
+   ],
+   "caption": "Marks needs the full key. Name and Fee need only a part of the key: these are partial dependencies."
+  },
+  {
+   "t": "p",
+   "text": "A **partial dependency** is: proper part of a candidate key → non-prime attribute. **Second normal form (2NF)** = 1NF and no partial dependency. The opposite of partial is **full**: the non-prime attribute needs the whole key."
+  },
+  {
+   "t": "p",
+   "text": "The repair: give each part its own table. We get Student(Roll, Name), Course(Course, Fee) and Result(Roll, Course, Marks). Now all three anomalies are gone. If every candidate key is a single attribute, a key has no smaller non-empty part, so the relation is at least in 2NF."
+  },
+  {
+   "t": "h",
+   "text": "3NF: no non-prime attribute through a middle step"
+  },
+  {
+   "t": "p",
+   "text": "Take Emp(Id, Dept, Building) with Id → Dept and Dept → Building. The only key is Id, so it is in 2NF. But the building of a department is repeated for each employee of that department."
+  },
+  {
+   "t": "graph",
+   "gapX": 215,
+   "nodes": [
+    {
+     "id": "i",
+     "label": "Id",
+     "x": 0,
+     "y": 0,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "d",
+     "label": "Dept",
+     "x": 1,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "b",
+     "label": "Building",
+     "x": 2,
+     "y": 0,
+     "shape": "box"
+    }
+   ],
+   "edges": [
+    {
+     "from": "i",
+     "to": "d"
+    },
+    {
+     "from": "d",
+     "to": "b",
+     "label": "problem",
+     "hl": true
+    }
+   ],
+   "caption": "A transitive dependency. Dept is not a key, but it decides Building. Split into (Id, Dept) and (Dept, Building)."
+  },
+  {
+   "t": "formula",
+   "text": "3NF: for every non-trivial FD X → A,  X is a superkey  OR  A is prime",
+   "where": "A is one attribute. Test all FDs that hold on the relation. If only one of the two conditions is true, it is enough."
+  },
+  {
+   "t": "p",
+   "text": "Why is a superkey on the left good? A superkey value is in only one row, so the fact X → A is stored only once. If X is not a superkey, the same X can be in many rows, and the fact is repeated."
+  },
+  {
+   "t": "h",
+   "text": "BCNF: the strict version"
+  },
+  {
+   "t": "formula",
+   "text": "BCNF: for every non-trivial FD X → Y,  X is a superkey",
+   "where": "BCNF = Boyce-Codd normal form. It has no exception for prime attributes."
+  },
+  {
+   "t": "p",
+   "text": "So a relation is in 3NF but not in BCNF when some X is not a superkey, yet X decides a **prime** attribute. Example: T(Student, Subject, Teacher). Each teacher teaches one subject. For each subject, a student has one teacher."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "FDs: (Student, Subject) → Teacher, and Teacher → Subject.",
+    "Candidate keys: (Student, Subject) and (Student, Teacher). So all attributes are prime, and it is in 3NF.",
+    "Teacher is not a superkey, so Teacher → Subject breaks BCNF. The subject of a teacher is repeated for each student."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Three quick facts. If all attributes are prime, the relation is at least in 3NF. A relation with only two attributes is always in BCNF: a non-trivial FD can only be A → B or B → A, and then the left side decides both attributes. And a relation in BCNF may still have redundancy from multivalued dependencies (see 4NF below)."
+  },
+  {
+   "t": "p",
+   "text": "Two more facts save time. If a relation has only **one** candidate key, then 3NF and BCNF are the same thing. The same is true if every candidate key is a single attribute. Why? In 3NF but not BCNF, some X that is not a superkey decides a prime attribute A of a key K. Then you can replace A in K by X and get a superkey without A. Inside it there is a second candidate key. So with only one key this cannot happen. And if A alone were a key, X would decide a key and would itself be a superkey."
+  },
+  {
+   "t": "h",
+   "text": "How to find the highest normal form"
+  },
+  {
+   "t": "graph",
+   "gapX": 230,
+   "gapY": 108,
+   "nodes": [
+    {
+     "id": "s",
+     "label": "Find all keys,\nprime attributes",
+     "x": 0,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "a",
+     "label": "Every left side\na superkey?",
+     "x": 0,
+     "y": 1,
+     "shape": "box"
+    },
+    {
+     "id": "b",
+     "label": "For the rest: right\nside prime?",
+     "x": 0,
+     "y": 2,
+     "shape": "box"
+    },
+    {
+     "id": "c",
+     "label": "Does a part of a key give\na non-prime attribute?",
+     "x": 0,
+     "y": 3,
+     "shape": "box"
+    },
+    {
+     "id": "1",
+     "label": "BCNF",
+     "x": 1.2,
+     "y": 1,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "2",
+     "label": "3NF",
+     "x": 1.2,
+     "y": 2,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "3",
+     "label": "1NF only",
+     "x": 1.2,
+     "y": 3,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "4",
+     "label": "2NF",
+     "x": 0,
+     "y": 4,
+     "shape": "box",
+     "hl": true
+    }
+   ],
+   "edges": [
+    {
+     "from": "s",
+     "to": "a"
+    },
+    {
+     "from": "a",
+     "to": "1",
+     "label": "yes"
+    },
+    {
+     "from": "a",
+     "to": "b",
+     "label": "no"
+    },
+    {
+     "from": "b",
+     "to": "2",
+     "label": "all yes"
+    },
+    {
+     "from": "b",
+     "to": "c",
+     "label": "no"
+    },
+    {
+     "from": "c",
+     "to": "3",
+     "label": "yes"
+    },
+    {
+     "from": "c",
+     "to": "4",
+     "label": "no"
+    }
+   ],
+   "caption": "Start from the strictest test. The second question looks only at the FDs that failed the first one. The last question uses closures, not only the given FDs."
+  },
+  {
+   "t": "p",
+   "text": "First split right sides, so each FD has one attribute on the right. For the 2NF test, take the closure of **every proper part of every candidate key**. If it has a non-prime attribute outside that part, the relation is only in 1NF. Looking at the given left sides is not enough, because a partial dependency may be hidden. Take R(A, B, C, D) with A → D, D → A, AD → B. The keys are AC and CD, and only B is non-prime. The left side AD is not inside a key, so nothing looks wrong. But A⁺ = ABD, so the part A of the key AC decides B: only **1NF**."
+  },
+  {
+   "t": "example",
+   "title": "One relation, four sets of FDs",
+   "problem": "R(A, B, C, D). Give the highest normal form for: (i) AB → C, B → D. (ii) AB → C, C → D. (iii) AB → CD, D → B. (iv) AB → CD.",
+   "steps": [
+    "(i) Key AB. In B → D, B is not a superkey and D is non-prime. B is a proper part of the key. So it is only in **1NF**.",
+    "(ii) Key AB. In C → D, C is not a superkey and D is non-prime. C is not a part of the key. A⁺ = A and B⁺ = B, so nothing is hidden. **2NF**.",
+    "(iii) Keys AB and AD, because D gives B. In D → B, D is not a superkey, but B is prime. **3NF**.",
+    "(iv) Key AB. The only FD has the key on the left. **BCNF**."
+   ],
+   "answer": "1NF, 2NF, 3NF, BCNF"
+  },
+  {
+   "t": "h",
+   "text": "Splitting safely: lossless join"
+  },
+  {
+   "t": "p",
+   "text": "When you split R into R₁ and R₂, joining them must give back exactly R. If you get **extra** rows, you have lost information: you no longer know which rows were real. Such a split is **lossy**."
+  },
+  {
+   "t": "p",
+   "text": "Example: r has (Roll 1, Asha, Pune) and (Roll 2, Ravi, Pune). Split it into (Roll, City) and (Name, City). The join on City matches each Roll with each Name:"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Roll",
+    "Name",
+    "City",
+    "Real row?"
+   ],
+   "rows": [
+    [
+     "1",
+     "Asha",
+     "Pune",
+     "yes"
+    ],
+    [
+     "1",
+     "Ravi",
+     "Pune",
+     "**no, extra**"
+    ],
+    [
+     "2",
+     "Asha",
+     "Pune",
+     "**no, extra**"
+    ],
+    [
+     "2",
+     "Ravi",
+     "Pune",
+     "yes"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "It went wrong because City, the common attribute, matches many rows on both sides. If the common part is a key of one side, each row finds at most one partner there, and no extra row can appear."
+  },
+  {
+   "t": "formula",
+   "text": "Lossless (two parts):  (R₁ ∩ R₂) → R₁   or   (R₁ ∩ R₂) → R₂",
+   "where": "R₁ ∪ R₂ must be all of R. For two parts and FDs only, this is an exact test: true means lossless, false means lossy."
+  },
+  {
+   "t": "p",
+   "text": "**More than two parts:** join two parts whose common attributes are a key of one of them, replace them by their union, and repeat. If you reach one relation with all attributes, it is lossless. If you get stuck, you cannot say yet. Then use the **chase** (table test)."
+  },
+  {
+   "t": "example",
+   "title": "The chase, when joining in pairs gets stuck",
+   "problem": "R(A, B, C, D) with A → C and B → D is split into R₁(A, B), R₂(A, C, D), R₃(B, C, D). Is it lossless?",
+   "steps": [
+    "Pairs: R₁ ∩ R₂ = A, and A⁺ = AC covers neither part. R₁ ∩ R₃ = B, and B⁺ = BD covers neither. R₂ ∩ R₃ = CD, and (CD)⁺ = CD. Stuck.",
+    "Make a table with one row for each part. Write a where the part has the attribute, and a different symbol (b1, b2, …) elsewhere. Row 1: a a b1 b1. Row 2: a b2 a a. Row 3: b3 a a a. (The columns are A B C D, and symbols in different columns are different.)",
+    "A → C: rows 1 and 2 agree on A, so they must agree on C. Row 1 gets a in C: a a a b1.",
+    "B → D: rows 1 and 3 agree on B, so they must agree on D. Row 1 gets a in D: a a a a.",
+    "One row is all a. So the split is lossless."
+   ],
+   "answer": "Lossless, though no pair could be joined first"
+  },
+  {
+   "t": "h",
+   "text": "Dependency preservation"
+  },
+  {
+   "t": "p",
+   "text": "After the split, you want to check each FD inside one small table, without a join. A decomposition is **dependency preserving** if the FDs that hold inside the parts, taken together, give back all FDs of F."
+  },
+  {
+   "t": "p",
+   "text": "To test X → Y without listing all projected FDs:"
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "result = X.",
+    "For each part Rᵢ: take result ∩ Rᵢ, compute its closure with **all of F**, keep only the attributes in Rᵢ, and add them to result.",
+    "Repeat until nothing changes. If Y ⊆ result, the FD is preserved."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "An FD can be preserved even if no part has all its attributes. Take A → B, B → C, C → A and the parts AB and BC. Is C → A preserved? Start with C. In BC, C gives B. In AB, B gives A. Yes."
+  },
+  {
+   "t": "note",
+   "title": "Two different properties",
+   "text": "Lossless and dependency preserving are independent. Always check both. Lossless is a must in practice. Without it the data is wrong."
+  },
+  {
+   "t": "h",
+   "text": "Making 3NF: synthesis"
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "Find a minimal cover of F.",
+    "Make one relation for each left side X: X with everything it decides in the cover.",
+    "If no relation contains a candidate key of R, add one relation with a candidate key.",
+    "Remove a relation that is inside another one."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Each cover FD has its own table, so dependencies are preserved. The relation with the key makes the join lossless. So a **lossless and dependency-preserving 3NF decomposition always exists**. A relation in 3NF is also in 2NF and 1NF, so the same is true for them."
+  },
+  {
+   "t": "h",
+   "text": "Making BCNF: decomposition"
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "Find an FD X → Y that breaks BCNF (non-trivial, X not a superkey, X and Y disjoint).",
+    "Replace R by (X ∪ Y) and (R − Y).",
+    "Repeat for each part, until no part breaks BCNF."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The common part is X, and X decides X ∪ Y, so each step is **lossless**. So a lossless BCNF decomposition always exists. But an FD may be lost."
+  },
+  {
+   "t": "example",
+   "title": "The same relation, both ways",
+   "problem": "R(A, B, C, D, E) with A → B, BC → D, D → E. Make a BCNF and a 3NF decomposition.",
+   "steps": [
+    "A and C are on no right side. (AC)⁺ = A, C, B, D, E. The only key is AC.",
+    "**BCNF.** A → B breaks it (A⁺ = AB). Split: (A, B) and (A, C, D, E).",
+    "In (A, C, D, E), AC is a key. D → E breaks BCNF. Split: (D, E) and (A, C, D).",
+    "In (A, C, D) the FD AC → D holds, because D ∈ (AC)⁺. AC is its key, so it is in BCNF. Stop.",
+    "Is BC → D preserved? result = BC. Part AB: B⁺ gives only B. Part DE: nothing. Part ACD: C⁺ gives only C. D is not reached. **Lost.**",
+    "**3NF.** The FDs are already a minimal cover. Relations: (A, B), (B, C, D), (D, E). None has AC, so add (A, C)."
+   ],
+   "answer": "BCNF: AB, DE, ACD (BC → D is lost). 3NF: AB, BCD, DE, AC (all FDs kept)"
+  },
+  {
+   "t": "tree",
+   "root": {
+    "label": "A B C D E",
+    "shape": "box",
+    "children": [
+     {
+      "label": "A B",
+      "shape": "box",
+      "hl": true,
+      "edge": "A → B"
+     },
+     {
+      "label": "A C D E",
+      "shape": "box",
+      "children": [
+       {
+        "label": "D E",
+        "shape": "box",
+        "hl": true,
+        "edge": "D → E"
+       },
+       {
+        "label": "A C D",
+        "shape": "box",
+        "hl": true
+       }
+      ]
+     }
+    ]
+   },
+   "gap": 60,
+   "caption": "The BCNF steps of the example. The coloured leaves are the final relations. The edge label is the FD that broke BCNF."
+  },
+  {
+   "t": "note",
+   "title": "Hidden FDs in a part",
+   "text": "To test a **part**, do not look only at the FDs you can see. AC → D is not in the given list, but it holds in (A, C, D). Take subsets of the part, compute their closures with all of F, and keep the attributes inside the part."
+  },
+  {
+   "t": "h",
+   "text": "4NF: multivalued dependencies"
+  },
+  {
+   "t": "p",
+   "text": "Asha knows the languages {Hindi, English} and plays the sports {Chess, Hockey}. The two lists have nothing to do with each other. To store them in one table you need all 4 combinations. Many persons can know the same language and play the same sport. So as a rule of the data there is no non-trivial FD, the key is all three attributes, and the relation **is** in BCNF. But each language is stored twice."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Person",
+    "Language",
+    "Sport"
+   ],
+   "rows": [
+    [
+     "Asha",
+     "Hindi",
+     "Chess"
+    ],
+    [
+     "Asha",
+     "Hindi",
+     "Hockey"
+    ],
+    [
+     "Asha",
+     "English",
+     "Chess"
+    ],
+    [
+     "Asha",
+     "English",
+     "Hockey"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "We write Person ↠ Language (a **multivalued dependency**, MVD): the set of languages depends on the person only, not on the sport. It is trivial if the right side is inside the left side, or if the two sides together are the whole relation. **Fourth normal form (4NF)**: for every non-trivial X ↠ Y, X is a superkey. The repair is (Person, Language) and (Person, Sport)."
+  },
+  {
+   "t": "p",
+   "text": "Some rules about MVDs. Every FD X → Y is also an MVD X ↠ Y. And if X ↠ Y holds, then X ↠ (all the other attributes) holds too. Here Person ↠ Language gives Person ↠ Sport. Because every FD is an MVD, a relation in 4NF is always in BCNF. Unlike with FDs, you may **not** split the right side: X ↠ YZ does not give X ↠ Y. And there is an exact link to lossless joins: splitting R into (X, Y) and (X, the rest) is lossless exactly when X ↠ Y holds. That is why the repair above is safe."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Goal",
+    "Lossless always possible?",
+    "And also dependency preserving?"
+   ],
+   "rows": [
+    [
+     "3NF",
+     "Yes",
+     "Yes, always"
+    ],
+    [
+     "BCNF",
+     "Yes",
+     "Not always"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Common mistakes"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "Finding only one key. Then a prime attribute looks non-prime, and you say “not 3NF” when it is.",
+    "“BCNF has no redundancy at all.” Only redundancy from FDs is gone.",
+    "“BCNF decomposition always keeps the dependencies.” False.",
+    "“Lossless means dependency preserving.” False.",
+    "“Every relation has a non-prime attribute.” False, see the Teacher example."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Highest normal form.** Find all keys and prime attributes. Then test in the order BCNF, 3NF, 2NF. One FD that fails is enough to refuse a form. The short way \"look only at the given FDs\" is safe for BCNF and 3NF of the **whole** relation. It is not safe for 2NF or for a decomposed part. There you need closures.",
+    "**Is it lossless?** Two parts: closure of the common attributes must cover one part. More parts: join in pairs. If you get stuck, use the chase. A part that shares no attribute with the rest and is joined only as a product is a warning sign for lossy.",
+    "**Are the dependencies kept?** An FD whose attributes are all inside one part is kept. Only for the others use the repeat method with \"result\".",
+    "**Which statements are true?** 3NF, 2NF and 1NF: lossless and dependency preserving is always possible. BCNF: lossless always, preserving not always. Two attributes: always BCNF. All attributes prime: at least 3NF.",
+    "**Decompose.** 3NF: minimal cover, one table per left side, add a key table if needed. BCNF: split by one bad FD at a time. The BCNF result can depend on which bad FD you take first.",
+    "**A real table with column names.** Write the FDs from the text first. Then use letters and work as usual."
+   ]
+  },
+  {
+   "t": "summary",
+   "items": [
+    "Bad design stores one fact many times. This gives update, insert and delete anomalies.",
+    "1NF: one atomic value in each cell. A key of several attributes is allowed.",
+    "2NF: no proper part of a candidate key decides a non-prime attribute.",
+    "3NF: for every non-trivial X → A, X is a superkey or A is prime.",
+    "BCNF: for every non-trivial X → Y, X is a superkey. 4NF asks the same for every non-trivial MVD.",
+    "BCNF is inside 3NF, 3NF inside 2NF, 2NF inside 1NF.",
+    "Two attributes: always BCNF. All attributes prime: at least 3NF. Only one candidate key: 3NF and BCNF are the same.",
+    "With FDs only, two parts are lossless exactly when their common attributes decide all of one part.",
+    "Dependency preserving means that the FDs inside the parts together give all FDs of F. It is independent of lossless.",
+    "3NF synthesis gives a decomposition that is lossless and preserves the dependencies. This is always possible.",
+    "BCNF decomposition is always possible without loss, but some dependency may be lost.",
+    "Main trap: working with only one candidate key, so that a prime attribute looks non-prime."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Check yourself"
+  },
+  {
+   "t": "check",
+   "q": "R(A, B, C, D) with A → BC and B → D. What is the highest normal form?",
+   "a": "A⁺ = ABCD, so the only key is A. In B → D, B is not a superkey and D is non-prime, so it is not in 3NF. The key is a single attribute, so there is no partial dependency. **2NF.**"
+  },
+  {
+   "t": "check",
+   "q": "R(A, B, C) with AB → C and C → A. What is the highest normal form?",
+   "a": "B is on no right side. Keys: AB and BC (C gives A). All attributes are prime, so it is in 3NF. In C → A, C is not a superkey. So it is not in BCNF. **3NF.**"
+  },
+  {
+   "t": "check",
+   "q": "R(A, B, C, D) with A → C and C → D is split into (A, B) and (B, C, D). Lossless?",
+   "a": "The common attribute is B. B⁺ = B. It decides neither AB nor BCD. **Lossy.**"
+  },
+  {
+   "t": "check",
+   "q": "R(A, B, C, D) with A → B and C → D. Give a 3NF decomposition that is lossless and keeps the FDs.",
+   "a": "The key is AC. Synthesis gives (A, B) and (C, D). Neither has the key, so add (A, C). **AB, CD, AC.** Without (A, C), the two tables have nothing in common, and the join would be a cross product."
+  }
+ ]
+}

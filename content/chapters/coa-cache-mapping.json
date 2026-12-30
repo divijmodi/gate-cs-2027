@@ -1,0 +1,1208 @@
+{
+ "id": "coa-cache-mapping",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "The problem: where do I put a block?"
+  },
+  {
+   "t": "p",
+   "text": "A cache is much smaller than main memory. Main memory may have millions of blocks, while the cache has only a few hundred or thousand places. A place that holds one block is called a **line**. When the CPU gives an address, the cache must answer two questions quickly:"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Where** can this block be?",
+    "Is the block sitting there really **the one I want**?"
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The rule that answers “where” is the **mapping**. Think of a cloakroom. If your coat must hang on the hook given by the last digit of your ticket, it is found at once, but two people with the same last digit fight for one hook. If coats can hang anywhere, nobody fights, but finding your coat means checking every hook."
+  },
+  {
+   "t": "h",
+   "text": "Splitting the address"
+  },
+  {
+   "t": "p",
+   "text": "Memory is byte-addressable: each byte has its own address. If a block has 2^b bytes, the last b bits of the address tell **which byte inside the block**. These are the **offset** bits. The bits before them are the **block number**:"
+  },
+  {
+   "t": "formula",
+   "text": "block number = ⌊address / block size⌋",
+   "where": "Byte address and block size in bytes. In binary, just drop the offset bits."
+  },
+  {
+   "t": "p",
+   "text": "The cache is divided into **sets**. Each block number belongs to exactly one set: block number mod number of sets. When the number of sets is 2^s, “mod” simply means the last s bits of the block number. These are the **index** bits. The remaining high bits are the **tag**. Many blocks share the same set, so we store the tag with the block to know which of them is present."
+  },
+  {
+   "t": "p",
+   "text": "Because sizes are powers of 2, you need these by heart: 1 KB = 2^10 B, 1 MB = 2^20 B, 1 GB = 2^30 B, and log₂ just reads the power. A memory of 1 MB with one address per byte needs 20 address bits. 64 KB = 2^6 × 2^10 = 2^16 B."
+  },
+  {
+   "t": "cells",
+   "rows": [
+    {
+     "label": "Address",
+     "cells": [
+      {
+       "v": "Tag",
+       "w": 3,
+       "top": "which block is it?"
+      },
+      {
+       "v": "Index",
+       "w": 2.4,
+       "top": "which set?",
+       "hl": true
+      },
+      {
+       "v": "Block offset",
+       "w": 2.4,
+       "top": "which byte?"
+      }
+     ]
+    },
+    {
+     "label": "Made from",
+     "cells": [
+      {
+       "v": "block number (tag + index)",
+       "w": 5.4
+      },
+      {
+       "v": "byte in block",
+       "w": 2.4
+      }
+     ]
+    }
+   ],
+   "caption": "The CPU address is cut into three fields. Tag and index together form the block number."
+  },
+  {
+   "t": "p",
+   "text": "A small case: 12-bit addresses, blocks of 8 B (3 offset bits), 16 sets (4 index bits). Take the address `0x2D7`. The prefix 0x means base 16; each digit is 4 bits: 0010 1101 0111. Cut from the right:"
+  },
+  {
+   "t": "cells",
+   "rows": [
+    {
+     "label": "0x2D7",
+     "cells": [
+      {
+       "v": "00101",
+       "w": 3,
+       "top": "tag = 5"
+      },
+      {
+       "v": "1010",
+       "w": 2.4,
+       "top": "set 10",
+       "hl": true
+      },
+      {
+       "v": "111",
+       "w": 2,
+       "top": "byte 7"
+      }
+     ]
+    }
+   ],
+   "caption": "The 12 bits of 0x2D7 cut into 5 + 4 + 3. Check in decimal: 0x2D7 = 727, block 727 / 8 = 90 (rest 7), set 90 mod 16 = 10, tag 90 / 16 = 5 (without the rest)."
+  },
+  {
+   "t": "h",
+   "text": "Three kinds of mapping"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Direct mapped**: each set has 1 line. A block has exactly one possible place. Line = block number mod number of lines.",
+    "**K-way set associative**: each set has K lines (K **ways**). The block goes to one fixed set, but to any of the K lines in it.",
+    "**Fully associative**: one single set containing all lines. A block can go anywhere. There are no index bits, and the tag is the whole block number."
+   ]
+  },
+  {
+   "t": "cells",
+   "rows": [
+    {
+     "label": "Direct: line",
+     "cells": [
+      {
+       "v": 0,
+       "top": 0,
+       "hl": true
+      },
+      {
+       "v": 1,
+       "top": 1,
+       "hl": false
+      },
+      {
+       "v": 2,
+       "top": 2,
+       "hl": false
+      },
+      {
+       "v": 3,
+       "top": 3,
+       "hl": false
+      },
+      {
+       "v": 0,
+       "top": 4,
+       "hl": true
+      },
+      {
+       "v": 1,
+       "top": 5,
+       "hl": false
+      },
+      {
+       "v": 2,
+       "top": 6,
+       "hl": false
+      },
+      {
+       "v": 3,
+       "top": 7,
+       "hl": false
+      },
+      {
+       "v": 0,
+       "top": 8,
+       "hl": true
+      },
+      {
+       "v": 1,
+       "top": 9,
+       "hl": false
+      },
+      {
+       "v": 2,
+       "top": 10,
+       "hl": false
+      },
+      {
+       "v": 3,
+       "top": 11,
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "2-way: set",
+     "cells": [
+      {
+       "v": 0,
+       "hl": true
+      },
+      {
+       "v": 1,
+       "hl": false
+      },
+      {
+       "v": 0,
+       "hl": true
+      },
+      {
+       "v": 1,
+       "hl": false
+      },
+      {
+       "v": 0,
+       "hl": true
+      },
+      {
+       "v": 1,
+       "hl": false
+      },
+      {
+       "v": 0,
+       "hl": true
+      },
+      {
+       "v": 1,
+       "hl": false
+      },
+      {
+       "v": 0,
+       "hl": true
+      },
+      {
+       "v": 1,
+       "hl": false
+      },
+      {
+       "v": 0,
+       "hl": true
+      },
+      {
+       "v": 1,
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "Fully: set",
+     "cells": [
+      {
+       "v": 0,
+       "hl": true
+      },
+      {
+       "v": 0,
+       "hl": true
+      },
+      {
+       "v": 0,
+       "hl": true
+      },
+      {
+       "v": 0,
+       "hl": true
+      },
+      {
+       "v": 0,
+       "hl": true
+      },
+      {
+       "v": 0,
+       "hl": true
+      },
+      {
+       "v": 0,
+       "hl": true
+      },
+      {
+       "v": 0,
+       "hl": true
+      },
+      {
+       "v": 0,
+       "hl": true
+      },
+      {
+       "v": 0,
+       "hl": true
+      },
+      {
+       "v": 0,
+       "hl": true
+      },
+      {
+       "v": 0,
+       "hl": true
+      }
+     ]
+    }
+   ],
+   "caption": "A cache with 4 lines. The small numbers on top are memory blocks 0 to 11; each box shows where that block must go. Highlighted blocks compete with block 0. Direct: 0, 4, 8 fight for one line. 2-way: more blocks share set 0, but it has 2 lines. Fully: all share 4 lines."
+  },
+  {
+   "t": "p",
+   "text": "So these are one idea, not three. Direct mapped is K = 1. Fully associative is K = number of lines."
+  },
+  {
+   "t": "h",
+   "text": "Counting the bits"
+  },
+  {
+   "t": "formula",
+   "text": "Offset = log₂(block size)      Sets = cache size / (block size × K)      Index = log₂(sets)",
+   "where": "Cache size means DATA size only, not tags. All sizes are powers of 2."
+  },
+  {
+   "t": "formula",
+   "text": "Tag = A − log₂(cache size) + log₂(K)",
+   "where": "A = number of bits in the byte address. Powers of 2. The block size cancels out."
+  },
+  {
+   "t": "p",
+   "text": "Why does the block size vanish? Index + offset = log₂(sets × block size) = log₂(cache size / K). The tag is the rest: A − log₂(cache size) + log₂ K. So for the same cache size, each time K doubles, the index loses 1 bit and the tag gains 1 bit. K ways add **log₂ K** bits to the tag, not K bits. For a fully associative cache K = number of lines, and the formula becomes Tag = A − log₂(block size)."
+  },
+  {
+   "t": "p",
+   "text": "Besides data, each line stores a tag, a **valid bit** (is there anything real in this line?), and for a write-back cache a **dirty bit** (was it changed?). All of this together is the **tag directory**."
+  },
+  {
+   "t": "formula",
+   "text": "Tag directory size = number of lines × (tag + valid + dirty + other bits)",
+   "where": "Add only the bits that the question names. Use LINES here, not sets."
+  },
+  {
+   "t": "example",
+   "title": "Bit fields and tag directory",
+   "problem": "Addresses have 32 bits. The cache holds 64 KB of data with 32 B blocks. Find tag, index and offset for direct mapped, 4-way and fully associative. Then find the tag directory size of the 4-way cache with 1 valid and 1 dirty bit per line.",
+   "steps": [
+    "Offset = log₂ 32 = 5 bits. Lines = 64 KB / 32 B = 2^16 / 2^5 = 2^11 = 2048.",
+    "Direct mapped: 2048 sets → index 11. Tag = 32 − 11 − 5 = 16.",
+    "4-way: 2048 / 4 = 512 sets → index 9. Tag = 32 − 9 − 5 = 18. Formula check: 32 − 16 + log₂ 4 = 18.",
+    "Fully associative: index 0. Tag = 32 − 5 = 27.",
+    "Directory (4-way) = 2048 × (18 + 1 + 1) = 40960 bits = 5120 B = 5 KB."
+   ],
+   "answer": "Direct 16 | 11 | 5; 4-way 18 | 9 | 5; fully 27 | 0 | 5. Directory 5 KB"
+  },
+  {
+   "t": "formula",
+   "text": "All bits in the cache = number of lines × (data bits of a block + tag + valid + dirty + other bits)",
+   "where": "Use it only if the question asks for the TOTAL storage. In the example: 2048 × (256 + 20) = 565248 bits = 69 KB, for a “64 KB” cache."
+  },
+  {
+   "t": "example",
+   "title": "Word-addressable memory",
+   "problem": "A memory has 64 K words and one address per WORD. The cache holds 2 K words, is 2-way set associative and has blocks of 16 words. Find tag, index and offset.",
+   "steps": [
+    "64 K = 2^16 words, so the address has 16 bits.",
+    "The offset chooses a word in the block: log₂ 16 = 4 bits. The size of a word in bytes is not used.",
+    "Sets = 2^11 / (2^4 × 2) = 2^6, so the index has 6 bits.",
+    "Tag = 16 − 6 − 4 = 6.",
+    "If each word had 2 bytes and the memory were byte-addressable, the address would have 17 bits and the offset 5. Index and tag would stay 6 and 6."
+   ],
+   "answer": "Tag 6, index 6, offset 4"
+  },
+  {
+   "t": "h",
+   "text": "What the hardware does"
+  },
+  {
+   "t": "graph",
+   "gapX": 104,
+   "nodes": [
+    {
+     "id": "ix",
+     "label": "Index",
+     "x": 3.3,
+     "y": 0,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "t0",
+     "label": "Way 0\ntag",
+     "x": 1.3,
+     "y": 1,
+     "shape": "box"
+    },
+    {
+     "id": "t1",
+     "label": "Way 1\ntag",
+     "x": 2.7,
+     "y": 1,
+     "shape": "box"
+    },
+    {
+     "id": "d0",
+     "label": "Way 0\ndata",
+     "x": 4,
+     "y": 1,
+     "shape": "box"
+    },
+    {
+     "id": "d1",
+     "label": "Way 1\ndata",
+     "x": 5.2,
+     "y": 1,
+     "shape": "box"
+    },
+    {
+     "id": "tg",
+     "label": "Tag",
+     "x": 0,
+     "y": 2,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "c0",
+     "label": "= ?",
+     "x": 1.3,
+     "y": 2
+    },
+    {
+     "id": "c1",
+     "label": "= ?",
+     "x": 2.7,
+     "y": 2
+    },
+    {
+     "id": "mx",
+     "label": "MUX",
+     "x": 4.6,
+     "y": 2,
+     "shape": "box"
+    },
+    {
+     "id": "or",
+     "label": "OR",
+     "x": 2,
+     "y": 3,
+     "shape": "box"
+    },
+    {
+     "id": "hit",
+     "label": "Hit?",
+     "x": 3.3,
+     "y": 3,
+     "shape": "box"
+    },
+    {
+     "id": "dt",
+     "label": "Data",
+     "x": 4.6,
+     "y": 3,
+     "shape": "box"
+    }
+   ],
+   "edges": [
+    {
+     "from": "ix",
+     "to": "t0"
+    },
+    {
+     "from": "ix",
+     "to": "t1"
+    },
+    {
+     "from": "ix",
+     "to": "d0"
+    },
+    {
+     "from": "ix",
+     "to": "d1"
+    },
+    {
+     "from": "t0",
+     "to": "c0"
+    },
+    {
+     "from": "t1",
+     "to": "c1"
+    },
+    {
+     "from": "tg",
+     "to": "c0"
+    },
+    {
+     "from": "tg",
+     "to": "c1",
+     "curve": 0.45
+    },
+    {
+     "from": "c0",
+     "to": "or"
+    },
+    {
+     "from": "c1",
+     "to": "or"
+    },
+    {
+     "from": "or",
+     "to": "hit"
+    },
+    {
+     "from": "c1",
+     "to": "mx",
+     "label": "select",
+     "dash": true
+    },
+    {
+     "from": "d0",
+     "to": "mx"
+    },
+    {
+     "from": "d1",
+     "to": "mx"
+    },
+    {
+     "from": "mx",
+     "to": "dt"
+    }
+   ],
+   "caption": "A 2-way lookup. The index picks one set. Both stored tags are compared with the address tag at the same time. If one matches (and its valid bit is 1), it is a hit, and the MUX lets that way's data through."
+  },
+  {
+   "t": "p",
+   "text": "A K-way cache needs **K comparators**, each as wide as the tag, plus a K-to-1 data MUX (a selector). Not one comparator per line: only the lines of the chosen set are compared. A fully associative cache needs a comparator for every line, which is why it is normally used only for small caches."
+  },
+  {
+   "t": "p",
+   "text": "**Hit time.** Reading the set, comparing the tags and passing the MUX happen one after the other, so if the question gives these delays, add them. The K comparisons happen together, so count one comparator delay, not K. A direct mapped cache needs no MUX to choose between ways. That is why it usually has the smallest hit time."
+  },
+  {
+   "t": "h",
+   "text": "Replacement: who leaves?"
+  },
+  {
+   "t": "p",
+   "text": "On a miss, if the set is full, some block must be thrown out (**evicted**). In a direct mapped cache there is no choice, so no policy is needed. Otherwise:"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**LRU** (least recently used): throw out the block whose last use is the oldest.",
+    "**FIFO** (first in, first out): throw out the block that came in first. Hits do not change the order.",
+    "**Random**: throw out any."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "True LRU must remember the order of the K blocks. There are K! orders, so each set needs at least **⌈log₂(K!)⌉ bits**. For K = 4: 4! = 24, so 5 bits."
+  },
+  {
+   "t": "example",
+   "title": "LRU and FIFO differ after a hit",
+   "problem": "A set has 3 lines and is empty. Blocks 1, 2, 3, 1, 4, 1, 5, 2 of this set are read. Count the misses for LRU and for FIFO.",
+   "steps": [
+    "1, 2, 3 miss with both. Then 1 hits.",
+    "Now 4 comes. LRU removes 2 (1 was just used). FIFO removes 1 (it came in first; the hit does not help it).",
+    "LRU: 1 hits. 5 removes 3, and 2 removes 4 (the older of 4 and 1). Misses: 1, 2, 3, 4, 5, 2 = 6.",
+    "FIFO: 1 misses and removes 2. 5 removes 3. 2 misses and removes 4. Misses: 7."
+   ],
+   "answer": "LRU 6 misses, FIFO 7 misses"
+  },
+  {
+   "t": "cells",
+   "rows": [
+    {
+     "label": "Block read",
+     "cells": [
+      {
+       "v": 1
+      },
+      {
+       "v": 2
+      },
+      {
+       "v": 3
+      },
+      {
+       "v": 1
+      },
+      {
+       "v": 4
+      },
+      {
+       "v": 1
+      },
+      {
+       "v": 5
+      },
+      {
+       "v": 2
+      }
+     ]
+    },
+    {
+     "label": "LRU",
+     "cells": [
+      {
+       "v": "M",
+       "hl": false
+      },
+      {
+       "v": "M",
+       "hl": false
+      },
+      {
+       "v": "M",
+       "hl": false
+      },
+      {
+       "v": "H",
+       "hl": true
+      },
+      {
+       "v": "M",
+       "hl": false
+      },
+      {
+       "v": "H",
+       "hl": true
+      },
+      {
+       "v": "M",
+       "hl": false
+      },
+      {
+       "v": "M",
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "LRU removes",
+     "cells": [
+      {
+       "v": "–"
+      },
+      {
+       "v": "–"
+      },
+      {
+       "v": "–"
+      },
+      {
+       "v": "–"
+      },
+      {
+       "v": 2
+      },
+      {
+       "v": "–"
+      },
+      {
+       "v": 3
+      },
+      {
+       "v": 4
+      }
+     ]
+    },
+    {
+     "label": "FIFO",
+     "cells": [
+      {
+       "v": "M",
+       "hl": false
+      },
+      {
+       "v": "M",
+       "hl": false
+      },
+      {
+       "v": "M",
+       "hl": false
+      },
+      {
+       "v": "H",
+       "hl": true
+      },
+      {
+       "v": "M",
+       "hl": false
+      },
+      {
+       "v": "M",
+       "hl": false
+      },
+      {
+       "v": "M",
+       "hl": false
+      },
+      {
+       "v": "M",
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "FIFO removes",
+     "cells": [
+      {
+       "v": "–"
+      },
+      {
+       "v": "–"
+      },
+      {
+       "v": "–"
+      },
+      {
+       "v": "–"
+      },
+      {
+       "v": 1
+      },
+      {
+       "v": 2
+      },
+      {
+       "v": 3
+      },
+      {
+       "v": 4
+      }
+     ]
+    }
+   ],
+   "caption": "The same trace under both policies. They part at block 4, right after the hit on block 1."
+  },
+  {
+   "t": "example",
+   "title": "The same trace on three caches",
+   "problem": "A cache has 4 lines and is empty. Blocks are read in the order 0, 4, 0, 8, 0, 1, 4, 1. Count the misses for direct mapped, 2-way LRU and fully associative LRU.",
+   "steps": [
+    "**Direct mapped** (line = block mod 4): 0, 4 and 8 all go to line 0, and 1 goes to line 1. Line 0 sees 0, 4, 0, 8, 0, 4: each is different from the one before, so all 6 miss. Block 1 misses once, then hits. Total 7 misses.",
+    "**2-way LRU** (set = block mod 2): 0, 4, 8 go to set 0. 0 M, 4 M, 0 H. For 8, the least recently used is 4, so 4 leaves: M. 0 H. Then 4 M (8 leaves).",
+    "Block 1 goes to set 1: M, then H. Total 5 misses.",
+    "**Fully associative LRU**: 4 lines, and only the 4 blocks 0, 4, 8, 1 are used, so nothing is ever thrown out. Only the first use of each misses: 4 misses."
+   ],
+   "answer": "7, 5 and 4 misses"
+  },
+  {
+   "t": "cells",
+   "rows": [
+    {
+     "label": "Block read",
+     "cells": [
+      {
+       "v": 0
+      },
+      {
+       "v": 4
+      },
+      {
+       "v": 0
+      },
+      {
+       "v": 8
+      },
+      {
+       "v": 0
+      },
+      {
+       "v": 1
+      },
+      {
+       "v": 4
+      },
+      {
+       "v": 1
+      }
+     ]
+    },
+    {
+     "label": "Direct",
+     "cells": [
+      {
+       "v": "M",
+       "hl": false
+      },
+      {
+       "v": "M",
+       "hl": false
+      },
+      {
+       "v": "M",
+       "hl": false
+      },
+      {
+       "v": "M",
+       "hl": false
+      },
+      {
+       "v": "M",
+       "hl": false
+      },
+      {
+       "v": "M",
+       "hl": false
+      },
+      {
+       "v": "M",
+       "hl": false
+      },
+      {
+       "v": "H",
+       "hl": true
+      }
+     ]
+    },
+    {
+     "label": "2-way LRU",
+     "cells": [
+      {
+       "v": "M",
+       "hl": false
+      },
+      {
+       "v": "M",
+       "hl": false
+      },
+      {
+       "v": "H",
+       "hl": true
+      },
+      {
+       "v": "M",
+       "hl": false
+      },
+      {
+       "v": "H",
+       "hl": true
+      },
+      {
+       "v": "M",
+       "hl": false
+      },
+      {
+       "v": "M",
+       "hl": false
+      },
+      {
+       "v": "H",
+       "hl": true
+      }
+     ]
+    },
+    {
+     "label": "Fully LRU",
+     "cells": [
+      {
+       "v": "M",
+       "hl": false
+      },
+      {
+       "v": "M",
+       "hl": false
+      },
+      {
+       "v": "H",
+       "hl": true
+      },
+      {
+       "v": "M",
+       "hl": false
+      },
+      {
+       "v": "H",
+       "hl": true
+      },
+      {
+       "v": "M",
+       "hl": false
+      },
+      {
+       "v": "H",
+       "hl": true
+      },
+      {
+       "v": "H",
+       "hl": true
+      }
+     ]
+    }
+   ],
+   "caption": "The trace of the example. M = miss, H = hit (highlighted). The 4 misses of the fully associative cache are compulsory: 4 different blocks. The extra misses in the other rows are conflict misses."
+  },
+  {
+   "t": "formula",
+   "text": "Compulsory misses = number of different blocks used",
+   "where": "Cache empty at the start and no prefetching (blocks come in only when asked for)."
+  },
+  {
+   "t": "note",
+   "title": "More ways do not always win",
+   "text": "If a loop uses K + 1 blocks of the same set in a circle, LRU always throws out exactly the block needed next, so **every** access misses. Try blocks 0, 2, 4, 0, 2, 4 on the 2-way cache above: 6 misses out of 6."
+  },
+  {
+   "t": "h",
+   "text": "Tracing real addresses fast"
+  },
+  {
+   "t": "p",
+   "text": "Work in hexadecimal (base 16), where one digit is 4 bits. With 16 B blocks, the last hex digit is the offset: drop it. If the direct mapped cache has 256 lines, the next two hex digits are the index, and the rest is the tag. So `0x3A7C4` has offset 4, index `7C`, tag `3A`. Same index and same tag: same block. Same index and different tag: they compete."
+  },
+  {
+   "t": "p",
+   "text": "If a block has 64 B, the offset is 6 bits, which is one and a half hex digits. Then write the last two digits in binary."
+  },
+  {
+   "t": "p",
+   "text": "For a list that repeats many times on one direct mapped line: if the accesses change between different blocks, every change is a miss. If only one block uses the line, only its very first access misses."
+  },
+  {
+   "t": "h",
+   "text": "Working backwards"
+  },
+  {
+   "t": "p",
+   "text": "Exam questions often give the result and ask for a size. Use the same two facts. **Ways from the tag:** log₂ K = tag − A + log₂(cache size). **Cache size from one address:** if you know which line an address goes to, find the line number inside the address bits."
+  },
+  {
+   "t": "example",
+   "title": "Largest cache from one address",
+   "problem": "Memory has 16-bit byte addresses and the cache is direct mapped. The byte at `0xD0B4` goes to line 45 (lines start at 0). Block size and cache size are unknown powers of 2. What is the largest possible cache?",
+   "steps": [
+    "0xD0B4 = 1101 0000 1011 0100. And 45 = 101101 in binary.",
+    "Find 101101 in the address: 11010000**101101**00. It fits in only one place, so 2 bits are left on the right: offset = 2, block = 4 B.",
+    "The index may be longer than 6 bits if the extra bits on its left are 0, because leading zeros do not change the number 45.",
+    "Left of 101101 there are four 0s, and then a 1. So the index can have at most 6 + 4 = 10 bits.",
+    "Largest cache = 2^(10 + 2) = 4096 B = 4 KB. (The smallest is 2^(6 + 2) = 256 B.)"
+   ],
+   "answer": "4 KB"
+  },
+  {
+   "t": "p",
+   "text": "If the line number fits at more than one place in the address, work out each place and take the largest size."
+  },
+  {
+   "t": "h",
+   "text": "How code creates misses"
+  },
+  {
+   "t": "example",
+   "title": "Row order and column order",
+   "problem": "`int A[32][32]` has 4 B elements, is stored row by row, and starts at address 0. The cache is direct mapped, 1 KB, with 16 B blocks, and empty. Count the misses when all elements are read once (a) row by row, (b) column by column.",
+   "steps": [
+    "One block holds 16 / 4 = 4 elements. The cache has 1024 / 16 = 64 lines. The array has 1024 elements = 256 blocks.",
+    "(a) Row by row: neighbours are read together. Each block misses once and then hits 3 times. Misses = 256 out of 1024.",
+    "(b) Column by column: from A[0][j] to A[1][j] we jump one row = 128 B = 8 blocks. So the lines used are 0, 8, 16, …, 56 and then 0 again: only 8 different lines.",
+    "One column touches 32 blocks, but they share 8 lines. A block is thrown out before the next column can use it again. So every access misses: 1024."
+   ],
+   "answer": "(a) 256 misses (b) 1024 misses"
+  },
+  {
+   "t": "formula",
+   "text": "Misses in one scan in order = ⌈N × element size / block size⌉",
+   "where": "N elements read one after another, array starts at a block boundary, cache empty at the start, element not bigger than a block. Above: ⌈1024 × 4 / 16⌉ = 256."
+  },
+  {
+   "t": "p",
+   "text": "Would more ways help (b)? The number of sets changes, but 2-way or 4-way LRU still gives 1024 misses, because the 32 blocks of a column have only 8 lines between them. A fully associative cache of the same size can hold all 32 blocks and gives 256."
+  },
+  {
+   "t": "example",
+   "title": "Two arrays that fight",
+   "problem": "Arrays `A` and `B` have 256 elements of 4 B each. A starts at address 0 and B right after it at 1024. The cache is 1 KB with 16 B blocks, empty. The loop reads A[0], B[0], A[1], B[1], … to the end. Count the misses for (a) direct mapped, (b) 2-way LRU, (c) direct mapped, but B starts at 1040.",
+   "steps": [
+    "Accesses = 2 × 256 = 512. Each array has 1024 / 16 = 64 blocks. The cache has 64 lines.",
+    "(a) B[i] is exactly 1024 B = one cache size after A[i], so both go to the same line. They throw each other out every time: 512 misses.",
+    "(b) 32 sets with 2 lines: the two blocks of A and B live side by side. Only the first use of each block misses: 64 + 64 = 128.",
+    "(c) B is moved by one block, so A[i] and B[i] now use neighbouring lines: again 128 misses. Adding such a gap is called **padding**."
+   ],
+   "answer": "(a) 512 (b) 128 (c) 128"
+  },
+  {
+   "t": "h",
+   "text": "Writes: when does memory get the new value?"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Write-through**: every write also goes to memory. No dirty bit. A thrown-out block never needs to be written, because memory is already correct.",
+    "**Write-back**: only the cache changes, and the dirty bit is set. Memory is written when a dirty block leaves.",
+    "**Write-allocate**: on a write miss, bring the block into the cache first. Usually used with write-back.",
+    "**No-write-allocate**: on a write miss, write to memory only. Usually used with write-through."
+   ]
+  },
+  {
+   "t": "graph",
+   "gapX": 170,
+   "gapY": 130,
+   "nodes": [
+    {
+     "id": "i",
+     "label": "Not in\ncache",
+     "x": 0,
+     "y": 0.5
+    },
+    {
+     "id": "c",
+     "label": "Clean\ndirty = 0",
+     "x": 1.6,
+     "y": 1.5
+    },
+    {
+     "id": "d",
+     "label": "Dirty\ndirty = 1",
+     "x": 3.2,
+     "y": 0.5,
+     "hl": true
+    }
+   ],
+   "edges": [
+    {
+     "from": "i",
+     "to": "c",
+     "label": "read miss"
+    },
+    {
+     "from": "c",
+     "to": "d",
+     "label": "write hit"
+    },
+    {
+     "from": "c",
+     "to": "c",
+     "label": "read hit"
+    },
+    {
+     "from": "d",
+     "to": "d",
+     "label": "any hit"
+    },
+    {
+     "from": "i",
+     "to": "d",
+     "label": "write miss (allocate)"
+    },
+    {
+     "from": "d",
+     "to": "i",
+     "label": "evicted: write block to memory",
+     "curve": 0.4,
+     "hl": true
+    },
+    {
+     "from": "c",
+     "to": "i",
+     "label": "evicted: no write",
+     "curve": -0.6
+    }
+   ],
+   "caption": "Life of a block in a write-back, write-allocate cache. Only the highlighted path, from Dirty out of the cache, writes to memory."
+  },
+  {
+   "t": "p",
+   "text": "Here is the famous trap. “A read miss never writes to memory” is **false** for write-back. The read miss needs a place, the block thrown out may be dirty, and that block must be written first. A write miss with write-allocate can throw out a block in the same way."
+  },
+  {
+   "t": "example",
+   "title": "Counting memory traffic",
+   "problem": "Direct mapped, 4 lines, empty. The operations are W0, R1, W0, R4, W5, R0, W0, R5 (W0 = write to block 0, R1 = read block 1). Compare (a) write-back with write-allocate and (b) write-through with no-write-allocate.",
+   "steps": [
+    "Blocks 0 and 4 share line 0. Blocks 1 and 5 share line 1.",
+    "(a) W0 miss, load 0, dirty. R1 miss, load 1. W0 hit. R4 miss: 0 is dirty, so **write 0 to memory**, then load 4.",
+    "W5 miss: 1 is clean, load 5, dirty. R0 miss: 4 is clean, load 0. W0 hit, dirty. R5 hit.",
+    "(a) totals: 5 blocks read, 1 block written, and 2 dirty blocks (0 and 5) still in the cache to be written some day.",
+    "(b) W0 miss: memory only. R1 miss, load 1. W0 miss again: memory only. R4 miss, load 4. W5 miss: memory only.",
+    "R0 miss, load 0. W0 hit: cache and memory. R5 miss, load 5.",
+    "(b) totals: 4 blocks read, and 4 word writes to memory, one for each write operation."
+   ],
+   "answer": "(a) 3 hits, 5 block reads, 1 block write, 2 dirty blocks left (b) 1 hit, 4 block reads, 4 word writes"
+  },
+  {
+   "t": "h",
+   "text": "Cache, TLB and pages"
+  },
+  {
+   "t": "p",
+   "text": "With **virtual memory**, programs use virtual addresses. A **page table** gives the physical place of each page, and the **TLB** is a small cache of page table entries. Suppose the cache uses physical addresses, and that when a page is removed from memory its TLB entry and its cache blocks are made invalid. Then:"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "TLB hit means the page is in memory. So “TLB hit and page table miss” can never happen.",
+    "Page not in memory means none of its blocks is in the cache. So “page table miss and cache hit” can never happen.",
+    "TLB miss with page table hit and cache hit is fine: the page is in memory, only its translation was not in the TLB."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "One more word: an L1 and L2 pair is **inclusive** if every block in L1 is also in L2. Then when L2 throws out a block, L1 must drop its copy too."
+  },
+  {
+   "t": "p",
+   "text": "To be inclusive, L2 must be at least as large as L1, since it holds everything L1 holds. It does **not** mean that L1 must be write-through: with a write-back L1, the copy in L2 may simply be older for a while. In an **exclusive** pair a block is in L1 or in L2 but not in both, so the two sizes add up."
+  },
+  {
+   "t": "p",
+   "text": "**Virtually indexed, physically tagged (VIPT).** To save time, a cache can start looking up the set while the TLB is still translating. This is safe if index and offset lie fully inside the **page offset**, the low address bits that translation never changes. Index + offset = log₂(cache size / K), so:"
+  },
+  {
+   "t": "formula",
+   "text": "cache size / K ≤ page size",
+   "where": "Condition for a VIPT cache whose index bits need no translation. Example: 32 KB cache and 4 KB pages need K ≥ 8 ways."
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "table",
+   "head": [
+    "The question gives or asks",
+    "Safe steps",
+    "When the short way fails"
+   ],
+   "rows": [
+    [
+     "Sizes given, find tag, index, offset or directory",
+     "Address bits first. Then offset, sets, index; tag is the rest. Directory = lines × bits per line",
+     "Word addresses: count words, not bytes"
+    ],
+    [
+     "Tag size given, find ways",
+     "log₂ K = tag − A + log₂(cache size)",
+     "Sizes that are not powers of 2: count sets by division"
+    ],
+    [
+     "A list of addresses, hits and misses",
+     "Drop the offset, write (index, tag) for each, keep a small table for each set, in time order",
+     "K-way: keep the LRU or FIFO order of each set. Do not judge by the index alone"
+    ],
+    [
+     "Array loops",
+     "Elements per block, blocks per array, jump between two accesses, then which lines are used",
+     "The ⌈N × size / block⌉ rule needs reading in order and no conflicts"
+    ],
+    [
+     "True or false on write policies",
+     "Ask: is there a dirty bit? Is the block loaded on a write miss?",
+     "Policy pairs are only usual, not forced: write-through CAN use write-allocate"
+    ],
+    [
+     "TLB, page table and cache together",
+     "Page not in memory → no TLB hit and no cache hit",
+     "Needs physical addresses in the cache, and that blocks and TLB entries are made invalid when a page leaves"
+    ]
+   ]
+  },
+  {
+   "t": "note",
+   "title": "Common mistakes",
+   "text": "Using lines in place of sets for a K-way cache. Mixing word addresses with byte addresses. Counting tag bits inside the “cache size”. Adding K instead of log₂ K to the tag."
+  },
+  {
+   "t": "summary",
+   "items": [
+    "Address = tag | index | offset. Offset = log₂(block size), index = log₂(number of sets), tag = the rest.",
+    "Direct mapped: 1 line per set. K-way: K lines per set. Fully associative: one set, no index bits.",
+    "Set = block number mod number of sets, where block number = ⌊address / block size⌋.",
+    "Sets = cache size / (block size × K). Tag = A − log₂(cache size) + log₂ K, so doubling the ways of a cache of the same size adds 1 tag bit.",
+    "Tag directory = number of LINES × (tag + valid + dirty + others). “Cache size” means data only.",
+    "A K-way cache needs K comparators of tag width and a K-to-1 MUX.",
+    "LRU removes the block unused for the longest time; FIFO the one that came first, and hits do not change FIFO order. LRU needs at least ⌈log₂(K!)⌉ bits per set.",
+    "Cache empty at the start: compulsory misses = number of different blocks used. Reading N elements in order from the start of a block gives ⌈N × element size / block size⌉ misses.",
+    "Write-back has a dirty bit, and even a read miss can cause a write to memory. Write-through never has to write a removed block.",
+    "Write-allocate loads the block on a write miss; no-write-allocate does not, so nothing is thrown out.",
+    "TLB hit with page table miss is impossible. Page table miss with cache hit is impossible when blocks of a removed page are made invalid.",
+    "Inclusive: every L1 block is also in L2. VIPT without trouble needs cache size / K ≤ page size."
+   ]
+  },
+  {
+   "t": "check",
+   "q": "A 16 KB, 8-way cache has 64 B blocks and 40-bit byte addresses. Find tag, index and offset.",
+   "a": "Offset = log₂ 64 = 6. Sets = 2^14 / (2^6 × 2^3) = 2^5, so index = 5. Tag = 40 − 5 − 6 = 29. Formula check: 40 − 14 + 3 = 29."
+  },
+  {
+   "t": "check",
+   "q": "Direct mapped, 128 lines, 32 B blocks. Which line gets byte address 10000? Give the tag too.",
+   "a": "Block number = ⌊10000 / 32⌋ = 312. Line = 312 mod 128 = 56. Tag = ⌊312 / 128⌋ = 2."
+  },
+  {
+   "t": "check",
+   "q": "How many comparators, and of what width, does a 4-way cache with 256 sets need, if the tag has 20 bits?",
+   "a": "4 comparators of 20 bits each, one for each way. The number of sets does not matter."
+  },
+  {
+   "t": "check",
+   "q": "Can a write miss in a write-through, no-write-allocate cache throw out a block?",
+   "a": "No. The block is not brought into the cache, so nobody has to leave. If the cache is write-through but uses write-allocate, a block can be thrown out, but it is never dirty, so it is not written to memory."
+  },
+  {
+   "t": "check",
+   "q": "Two blocks, 3 and 11, are read in turn 10 times (3, 11, 3, 11, …, 20 reads). How many misses in an empty 8-line direct mapped cache, and in an empty 8-line 2-way LRU cache?",
+   "a": "Direct: 3 mod 8 = 3 and 11 mod 8 = 3, same line, always changing, so 20 misses. 2-way: 4 sets, 3 mod 4 = 3 and 11 mod 4 = 3, same set, but it holds both. So 2 misses and 18 hits."
+  }
+ ]
+}

@@ -1,0 +1,334 @@
+{
+ "id": "la-lu",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "Why split a matrix into two?"
+  },
+  {
+   "t": "p",
+   "text": "Suppose you must solve Ax = b for the same A and a hundred different b. Doing elimination a hundred times repeats the same work on A each time. **LU decomposition** does the work on A once and stores it. After that, each new b is cheap."
+  },
+  {
+   "t": "p",
+   "text": "The reason it helps: triangular systems are easy. If all entries above the diagonal are 0 (**lower triangular**, L), the first equation has one unknown, the second has two, and so on, so you can solve from the top down. If all entries below the diagonal are 0 (**upper triangular**, U), you solve from the bottom up."
+  },
+  {
+   "t": "formula",
+   "text": "A = L·U",
+   "where": "L is lower triangular and U is upper triangular, all of size n×n."
+  },
+  {
+   "t": "p",
+   "text": "There is some freedom in how to share the numbers between L and U, so a rule is fixed. **Doolittle:** L has 1s on its diagonal. **Crout:** U has 1s on its diagonal. If the question says \"L has unit diagonal\", it is Doolittle."
+  },
+  {
+   "t": "h",
+   "text": "Getting L and U from elimination"
+  },
+  {
+   "t": "p",
+   "text": "U is what elimination leaves behind. L is a record of what you did. When you do R2 ← R2 − 2·R1, you can undo it with R2 = (new R2) + 2·R1. L stores exactly this undo step. So the number m in **Rᵢ ← Rᵢ − m·Rⱼ** goes into place (i, j) of L **with the same sign**."
+  },
+  {
+   "t": "example",
+   "title": "Doolittle LU of a 3×3 matrix",
+   "problem": "A has rows (2, 1, 1), (4, 5, 4), (6, 9, 14).",
+   "steps": [
+    "Row 1 stays: it is row 1 of U.",
+    "R2 ← R2 − 2·R1 = (0, 3, 2). So l₂₁ = 2.",
+    "R3 ← R3 − 3·R1 = (0, 6, 11). So l₃₁ = 3.",
+    "R3 ← R3 − 2·R2 = (0, 0, 7). So l₃₂ = 2.",
+    "Check the last corner: row 3 of L times column 3 of U = 3×1 + 2×2 + 1×7 = 14 = a₃₃. Correct."
+   ],
+   "answer": "L has rows (1, 0, 0), (2, 1, 0), (3, 2, 1); U has rows (2, 1, 1), (0, 3, 2), (0, 0, 7)"
+  },
+  {
+   "t": "cells",
+   "tight": true,
+   "caption": "L (left three columns) next to U (right three columns). The highlighted entries of L are the multipliers 2, 3 and 2 from the elimination steps.",
+   "rows": [
+    {
+     "label": "row 1",
+     "cells": [
+      {
+       "v": "1",
+       "top": "L"
+      },
+      {
+       "v": "0",
+       "top": ""
+      },
+      {
+       "v": "0",
+       "top": ""
+      },
+      {
+       "v": "2",
+       "top": "U"
+      },
+      {
+       "v": "1",
+       "top": ""
+      },
+      {
+       "v": "1",
+       "top": ""
+      }
+     ]
+    },
+    {
+     "label": "row 2",
+     "cells": [
+      {
+       "v": "2",
+       "hl": true
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "0"
+      },
+      {
+       "v": "0"
+      },
+      {
+       "v": "3"
+      },
+      {
+       "v": "2"
+      }
+     ]
+    },
+    {
+     "label": "row 3",
+     "cells": [
+      {
+       "v": "3",
+       "hl": true
+      },
+      {
+       "v": "2",
+       "hl": true
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "0"
+      },
+      {
+       "v": "0"
+      },
+      {
+       "v": "7"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "For a 2×2 matrix `[[a,b],[c,d]]` with a ≠ 0 there is only one step, so you can write the answer directly:"
+  },
+  {
+   "t": "formula",
+   "text": "l₂₁ = c/a ;  u₁₁ = a ;  u₁₂ = b ;  u₂₂ = d − bc/a",
+   "where": "Doolittle. In any size, row 1 of U is row 1 of A, and column 1 of L is lᵢ₁ = aᵢ₁/a₁₁."
+  },
+  {
+   "t": "p",
+   "text": "**Crout from Doolittle.** When the diagonal entries of U are not 0, take each one out of its row and multiply it into the matching column of L. For the example, Crout gives L with rows (2, 0, 0), (4, 3, 0), (6, 6, 7) and U with rows (1, 1/2, 1/2), (0, 1, 2/3), (0, 0, 1). The product is the same A."
+  },
+  {
+   "t": "h",
+   "text": "Solving Ax = b with L and U"
+  },
+  {
+   "t": "p",
+   "text": "Write Ax = b as L(Ux) = b and give Ux a name, y. Now there are two easy systems. First **Ly = b**, from top to bottom (**forward substitution**). Then **Ux = y**, from bottom to top (**backward substitution**). L comes first because it is the outer matrix, next to b."
+  },
+  {
+   "t": "graph",
+   "gapX": 175,
+   "gapY": 90,
+   "caption": "The work on A (top) is done once. For each new b, only the two triangular solves (highlighted) are repeated.",
+   "nodes": [
+    {
+     "id": "a",
+     "label": "A",
+     "x": 0,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "l",
+     "label": "L and U",
+     "x": 1,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "b",
+     "label": "new b",
+     "x": 0,
+     "y": 1,
+     "shape": "box"
+    },
+    {
+     "id": "y",
+     "label": "solve Ly = b\ntop to bottom",
+     "x": 1,
+     "y": 1,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "u",
+     "label": "solve Ux = y\nbottom to top",
+     "x": 2.1,
+     "y": 1,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "x",
+     "label": "x",
+     "x": 3,
+     "y": 1,
+     "shape": "box"
+    }
+   ],
+   "edges": [
+    {
+     "from": "a",
+     "to": "l",
+     "label": "once"
+    },
+    {
+     "from": "l",
+     "to": "y"
+    },
+    {
+     "from": "l",
+     "to": "u"
+    },
+    {
+     "from": "b",
+     "to": "y"
+    },
+    {
+     "from": "y",
+     "to": "u",
+     "label": "y"
+    },
+    {
+     "from": "u",
+     "to": "x"
+    }
+   ]
+  },
+  {
+   "t": "example",
+   "title": "Solve with the L and U found above",
+   "problem": "Solve Ax = b with b = (5, 18, 38).",
+   "steps": [
+    "Ly = b: y₁ = 5. Then 2×5 + y₂ = 18, so y₂ = 8. Then 3×5 + 2×8 + y₃ = 38, so y₃ = 7.",
+    "Ux = y: 7x₃ = 7, so x₃ = 1.",
+    "3x₂ + 2×1 = 8, so x₂ = 2.",
+    "2x₁ + 2 + 1 = 5, so x₁ = 1.",
+    "Check with row 3 of A: 6 + 18 + 14 = 38. Correct."
+   ],
+   "answer": "x = (1, 2, 1)"
+  },
+  {
+   "t": "p",
+   "text": "**Cost.** For a dense n×n matrix, finding L and U takes about (2/3)n³ operations. Each new b then takes only about 2n². For n = 100 that is about 667,000 against 20,000."
+  },
+  {
+   "t": "h",
+   "text": "Determinant from LU"
+  },
+  {
+   "t": "formula",
+   "text": "det A = u₁₁ · u₂₂ · ... · uₙₙ",
+   "where": "Doolittle without row swaps, because det L = 1. Each row swap multiplies the result by −1."
+  },
+  {
+   "t": "p",
+   "text": "In the example det A = 2×3×7 = 42. This also explains two facts. If A is invertible, then det L and det U are both non-zero, so both L and U are invertible. If A is singular and L has unit diagonal, then **some diagonal entry of U is 0**."
+  },
+  {
+   "t": "h",
+   "text": "When does LU exist?"
+  },
+  {
+   "t": "p",
+   "text": "Elimination divides by the pivot. If the pivot is 0, the method stops. The matrix `[[0,1],[1,0]]` is invertible, but LU would need l₁₁·u₁₁ = 0. Then either row 1 or column 1 of the product would be all zeros, and it is not. So there is no LU form."
+  },
+  {
+   "t": "p",
+   "text": "The **leading principal minors** are the determinants of the top-left 1×1, 2×2, ..., n×n blocks. Block k of A is (block k of L)·(block k of U), so its determinant is u₁₁·...·u_kk. That gives the rule:"
+  },
+  {
+   "t": "note",
+   "title": "Existence rule",
+   "text": "An **invertible** A has an LU form without row swaps ⇔ all its leading principal minors are non-zero. Then the Doolittle form is unique. \"Invertible\" alone is not enough."
+  },
+  {
+   "t": "p",
+   "text": "If a pivot is 0, swap rows. A **permutation matrix** P (the identity with its rows reordered) records the swaps. **PA = LU exists for every square matrix A.**"
+  },
+  {
+   "t": "example",
+   "title": "When a row swap is needed",
+   "problem": "Find PA = LU and det A for A with rows (1, 2, 1), (2, 4, 5), (1, 3, 2).",
+   "steps": [
+    "The leading 2×2 minor is 1×4 − 2×2 = 0, so expect trouble.",
+    "R2 ← R2 − 2·R1 = (0, 0, 3). R3 ← R3 − 1·R1 = (0, 1, 1). The pivot in row 2 is 0.",
+    "Swap rows 2 and 3, **and swap their stored multipliers too**. Now the multipliers are 1 for the new row 2 and 2 for the new row 3.",
+    "L has rows (1, 0, 0), (1, 1, 0), (2, 0, 1). U has rows (1, 2, 1), (0, 1, 1), (0, 0, 3).",
+    "The product of the diagonal of U is 3. One swap gives det A = −3."
+   ],
+   "answer": "P swaps rows 2 and 3; det A = −3"
+  },
+  {
+   "t": "h",
+   "text": "Symmetric matrices"
+  },
+  {
+   "t": "p",
+   "text": "If A is symmetric, L and U are **not** symmetric in general. A triangular symmetric matrix would have to be diagonal. For A = `[[4,2],[2,5]]`, Doolittle gives L = `[[1,0],[1/2,1]]` and U = `[[4,2],[0,4]]`."
+  },
+  {
+   "t": "p",
+   "text": "If A is symmetric and **positive definite** (all eigenvalues are positive), it can be split as **A = LLᵀ**, called **Cholesky** decomposition. For the same A, L = `[[2,0],[1,2]]`."
+  },
+  {
+   "t": "note",
+   "title": "Common mistakes",
+   "text": "Putting −m in L instead of +m. Solving Ux = y before Ly = b. Forgetting the sign change of det after a row swap."
+  },
+  {
+   "t": "check",
+   "q": "For A = [[2,6],[3,k]] with unit diagonal L, find L and U. For which k is A singular?",
+   "a": "l₂₁ = 3/2 and u₂₂ = k − 9. So L = [[1,0],[3/2,1]] and U = [[2,6],[0,k − 9]]. A is singular for k = 9. LU still exists then, but U has a 0 on its diagonal."
+  },
+  {
+   "t": "check",
+   "q": "PA = LU with two row swaps, and U has diagonal 2, −1, 5. L has unit diagonal. What is det A?",
+   "a": "2 × (−1) × 5 = −10. Two swaps give (−1)² = 1. So det A = −10."
+  },
+  {
+   "t": "check",
+   "q": "Elimination uses R3 ← R3 + 4·R2. What goes into l₃₂?",
+   "a": "Write it as R3 − (−4)·R2. So m = −4 and l₃₂ = −4."
+  },
+  {
+   "t": "check",
+   "q": "Does [[0,2],[3,4]] have an LU form without swaps?",
+   "a": "No. It is invertible (det = −6), but its first leading minor is 0."
+  }
+ ]
+}

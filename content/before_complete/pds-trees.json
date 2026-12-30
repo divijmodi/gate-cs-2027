@@ -1,0 +1,569 @@
+{
+ "id": "pds-trees",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "The problem: data with levels"
+  },
+  {
+   "t": "p",
+   "text": "Lists put items in one line. But much data has levels: folders inside folders, a company with managers, an expression like (a + b) * c. A **tree** stores such data. One node is at the top, and every other node hangs below exactly one node."
+  },
+  {
+   "t": "tree",
+   "root": {
+    "label": "A",
+    "hl": true,
+    "children": [
+     {
+      "label": "B",
+      "children": [
+       {
+        "label": "D"
+       },
+       {
+        "label": "E"
+       }
+      ]
+     },
+     {
+      "label": "C",
+      "children": [
+       null,
+       {
+        "label": "F",
+        "children": [
+         {
+          "label": "G"
+         },
+         null
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "caption": "A binary tree with 7 nodes. We use it as the main example. The root A is highlighted."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Root**: the top node (A). **Edge**: a line between two nodes.",
+    "**Parent and child**: B is the parent of D and E. D and E are **siblings**.",
+    "**Leaf**: a node with no children (D, E, G). **Internal node**: a node with at least one child (A, B, C, F).",
+    "**Ancestors** of G: the nodes on the way up, F, C, A. **Subtree** of C: C and everything below it.",
+    "**Depth** of a node: number of edges from the root down to it. The depth of G is 3.",
+    "**Height** of a tree: number of edges on the longest path from the root to a leaf. Here it is 3 (A, C, F, G)."
+   ]
+  },
+  {
+   "t": "note",
+   "title": "Edges or nodes?",
+   "text": "Some questions count nodes on the longest path. Then this tree has height 4. The two definitions differ by 1. Always read the definition in the question. This chapter counts edges, so one single node has height 0."
+  },
+  {
+   "t": "p",
+   "text": "**A tree with n nodes has n - 1 edges.** Reason: every node except the root has exactly one edge going up to its parent."
+  },
+  {
+   "t": "h",
+   "text": "Binary trees and their special shapes"
+  },
+  {
+   "t": "p",
+   "text": "In a **binary tree** each node has at most two children, called left and right. The side matters: a node with only a left child is different from a node with only a right child."
+  },
+  {
+   "t": "tree",
+   "root": {
+    "label": "shapes",
+    "shape": "box",
+    "children": [
+     {
+      "label": "full",
+      "shape": "box",
+      "children": [
+       {
+        "label": "1",
+        "children": [
+         {
+          "label": "2"
+         },
+         {
+          "label": "3",
+          "children": [
+           {
+            "label": "4"
+           },
+           {
+            "label": "5"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "complete",
+      "shape": "box",
+      "children": [
+       {
+        "label": "1",
+        "children": [
+         {
+          "label": "2",
+          "children": [
+           {
+            "label": "4"
+           },
+           {
+            "label": "5"
+           }
+          ]
+         },
+         {
+          "label": "3",
+          "children": [
+           {
+            "label": "6"
+           },
+           null
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "perfect",
+      "shape": "box",
+      "children": [
+       {
+        "label": "1",
+        "children": [
+         {
+          "label": "2",
+          "children": [
+           {
+            "label": "4"
+           },
+           {
+            "label": "5"
+           }
+          ]
+         },
+         {
+          "label": "3",
+          "children": [
+           {
+            "label": "6"
+           },
+           {
+            "label": "7"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "caption": "Three special shapes. In the complete tree the last level is filled from the left. The boxes are only labels, not nodes."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Full** (or strict): every node has 0 or 2 children.",
+    "**Complete**: every level is full except maybe the last one, and the last level is filled from left to right without gaps. Heaps use this shape.",
+    "**Perfect**: every internal node has 2 children and all leaves are on the same level."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "In the picture, the full tree is not complete, because its last level has a gap on the left. The complete tree is not full, because node 3 has one child. Some books use these words differently, so trust the definition in the question."
+  },
+  {
+   "t": "h",
+   "text": "Counting facts, with reasons"
+  },
+  {
+   "t": "p",
+   "text": "**Leaves and two-child nodes.** Let n0, n1, n2 be the number of nodes with 0, 1 and 2 children. Count the nodes: n = n0 + n1 + n2. Count the edges from the parents' side: n - 1 = n1 + 2·n2. Subtract the two lines, and n1 disappears:"
+  },
+  {
+   "t": "formula",
+   "text": "n0 = n2 + 1",
+   "where": "Every non-empty binary tree. One-child nodes do not matter. In our tree: leaves D, E, G = 3; two-child nodes A, B = 2."
+  },
+  {
+   "t": "p",
+   "text": "**Full binary tree.** Here n1 = 0, so n = n0 + n2 = 2·n2 + 1. So n is always odd, internal nodes = (n - 1)/2 and leaves = (n + 1)/2."
+  },
+  {
+   "t": "p",
+   "text": "**Full k-ary tree.** Every internal node has exactly k children. With I internal nodes there are k·I edges, so n = k·I + 1. The leaves are n - I."
+  },
+  {
+   "t": "formula",
+   "text": "n = k·I + 1,   leaves = (k - 1)·I + 1",
+   "where": "Every internal node has exactly k children."
+  },
+  {
+   "t": "p",
+   "text": "**Height limits.** Level i has at most 2^i nodes, because each level can at most double the level above. Adding levels 0 to h gives 1 + 2 + ... + 2^h = 2^(h+1) - 1. At the other end, height h needs at least one node on each of h + 1 levels."
+  },
+  {
+   "t": "formula",
+   "text": "h + 1 ≤ n ≤ 2^(h+1) - 1,   so   floor(log₂ n) ≤ h ≤ n - 1",
+   "where": "Binary tree with n ≥ 1 nodes, height in edges."
+  },
+  {
+   "t": "p",
+   "text": "In a **full** binary tree each level below the root has at least 2 nodes, because children come in pairs. So n ≥ 2h + 1, and the maximum height is (n - 1)/2."
+  },
+  {
+   "t": "example",
+   "title": "leaves from given degrees",
+   "problem": "(a) In a tree every internal node has exactly 3 children, and there are 13 internal nodes. How many leaves? (b) In another rooted tree, 3 nodes have 3 children, 4 nodes have 2 children, 5 nodes have 1 child, and the rest are leaves. How many leaves?",
+   "steps": [
+    "(a) n = 3·13 + 1 = 40. Leaves = 40 - 13 = 27. The formula agrees: 2·13 + 1 = 27.",
+    "(b) Count the edges from the parents' side: 3·3 + 4·2 + 5·1 = 22.",
+    "So n = 22 + 1 = 23.",
+    "Nodes that are not leaves: 3 + 4 + 5 = 12. Leaves = 23 - 12 = 11."
+   ],
+   "answer": "(a) 27, (b) 11"
+  },
+  {
+   "t": "h",
+   "text": "Traversals: visiting every node"
+  },
+  {
+   "t": "p",
+   "text": "To **traverse** a tree is to visit each node once. The three recursive orders differ only in when the root is visited. Left always comes before right."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Traversal",
+    "Order",
+    "Our tree"
+   ],
+   "rows": [
+    [
+     "Preorder",
+     "root, left, right",
+     "A B D E C F G"
+    ],
+    [
+     "Inorder",
+     "left, root, right",
+     "D B E A C G F"
+    ],
+    [
+     "Postorder",
+     "left, right, root",
+     "D E B G F C A"
+    ],
+    [
+     "Level order",
+     "level by level",
+     "A B C D E F G"
+    ]
+   ]
+  },
+  {
+   "t": "code",
+   "code": "struct node { char data; struct node *left, *right; };\n\nvoid inorder(struct node *t) {\n    if (t == NULL) return;\n    inorder(t->left);\n    printf(\"%c \", t->data);     /* visit BETWEEN the two calls */\n    inorder(t->right);\n}"
+  },
+  {
+   "t": "p",
+   "text": "For preorder move the `printf` line before both calls. For postorder move it after both calls. Nothing else changes."
+  },
+  {
+   "t": "p",
+   "text": "**Check the inorder of our tree.** Left part of A: D B E. Then A. Then the part of C: C has no left child, so C comes first, and then the part of F: G, F. Together: D B E A C G F."
+  },
+  {
+   "t": "p",
+   "text": "**Fast way by hand.** Draw a line around the tree, starting at the left of the root and going down first. You pass each node on its left side (write it for preorder), below it (inorder) and on its right side (postorder). Draw single children clearly to the left or right, or the inorder will be wrong."
+  },
+  {
+   "t": "p",
+   "text": "The line meets the leaves from left to right only once. So the **leaves appear in the same order in all three**: here D, E, G."
+  },
+  {
+   "t": "p",
+   "text": "**Cost.** Each node gets a constant amount of work, so the time is O(n). The stack holds one call for each node on the current path, so the space is O(h). That is O(n) for a chain and O(log n) for a perfect tree."
+  },
+  {
+   "t": "p",
+   "text": "**Level order** needs a queue. Visit the front node and add its children at the rear. A node that is added earlier is visited earlier, so the levels come out in order."
+  },
+  {
+   "t": "code",
+   "code": "void levelOrder(struct node *root) {\n    struct node *q[100];                    /* room for 100 enqueues */\n    int front = 0, rear = 0;\n    if (root != NULL) q[rear++] = root;\n    while (front < rear) {\n        struct node *t = q[front++];        /* dequeue and visit */\n        printf(\"%c \", t->data);\n        if (t->left  != NULL) q[rear++] = t->left;\n        if (t->right != NULL) q[rear++] = t->right;\n    }\n}"
+  },
+  {
+   "t": "h",
+   "text": "Rebuild a tree from two traversals"
+  },
+  {
+   "t": "p",
+   "text": "Preorder tells you the root (first item). Inorder tells you what is left of the root and what is right. Together they fix one tree, if all keys are distinct. Postorder can replace preorder: its **last** item is the root."
+  },
+  {
+   "t": "example",
+   "title": "preorder + inorder to postorder",
+   "problem": "Preorder: P Q S T R U V W. Inorder: S Q T P U V R W. Find the postorder.",
+   "steps": [
+    "The root is P. In the inorder, S Q T is on the left and U V R W is on the right.",
+    "The left part has 3 items, so its preorder is the next 3 items: Q S T. The root is Q, with S on the left and T on the right.",
+    "The right part has preorder R U V W and inorder U V R W. The root is R. Left of R: U V. Right: W.",
+    "For U V: the preorder gives root U. In the inorder V comes after U, so V is the right child of U.",
+    "Postorder = (S T Q), then (V U W R), then P."
+   ],
+   "answer": "S T Q V U W R P"
+  },
+  {
+   "t": "tree",
+   "root": {
+    "label": "P",
+    "children": [
+     {
+      "label": "Q",
+      "children": [
+       {
+        "label": "S"
+       },
+       {
+        "label": "T"
+       }
+      ]
+     },
+     {
+      "label": "R",
+      "children": [
+       {
+        "label": "U",
+        "children": [
+         null,
+         {
+          "label": "V"
+         }
+        ]
+       },
+       {
+        "label": "W"
+       }
+      ]
+     }
+    ]
+   },
+   "caption": "The rebuilt tree. V is the right child of U."
+  },
+  {
+   "t": "p",
+   "text": "**Preorder + postorder is not enough.** Take preorder A B and postorder B A. B is a child of A, but is it left or right? Both fit. The same doubt exists for every node with exactly one child, and the choices are independent."
+  },
+  {
+   "t": "tree",
+   "root": {
+    "label": "same pre and post",
+    "shape": "box",
+    "children": [
+     {
+      "label": "1",
+      "shape": "box",
+      "children": [
+       {
+        "label": "A",
+        "children": [
+         {
+          "label": "B"
+         },
+         null
+        ]
+       }
+      ]
+     },
+     {
+      "label": "2",
+      "shape": "box",
+      "children": [
+       {
+        "label": "A",
+        "children": [
+         null,
+         {
+          "label": "B"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "caption": "Two different trees with the same preorder (A B) and the same postorder (B A). The boxes are only labels."
+  },
+  {
+   "t": "formula",
+   "text": "trees with the same preorder and postorder = 2^k",
+   "where": "k = number of nodes with exactly one child, distinct labels. If k = 0 (full binary tree), the tree is unique."
+  },
+  {
+   "t": "h",
+   "text": "How many binary trees are there?"
+  },
+  {
+   "t": "p",
+   "text": "Let T(n) be the number of shapes with n nodes. One node is the root. If the left part has i nodes, the right part has n - 1 - i. Choose the two parts independently and add over all i:"
+  },
+  {
+   "t": "formula",
+   "text": "T(n) = Σ T(i)·T(n - 1 - i), i = 0 to n - 1   =   C(2n, n)/(n + 1)",
+   "where": "T(0) = 1. Values for n = 1, 2, 3, ...: 1, 2, 5, 14, 42, 132. These are the Catalan numbers."
+  },
+  {
+   "t": "p",
+   "text": "For n = 3: T(0)T(2) + T(1)T(1) + T(2)T(0) = 2 + 1 + 2 = 5."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**With n distinct labels**: each shape can be labelled in n! ways, so there are n!·C(2n, n)/(n + 1) trees. For n = 3: 6·5 = 30.",
+    "**With maximum height n - 1**: the tree is a chain. Each of the n - 1 lower nodes is a left or a right child, so there are 2^(n-1) shapes. For n = 4: 8."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Expression trees"
+  },
+  {
+   "t": "p",
+   "text": "In an **expression tree** the leaves are operands (values) and the internal nodes are operators. Brackets are not needed, because the shape shows what is done first. Preorder gives the prefix form and postorder gives the postfix form. Inorder gives infix, but you must add the brackets yourself."
+  },
+  {
+   "t": "tree",
+   "root": {
+    "label": "*",
+    "hl": true,
+    "children": [
+     {
+      "label": "+",
+      "children": [
+       {
+        "label": "a"
+       },
+       {
+        "label": "b"
+       }
+      ]
+     },
+     {
+      "label": "-",
+      "children": [
+       {
+        "label": "c"
+       },
+       {
+        "label": "/",
+        "children": [
+         {
+          "label": "d"
+         },
+         {
+          "label": "e"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "caption": "Expression tree of (a + b) * (c - d / e)."
+  },
+  {
+   "t": "example",
+   "title": "use the expression tree",
+   "problem": "For the tree above write the prefix and postfix forms. Then find the value for a = 2, b = 3, c = 10, d = 8, e = 4.",
+   "steps": [
+    "Preorder: * then (+ a b) then (- c / d e).",
+    "Postorder: (a b +) then (c d e / -) then *.",
+    "The value is computed bottom-up: 2 + 3 = 5, 8 / 4 = 2, 10 - 2 = 8, 5 * 8 = 40."
+   ],
+   "answer": "Prefix * + a b - c / d e, postfix a b + c d e / - *, value 40"
+  },
+  {
+   "t": "h",
+   "text": "Recursive functions on trees"
+  },
+  {
+   "t": "p",
+   "text": "Most tree functions follow one pattern: give the answer for NULL, ask the left subtree, ask the right subtree, then combine."
+  },
+  {
+   "t": "code",
+   "code": "int height(struct node *t) {                /* counted in edges */\n    if (t == NULL) return -1;\n    int a = height(t->left), b = height(t->right);\n    return 1 + (a > b ? a : b);\n}\nint leaves(struct node *t) {\n    if (t == NULL) return 0;\n    if (t->left == NULL && t->right == NULL) return 1;\n    return leaves(t->left) + leaves(t->right);\n}"
+  },
+  {
+   "t": "p",
+   "text": "Why does height return -1 for NULL? A leaf must have height 0, and 1 + max(-1, -1) = 0. If the function returned 0 for NULL, it would count nodes instead of edges."
+  },
+  {
+   "t": "code",
+   "code": "int f(struct node *t) {\n    if (t == NULL) return 0;\n    int a = f(t->left), b = f(t->right);\n    if (t->left != NULL && t->right != NULL) return a + b + 1;\n    return a + b;\n}"
+  },
+  {
+   "t": "example",
+   "title": "find what the function computes",
+   "problem": "What does the function f above return for our first tree (A to G), and what does it compute in general?",
+   "steps": [
+    "For NULL it returns 0. For a leaf both calls return 0, so it returns 0.",
+    "1 is added only at a node where both children exist.",
+    "B has D and E, so f(B) = 1. F has one child, so f(F) = 0, and f(C) = 0.",
+    "A has two children: f(A) = 1 + 0 + 1 = 2.",
+    "So f counts the nodes with two children. By n0 = n2 + 1, the number of leaves is f + 1 = 3."
+   ],
+   "answer": "2; it counts the nodes with exactly two children"
+  },
+  {
+   "t": "note",
+   "title": "Common mistakes",
+   "text": "Mixing height in edges and in nodes. Thinking that complete means full. Putting the one-child nodes into n0 = n2 + 1. For a forest of t trees, use edges = n - t, not n - 1."
+  },
+  {
+   "t": "h",
+   "text": "Check yourself"
+  },
+  {
+   "t": "check",
+   "q": "A binary tree has 12 leaves and 7 nodes with exactly one child. How many nodes does it have?",
+   "a": "n2 = 12 - 1 = 11. Total = 12 + 7 + 11 = 30."
+  },
+  {
+   "t": "check",
+   "q": "What are the smallest and the largest possible heights (in edges) of a binary tree with 40 nodes?",
+   "a": "Smallest: floor(log₂ 40) = 5. Largest: 39, a chain."
+  },
+  {
+   "t": "check",
+   "q": "A tree has preorder A B C and postorder C B A. How many binary trees fit?",
+   "a": "B is the only child of A, and C is the only child of B. Two nodes (A and B) have exactly one child, so 2² = 4 trees."
+  },
+  {
+   "t": "check",
+   "q": "Someone gives you the inorder and the level order of a binary tree with distinct keys. Can you rebuild the tree?",
+   "a": "Yes. The first key of the level order is the root. Inorder splits the other keys into left and right. Keep the level order of each part and repeat."
+  },
+  {
+   "t": "check",
+   "q": "How many NULL pointers are there in a binary tree with n nodes, if each node has a left and a right pointer?",
+   "a": "There are 2n pointers. n - 1 of them are used, one for each edge. So 2n - (n - 1) = n + 1 are NULL."
+  }
+ ]
+}

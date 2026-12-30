@@ -1,0 +1,40 @@
+# Chapter check: maths1 (la-matrices, la-systems, la-eigen, la-lu, calc-limits, calc-maxmin, calc-mvt, calc-integration), 2026-12-30
+
+## Checked
+- Every sentence was read and judged by reasoning, proof or counterexample.
+- Matrix products, determinants, LU factors, powers, null spaces, integrals and most limits were recomputed in Node.js; the short algebra was redone by hand. No worked answer was wrong.
+- Every plotted curve was compared with its function. All agree to under 0.7 px, except x·sin(1/x), which is off by up to 1.5 px near 0, where coordinate rounding matters.
+- The diagrams were rendered and looked at, except the last one in calc-integration (triangle under y = x), which was cut off in the image; its coordinates were checked by script. No text overlaps were seen.
+- la-systems needed no change. content/maths.json was not changed.
+
+## Changes (before -> after, reason)
+- la-matrices: "A row swap keeps only |det| and rank safe: it can destroy symmetry and change the trace." -> "A row swap keeps |det|, rank and null space (reordering equations does not change their solutions). But it can destroy symmetry and change the trace.". False: the null space also stays (the correction already made in the notes)
+- la-matrices: "After that, big powers are only powers of a number." -> "After that, big powers are only powers of a number. The trick works whenever A² is a multiple of I, so compute A² first. Trace 0 is not the only case: 3I has trace 6 and (3I)² = 9I. If A² is not a multiple of I, use eigenvalues (see the chapter on eigenvalues).". Notes correction: the trace alone does not decide whether the shortcut works
+- la-matrices: "make zeros using "add a multiple of a row", then multiply the diagonal." -> "make zeros using "add a multiple of a row", then multiply the diagonal. If you must swap two rows to get a non-zero pivot, change the sign of the result once per swap.". Missing step: a zero pivot needs a swap
+- la-matrices: "A matrix with det = 0 is called **singular**." -> "(Eigenvalues have their own chapter: 0 is an eigenvalue means Av = 0 for some v ≠ 0.) A square matrix with det = 0 is called **singular**.". Term used before it was defined
+- la-eigen: "**Row operations change eigenvalues.** Use them" -> "**Row operations change eigenvalues in general.** Use them". Not every row operation changes them (notes correction)
+- la-eigen: "That works only when the two share the same eigenvector, as with A + cI." -> "It is guaranteed only when λ and μ belong to the same eigenvector v, because then (A + B)v = λv + μv. A + cI is such a case.". "Only when" was false: λ + μ can also be an eigenvalue by coincidence; reason added
+- la-eigen: "eigenvectors of different λ are also perpendicular" -> "2×2 case: (trace)² − 4·det = (a − d)² + 4b² ≥ 0, so the roots are real. True for every size". The "why" cell gave another fact, not a reason
+- la-eigen: "`[[0,1],[−1,0]]` has λ² + 1 = 0" -> "A² = −AᵀA has no positive eigenvalue, so λ² ≤ 0. Example: `[[0,1],[−1,0]]` has λ² + 1 = 0". The "why" cell gave only an example
+- la-eigen: "Why perpendicular for symmetric A: take" -> "For symmetric A, eigenvectors of different eigenvalues are also **perpendicular**. Why: take". The fact was moved out of the table
+- la-eigen: "A is diagonalisable ⇔ the two are equal for every λ (complex λ allowed)." -> "A is diagonalisable over the complex numbers ⇔ the two are equal for every λ. To do it with real P and D, all λ must also be real.". Notes correction: a 90° rotation has equal multiplicities but is not diagonalisable over ℝ
+- la-eigen: "It does not by itself mean "not diagonalisable"." -> "It does not by itself mean "not diagonalisable". And the 90° rotation `[[0,−1],[1,0]]` has two different eigenvalues, i and −i. So it is diagonalisable with complex matrices, but not with real ones.". Example for the real/complex point
+- la-eigen: "An idempotent matrix is diagonalisable, so the rank is the number of non-zero eigenvalues: 3." -> "Now the rank. A(Ax) = Ax, so every non-zero vector Ax is an eigenvector for 1. These vectors give rank A independent eigenvectors for 1. The null space gives 5 − rank A more for 0. Together that is 5, so A is diagonalisable, and rank A = how often 1 appears = 3.". "An idempotent matrix is diagonalisable" was used without a reason
+- la-lu: "Take each diagonal entry of U out of its row and multiply it into the matching column of L." -> "When the diagonal entries of U are not 0, take each one out of its row and multiply it into the matching column of L.". Dividing a row by a zero diagonal entry is impossible
+- calc-limits: "If you get a normal number (and no division by 0), that is the limit." -> "If you get a normal number (and no division by 0), that is the limit, as long as the expression is built from continuous functions such as polynomials, roots, eˣ and sin x. For a floor or a piecewise rule, test both sides instead.". False for floor and piecewise functions: ⌊x⌋ at 1 gives 1 but has no limit
+- calc-limits: "as x → a is just f′(a)." -> "as x → a is just f′(a), when f is differentiable at a.". Condition missing (notes correction)
+- calc-limits: "It exists only if the slope from the left equals the slope from the right." -> "It exists only if the slope from the left and the slope from the right are finite and equal.". A vertical tangent has equal but infinite slopes
+- calc-limits: "but both sides rise to height 1." -> "but both sides rise to height 1. The dots mark the zeros at x = π and x = −π.". The labels π and −π stood 14px away from the crossings with nothing marking the point
+- calc-mvt: "is the case f(a) = f(b): then f′(c) = 0" -> "is the case f(a) = f(b). If f is continuous on [a, b] and differentiable on (a, b), then f′(c) = 0". Conditions were not stated
+- calc-mvt: "So if f′ has k real roots, f has **at most k + 1**." -> "So if f is differentiable everywhere and f′ has k real roots, f has **at most k + 1**.". Condition missing: |x| − 1 has 2 roots but f′ has none
+- calc-mvt: "Compute g at the two ends. Opposite signs prove that such a y exists." -> "If f is continuous, so is g. Compute g at the two ends. Opposite signs then prove that such a y exists.". Continuity is needed for the intermediate value theorem
+- calc-maxmin: "First derivative: sign of f′ from left to right" -> "First derivative, when f is continuous at c: sign of f′ from left to right". Notes correction: without continuity at c the test can fail
+- calc-maxmin: "no change: neither" -> "same sign on both sides: neither". "No change" would include f′ = 0 on both sides (constant function)
+- calc-maxmin: "That is a hilltop." -> "That is a hilltop. The first test also works where f′(c) does not exist, for example at a corner. But f must be continuous at c. Take f(x) = −x² for x ≠ 0 with f(0) = −5: f′ changes from + to −, yet 0 is not a maximum.". Reason for the new condition
+- calc-integration: "and six strips of width 0.5. The strips" -> "and six strips of width 0.5. The height of each strip is the value of x² at the middle of the strip. The strips". The sum 8.9375 can only be reproduced if the midpoint heights are stated
+- calc-limits: "(missing)" -> "(xⁿ)′ = n·xⁿ⁻¹ ;  (eˣ)′ = eˣ ;  (aˣ)′ = aˣ·ln a ;  (ln x)′ = 1/x ;  (sin x)′ = cos x ;  (cos x)′ = −sin x ;  (tan x)′ = 1/cos²x ;  (√x)′ = 1/(2√x)". Coverage: standard derivatives are in the notes and are needed for L’Hôpital
+- calc-limits: "(missing)" -> "**Three ways to be discontinuous.** **Removable:** the limit exists but is not f(a), or f(a) is missing (the hole in the first picture). Setting f(a) to the limit repairs it. **Jump:** the left and right limits are finite but different. **Infinite:** f grows to +∞ or −∞ on at least one side.". Coverage: types of discontinuity are in the notes
+- calc-limits, picture of sin x / x: added a dot at each of x = π and x = −π.
+
+## Not confirmed
+- Theorem statements (LU existence, L’Hôpital, diagonalisability, mean value theorems) were checked by reasoning and counterexample, not looked up in a textbook.

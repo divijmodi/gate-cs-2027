@@ -1,0 +1,569 @@
+{
+ "id": "dbms-btree-bplus",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "The problem: an index that must grow"
+  },
+  {
+   "t": "p",
+   "text": "A multilevel index finds a record with a few block reads. But when rows are inserted, a sorted, packed index has no free space. You would have to move many entries. The **B tree** and the **B+ tree** solve this. They are multilevel indexes that leave some free space in each node and repair themselves after each insert and delete."
+  },
+  {
+   "t": "p",
+   "text": "One **node** is one disk block. A node with room for hundreds of keys makes the tree very wide and very short. The cost of a search is the number of levels, so short is good."
+  },
+  {
+   "t": "h",
+   "text": "What a node looks like"
+  },
+  {
+   "t": "cells",
+   "rows": [
+    {
+     "label": "internal node",
+     "cells": [
+      {
+       "v": "P1",
+       "hl": true
+      },
+      {
+       "v": "20"
+      },
+      {
+       "v": "P2",
+       "hl": true
+      },
+      {
+       "v": "40"
+      },
+      {
+       "v": "P3",
+       "hl": true
+      }
+     ]
+    },
+    {
+     "label": "leads to",
+     "cells": [
+      {
+       "v": "< 20",
+       "w": 1.6
+      },
+      {
+       "v": "20 to 39",
+       "w": 1.8
+      },
+      {
+       "v": "≥ 40",
+       "w": 1.6
+      }
+     ]
+    }
+   ],
+   "caption": "An internal B+ tree node with 2 keys and 3 child pointers. The keys are fences between the children."
+  },
+  {
+   "t": "p",
+   "text": "A node with m children always has **m − 1 keys**, because a key stands between every two neighbouring pointers. The keys in a node are sorted. To search for 30: it is at least 20 and less than 40, so follow P2."
+  },
+  {
+   "t": "h",
+   "text": "B tree and B+ tree"
+  },
+  {
+   "t": "p",
+   "text": "Both are **balanced**: all leaves are at the same level. The difference is where the pointers to the records are."
+  },
+  {
+   "t": "table",
+   "head": [
+    "",
+    "B tree",
+    "B+ tree"
+   ],
+   "rows": [
+    [
+     "Record pointers",
+     "In every node",
+     "Only in the leaves"
+    ],
+    [
+     "Each key appears",
+     "Once",
+     "In a leaf, and maybe also above as a guide"
+    ],
+    [
+     "Leaves linked?",
+     "No",
+     "Yes, each leaf points to the next"
+    ],
+    [
+     "Search can end",
+     "At any level",
+     "Only at a leaf"
+    ],
+    [
+     "Fan-out of internal nodes",
+     "Smaller",
+     "Larger, so the tree is usually shorter"
+    ]
+   ]
+  },
+  {
+   "t": "tree",
+   "root": {
+    "label": "30",
+    "shape": "box",
+    "hl": true,
+    "children": [
+     {
+      "label": "10 20",
+      "shape": "box"
+     },
+     {
+      "label": "30 40",
+      "shape": "box"
+     }
+    ]
+   },
+   "caption": "A B+ tree with the keys 10, 20, 30, 40. The key 30 is in the leaf (the real entry) and also in the root (only a guide). The leaves are linked from left to right."
+  },
+  {
+   "t": "p",
+   "text": "**Range search** (“keys from 20 to 35”) is easy in a B+ tree: go down once to 20, then follow the leaf links until you pass 35. In a B tree you must walk up and down the tree. This is a main reason why databases use B+ trees."
+  },
+  {
+   "t": "h",
+   "text": "Order, and the half-full rule"
+  },
+  {
+   "t": "p",
+   "text": "The **order** tells how big a node is. But books define it differently, so always read the definition in the question."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Definition",
+    "Meaning"
+   ],
+   "rows": [
+    [
+     "Order p (used here)",
+     "A node has at most p **child pointers**, so at most p − 1 keys"
+    ],
+    [
+     "Order d",
+     "A node has d to 2d **keys**. Here d is the **minimum**"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "If the question says “at most 4 keys per node”, use it directly: then p = 5. With order p, the rules are:"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Node",
+    "Minimum",
+    "Maximum"
+   ],
+   "rows": [
+    [
+     "Internal, not root",
+     "⌈p/2⌉ children",
+     "p children"
+    ],
+    [
+     "B+ leaf",
+     "⌈(p−1)/2⌉ keys",
+     "p − 1 keys"
+    ],
+    [
+     "B tree node, not root",
+     "⌈p/2⌉ − 1 keys",
+     "p − 1 keys"
+    ],
+    [
+     "Root (not a leaf)",
+     "2 children",
+     "p children"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The B tree rule for keys is the same in leaves and internal nodes: for p = 5 it is at least 2 keys. Why half full? It keeps the tree short and does not waste space. Why is the root free from this rule? When the old root splits, the new root starts with one key and two children. There is nothing more to put in it."
+  },
+  {
+   "t": "h",
+   "text": "Finding the order from the block size"
+  },
+  {
+   "t": "p",
+   "text": "A node must fit in one block. Let B = block size, K = key size, P = size of a child pointer (block pointer), Pr = size of a record pointer."
+  },
+  {
+   "t": "formula",
+   "text": "B+ internal:  p × P + (p − 1) × K ≤ B\nB tree node:  p × P + (p − 1) × (K + Pr) ≤ B\nB+ leaf:  L × (K + Pr) + P ≤ B",
+   "where": "p child pointers have p − 1 keys between them. In a B tree each key also carries a record pointer. A B+ leaf has L keys with record pointers, and one pointer P to the next leaf. If the node has a header, subtract it from B first."
+  },
+  {
+   "t": "formula",
+   "text": "p = ⌊(B + K) / (K + P)⌋      p = ⌊(B + K + Pr) / (K + Pr + P)⌋      L = ⌊(B − P) / (K + Pr)⌋",
+   "where": "The same three rules, solved for p, p and L. Always round down."
+  },
+  {
+   "t": "example",
+   "title": "Order and number of levels",
+   "problem": "B = 1024 bytes, K = 8, P = 6, Pr = 7. There are 300,000 keys, one entry for each record. Find the order of B+ internal nodes, of a B tree node, the leaf capacity, and the smallest number of levels for both trees.",
+   "steps": [
+    "B+ internal: p = ⌊(1024 + 8) / 14⌋ = ⌊73.7⌋ = 73. Test: 73×6 + 72×8 = 1014 ≤ 1024.",
+    "B tree: p = ⌊(1024 + 8 + 7) / 21⌋ = ⌊49.5⌋ = 49. Test: 49×6 + 48×15 = 1014 ≤ 1024.",
+    "B+ leaf: L = ⌊(1024 − 6) / 15⌋ = ⌊67.9⌋ = 67.",
+    "B+ tree, all nodes full: leaves ⌈300000 / 67⌉ = 4478. Next level ⌈4478 / 73⌉ = 62. Next ⌈62 / 73⌉ = 1. That is 3 levels.",
+    "B tree with 3 levels holds at most 49³ − 1 = 117,648 keys. Not enough. With 4 levels: 49⁴ − 1 = 5,764,800. So 4 levels."
+   ],
+   "answer": "p = 73 (B+), p = 49 (B), L = 67. At least 3 levels for the B+ tree, 4 for the B tree"
+  },
+  {
+   "t": "p",
+   "text": "To read one record through the B+ tree index: one block per level, plus one block for the record. Here 3 + 1 = 4, if nothing is in memory."
+  },
+  {
+   "t": "h",
+   "text": "How many keys fit in h levels?"
+  },
+  {
+   "t": "p",
+   "text": "Count level by level. For the **maximum**, every node has p children, so there are p^(h−1) leaves with p − 1 keys each. For the **minimum**, the root has 2 children, and every other internal node has ⌈p/2⌉."
+  },
+  {
+   "t": "table",
+   "head": [
+    "h levels, order p",
+    "Maximum keys",
+    "Minimum keys"
+   ],
+   "rows": [
+    [
+     "B+ tree (h ≥ 2)",
+     "p^(h−1) × (p − 1)",
+     "2 × ⌈p/2⌉^(h−2) × ⌈(p−1)/2⌉"
+    ],
+    [
+     "B tree",
+     "p^h − 1",
+     "2 × ⌈p/2⌉^(h−1) − 1"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Why p^h − 1 for a B tree? The keys of **all** nodes count. The number of nodes is 1 + p + … + p^(h−1) = (p^h − 1)/(p − 1), and each has p − 1 keys. For p = 4 and h = 3: the B+ tree holds 8 to 48 keys, the B tree 7 to 63. Here h counts **levels**. If a question counts height in edges, it is one less."
+  },
+  {
+   "t": "h",
+   "text": "Insertion in a B+ tree"
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "Go down to the correct leaf. Put the key there in sorted order.",
+    "If the leaf has too many keys, **split** it in two. **Copy** the first key of the right leaf up into the parent.",
+    "If the parent now has too many keys, split it too. **Move** its middle key up.",
+    "If the root splits, make a new root. Only then does the tree get one level higher."
+   ]
+  },
+  {
+   "t": "note",
+   "title": "Copy in a leaf, move in an internal node",
+   "text": "A leaf key is a real entry, so it must stay in the leaf: only a copy goes up. An internal key is only a guide. After the split it is needed one level higher and no longer below, so it moves."
+  },
+  {
+   "t": "p",
+   "text": "Take order p = 4: at most 3 keys per node. Leaves split 2 and 2. If the parts cannot be equal, we give the left node one more. A question normally tells you its own rule."
+  },
+  {
+   "t": "tree",
+   "root": {
+    "label": "20 40 60",
+    "shape": "box",
+    "children": [
+     {
+      "label": "5 10 15",
+      "shape": "box"
+     },
+     {
+      "label": "20 30",
+      "shape": "box",
+      "hl": true
+     },
+     {
+      "label": "40 50 55",
+      "shape": "box"
+     },
+     {
+      "label": "60 70",
+      "shape": "box"
+     }
+    ]
+   },
+   "caption": "The start. To insert 35, go to the leaf 20 30. It has a free place, so nothing else changes."
+  },
+  {
+   "t": "example",
+   "title": "One insert, two splits",
+   "problem": "Insert 35 and then 45 into this B+ tree of order 4.",
+   "steps": [
+    "35: 20 ≤ 35 < 40, so the second leaf becomes 20 30 35. No split.",
+    "45: 40 ≤ 45 < 60, so the third leaf becomes 40 45 50 55. This is 4 keys, too many.",
+    "Leaf split: 40 45 and 50 55. **Copy** 50 up. The root becomes 20 40 50 60, with 5 children. Too many.",
+    "Root split: the left node takes 3 children and the keys 20 40. The right node takes 2 children and the key 60. The key between them, 50, **moves** up.",
+    "50 is the only key of the new root. The tree now has 3 levels."
+   ],
+   "answer": "Root 50, below it the nodes 20 40 and 60, and five leaves (see the next diagram)"
+  },
+  {
+   "t": "tree",
+   "root": {
+    "label": "50",
+    "shape": "box",
+    "hl": true,
+    "children": [
+     {
+      "label": "20 40",
+      "shape": "box",
+      "children": [
+       {
+        "label": "5 10 15",
+        "shape": "box"
+       },
+       {
+        "label": "20 30 35",
+        "shape": "box"
+       },
+       {
+        "label": "40 45",
+        "shape": "box"
+       }
+      ]
+     },
+     {
+      "label": "60",
+      "shape": "box",
+      "children": [
+       {
+        "label": "50 55",
+        "shape": "box",
+        "hl": true
+       },
+       {
+        "label": "60 70",
+        "shape": "box"
+       }
+      ]
+     }
+    ]
+   },
+   "caption": "After inserting 35 and 45. The key 50 is in the root and in a leaf, but not in the middle level: it was copied out of the leaf and then moved out of the old root."
+  },
+  {
+   "t": "p",
+   "text": "**Fast count of splits:** start at the leaf and count how many full nodes there are in a row on the way up. Each one splits. The number of new nodes is the number of splits, plus 1 if the root splits. The height grows only if **all** nodes on the path are full. (This is without moving keys to a sibling.)"
+  },
+  {
+   "t": "h",
+   "text": "Deletion in a B+ tree"
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "Delete the key from its leaf. If the leaf still has the minimum, stop.",
+    "If it has too few keys, **borrow** one from a neighbour under the same parent that has more than the minimum. Correct the key between them in the parent.",
+    "If no neighbour can give, **merge** with a neighbour. The parent loses one key and one child.",
+    "If the parent now has too few children, repair it in the same way. If the root has only one child left, that child becomes the root, and the tree is one level lower."
+   ]
+  },
+  {
+   "t": "example",
+   "title": "Borrow, then merge",
+   "problem": "From the last tree (order 4), delete 45 and then 60. A leaf needs at least ⌈3/2⌉ = 2 keys, an internal node at least 2 children.",
+   "steps": [
+    "45: the leaf 40 45 becomes 40. Too few. The left neighbour 20 30 35 has a spare key. Borrow 35: leaves 20 30 and 35 40. The parent key 40 changes to 35. The parent is now 20 35.",
+    "60: the leaf 60 70 becomes 70. Too few. The neighbour 50 55 has only the minimum, so merge: 50 55 70.",
+    "Their parent has now only 1 child. Too few. Its neighbour 20 35 has 3 children, so borrow the child 35 40.",
+    "In an internal node you borrow **through the parent**: the root key 50 comes down, and 35 goes up."
+   ],
+   "answer": "Root 35, below it the nodes 20 and 50, and four leaves"
+  },
+  {
+   "t": "tree",
+   "root": {
+    "label": "35",
+    "shape": "box",
+    "hl": true,
+    "children": [
+     {
+      "label": "20",
+      "shape": "box",
+      "children": [
+       {
+        "label": "5 10 15",
+        "shape": "box"
+       },
+       {
+        "label": "20 30",
+        "shape": "box"
+       }
+      ]
+     },
+     {
+      "label": "50",
+      "shape": "box",
+      "children": [
+       {
+        "label": "35 40",
+        "shape": "box",
+        "hl": true
+       },
+       {
+        "label": "50 55 70",
+        "shape": "box"
+       }
+      ]
+     }
+    ]
+   },
+   "caption": "After deleting 45 and 60. The leaf 35 40 has moved to the right half. The root key changed from 50 to 35."
+  },
+  {
+   "t": "p",
+   "text": "Now delete 10: the first leaf becomes 5 15. Fine. Delete 20: the leaf becomes 30, and its neighbour 5 15 cannot give, so they merge to 5 15 30. The parent has one child, and its neighbour has only 2 children. So these two merge as well, and the root key 35 comes **down** between them. The old root is empty and disappears:"
+  },
+  {
+   "t": "tree",
+   "root": {
+    "label": "35 50",
+    "shape": "box",
+    "children": [
+     {
+      "label": "5 15 30",
+      "shape": "box"
+     },
+     {
+      "label": "35 40",
+      "shape": "box"
+     },
+     {
+      "label": "50 55 70",
+      "shape": "box"
+     }
+    ]
+   },
+   "caption": "After deleting 10 and 20. The tree has 2 levels again."
+  },
+  {
+   "t": "p",
+   "text": "A deleted key may stay in an internal node as a guide. That is allowed, because it still separates the children correctly."
+  },
+  {
+   "t": "h",
+   "text": "The B tree: what is different"
+  },
+  {
+   "t": "p",
+   "text": "**Insert:** put the key in a leaf. If a node has too many keys, the middle key **moves** up, also from a leaf. Nothing is copied, because each key exists only once."
+  },
+  {
+   "t": "example",
+   "title": "B tree insertion",
+   "problem": "Order 5 (at most 4 keys). Insert 50, 20, 70, 10, 60, 30, 80, 40, 25.",
+   "steps": [
+    "50, 20, 70, 10 fill the root: 10 20 50 70.",
+    "60: the node 10 20 50 60 70 has 5 keys. The middle key 50 moves up. Leaves 10 20 and 60 70.",
+    "30, 80, 40: leaves 10 20 30 40 and 60 70 80. No split.",
+    "25: the leaf 10 20 25 30 40 has 5 keys. The middle key 25 moves up."
+   ],
+   "answer": "Root 25 50, leaves 10 20, 30 40, 60 70 80"
+  },
+  {
+   "t": "tree",
+   "root": {
+    "label": "25 50",
+    "shape": "box",
+    "hl": true,
+    "children": [
+     {
+      "label": "10 20",
+      "shape": "box"
+     },
+     {
+      "label": "30 40",
+      "shape": "box"
+     },
+     {
+      "label": "60 70 80",
+      "shape": "box"
+     }
+    ]
+   },
+   "caption": "The B tree after all nine inserts. The keys 25 and 50 are only in the root. They are not repeated in a leaf."
+  },
+  {
+   "t": "p",
+   "text": "**Delete:** if the key is in an internal node, replace it by the largest key of the subtree on its left (its predecessor) or the smallest key of the subtree on its right (its successor). Then that key is removed from its leaf. So the repair always starts at a leaf. Borrowing goes through the parent, and a merge pulls the parent key **down** into the merged node."
+  },
+  {
+   "t": "p",
+   "text": "In the tree above, delete 30. The leaf 40 has too few keys (the minimum is 2). Its left neighbour 10 20 cannot give, its right neighbour 60 70 80 can. So 50 comes down and 60 goes up: root 25 60, leaves 10 20, 40 50, 70 80."
+  },
+  {
+   "t": "h",
+   "text": "Common mistakes"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "Copying the key up when an **internal** node splits. It must move.",
+    "Moving the key up when a **B+ leaf** splits. It must be copied.",
+    "Using the half-full rule for the root.",
+    "Using the record pointer size in B+ internal nodes. They have only child pointers.",
+    "Mixing up levels and height in edges, or order p and order d."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Check yourself"
+  },
+  {
+   "t": "check",
+   "q": "A B+ tree of order 4 has the root 30 and the leaves 10 20 and 30 40 50. Insert 60. What is the tree now?",
+   "a": "The leaf 30 40 50 60 is too full. Split: 30 40 and 50 60. Copy 50 up. **Root 30 50, leaves 10 20, 30 40, 50 60.**"
+  },
+  {
+   "t": "check",
+   "q": "Order p = 5, 3 levels. What are the minimum and maximum numbers of keys in a B+ tree?",
+   "a": "Maximum: 5² × 4 = **100**. Minimum: 2 × ⌈5/2⌉ × ⌈4/2⌉ = 2 × 3 × 2 = **12**."
+  },
+  {
+   "t": "check",
+   "q": "In the B tree with root 25 60 and leaves 10 20, 40 50, 70 80 (order 5), delete 60, using the predecessor. If you must merge, use the left neighbour.",
+   "a": "The predecessor of 60 is 50. Put 50 in the root. The leaf 40 has too few keys, and no neighbour can give. Merge 10 20, the parent key 25, and 40. **Root 50, leaves 10 20 25 40 and 70 80.**"
+  },
+  {
+   "t": "check",
+   "q": "A dense B+ tree has 3 levels, and every leaf has 20 keys. You need the index entries of 100 consecutive keys, starting with the first key of a leaf. How many index nodes do you read?",
+   "a": "Go down: 3 nodes, the last one is the first leaf. 100 keys need 5 leaves, so read 4 more by the links. **7 nodes.**"
+  },
+  {
+   "t": "check",
+   "q": "Can a B+ tree get one level higher if the root is not full?",
+   "a": "No. It grows only when the root splits, and a root that is not full just takes the new key."
+  }
+ ]
+}

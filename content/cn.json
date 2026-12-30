@@ -1,0 +1,2397 @@
+{
+ "id": "cn",
+ "name": "Computer Networks",
+ "sources": [
+  {
+   "title": "GATE 2026 official download page (papers and keys)",
+   "url": "https://gate2026.iitg.ac.in/download.html"
+  },
+  {
+   "title": "GATE CS 2022 question paper (official)",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf"
+  },
+  {
+   "title": "GATE CS 2023 question paper (official)",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf"
+  },
+  {
+   "title": "GATE CS 2026 Set 1 question paper (official)",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf"
+  },
+  {
+   "title": "GATE CS 2026 Set 2 question paper (official)",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf"
+  },
+  {
+   "title": "GATE CS 2025 Set 1 question paper (official)",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf"
+  },
+  {
+   "title": "GATE CS 2025 Set 2 question paper (official)",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2025/CS22025.pdf"
+  },
+  {
+   "title": "GATE CS 2024 Set 1 question paper (official)",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf"
+  },
+  {
+   "title": "GATE CS 2024 Set 2 question paper (official)",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf"
+  },
+  {
+   "title": "GATE CS 2026 Set 1 answer key (official)",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS1_Keys.pdf"
+  },
+  {
+   "title": "GATE CS 2026 Set 2 answer key (official)",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS2_Keys.pdf"
+  },
+  {
+   "title": "GATE CS 2025 Set 1 answer key (official)",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS1_Keys.pdf"
+  },
+  {
+   "title": "GATE CS 2025 Set 2 answer key (official)",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS2_Keys.pdf"
+  },
+  {
+   "title": "GATE CS 2024 Set 1 final answer key (official)",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2024/CS1FinalAnswerKey.pdf"
+  },
+  {
+   "title": "GATE CS 2024 Set 2 final answer key (official)",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2024/CS2FinalAnswerKey.pdf"
+  },
+  {
+   "title": "GATE CS 2023 answer key (official)",
+   "url": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2023/CS_ANS_GATE2023.pdf"
+  },
+  {
+   "title": "GATE CS 2022 answer key (official)",
+   "url": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2022/cs_2022.pdf"
+  },
+  {
+   "title": "GATE CS 2021 Set 1 and 2 answer keys (official)",
+   "url": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf"
+  },
+  {
+   "title": "GATE CS 2020 paper file with answer key (official)",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2020/cs_2020.pdf"
+  },
+  {
+   "title": "RFC 791: Internet Protocol",
+   "url": "https://www.rfc-editor.org/rfc/rfc791.txt"
+  },
+  {
+   "title": "RFC 792: ICMP",
+   "url": "https://www.rfc-editor.org/rfc/rfc792.txt"
+  },
+  {
+   "title": "RFC 959: FTP",
+   "url": "https://www.rfc-editor.org/rfc/rfc959.txt"
+  },
+  {
+   "title": "RFC 1035: DNS",
+   "url": "https://www.rfc-editor.org/rfc/rfc1035.txt"
+  },
+  {
+   "title": "RFC 2131: DHCP",
+   "url": "https://www.rfc-editor.org/rfc/rfc2131.txt"
+  },
+  {
+   "title": "RFC 3021: 31 bit prefixes",
+   "url": "https://www.rfc-editor.org/rfc/rfc3021.txt"
+  },
+  {
+   "title": "RFC 3022: Traditional NAT",
+   "url": "https://www.rfc-editor.org/rfc/rfc3022.txt"
+  },
+  {
+   "title": "RFC 5681: TCP congestion control",
+   "url": "https://www.rfc-editor.org/rfc/rfc5681.txt"
+  },
+  {
+   "title": "RFC 6298: TCP retransmission timer",
+   "url": "https://www.rfc-editor.org/rfc/rfc6298.txt"
+  },
+  {
+   "title": "RFC 7323: TCP extensions (window scale)",
+   "url": "https://www.rfc-editor.org/rfc/rfc7323.txt"
+  },
+  {
+   "title": "RFC 9112: HTTP/1.1",
+   "url": "https://www.rfc-editor.org/rfc/rfc9112.txt"
+  },
+  {
+   "title": "RFC 9293: TCP",
+   "url": "https://www.rfc-editor.org/rfc/rfc9293.txt"
+  },
+  {
+   "title": "Peterson and Davie, Computer Networks: A Systems Approach - Architecture",
+   "url": "https://book.systemsapproach.org/foundation/architecture.html"
+  },
+  {
+   "title": "Peterson and Davie, Computer Networks: A Systems Approach - Performance",
+   "url": "https://book.systemsapproach.org/foundation/performance.html"
+  },
+  {
+   "title": "Peterson and Davie, Computer Networks: A Systems Approach - Error detection",
+   "url": "https://book.systemsapproach.org/direct/error.html"
+  },
+  {
+   "title": "Peterson and Davie, Computer Networks: A Systems Approach - Reliable transmission",
+   "url": "https://book.systemsapproach.org/direct/reliable.html"
+  },
+  {
+   "title": "Peterson and Davie, Computer Networks: A Systems Approach - Ethernet",
+   "url": "https://book.systemsapproach.org/direct/ethernet.html"
+  },
+  {
+   "title": "Peterson and Davie, Computer Networks: A Systems Approach - Switching basics",
+   "url": "https://book.systemsapproach.org/internetworking/switching.html"
+  },
+  {
+   "title": "Peterson and Davie, Computer Networks: A Systems Approach - Switched Ethernet",
+   "url": "https://book.systemsapproach.org/internetworking/ethernet.html"
+  },
+  {
+   "title": "Peterson and Davie, Computer Networks: A Systems Approach - Routing",
+   "url": "https://book.systemsapproach.org/internetworking/routing.html"
+  },
+  {
+   "title": "Peterson and Davie, Computer Networks: A Systems Approach - TCP",
+   "url": "https://book.systemsapproach.org/e2e/tcp.html"
+  },
+  {
+   "title": "Peterson and Davie, Computer Networks: A Systems Approach - Traditional applications",
+   "url": "https://book.systemsapproach.org/applications/traditional.html"
+  },
+  {
+   "title": "Linux manual: listen(2)",
+   "url": "https://man7.org/linux/man-pages/man2/listen.2.html"
+  },
+  {
+   "title": "Linux manual: accept(2)",
+   "url": "https://man7.org/linux/man-pages/man2/accept.2.html"
+  },
+  {
+   "title": "Linux manual: connect(2)",
+   "url": "https://man7.org/linux/man-pages/man2/connect.2.html"
+  },
+  {
+   "title": "ALOHAnet (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/ALOHAnet"
+  },
+  {
+   "title": "List of TCP and UDP port numbers (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/List_of_TCP_and_UDP_port_numbers"
+  },
+  {
+   "title": "GATE CS 2021 Set 2, Q.34 (CS section) (question page)",
+   "url": "https://gateoverflow.in/357506/gate-cse-2021-set-2-question-34"
+  },
+  {
+   "title": "GATE CS 2021 Set 1, Q.29 (CS section) (question page)",
+   "url": "https://gateoverflow.in/357422/gate-cse-2021-set-1-question-29"
+  },
+  {
+   "title": "GATE CS 2021 Set 2, Q.54 (CS section) (question page)",
+   "url": "https://gateoverflow.in/357483/gate-cse-2021-set-2-question-54"
+  },
+  {
+   "title": "GATE CS 2021 Set 1, Q.49 (CS section) (question page)",
+   "url": "https://gateoverflow.in/357402/gate-cse-2021-set-1-question-49"
+  },
+  {
+   "title": "GATE CS 2021 Set 2, Q.45 (CS section) (question page)",
+   "url": "https://gateoverflow.in/357495/gate-cse-2021-set-2-question-45"
+  },
+  {
+   "title": "GATE CS 2021 Set 1, Q.45 (CS section) (question page)",
+   "url": "https://gateoverflow.in/357406/gate-cse-2021-set-1-question-45"
+  },
+  {
+   "title": "GATE CS 2021 Set 1, Q.44 (CS section) (question page)",
+   "url": "https://gateoverflow.in/357407/gate-cse-2021-set-1-question-44"
+  },
+  {
+   "title": "GATE CS 2020, Q.55 (CS section) (question page)",
+   "url": "https://gateoverflow.in/333176/gate-cse-2020-question-55"
+  },
+  {
+   "title": "GATE CS 2014 Set 2, Q.24 (question page)",
+   "url": "https://gateoverflow.in/1982/gate2014-2-24"
+  },
+  {
+   "title": "GATE CS 2015 Set 2, Q.20 (question page)",
+   "url": "https://gateoverflow.in/8108/gate-cse-2015-set-2-question-20"
+  },
+  {
+   "title": "GATE CS 2017 Set 2, Q.18 (question page)",
+   "url": "https://gateoverflow.in/118209/gate-cse-2017-set-2-question-18"
+  },
+  {
+   "title": "GATE CS 2020, Q.25 (CS section) (question page)",
+   "url": "https://gateoverflow.in/333206/gate-cse-2020-question-25"
+  },
+  {
+   "title": "GATE CS 2005, Q.26 (question page)",
+   "url": "https://gateoverflow.in/1362/gate2005-26"
+  },
+  {
+   "title": "GATE CS 2021 Set 1, Q.8 (CS section) (question page)",
+   "url": "https://gateoverflow.in/357444/gate-cse-2021-set-1-question-8"
+  },
+  {
+   "title": "GATE CS 2019 question paper with answer key (official)",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2019/cs_2019.pdf"
+  }
+ ],
+ "topics": [
+  {
+   "id": "cn-layering",
+   "title": "Principles of layering",
+   "syllabus": [
+    "Principles of Layering"
+   ],
+   "priority": "low",
+   "priorityWhy": "We counted 1 direct question in the ten CS papers from 2021 to 2026 (2025 Set 1). It is easy marks and the base for all other topics.",
+   "mustKnow": [
+    "Layering splits a big network job into smaller parts. Each layer uses the service of the layer below and gives a service to the layer above.",
+    "Service interface: operations a layer gives to the layer above it on the same machine. Peer interface (protocol): message format and rules shared with the same layer on the other machine.",
+    "Peers talk indirectly. Data goes down the stack, over the link, and up the other stack. Only the physical layer sends real signals.",
+    "Encapsulation: each layer adds its own header (link layer also adds a trailer) to the data from above. It does not look inside that data.",
+    "The receiver removes headers in the reverse order.",
+    "Multiplexing key: a header field that says who gets the data next. Examples: Ethernet Type field, IP Protocol field, TCP/UDP port number.",
+    "Internet layers: application, transport, network (IP), link, physical. IP is the narrow middle of the hourglass.",
+    "Job by layer: link = node to next node (hop to hop); network = host to host across networks, with routing; transport = process to process.",
+    "Data unit names: segment (transport), packet or datagram (network), frame (link), bits (physical).",
+    "Devices: hub/repeater works at layer 1, switch/bridge at layer 2, router at layer 3.",
+    "A router removes the old link header and makes a new one on every hop. The source and destination IP addresses stay the same (unless NAT is used).",
+    "Main gain: you can change one layer without changing the others. Main cost: extra headers and some repeated work."
+   ],
+   "formulas": [
+    {
+     "name": "Header overhead efficiency",
+     "formula": "useful data / (useful data + all headers and trailers)",
+     "when": "Counting bytes on one link, no loss"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Which layer does this job?",
+     "steps": [
+      "One link only, uses MAC address or frames: link layer.",
+      "Finding a path across networks, uses IP address: network layer.",
+      "Between two processes, uses ports: transport layer."
+     ],
+     "validWhen": "Standard Internet or OSI style questions",
+     "failsWhen": "A job can live in more than one layer. Error checking is done at link, network (header only) and transport layers."
+    }
+   ],
+   "traps": [
+    "\"Transport layer does routing\" -> Routing is the network layer job. Transport works end to end.",
+    "\"A router keeps the same MAC addresses on each hop\" -> MAC addresses change at every router hop, IP addresses do not.",
+    "\"Destination MAC is the MAC of the switch\" -> A switch is transparent. For a remote host, the frame goes to the MAC of the first router."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2025 Set 1, Q.16",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "Match three OSI layers (network, transport, data link) with three jobs: packet routing; framing and error handling; host to host communication.",
+     "solution": [
+      "Network layer does packet routing.",
+      "Data link layer does framing and error handling.",
+      "Transport layer is left with host to host (end to end) communication."
+     ],
+     "answer": "(B) network - routing, transport - host to host, data link - framing and error handling",
+     "officialKey": "B",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf"
+    }
+   ]
+  },
+  {
+   "id": "cn-switching",
+   "title": "Circuit, packet and virtual circuit switching",
+   "syllabus": [
+    "Basics of switching (circuit, packet and virtual circuit)"
+   ],
+   "priority": "medium",
+   "priorityWhy": "The time to send data over several links was asked in 2024 Set 1 and 2026 Set 2. Direct theory questions on circuit and virtual circuit switching were not found in the 2021 to 2026 papers, but the 2027 syllabus names them.",
+   "mustKnow": [
+    "Circuit switching: a path is set up first and capacity is reserved on each link. No queueing after set up. Reserved capacity is wasted when the user is silent.",
+    "Packet switching: data is cut into packets. Links are shared on demand. Packets may wait in queues or be dropped.",
+    "Store and forward: a switch must receive the whole packet before it sends it on the next link.",
+    "Datagram packet switching: no set up. Every packet carries the full destination address. Packets may take different paths and may arrive out of order. The router keeps no per-connection state.",
+    "Virtual circuit: set up phase first, then all packets follow the same path in order. Each packet carries only a short virtual circuit identifier (VCI).",
+    "VCI has meaning on one link only. A switch maps (input port, input VCI) to (output port, output VCI). The VCI usually changes at each hop.",
+    "Virtual circuit set up costs at least one RTT before the first data packet. Datagram has no such wait.",
+    "If a switch fails, all virtual circuits through it break. Datagrams can be routed around the failure.",
+    "A virtual circuit is still packet switching. It does not always reserve bandwidth, so queueing is possible.",
+    "IP is a datagram network. ATM, Frame Relay and X.25 are virtual circuit networks. The old telephone network is circuit switched.",
+    "Circuit switching shares a link by FDM (each user gets a frequency band all the time) or TDM (each user gets a time slot)."
+   ],
+   "formulas": [
+    {
+     "name": "Circuit switching total time",
+     "formula": "S + M/B + k x d",
+     "when": "S = set up time, M = message bits, B = circuit rate, k = links, d = propagation delay per link. Tear down time not counted"
+    },
+    {
+     "name": "Store and forward, N equal packets",
+     "formula": "sum over links of (L/Ri + di) + (N - 1) x L/Rmin",
+     "when": "All packets have the same size L, sent back to back, no processing delay, no other traffic, enough buffer"
+    },
+    {
+     "name": "Same formula when all k links are equal",
+     "formula": "(N + k - 1) x L/R + k x d",
+     "when": "k identical links, that is k - 1 switches between the hosts"
+    },
+    {
+     "name": "Best packet data size",
+     "formula": "p = √(h x M/(k - 1))",
+     "when": "M = message bits, h = header bits per packet, k equal links with k > 1. Treats M/p as a real number, so check nearby whole values"
+    },
+    {
+     "name": "TDM rate per user",
+     "formula": "R/n",
+     "when": "Link rate R divided equally into n slots, one slot per user"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Store and forward in one line",
+     "steps": [
+      "Find the time for the first packet to reach the end: add L/R of each link plus propagation.",
+      "Find the slowest link (smallest R).",
+      "Add (N - 1) x L/Rmin."
+     ],
+     "validWhen": "Equal size packets, back to back, no other traffic. We checked it with random simulations.",
+     "failsWhen": "Packets of different size, or a last packet that is smaller, or cross traffic."
+    },
+    {
+     "title": "Very large file, tiny packets",
+     "steps": [
+      "Time is about file size / slowest link rate."
+     ],
+     "validWhen": "Many small packets, so the start-up part is negligible, and propagation is ignored",
+     "failsWhen": "The whole file is sent as one packet (then add size/R for each link)."
+    }
+   ],
+   "traps": [
+    "\"3 links means 3 routers\" -> k links have k - 1 switches between the two hosts.",
+    "\"Add the full file time on every link\" -> With many packets the links work in parallel. Only the slowest link sets the rate.",
+    "\"VCI is a global number\" -> It is local to one link.",
+    "\"Virtual circuit = circuit switching\" -> Virtual circuit still uses packets, stores and forwards them, and may queue them."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2024 Set 1, Q.36",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "A file of 10⁶ bytes is cut into chunks of 10³ bytes and sent back to back from P to R through router Q. Both links are 10⁶ bits/s. Propagation, processing and header sizes are ignored. When does R have the full file?",
+     "solution": [
+      "N = 1000 chunks, L = 8000 bits, L/R = 8 ms.",
+      "k = 2 equal links: time = (N + k - 1) x 8 ms = 1001 x 8 ms.",
+      "= 8.008 s."
+     ],
+     "answer": "(B) 8.008 s",
+     "officialKey": "B",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf"
+    },
+    {
+     "ref": "GATE CS 2026 Set 2, Q.21",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "A file of 4 million bytes goes over three links in a row: 2 Mbps, 500 kbps and 1 Mbps. No processing delay, propagation delay, overhead or other traffic. Find the total time (options 731, 64, 8, 16 s).",
+     "solution": [
+      "File = 32 x 10⁶ bits.",
+      "The slowest link is 500 kbps, so it sets the throughput.",
+      "Time = 32 x 10⁶ / (500 x 10³) = 64 s.",
+      "Sending the file as one single block would take 16 + 64 + 32 = 112 s, which is not an option."
+     ],
+     "answer": "(B) 64 s",
+     "officialKey": "B",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf"
+    }
+   ]
+  },
+  {
+   "id": "cn-performance",
+   "title": "Performance metrics: delay, throughput, bandwidth-delay product",
+   "syllabus": [
+    "Performance metrics"
+   ],
+   "priority": "high",
+   "priorityWhy": "Delay, throughput and utilisation calculations appear in most papers (2021 Set 1, 2022, 2023, 2024 Set 1, 2025 Set 2, both 2026 papers), often as 2 mark questions. Named directly in the 2027 syllabus.",
+   "mustKnow": [
+    "Total delay at a node = processing + queueing + transmission + propagation.",
+    "Transmission delay (Tt) = time to push all bits on the link. It depends on size and bandwidth, not on distance.",
+    "Propagation delay (Tp) = time for one bit to travel. It depends on distance and signal speed, not on size or bandwidth.",
+    "Bandwidth is the maximum rate of the link. Throughput is the rate really achieved.",
+    "Goodput counts only useful data, without headers and retransmissions.",
+    "Throughput of a path is limited by its slowest link (bottleneck).",
+    "Bandwidth-delay product = number of bits that fit in the pipe.",
+    "RTT = round trip time. In simple problems RTT = 2 x Tp.",
+    "To keep the link busy, the sender must have bandwidth x RTT of data (plus one frame) in flight.",
+    "Jitter = change in delay from packet to packet.",
+    "For rates: 1 kbps = 10³ bits/s and 1 Mbps = 10⁶ bits/s. For memory and window sizes, KB is often 2¹⁰ bytes. Always read the note in the question.",
+    "Size is usually in bytes and rate in bits. Multiply bytes by 8.",
+    "Higher bandwidth cuts transmission delay only. It cannot cut propagation delay."
+   ],
+   "formulas": [
+    {
+     "name": "Transmission delay",
+     "formula": "Tt = L/B",
+     "when": "L in bits, B in bits/s"
+    },
+    {
+     "name": "Propagation delay",
+     "formula": "Tp = d/v",
+     "when": "d = distance, v = signal speed in the medium"
+    },
+    {
+     "name": "One hop delay",
+     "formula": "L/B + d/v",
+     "when": "Time until the last bit arrives. No queueing, no processing"
+    },
+    {
+     "name": "a (delay ratio)",
+     "formula": "a = Tp/Tt = (d x B)/(v x L)",
+     "when": "Used in all utilisation formulas"
+    },
+    {
+     "name": "Bandwidth-delay product",
+     "formula": "BDP = B x delay",
+     "when": "Use one way delay for bits on the wire, RTT for bits in flight until the first ACK"
+    },
+    {
+     "name": "Length of one bit on the wire",
+     "formula": "v/B metres",
+     "when": "Signal speed v, rate B"
+    },
+    {
+     "name": "Throughput of a transfer",
+     "formula": "size / (RTT + size/B)",
+     "when": "One RTT is spent on the request, then data flows without waiting for ACKs"
+    },
+    {
+     "name": "Window limited throughput",
+     "formula": "min(B, W/RTT)",
+     "when": "W = bits sent per RTT, transmission time of a frame small compared with RTT"
+    },
+    {
+     "name": "Path throughput",
+     "formula": "min(R1, R2, ..., Rk)",
+     "when": "Long transfer, no other traffic"
+    },
+    {
+     "name": "Utilisation",
+     "formula": "throughput / bandwidth",
+     "when": "Useful sending time divided by total cycle time"
+    },
+    {
+     "name": "Message arrives with no bit error",
+     "formula": "(1 - p)ⁿ",
+     "when": "n bits, each bit flips independently with probability p"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Unit trick",
+     "steps": [
+      "1000 bits at 1 Mbps = 1 ms.",
+      "1000 bytes at 1 Mbps = 8 ms.",
+      "Scale from here: 10 times the rate gives one tenth of the time."
+     ],
+     "validWhen": "Always (k = 10³, M = 10⁶)",
+     "failsWhen": "Question says 1 K = 2¹⁰"
+    },
+    {
+     "title": "What happens if I change one thing?",
+     "steps": [
+      "Longer link: Tp up, a up, utilisation of stop-and-wait down.",
+      "Higher rate: Tt down, a up, utilisation down.",
+      "Bigger frame: Tt up, a down, utilisation up."
+     ],
+     "validWhen": "Stop-and-wait, or a fixed window that does not yet fill the link, on one link with no loss",
+     "failsWhen": "Utilisation is already 100% and W is still at least 1 + 2a after the change (it stays 100%). Lossy links, where bigger frames get more errors"
+    }
+   ],
+   "traps": [
+    "\"Faster link means less propagation delay\" -> Only distance and signal speed matter for propagation.",
+    "\"Forgetting 8\" -> 1000 bytes is 8000 bits.",
+    "\"BDP always uses one way delay\" -> For window size, use RTT.",
+    "\"High bandwidth always gives high utilisation\" -> With stop-and-wait, higher rate lowers utilisation."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2022, Q.59",
+     "type": "NAT",
+     "marks": 2,
+     "idea": "A satellite is 2100 km above an earth station. Link rate 100 Mbps, signal speed 3 x 10⁸ m/s. Time in ms until a 1000 byte packet is fully received?",
+     "solution": [
+      "Tp = 2.1 x 10⁶ / (3 x 10⁸) = 7 ms.",
+      "Tt = 8000 / 10⁸ = 0.08 ms.",
+      "Total = 7.08 ms."
+     ],
+     "answer": "7.08",
+     "officialKey": "7.07 to 7.09",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf"
+    },
+    {
+     "ref": "GATE CS 2023, Q.17",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "Two hosts use stop-and-wait on one link. In which case is link utilisation the lowest: long or short link, with high or low rate?",
+     "solution": [
+      "U = 1/(1 + 2a), a = d x B/(v x L).",
+      "U is lowest when a is largest.",
+      "So take the longer link and the higher rate."
+     ],
+     "answer": "(B) longer link and higher transmission rate",
+     "officialKey": "B",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf"
+    },
+    {
+     "ref": "GATE CS 2025 Set 1, Q.56",
+     "type": "NAT",
+     "marks": 2,
+     "idea": "A 5 bit message goes over a noisy channel. Each bit flips with probability 0.01, independent of others. Probability that it arrives with no error?",
+     "solution": [
+      "Every bit must be correct: 0.99⁵.",
+      "= 0.951 (three decimals)."
+     ],
+     "answer": "0.951",
+     "officialKey": "0.949 to 0.952",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf"
+    }
+   ]
+  },
+  {
+   "id": "cn-error",
+   "title": "Error detection: parity, checksum, CRC, Hamming",
+   "syllabus": [
+    "Data link layer: error detection"
+   ],
+   "priority": "high",
+   "priorityWhy": "CRC division was asked in 2021 Set 2 and 2026 Set 2, and Hamming code in 2021 Set 1. All were 2 mark questions with a fixed method.",
+   "mustKnow": [
+    "Hamming distance of two words = number of bits that differ. Distance of a code = smallest distance between any two valid words.",
+    "Single parity bit: detects any odd number of bit errors, misses any even number.",
+    "Two dimensional parity: corrects every single bit error. Detects every 2 and 3 bit error. Some 4 bit errors (corners of a rectangle) are missed.",
+    "CRC: the sender adds r check bits so that the full codeword is divisible by the generator. r = degree of the generator.",
+    "CRC division is modulo 2: subtraction is XOR, no carry and no borrow.",
+    "Receiver divides the received word by the generator. Remainder 0 means accept. Any other remainder means error.",
+    "CRC catches all single bit errors if the generator has at least two terms (highest and constant term).",
+    "CRC catches all odd-count errors if (x + 1) is a factor of the generator.",
+    "CRC with r check bits and constant term 1 catches all burst errors of length r or less.",
+    "Internet checksum: add 16 bit words with one's complement addition (wrap the carry), then flip all bits. Used by IP (header only), TCP and UDP.",
+    "The checksum is weaker than CRC. Two errors that cancel each other in the sum are missed.",
+    "Hamming code: check bits sit at positions 1, 2, 4, 8, ... Check bit at position 2ⁱ covers all positions whose binary form has bit i set.",
+    "Hamming code has distance 3, so it corrects any one bit error. With one extra overall parity bit it corrects one and detects two.",
+    "Ethernet uses CRC-32 as a 4 byte trailer."
+   ],
+   "formulas": [
+    {
+     "name": "Detect d errors",
+     "formula": "minimum distance ≥ d + 1",
+     "when": "Detection only"
+    },
+    {
+     "name": "Correct t errors",
+     "formula": "minimum distance ≥ 2t + 1",
+     "when": "Correction only"
+    },
+    {
+     "name": "Correct t and also detect d errors",
+     "formula": "minimum distance ≥ t + d + 1",
+     "when": "d ≥ t"
+    },
+    {
+     "name": "Hamming check bits",
+     "formula": "2ʳ ≥ m + r + 1",
+     "when": "m data bits, single error correction. Take the smallest r"
+    },
+    {
+     "name": "CRC codeword length",
+     "formula": "m + r bits",
+     "when": "r = degree of generator = generator bits - 1"
+    },
+    {
+     "name": "CRC missed bursts of length r + 1",
+     "formula": "1/2^(r-1) of them",
+     "when": "Generator has constant term 1, all burst patterns equally likely"
+    },
+    {
+     "name": "CRC missed bursts longer than r + 1",
+     "formula": "1/2^r of them",
+     "when": "Same conditions"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "CRC remainder fast",
+     "steps": [
+      "Write the data and add r zeros.",
+      "Under the leftmost 1, write the generator and XOR.",
+      "Slide to the next leftmost 1 and repeat until fewer than r + 1 bits are left.",
+      "The last r bits are the check bits. Keep leading zeros."
+     ],
+     "validWhen": "Always",
+     "failsWhen": "Never, but do not drop leading zeros of the remainder"
+    },
+    {
+     "title": "CRC check of options",
+     "steps": [
+      "Attach each option to the data in place of the zeros.",
+      "The right one gives remainder 0."
+     ],
+     "validWhen": "MCQ with 4 options",
+     "failsWhen": "Usually slower than one direct division"
+    },
+    {
+     "title": "Hamming by XOR of positions",
+     "steps": [
+      "Number positions from 1, starting at the correct end (read the layout in the question).",
+      "XOR the position numbers of all bits that are 1.",
+      "Result 0 means no error (even parity). Any other result is the position of the wrong bit."
+     ],
+     "validWhen": "Even parity, standard positions 1, 2, 4, 8 for check bits, at most one bit error",
+     "failsWhen": "Two or more errors, odd parity, or a different layout"
+    }
+   ],
+   "traps": [
+    "\"Add as many zeros as generator bits\" -> Add r = generator bits - 1 zeros.",
+    "\"Remainder 100 written as 1000 or 1\" -> Remainder always has exactly r bits.",
+    "\"Generator x³ + 1 is 101\" -> It is 1001. Write 0 for missing powers.",
+    "\"IP checksum covers data\" -> It covers the IP header only.",
+    "\"Position 1 is always the left bit\" -> In GATE 2021 position 1 was on the right."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2026 Set 2, Q.43",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "Data bits 110001011 are sent with CRC. Generator bits are 1001. Find the check bits.",
+     "solution": [
+      "r = 3, so divide 110001011000 by 1001 using XOR.",
+      "Remainder = 100.",
+      "Our script gives the same result."
+     ],
+     "answer": "(D) 100",
+     "officialKey": "D",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf"
+    },
+    {
+     "ref": "GATE CS 2021 Set 2, Q.34 (CS section)",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "CRC with generator x³ + x + 1. Message is 11000. Find the three check bits.",
+     "solution": [
+      "Generator = 1011, r = 3.",
+      "Divide 11000000 by 1011 using XOR.",
+      "Remainder = 100."
+     ],
+     "answer": "(C) 100",
+     "officialKey": "C",
+     "keyVerified": true,
+     "source": "https://gateoverflow.in/357506/gate-cse-2021-set-2-question-34"
+    },
+    {
+     "ref": "GATE CS 2021 Set 1, Q.29 (CS section)",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "A 12 bit Hamming codeword has positions 12 to 1 holding d8 d7 d6 d5 c8 d4 d3 d2 c4 d1 c2 c1. Data d8..d1 = 1 1 0 x 0 1 0 1 and checks c8 = y, c4 = 0, c2 = 1, c1 = 0. Find x and y.",
+     "solution": [
+      "Positions that hold 1: 12, 11, 6, 3, 2, plus 9 if x = 1 and 8 if y = 1.",
+      "XOR: 12 ⊕ 11 = 7, ⊕ 6 = 1, ⊕ 3 = 2, ⊕ 2 = 0.",
+      "It is already 0, so x = 0 and y = 0 (adding 9 or 8 or both would not give 0)."
+     ],
+     "answer": "(A) x = 0, y = 0",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gateoverflow.in/357422/gate-cse-2021-set-1-question-29"
+    }
+   ]
+  },
+  {
+   "id": "cn-mac",
+   "title": "Medium access control: ALOHA, CSMA, CSMA/CD",
+   "syllabus": [
+    "Data link layer: Medium Access Control"
+   ],
+   "priority": "medium",
+   "priorityWhy": "Pure ALOHA was asked in 2021 Set 2 and the CSMA/CD minimum frame in 2024 Set 2, both 2 mark numerical questions.",
+   "mustKnow": [
+    "MAC decides who sends on a shared channel.",
+    "Three families: channel partition (TDMA, FDMA, CDMA), random access (ALOHA, CSMA), taking turns (polling, token passing).",
+    "Pure ALOHA: send any time. Vulnerable time = 2 frame times.",
+    "Slotted ALOHA: send only at slot start. Vulnerable time = 1 frame time.",
+    "G = average number of transmission attempts per frame time (new + retries). S = successful frames per frame time.",
+    "CSMA: listen before sending. Collisions still happen because of propagation delay. Vulnerable time = Tp.",
+    "1-persistent: if busy, keep listening and send at once when idle. Non-persistent: if busy, wait a random time and then sense again. p-persistent (slotted): if idle, send with probability p, else wait for the next slot.",
+    "CSMA/CD: listen while sending. On collision, stop, send a jam signal and back off. Used in classic Ethernet.",
+    "To detect every collision, the sender must still be sending when the news of a collision comes back. Worst case is 2 x Tp.",
+    "CSMA/CA: used in Wi-Fi, because a radio cannot easily detect collisions while sending. It avoids collisions with waiting times, random backoff, ACKs and optional RTS/CTS.",
+    "Hidden terminal: two senders cannot hear each other but collide at the receiver. RTS/CTS helps."
+   ],
+   "formulas": [
+    {
+     "name": "Pure ALOHA",
+     "formula": "S = G x e^(-2G), max 1/(2e) ≈ 0.184 at G = 0.5",
+     "when": "Poisson attempts, equal frame size, many stations"
+    },
+    {
+     "name": "Slotted ALOHA",
+     "formula": "S = G x e^(-G), max 1/e ≈ 0.368 at G = 1",
+     "when": "Same conditions, sending only at slot starts"
+    },
+    {
+     "name": "Slotted channel, N stations",
+     "formula": "P(success in a slot) = N x p x (1 - p)^(N-1), best at p = 1/N",
+     "when": "Each of N stations sends with probability p in each slot, independently"
+    },
+    {
+     "name": "CSMA/CD minimum frame",
+     "formula": "L ≥ 2 x Tp x B = 2 x d x B/v",
+     "when": "No repeater delay and no jam time. If given, add extra delay to the round trip time"
+    },
+    {
+     "name": "CSMA/CD maximum distance",
+     "formula": "d ≤ L x v/(2 x B)",
+     "when": "Same conditions"
+    },
+    {
+     "name": "CSMA/CD efficiency model",
+     "formula": "1/(1 + 2e x a), a = Tp/Tt, about 1/(1 + 5.44a)",
+     "when": "Many stations at the best p, on average e contention slots of 2Tp per frame. If the question gives its own formula, use that"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "ALOHA in frames per second",
+     "steps": [
+      "G = total attempts per second x frame time.",
+      "S = G x e^(-2G) (pure) or G x e^(-G) (slotted).",
+      "Frames per second = S / frame time."
+     ],
+     "validWhen": "Poisson attempts and equal frames",
+     "failsWhen": "G given as new frames only. G must include retries"
+    },
+    {
+     "title": "Scale the minimum frame",
+     "steps": [
+      "Rate 10 times larger: minimum frame 10 times larger, or cable 10 times shorter."
+     ],
+     "validWhen": "Same signal speed, no repeater delay",
+     "failsWhen": "Repeater delay stays constant while cable length changes"
+    }
+   ],
+   "traps": [
+    "\"Use one way delay for minimum frame\" -> Use the round trip, 2 x Tp.",
+    "\"Slotted ALOHA max is at G = 0.5\" -> That is pure ALOHA. Slotted is at G = 1.",
+    "\"CSMA has no collisions\" -> Two stations may sense idle within Tp of each other.",
+    "\"CSMA/CD works on Wi-Fi\" -> Wi-Fi uses CSMA/CA."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2024 Set 2, Q.55",
+     "type": "NAT",
+     "marks": 2,
+     "idea": "Ethernet at 10⁸ bits/s, maximum segment 500 m, signal speed 2 x 10⁸ m/s. Smallest frame in bits for collision detection?",
+     "solution": [
+      "Tp = 500 / (2 x 10⁸) = 2.5 µs.",
+      "Round trip = 5 µs.",
+      "L = 5 µs x 10⁸ = 500 bits."
+     ],
+     "answer": "500",
+     "officialKey": "500 to 500",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf"
+    },
+    {
+     "ref": "GATE CS 2021 Set 2, Q.54 (CS section)",
+     "type": "NAT",
+     "marks": 2,
+     "idea": "Pure ALOHA on a 1 Mbps channel with 1000 bit frames. All stations together make 1000 attempts per second (Poisson). Throughput in frames per second, nearest integer?",
+     "solution": [
+      "Frame time = 1 ms, so G = 1000 x 0.001 = 1.",
+      "S = 1 x e^(-2) = 0.1353.",
+      "Frames per second = 0.1353 x 1000 ≈ 135."
+     ],
+     "answer": "135",
+     "officialKey": "130 to 140",
+     "keyVerified": true,
+     "source": "https://gateoverflow.in/357483/gate-cse-2021-set-2-question-54"
+    }
+   ]
+  },
+  {
+   "id": "cn-ethernet",
+   "title": "Ethernet: frame, backoff, switches",
+   "syllabus": [
+    "Data link layer: Ethernet"
+   ],
+   "priority": "medium",
+   "priorityWhy": "Ethernet facts are used inside other questions (2024 Set 2 addresses and minimum frame, 2025 Set 2 the 1500 byte limit). Ethernet is named in the 2027 syllabus.",
+   "mustKnow": [
+    "Frame: destination address 6 bytes, source address 6, type/length 2, data 46 to 1500, CRC 4.",
+    "Minimum frame 64 bytes, maximum 1518 bytes (header + data + CRC). The 8 byte preamble (with start delimiter) is not counted.",
+    "If data is less than 46 bytes, padding is added.",
+    "MTU of Ethernet = 1500 bytes. This is the largest IP packet, including the IP header.",
+    "MAC address = 48 bits, flat, no network part. All ones = broadcast. First bit sent = 1 means group (multicast) address.",
+    "A source address is always a single station address, never broadcast.",
+    "Classic Ethernet uses 1-persistent CSMA/CD with binary exponential backoff.",
+    "Slot time = 512 bit times = 51.2 µs at 10 Mbps.",
+    "After the n-th collision of a frame, pick k at random from 0 to 2^min(n,10) - 1 and wait k slots. Give up after 16 tries.",
+    "Ethernet service has no connection and no ACK. A frame with bad CRC is dropped silently.",
+    "Hub: one collision domain and one broadcast domain. Switch: each port is its own collision domain, still one broadcast domain. Router: separates broadcast domains.",
+    "Full duplex switched Ethernet has no collisions, so CSMA/CD is not used there.",
+    "VLAN tag has a 12 bit VLAN ID. Broadcasts stay inside one VLAN."
+   ],
+   "formulas": [
+    {
+     "name": "Minimum classic frame",
+     "formula": "2 x 25.6 µs x 10 Mbps = 512 bits = 64 bytes",
+     "when": "Classic 10 Mbps Ethernet, worst case round trip 51.2 µs"
+    },
+    {
+     "name": "Backoff wait",
+     "formula": "k x slot time, k from 0 to 2^min(n,10) - 1",
+     "when": "After the n-th collision of the same frame"
+    },
+    {
+     "name": "Two stations, both after their n-th collision",
+     "formula": "P(collide again) = 1/2ⁿ, P(a given one wins) = (1 - 1/2ⁿ)/2",
+     "when": "n ≤ 10, only these two stations, both chose from the same range"
+    },
+    {
+     "name": "Frame payload efficiency",
+     "formula": "data / (data + 18)",
+     "when": "Counting header 14 and CRC 4 only. Add 8 for preamble and 12 for the gap if asked"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Backoff race with different counters",
+     "steps": [
+      "Station A is at collision n1, B at n2. List A choices 0..2^n1 - 1 and B choices 0..2^n2 - 1.",
+      "Lower k wins. Equal k collides.",
+      "Example n1 = 1, n2 = 2: A wins 5/8, B wins 1/8, collision 2/8."
+     ],
+     "validWhen": "Two stations only, both ready to send again",
+     "failsWhen": "More stations are active or one has a new frame (its counter restarts at 0)"
+    },
+    {
+     "title": "Count domains",
+     "steps": [
+      "Collision domains: every separate link on a switch, bridge or router port is one. A link between two such devices counts once, not twice. All hubs joined together, with their hosts, are one.",
+      "Broadcast domains: count router interfaces (and VLANs)."
+     ],
+     "validWhen": "Half duplex links, no VLAN unless given",
+     "failsWhen": "Full duplex links, where collisions do not exist"
+    }
+   ],
+   "traps": [
+    "\"1500 includes the Ethernet header\" -> 1500 is the payload. The IP header is inside it.",
+    "\"64 byte minimum includes the preamble\" -> It does not.",
+    "\"A switch stops broadcasts\" -> Only a router (or VLAN) does.",
+    "\"k starts from 1\" -> k starts from 0, so a station may retry at once."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2024 Set 2, Q.23",
+     "type": "MSQ",
+     "marks": 1,
+     "idea": "X has a TCP connection to Y. Packets go from X through Ethernet switch S and then router R to Y. For a packet leaving X, which destination IP and MAC addresses are right?",
+     "solution": [
+      "Destination IP is the final host, so it is the IP of Y.",
+      "Destination MAC is the next layer-3 hop on this LAN, so it is the MAC of R.",
+      "Options with MAC of S or MAC of Y are wrong. Option with IP of R is wrong."
+     ],
+     "answer": "(B) only: destination IP is the IP of Y",
+     "officialKey": "B",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf"
+    }
+   ]
+  },
+  {
+   "id": "cn-flow",
+   "title": "Flow control and sliding window",
+   "syllabus": [
+    "TCP - flow control",
+    "Performance metrics"
+   ],
+   "priority": "high",
+   "priorityWhy": "We counted 5 questions in the ten papers from 2021 to 2026: 2021 Set 1, 2023, 2025 Set 2, 2026 Set 1 and 2026 Set 2. The method is always the same.",
+   "mustKnow": [
+    "Flow control stops a fast sender from filling up a slow receiver. Congestion control protects the network. They are different.",
+    "Stop-and-wait: send one frame, wait for its ACK. Needs 1 bit sequence numbers.",
+    "Sliding window: send up to W frames before an ACK is needed.",
+    "Go-Back-N: receiver window 1, out of order frames are thrown away, cumulative ACK. On timeout, resend all frames from the lost one.",
+    "Selective Repeat: receiver window > 1, out of order frames are stored. Only the lost frame is resent.",
+    "Sequence number limit: sender window + receiver window ≤ number of sequence numbers.",
+    "TCP uses a byte based sliding window. The receiver tells its free buffer in the Window field (rwnd).",
+    "TCP ACK is cumulative and gives the next byte expected. TCP receivers usually keep out of order data, so TCP is a mix of Go-Back-N and Selective Repeat.",
+    "If rwnd = 0 the sender stops, but sends small probe segments so that it learns when the window opens.",
+    "Silly window syndrome: many tiny segments. Receiver fix: advertise only when one MSS is free. Sender fix: Nagle rule (hold small data while earlier data is not yet ACKed).",
+    "The 16 bit Window field allows 65535 bytes. The window scale option (sent only in SYN segments, shift up to 14) allows up to about 2³⁰ bytes."
+   ],
+   "formulas": [
+    {
+     "name": "Stop-and-wait utilisation",
+     "formula": "U = Tt/(Tt + 2Tp + Tack) = 1/(1 + 2a)",
+     "when": "Second form when ACK time is negligible. No loss, no processing time"
+    },
+    {
+     "name": "Sliding window utilisation",
+     "formula": "U = min(1, W/(1 + 2a))",
+     "when": "Same conditions. Sender always has data"
+    },
+    {
+     "name": "Window for full use",
+     "formula": "W ≥ 1 + 2a, take the ceiling",
+     "when": "Same conditions"
+    },
+    {
+     "name": "Go-Back-N sequence bits",
+     "formula": "ceil(log₂(W + 1))",
+     "when": "Sender window W, receiver window 1, no reordering on the link"
+    },
+    {
+     "name": "Selective Repeat sequence bits",
+     "formula": "ceil(log₂(2W))",
+     "when": "Sender and receiver window both W"
+    },
+    {
+     "name": "Stop-and-wait with loss",
+     "formula": "U = (1 - p)/(1 + 2a)",
+     "when": "Frame loss probability p, independent, ACKs never lost, timeout = one RTT after sending ends"
+    },
+    {
+     "name": "Go-Back-N with loss",
+     "formula": "U = (1 - p)/(1 + 2a x p)",
+     "when": "Same loss model and W ≥ 1 + 2a"
+    },
+    {
+     "name": "TCP usable window",
+     "formula": "min(cwnd, rwnd) - (LastByteSent - LastByteAcked)",
+     "when": "At the sender"
+    },
+    {
+     "name": "Advertised window",
+     "formula": "buffer size - (bytes received in order and not yet read)",
+     "when": "At the receiver"
+    },
+    {
+     "name": "Throughput",
+     "formula": "window bits / RTT",
+     "when": "When this is less than the link rate"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Window size in 3 steps",
+     "steps": [
+      "Tt = L/B and a = Tp/Tt.",
+      "Full use: W = ceil(1 + 2a).",
+      "For target use u: W = ceil(u x (1 + 2a))."
+     ],
+     "validWhen": "No loss, ACK time ignored",
+     "failsWhen": "ACK time matters: use u x (Tt + 2Tp + Tack)/Tt instead"
+    },
+    {
+     "title": "Bits for sequence numbers",
+     "steps": [
+      "Frames in flight needed: W.",
+      "Go-Back-N: smallest n with 2ⁿ ≥ W + 1.",
+      "Selective Repeat: smallest n with 2ⁿ ≥ 2W."
+     ],
+     "validWhen": "Link that keeps order. We checked the rule by brute force for up to 16 sequence numbers.",
+     "failsWhen": "Question asks only for a unique number per frame in flight, or gives other window sizes. Then use sender + receiver window ≤ 2ⁿ"
+    }
+   ],
+   "traps": [
+    "\"W = 2a\" -> It is 1 + 2a. The extra 1 is the frame being sent.",
+    "\"Round 50.5 down to 50\" -> Round up, else you miss the target.",
+    "\"Go-Back-N can use window 2ⁿ\" -> Maximum is 2ⁿ - 1. Selective Repeat maximum is 2^(n-1).",
+    "\"Use RTT in place of Tp and still multiply by 2\" -> If RTT is given, a uses Tp = RTT/2."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2026 Set 1, Q.45",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "Sliding window on a lossless 100 kbps link. Frame 1000 bits, one way delay 100 ms, ACK and processing time zero. Smallest window for 100% utilisation?",
+     "solution": [
+      "Tt = 1000/10⁵ = 10 ms, a = 100/10 = 10.",
+      "W = 1 + 2a = 21."
+     ],
+     "answer": "(B) 21",
+     "officialKey": "B",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf"
+    },
+    {
+     "ref": "GATE CS 2025 Set 2, Q.36",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "Stop-and-wait, frame 3000 bits, rate 2000 bps, one way delay 100 ms, ACK size ignored. Channel utilisation in percent?",
+     "solution": [
+      "Tt = 3000/2000 = 1.5 s, 2Tp = 0.2 s.",
+      "U = 1.5/1.7 = 88.23%."
+     ],
+     "answer": "(A) 88.23",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2025/CS22025.pdf"
+    },
+    {
+     "ref": "GATE CS 2021 Set 1, Q.49 (CS section)",
+     "type": "NAT",
+     "marks": 2,
+     "idea": "Data frame 2000 bits, ACK 10 bits, 1 Mbps each way, one way delay 100 ms. Smallest sender window (frames) for 50% utilisation?",
+     "solution": [
+      "Tt = 2 ms, Tack = 0.01 ms.",
+      "Cycle = 2 + 200 + 0.01 = 202.01 ms.",
+      "W ≥ 0.5 x 202.01/2 = 50.5, so W = 51."
+     ],
+     "answer": "51",
+     "officialKey": "50 to 52",
+     "keyVerified": true,
+     "source": "https://gateoverflow.in/357402/gate-cse-2021-set-1-question-49"
+    }
+   ]
+  },
+  {
+   "id": "cn-routing",
+   "title": "Distance vector and link state routing",
+   "syllabus": [
+    "Distance vector and link state routing"
+   ],
+   "priority": "high",
+   "priorityWhy": "We counted 4 questions in the ten papers from 2021 to 2026: 2021 Set 2, 2022, 2023 and 2025 Set 2.",
+   "mustKnow": [
+    "Distance vector (DV): each router tells its whole table, but only to its neighbours. Uses the Bellman-Ford idea.",
+    "Link state (LS): each router tells only its own links, but to all routers by reliable flooding. Then each router runs Dijkstra on the full map.",
+    "DV router knows only distance and next hop. LS router knows the full topology.",
+    "RIP is DV: hop count, maximum 15, 16 = infinity, updates every 30 s, runs over UDP port 520.",
+    "OSPF is LS: runs directly on IP with protocol number 89, supports areas (hierarchy), authentication and equal cost paths.",
+    "RIP and OSPF work inside one organisation (intra-domain). BGP works between organisations (inter-domain) over TCP port 179.",
+    "Good news travels fast and bad news travels slowly in DV. The slow case is the count-to-infinity problem.",
+    "Split horizon: do not tell a neighbour about a route learned from that neighbour. Poison reverse: tell it, but with cost infinity. Both stop loops of two routers only.",
+    "Updates in DV are periodic and also triggered by a change.",
+    "An LS packet has: router ID, list of neighbours with link costs, sequence number and age (time to live). Newer sequence number wins.",
+    "LS converges faster and has no count to infinity, but needs more memory and computing.",
+    "If a neighbour vector comes later with a larger cost and it is the current next hop, the router must accept the larger cost."
+   ],
+   "formulas": [
+    {
+     "name": "Bellman-Ford update",
+     "formula": "Dx(y) = min over neighbours v of [c(x,v) + Dv(y)]",
+     "when": "c = measured cost to the neighbour, Dv = vector received from v"
+    },
+    {
+     "name": "DV rounds to converge",
+     "formula": "at most n - 2 exchange rounds after the tables hold direct neighbours",
+     "when": "n routers, all exchange at the same time, positive costs, no failure"
+    },
+    {
+     "name": "Dijkstra work per router",
+     "formula": "O(n²), or O(E log n) with a heap",
+     "when": "Simple array or binary heap version"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "New DV table quickly",
+     "steps": [
+      "For each destination write (cost to neighbour + value in its vector) for each neighbour.",
+      "Take the smallest. Next hop is that neighbour.",
+      "Cost to a neighbour itself also needs the minimum. The direct link may not be the best."
+     ],
+     "validWhen": "All vectors are the latest ones",
+     "failsWhen": "Vectors arrive at different times. Then update one at a time"
+    },
+    {
+     "title": "Which links are never used?",
+     "steps": [
+      "Find the shortest distance between the two ends of each link.",
+      "If the link cost is larger than that distance, the link is never used for data.",
+      "If it is equal, the link can be on a shortest path."
+     ],
+     "validWhen": "Undirected links with positive costs and all routers using shortest paths. Checked on random graphs.",
+     "failsWhen": "Ties: the link may be skipped if routers pick the other equal path"
+    }
+   ],
+   "traps": [
+    "\"OSPF uses Bellman-Ford\" -> OSPF uses Dijkstra. RIP uses Bellman-Ford.",
+    "\"OSPF is inter-domain\" -> OSPF is intra-domain. BGP is inter-domain.",
+    "\"DV sends to all routers\" -> DV sends the full table to neighbours only.",
+    "\"Split horizon solves every loop\" -> It can fail with three or more routers."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2021 Set 2, Q.45 (CS section)",
+     "type": "MSQ",
+     "marks": 2,
+     "idea": "Router R has neighbours X, Y, Z at cost 3, 2, 5. They report distance to P as 7, 6, 5 and to Q as 4, 6, 8. Which are true: distance R to P is 10; distance R to Q is 7; next hop to P is Y; next hop to Q is Z?",
+     "solution": [
+      "To P: 3+7 = 10, 2+6 = 8, 5+5 = 10. Best 8 through Y.",
+      "To Q: 3+4 = 7, 2+6 = 8, 5+8 = 13. Best 7 through X.",
+      "So the second and third statements are true."
+     ],
+     "answer": "(B) and (C)",
+     "officialKey": "B; C",
+     "keyVerified": true,
+     "source": "https://gateoverflow.in/357495/gate-cse-2021-set-2-question-45"
+    },
+    {
+     "ref": "GATE CS 2022, Q.57",
+     "type": "NAT",
+     "marks": 2,
+     "idea": "Routers in a line P - Q - R, all links cost 1. DV has converged, then link Q-R fails. P and Q send updates at random times with the same average rate. Probability of a routing loop between P and Q (count to infinity)?",
+     "solution": [
+      "Q now has no direct way to R. P still says \"R is at distance 2\".",
+      "If P sends first, Q believes it and picks P as next hop. Loop forms.",
+      "If Q sends first, P learns that R cannot be reached. No loop.",
+      "Both are equally likely, so 0.5."
+     ],
+     "answer": "0.5",
+     "officialKey": "0.5 to 0.5",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf"
+    },
+    {
+     "ref": "GATE CS 2023, Q.25",
+     "type": "MSQ",
+     "marks": 1,
+     "idea": "Choose the wrong statements about OSPF: uses Bellman-Ford; uses Dijkstra for least cost paths; is an inter-domain protocol; supports hierarchical routing.",
+     "solution": [
+      "OSPF is link state and uses Dijkstra, so the first statement is wrong.",
+      "OSPF works inside one domain, so the third is wrong.",
+      "The other two are right."
+     ],
+     "answer": "(A) and (C)",
+     "officialKey": "A, C",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf"
+    }
+   ]
+  },
+  {
+   "id": "cn-fragmentation",
+   "title": "IPv4 header and fragmentation",
+   "syllabus": [
+    "IPv4 - Fragmentation"
+   ],
+   "priority": "high",
+   "priorityWhy": "We counted 5 fragmentation questions in the ten papers from 2021 to 2026 (2021 Set 1, both 2024 papers, both 2025 papers).",
+   "mustKnow": [
+    "IPv4 header: 20 bytes minimum, 60 maximum. IHL counts 4 byte words (5 to 15).",
+    "Total Length: 16 bits, counts header + data in bytes, maximum 65535.",
+    "Identification: 16 bits, same in all fragments of one datagram.",
+    "Flags: DF (do not fragment) and MF (more fragments).",
+    "Fragment Offset: 13 bits, counts units of 8 bytes, position of this data in the original data.",
+    "TTL: 8 bits, each router lowers it by at least 1. At 0 the packet is dropped.",
+    "Protocol field: ICMP 1, IGMP 2, TCP 6, UDP 17, OSPF 89. RIP is not here because it runs over UDP.",
+    "Header checksum covers the header only. Every router must compute it again because TTL changes.",
+    "Any router (or the source) can fragment. Only the final destination puts fragments together.",
+    "Data in every fragment except the last must be a multiple of 8 bytes.",
+    "Fragments can be fragmented again. MF stays 1 in every new piece unless the piece holds the end of the original datagram.",
+    "First fragment: offset 0, MF 1. Middle: offset > 0, MF 1. Last: offset > 0, MF 0. Not fragmented: offset 0, MF 0.",
+    "Fragments that belong together have the same source, destination, protocol and identification.",
+    "If one fragment is lost, the whole datagram is lost. TCP at the source must send the whole segment again. A router never resends.",
+    "If DF = 1 and the packet is too big, the router drops it (and sends an ICMP error).",
+    "Only the first fragment has the TCP or UDP header, so only it shows port numbers."
+   ],
+   "formulas": [
+    {
+     "name": "Data per full fragment",
+     "formula": "8 x floor((MTU - H)/8)",
+     "when": "H = IP header size, usually 20. For all fragments except the last"
+    },
+    {
+     "name": "Number of fragments",
+     "formula": "ceil(D / (8 x floor((MTU - H)/8)))",
+     "when": "D = data bytes in the datagram (without IP header), D > MTU - H. Exact when MTU - H is a multiple of 8. If not, check the last piece by hand, because the last fragment may use the full MTU - H"
+    },
+    {
+     "name": "Offset of the i-th fragment (from 0)",
+     "formula": "i x (data per full fragment)/8",
+     "when": "All earlier fragments are full"
+    },
+    {
+     "name": "First and last byte number",
+     "formula": "first = 8 x offset, last = 8 x offset + data - 1",
+     "when": "Data = Total Length - 4 x IHL"
+    },
+    {
+     "name": "Original data size",
+     "formula": "8 x (last offset) + data in last fragment",
+     "when": "Last fragment is the one with MF = 0"
+    },
+    {
+     "name": "Extra bytes due to fragmentation",
+     "formula": "(number of fragments - 1) x H",
+     "when": "No options, all headers of size H"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Fragment table",
+     "steps": [
+      "D = total length - 20. For UDP data add the 8 byte UDP header first.",
+      "Full piece m = 8 x floor((MTU - 20)/8).",
+      "Subtract m again and again until the rest fits in MTU - 20.",
+      "Add 20 to each piece for its total length."
+     ],
+     "validWhen": "IP header without options",
+     "failsWhen": "Header has options (use the real header size)"
+    },
+    {
+     "title": "Two links in a row",
+     "steps": [
+      "Cut for the first MTU.",
+      "Take each piece and cut its data again for the second MTU.",
+      "Add the counts. Do not cut the original datagram directly by the smaller MTU."
+     ],
+     "validWhen": "Second MTU smaller than the first",
+     "failsWhen": "Second MTU is larger. Then nothing changes, because routers do not join fragments"
+    }
+   ],
+   "traps": [
+    "\"MTU is data only\" -> MTU includes the IP header.",
+    "\"Forgetting the 8 byte UDP header\" -> UDP data 7488 means IP data 7496.",
+    "\"Offset = byte number\" -> Offset = byte number / 8.",
+    "\"The next router joins fragments\" -> Only the destination does.",
+    "\"TCP resends only the lost fragment\" -> It resends the whole segment."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2025 Set 2, Q.23",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "Ethernet frame carries at most 1500 bytes of data. IP header has no options. UDP payload is 7488 bytes. How many fragments, and how large is the last one with its IP header?",
+     "solution": [
+      "IP data = 7488 + 8 = 7496.",
+      "Each full fragment has 1480 bytes. 5 x 1480 = 7400.",
+      "Left 96 bytes, so 6 fragments and last = 96 + 20 = 116 bytes."
+     ],
+     "answer": "(D) 6 fragments, 116 bytes",
+     "officialKey": "D",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2025/CS22025.pdf"
+    },
+    {
+     "ref": "GATE CS 2024 Set 1, Q.65",
+     "type": "NAT",
+     "marks": 2,
+     "idea": "IP datagram of 1420 bytes (20 byte header) crosses a link with MTU 542 and then a link with MTU 360. How many fragments reach the receiver?",
+     "solution": [
+      "Data = 1400. First link: floor(522/8) x 8 = 520, so pieces 520, 520, 360.",
+      "Second link: floor(340/8) x 8 = 336. 520 gives 336 + 184. 360 gives 336 + 24.",
+      "2 + 2 + 2 = 6."
+     ],
+     "answer": "6",
+     "officialKey": "6 to 6",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf"
+    },
+    {
+     "ref": "GATE CS 2025 Set 1, Q.57",
+     "type": "NAT",
+     "marks": 2,
+     "idea": "A 15000 byte message goes through Router-1 (MTU 5000) and then Router-2 (MTU 3000). MTU includes the IP header. How many fragments reach the destination?",
+     "solution": [
+      "MTU 5000: full piece = 4976 bytes. 3 x 4976 = 14928, rest 72. So 4 pieces.",
+      "MTU 3000: full piece = 2976 bytes. Each 4976 gives 2976 + 2000, so 2 pieces. The 72 stays 1.",
+      "3 x 2 + 1 = 7. The answer is also 7 if 15000 includes the IP header."
+     ],
+     "answer": "7",
+     "officialKey": "7 to 7",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf"
+    },
+    {
+     "ref": "GATE CS 2021 Set 1, Q.45 (CS section)",
+     "type": "MSQ",
+     "marks": 2,
+     "idea": "P sends a 1400 byte TCP segment to Q through router R. MTU is 1500 on P-R and 820 on R-Q. IP header 20 bytes, DF not set. Check: second fragment at R is a 620 byte datagram; R resends a lost second fragment; P must resend the whole segment if it is lost; destination port can be read from the second fragment alone.",
+     "solution": [
+      "820 - 20 = 800 (multiple of 8). Pieces 800 and 600. Second datagram = 620 bytes, true.",
+      "Routers do not resend, false.",
+      "TCP at P resends the whole segment, true.",
+      "TCP header is only in the first fragment, false."
+     ],
+     "answer": "(A) and (C)",
+     "officialKey": "A; C",
+     "keyVerified": true,
+     "source": "https://gateoverflow.in/357406/gate-cse-2021-set-1-question-45"
+    }
+   ]
+  },
+  {
+   "id": "cn-cidr",
+   "title": "IPv4 addressing, CIDR, subnetting and longest prefix match",
+   "syllabus": [
+    "IPv4 - CIDR Notation"
+   ],
+   "priority": "high",
+   "priorityWhy": "This is the most asked networks topic in our count: 8 questions in the ten papers from 2021 to 2026 (2022 two, 2023, both 2024 papers, 2025 Set 1, both 2026 papers).",
+   "mustKnow": [
+    "a.b.c.d/n: the first n bits are the network prefix, the other 32 - n bits are the host part.",
+    "Block size is always a power of 2, and the first address must be a multiple of the block size.",
+    "Host bits all 0 = network address. Host bits all 1 = broadcast address. Neither is given to a host.",
+    "Exception: /31 is allowed on point-to-point links and both addresses are usable (RFC 3021).",
+    "Longest prefix match: among all matching rows, use the one with the longest prefix. Default route 0.0.0.0/0 matches everything and is used last.",
+    "Subnetting: borrow host bits to make smaller networks. s borrowed bits give 2ˢ subnets.",
+    "Supernetting or aggregation: join 2ᵏ equal, neighbouring blocks into one prefix that is k bits shorter. The first block must be aligned.",
+    "Old classes by first byte: A 0-127 (/8), B 128-191 (/16), C 192-223 (/24), D 224-239 multicast, E 240-255 reserved.",
+    "Private ranges: 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16.",
+    "127.0.0.0/8 is loopback. 255.255.255.255 is limited broadcast. 0.0.0.0 means \"this host\".",
+    "A host checks: (my IP AND my mask) = (destination AND my mask)? If yes, send directly. If no, send to the default router.",
+    "Each router interface is on a different subnet. Each point-to-point router link is also a subnet.",
+    "Mask bytes: 128 = /1, 192 = /2, 224 = /3, 240 = /4, 248 = /5, 252 = /6, 254 = /7, 255 = /8 (bits inside that byte)."
+   ],
+   "formulas": [
+    {
+     "name": "Addresses in /n",
+     "formula": "2^(32 - n)",
+     "when": "Always"
+    },
+    {
+     "name": "Usable hosts in /n",
+     "formula": "2^(32 - n) - 2",
+     "when": "n ≤ 30"
+    },
+    {
+     "name": "Prefix for H hosts",
+     "formula": "n = 32 - ceil(log₂(H + 2))",
+     "when": "H = hosts needing addresses. If the question counts plain addresses, use ceil(log₂ H)"
+    },
+    {
+     "name": "Subnets when /n is cut into /m",
+     "formula": "2^(m - n)",
+     "when": "m ≥ n"
+    },
+    {
+     "name": "Block step in the mixed byte",
+     "formula": "256 - mask byte",
+     "when": "Mask byte is the one that is not 0 or 255"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Block step method",
+     "steps": [
+      "If the prefix is /8, /16 or /24 there is no mixed byte: just set all later bytes to 0 (network) or 255 (broadcast).",
+      "Find the byte where the mask is not 255 or 0.",
+      "Step = 256 - mask byte.",
+      "Network = largest multiple of step that is ≤ the address byte. Broadcast = network + step - 1 (later bytes 255).",
+      "Example: 192.168.10.77/27. Step 32. Network .64, broadcast .95."
+     ],
+     "validWhen": "Any contiguous mask",
+     "failsWhen": "Never for valid CIDR masks"
+    },
+    {
+     "title": "Is this block valid?",
+     "steps": [
+      "Block a.b.c.d/n: in the mixed byte, the value must be a multiple of the step, and all later bytes must be 0. For /8, /16 and /24 only the later bytes matter.",
+      "Also check that it lies inside the ISP block."
+     ],
+     "validWhen": "Always for CIDR blocks",
+     "failsWhen": "Never"
+    },
+    {
+     "title": "Range to one prefix",
+     "steps": [
+      "Count = last - first + 1. It must be a power of 2.",
+      "First address must be a multiple of the count.",
+      "n = 32 - log₂(count)."
+     ],
+     "validWhen": "Both tests pass",
+     "failsWhen": "A test fails. Then you need more than one prefix"
+    },
+    {
+     "title": "Longest prefix match fast",
+     "steps": [
+      "Sort rows from longest prefix to shortest.",
+      "Test the address with the block step method in that order.",
+      "Stop at the first match."
+     ],
+     "validWhen": "Always",
+     "failsWhen": "Never"
+    }
+   ],
+   "traps": [
+    "\"First matching row in the table wins\" -> The longest prefix wins, order does not matter.",
+    "\"/19 can start at 24\" -> Step is 32, so the third byte must be 0, 32, 64, ...",
+    "\"Usable = 2^h\" -> Subtract 2 for host addresses unless it is /31 on a point-to-point link.",
+    "\"/21 for 1500 hosts always works\" -> Also check alignment and that it is inside the ISP range.",
+    "\"A bigger prefix number means a bigger network\" -> /27 is smaller than /24."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2026 Set 1, Q.56",
+     "type": "MSQ",
+     "marks": 2,
+     "idea": "ISP owns 202.16.0.0/15 and gives a client one CIDR block for 6000 addresses. Which can it give: 202.16.0.0/19, 202.17.64.0/19, 202.16.32.0/19, 202.17.24.0/19?",
+     "solution": [
+      "6000 needs 2¹³ = 8192 addresses, so /19.",
+      "/15 covers 202.16.x.x and 202.17.x.x.",
+      "Third byte must be a multiple of 32: 0, 64, 32 are fine. 24 is not."
+     ],
+     "answer": "(A), (B) and (C)",
+     "officialKey": "A;B;C",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf"
+    },
+    {
+     "ref": "GATE CS 2025 Set 1, Q.40",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "Destination 145.36.109.70. Table: 145.36.0.0/16 to E1, 145.36.128.0/17 to E2, 145.36.64.0/18 to E3, 145.36.255.0/24 to E4, default E5. Which interface?",
+     "solution": [
+      "/24 needs third byte 255, no.",
+      "/18 has step 64: 109 is in 64 to 127, match.",
+      "It is the longest match, so E3."
+     ],
+     "answer": "(A) E3",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf"
+    },
+    {
+     "ref": "GATE CS 2024 Set 1, Q.58",
+     "type": "NAT",
+     "marks": 2,
+     "idea": "Table: 10.1.1.0/24 to R1, 10.1.1.128/25 to R2, 10.1.1.64/26 to R3, 10.1.1.192/26 to R4. 20 packets go to each of 10.1.1.16, .72, .132, .191 and .205. How many go to R2?",
+     "solution": [
+      ".16 to R1. .72 is in 64-127, to R3.",
+      ".132 and .191 are in 128-191: only /25 (and /24) match, to R2.",
+      ".205 is in 192-255, to R4.",
+      "2 hosts x 20 = 40."
+     ],
+     "answer": "40",
+     "officialKey": "40 to 40",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf"
+    },
+    {
+     "ref": "GATE CS 2026 Set 2, Q.33",
+     "type": "NAT",
+     "marks": 1,
+     "idea": "Subnet mask 255.255.240.0. How many addresses can be given to interfaces?",
+     "solution": [
+      "Mask is /20, so 12 host bits.",
+      "2¹² - 2 = 4094."
+     ],
+     "answer": "4094",
+     "officialKey": "4094 to 4094",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf"
+    },
+    {
+     "ref": "GATE CS 2022, Q.55",
+     "type": "MSQ",
+     "marks": 2,
+     "idea": "Table has 12.20.164.0/22, 12.20.170.0/23, 12.20.168.0/23, 12.20.166.0/23 and a default. Which prefixes together correctly aggregate all these subnets: 12.20.164.0/20, 12.20.164.0/22, 12.20.164.0/21, 12.20.168.0/22?",
+     "solution": [
+      "12.20.164.0/22 covers third byte 164 to 167, so it covers the 164 and 166 rows.",
+      "12.20.168.0/22 covers 168 to 171, so it covers the 168 and 170 rows.",
+      "164 is not a multiple of 16 or 8, so /20 and /21 starting at 164 are not valid."
+     ],
+     "answer": "(B) and (D)",
+     "officialKey": "B,D",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf"
+    }
+   ]
+  },
+  {
+   "id": "cn-nat",
+   "title": "Network Address Translation (NAT)",
+   "syllabus": [
+    "IPv4 - Network Address Translation"
+   ],
+   "priority": "medium",
+   "priorityWhy": "NAT was asked in 2024 Set 1, and the close question on fields a router changes in 2024 Set 2. NAT is named in the 2027 syllabus.",
+   "mustKnow": [
+    "NAT lets many hosts with private addresses share one or a few public addresses.",
+    "Basic NAT changes only IP addresses. NAPT (also called PAT) changes IP address and port, so one public address serves many hosts.",
+    "Going out: source IP (and source port in NAPT) is changed. Coming in: destination IP (and destination port) is changed back.",
+    "The NAT table maps (private IP, private port) to (public IP, public port).",
+    "IP header checksum must be computed again because an address changed.",
+    "TCP and UDP checksums must also be updated, because they cover a pseudo header with the IP addresses.",
+    "For ICMP queries, NAPT uses the ICMP query ID in place of a port.",
+    "A host outside cannot start a connection to an inside host unless a mapping (port forwarding) is set.",
+    "NAT breaks the end-to-end idea. It is a problem for protocols that carry IP addresses inside the data.",
+    "A normal router (no NAT) always changes TTL and header checksum, and never changes the IP addresses."
+   ],
+   "formulas": [
+    {
+     "name": "Upper limit of ports per public address",
+     "formula": "2¹⁶ = 65536 port values per transport protocol",
+     "when": "16 bit port field. Real devices use fewer"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Which fields change?",
+     "steps": [
+      "Any router: TTL and header checksum.",
+      "Router that fragments: also Total Length, Flags and Offset.",
+      "NAT going out: also source IP (and source port with NAPT). NAT coming in: destination IP (and port)."
+     ],
+     "validWhen": "Normal IPv4 forwarding without IP options",
+     "failsWhen": "Packets with special IP options"
+    }
+   ],
+   "traps": [
+    "\"NAT changes the destination IP of outgoing packets\" -> It changes the source IP.",
+    "\"Total Length changes in NAT\" -> NAT does not change the size.",
+    "\"Only the IP checksum changes\" -> TCP/UDP checksum changes too."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2024 Set 1, Q.31",
+     "type": "MSQ",
+     "marks": 1,
+     "idea": "A packet leaves an internal network through a NAT device. Which IP header fields change: source IP, destination IP, header checksum, total length?",
+     "solution": [
+      "Source IP becomes the public address.",
+      "The header changed, so the checksum changes.",
+      "Destination IP and total length stay the same."
+     ],
+     "answer": "(A) and (C)",
+     "officialKey": "A;C",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf"
+    },
+    {
+     "ref": "GATE CS 2024 Set 2, Q.32",
+     "type": "MSQ",
+     "marks": 1,
+     "idea": "Which IP header fields does every router always change before forwarding: source IP, protocol, TTL, header checksum?",
+     "solution": [
+      "TTL is lowered by 1 at each router.",
+      "So the header checksum must be computed again.",
+      "Source IP and protocol are not changed by a normal router."
+     ],
+     "answer": "(C) and (D)",
+     "officialKey": "C;D",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf"
+    }
+   ]
+  },
+  {
+   "id": "cn-tcp",
+   "title": "TCP connection, header and sequence numbers",
+   "syllabus": [
+    "TCP - flow control and congestion control, socket API"
+   ],
+   "priority": "high",
+   "priorityWhy": "TCP connection and sequence number questions came in almost every paper from 2021 to 2026. We counted 7, and the 2026 Set 2 question on sequence bits uses the same idea.",
+   "mustKnow": [
+    "TCP gives a reliable, in order, full duplex byte stream between two processes. No message boundaries. No multicast.",
+    "A connection is known by 4 values: source IP, source port, destination IP, destination port.",
+    "Header: 20 bytes minimum, 60 maximum. Sequence and ACK numbers are 32 bits. Window, checksum and urgent pointer are 16 bits. Data Offset is 4 bits and counts 4 byte words.",
+    "Sequence number = number of the first data byte in the segment. ACK number = next byte expected.",
+    "Handshake: 1) SYN, seq = x. 2) SYN + ACK, seq = y, ack = x + 1. 3) ACK, seq = x + 1, ack = y + 1.",
+    "SYN and FIN each use one sequence number. A pure ACK uses none.",
+    "The initial sequence number is not fixed at 0. It is chosen so that it is hard to guess and old segments cause no confusion.",
+    "Close: each side sends its own FIN and gets an ACK. Either side can start. Both can start at the same time (state CLOSING).",
+    "Active closer: FIN_WAIT_1, FIN_WAIT_2, TIME_WAIT. Passive closer: CLOSE_WAIT, LAST_ACK.",
+    "TIME_WAIT lasts 2 x MSL. It lets a lost last ACK be sent again and lets old segments die.",
+    "After a FIN, that side sends no more data, but it can still receive (half close).",
+    "If a segment comes for a connection that does not exist, the answer is RST, not FIN.",
+    "One segment can carry both data and an ACK (piggybacking).",
+    "Checksum covers header, data and a pseudo header (source IP, destination IP, protocol, TCP length).",
+    "Retransmission timer: RTO = SRTT + 4 x RTTVAR. It doubles after each timeout. Do not take RTT samples from resent segments (Karn rule).",
+    "Main flags: SYN (start), ACK (ACK number is valid), FIN (no more data from me), RST (reset the connection), PSH (push data to the application), URG (urgent pointer is valid)."
+   ],
+   "formulas": [
+    {
+     "name": "Wraparound time",
+     "formula": "2³² x 8 / B seconds",
+     "when": "B in bits/s, 32 bit byte numbers, sender always at full rate. At 1 Gbps it is about 34.4 s"
+    },
+    {
+     "name": "Sequence bits to avoid wraparound",
+     "formula": "n = ceil(log₂(B x T / 8))",
+     "when": "T = lifetime of a segment in seconds, one number per byte"
+    },
+    {
+     "name": "Next sequence number",
+     "formula": "seq + data bytes + (1 if SYN) + (1 if FIN)",
+     "when": "Always"
+    },
+    {
+     "name": "RTTVAR (compute first)",
+     "formula": "(3/4) x RTTVAR + (1/4) x |SRTT - R|",
+     "when": "R = new sample, uses the old SRTT"
+    },
+    {
+     "name": "SRTT (compute second)",
+     "formula": "(7/8) x SRTT + (1/8) x R",
+     "when": "Default RFC 6298 values. If the question gives its own α, use that"
+    },
+    {
+     "name": "RTO",
+     "formula": "SRTT + 4 x RTTVAR",
+     "when": "RFC 6298. The RFC also rounds up to at least 1 s, which exam sums usually ignore"
+    },
+    {
+     "name": "Data in a segment",
+     "formula": "IP Total Length - 4 x IHL - 4 x Data Offset",
+     "when": "Bytes, not fragmented"
+    },
+    {
+     "name": "First RTT sample",
+     "formula": "SRTT = R, RTTVAR = R/2, so RTO = R + 4 x R/2 = 3R",
+     "when": "Only the first measurement R of a connection (RFC 6298), ignoring clock granularity and the 1 s minimum"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Sequence bits question",
+     "steps": [
+      "Bytes sent in the lifetime = B x T / 8.",
+      "Find the smallest n with 2ⁿ ≥ this value.",
+      "Use 2³⁰ ≈ 1.07 x 10⁹ and 2³³ ≈ 8.59 x 10⁹ as marks."
+     ],
+     "validWhen": "One sequence number per byte and full speed sending",
+     "failsWhen": "Numbers count packets, not bytes. Then divide by packet size"
+    },
+    {
+     "title": "Fill the handshake",
+     "steps": [
+      "Reply ACK number = received sequence number + 1.",
+      "Each side uses its own starting number.",
+      "ACK flag is 0 only in the very first SYN."
+     ],
+     "validWhen": "Handshake without data in the SYN",
+     "failsWhen": "SYN carries data (rare)"
+    }
+   ],
+   "traps": [
+    "\"ACK number = last byte received\" -> It is the next byte expected.",
+    "\"Third handshake packet has SYN = 1\" -> It has only ACK = 1.",
+    "\"Server cannot close first\" -> Either side can.",
+    "\"TIME_WAIT is on the passive closer\" -> It is on the side that closes first.",
+    "\"Wraparound uses bits\" -> TCP numbers bytes, so divide by 8."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2026 Set 2, Q.65",
+     "type": "NAT",
+     "marks": 2,
+     "idea": "Link of 3000 km, 10⁸ bits/s, 5 ns per metre. Each data byte has its own sequence number. Smallest number of bits so that numbers do not repeat within 60 s and the link can be fully used?",
+     "solution": [
+      "Bytes in 60 s = 10⁸ x 60/8 = 7.5 x 10⁸.",
+      "2²⁹ = 5.37 x 10⁸ is too small, 2³⁰ = 1.07 x 10⁹ is enough.",
+      "Full use needs only about RTT x B = 30 ms x 10⁸ = 3 x 10⁶ bits in flight, which is far less.",
+      "So 30 bits."
+     ],
+     "answer": "30",
+     "officialKey": "30 to 30",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf"
+    },
+    {
+     "ref": "GATE CS 2022, Q.60",
+     "type": "NAT",
+     "marks": 2,
+     "idea": "TCP over 1 Gbps, MSL 60 s. Smallest sequence number size in bits so that numbers do not wrap within the MSL?",
+     "solution": [
+      "Bytes = 10⁹ x 60/8 = 7.5 x 10⁹.",
+      "2³² = 4.29 x 10⁹ is too small, 2³³ = 8.59 x 10⁹ is enough."
+     ],
+     "answer": "33",
+     "officialKey": "33 to 33",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf"
+    },
+    {
+     "ref": "GATE CS 2023, Q.50",
+     "type": "MSQ",
+     "marks": 2,
+     "idea": "A TCP-like byte stream protocol runs at 100 Mbps with RTT 150 ms and segment lifetime 2 minutes. Which sequence field sizes are valid: 30, 32, 34, 36 bits?",
+     "solution": [
+      "Bytes in 120 s = 10⁸ x 120/8 = 1.5 x 10⁹.",
+      "Need 2ⁿ ≥ 1.5 x 10⁹, so n ≥ 31.",
+      "32, 34 and 36 are valid."
+     ],
+     "answer": "(B), (C) and (D)",
+     "officialKey": "B, C, D",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf"
+    },
+    {
+     "ref": "GATE CS 2026 Set 1, Q.18",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "Pick the true statement on TCP: data starts after a two way handshake; server cannot start closing before the client; TCP is half duplex; both sides can start closing at the same time.",
+     "solution": [
+      "The handshake is three way.",
+      "Either side may close first.",
+      "TCP is full duplex.",
+      "Simultaneous close is allowed."
+     ],
+     "answer": "(D) both can start closing at the same time",
+     "officialKey": "D",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf"
+    },
+    {
+     "ref": "GATE CS 2021 Set 1, Q.44 (CS section)",
+     "type": "MSQ",
+     "marks": 2,
+     "idea": "A TCP server host crashes and reboots while a client is connected. The client has no keepalive timer. What can happen: client waits forever for data; server program can listen on the same port again; client packet after reboot gets RST; client packet after reboot gets FIN?",
+     "solution": [
+      "With no keepalive, a waiting client never learns about the crash.",
+      "After reboot the server can listen on the port again.",
+      "The rebooted host does not know the old connection, so it answers RST, not FIN."
+     ],
+     "answer": "(A), (B) and (C)",
+     "officialKey": "A; B; C",
+     "keyVerified": true,
+     "source": "https://gateoverflow.in/357407/gate-cse-2021-set-1-question-44"
+    }
+   ]
+  },
+  {
+   "id": "cn-congestion",
+   "title": "TCP congestion control",
+   "syllabus": [
+    "TCP - congestion control"
+   ],
+   "priority": "high",
+   "priorityWhy": "Congestion window growth was asked in 2020, 2024 Set 2, 2026 Set 1 and 2026 Set 2, each for 2 marks.",
+   "mustKnow": [
+    "Sender may have at most min(cwnd, rwnd) unacknowledged data.",
+    "Slow start: cwnd grows by 1 MSS for each ACK, so it doubles each RTT.",
+    "Congestion avoidance: cwnd grows by about 1 MSS each RTT.",
+    "Slow start is used when cwnd < ssthresh, congestion avoidance when cwnd > ssthresh. When equal, the RFC allows either. GATE solutions go linear from ssthresh.",
+    "Timeout (Tahoe and Reno): ssthresh = half of the current window (at least 2 MSS), cwnd = 1 MSS, slow start again.",
+    "3 duplicate ACKs, Tahoe: same as timeout, cwnd = 1 MSS.",
+    "3 duplicate ACKs, Reno: fast retransmit, ssthresh = half, cwnd = ssthresh (after fast recovery), then linear growth.",
+    "RFC 5681 sets cwnd = ssthresh + 3 MSS during fast recovery and brings it down to ssthresh when new data is ACKed.",
+    "3 duplicate ACKs means 4 ACKs with the same number in total.",
+    "Timeout is a stronger sign of congestion than duplicate ACKs, because duplicate ACKs show that packets still arrive.",
+    "AIMD = add 1 MSS per RTT, halve on loss. It leads flows to a fair share.",
+    "Most old GATE questions start with cwnd = 1 MSS. Real TCP may start with more. Use what the question says.",
+    "Receiver window also limits: if cwnd grows above rwnd, the sending window stays at rwnd."
+   ],
+   "formulas": [
+    {
+     "name": "Slow start window in round n",
+     "formula": "2^(n-1) MSS",
+     "when": "Start at 1 MSS, no loss, one ACK per segment, below ssthresh, rounds from 1"
+    },
+    {
+     "name": "Segments sent in the first n rounds",
+     "formula": "2ⁿ - 1",
+     "when": "Same conditions"
+    },
+    {
+     "name": "After timeout",
+     "formula": "ssthresh = max(window/2, 2 MSS), cwnd = 1 MSS",
+     "when": "Window = data in flight, usually min(cwnd, rwnd)"
+    },
+    {
+     "name": "After 3 duplicate ACKs (Reno)",
+     "formula": "ssthresh = window/2, cwnd = ssthresh",
+     "when": "Textbook form, ignoring the temporary + 3 MSS"
+    },
+    {
+     "name": "Average AIMD throughput",
+     "formula": "0.75 x W/RTT",
+     "when": "Steady saw tooth between W/2 and W, RTT constant, no timeouts"
+    },
+    {
+     "name": "Loss based throughput",
+     "formula": "≈ 1.22 x MSS/(RTT x √p)",
+     "when": "Same saw tooth, exactly one loss per cycle, p = loss rate"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Write the window row",
+     "steps": [
+      "Write cwnd for each RTT: double while below ssthresh.",
+      "If doubling goes past ssthresh, write ssthresh.",
+      "After that add 1 MSS per RTT.",
+      "On timeout: note half, restart from 1. On 3 duplicate ACKs (Reno): restart from half."
+     ],
+     "validWhen": "Textbook model: one ACK per segment, one step per RTT",
+     "failsWhen": "Delayed ACKs or a per ACK calculation is asked"
+    },
+    {
+     "title": "When is segment k sent?",
+     "steps": [
+      "Round = smallest n with 2ⁿ - 1 ≥ k.",
+      "It starts in the time after (n - 1) RTTs."
+     ],
+     "validWhen": "Slow start from 1 MSS, no loss, ssthresh not reached",
+     "failsWhen": "cwnd starts from another value (multiply: cwnd0 x (2ⁿ - 1))"
+    },
+    {
+     "title": "Window after n RTTs",
+     "steps": [
+      "Rounds of doubling to reach ssthresh: log₂(ssthresh/cwnd0).",
+      "The rest of the RTTs add 1 MSS each."
+     ],
+     "validWhen": "ssthresh/cwnd0 is a power of 2 and no loss",
+     "failsWhen": "Receiver window is reached first"
+    }
+   ],
+   "traps": [
+    "\"Slow start is slow\" -> It is exponential.",
+    "\"ssthresh = half of ssthresh\" -> It is half of the current window, not of the old ssthresh.",
+    "\"Reno goes to 1 on 3 duplicate ACKs\" -> That is Tahoe. Reno goes to half.",
+    "\"Counting RTTs\" -> Window at time 0 is the first value. After n RTTs there were n steps. Read if the question asks for the n-th round or after n RTTs.",
+    "\"Mixing KB and MSS\" -> Convert all to MSS first."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2026 Set 1, Q.44",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "TCP slow start threshold is 10000 segments, RTT 1 ms, no loss, segments numbered from 1, always data to send. When (in ms) does segment 2000 start: 9 to 10, 10 to 11, 11 to 12, or 12 to 13?",
+     "solution": [
+      "After 10 rounds 2¹⁰ - 1 = 1023 segments are sent. After 11 rounds 2047.",
+      "So segment 2000 is in round 11.",
+      "Round 11 starts at 10 ms, so time is between 10 and 11."
+     ],
+     "answer": "(B) 10 ≤ t < 11",
+     "officialKey": "B",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf"
+    },
+    {
+     "ref": "GATE CS 2024 Set 2, Q.54",
+     "type": "NAT",
+     "marks": 2,
+     "idea": "cwnd is 12 MSS when a timeout happens. All segments sent in the next two RTTs are acknowledged. What is cwnd (in MSS) during the third RTT?",
+     "solution": [
+      "ssthresh = 12/2 = 6, cwnd = 1.",
+      "First RTT 1, second RTT 2, third RTT 4.",
+      "4 is below 6, so doubling is right."
+     ],
+     "answer": "4",
+     "officialKey": "4 to 4",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf"
+    },
+    {
+     "ref": "GATE CS 2026 Set 2, Q.58",
+     "type": "NAT",
+     "marks": 2,
+     "idea": "New TCP connection. Receiver window 48 KB, MSS 2 KB, ssthresh 16 KB, no loss. How many rounds of transmission are needed to reach congestion avoidance?",
+     "solution": [
+      "Windows by round: 2, 4, 8, 16 KB.",
+      "The window is 16 KB = ssthresh in round 4.",
+      "The official answer counts this fourth round, so 4. (Only 3 RTTs pass before the window becomes 16 KB, so read \"rounds\" with care.)"
+     ],
+     "answer": "4",
+     "officialKey": "4 to 4",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf"
+    },
+    {
+     "ref": "GATE CS 2020, Q.55 (CS section)",
+     "type": "NAT",
+     "marks": 2,
+     "idea": "RTT 6 ms, receiver window 50 KB, ssthresh 32 KB, MSS 2 KB. Connection starts at t = 0 with no loss. cwnd in KB at 60 ms, after all ACKs are processed?",
+     "solution": [
+      "60 ms = 10 RTTs. Start 2 KB.",
+      "After 4 RTTs: 32 KB = ssthresh.",
+      "6 more RTTs add 6 x 2 = 12 KB.",
+      "32 + 12 = 44 KB, below 50 KB."
+     ],
+     "answer": "44",
+     "officialKey": "44 to 44",
+     "keyVerified": true,
+     "source": "https://gateoverflow.in/333176/gate-cse-2020-question-55"
+    }
+   ]
+  },
+  {
+   "id": "cn-socket",
+   "title": "Socket API",
+   "syllabus": [
+    "TCP - socket API"
+   ],
+   "priority": "medium",
+   "priorityWhy": "We found socket questions in 2014, 2015 and 2017 but none in 2021 to 2026. The 2027 syllabus names the socket API, so expect an easy theory question.",
+   "mustKnow": [
+    "TCP server order: socket, bind, listen, accept, then recv/send, close.",
+    "TCP client order: socket, connect, then send/recv, close. bind is optional for the client, the system picks a port.",
+    "UDP: socket, bind (server), then recvfrom/sendto. No listen, no accept.",
+    "socket() makes an endpoint. SOCK_STREAM = TCP, SOCK_DGRAM = UDP.",
+    "bind() ties the socket to a local IP address and port.",
+    "listen() turns an active socket into a passive one. Its backlog limits the queue of connections waiting for accept.",
+    "accept() takes one waiting connection and returns a new socket for it. The listening socket stays open and unchanged. It blocks if no connection waits (default mode).",
+    "connect() on TCP starts the three way handshake (sends SYN).",
+    "The handshake is done by the system once listen() was called. The client connect can succeed before the server calls accept().",
+    "If no process listens on the port, connect() fails with \"connection refused\".",
+    "connect() on a UDP socket sends nothing. It only fixes the default peer. It can be called again to change the peer.",
+    "All connected sockets of one server share the same local port. They differ in client IP and port.",
+    "TCP is a byte stream: one send may be read by many recv calls. UDP keeps message boundaries.",
+    "htons and htonl change numbers from host byte order to network byte order (big endian)."
+   ],
+   "formulas": [
+    {
+     "name": "Sockets on a one process TCP server with n clients",
+     "formula": "n + 1",
+     "when": "One listening socket and one socket per connected client"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Check any given order of calls",
+     "steps": [
+      "listen needs bind before it.",
+      "accept needs listen before it.",
+      "recv/send need accept (server) or connect (client) before them."
+     ],
+     "validWhen": "TCP server with a known port",
+     "failsWhen": "UDP sockets"
+    }
+   ],
+   "traps": [
+    "\"accept sends the SYN + ACK\" -> The system does the handshake. accept only takes a finished connection.",
+    "\"accept returns the same socket\" -> It returns a new one.",
+    "\"connect on UDP makes a handshake\" -> No packet is sent.",
+    "\"bind makes a socket passive\" -> listen does."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2014 Set 2, Q.24",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "Which socket call turns an unconnected active TCP socket into a passive one: connect, bind, listen, accept?",
+     "solution": [
+      "listen marks the socket as passive, ready to take connections."
+     ],
+     "answer": "(C) listen",
+     "officialKey": "",
+     "keyVerified": false,
+     "source": "https://gateoverflow.in/1982/gate2014-2-24"
+    },
+    {
+     "ref": "GATE CS 2015 Set 2, Q.20",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "In what order must a TCP server call accept, bind, listen and recv?",
+     "solution": [
+      "listen needs a bound socket.",
+      "accept needs a listening socket.",
+      "recv needs a connected socket."
+     ],
+     "answer": "(B) bind, listen, accept, recv",
+     "officialKey": "",
+     "keyVerified": false,
+     "source": "https://gateoverflow.in/8108/gate-cse-2015-set-2-question-20"
+    },
+    {
+     "ref": "GATE CS 2017 Set 2, Q.18",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "About a UDP socket on Linux on which connect was already called: (I) it can talk to many peers at the same time, (II) connect can be called on it again. Which are true?",
+     "solution": [
+      "connect fixes one peer, so (I) is false.",
+      "A datagram socket may call connect many times to change the peer, so (II) is true."
+     ],
+     "answer": "(B) II only",
+     "officialKey": "",
+     "keyVerified": false,
+     "source": "https://gateoverflow.in/118209/gate-cse-2017-set-2-question-18"
+    }
+   ]
+  },
+  {
+   "id": "cn-dns-http",
+   "title": "DNS and HTTP",
+   "syllabus": [
+    "DNS and HTTP"
+   ],
+   "priority": "high",
+   "priorityWhy": "We counted 4 questions in the ten papers from 2021 to 2026: 2022, 2023, 2024 Set 1 and 2026 Set 1. Both are named in the 2027 syllabus.",
+   "mustKnow": [
+    "DNS changes names to IP addresses. It is a distributed, hierarchical database: root, top level domain (TLD), authoritative servers.",
+    "DNS uses port 53. UDP for normal queries. TCP for zone transfer and for answers too big for UDP. The basic UDP limit is 512 bytes.",
+    "Iterative query: the server replies \"ask this other server\". Recursive query: the server finds the full answer for you.",
+    "Records: A (IPv4 address), NS (name server of a zone), CNAME (real name for an alias), MX (mail server), PTR (address to name), SOA (start of zone). AAAA is for IPv6.",
+    "Answers are cached for the TTL time given in the record.",
+    "HTTP is a request-response protocol on TCP port 80 (HTTPS 443). It is stateless. Cookies are used to remember users.",
+    "HTTP/1.0 default: non-persistent, one object per TCP connection. HTTP/1.1 default: persistent, many objects on one connection.",
+    "Pipelining (HTTP/1.1): send many requests without waiting. The server must answer in the same order.",
+    "One TCP connection goes to one server only. Objects on another server need another connection.",
+    "Methods: GET (read), HEAD (headers only), POST (send data), PUT (store), DELETE (remove).",
+    "Status classes: 1xx information, 2xx success, 3xx redirect, 4xx client error, 5xx server error. 200 OK, 301 moved, 304 not modified, 404 not found.",
+    "Conditional GET (If-Modified-Since): the server replies 304 without the body if the cached copy is still good.",
+    "Order when you open a page with an empty cache: DNS query, TCP SYN, HTTP GET for the page, HTTP GET for each object."
+   ],
+   "formulas": [
+    {
+     "name": "Non-persistent, one at a time",
+     "formula": "2 RTT per object",
+     "when": "Total = 2 x (N + 1) RTT for 1 page and N objects. Transmission time ignored, no DNS"
+    },
+    {
+     "name": "Non-persistent, k parallel connections",
+     "formula": "2 + 2 x ceil(N/k) RTT",
+     "when": "Same conditions, objects fetched after the page"
+    },
+    {
+     "name": "Persistent, no pipelining",
+     "formula": "2 + N RTT",
+     "when": "Same conditions, one connection"
+    },
+    {
+     "name": "Persistent with pipelining",
+     "formula": "3 RTT",
+     "when": "1 for TCP, 1 for the page, 1 for all objects. Object sending time ignored, all on one server"
+    },
+    {
+     "name": "Iterative DNS lookups with empty cache",
+     "formula": "one query per level: root, then each zone below it",
+     "when": "If each level has its own zone and name server"
+    },
+    {
+     "name": "TCP connections with non-persistent HTTP",
+     "formula": "N + 1",
+     "when": "1 page and N objects"
+    },
+    {
+     "name": "Average time with a web cache",
+     "formula": "h x Thit + (1 - h) x Tmiss",
+     "when": "h = hit rate"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Total page time",
+     "steps": [
+      "Add DNS round trips first (only if not cached).",
+      "Add 1 RTT for TCP and 1 RTT for the page.",
+      "Add object time from the formula for the HTTP type."
+     ],
+     "validWhen": "Small objects, all RTTs equal",
+     "failsWhen": "Objects have real transmission time. Then add size/bandwidth"
+    }
+   ],
+   "traps": [
+    "\"DNS uses only UDP\" -> It uses TCP too.",
+    "\"Persistent means parallel\" -> Persistent means the same connection is used again.",
+    "\"HTTP/1.1 connection can fetch from two servers\" -> No, one connection ends at one server.",
+    "\"Forgetting the page itself\" -> A page with 5 images needs 6 objects.",
+    "\"HTTP is stateful because of cookies\" -> The protocol is stateless."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2023, Q.52",
+     "type": "MSQ",
+     "marks": 2,
+     "idea": "Click a URL with all caches empty. DNS has 3 levels, iterative, each query 1 RTT. The web server is also 1 RTT away. The small page refers to 10 small objects on the same server. Which are true: non-persistent with 5 parallel connections takes 7 or 9 RTT; persistent with pipelining takes 5 or 6 RTT?",
+     "solution": [
+      "DNS = 3 RTT. Page = 2 RTT.",
+      "Non-persistent, 5 parallel: 10 objects = 2 batches x 2 RTT = 4. Total 9.",
+      "Persistent with pipelining: all objects in 1 RTT. Total 3 + 2 + 1 = 6."
+     ],
+     "answer": "(C) 9 RTT and (D) 6 RTT",
+     "officialKey": "C, D",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf"
+    },
+    {
+     "ref": "GATE CS 2022, Q.35",
+     "type": "NAT",
+     "marks": 1,
+     "idea": "A resolver finds www.gate.org.in with iterative queries and nothing cached anywhere. How many query-response pairs are needed?",
+     "solution": [
+      "Ask root, then the in server, then the org.in server, then the gate.org.in server.",
+      "4 pairs."
+     ],
+     "answer": "4",
+     "officialKey": "4 to 4",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf"
+    },
+    {
+     "ref": "GATE CS 2024 Set 1, Q.16",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "A browser with empty caches opens a page with images over one TCP connection. Put in order: HTTP GET for the page, DNS query, HTTP GET for an image, TCP SYN.",
+     "solution": [
+      "The IP address is needed first: DNS.",
+      "Then the TCP connection: SYN.",
+      "Then GET for the page, then GET for the image."
+     ],
+     "answer": "(C) DNS, SYN, GET page, GET image",
+     "officialKey": "C",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf"
+    },
+    {
+     "ref": "GATE CS 2026 Set 1, Q.19",
+     "type": "MSQ",
+     "marks": 1,
+     "idea": "Which are true for HTTP 1.1: many objects of a page from the same server over one TCP connection; the same even if the objects are on different servers; a new request can be sent before the earlier object is fully received; many web pages of one server over one connection?",
+     "solution": [
+      "Persistent connection: first and last are true.",
+      "A TCP connection ends at one server, so the second is false.",
+      "Pipelining makes the third true."
+     ],
+     "answer": "(A), (C) and (D)",
+     "officialKey": "A;C;D",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf"
+    },
+    {
+     "ref": "GATE CS 2020, Q.25 (CS section)",
+     "type": "NAT",
+     "marks": 1,
+     "idea": "A page has text and 5 very small images. The browser uses non-persistent HTTP and has an empty cache. Smallest number of TCP connections?",
+     "solution": [
+      "One connection for the page and one for each image: 1 + 5 = 6."
+     ],
+     "answer": "6",
+     "officialKey": "6 to 6",
+     "keyVerified": true,
+     "source": "https://gateoverflow.in/333206/gate-cse-2020-question-25"
+    }
+   ]
+  },
+  {
+   "id": "cn-old-models-udp",
+   "title": "Older syllabus: OSI and TCP/IP models, UDP",
+   "syllabus": [
+    "Not named in the 2027 syllabus"
+   ],
+   "priority": "low",
+   "priorityWhy": "OSI/TCP-IP by name and UDP were in the older syllabus. The 2027 list does not name them. Read once.",
+   "mustKnow": [
+    "OSI has 7 layers from the top: application, presentation, session, transport, network, data link, physical.",
+    "Session: dialogue control. Presentation: data format, encryption, compression.",
+    "TCP/IP model puts session and presentation work inside the application layer.",
+    "UDP: no connection, no order, no flow or congestion control. Keeps message boundaries.",
+    "UDP header is 8 bytes: source port, destination port, length, checksum (16 bits each). Length includes the header.",
+    "In IPv4 the UDP checksum is optional (0 means not used).",
+    "UDP is used by DNS queries, DHCP and RIP."
+   ],
+   "formulas": [
+    {
+     "name": "Largest UDP payload over IPv4",
+     "formula": "65535 - 20 - 8 = 65507 bytes",
+     "when": "IP header without options"
+    }
+   ],
+   "shortcuts": [],
+   "traps": [
+    "\"UDP length is data only\" -> It includes the 8 byte header."
+   ],
+   "pyqs": []
+  },
+  {
+   "id": "cn-old-link",
+   "title": "Older syllabus: framing and bridging",
+   "syllabus": [
+    "Not named in the 2027 syllabus"
+   ],
+   "priority": "low",
+   "priorityWhy": "Framing and Ethernet bridging were in the older syllabus. The 2027 list names Ethernet but not framing or bridging. No direct question found in 2021 to 2026.",
+   "mustKnow": [
+    "Framing marks where a frame starts and ends: byte count, byte stuffing, or bit stuffing.",
+    "Bit stuffing with flag 01111110: sender adds a 0 after every five 1s in the data. The receiver removes it.",
+    "Byte stuffing: an escape byte is added before any flag or escape byte in the data.",
+    "Learning bridge or switch: it learns (source address, port) from each frame that comes in.",
+    "It forwards by destination address. Unknown or broadcast address: send on all ports except the one it came from. Same port as source: drop.",
+    "Loops make frames go around forever, so bridges run the spanning tree algorithm.",
+    "Spanning tree: smallest bridge ID is the root. Each bridge keeps its shortest path to the root. On each LAN the bridge closest to the root is designated, ties go to the smaller ID. Other ports are blocked."
+   ],
+   "formulas": [],
+   "shortcuts": [
+    {
+     "title": "Learning table steps",
+     "steps": [
+      "For each frame: first write source and port in the table.",
+      "Then look up the destination."
+     ],
+     "validWhen": "Transparent bridge with no loop",
+     "failsWhen": "Entries that have timed out"
+    }
+   ],
+   "traps": [
+    "\"Bridge learns from the destination address\" -> It learns from the source address."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2005, Q.26",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "Why do bridges between LANs use a spanning tree algorithm: shortest path routing, avoiding loops, fault tolerance or fewer collisions?",
+     "solution": [
+      "More than one path between LANs makes loops.",
+      "A tree has exactly one path, so there are no loops."
+     ],
+     "answer": "(B) to avoid loops in the paths",
+     "officialKey": "",
+     "keyVerified": false,
+     "source": "https://gateoverflow.in/1362/gate2005-26"
+    }
+   ]
+  },
+  {
+   "id": "cn-old-routing",
+   "title": "Older syllabus: flooding and shortest path",
+   "syllabus": [
+    "Not named in the 2027 syllabus"
+   ],
+   "priority": "low",
+   "priorityWhy": "Flooding and shortest path were named in the older syllabus. In 2027 they matter only as parts of link state routing.",
+   "mustKnow": [
+    "Flooding: send each packet on every link except the one it came from.",
+    "Without control, copies never stop. Fixes: hop limit, or remember (source, sequence number) and drop repeats.",
+    "Flooding always finds the shortest path, because it tries all paths. It is very reliable but wasteful.",
+    "Link state routing uses reliable flooding to spread link state packets.",
+    "Shortest path routing uses Dijkstra or Bellman-Ford. Dijkstra needs costs that are not negative."
+   ],
+   "formulas": [],
+   "shortcuts": [],
+   "traps": [
+    "\"Flooding needs a routing table\" -> It needs none."
+   ],
+   "pyqs": []
+  },
+  {
+   "id": "cn-old-support",
+   "title": "Older syllabus: ARP, DHCP, ICMP",
+   "syllabus": [
+    "Not named in the 2027 syllabus"
+   ],
+   "priority": "low",
+   "priorityWhy": "These IP support protocols were in the older syllabus and were asked in 2021 Set 1, 2025 Set 2 and 2026 Set 2. The 2027 list does not name them, so read them quickly.",
+   "mustKnow": [
+    "ARP finds the MAC address for an IP address on the same LAN. Request is broadcast, reply is unicast.",
+    "For a remote destination, the host asks ARP for the MAC of its default router.",
+    "DHCP gives a host its IP address, mask, router and DNS server. Server port 67, client port 68, over UDP.",
+    "DHCP order: Discover, Offer, Request, ACK. Discover and the first Request are broadcast.",
+    "ICMP carries errors and tests. It sits inside IP (protocol 1).",
+    "ICMP types: 0 echo reply, 3 destination unreachable, 5 redirect, 8 echo request, 11 time exceeded, 12 parameter problem.",
+    "No ICMP error is sent about another ICMP error, or about a fragment other than the first.",
+    "ping uses echo. traceroute uses growing TTL values and time exceeded messages."
+   ],
+   "formulas": [],
+   "shortcuts": [],
+   "traps": [
+    "\"ARP reply is broadcast\" -> It is unicast.",
+    "\"DHCP uses TCP\" -> It uses UDP.",
+    "\"RIP number can be in the IP protocol field\" -> RIP runs over UDP. OSPF, ICMP and IGMP run directly on IP."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2026 Set 2, Q.22",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "Which protocol may need to broadcast some messages: SMTP, FTP, DHCP, HTTP?",
+     "solution": [
+      "A DHCP client has no address yet, so it broadcasts Discover.",
+      "The other three use TCP, which is only between two hosts."
+     ],
+     "answer": "(C) DHCP",
+     "officialKey": "C",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf"
+    },
+    {
+     "ref": "GATE CS 2025 Set 2, Q.18",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "The protocol field of an IPv4 packet cannot stand for which one: ICMP, IGMP, OSPF, RIP?",
+     "solution": [
+      "ICMP, IGMP and OSPF run directly on IP.",
+      "RIP runs over UDP, so the field would say UDP."
+     ],
+     "answer": "(D) RIP",
+     "officialKey": "D",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2025/CS22025.pdf"
+    },
+    {
+     "ref": "GATE CS 2021 Set 1, Q.8 (CS section)",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "S1: ARP reply has a broadcast destination MAC. S2: ARP request has a broadcast destination MAC. Which are true?",
+     "solution": [
+      "Request goes to all hosts, so S2 is true.",
+      "Reply goes only to the asking host, so S1 is false."
+     ],
+     "answer": "(C) S1 false, S2 true",
+     "officialKey": "C",
+     "keyVerified": true,
+     "source": "https://gateoverflow.in/357444/gate-cse-2021-set-1-question-8"
+    }
+   ]
+  },
+  {
+   "id": "cn-old-apps",
+   "title": "Older syllabus: SMTP, FTP, Email",
+   "syllabus": [
+    "Not named in the 2027 syllabus"
+   ],
+   "priority": "low",
+   "priorityWhy": "SMTP, FTP and Email were in the older syllabus. The 2027 list names only DNS and HTTP. No direct question found in 2021 to 2026.",
+   "mustKnow": [
+    "SMTP sends (pushes) mail between servers and from the user to the server. TCP port 25.",
+    "POP3 (TCP 110) and IMAP (TCP 143) read (pull) mail from the server. IMAP keeps mail and folders on the server.",
+    "MIME lets mail carry pictures and non-ASCII text. It is a format, not a transfer protocol.",
+    "FTP uses two TCP connections: control on port 21 (stays open) and data on port 20 in active mode. A new data connection is made for each file.",
+    "FTP control is \"out of band\" and the server keeps state. HTTP is \"in band\" and stateless.",
+    "Other ports: SSH 22, Telnet 23, DNS 53, HTTP 80, HTTPS 443, all TCP (DNS also UDP)."
+   ],
+   "formulas": [],
+   "shortcuts": [],
+   "traps": [
+    "\"SMTP is used to read mail\" -> POP3 or IMAP reads. SMTP sends."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2019, Q.16",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "Which pair can send and then read email, in that order: IMAP and POP3; SMTP and POP3; SMTP and MIME; IMAP and SMTP?",
+     "solution": [
+      "SMTP sends mail.",
+      "POP3 reads mail from the server."
+     ],
+     "answer": "(B) SMTP, POP3",
+     "officialKey": "B",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2019/cs_2019.pdf"
+    }
+   ]
+  }
+ ],
+ "unverified": [
+  "GATE 2021 papers were too large to open from the official site. The 2021 questions were read on GATE Overflow and matched with the official 2021 key.",
+  "GATE 2020 question text is stored as images in the official file. The 2020 questions were read on GATE Overflow and matched with the official 2020 key.",
+  "Official keys for the 2005, 2014, 2015 and 2017 questions were not opened, so keyVerified is false for them.",
+  "No past GATE question on circuit switching or virtual circuit theory was found on a page we opened, so none is listed.",
+  "Some textbooks give CSMA/CD efficiency as 1/(1 + 5a) or 1/(1 + 6.44a). We did not open a source for them, so only the version we could derive is listed."
+ ]
+}

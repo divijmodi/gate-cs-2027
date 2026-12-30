@@ -1,0 +1,730 @@
+{
+ "id": "compiler-icg",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "Why a compiler uses a language in the middle"
+  },
+  {
+   "t": "p",
+   "text": "You want compilers for 4 source languages and 5 kinds of machine. If every compiler goes straight from source to machine code, you need 4 × 5 = 20 of them. If all source languages are first translated into one simple middle language, you need 4 front ends and 5 back ends, only 9 parts. This middle language is called **intermediate code** or **intermediate representation (IR)**."
+  },
+  {
+   "t": "p",
+   "text": "The **front end** (lexical analysis, parsing, semantic checks, intermediate code generation) depends on the source language. The **back end** (final code generation) depends on the machine. The IR sits between them. Improvements made on the IR work for every machine, so they are called **machine-independent optimisations**."
+  },
+  {
+   "t": "h",
+   "text": "The common intermediate forms"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Syntax tree** (abstract syntax tree, AST): operators are inner nodes, operands are leaves. Brackets and other grammar details are gone.",
+    "**DAG** (directed acyclic graph): a syntax tree in which equal subexpressions share one node.",
+    "**Postfix**: the operator comes after its operands. `(a+b)*(c+d)` becomes `a b + c d + *`. It needs no brackets, and a stack can evaluate it.",
+    "**Three-address code** (3AC): a list of very small instructions.",
+    "**Control flow graph** (CFG): the same code drawn as blocks and arrows."
+   ]
+  },
+  {
+   "t": "note",
+   "title": "Not an intermediate form",
+   "text": "The **symbol table** is not an IR. It stores facts about names (type, scope, address), not the program itself. You could not run or rebuild the program from it."
+  },
+  {
+   "t": "tree",
+   "caption": "Syntax tree of (x + y) * (x + y) − z * (x + y): 13 nodes. The subtree x + y (highlighted) appears three times.",
+   "root": {
+    "label": "−",
+    "children": [
+     {
+      "label": "*",
+      "children": [
+       {
+        "label": "+",
+        "hl": true,
+        "children": [
+         {
+          "label": "x"
+         },
+         {
+          "label": "y"
+         }
+        ]
+       },
+       {
+        "label": "+",
+        "hl": true,
+        "children": [
+         {
+          "label": "x"
+         },
+         {
+          "label": "y"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "*",
+      "children": [
+       {
+        "label": "z"
+       },
+       {
+        "label": "+",
+        "hl": true,
+        "children": [
+         {
+          "label": "x"
+         },
+         {
+          "label": "y"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "t": "graph",
+   "caption": "DAG of the same expression: 7 nodes. x + y exists once and has three users, so three arrows enter it.",
+   "gapX": 90,
+   "gapY": 80,
+   "nodes": [
+    {
+     "id": "m",
+     "label": "−",
+     "x": 2,
+     "y": 0,
+     "shape": "circle"
+    },
+    {
+     "id": "a",
+     "label": "*",
+     "x": 1,
+     "y": 1,
+     "shape": "circle"
+    },
+    {
+     "id": "b",
+     "label": "*",
+     "x": 3,
+     "y": 1,
+     "shape": "circle"
+    },
+    {
+     "id": "s",
+     "label": "+",
+     "x": 1,
+     "y": 2.2,
+     "shape": "circle",
+     "hl": true
+    },
+    {
+     "id": "z",
+     "label": "z",
+     "x": 3.6,
+     "y": 2.2,
+     "shape": "circle"
+    },
+    {
+     "id": "x",
+     "label": "x",
+     "x": 0.4,
+     "y": 3.3,
+     "shape": "circle"
+    },
+    {
+     "id": "y",
+     "label": "y",
+     "x": 1.6,
+     "y": 3.3,
+     "shape": "circle"
+    }
+   ],
+   "edges": [
+    {
+     "from": "m",
+     "to": "a",
+     "label": "",
+     "dir": true
+    },
+    {
+     "from": "m",
+     "to": "b",
+     "label": "",
+     "dir": true
+    },
+    {
+     "from": "a",
+     "to": "s",
+     "label": "",
+     "dir": true,
+     "curve": 0.3
+    },
+    {
+     "from": "a",
+     "to": "s",
+     "label": "",
+     "dir": true,
+     "curve": -0.3
+    },
+    {
+     "from": "b",
+     "to": "z",
+     "label": "",
+     "dir": true
+    },
+    {
+     "from": "b",
+     "to": "s",
+     "label": "",
+     "dir": true
+    },
+    {
+     "from": "s",
+     "to": "x",
+     "label": "",
+     "dir": true
+    },
+    {
+     "from": "s",
+     "to": "y",
+     "label": "",
+     "dir": true
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Count them yourself. Tree: 7 leaves and 6 operators, 13 nodes. DAG: leaves x, y, z and the operators +, *, *, −, so 7 nodes. The DAG shows that x + y must be computed only once. The chapter on local optimisation builds DAGs for whole blocks of code."
+  },
+  {
+   "t": "h",
+   "text": "Three-address code"
+  },
+  {
+   "t": "p",
+   "text": "In **three-address code** each instruction has at most one operator on the right side. So it names at most three things: two operands and one result. A long expression is cut into steps, and each step stores its result in a new name made by the compiler, called a **temporary** (t1, t2, ...)."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Form",
+    "Meaning"
+   ],
+   "rows": [
+    [
+     "x = y op z",
+     "binary operation"
+    ],
+    [
+     "x = op y",
+     "unary operation, such as minus"
+    ],
+    [
+     "x = y",
+     "copy"
+    ],
+    [
+     "goto L",
+     "jump to L always"
+    ],
+    [
+     "if x relop y goto L",
+     "jump only if the comparison (<, <=, ==, ...) is true; otherwise go to the next line"
+    ],
+    [
+     "param x, then call p, n",
+     "pass argument x; then call procedure p with n arguments. `return y` gives a value back"
+    ],
+    [
+     "x = y[i] and x[i] = y",
+     "read or write an array element"
+    ],
+    [
+     "x = &y, x = *y, *x = y",
+     "address of y, read through pointer, write through pointer"
+    ]
+   ]
+  },
+  {
+   "t": "example",
+   "title": "Translate an expression",
+   "problem": "Write three-address code for x = −b * (c + d).",
+   "steps": [
+    "Unary minus first: t1 = −b.",
+    "The bracket: t2 = c + d.",
+    "The product: t3 = t1 * t2.",
+    "The assignment: x = t3."
+   ],
+   "answer": "t1 = −b;  t2 = c + d;  t3 = t1 * t2;  x = t3"
+  },
+  {
+   "t": "h",
+   "text": "Storing the instructions: quadruples and triples"
+  },
+  {
+   "t": "p",
+   "text": "A **quadruple** has four fields: operator, argument 1, argument 2, result. A **triple** has only three: operator, argument 1, argument 2. The result of a triple has no name. Other instructions refer to it by its position, written (0), (1), and so on."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Line",
+    "Quadruple (op, arg1, arg2, result)",
+    "Triple (op, arg1, arg2)"
+   ],
+   "rows": [
+    [
+     "0",
+     "(minus, b, , t1)",
+     "(minus, b, )"
+    ],
+    [
+     "1",
+     "(+, c, d, t2)",
+     "(+, c, d)"
+    ],
+    [
+     "2",
+     "(*, t1, t2, t3)",
+     "(*, (0), (1))"
+    ],
+    [
+     "3",
+     "(=, t3, , x)",
+     "(=, x, (2))"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "**Which one is easier to reorder?** Optimisers like to move instructions. A quadruple can move freely, because others refer to its result by name. If you move triple (1) to line 0, every reference to (0) and (1) becomes wrong. **Indirect triples** repair this. They keep a separate list of pointers to triples. You reorder the list, and the triples stay where they are, so the numbers stay correct."
+  },
+  {
+   "t": "p",
+   "text": "Triples save space, because temporaries need no names. But an array store `x[i] = y` has three operands, and a triple holds only two. So it takes two triples: one computes the place x[i], the next assigns y to that place."
+  },
+  {
+   "t": "h",
+   "text": "Array addresses"
+  },
+  {
+   "t": "p",
+   "text": "Memory is one long line of bytes. So the compiler must turn `A[i][j]` into arithmetic. Let **base** be the address of the first element and **w** the size of one element in bytes. To reach an element, count how many elements come before it, and multiply by w."
+  },
+  {
+   "t": "formula",
+   "text": "address of A[i] = base + (i − low) × w",
+   "where": "low = smallest index (0 in C). There are i − low elements before A[i]."
+  },
+  {
+   "t": "p",
+   "text": "For two dimensions the order matters. **Row-major** (used by C) stores row after row. **Column-major** (used by Fortran) stores column after column."
+  },
+  {
+   "t": "cells",
+   "caption": "The 2 × 3 array A[0..1][0..2] in row-major order. Before A[1][2] there is 1 full row (3 elements) and 2 more elements, so its position is 5.",
+   "rows": [
+    {
+     "label": "A",
+     "cells": [
+      {
+       "v": "0,0",
+       "top": "0"
+      },
+      {
+       "v": "0,1",
+       "top": "1"
+      },
+      {
+       "v": "0,2",
+       "top": "2"
+      },
+      {
+       "v": "1,0",
+       "top": "3"
+      },
+      {
+       "v": "1,1",
+       "top": "4"
+      },
+      {
+       "v": "1,2",
+       "top": "5",
+       "hl": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "formula",
+   "text": "row-major: base + ((i − l1) × n2 + (j − l2)) × w",
+   "where": "l1, l2 = lowest row and column index. n2 = number of columns = u2 − l2 + 1, with u2 the highest column index. Full rows passed: i − l1, each with n2 elements."
+  },
+  {
+   "t": "formula",
+   "text": "column-major: base + ((j − l2) × n1 + (i − l1)) × w",
+   "where": "n1 = number of rows = u1 − l1 + 1. Full columns passed: j − l2, each with n1 elements."
+  },
+  {
+   "t": "example",
+   "title": "Address in both orders",
+   "problem": "A[2..7][−1..8] starts at address 2000 and w = 4 bytes. Find the address of A[5][3].",
+   "steps": [
+    "n1 = 7 − 2 + 1 = 6 rows. n2 = 8 − (−1) + 1 = 10 columns.",
+    "i − l1 = 5 − 2 = 3. j − l2 = 3 − (−1) = 4.",
+    "Row-major: 2000 + (3 × 10 + 4) × 4 = 2000 + 136 = 2136.",
+    "Column-major: 2000 + (4 × 6 + 3) × 4 = 2000 + 108 = 2108."
+   ],
+   "answer": "2136 (row-major), 2108 (column-major)"
+  },
+  {
+   "t": "p",
+   "text": "As code, reading `x = A[i][j]` from a C array `int A[8][10]` with 4-byte int becomes: `t1 = i * 10`, `t2 = t1 + j`, `t3 = t2 * 4`, `x = A[t3]`. The number of rows (8) is not used in row-major order."
+  },
+  {
+   "t": "h",
+   "text": "Conditions and loops"
+  },
+  {
+   "t": "p",
+   "text": "A condition such as `a < b || c < d` is usually not turned into a value. It is turned into jumps. This allows **short circuit** evaluation: in `B1 || B2`, B2 is evaluated only if B1 is false; in `B1 && B2`, only if B1 is true. In both cases the first part alone can already decide the answer."
+  },
+  {
+   "t": "p",
+   "text": "A `while` loop becomes: a test at the top that jumps out when the condition is false, then the body, then a `goto` back to the test. Here is a complete example. It adds the positive elements of an array of 4-byte numbers and divides by n."
+  },
+  {
+   "t": "code",
+   "code": "C:  s = 0; i = 0;\n    while (i < n) { if (a[i] > 0) s = s + a[i];  i = i + 1; }\n    avg = s / n;\n\n 1: s = 0\n 2: i = 0\n 3: if i >= n goto 10\n 4: t1 = 4 * i\n 5: t2 = a[t1]\n 6: if t2 <= 0 goto 8\n 7: s = s + t2\n 8: i = i + 1\n 9: goto 3\n10: avg = s / n"
+  },
+  {
+   "t": "p",
+   "text": "Note that the tests are turned around: `i < n` became `if i >= n goto 10`. This saves one jump. (To keep the list short, a[i] is loaded only once.)"
+  },
+  {
+   "t": "h",
+   "text": "Basic blocks"
+  },
+  {
+   "t": "p",
+   "text": "To improve code, the compiler wants pieces with no surprises inside. A **basic block** is a longest run of instructions that control enters only at the first one and leaves only at the last one. If the first runs, all of them run, in order."
+  },
+  {
+   "t": "p",
+   "text": "The first instruction of a block is called a **leader**. There are three rules:"
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "The first instruction of the code is a leader.",
+    "The target of any jump is a leader. (Control can enter there, so a block must start there.)",
+    "The instruction right after any jump, conditional or not, is a leader. (Control can leave at the jump, so the block must end there.)"
+   ]
+  },
+  {
+   "t": "p",
+   "text": "A block runs from a leader up to just before the next leader. So **number of blocks = number of different leaders**."
+  },
+  {
+   "t": "example",
+   "title": "Blocks of the loop",
+   "problem": "Find the basic blocks of the 10-line code above.",
+   "steps": [
+    "Rule 1: line 1.",
+    "Rule 2: targets are 10, 8 and 3.",
+    "Rule 3: the lines after the jumps at 3, 6 and 9 are 4, 7 and 10.",
+    "Different leaders in order: 1, 3, 4, 7, 8, 10. Line 10 was found twice but counts once.",
+    "Blocks: 1–2, 3, 4–6, 7, 8–9, 10. Sizes: 2, 1, 3, 1, 2, 1."
+   ],
+   "answer": "6 basic blocks; the largest has 3 instructions"
+  },
+  {
+   "t": "h",
+   "text": "The flow graph"
+  },
+  {
+   "t": "p",
+   "text": "Now make each block a node. Draw an edge from block X to block Y if Y can run right after X. That happens in two ways: the last instruction of X jumps to Y, or Y follows X in the list and X does **not** end with an unconditional `goto`. The second case is called **fall through**."
+  },
+  {
+   "t": "graph",
+   "caption": "Flow graph of the loop. A conditional jump gives two outgoing edges, a goto gives one.",
+   "nodes": [
+    {
+     "id": "B1",
+     "label": "B1: lines 1–2\ns = 0, i = 0",
+     "x": 0,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "B2",
+     "label": "B2: line 3\nif i >= n",
+     "x": 0,
+     "y": 1.1,
+     "shape": "box"
+    },
+    {
+     "id": "B3",
+     "label": "B3: lines 4–6\nif t2 <= 0",
+     "x": 0,
+     "y": 2.2,
+     "shape": "box"
+    },
+    {
+     "id": "B4",
+     "label": "B4: line 7\ns = s + t2",
+     "x": 1.6,
+     "y": 3.1,
+     "shape": "box"
+    },
+    {
+     "id": "B5",
+     "label": "B5: lines 8–9\ni = i + 1, goto",
+     "x": 0,
+     "y": 4.1,
+     "shape": "box"
+    },
+    {
+     "id": "B6",
+     "label": "B6: line 10\navg = s / n",
+     "x": 1.8,
+     "y": 1.1,
+     "shape": "box"
+    }
+   ],
+   "edges": [
+    {
+     "from": "B1",
+     "to": "B2",
+     "label": "",
+     "dir": true
+    },
+    {
+     "from": "B2",
+     "to": "B3",
+     "label": "false",
+     "dir": true
+    },
+    {
+     "from": "B2",
+     "to": "B6",
+     "label": "true",
+     "dir": true
+    },
+    {
+     "from": "B3",
+     "to": "B4",
+     "label": "false",
+     "dir": true
+    },
+    {
+     "from": "B3",
+     "to": "B5",
+     "label": "true",
+     "dir": true
+    },
+    {
+     "from": "B4",
+     "to": "B5",
+     "label": "",
+     "dir": true
+    },
+    {
+     "from": "B5",
+     "to": "B2",
+     "label": "",
+     "dir": true,
+     "curve": -1.3
+    }
+   ],
+   "gapY": 90
+  },
+  {
+   "t": "p",
+   "text": "Read the edges. B2 ends with a conditional jump: true goes to B6, false falls into B3. B5 ends with `goto 3`, so its only edge goes back to B2 and there is no edge from B5 to B6, although line 10 follows line 9. The edge B5 → B2 closes the **loop**. The graph has 6 blocks and 7 edges. Many books add two empty nodes ENTRY and EXIT. Do not count them as basic blocks unless the question tells you to."
+  },
+  {
+   "t": "example",
+   "title": "Counting with traps",
+   "problem": "A code has 16 lines. The only jumps are: 4 → 12 (conditional), 7 → 10 (conditional), 9 → 4 (goto), 11 → 2 (conditional), 14 → 16 (conditional), 15 → 20 (goto; line 20 is outside this code). How many basic blocks are there, and how large is the largest?",
+   "steps": [
+    "First line: 1.",
+    "Targets inside the code: 12, 10, 4, 2, 16. Line 20 is outside, so it is no leader here.",
+    "Lines after jumps: 5, 8, 10, 12, 15, 16.",
+    "Together, without repeats: 1, 2, 4, 5, 8, 10, 12, 15, 16. That is 9.",
+    "Sizes (next leader minus this leader): 1, 2, 1, 3, 2, 2, 3, 1, and the last block is line 16 alone: 1.",
+    "Check: 1+2+1+3+2+2+3+1+1 = 16 lines."
+   ],
+   "answer": "9 blocks; the largest has 3 instructions"
+  },
+  {
+   "t": "h",
+   "text": "Backpatching: filling in jumps later"
+  },
+  {
+   "t": "p",
+   "text": "There is a problem when code is produced in **one pass** (one walk over the source). For `if (B) S`, the jump that skips S must be written before S is translated, so its target is not yet known. **Backpatching** solves this: write the jump with an empty target, remember its line number in a list, and fill the target when it becomes known."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "`makelist(i)`: make a new list that holds only instruction number i.",
+    "`merge(p1, p2)`: join two lists.",
+    "`backpatch(p, L)`: write target L into every jump in list p."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Each condition B carries two lists. **truelist** holds the unfinished jumps to take when B is true. **falselist** holds those for false. Each statement S has a **nextlist**: jumps that must go to whatever comes after S. A **marker** M is an empty grammar symbol whose only job is to note the number of the next instruction."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Rule",
+    "What is done"
+   ],
+   "rows": [
+    [
+     "B → x relop y",
+     "truelist = makelist(next line); falselist = makelist(line after that); write `if x relop y goto _` and `goto _`"
+    ],
+    [
+     "B → B1 || M B2",
+     "backpatch(B1.falselist, M); truelist = merge(B1.truelist, B2.truelist); falselist = B2.falselist"
+    ],
+    [
+     "B → B1 && M B2",
+     "backpatch(B1.truelist, M); truelist = B2.truelist; falselist = merge(B1.falselist, B2.falselist)"
+    ],
+    [
+     "B → !B1",
+     "swap the two lists; no code is written"
+    ],
+    [
+     "S → if (B) M S1",
+     "backpatch(B.truelist, M); nextlist = merge(B.falselist, S1.nextlist)"
+    ],
+    [
+     "S → if (B) M1 S1 N else M2 S2",
+     "backpatch(B.truelist, M1); backpatch(B.falselist, M2); nextlist = merge(S1.nextlist, N.nextlist, S2.nextlist)"
+    ],
+    [
+     "S → while M1 (B) M2 S1",
+     "backpatch(S1.nextlist, M1); backpatch(B.truelist, M2); nextlist = B.falselist; emit goto M1"
+    ],
+    [
+     "L → L1 M S (statements one after another)",
+     "backpatch(L1.nextlist, M); nextlist = S.nextlist"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "You need not learn these by heart if you see the reason. For `||`: if B1 is false, B2 must be tested, so the false jumps of B1 go to the start of B2. If B1 is true, the whole is true, so its true jumps stay open together with those of B2. For `&&` the roles of true and false change places. N writes an empty `goto` after S1 and keeps it in N.nextlist, so that S1 does not run into the else part. A plain assignment has an empty nextlist."
+  },
+  {
+   "t": "example",
+   "title": "Backpatching step by step",
+   "problem": "Translate: if (p > 0 && q > 0 || r > 0) x = 1; else x = 2;  Code starts at line 100. && binds tighter than ||.",
+   "steps": [
+    "p > 0 writes 100: if p > 0 goto _ and 101: goto _. True list {100}, false list {101}.",
+    "q > 0 starts at 102 and writes 102: if q > 0 goto _ and 103: goto _. Lists {102} and {103}.",
+    "The && rule: fill 100 with 102. True list {102}, false list {101, 103}.",
+    "r > 0 starts at 104 and writes 104: if r > 0 goto _ and 105: goto _. Lists {104} and {105}.",
+    "The || rule: fill 101 and 103 with 104. True list {102, 104}, false list {105}.",
+    "x = 1 is line 106, so fill 102 and 104 with 106. Then N writes 107: goto _.",
+    "x = 2 is line 108, so fill 105 with 108. The next statement is line 109, so 107 gets 109."
+   ],
+   "answer": "See the finished code below"
+  },
+  {
+   "t": "code",
+   "code": "100: if p > 0 goto 102\n101: goto 104\n102: if q > 0 goto 106\n103: goto 104\n104: if r > 0 goto 106\n105: goto 108\n106: x = 1\n107: goto 109\n108: x = 2\n109: ..."
+  },
+  {
+   "t": "p",
+   "text": "So backpatching can produce code for Boolean expressions **and** for flow-of-control statements (if, while) in one pass."
+  },
+  {
+   "t": "h",
+   "text": "Extra: static single assignment"
+  },
+  {
+   "t": "p",
+   "text": "This form is not named in the syllabus, but older papers used it. In **static single assignment (SSA)** every variable is assigned only once in the program text. Each new assignment gets a new version number, and each use names the version it reads. For `x = a + b; y = x * c; x = y − d; y = x + y` the SSA form is `x1 = a + b; y1 = x1 * c; x2 = y1 − d; y2 = x2 + y1`. When two paths join, a special function picks the right version: `x3 = φ(x1, x2)` (φ is read \"phi\"). For code without branches, count the names like this: one for each assignment, plus one for each start value that is read. Here 4 assignments and the start values a, b, c, d give 8."
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Number of basic blocks, size of the largest.** Write the line numbers as a set: 1, all targets, all lines after jumps. Count the set. Subtract neighbours for sizes, and check that the sizes add up to the number of lines. The short way fails if you count a target outside the code, or a line after the last line.",
+    "**Which is (not) an intermediate form?** Ask: does it hold the whole program? Tree, DAG, postfix, 3AC and flow graph do. The symbol table does not.",
+    "**True or false about backpatching.** It works for both Boolean expressions and control statements, in one pass.",
+    "**Address of an array element.** Write the lower bounds first, then n1 or n2, then the formula. With C arrays the lower bounds are 0. Check the order asked (row or column).",
+    "**Trace a translated condition.** Use the reasons for || and && above; do not guess from the finished code.",
+    "**Quadruple or triple?** Look for the result name. If it is missing, it is a triple, and moving it is hard."
+   ]
+  },
+  {
+   "t": "summary",
+   "items": [
+    "Intermediate code sits between front end and back end. It makes many languages and machines cheap to support, and it can be optimised for all machines.",
+    "Tree, DAG, postfix, three-address code and flow graph are intermediate forms. The symbol table is not.",
+    "Three-address code has at most one operator on the right side of each instruction and uses temporaries t1, t2, ...",
+    "Quadruples name their result and are easy to move. Triples refer to positions and are hard to move. Indirect triples reorder a list of pointers.",
+    "Row-major address = base + ((i − l1) × n2 + (j − l2)) × w. Column-major swaps the roles and uses the number of rows n1.",
+    "A leader is line 1, any jump target, or any line right after a jump. Number of basic blocks = number of different leaders.",
+    "In the flow graph a conditional jump has two outgoing edges and a goto has one. There is no fall-through edge after a goto.",
+    "Short circuit: || tests the second part only if the first is false, && only if the first is true.",
+    "Backpatching leaves jump targets empty, keeps them in lists, and fills them later, so one pass is enough for conditions and for if and while.",
+    "Main trap: forgetting the line after a conditional jump, or counting one leader twice."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Check yourself"
+  },
+  {
+   "t": "check",
+   "q": "Code has 9 lines. Jumps: line 3 to 7 (conditional), line 6 to 2 (goto), line 8 to 7 (conditional). How many basic blocks?",
+   "a": "Leaders: 1; targets 7 and 2; lines after jumps 4, 7, 9. The set is {1, 2, 4, 7, 9}, so 5 blocks: 1, 2–3, 4–6, 7–8, 9."
+  },
+  {
+   "t": "check",
+   "q": "Why can you not simply swap two triples in a program?",
+   "a": "Other triples refer to results by position. After a swap those numbers point to the wrong instruction. Quadruples use names, so they can move."
+  },
+  {
+   "t": "check",
+   "q": "int M[6][8] uses 2 bytes per element, starts at address 1000 and is stored in row-major order. Where is M[3][4]?",
+   "a": "1000 + (3 × 8 + 4) × 2 = 1000 + 56 = 1056. (Column-major would give 1000 + (4 × 6 + 3) × 2 = 1054.)"
+  },
+  {
+   "t": "check",
+   "q": "In B1 && M B2, which list is backpatched with M, and why?",
+   "a": "The truelist of B1. Only if B1 is true do we need to test B2, so those jumps go to the start of B2."
+  },
+  {
+   "t": "check",
+   "q": "A block ends with \"goto 20\". The next line is line 9. Is there an edge from this block to the block that starts at line 9?",
+   "a": "No. The goto is unconditional, so control never falls through to line 9. The only edge goes to the block that starts at line 20. Line 9 is still a leader, because it follows a jump."
+  }
+ ]
+}

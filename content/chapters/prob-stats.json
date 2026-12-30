@@ -1,0 +1,441 @@
+{
+ "id": "prob-stats",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "One number to describe many"
+  },
+  {
+   "t": "p",
+   "text": "You have the response times of a thousand requests. Nobody wants to read the whole list. Two questions summarise it well: where is the centre, and how spread out are the values? Mean, median and mode answer the first. Standard deviation answers the second."
+  },
+  {
+   "t": "h",
+   "text": "Mean, median and mode"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Mean**: the sum divided by the count. It is the balance point of the data.",
+    "**Median**: the middle value after sorting. At most half of the values are smaller and at most half are larger. If the count n is odd, it is the value at position (n+1)/2. If n is even, take the average of the values at positions n/2 and n/2 + 1.",
+    "**Mode**: the value that occurs most often. There can be two or more modes."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Take the data 2, 3, 3, 5, 7, 10. The sum is 30 and the count is 6, so the mean is 5. The two middle values are 3 and 5, so the median is 4. The value 3 occurs twice, so the mode is 3."
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox='0 0 600 170' width='600' height='170'><path d='M40 100L560 100' class='ed'/><path d='M95 100v6' class='ed'/><text x='95' y='122' text-anchor='middle' class='el'>1</text><path d='M140 100v6' class='ed'/><text x='140' y='122' text-anchor='middle' class='el'>2</text><path d='M185 100v6' class='ed'/><text x='185' y='122' text-anchor='middle' class='el'>3</text><path d='M230 100v6' class='ed'/><text x='230' y='122' text-anchor='middle' class='el'>4</text><path d='M275 100v6' class='ed'/><text x='275' y='122' text-anchor='middle' class='el'>5</text><path d='M320 100v6' class='ed'/><text x='320' y='122' text-anchor='middle' class='el'>6</text><path d='M365 100v6' class='ed'/><text x='365' y='122' text-anchor='middle' class='el'>7</text><path d='M410 100v6' class='ed'/><text x='410' y='122' text-anchor='middle' class='el'>8</text><path d='M455 100v6' class='ed'/><text x='455' y='122' text-anchor='middle' class='el'>9</text><path d='M500 100v6' class='ed'/><text x='500' y='122' text-anchor='middle' class='el'>10</text><path d='M545 100v6' class='ed'/><text x='545' y='122' text-anchor='middle' class='el'>11</text><circle cx='140' cy='88' r='9' class='nd'/><circle cx='185' cy='88' r='9' class='hl'/><circle cx='185' cy='66' r='9' class='hl'/><circle cx='275' cy='88' r='9' class='nd'/><circle cx='365' cy='88' r='9' class='nd'/><circle cx='500' cy='88' r='9' class='nd'/><text x='185' y='36' text-anchor='middle' class='el'>mode 3</text><text x='230' y='144' text-anchor='middle' class='el'>median 4</text><text x='275' y='163' text-anchor='middle' class='el'>mean 5</text></svg>",
+   "caption": "Each circle is one data value on a number line. Three values lie to the left of 4 and three to the right. If the line were a beam, it would balance at 5."
+  },
+  {
+   "t": "p",
+   "text": "The simplest measure of spread is the **range**: largest value minus smallest value, here 10 − 2 = 8. It uses only two values, so one extreme value changes it completely. You may also read about **percentiles**: the 90th percentile is a value with about 90% of the data at or below it. The median is the 50th percentile. The **quartiles** are the 25th, 50th and 75th. The median rule above is standard, but for the other two quartiles books use different rules. A common one: the first quartile is the median of the lower half, and the third is the median of the upper half. If the count is odd, some books leave the middle value out of both halves and others put it in both. For 1, 2, 3, 4, 5 the first quartile is then 1.5 or 2. So use the rule that the question gives."
+  },
+  {
+   "t": "p",
+   "text": "**Effect of an extreme value.** Change the 10 to 40. The sum becomes 60 and the mean jumps from 5 to 10, larger than five of the six values. The median is still 4, because only the order matters to it. So the median is the better \"typical value\" when a few values are extreme."
+  },
+  {
+   "t": "p",
+   "text": "There is a neat way to see the difference. The mean is the number a that makes the sum of **squared** distances Σ(x − a)² smallest. The median makes the sum of **plain** distances Σ|x − a| smallest. For the first data set, Σ(x − 5)² = 46 but Σ(x − 4)² = 52. And Σ|x − 4| = 14 but Σ|x − 6| = 16. Squaring makes far values count much more, so they pull the mean."
+  },
+  {
+   "t": "h",
+   "text": "Variance and standard deviation"
+  },
+  {
+   "t": "p",
+   "text": "The deviations x − μ always add to 0, so their plain average says nothing. Square them first, then average. This is the **variance** σ². Its square root is the **standard deviation** σ, in the same unit as the data."
+  },
+  {
+   "t": "formula",
+   "text": "σ² = Σ(x − μ)²/N = (Σx²)/N − μ²",
+   "where": "All N values are known (a population). The second form is quicker: mean of squares minus square of the mean."
+  },
+  {
+   "t": "table",
+   "head": [
+    "x",
+    "x − 5",
+    "(x − 5)²"
+   ],
+   "rows": [
+    [
+     "2",
+     "−3",
+     "9"
+    ],
+    [
+     "3",
+     "−2",
+     "4"
+    ],
+    [
+     "3",
+     "−2",
+     "4"
+    ],
+    [
+     "5",
+     "0",
+     "0"
+    ],
+    [
+     "7",
+     "2",
+     "4"
+    ],
+    [
+     "10",
+     "5",
+     "25"
+    ],
+    [
+     "sum 30",
+     "0",
+     "46"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "So σ² = 46/6 ≈ 7.667 and σ ≈ 2.769. Check with the short form: Σx² = 196, and 196/6 − 25 ≈ 7.667. The variance is 0 only when every value equals the mean, that is, when all values are the same."
+  },
+  {
+   "t": "p",
+   "text": "**Why n − 1 for a sample?** Suppose your n values are only a sample from a big population. You do not know the true mean, so you use the sample mean x̄. But x̄ sits in the middle of your own values, so the squared distances come out a little too small. If the values are drawn independently, dividing by n − 1 instead of n makes s² equal to the true σ² on average (this is what \"unbiased\" means)."
+  },
+  {
+   "t": "formula",
+   "text": "s² = Σ(x − x̄)²/(n − 1)",
+   "where": "Use it only when the question says \"sample\" or \"unbiased\". For the data above: 46/5 = 9.2, s ≈ 3.033."
+  },
+  {
+   "t": "p",
+   "text": "To compare the spread of things with different sizes, use the **coefficient of variation** σ/μ (use it for data with a positive mean). A spread of 5 around 50 is 10%, but a spread of 3 around 20 is 15%."
+  },
+  {
+   "t": "h",
+   "text": "Shifting and scaling"
+  },
+  {
+   "t": "p",
+   "text": "Add 10 to every value. The whole picture slides, so the centre moves by 10 and the distances stay the same. Multiply every value by k. All distances are multiplied by |k|."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Change",
+    "Mean, median, mode",
+    "Standard deviation",
+    "Variance"
+   ],
+   "rows": [
+    [
+     "add c",
+     "+ c",
+     "same",
+     "same"
+    ],
+    [
+     "multiply by k (k ≠ 0)",
+     "× k",
+     "× |k|",
+     "× k²"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "This makes hand calculation easy. Subtract a round number, work with small numbers, and add it back. This is the **assumed mean** method, and it always works."
+  },
+  {
+   "t": "example",
+   "title": "Assumed mean",
+   "problem": "Find the mean and variance of 1003, 1007, 998, 1012, 1000.",
+   "steps": [
+    "Subtract 1000: 3, 7, −2, 12, 0.",
+    "Their sum is 20, so their mean is 20/5 = 4. The real mean is 1004.",
+    "Squares: 9 + 49 + 4 + 144 + 0 = 206. Mean of squares = 41.2.",
+    "Variance = 41.2 − 4² = 25.2. The shift does not change it."
+   ],
+   "answer": "Mean 1004, variance 25.2"
+  },
+  {
+   "t": "formula",
+   "text": "values 1, 2, …, n:   mean = (n+1)/2     variance = (n²−1)/12",
+   "where": "Each whole number once. Numbers in a row such as 1001 … 1010 are the same list shifted by 1000: mean 1005.5, variance 99/12 = 8.25."
+  },
+  {
+   "t": "h",
+   "text": "Frequency tables"
+  },
+  {
+   "t": "p",
+   "text": "When values repeat, weight each value by its frequency f. The mean is Σfx/Σf. For the median, add the frequencies one by one until you pass the middle position."
+  },
+  {
+   "t": "example",
+   "title": "Marks of 20 students",
+   "problem": "Marks 0, 1, 2, 3, 4 were obtained by 2, 5, 8, 4, 1 students. Find the mean, median, mode and standard deviation.",
+   "steps": [
+    "Σf = 20. Σfx = 0 + 5 + 16 + 12 + 4 = 37. Mean = 37/20 = 1.85.",
+    "Running totals: 2, 7, 15, 19, 20. The 10th and 11th students both fall in the group with mark 2. Median = 2.",
+    "The highest frequency is 8, for mark 2. Mode = 2.",
+    "Σfx² = 0 + 5 + 32 + 36 + 16 = 89. Variance = 89/20 − 1.85² = 4.45 − 3.4225 = 1.0275.",
+    "σ = √1.0275."
+   ],
+   "answer": "Mean 1.85, median 2, mode 2, σ ≈ 1.014"
+  },
+  {
+   "t": "p",
+   "text": "**Grouped data.** Sometimes you get only class intervals, not the values. Then exact answers are impossible, and you estimate. For the mean, treat every value as the middle of its class. For the median, find the class where the running total passes N/2, and assume that its values are spread evenly."
+  },
+  {
+   "t": "formula",
+   "text": "median ≈ L + ((N/2 − c)/f)·w",
+   "where": "L = lower end of the median class, w = its width, f = its frequency, c = running total before it, N = total count. (N/2 − c)/f is how far you must go into the class. The class with the highest frequency is the modal class (when all widths are equal)."
+  },
+  {
+   "t": "example",
+   "title": "Class intervals",
+   "problem": "Classes 0–10, 10–20, 20–30, 30–40 have frequencies 4, 6, 10, 5. Estimate the mean and the median.",
+   "steps": [
+    "N = 25. Middle values are 5, 15, 25, 35.",
+    "Mean ≈ (4·5 + 6·15 + 10·25 + 5·35)/25 = (20 + 90 + 250 + 175)/25 = 535/25 = 21.4.",
+    "N/2 = 12.5. Running totals: 4, 10, 20, so the median class is 20–30 with c = 10 and f = 10.",
+    "Median ≈ 20 + ((12.5 − 10)/10) × 10 = 22.5."
+   ],
+   "answer": "Mean about 21.4, median about 22.5, modal class 20–30"
+  },
+  {
+   "t": "h",
+   "text": "Joining groups and correcting errors"
+  },
+  {
+   "t": "p",
+   "text": "Never average two averages without weights. Go back to totals: total = mean × count."
+  },
+  {
+   "t": "formula",
+   "text": "joined mean m = (n₁m₁ + n₂m₂)/(n₁ + n₂)",
+   "where": "Groups of size n₁ and n₂. The plain average (m₁+m₂)/2 is right only if the sizes (or the means) are equal."
+  },
+  {
+   "t": "formula",
+   "text": "joined variance = [n₁(σ₁² + m₁²) + n₂(σ₂² + m₂²)]/(n₁ + n₂) − m²",
+   "where": "Because σ² + m² is the mean of the squares in each group. Squares can be added across groups. Medians cannot be joined this way."
+  },
+  {
+   "t": "example",
+   "title": "Two sections",
+   "problem": "Section A has 30 students with mean 50 and σ = 4. Section B has 20 students with mean 60 and σ = 6. Find the joined mean and standard deviation.",
+   "steps": [
+    "Mean = (30·50 + 20·60)/50 = 2700/50 = 54.",
+    "Sum of squares in A = 30(16 + 2500) = 75480. In B = 20(36 + 3600) = 72720.",
+    "Mean of squares = 148200/50 = 2964.",
+    "Variance = 2964 − 54² = 2964 − 2916 = 48."
+   ],
+   "answer": "Mean 54, σ = √48 ≈ 6.93. It is larger than both 4 and 6, because the two centres are apart."
+  },
+  {
+   "t": "p",
+   "text": "**Wrong entry.** Correct the sum and the sum of squares, then compute again. Example: 10 values have mean 20 and σ = 3, but a 15 was typed as 25. The sum changes from 200 to 190, so the mean is 19. Σx² was 10(9 + 400) = 4090. It becomes 4090 − 625 + 225 = 3690. The variance is 369 − 361 = 8 and σ ≈ 2.83."
+  },
+  {
+   "t": "p",
+   "text": "For the mean alone there is a shortcut when the count stays the same: change in mean = change in total ÷ count. Here −10/10 = −1. Turned round, it finds the count: if a correction raises the total by 12 and the mean by 0.5, there are 12/0.5 = 24 values."
+  },
+  {
+   "t": "p",
+   "text": "**A value is added or removed.** Now the count changes, so go back to totals. 9 values have mean 12, and 22 is added: (108 + 22)/10 = 13. Shortcut: the new value is 10 above the old mean, and this surplus is shared by 10 values, so the mean rises by 1. If instead 31 is removed from 10 values with mean 13: (130 − 31)/9 = 11."
+  },
+  {
+   "t": "example",
+   "title": "Largest possible value",
+   "problem": "Five different positive integers have mean 10 and median 12. What is the largest value that one of them can have?",
+   "steps": [
+    "The total is 5 × 10 = 50. In sorted order they are a < b < 12 < d < e.",
+    "To make e large, make all the others as small as allowed: a = 1, b = 2, d = 13.",
+    "e = 50 − 1 − 2 − 12 − 13 = 22. This is more than 13, so the order is right."
+   ],
+   "answer": "22. If the integers did not have to be different, you could choose a = b = 1 and d = 12, and get 24."
+  },
+  {
+   "t": "h",
+   "text": "Skewed shapes and continuous data"
+  },
+  {
+   "t": "p",
+   "text": "For a continuous variable, the mode is where the density is highest. The median is the point m with area 1/2 on each side, F(m) = 1/2. The mean is the balance point. In a symmetric shape with one peak all three are equal (if the mean exists). With a long right tail (**right-skewed**) they separate."
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox='0 0 620 270' width='620' height='270'><path d='M110 228L110 49.3' class='ed da'/><path d='M164.2 228L164.2 76' class='ed da'/><path d='M190 228L190 96.5' class='ed da'/><path d='M30 228L34.6 201.6L39.2 178.2L43.8 157.5L48.4 139.2L53 123.2L57.6 109.3L62.2 97.3L66.8 87L71.4 78.2L76 70.8L80.6 64.8L85.2 59.9L89.8 56.1L94.4 53.2L99 51.2L103.6 49.9L108.2 49.4L112.8 49.4L117.4 50L122 51.1L126.6 52.7L131.2 54.6L135.8 56.8L140.4 59.4L145 62.2L149.6 65.2L154.2 68.3L158.8 71.7L163.4 75.2L168 78.7L172.6 82.4L177.2 86.1L181.8 89.8L186.4 93.6L191 97.4L195.6 101.1L200.2 104.9L204.8 108.6L209.4 112.3L214 116L218.6 119.6L223.2 123.2L227.8 126.7L232.4 130.1L237 133.5L241.6 136.8L246.2 140L250.8 143.2L255.4 146.2L260 149.2L264.6 152.1L269.2 155L273.8 157.7L278.4 160.4L283 163L287.6 165.5L292.2 167.9L296.8 170.3L301.4 172.6L306 174.8L310.6 176.9L315.2 179L319.8 181L324.4 182.9L329 184.8L333.6 186.6L338.2 188.3L342.8 189.9L347.4 191.5L352 193.1L356.6 194.6L361.2 196L365.8 197.4L370.4 198.7L375 199.9L379.6 201.1L384.2 202.3L388.8 203.4L393.4 204.5L398 205.5L402.6 206.5L407.2 207.5L411.8 208.4L416.4 209.3L421 210.1L425.6 210.9L430.2 211.7L434.8 212.4L439.4 213.1L444 213.8L448.6 214.4L453.2 215L457.8 215.6L462.4 216.2L467 216.7L471.6 217.3L476.2 217.8L480.8 218.2L485.4 218.7L490 219.1L494.6 219.5L499.2 219.9L503.8 220.3L508.4 220.7L513 221L517.6 221.3L522.2 221.6L526.8 221.9L531.4 222.2L536 222.5L540.6 222.8L545.2 223L549.8 223.2L554.4 223.5L559 223.7L563.6 223.9L568.2 224.1L572.8 224.3L577.4 224.5L582 224.6' class='ed '/><path d='M20 228L602 228' class='ed'/><path d='M30 228v6' class='ed'/><text x='30' y='250' text-anchor='middle' class='el'>0</text><path d='M110 228v6' class='ed'/><text x='110' y='250' text-anchor='middle' class='el'>mode</text><path d='M350 228v6' class='ed'/><text x='350' y='250' text-anchor='middle' class='el'>4</text><path d='M510 228v6' class='ed'/><text x='510' y='250' text-anchor='middle' class='el'>6</text><text x='158' y='48.3' text-anchor='start' class='el'>median 1.68</text><text x='206' y='87.1' text-anchor='start' class='el'>mean 2</text><text x='398' y='184.3' text-anchor='middle' class='el'>long right tail</text></svg>",
+   "caption": "A right-skewed density, f(x) = x·e^(−x). Dashed lines from left to right: mode 1, median 1.68, mean 2."
+  },
+  {
+   "t": "p",
+   "text": "The tail pulls the mean the most, the median less, and the mode not at all. So right-skewed data usually has mean > median > mode, and left-skewed data usually the reverse. This is a tendency, not a law for every data set."
+  },
+  {
+   "t": "formula",
+   "text": "mode ≈ 3·median − 2·mean",
+   "where": "Only an approximation, for mildly skewed data with one peak. In the picture: 3(1.678) − 4 = 1.034, and the true mode is 1."
+  },
+  {
+   "t": "p",
+   "text": "**Median of a discrete random variable.** Add the probabilities from the left until the total reaches 1/2. If X is 1, 2, 3, 4 with probabilities 0.2, 0.25, 0.35, 0.2, the running totals are 0.2, 0.45, 0.8, 1. The total passes 1/2 at 3, so the median is 3. (If a total is exactly 1/2 at some value, every point from there to the next value is a median, and usually you take the middle of the two values. A fair die gives 3.5.) The mode is also 3 (highest probability). The mean is 0.2 + 0.5 + 1.05 + 0.8 = 2.55."
+  },
+  {
+   "t": "p",
+   "text": "The syllabus names five distributions. This table puts their centres and spreads in one place. The chapters on binomial and Poisson and on continuous distributions explain them."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Distribution",
+    "Mean",
+    "Median",
+    "Mode",
+    "Standard deviation"
+   ],
+   "rows": [
+    [
+     "Uniform(a,b)",
+     "(a+b)/2",
+     "(a+b)/2",
+     "no single mode",
+     "(b−a)/√12"
+    ],
+    [
+     "Normal(μ,σ²)",
+     "μ",
+     "μ",
+     "μ",
+     "σ"
+    ],
+    [
+     "Exponential(λ)",
+     "1/λ",
+     "(ln 2)/λ",
+     "0",
+     "1/λ"
+    ],
+    [
+     "Binomial(n,p)",
+     "np",
+     "np if it is whole, else np rounded down or up",
+     "(n+1)p rounded down",
+     "√(np(1−p))"
+    ],
+    [
+     "Poisson(λ)",
+     "λ",
+     "λ if it is whole, else within 0.7 of λ",
+     "λ rounded down",
+     "√λ"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The binomial row is for 0 < p < 1. When (n+1)p or λ is a whole number, there are two modes: that number and the one before it."
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Question",
+    "Steps",
+    "When it goes wrong"
+   ],
+   "rows": [
+    [
+     "Median of a list",
+     "sort, count, take the middle (or the average of two)",
+     "unsorted list; repeated values left out"
+    ],
+    [
+     "One entry was wrong",
+     "count = change in total / change in mean",
+     "the count also changed: use totals"
+    ],
+    [
+     "Two groups joined",
+     "add totals; for σ add the sums of squares too",
+     "averaging the means or the σ values"
+    ],
+    [
+     "All values change by ax + b",
+     "mean: a·mean + b; σ: |a|·σ",
+     "adding b to σ"
+    ],
+    [
+     "Mean and variance of numbers in a row",
+     "middle value; (n²−1)/12",
+     "steps other than 1: multiply the variance by step²"
+    ],
+    [
+     "Unknown value, with mean and median given",
+     "write the total, sort, push the others to their limits",
+     "forgetting \"different\" or \"positive\""
+    ],
+    [
+     "Median or mode of a density",
+     "F(m) = 1/2; highest point of f",
+     "taking the middle of the interval"
+    ]
+   ]
+  },
+  {
+   "t": "note",
+   "title": "Common mistakes",
+   "text": "Taking the middle value without sorting. Averaging group means without weights. Dividing by n − 1 when all the data is given. Saying that adding a constant changes the standard deviation."
+  },
+  {
+   "t": "summary",
+   "items": [
+    "Mean = sum/count. Median = middle value after sorting (average of the two middle values for an even count). Mode = most frequent value.",
+    "One extreme value moves the mean a lot but usually moves the median only a little.",
+    "Variance σ² = Σ(x−μ)²/N = (mean of the squares) − (square of the mean). Standard deviation σ is its square root.",
+    "Divide by n − 1 only when the question says \"sample\" or \"unbiased\".",
+    "Adding c moves mean, median and mode by c and leaves σ unchanged. Multiplying by k multiplies σ by |k| and the variance by k².",
+    "Numbers 1 to n: mean (n+1)/2, variance (n²−1)/12.",
+    "Work with totals: joined mean = (n₁m₁ + n₂m₂)/(n₁+n₂). Never average two means without weights. For a joined σ, add the sums of squares n(σ² + m²).",
+    "Corrected entry with the same count: change in mean = change in total / count.",
+    "For a density, the median m solves F(m) = 1/2 and the mode is the highest point. For a discrete variable, add probabilities from the left until the total reaches 1/2.",
+    "Right-skewed data usually has mean > median > mode. Symmetric with one peak: all three are equal.",
+    "Class intervals: use the middle of each class for the mean, and median ≈ L + ((N/2 − c)/f)·w. Both are estimates.",
+    "mode ≈ 3·median − 2·mean is only an approximation for mildly skewed data."
+   ]
+  },
+  {
+   "t": "check",
+   "q": "Find the mean, median and variance of 4, 8, 6, 5, 12.",
+   "a": "Sum 35, mean 7. Sorted: 4, 5, 6, 8, 12, so the median is 6. Squared deviations: 9 + 1 + 1 + 4 + 25 = 40. Variance = 40/5 = 8."
+  },
+  {
+   "t": "check",
+   "q": "Data has mean 10 and standard deviation 3. Each x is replaced by 5 − 2x. Find the new mean and standard deviation.",
+   "a": "Mean = 5 − 20 = −15. Standard deviation = |−2| × 3 = 6. The 5 has no effect on it, and it can never be negative."
+  },
+  {
+   "t": "check",
+   "q": "The density is f(x) = 2x on (0,1). Find the mode, median and mean.",
+   "a": "The density is highest at x = 1, so the mode is 1. F(m) = m² = 1/2 gives the median 1/√2 ≈ 0.707. The mean is ∫2x² dx = 2/3. Here mean < median < mode: the tail is on the left."
+  },
+  {
+   "t": "check",
+   "q": "Mildly skewed data has mean 28 and median 30. Estimate the mode.",
+   "a": "mode ≈ 3·30 − 2·28 = 34. The mean is below the median, so the skew is to the left."
+  }
+ ]
+}

@@ -1,0 +1,451 @@
+{
+ "id": "la-eigen",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "Directions that a matrix does not turn"
+  },
+  {
+   "t": "p",
+   "text": "A square matrix takes a vector v and gives a new vector Av. Usually Av points in a different direction. But for a few special directions, Av is just v made longer, shorter or reversed. Along those directions the complicated matrix behaves like one plain number. That makes hard questions easy, for example \"what is A¹⁰⁰?\"."
+  },
+  {
+   "t": "formula",
+   "text": "Av = λv, with v ≠ 0",
+   "where": "A is n×n. The number λ (lambda) is an **eigenvalue** and v is an **eigenvector** for it. Any non-zero multiple of v is also an eigenvector for the same λ."
+  },
+  {
+   "t": "svg",
+   "caption": "A = [[2,1],[1,2]]. Left: v = (1, 1) becomes (3, 3), on the same line, so v is an eigenvector with λ = 3. Right: w = (1, 0) becomes (2, 1), a new direction, so w is not an eigenvector.",
+   "svg": "<svg viewBox='0 0 640 310' width='640' height='310' role='img'><path d=\"M20 210L290 210\" class=\"ed\"/><path d=\"M100 290L100 20\" class=\"ed\"/><path d=\"M100 210L250 60\" class=\"ed\"/><path d=\"M100 210L150 160\" class=\"ed eh\"/><circle cx=\"150\" cy=\"160\" r=\"5\" class=\"ah\"/><circle cx=\"250\" cy=\"60\" r=\"5\" class=\"ah\"/><text x=\"164\" y=\"172\" text-anchor=\"start\" class=\"el\">v = (1, 1)</text><text x=\"236\" y=\"52\" text-anchor=\"end\" class=\"el\">Av = (3, 3)</text><path d=\"M350 210L620 210\" class=\"ed\"/><path d=\"M430 290L430 20\" class=\"ed\"/><path d=\"M430 210L530 160\" class=\"ed\"/><path d=\"M430 210L480 210\" class=\"ed eh\"/><circle cx=\"480\" cy=\"210\" r=\"5\" class=\"ah\"/><circle cx=\"530\" cy=\"160\" r=\"5\" class=\"ah\"/><text x=\"486\" y=\"234\" text-anchor=\"start\" class=\"el\">w = (1, 0)</text><text x=\"536\" y=\"146\" text-anchor=\"middle\" class=\"el\">Aw = (2, 1)</text></svg>"
+  },
+  {
+   "t": "p",
+   "text": "The zero vector is never called an eigenvector, because A·0 = λ·0 is true for every λ and tells you nothing. But the **number** 0 can be an eigenvalue: then Av = 0 for some non-zero v, which means A is singular. So **0 is an eigenvalue ⇔ det A = 0**."
+  },
+  {
+   "t": "h",
+   "text": "How to find them"
+  },
+  {
+   "t": "p",
+   "text": "Rewrite Av = λv as (A − λI)v = 0. You need a non-zero v. From the chapter on linear systems, a homogeneous square system has a non-zero solution only when its determinant is 0. That gives the **characteristic equation**:"
+  },
+  {
+   "t": "formula",
+   "text": "det(A − λI) = 0",
+   "where": "For an n×n matrix this is an equation of degree n in λ. So there are n eigenvalues, counting repeated and complex ones."
+  },
+  {
+   "t": "p",
+   "text": "For a 2×2 matrix `[[a,b],[c,d]]`: (a − λ)(d − λ) − bc = λ² − (a + d)λ + (ad − bc). You can see the trace and the determinant in it. If the roots are λ₁ and λ₂, then the equation is also λ² − (λ₁ + λ₂)λ + λ₁λ₂ = 0. Compare the two forms and you get the most useful facts of this chapter. They hold for every size:"
+  },
+  {
+   "t": "formula",
+   "text": "sum of eigenvalues = trace ;  product of eigenvalues = det",
+   "where": "Every square matrix. Count repeated eigenvalues as often as they repeat, and include complex ones."
+  },
+  {
+   "t": "formula",
+   "text": "2×2:  λ² − (trace)λ + det = 0 ;  3×3:  λ³ − (trace)λ² + (sum of principal 2×2 minors)λ − det = 0",
+   "where": "A principal 2×2 minor of a 3×3 matrix keeps the same two rows and columns: {1,2}, {1,3} or {2,3}."
+  },
+  {
+   "t": "example",
+   "title": "Eigenvalues and eigenvectors of a 2×2 matrix",
+   "problem": "A = [[4,1],[2,3]].",
+   "steps": [
+    "Trace 7, det 12 − 2 = 10. So λ² − 7λ + 10 = 0, which is (λ − 5)(λ − 2) = 0.",
+    "λ = 5: A − 5I has rows (−1, 1) and (2, −2). So −x + y = 0, and v = (1, 1).",
+    "λ = 2: A − 2I has rows (2, 1) and (2, 1). So 2x + y = 0, and v = (1, −2).",
+    "Check: A(1, −2) = (4 − 2, 2 − 6) = (2, −4) = 2·(1, −2). Correct."
+   ],
+   "answer": "λ = 5 with (1, 1); λ = 2 with (1, −2)"
+  },
+  {
+   "t": "p",
+   "text": "Always notice that A − λI must have dependent rows. If its rows are not dependent, your λ is wrong."
+  },
+  {
+   "t": "example",
+   "title": "A 3×3 matrix with a repeated eigenvalue",
+   "problem": "A has rows (2, 0, 1), (0, 3, 0), (1, 0, 2).",
+   "steps": [
+    "Trace = 7.",
+    "Principal 2×2 minors: rows and columns {1,2}: 6. {1,3}: 4 − 1 = 3. {2,3}: 6. Sum = 15.",
+    "det: expand along row 2: 3 × (4 − 1) = 9.",
+    "λ³ − 7λ² + 15λ − 9 = 0. λ = 1 works: 1 − 7 + 15 − 9 = 0. Dividing leaves λ² − 6λ + 9 = (λ − 3)².",
+    "λ = 3: A − 3I has rows (−1, 0, 1), (0, 0, 0), (1, 0, −1), so rank 1 and nullity 2. Two independent eigenvectors: (1, 0, 1) and (0, 1, 0).",
+    "λ = 1: v = (1, 0, −1)."
+   ],
+   "answer": "λ = 1, 3, 3"
+  },
+  {
+   "t": "h",
+   "text": "Eigenvalues you can read off"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Triangular or diagonal matrix:** the eigenvalues are the diagonal entries. A − λI is still triangular, so its determinant is the product of (aᵢᵢ − λ).",
+    "**Every row adds up to s:** then s is an eigenvalue with vector (1, 1, ..., 1), because A times that vector lists the row sums.",
+    "**a on the diagonal, b everywhere else (n×n):** a − b repeated n − 1 times, and a + (n − 1)b once.",
+    "**Rank-one matrix uvᵀ:** vᵀu once, and 0 repeated n − 1 times. Reason: (uvᵀ)u = u(vᵀu), and every vector perpendicular to v goes to 0. Example: u = (1, 2, 3) and v = (1, 1, 1) give 6, 0, 0."
+   ]
+  },
+  {
+   "t": "graph",
+   "gapX": 130,
+   "gapY": 95,
+   "caption": "A triangle graph. Its adjacency matrix (entry 1 where two vertices are joined) has 0 on the diagonal and 1 elsewhere, so a = 0, b = 1, n = 3. The eigenvalues are 2, −1, −1.",
+   "nodes": [
+    {
+     "id": "1",
+     "label": "1",
+     "x": 1,
+     "y": 0
+    },
+    {
+     "id": "2",
+     "label": "2",
+     "x": 0,
+     "y": 1
+    },
+    {
+     "id": "3",
+     "label": "3",
+     "x": 2,
+     "y": 1
+    }
+   ],
+   "edges": [
+    {
+     "from": "1",
+     "to": "2",
+     "dir": false
+    },
+    {
+     "from": "2",
+     "to": "3",
+     "dir": false
+    },
+    {
+     "from": "1",
+     "to": "3",
+     "dir": false
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "For any simple graph (no loops) the adjacency matrix has only zeros on the diagonal. So its trace is 0 and **its eigenvalues add up to 0**. Here 2 − 1 − 1 = 0."
+  },
+  {
+   "t": "h",
+   "text": "What happens to λ when A changes"
+  },
+  {
+   "t": "p",
+   "text": "If Av = λv, then A²v = A(λv) = λ·Av = λ²v. The vector stays, only the number changes. The same idea gives the whole table. In each case the eigenvector v is the same."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Matrix",
+    "Eigenvalue",
+    "Reason"
+   ],
+   "rows": [
+    [
+     "Aᵏ",
+     "λᵏ",
+     "apply A again and again"
+    ],
+    [
+     "A⁻¹",
+     "1/λ",
+     "Av = λv gives v/λ = A⁻¹v (λ ≠ 0)"
+    ],
+    [
+     "A + cI",
+     "λ + c",
+     "cI adds c·v"
+    ],
+    [
+     "cA",
+     "cλ",
+     "scales the result"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "So any polynomial of A has the same polynomial of λ as eigenvalue. Adding the squares gives another quick tool:"
+  },
+  {
+   "t": "formula",
+   "text": "Σ λᵢ² = trace(A²)",
+   "where": "Always. In the triangle graph: 4 + 1 + 1 = 6, and the diagonal of A² is 2, 2, 2 (the degrees)."
+  },
+  {
+   "t": "example",
+   "title": "Trace and determinant of a polynomial of A",
+   "problem": "A is 3×3 with eigenvalues 1, −2, 3. Let B = A² − 2I. Find trace(B) and det(B).",
+   "steps": [
+    "Each eigenvalue λ of A becomes λ² − 2.",
+    "1 → −1, −2 → 2, 3 → 7.",
+    "trace = −1 + 2 + 7 = 8. det = −1 × 2 × 7 = −14."
+   ],
+   "answer": "trace 8, det −14"
+  },
+  {
+   "t": "p",
+   "text": "Three more facts about related matrices. **A and Aᵀ** have the same eigenvalues (same characteristic equation). For square A and B, **AB and BA** have the same eigenvalues. **Similar** matrices, A and P⁻¹AP, have the same eigenvalues, trace, determinant and rank, because they describe the same machine in different coordinates."
+  },
+  {
+   "t": "note",
+   "title": "Two false friends",
+   "text": "**Row operations change eigenvalues in general.** Use them for rank and determinant only, never to simplify A before finding λ. Also, the eigenvalues of A + B are **not** λ + μ in general. It is guaranteed only when λ and μ belong to the same eigenvector v, because then (A + B)v = λv + μv. A + cI is such a case."
+  },
+  {
+   "t": "h",
+   "text": "Special matrices"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Matrix (real)",
+    "Eigenvalues",
+    "Why"
+   ],
+   "rows": [
+    [
+     "Symmetric",
+     "all real",
+     "2×2 case: (trace)² − 4·det = (a − d)² + 4b² ≥ 0, so the roots are real. True for every size"
+    ],
+    [
+     "Skew-symmetric",
+     "0 or purely imaginary",
+     "A² = −AᵀA has no positive eigenvalue, so λ² ≤ 0. Example: `[[0,1],[−1,0]]` has λ² + 1 = 0"
+    ],
+    [
+     "Orthogonal",
+     "|λ| = 1",
+     "it keeps lengths, so λ cannot stretch"
+    ],
+    [
+     "Idempotent A² = A",
+     "0 or 1",
+     "λ² = λ"
+    ],
+    [
+     "Involutory A² = I",
+     "1 or −1",
+     "λ² = 1"
+    ],
+    [
+     "Nilpotent Aᵏ = 0",
+     "all 0",
+     "λᵏ = 0"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "For symmetric A, eigenvectors of different eigenvalues are also **perpendicular**. Why: take Av = λv and Aw = μw. Then λ(v·w) = (Av)·w = v·(Aw) = μ(v·w), where the middle step uses Aᵀ = A. If λ ≠ μ, this forces v·w = 0."
+  },
+  {
+   "t": "p",
+   "text": "An ordinary real matrix can have complex eigenvalues. A 2×2 matrix has them when (trace)² < 4·det. A rotation by 90° is the classic case: every direction is turned, so no real eigenvector can exist."
+  },
+  {
+   "t": "h",
+   "text": "Diagonalisation: making powers easy"
+  },
+  {
+   "t": "p",
+   "text": "Suppose an n×n matrix A has n independent eigenvectors. Put them as columns into P, and put the matching eigenvalues in the same order on the diagonal of D. Then AP = PD, because column i of both sides is λᵢvᵢ. So:"
+  },
+  {
+   "t": "formula",
+   "text": "A = PDP⁻¹  and  Aᵏ = PDᵏP⁻¹",
+   "where": "Valid when A has n independent eigenvectors (A is **diagonalisable**). In (PDP⁻¹)(PDP⁻¹)... each inner P⁻¹P cancels."
+  },
+  {
+   "t": "graph",
+   "gapX": 230,
+   "gapY": 100,
+   "caption": "Two routes from x to Aᵏx. The direct route on top needs many matrix products. The lower route changes to eigenvector coordinates, raises each λ to the power k, and changes back.",
+   "nodes": [
+    {
+     "id": "a",
+     "label": "x",
+     "x": 0,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "b",
+     "label": "Aᵏx",
+     "x": 1,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "c",
+     "label": "P⁻¹x",
+     "x": 0,
+     "y": 1,
+     "shape": "box"
+    },
+    {
+     "id": "d",
+     "label": "DᵏP⁻¹x",
+     "x": 1,
+     "y": 1,
+     "shape": "box",
+     "hl": true
+    }
+   ],
+   "edges": [
+    {
+     "from": "a",
+     "to": "b",
+     "label": "Aᵏ"
+    },
+    {
+     "from": "a",
+     "to": "c",
+     "label": "P⁻¹"
+    },
+    {
+     "from": "c",
+     "to": "d",
+     "label": "Dᵏ"
+    },
+    {
+     "from": "d",
+     "to": "b",
+     "label": "P"
+    }
+   ]
+  },
+  {
+   "t": "example",
+   "title": "A power by diagonalisation",
+   "problem": "Find A³ for A = [[4,1],[2,3]] from the first example.",
+   "steps": [
+    "P = [[1,1],[1,−2]] (eigenvectors as columns), D has 5 and 2 on the diagonal. det P = −3, so P⁻¹ = (1/3)·[[2,1],[1,−1]].",
+    "D³ has 125 and 8 on the diagonal.",
+    "PD³ = [[125, 8],[125, −16]].",
+    "Times P⁻¹: (1/3)·[[250 + 8, 125 − 8],[250 − 16, 125 + 16]] = [[86, 39],[78, 47]].",
+    "Check: trace = 133 = 5³ + 2³."
+   ],
+   "answer": "A³ = [[86, 39], [78, 47]]"
+  },
+  {
+   "t": "p",
+   "text": "**When does it work?** Eigenvectors for different eigenvalues are always independent. So **n different eigenvalues → diagonalisable**. Real symmetric matrices are always diagonalisable too. With repeated eigenvalues you must count:"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Algebraic multiplicity**: how often λ is a root of the characteristic equation.",
+    "**Geometric multiplicity**: how many independent eigenvectors λ has. This is the nullity of A − λI."
+   ]
+  },
+  {
+   "t": "formula",
+   "text": "1 ≤ geometric multiplicity ≤ algebraic multiplicity",
+   "where": "For every eigenvalue. A is diagonalisable over the complex numbers ⇔ the two are equal for every λ. To do it with real P and D, all λ must also be real."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Matrix",
+    "λ",
+    "Geometric multiplicity of 3",
+    "Diagonalisable?"
+   ],
+   "rows": [
+    [
+     "[[3,0],[0,3]]",
+     "3, 3",
+     "2 (A − 3I = 0, rank 0)",
+     "yes"
+    ],
+    [
+     "[[3,1],[0,3]]",
+     "3, 3",
+     "1 (A − 3I has rank 1)",
+     "no"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "So a repeated eigenvalue is only a warning. It does not by itself mean \"not diagonalisable\". And the 90° rotation `[[0,−1],[1,0]]` has two different eigenvalues, i and −i. So it is diagonalisable with complex matrices, but not with real ones."
+  },
+  {
+   "t": "h",
+   "text": "Cayley-Hamilton theorem"
+  },
+  {
+   "t": "p",
+   "text": "**Every square matrix satisfies its own characteristic equation.** For A = `[[4,1],[2,3]]` the equation is λ² − 7λ + 10 = 0, so A² − 7A + 10I = 0. This lets you replace A² by 7A − 10I. It also gives the inverse: multiply by A⁻¹ to get A⁻¹ = (7I − A)/10 = (1/10)·`[[3,−1],[−2,4]]`."
+  },
+  {
+   "t": "h",
+   "text": "Exam method"
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "If the options list all eigenvalues, add each option and compare with the trace. Multiply and compare with det. Usually one option is left.",
+    "If two options survive (possible for 3×3 and larger), test det(A − λI) = 0 for a value that is in only one of them.",
+    "If you are asked \"which vector is an eigenvector\", do not find λ first. Compute A·v and see if every entry is the same multiple of the entry of v. Use an entry where v is not 0 to guess λ."
+   ]
+  },
+  {
+   "t": "example",
+   "title": "Testing vectors",
+   "problem": "A has rows (1, 2, 0), (2, 1, 0), (1, 1, 4). Is (3, 3, −6) an eigenvector? Is (1, −1, 0)? Is (1, 1, 1)?",
+   "steps": [
+    "A(3, 3, −6) = (9, 9, −18) = 3·(3, 3, −6): yes, λ = 3.",
+    "A(1, −1, 0) = (−1, 1, 0): yes, λ = −1.",
+    "A(1, 1, 1) = (3, 3, 6): the first entry says 3, the last says 6. No.",
+    "Third eigenvalue: trace 6 − 3 + 1 = 4."
+   ],
+   "answer": "Yes, yes, no. The eigenvalues are 3, −1, 4."
+  },
+  {
+   "t": "check",
+   "q": "A 2×2 matrix has trace 6 and determinant 8. Find the eigenvalues of A and of A⁻¹.",
+   "a": "λ² − 6λ + 8 = 0 gives 2 and 4. For A⁻¹: 1/2 and 1/4."
+  },
+  {
+   "t": "check",
+   "q": "A is 3×3 with eigenvalues 2, 2, 5. Is A invertible? Is it diagonalisable?",
+   "a": "det = 20 ≠ 0, so it is invertible. Diagonalisable cannot be decided: it depends on whether λ = 2 has two independent eigenvectors."
+  },
+  {
+   "t": "check",
+   "q": "Find the eigenvalues of the 4×4 matrix in which every entry is 1.",
+   "a": "a = b = 1: a − b = 0 three times, and 1 + 3×1 = 4 once. The trace 4 agrees."
+  },
+  {
+   "t": "check",
+   "q": "A real symmetric 2×2 matrix has eigenvalue 3 with vector (1, 2). Its other eigenvalue is −1. Give an eigenvector for −1.",
+   "a": "It must be perpendicular to (1, 2). So (2, −1) or any non-zero multiple of it."
+  },
+  {
+   "t": "check",
+   "q": "A² = A, A is 5×5 and trace A = 3. What is rank A?",
+   "a": "The eigenvalues are only 0 and 1, and they add to 3, so 1 appears three times. Now the rank. A(Ax) = Ax, so every non-zero vector Ax is an eigenvector for 1. These vectors give rank A independent eigenvectors for 1. The null space gives 5 − rank A more for 0. Together that is 5, so A is diagonalisable, and rank A = how often 1 appears = 3."
+  }
+ ]
+}

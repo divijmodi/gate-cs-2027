@@ -1,0 +1,621 @@
+{
+ "id": "dl-boolean",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "Why we need this algebra"
+  },
+  {
+   "t": "p",
+   "text": "A computer is built from switches. Each wire carries only two values. We call them 0 (low, false) and 1 (high, true). A circuit takes some of these values in and gives one out. For example: \"the alarm rings if the door is open AND the system is on\"."
+  },
+  {
+   "t": "p",
+   "text": "**Boolean algebra** is the set of rules for working with such 0/1 values. It matters for one practical reason. The same behaviour can be written in many ways, and a shorter expression means fewer gates, less cost and less delay. In the exam you use the same rules to decide whether two expressions are equal."
+  },
+  {
+   "t": "p",
+   "text": "A **variable** such as `A` holds 0 or 1. A **literal** is a variable or its complement, so `A` and `A'` are two literals. The mark `'` means NOT."
+  },
+  {
+   "t": "p",
+   "text": "A **truth table** lists every combination of the inputs and the output for each one. With n variables there are 2ⁿ rows, because each variable doubles the number of cases. We number the rows by reading the inputs as a binary number: with inputs A, B, C the row 1 0 1 is row 5. The leftmost variable is the **MSB** (most significant bit, worth the most) and the rightmost is the **LSB** (least significant bit, worth 1)."
+  },
+  {
+   "t": "h",
+   "text": "The basic operations and gates"
+  },
+  {
+   "t": "p",
+   "text": "**AND** (written `AB` or `A·B`) is 1 only if every input is 1. **OR** (written `A+B`) is 1 if at least one input is 1. **NOT** flips the value. The other gates come from these three. **NAND** is AND followed by NOT. **NOR** is OR followed by NOT. **XOR** (`A⊕B`) is 1 when the two inputs differ. **XNOR** is 1 when they are the same."
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox='0 0 740 170' width='740' height='170'><path d='M24 24L46 24' class='ed'/><path d='M24 44L46 44' class='ed'/><path d='M104 34L118 34' class='ed'/><path d='M206 24L232 24' class='ed'/><path d='M206 44L232 44' class='ed'/><path d='M288 34L302 34' class='ed'/><path d='M388 34L410 34' class='ed'/><path d='M454 34L468 34' class='ed'/><path d='M570 24L592 24' class='ed'/><path d='M570 44L592 44' class='ed'/><path d='M660 34L674 34' class='ed'/><path d='M24 104L50 104' class='ed'/><path d='M24 124L50 124' class='ed'/><path d='M116 114L130 114' class='ed'/><path d='M206 104L227 104' class='ed'/><path d='M206 124L227 124' class='ed'/><path d='M288 114L302 114' class='ed'/><path d='M388 104L409 104' class='ed'/><path d='M388 124L409 124' class='ed'/><path d='M480 114L494 114' class='ed'/><path d='M46 14h38a20 20 0 0 1 0 40h-38z' class='nd'/><text x='73' y='39' text-anchor='middle' class='el'>AND</text><text x='14' y='29' text-anchor='middle' class=''>A</text><text x='14' y='49' text-anchor='middle' class=''>B</text><text x='124' y='39' text-anchor='start' class=''>AB</text><path d='M228 14h16q28 2 44 20q-16 18 -44 20h-16q12 -20 0 -40z' class='nd'/><text x='260' y='39' text-anchor='middle' class='el'>OR</text><text x='196' y='29' text-anchor='middle' class=''>A</text><text x='196' y='49' text-anchor='middle' class=''>B</text><text x='308' y='39' text-anchor='start' class=''>A+B</text><path d='M410 16L444 34L410 52z' class='nd'/><circle cx='449' cy='34' r='5' class='nd'/><text x='378' y='39' text-anchor='middle' class=''>A</text><text x='426' y='73' text-anchor='middle' class=''>NOT</text><text x='474' y='39' text-anchor='start' class=''>A'</text><path d='M592 14h38a20 20 0 0 1 0 40h-38z' class='nd'/><circle cx='655' cy='34' r='5' class='nd'/><text x='619' y='39' text-anchor='middle' class='el'>NAND</text><text x='560' y='29' text-anchor='middle' class=''>A</text><text x='560' y='49' text-anchor='middle' class=''>B</text><text x='680' y='39' text-anchor='start' class=''>(AB)'</text><path d='M46 94h16q28 2 44 20q-16 18 -44 20h-16q12 -20 0 -40z' class='nd'/><circle cx='111' cy='114' r='5' class='nd'/><text x='78' y='119' text-anchor='middle' class='el'>NOR</text><text x='14' y='109' text-anchor='middle' class=''>A</text><text x='14' y='129' text-anchor='middle' class=''>B</text><text x='136' y='119' text-anchor='start' class=''>(A+B)'</text><path d='M228 94h16q28 2 44 20q-16 18 -44 20h-16q12 -20 0 -40z' class='nd'/><path d='M221 94q12 20 0 40' class='ed'/><text x='260' y='119' text-anchor='middle' class='el'>XOR</text><text x='196' y='109' text-anchor='middle' class=''>A</text><text x='196' y='129' text-anchor='middle' class=''>B</text><text x='308' y='119' text-anchor='start' class=''>A⊕B</text><path d='M410 94h16q28 2 44 20q-16 18 -44 20h-16q12 -20 0 -40z' class='nd'/><path d='M403 94q12 20 0 40' class='ed'/><circle cx='475' cy='114' r='5' class='nd'/><text x='442' y='119' text-anchor='middle' class='el'>XNOR</text><text x='378' y='109' text-anchor='middle' class=''>A</text><text x='378' y='129' text-anchor='middle' class=''>B</text><text x='500' y='119' text-anchor='start' class=''>(A⊕B)'</text></svg>",
+   "caption": "The seven gates and what each one outputs. A small circle on the output always means \"inverted\"."
+  },
+  {
+   "t": "table",
+   "head": [
+    "A B",
+    "AND",
+    "OR",
+    "NAND / NOR",
+    "XOR / XNOR"
+   ],
+   "rows": [
+    [
+     "0 0",
+     "0",
+     "0",
+     "1 / 1",
+     "0 / 1"
+    ],
+    [
+     "0 1",
+     "0",
+     "1",
+     "1 / 0",
+     "1 / 0"
+    ],
+    [
+     "1 0",
+     "0",
+     "1",
+     "1 / 0",
+     "1 / 0"
+    ],
+    [
+     "1 1",
+     "1",
+     "1",
+     "0 / 0",
+     "0 / 1"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Gates can have more than two inputs. A 3-input NAND gives `(ABC)'`. It is **not** the same as joining two 2-input NANDs in a chain, as you will see below."
+  },
+  {
+   "t": "p",
+   "text": "**Positive and negative logic.** Normally the high voltage means 1. This is positive logic. If you agree that the low voltage means 1, it is negative logic, and the same physical gate gets a new name: a positive logic AND is a negative logic OR, and a NAND becomes a NOR. The reason is that every 0 and 1 is exchanged at the inputs and at the output, which is exactly the dual."
+  },
+  {
+   "t": "p",
+   "text": "When you read an expression, do brackets first, then NOT, then AND, then OR. So `A+BC` means `A+(BC)`."
+  },
+  {
+   "t": "h",
+   "text": "The laws, and why they are true"
+  },
+  {
+   "t": "p",
+   "text": "A variable has only two possible values. So you can prove any law by trying 0 and then 1. There is no need to trust anything on faith."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Law",
+    "AND form",
+    "OR form"
+   ],
+   "rows": [
+    [
+     "Identity",
+     "A·1 = A",
+     "A+0 = A"
+    ],
+    [
+     "Null",
+     "A·0 = 0",
+     "A+1 = 1"
+    ],
+    [
+     "Same input",
+     "A·A = A",
+     "A+A = A"
+    ],
+    [
+     "Complement",
+     "A·A' = 0",
+     "A+A' = 1"
+    ],
+    [
+     "Distributive",
+     "A(B+C) = AB+AC",
+     "A+BC = (A+B)(A+C)"
+    ],
+    [
+     "Absorption",
+     "A(A+B) = A",
+     "A+AB = A"
+    ],
+    [
+     "Second absorption",
+     "A(A'+B) = AB",
+     "A+A'B = A+B"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Also `(A')' = A`. The order and the grouping of inputs do not matter for AND, and the same is true for OR."
+  },
+  {
+   "t": "p",
+   "text": "In exam language, an operation is **commutative** if the order does not matter (`AB = BA`) and **associative** if the grouping does not matter (`(AB)C = A(BC)`)."
+  },
+  {
+   "t": "p",
+   "text": "The second distributive law looks strange because ordinary numbers do not obey it. Expand the right side to see why it works here: `(A+B)(A+C) = A + AC + AB + BC`. The first three terms contain A, so they collapse to A. That leaves `A+BC`."
+  },
+  {
+   "t": "p",
+   "text": "**Absorption**: `A+AB = A(1+B) = A·1 = A`. In words: if A is already enough, then \"A and B\" adds nothing. **Second absorption**: `A+A'B = (A+A')(A+B) = 1·(A+B) = A+B`. In words: the second term matters only when A is 0, and then `A'` is 1 anyway, so you may drop it."
+  },
+  {
+   "t": "h",
+   "text": "De Morgan, complement and dual"
+  },
+  {
+   "t": "p",
+   "text": "When is \"both A and B are 1\" false? When at least one of them is 0. That sentence is **De Morgan's law**."
+  },
+  {
+   "t": "formula",
+   "text": "(AB)' = A' + B'        (A+B)' = A'B'",
+   "where": "Works for any number of variables. To complement a whole expression: swap AND with OR, and complement every literal."
+  },
+  {
+   "t": "p",
+   "text": "For example, `(A+B'C)'` becomes `A'·(B+C')`. Notice the bracket. `B'C` was one group, so it must stay one group after the swap."
+  },
+  {
+   "t": "p",
+   "text": "The **dual** is a different thing. You swap AND with OR, and 0 with 1, but you leave the literals alone. The dual of `A+BC` is `A(B+C)`. The dual is generally not equal to the original and not its complement. Its use is this: if an identity is true, then the dual of both sides also gives a true identity. That is why the laws above come in pairs."
+  },
+  {
+   "t": "note",
+   "title": "Dual or complement?",
+   "text": "Dual keeps the literals as they are. Complement inverts every literal. MSQ options often mix these two."
+  },
+  {
+   "t": "h",
+   "text": "Minterms and maxterms"
+  },
+  {
+   "t": "p",
+   "text": "A **minterm** is an AND of all the variables, each one plain or complemented. It is 1 for exactly one row of the truth table. For row 5 = 101 of (A,B,C) the minterm is `m5 = AB'C`: use the plain variable where the bit is 1 and the complemented one where it is 0."
+  },
+  {
+   "t": "p",
+   "text": "A **maxterm** is an OR of all the variables that is 0 for exactly one row. For row 5 it is `M5 = A'+B+C'`: the literals are the opposite way round. So `Mi = (mi)'`."
+  },
+  {
+   "t": "p",
+   "text": "Take `F = AB+C`. It is 1 whenever C is 1 (rows 1, 3, 5, 7) or when A and B are both 1 (rows 6, 7). So you can list the rows with 1, or the rows with 0:"
+  },
+  {
+   "t": "formula",
+   "text": "F = Σ(1,3,5,6,7) = Π(0,2,4)",
+   "where": "Σ lists the 1 rows (sum of minterms). Π lists the 0 rows (product of maxterms). A is the MSB (most significant bit). F' has the two lists exchanged."
+  },
+  {
+   "t": "p",
+   "text": "**SOP** (sum of products) is an OR of AND terms. **POS** (product of sums) is an AND of OR terms. If every term contains all variables, the form is called canonical, and it is unique."
+  },
+  {
+   "t": "example",
+   "title": "from a short expression to a minterm list",
+   "problem": "Write F(A,B,C) = A + B'C as a list of minterms and as a list of maxterms, and give the canonical POS.",
+   "steps": [
+    "Look at the missing variables. A alone does not mention B and C, so both can be anything: rows 1xx = 4, 5, 6, 7.",
+    "B'C does not mention A: rows x01 = 1, 5.",
+    "Take each row once: F = Σ(1,4,5,6,7).",
+    "The rows left over are the 0 rows: F = Π(0,2,3).",
+    "Write the maxterm of each 0 row. A bit 0 gives the plain variable and a bit 1 gives the complemented one: row 0 = 000 gives (A+B+C), row 2 = 010 gives (A+B'+C), row 3 = 011 gives (A+B'+C')."
+   ],
+   "answer": "F = Σ(1,4,5,6,7) = Π(0,2,3) = (A+B+C)(A+B'+C)(A+B'+C')"
+  },
+  {
+   "t": "p",
+   "text": "By algebra you do the same thing by multiplying a term by `(X + X') = 1` for each missing variable X. For example `B'C = B'C(A+A') = AB'C + A'B'C`."
+  },
+  {
+   "t": "h",
+   "text": "Shannon expansion: split on one variable"
+  },
+  {
+   "t": "p",
+   "text": "Any function can be cut into two smaller ones. Fix A=1 and simplify. Fix A=0 and simplify. Then join the halves."
+  },
+  {
+   "t": "formula",
+   "text": "F = A·F(A=1) + A'·F(A=0)",
+   "where": "Always true. F(A=1) means \"F with 1 written in place of A\". The two halves are called cofactors."
+  },
+  {
+   "t": "tree",
+   "root": {
+    "label": "F = AB + A'C + BC",
+    "shape": "box",
+    "children": [
+     {
+      "label": "0 + C + BC = C",
+      "shape": "box",
+      "edge": "A=0",
+      "hl": true
+     },
+     {
+      "label": "B + 0 + BC = B",
+      "shape": "box",
+      "edge": "A=1",
+      "hl": true
+     }
+    ]
+   },
+   "caption": "Splitting F on A. The halves are C and B, so F = A'C + AB. The term BC was absorbed on both sides."
+  },
+  {
+   "t": "p",
+   "text": "This is your best tool for checking an identity. Put A=1 on both sides, then A=0 on both sides. If both cases match, the identity is proved. One matching case alone proves nothing."
+  },
+  {
+   "t": "h",
+   "text": "Consensus: the hidden extra term"
+  },
+  {
+   "t": "formula",
+   "text": "AB + A'C + BC = AB + A'C",
+   "where": "The two main terms contain X and X'. Multiply their remaining parts: that product is redundant. Dual: (A+B)(A'+C)(B+C) = (A+B)(A'+C)."
+  },
+  {
+   "t": "p",
+   "text": "Why is `BC` useless? Suppose B and C are both 1. If A is 1, then `AB` is already 1. If A is 0, then `A'C` is already 1. So `BC` never adds a new 1. The tree above shows exactly this."
+  },
+  {
+   "t": "p",
+   "text": "The two terms must oppose each other in only one variable. For `AB` and `A'B'C` the remaining parts are `B` and `B'C`, and their product is 0, so there is no consensus term."
+  },
+  {
+   "t": "p",
+   "text": "A related form changes POS to SOP in one step: `(A+C)(A'+B) = AB + A'C`. Check it: with A=1 the left side is B, and with A=0 it is C. Each partner crosses over to the other literal."
+  },
+  {
+   "t": "h",
+   "text": "XOR facts"
+  },
+  {
+   "t": "p",
+   "text": "XOR asks \"are they different?\". It equals addition without carry. The following facts all come from trying 0 and 1."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "`A⊕0 = A` and `A⊕1 = A'`, so XOR is a controlled inverter.",
+    "`A⊕A = 0` and `A⊕A' = 1`.",
+    "`(A⊕B)' = A'⊕B = A⊕B'`. Inverting one input inverts the output. Inverting both inputs changes nothing.",
+    "If `A⊕B = C` then `A⊕C = B`. XOR both sides with A to see it.",
+    "XOR of many inputs is 1 when the number of 1s is odd. For three inputs: Σ(1,2,4,7)."
+   ]
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "`A+B = A⊕B⊕AB`. So if A and B can never be 1 together (`AB = 0`), OR and XOR give the same result.",
+    "You may cancel in XOR: if `A⊕B = A⊕C`, then B = C. You may **not** cancel in OR or AND. With A = 1, `A+B = A+C` holds for any B and C. With A = 0, `AB = AC` holds for any B and C."
+   ]
+  },
+  {
+   "t": "example",
+   "title": "simplify with XOR",
+   "problem": "Simplify G = (A⊕B)⊕(A+B).",
+   "steps": [
+    "Replace A+B by A⊕B⊕AB: G = (A⊕B)⊕(A⊕B)⊕AB.",
+    "X⊕X = 0, so the first two parts cancel: G = 0⊕AB.",
+    "0⊕AB = AB.",
+    "Test row 01: (1)⊕(1) = 0 and AB = 0. Test row 11: (0)⊕(1) = 1 and AB = 1."
+   ],
+   "answer": "G = AB"
+  },
+  {
+   "t": "h",
+   "text": "Functional completeness"
+  },
+  {
+   "t": "p",
+   "text": "A set of gates is **functionally complete** if you can build every Boolean function from it. Every function has an SOP form, which needs only NOT, AND and OR. With De Morgan, NOT and AND can make OR. So it is enough to show that a set can make NOT and AND (or NOT and OR)."
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox='0 0 752 268' width='752' height='268'><path d='M18 44L42 44' class='ed'/><path d='M42 34L42 54' class='ed'/><path d='M42 34L60 34' class='ed'/><path d='M42 54L60 54' class='ed'/><path d='M128 44L144 44' class='ed'/><path d='M216 34L240 34' class='ed'/><path d='M216 54L240 54' class='ed'/><path d='M308 44L332 44' class='ed'/><path d='M332 34L332 54' class='ed'/><path d='M332 34L350 34' class='ed'/><path d='M332 54L350 54' class='ed'/><path d='M418 44L432 44' class='ed'/><path d='M18 140L42 140' class='ed'/><path d='M42 130L42 150' class='ed'/><path d='M42 130L60 130' class='ed'/><path d='M42 150L60 150' class='ed'/><path d='M18 210L42 210' class='ed'/><path d='M42 200L42 220' class='ed'/><path d='M42 200L60 200' class='ed'/><path d='M42 220L60 220' class='ed'/><path d='M128 140L160 140L160 165L190 165' class='ed'/><path d='M128 210L160 210L160 185L190 185' class='ed'/><path d='M258 175L272 175' class='ed'/><path d='M369 125L525 125' class='ed'/><path d='M369 225L525 225' class='ed'/><path d='M393 125L393 165L415 165' class='ed'/><path d='M393 225L393 185L415 185' class='ed'/><path d='M483 175L503 175' class='ed'/><path d='M503 145L503 205' class='ed'/><path d='M503 145L525 145' class='ed'/><path d='M503 205L525 205' class='ed'/><path d='M593 135L607 135L607 165L625 165' class='ed'/><path d='M593 215L607 215L607 185L625 185' class='ed'/><path d='M693 175L707 175' class='ed'/><path d='M60 24h38a20 20 0 0 1 0 40h-38z' class='nd'/><circle cx='123' cy='44' r='5' class='nd'/><text x='87' y='49' text-anchor='middle' class='el'>NAND</text><circle cx='42' cy='44' r='4' class='ah'/><text x='8' y='49' text-anchor='middle' class=''>A</text><text x='150' y='49' text-anchor='start' class=''>A'</text><text x='80' y='89' text-anchor='middle' class=''>NOT: 1 gate</text><path d='M240 24h38a20 20 0 0 1 0 40h-38z' class='nd'/><circle cx='303' cy='44' r='5' class='nd'/><text x='267' y='49' text-anchor='middle' class='el'>NAND</text><path d='M350 24h38a20 20 0 0 1 0 40h-38z' class='nd'/><circle cx='413' cy='44' r='5' class='nd'/><text x='377' y='49' text-anchor='middle' class='el'>NAND</text><text x='204' y='39' text-anchor='middle' class=''>A</text><text x='204' y='59' text-anchor='middle' class=''>B</text><circle cx='332' cy='44' r='4' class='ah'/><text x='438' y='49' text-anchor='start' class=''>AB</text><text x='330' y='89' text-anchor='middle' class=''>AND: 2 gates</text><path d='M60 120h38a20 20 0 0 1 0 40h-38z' class='nd'/><circle cx='123' cy='140' r='5' class='nd'/><text x='87' y='145' text-anchor='middle' class='el'>NAND</text><path d='M60 190h38a20 20 0 0 1 0 40h-38z' class='nd'/><circle cx='123' cy='210' r='5' class='nd'/><text x='87' y='215' text-anchor='middle' class='el'>NAND</text><path d='M190 155h38a20 20 0 0 1 0 40h-38z' class='nd'/><circle cx='253' cy='175' r='5' class='nd'/><text x='217' y='180' text-anchor='middle' class='el'>NAND</text><circle cx='42' cy='140' r='4' class='ah'/><text x='8' y='145' text-anchor='middle' class=''>A</text><circle cx='42' cy='210' r='4' class='ah'/><text x='8' y='215' text-anchor='middle' class=''>B</text><text x='278' y='180' text-anchor='start' class=''>A+B</text><text x='140' y='259' text-anchor='middle' class=''>OR: 3 gates</text><path d='M415 155h38a20 20 0 0 1 0 40h-38z' class='nd'/><circle cx='478' cy='175' r='5' class='nd'/><text x='442' y='180' text-anchor='middle' class='el'>NAND</text><path d='M525 115h38a20 20 0 0 1 0 40h-38z' class='nd'/><circle cx='588' cy='135' r='5' class='nd'/><text x='552' y='140' text-anchor='middle' class='el'>NAND</text><path d='M525 195h38a20 20 0 0 1 0 40h-38z' class='nd'/><circle cx='588' cy='215' r='5' class='nd'/><text x='552' y='220' text-anchor='middle' class='el'>NAND</text><path d='M625 155h38a20 20 0 0 1 0 40h-38z' class='nd'/><circle cx='688' cy='175' r='5' class='nd'/><text x='652' y='180' text-anchor='middle' class='el'>NAND</text><text x='359' y='130' text-anchor='middle' class=''>A</text><text x='359' y='230' text-anchor='middle' class=''>B</text><circle cx='393' cy='125' r='4' class='ah'/><circle cx='393' cy='225' r='4' class='ah'/><circle cx='503' cy='175' r='4' class='ah'/><text x='713' y='180' text-anchor='start' class=''>A⊕B</text><text x='525' y='259' text-anchor='middle' class=''>XOR: 4 gates</text></svg>",
+   "caption": "NAND alone is complete. Join both inputs to get NOT. Invert a NAND to get AND. Invert both inputs to get OR. The four-gate XOR shares its first gate."
+  },
+  {
+   "t": "p",
+   "text": "Follow the XOR circuit. The first gate gives `N = (AB)'`. The upper gate gives `(A·N)' = (AB')'`, because `A·(A'+B') = AB'`. The lower gate gives `(A'B)'`. The last NAND joins them into `AB' + A'B`."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Minimum 2-input gates",
+    "NOT",
+    "AND",
+    "OR",
+    "XOR",
+    "XNOR"
+   ],
+   "rows": [
+    [
+     "Using NAND",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    [
+     "Using NOR",
+     "1",
+     "3",
+     "2",
+     "5",
+     "4"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The NOR row is the dual of the NAND row: AND swaps with OR, and XOR swaps with XNOR."
+  },
+  {
+   "t": "p",
+   "text": "`{AND, OR}` is **not** complete. If all inputs are 1, any network of AND and OR gates gives 1. So it can never output NOT of an input."
+  },
+  {
+   "t": "p",
+   "text": "**A complete test.** You can decide any set of gates with five questions. This is **Post's theorem**. A set is functionally complete exactly when, for **each** of the five properties below, at least one gate of the set does not have it."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Property",
+    "Meaning",
+    "Gates that have it"
+   ],
+   "rows": [
+    [
+     "Keeps 0",
+     "all inputs 0 give output 0",
+     "AND, OR, XOR"
+    ],
+    [
+     "Keeps 1",
+     "all inputs 1 give output 1",
+     "AND, OR, XNOR"
+    ],
+    [
+     "Self-dual",
+     "flipping all inputs flips the output",
+     "NOT"
+    ],
+    [
+     "Monotone",
+     "changing an input 0 → 1 never changes the output 1 → 0",
+     "AND, OR"
+    ],
+    [
+     "Linear",
+     "can be written with only XOR and constants",
+     "NOT, XOR, XNOR"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Why it works: if every gate in the set has one of these properties, then every circuit made from them has it too, so you can never leave that class. NAND and NOR have none of the five, so each is complete alone. They are the only two-input gates with this power."
+  },
+  {
+   "t": "p",
+   "text": "If the constants 0 and 1 are given free, a set that was not complete can become complete. It is then called **partially complete**. Example: `f(A,B) = A'B` keeps 0, so it is not complete alone. With the constant 1 you get `f(A,1) = A'` (NOT), and then `f(A',B) = AB` (AND). Always read whether the question allows constants."
+  },
+  {
+   "t": "p",
+   "text": "NAND and NOR do not care about input order, but grouping matters. Take A=0, B=0, C=1. `(A NAND B) NAND C = 1 NAND 1 = 0`, but `A NAND (B NAND C) = 0 NAND 1 = 1`. So they are **not associative**. AND, OR, XOR and XNOR are associative."
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox='0 0 690 160' width='690' height='160'><path d='M28 24L50 24' class='ed'/><path d='M28 44L50 44' class='ed'/><path d='M28 94L50 94' class='ed'/><path d='M28 114L50 114' class='ed'/><path d='M108 34L144 34L144 59L174 59' class='ed'/><path d='M108 104L144 104L144 79L174 79' class='ed'/><path d='M230 69L244 69' class='ed'/><path d='M358 24L380 24' class='ed'/><path d='M358 44L380 44' class='ed'/><path d='M358 94L380 94' class='ed'/><path d='M358 114L380 114' class='ed'/><path d='M448 34L474 34L474 59L500 59' class='ed'/><path d='M448 104L474 104L474 79L500 79' class='ed'/><path d='M568 69L582 69' class='ed'/><path d='M50 14h38a20 20 0 0 1 0 40h-38z' class='nd'/><text x='77' y='39' text-anchor='middle' class='el'>AND</text><path d='M50 84h38a20 20 0 0 1 0 40h-38z' class='nd'/><text x='77' y='109' text-anchor='middle' class='el'>AND</text><path d='M170 49h16q28 2 44 20q-16 18 -44 20h-16q12 -20 0 -40z' class='nd'/><text x='202' y='74' text-anchor='middle' class='el'>OR</text><text x='16' y='29' text-anchor='middle' class=''>A</text><text x='16' y='49' text-anchor='middle' class=''>B</text><text x='16' y='99' text-anchor='middle' class=''>C</text><text x='16' y='119' text-anchor='middle' class=''>D</text><text x='250' y='74' text-anchor='start' class=''>AB+CD</text><text x='130' y='151' text-anchor='middle' class=''>AND-OR</text><path d='M380 14h38a20 20 0 0 1 0 40h-38z' class='nd'/><circle cx='443' cy='34' r='5' class='nd'/><text x='407' y='39' text-anchor='middle' class='el'>NAND</text><path d='M380 84h38a20 20 0 0 1 0 40h-38z' class='nd'/><circle cx='443' cy='104' r='5' class='nd'/><text x='407' y='109' text-anchor='middle' class='el'>NAND</text><path d='M500 49h38a20 20 0 0 1 0 40h-38z' class='nd'/><circle cx='563' cy='69' r='5' class='nd'/><text x='527' y='74' text-anchor='middle' class='el'>NAND</text><text x='346' y='29' text-anchor='middle' class=''>A</text><text x='346' y='49' text-anchor='middle' class=''>B</text><text x='346' y='99' text-anchor='middle' class=''>C</text><text x='346' y='119' text-anchor='middle' class=''>D</text><text x='588' y='74' text-anchor='start' class=''>AB+CD</text><text x='460' y='151' text-anchor='middle' class=''>NAND-NAND</text></svg>",
+   "caption": "A two-level AND-OR circuit can be redrawn with only NAND gates. The shape and the wires stay the same."
+  },
+  {
+   "t": "p",
+   "text": "This replacement works by De Morgan: `((AB)'(CD)')' = AB + CD`. In the same way, a two-level OR-AND circuit becomes NOR-NOR."
+  },
+  {
+   "t": "h",
+   "text": "Counting functions"
+  },
+  {
+   "t": "p",
+   "text": "With n variables the truth table has 2ⁿ rows. Each row can be 0 or 1 independently. This gives the first count below. The other two follow from extra conditions."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Kind",
+    "Count",
+    "n=2",
+    "n=3"
+   ],
+   "rows": [
+    [
+     "All functions",
+     "2^(2ⁿ)",
+     "16",
+     "256"
+    ],
+    [
+     "Neutral (equal 1s and 0s)",
+     "C(2ⁿ, 2ⁿ⁻¹)",
+     "6",
+     "70"
+    ],
+    [
+     "Self-dual",
+     "2^(2ⁿ⁻¹)",
+     "4",
+     "16"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "A function is **self-dual** if it equals its own dual. In the truth table this means row i and row 2ⁿ−1−i (all bits flipped) hold opposite values. The rows form 2ⁿ⁻¹ pairs, and you choose freely only once per pair. That is why the count is 2^(2ⁿ⁻¹). The majority function `AB+BC+AC = Σ(3,5,6,7)` is self-dual: the pairs (0,7), (1,6), (2,5), (3,4) all hold opposite values."
+  },
+  {
+   "t": "h",
+   "text": "Worked examples"
+  },
+  {
+   "t": "example",
+   "title": "simplify step by step",
+   "problem": "Simplify F = A'B'C + A'BC + AB'.",
+   "steps": [
+    "The first two terms share A'C: A'B'C + A'BC = A'C(B'+B).",
+    "B'+B = 1, so this part is A'C.",
+    "F = A'C + AB'.",
+    "Can it go further? Row 011 is 1 only because of A'C, and row 100 is 1 only because of AB'. So both terms are needed. Dropping a literal from either term would also turn a 0 row into 1. This is the shortest SOP."
+   ],
+   "answer": "F = A'C + AB'"
+  },
+  {
+   "t": "example",
+   "title": "complement an expression",
+   "problem": "Find the complement of F = A + B'C and write it as SOP.",
+   "steps": [
+    "Mark the groups: A + (B'C).",
+    "Swap the operators and complement the literals: A'·(B+C').",
+    "Multiply out: A'B + A'C'.",
+    "Test one row: A=0, B=1, C=0 gives F = 0 + 0 = 0, and the new expression gives 1 + 1 = 1. They are opposite, as needed."
+   ],
+   "answer": "F' = A'B + A'C'"
+  },
+  {
+   "t": "example",
+   "title": "GATE level: which options are equal?",
+   "problem": "G = (A+B)(A'+C)(B+C+D). Which are equal to G: (P) (A+B)(A'+C), (Q) AC + A'B, (R) AB + A'C, (S) AC + A'B + BC?",
+   "steps": [
+    "A and A' appear in the first two brackets. Their partners are B and C, so (B+C) is redundant by the dual of consensus.",
+    "(B+C+D) is even weaker than (B+C): whenever B+C is 1, it is also 1. So it is redundant too. P is equal to G.",
+    "Swap form: with A=1 the product is C, and with A=0 it is B. So G = AC + A'B. Q is equal.",
+    "S adds BC, which is the consensus of AC and A'B. S is equal.",
+    "R: take A=1, B=1, C=0. G = C = 0 but R = 1. R is wrong."
+   ],
+   "answer": "P, Q and S"
+  },
+  {
+   "t": "example",
+   "title": "read a gate network",
+   "problem": "Gate 1 is A NAND B. Gate 2 is A NAND C. Gate 3 is a NAND of the two results. What is the output, and what single row test separates it from A+BC?",
+   "steps": [
+    "NAND-NAND is the same as AND-OR, so the output is AB + AC.",
+    "Factor it: A(B+C).",
+    "For A+BC, try A=1, B=0, C=0: A+BC = 1, but A(B+C) = 0.",
+    "One differing row is enough to reject."
+   ],
+   "answer": "A(B+C); the row 100 separates them"
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Question type",
+    "Shortest safe steps"
+   ],
+   "rows": [
+    [
+     "Is this identity true?",
+     "Pick the variable that appears most. Put it equal to 1 on both sides, then 0. Both cases must match."
+    ],
+    [
+     "Which options equal F?",
+     "Find one row where F is 1 and one where F is 0. Reject options that differ. Then prove what is left with minterm lists."
+    ],
+    [
+     "Find F'",
+     "De Morgan: swap AND and OR, swap 0 and 1, complement every literal, and keep every group in brackets. For an XOR, invert just one of its inputs."
+    ],
+    [
+     "Simplify",
+     "Look for absorption, then A + A'B = A + B, then the consensus term."
+    ],
+    [
+     "Which gates are enough?",
+     "Try to make NOT, then AND or OR. To prove it is impossible, look for one of the five properties that all the gates share."
+    ],
+    [
+     "How many functions?",
+     "If each row is free or fixed, count the free rows, say k: 2^k functions. If rows are tied in pairs (self-dual), count one per pair. If the number of 1s is fixed, use C(rows, 1s)."
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "**When the short way fails.** One matching row never proves equality: it can only reject. The consensus rule works only when the two terms oppose each other in exactly one variable. And for a mixed XOR and OR expression, do not guess a rule: put in values."
+  },
+  {
+   "t": "summary",
+   "items": [
+    "A literal is a variable or its complement; a minterm is an AND of all variables that is 1 in one row, and a maxterm is an OR of all variables that is 0 in one row.",
+    "F = Σ(rows with 1) = Π(rows with 0), and F' has the two lists exchanged.",
+    "The laws people forget are A + BC = (A+B)(A+C), A + AB = A and A + A'B = A + B.",
+    "De Morgan: (AB)' = A' + B' and (A+B)' = A'B'. The complement inverts the literals, but the dual only swaps AND with OR and 0 with 1.",
+    "Consensus: AB + A'C + BC = AB + A'C, and the swap form is (A+C)(A'+B) = AB + A'C.",
+    "Shannon expansion, F = A·F(A=1) + A'·F(A=0), lets you check any identity with two cases, and you must test both.",
+    "XOR is 1 when the number of 1s is odd; A⊕A = 0, A⊕1 = A', and inverting one input inverts the output.",
+    "A set of gates is functionally complete if it can make NOT and AND (or NOT and OR). NAND alone and NOR alone are complete, but {AND, OR} is not.",
+    "The minimum number of 2-input NAND gates is NOT 1, AND 2, OR 3, XOR 4, XNOR 5. For NOR, swap AND with OR and XOR with XNOR.",
+    "AND-OR equals NAND-NAND and OR-AND equals NOR-NOR; NAND and NOR are commutative but not associative.",
+    "There are 2^(2ⁿ) functions of n variables, 2^(2ⁿ⁻¹) of them self-dual and C(2ⁿ, 2ⁿ⁻¹) neutral.",
+    "Main trap: one matching row or one matching case does not prove that two expressions are equal."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Check yourself"
+  },
+  {
+   "t": "check",
+   "q": "Simplify (X+Y)(X+Y')(X'+Z).",
+   "a": "By the second distributive law, (X+Y)(X+Y') = X + YY' = X. Then X(X'+Z) = XZ. Answer: XZ."
+  },
+  {
+   "t": "check",
+   "q": "Find a simple SOP for the complement of (A'+B)(A+C').",
+   "a": "De Morgan on each bracket: (A'+B)' = AB' and (A+C')' = A'C. The AND becomes an OR. Answer: AB' + A'C."
+  },
+  {
+   "t": "check",
+   "q": "Is F = AB' + BC self-dual?",
+   "a": "List the 1 rows: AB' gives 4, 5 and BC gives 3, 7. So F = Σ(3,4,5,7). Rows 3 and 4 are a pair (they add to 7) and both hold 1. They should be opposite. So F is not self-dual."
+  },
+  {
+   "t": "check",
+   "q": "Is the set {XOR, AND} functionally complete if the constant 1 is also available? What if it is not?",
+   "a": "With the constant 1, A⊕1 = A', so you have NOT and AND, and the set is complete. Without it, all-0 inputs always give 0 through XOR and AND, so NOT is impossible and the set is not complete."
+  },
+  {
+   "t": "check",
+   "q": "Why is A+A'B not equal to A+AB?",
+   "a": "A+AB = A by absorption. A+A'B = A+B. The row A=0, B=1 separates them: the first gives 0 and the second gives 1."
+  }
+ ]
+}

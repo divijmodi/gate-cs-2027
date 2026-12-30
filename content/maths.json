@@ -1,0 +1,1826 @@
+{
+ "id": "maths",
+ "name": "Engineering Mathematics (Linear Algebra, Calculus, Probability)",
+ "sources": [
+  {
+   "title": "GATE CS 2021 (Sets 1 and 2) official answer key",
+   "url": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf"
+  },
+  {
+   "title": "GATE CS 2022 official question paper",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf"
+  },
+  {
+   "title": "GATE CS 2022 official answer key",
+   "url": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2022/cs_2022.pdf"
+  },
+  {
+   "title": "GATE CS 2023 official question paper",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf"
+  },
+  {
+   "title": "GATE CS 2023 official answer key",
+   "url": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2023/CS_ANS_GATE2023.pdf"
+  },
+  {
+   "title": "GATE CS 2024 Set 1 official question paper",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf"
+  },
+  {
+   "title": "GATE CS 2024 Set 1 official answer key",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2024/CS1FinalAnswerKey.pdf"
+  },
+  {
+   "title": "GATE CS 2024 Set 2 official question paper",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf"
+  },
+  {
+   "title": "GATE CS 2024 Set 2 official answer key",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2024/CS2FinalAnswerKey.pdf"
+  },
+  {
+   "title": "GATE CS 2025 Set 1 official question paper",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf"
+  },
+  {
+   "title": "GATE CS 2025 Set 1 official answer key",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS1_Keys.pdf"
+  },
+  {
+   "title": "GATE CS 2025 Set 2 official question paper",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2025/CS22025.pdf"
+  },
+  {
+   "title": "GATE CS 2025 Set 2 official answer key",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS2_Keys.pdf"
+  },
+  {
+   "title": "GATE CS 2026 Set 1 official question paper",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf"
+  },
+  {
+   "title": "GATE CS 2026 Set 1 official answer key",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS1_Keys.pdf"
+  },
+  {
+   "title": "GATE CS 2026 Set 2 official question paper",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf"
+  },
+  {
+   "title": "GATE CS 2026 Set 2 official answer key",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS2_Keys.pdf"
+  },
+  {
+   "title": "Official GATE 2027 CS syllabus",
+   "url": "https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/CS_GATE2027_Syllabus.pdf"
+  },
+  {
+   "title": "GATE Overflow: GATE CSE 2021 Set 1 questions",
+   "url": "https://gateoverflow.in/tag/gate2021-cse-set1?start=30"
+  },
+  {
+   "title": "Testbook: GATE CS 2021 exponential lifetime question",
+   "url": "https://testbook.com/question-answer/the-lifetime-of-a-component-of-a-certain-type-is-a--60349bdf4954c1c8ef625388"
+  },
+  {
+   "title": "GATE Overflow: GATE CSE 2017 Set 2 Q.48",
+   "url": "https://gateoverflow.in/118513/gate-cse-2017-set-2-question-48"
+  },
+  {
+   "title": "LU decomposition (existence and uniqueness)",
+   "url": "https://en.wikipedia.org/wiki/LU_decomposition"
+  },
+  {
+   "title": "Mean value theorem",
+   "url": "https://en.wikipedia.org/wiki/Mean_value_theorem"
+  },
+  {
+   "title": "Poisson distribution",
+   "url": "https://en.wikipedia.org/wiki/Poisson_distribution"
+  },
+  {
+   "title": "Exponential distribution",
+   "url": "https://en.wikipedia.org/wiki/Exponential_distribution"
+  }
+ ],
+ "topics": [
+  {
+   "id": "la-matrices",
+   "title": "Matrices and determinants",
+   "syllabus": [
+    "Matrices",
+    "determinants"
+   ],
+   "priority": "high",
+   "priorityWhy": "Counted in the official papers of 2022-2026 (8 papers): linear algebra had at least one question in every paper, 17 in total; 6 were on matrix or determinant properties.",
+   "mustKnow": [
+    "AB is defined when columns of A = rows of B. In general AB ≠ BA.",
+    "(AB)ᵀ = BᵀAᵀ. (AB)⁻¹ = B⁻¹A⁻¹ when both inverses exist.",
+    "A square matrix is invertible ⇔ det ≠ 0 ⇔ full rank ⇔ no zero eigenvalue ⇔ Ax = 0 has only x = 0.",
+    "Swapping two rows flips the sign of the determinant. Multiplying one row by k multiplies it by k. Adding a multiple of one row to another changes nothing. The same holds for columns.",
+    "Two equal or proportional rows, or a zero row → det = 0.",
+    "det(AB) = det(A)·det(B). In general det(A + B) ≠ det A + det B.",
+    "Triangular matrix: det = product of the diagonal.",
+    "Trace = sum of diagonal entries. tr(AB) = tr(BA) even when A is m×n and B is n×m. In general tr(AB) ≠ tr(A)·tr(B).",
+    "Symmetric: Aᵀ = A. Skew-symmetric: Aᵀ = −A (zero diagonal; det = 0 when the size is odd). Orthogonal: AᵀA = I, so det = ±1.",
+    "Every square matrix = symmetric part (A+Aᵀ)/2 + skew part (A−Aᵀ)/2.",
+    "Rank = number of non-zero rows in echelon form = number of independent rows = number of independent columns.",
+    "AB = 0 does not force A = 0 or B = 0. AB = AC gives B = C only if A is invertible.",
+    "Idempotent: A² = A. Involutory: A² = I. Nilpotent: Aᵏ = 0 for some k (then det = 0 and trace = 0)."
+   ],
+   "formulas": [
+    {
+     "name": "Scaling",
+     "formula": "det(kA) = kⁿ · det(A)",
+     "when": "A is n×n"
+    },
+    {
+     "name": "Inverse and power",
+     "formula": "det(A⁻¹) = 1/det(A) ;  det(Aᵐ) = (det A)ᵐ",
+     "when": "A invertible for the first"
+    },
+    {
+     "name": "Adjoint",
+     "formula": "A·adj(A) = det(A)·I ;  det(adj A) = det(A)^(n−1)",
+     "when": "A is n×n"
+    },
+    {
+     "name": "2×2 inverse",
+     "formula": "[[a,b],[c,d]]⁻¹ = (1/(ad−bc))·[[d,−b],[−c,a]]",
+     "when": "ad − bc ≠ 0"
+    },
+    {
+     "name": "Rank rules",
+     "formula": "rank(AB) ≤ min(rank A, rank B) ;  rank(A+B) ≤ rank A + rank B ;  rank(A) + rank(B) − n ≤ rank(AB)",
+     "when": "sizes match; n = columns of A"
+    },
+    {
+     "name": "Matrix with a on the diagonal and b elsewhere",
+     "formula": "det = (a − b)^(n−1) · (a + (n−1)b)",
+     "when": "n×n"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Big power of a small matrix",
+     "steps": [
+      "Compute A² first.",
+      "If A² = cI, then A^(2m) = cᵐ·I.",
+      "If not, use eigenvalues or look for a repeating pattern."
+     ],
+     "validWhen": "A² is a multiple of I; happens for every 2×2 matrix with trace 0, where A² = −det(A)·I",
+     "failsWhen": "A² is not a multiple of I (then use eigenvalues). Trace not 0 alone does not decide it: 3I has A² = 9I"
+    },
+    {
+     "title": "Spot det = 0 without expanding",
+     "steps": [
+      "Look for equal rows, proportional rows, or rows in arithmetic progression (R1 + R3 = 2R2).",
+      "If each row sums to 0, then the all-ones vector is in the null space, so det = 0."
+     ],
+     "validWhen": "any square matrix; the arithmetic-progression test needs at least 3 rows",
+     "failsWhen": "finding no pattern does not mean det ≠ 0"
+    },
+    {
+     "title": "Matrix equations",
+     "steps": [
+      "Take a power or determinant of both sides; use the given equation to reduce high powers.",
+      "Example: L² = L⁻¹ gives L³ = I, so powers repeat every 3."
+     ],
+     "validWhen": "matrices are invertible as stated",
+     "failsWhen": "cancelling a matrix that may be singular"
+    }
+   ],
+   "traps": [
+    "det(2A) = 2·det(A) -> no, it is 2ⁿ·det(A).",
+    "Swapping rows keeps symmetry or trace -> not in general. A row swap keeps |det|, rank and null space.",
+    "det(A+B) = det A + det B -> false in general."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2026 Set 2, Q.62",
+     "type": "NAT",
+     "marks": 2,
+     "idea": "A is 4×4 with determinant 3. Find det(2A).",
+     "solution": [
+      "Each of the 4 rows is doubled: 2⁴ = 16.",
+      "16 × 3 = 48."
+     ],
+     "answer": "48",
+     "officialKey": "48 to 48",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf"
+    },
+    {
+     "ref": "GATE CS 2025 Set 2, Q.11",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "A = [[1,2],[2,−1]]. Find A⁸.",
+     "solution": [
+      "A² = [[5,0],[0,5]] = 5I.",
+      "A⁸ = 5⁴·I = 625·I."
+     ],
+     "answer": "C: 625 on the diagonal, 0 elsewhere",
+     "officialKey": "C",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2025/CS22025.pdf"
+    },
+    {
+     "ref": "GATE CS 2025 Set 2, Q.14",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "L, M, N are invertible 3×3 matrices with L² = L⁻¹, M = L⁸, N = L². Find det(M − N).",
+     "solution": [
+      "L² = L⁻¹ → L³ = I.",
+      "L⁸ = L⁶·L² = L². So M = N.",
+      "M − N is the zero matrix: det = 0."
+     ],
+     "answer": "A: 0",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2025/CS22025.pdf"
+    },
+    {
+     "ref": "GATE CS 2024 Set 2, Q.47",
+     "type": "MSQ",
+     "marks": 2,
+     "idea": "B is made from an n×n real matrix A by swapping two rows. Which hold: det B = −det A; A invertible means B invertible; A symmetric means B symmetric; trace 0 stays trace 0?",
+     "solution": [
+      "A swap multiplies det by −1, so invertibility also stays.",
+      "Diagonal entries move, so the trace and symmetry can change."
+     ],
+     "answer": "A and B: det B = −det A, and A invertible means B invertible",
+     "officialKey": "A;B",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf"
+    },
+    {
+     "ref": "GATE CS 2023, Q.18",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "A has rows (1,2,3,4), (4,1,2,3), (3,4,1,2), (2,3,4,1). B has rows (3,4,1,2), (4,1,2,3), (1,2,3,4), (2,3,4,1). Compare det A and det B.",
+     "solution": [
+      "B is A with row 1 and row 3 swapped.",
+      "One swap flips the sign.",
+      "det A = −160, not 0, so the values differ."
+     ],
+     "answer": "B: det B = −det A",
+     "officialKey": "B",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf"
+    }
+   ]
+  },
+  {
+   "id": "la-systems",
+   "title": "Systems of linear equations, rank and null space",
+   "syllabus": [
+    "system of linear equations"
+   ],
+   "priority": "high",
+   "priorityWhy": "Counted in the official papers of 2022-2026 (8 papers): 4 questions (2024 Set 1, 2025 Set 1, 2026 both sets).",
+   "mustKnow": [
+    "Ax = b has a solution ⇔ rank(A) = rank([A|b]).",
+    "n unknowns, consistent: unique solution if rank = n, infinitely many if rank < n.",
+    "Over the reals the number of solutions is only 0, 1 or infinite. Never exactly 2.",
+    "Ax = 0 always has x = 0. It has non-zero solutions ⇔ rank(A) < n.",
+    "More unknowns than equations: Ax = 0 surely has non-zero solutions; Ax = b has none or infinitely many.",
+    "Square A: det ≠ 0 → exactly one solution for every b. det = 0 → none or infinitely many, depending on b.",
+    "Null space = all x with Ax = 0. Its dimension is the nullity. If x is in it, so is every multiple of x.",
+    "If the column vector eⱼ (1 in place j) is in the null space, column j of A is all zeros.",
+    "If p and q both solve Ax = b, then p − q solves Ax = 0.",
+    "Vectors v₁..v_k are independent ⇔ the matrix with these columns has rank k. More than n vectors in ℝⁿ are always dependent."
+   ],
+   "formulas": [
+    {
+     "name": "Rank-nullity",
+     "formula": "rank(A) + nullity(A) = number of columns",
+     "when": "every matrix"
+    },
+    {
+     "name": "Lower bound on free solutions",
+     "formula": "nullity ≥ (unknowns) − (equations)",
+     "when": "useful when unknowns > equations"
+    },
+    {
+     "name": "Cramer",
+     "formula": "xᵢ = det(Aᵢ)/det(A), where Aᵢ has column i replaced by b",
+     "when": "det(A) ≠ 0"
+    },
+    {
+     "name": "Two equations a₁x+b₁y=c₁, a₂x+b₂y=c₂",
+     "formula": "unique: a₁/a₂ ≠ b₁/b₂ ;  infinite: a₁/a₂ = b₁/b₂ = c₁/c₂ ;  none: a₁/a₂ = b₁/b₂ ≠ c₁/c₂",
+     "when": "the denominators are non-zero"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "System with a parameter k",
+     "steps": [
+      "Set det(A) = 0 and solve for k. All other k give exactly one solution.",
+      "Put each special k back and compare the equations: same line means infinite, contradiction means none."
+     ],
+     "validWhen": "square systems",
+     "failsWhen": "non-square systems: use ranks"
+    },
+    {
+     "title": "True/false options on Ax = 0",
+     "steps": [
+      "Try A = zero matrix, A = [1 0] and A = [1 1] first."
+     ],
+     "validWhen": "to remove options",
+     "failsWhen": "not a proof for the option that survives"
+    }
+   ],
+   "traps": [
+    "det = 0 means no solution -> it may mean infinitely many.",
+    "For m×n A with m < n, saying nullity = n − m -> it is AT LEAST n − m; rows may be dependent.",
+    "One non-zero null vector gives infinitely many (all multiples over ℝ)."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2025 Set 1, Q.23",
+     "type": "MSQ",
+     "marks": 1,
+     "idea": "x + ky = 1 and kx + y = −1, k real. Which are right: exactly one k gives no solution; infinitely many k give no solution; exactly one k gives one solution; exactly one k gives infinitely many solutions?",
+     "solution": [
+      "det = 1 − k² = 0 → k = ±1.",
+      "k = 1: x+y = 1 and x+y = −1: no solution.",
+      "k = −1: x−y = 1 and −x+y = −1 are the same line: infinite.",
+      "All other k: unique solution."
+     ],
+     "answer": "A and D: exactly one k (k = 1) gives no solution; exactly one k (k = −1) gives infinitely many",
+     "officialKey": "A;D",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf"
+    },
+    {
+     "ref": "GATE CS 2026 Set 2, Q.31",
+     "type": "NAT",
+     "marks": 1,
+     "idea": "ax + y = b and 16x + ay = 24 have more than one solution. Find a·b.",
+     "solution": [
+      "Ratios equal: a/16 = 1/a = b/24.",
+      "a² = 16 → a = ±4. b = 24/a = ±6 (same sign).",
+      "a·b = 24."
+     ],
+     "answer": "24",
+     "officialKey": "24 to 24",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf"
+    },
+    {
+     "ref": "GATE CS 2024 Set 1, Q.49",
+     "type": "MSQ",
+     "marks": 2,
+     "idea": "A has n rows and m columns with m > n. For Ax = 0, which are true: (A) at least m−n independent solutions; (B) some m−n vectors generate every solution; (C) some non-zero solution has at least m−n zeros; (D) some solution has at least n non-zero entries?",
+     "solution": [
+      "rank ≤ n, so nullity ≥ m−n: A is true.",
+      "If rank < n, nullity is bigger than m−n: B fails.",
+      "A = [1 1]: every non-zero solution (t,−t) has no zeros: C fails.",
+      "A = [I₂ | 0] (2×3): solutions are (0,0,t), one non-zero entry, less than 2: D fails."
+     ],
+     "answer": "A only: at least m−n independent solutions",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf"
+    },
+    {
+     "ref": "GATE CS 2026 Set 1, Q.20",
+     "type": "MSQ",
+     "marks": 1,
+     "idea": "n > 1, A is a real n×n matrix, and (0,1,0,...,0) lies in its null space. Always correct: det = 1; det = 0; rank = 1; at least two non-zero vectors in the null space?",
+     "solution": [
+      "A non-zero null vector means A is singular: det = 0.",
+      "Every multiple of that vector is also in the null space, so there are infinitely many.",
+      "Rank can be anything from 0 to n−1."
+     ],
+     "answer": "B and D: det = 0, and at least two non-zero vectors in the null space",
+     "officialKey": "B;D",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf"
+    }
+   ]
+  },
+  {
+   "id": "la-eigen",
+   "title": "Eigenvalues and eigenvectors",
+   "syllabus": [
+    "eigenvalues and eigenvectors"
+   ],
+   "priority": "high",
+   "priorityWhy": "Counted in the official papers of 2022-2026 (8 papers): 5 questions (2022, 2023, 2024 Set 1, 2025 Set 1, 2026 Set 1). Fast marks with trace and determinant.",
+   "mustKnow": [
+    "Av = λv with v ≠ 0. Find λ from det(A − λI) = 0. The zero vector is never an eigenvector, but 0 can be an eigenvalue.",
+    "Sum of eigenvalues = trace. Product of eigenvalues = det. (Count repeated ones and complex ones.)",
+    "0 is an eigenvalue ⇔ A is singular.",
+    "Triangular matrix: the eigenvalues are the diagonal entries.",
+    "If A has eigenvalue λ with vector v, then with the same v: Aᵏ has λᵏ, A⁻¹ has 1/λ, A + cI has λ + c, cA has cλ.",
+    "A and Aᵀ have the same eigenvalues. AB and BA have the same eigenvalues (square matrices).",
+    "Similar matrices (P⁻¹AP) have the same eigenvalues, trace, determinant and rank.",
+    "Real symmetric: all eigenvalues real; eigenvectors of different eigenvalues are perpendicular; always diagonalisable.",
+    "Real skew-symmetric: eigenvalues are 0 or purely imaginary. Orthogonal: every |λ| = 1.",
+    "Idempotent: λ is 0 or 1. Involutory: λ is 1 or −1. Nilpotent: all λ = 0.",
+    "Eigenvectors for different eigenvalues are independent. n different eigenvalues → diagonalisable.",
+    "Geometric multiplicity (number of independent eigenvectors) ≥ 1 and ≤ algebraic multiplicity. Diagonalisable over the complex numbers ⇔ equal for every λ. To diagonalise with real matrices, all λ must also be real.",
+    "If every row sums to s, then s is an eigenvalue with vector (1,1,...,1).",
+    "Cayley-Hamilton: a matrix satisfies its own characteristic equation.",
+    "The adjacency matrix of a simple graph has trace 0, so its eigenvalues add to 0.",
+    "To find the eigenvectors of a known λ: solve (A − λI)v = 0 and take every non-zero solution."
+   ],
+   "formulas": [
+    {
+     "name": "2×2 characteristic equation",
+     "formula": "λ² − (trace)λ + det = 0",
+     "when": "A is 2×2"
+    },
+    {
+     "name": "3×3 characteristic equation",
+     "formula": "λ³ − (trace)λ² + (sum of the three principal 2×2 minors)λ − det = 0",
+     "when": "A is 3×3"
+    },
+    {
+     "name": "Sum of squares",
+     "formula": "Σ λᵢ² = trace(A²)",
+     "when": "always"
+    },
+    {
+     "name": "Diagonalisation",
+     "formula": "A = PDP⁻¹, Aᵏ = PDᵏP⁻¹",
+     "when": "A is diagonalisable"
+    },
+    {
+     "name": "Diagonal a, others b",
+     "formula": "eigenvalues: a − b repeated n−1 times, and a + (n−1)b once",
+     "when": "n×n"
+    },
+    {
+     "name": "Rank-one matrix uvᵀ",
+     "formula": "eigenvalues: vᵀu once, and 0 repeated n−1 times",
+     "when": "n×n"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Choose the option using trace and det",
+     "steps": [
+      "Add each option and compare with the trace. Multiply it and compare with det.",
+      "Usually one option survives."
+     ],
+     "validWhen": "options list all eigenvalues",
+     "failsWhen": "both checks pass for two options (possible for 3×3 and larger); then test det(A − λI) = 0"
+    },
+    {
+     "title": "Test a given vector",
+     "steps": [
+      "Multiply A·v. See if the result is one number times v.",
+      "Start with an entry where v is not 0 to guess λ, then check all the rows."
+     ],
+     "validWhen": "\"which of these is an eigenvector\" questions",
+     "failsWhen": "never"
+    },
+    {
+     "title": "Eigenvalues of a power",
+     "steps": [
+      "Get λ of A, then raise to the power."
+     ],
+     "validWhen": "any polynomial or power of A",
+     "failsWhen": "always holds for powers; negative powers need λ ≠ 0"
+    }
+   ],
+   "traps": [
+    "Row operations keep eigenvalues -> no, in general they change them. They help to find det and rank.",
+    "Eigenvalues of A + B are λ + μ -> not in general.",
+    "Repeated eigenvalue means not diagonalisable -> the identity matrix is a breaker."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2025 Set 1, Q.41",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "A = [[1,1],[1,−1]]. Find the eigenvalues of A¹³.",
+     "solution": [
+      "trace 0, det −2 → λ = ±√2.",
+      "(√2)¹³ = 2⁶·√2 = 64√2."
+     ],
+     "answer": "D: 64√2 and −64√2",
+     "officialKey": "D",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf"
+    },
+    {
+     "ref": "GATE CS 2024 Set 1, Q.12",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "Find the product of all eigenvalues of [[1,2,3],[4,5,6],[7,8,9]].",
+     "solution": [
+      "Product = det.",
+      "Rows are in arithmetic progression: R1 + R3 = 2·R2, so det = 0."
+     ],
+     "answer": "B: 0",
+     "officialKey": "B",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf"
+    },
+    {
+     "ref": "GATE CS 2026 Set 1, Q.13",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "What is the largest possible multiplicity of an eigenvalue of an n×n real matrix (n > 1)?",
+     "solution": [
+      "The characteristic polynomial has degree n, so at most n.",
+      "The identity matrix has eigenvalue 1 repeated n times, so n is reached."
+     ],
+     "answer": "A: n",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf"
+    },
+    {
+     "ref": "GATE CS 2022, Q.53",
+     "type": "MSQ",
+     "marks": 2,
+     "idea": "A has rows (−9,−6,−2,−4), (−8,−6,−3,−1), (20,15,8,5), (32,21,7,12). Which are eigenvectors: (−1,1,0,1), (1,0,−1,0), (−1,0,2,2), (0,1,−3,0)?",
+     "solution": [
+      "A(−1,1,0,1) = (−1,1,0,1): yes, λ = 1.",
+      "A(1,0,−1,0) = (−7,−5,12,25): not a multiple. No.",
+      "A(−1,0,2,2) = (−3,0,6,6): yes, λ = 3.",
+      "A(0,1,−3,0) = (0,3,−9,0): yes, λ = 3."
+     ],
+     "answer": "A, C, D: (−1,1,0,1), (−1,0,2,2) and (0,1,−3,0)",
+     "officialKey": "A,C,D",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf"
+    }
+   ]
+  },
+  {
+   "id": "la-lu",
+   "title": "LU decomposition",
+   "syllabus": [
+    "LU decomposition"
+   ],
+   "priority": "medium",
+   "priorityWhy": "Counted in the official papers of 2022-2026 (8 papers): 2 questions, each worth 2 marks (2022 and 2025 Set 2).",
+   "mustKnow": [
+    "A = LU, with L lower triangular and U upper triangular.",
+    "Doolittle: L has 1s on its diagonal. Crout: U has 1s on its diagonal.",
+    "To solve Ax = b: first Ly = b from top to bottom (forward), then Ux = y from bottom to top (backward).",
+    "With Doolittle, the entries of L are the multipliers used in elimination, and U is the echelon form.",
+    "An invertible A has an LU form without row swaps ⇔ all leading principal minors are non-zero. Then the Doolittle form is unique.",
+    "[[0,1],[1,0]] is invertible but has no LU form without a row swap.",
+    "With row swaps allowed, PA = LU always exists for a square matrix.",
+    "If A = LU is invertible, both L and U are invertible. If A is singular and L has unit diagonal, some diagonal entry of U is 0.",
+    "Symmetric A does not make L or U symmetric. A symmetric positive definite matrix has A = LLᵀ (Cholesky)."
+   ],
+   "formulas": [
+    {
+     "name": "Determinant",
+     "formula": "det A = u₁₁·u₂₂·...·uₙₙ",
+     "when": "Doolittle, no row swaps; each swap gives a factor −1"
+    },
+    {
+     "name": "First row and column (Doolittle)",
+     "formula": "u₁ⱼ = a₁ⱼ ;  lᵢ₁ = aᵢ₁/a₁₁",
+     "when": "a₁₁ ≠ 0"
+    },
+    {
+     "name": "2×2 case",
+     "formula": "l₂₁ = c/a, u₂₂ = d − bc/a for [[a,b],[c,d]]",
+     "when": "a ≠ 0"
+    },
+    {
+     "name": "Work",
+     "formula": "about (2/3)n³ operations for LU, then about 2n² for each new b",
+     "when": "dense n×n matrix"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Get L for free",
+     "steps": [
+      "Do elimination: Rᵢ ← Rᵢ − m·Rⱼ.",
+      "Write each m directly in place (i,j) of L. Do not change its sign."
+     ],
+     "validWhen": "Doolittle form, normal order of elimination, no row swaps",
+     "failsWhen": "after row swaps: rearrange the multipliers too"
+    },
+    {
+     "title": "Check quickly",
+     "steps": [
+      "Multiply the diagonal of U and compare with det A.",
+      "Check one far corner entry: row n of L times column n of U = aₙₙ."
+     ],
+     "validWhen": "the diagonal test needs Doolittle form (1s on the diagonal of L) and no row swaps; the corner test needs A = LU without row swaps",
+     "failsWhen": "it is a check, not a full proof"
+    }
+   ],
+   "traps": [
+    "Writing the multipliers in L with a minus sign -> the step Rᵢ − m·Rⱼ puts +m in L.",
+    "Doing backward substitution first -> it is L first, then U.",
+    "\"Invertible means LU exists\" -> not without row swaps."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2022, Q.45",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "Solve x₁+x₂−2x₃ = 4, x₁+3x₂−x₃ = 7, 2x₁+x₂−5x₃ = 7 by LU with 1s on the diagonal of L. Find L₃₂, U₃₃ and x₁. (The paper writes a general L; the correct option is the one from this standard form.)",
+     "solution": [
+      "R2−R1: (0,2,1 | 3). R3−2R1: (0,−1,−1 | −1).",
+      "R3 + ½R2: (0,0,−½ | ½). So L₃₂ = −½ and U₃₃ = −½.",
+      "x₃ = −1, then 2x₂ + x₃ = 3 → x₂ = 2, x₁ = 4 − 2 − 2 = 0."
+     ],
+     "answer": "D: L₃₂ = −1/2, U₃₃ = −1/2, x₁ = 0",
+     "officialKey": "D",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf"
+    },
+    {
+     "ref": "GATE CS 2025 Set 2, Q.44",
+     "type": "MSQ",
+     "marks": 2,
+     "idea": "P (3×3) = LU with 1s on the diagonal of L. Which hold: solve LY = Q then UX = Y; P invertible means L and U invertible; P singular means a zero on the diagonal of U; P symmetric means L and U symmetric?",
+     "solution": [
+      "PX = L(UX) = Q, so put Y = UX: true.",
+      "det P = u₁₁u₂₂u₃₃ and det L = 1. This gives the next two.",
+      "A symmetric triangular matrix would be diagonal, so the last is false in general."
+     ],
+     "answer": "A, B, C: all except \"P symmetric means L and U symmetric\"",
+     "officialKey": "A;B;C",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2025/CS22025.pdf"
+    }
+   ]
+  },
+  {
+   "id": "calc-limits",
+   "title": "Limits, continuity and differentiability",
+   "syllabus": [
+    "Limits, continuity and differentiability"
+   ],
+   "priority": "high",
+   "priorityWhy": "Counted in the official papers of 2022-2026 (8 papers): calculus had a question in every paper, 11 in total; 5 were on limits, continuity or differentiability.",
+   "mustKnow": [
+    "The limit exists ⇔ the left limit and the right limit both exist and are equal.",
+    "Continuous at a ⇔ limit at a = f(a).",
+    "Differentiable ⇒ continuous. Continuous does not ⇒ differentiable: |x| at 0.",
+    "Corner (left slope ≠ right slope), jump, or vertical tangent → not differentiable.",
+    "Piecewise function: at each joint match the values, then match the slopes.",
+    "max(f,g) and |f| can lose differentiability where f = g or f = 0, if the slopes there differ.",
+    "x·sin(1/x) with value 0 at 0 is continuous at 0 but not differentiable there. x²·sin(1/x) is differentiable at 0.",
+    "Indeterminate forms: 0/0, ∞/∞, 0·∞, ∞−∞, 0⁰, 1^∞, ∞⁰.",
+    "Growth for large x: log x < any positive power of x < any exponential aˣ with a > 1.",
+    "A step function is discontinuous at each point where its value jumps.",
+    "Types of discontinuity: removable (the limit exists but is not f(a)), jump (left and right limits differ), infinite (f grows to ±∞)."
+   ],
+   "formulas": [
+    {
+     "name": "Standard limits as x → 0",
+     "formula": "sin x/x → 1 ;  tan x/x → 1 ;  (1−cos x)/x² → 1/2 ;  (eˣ−1)/x → 1 ;  (aˣ−1)/x → ln a ;  ln(1+x)/x → 1",
+     "when": "x in radians"
+    },
+    {
+     "name": "Power limit",
+     "formula": "(xⁿ − aⁿ)/(x − a) → n·a^(n−1) as x → a",
+     "when": "a > 0, or n a positive integer"
+    },
+    {
+     "name": "e limit",
+     "formula": "(1 + a/x)ˣ → eᵃ as x → ∞",
+     "when": "any real a"
+    },
+    {
+     "name": "1^∞ form",
+     "formula": "lim f^g = e^(lim g·(f − 1))",
+     "when": "f → 1 and g → ∞"
+    },
+    {
+     "name": "L'Hopital",
+     "formula": "lim f/g = lim f′/g′",
+     "when": "form 0/0 or ∞/∞, both differentiable near the point, g′ ≠ 0 nearby, and lim f′/g′ exists or is ±∞"
+    },
+    {
+     "name": "Series near 0",
+     "formula": "eˣ = 1+x+x²/2+... ;  sin x = x − x³/6+... ;  cos x = 1 − x²/2+... ;  ln(1+x) = x − x²/2+...",
+     "when": "ln needs −1 < x ≤ 1"
+    },
+    {
+     "name": "Derivative rules",
+     "formula": "(uv)′ = u′v+uv′ ;  (u/v)′ = (u′v−uv′)/v² ;  (f(g))′ = f′(g)·g′",
+     "when": "differentiable functions, v ≠ 0"
+    },
+    {
+     "name": "Standard derivatives",
+     "formula": "(xⁿ)′ = n·xⁿ⁻¹ ;  (eˣ)′ = eˣ ;  (aˣ)′ = aˣ·ln a ;  (ln x)′ = 1/x ;  (sin x)′ = cos x ;  (cos x)′ = −sin x ;  (tan x)′ = 1/cos²x ;  (√x)′ = 1/(2√x)",
+     "when": "x in radians; a > 0; x > 0 for ln and √; cos x ≠ 0 for tan"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Limits at 0 with series",
+     "steps": [
+      "Replace each function by its first one or two series terms.",
+      "Cancel and read the answer."
+     ],
+     "validWhen": "x → 0 (or shift so that the point is 0)",
+     "failsWhen": "the leading terms cancel fully; then take one more term"
+    },
+    {
+     "title": "Roots in a 0/0 limit",
+     "steps": [
+      "The limit (f(x) − f(a))/(x − a) is just f′(a)."
+     ],
+     "validWhen": "the expression has exactly that shape and f is differentiable at a",
+     "failsWhen": "other shapes: rationalise or use L'Hopital"
+    },
+    {
+     "title": "Rational function as x → ∞",
+     "steps": [
+      "Equal degree: ratio of leading coefficients. Top smaller: 0. Top bigger: ±∞."
+     ],
+     "validWhen": "polynomial over polynomial",
+     "failsWhen": "roots inside: divide by the highest power first"
+    }
+   ],
+   "traps": [
+    "Using L'Hopital when the form is not 0/0 or ∞/∞ -> check the form every time you repeat it.",
+    "Matching only slopes at a joint -> the function must first be continuous.",
+    "L'Hopital limit does not exist means the original does not exist -> not true, try another way."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2025 Set 1, Q.31",
+     "type": "NAT",
+     "marks": 1,
+     "idea": "f(x) = ax + b for x < 1, and x³ + x² + 1 for x ≥ 1. f is differentiable everywhere. Find b.",
+     "solution": [
+      "Slopes at 1: a = 3 + 2 = 5.",
+      "Values at 1: a + b = 3.",
+      "b = −2."
+     ],
+     "answer": "−2.0",
+     "officialKey": "-2.1 to -1.9",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf"
+    },
+    {
+     "ref": "GATE CS 2026 Set 1, Q.32",
+     "type": "NAT",
+     "marks": 1,
+     "idea": "f(x) = c₁eˣ − c₂·ln(1/x) for x > 0, and f(x) = 3 for x ≤ 0. f is continuous at 0. Find c₁ + c₂.",
+     "solution": [
+      "As x → 0⁺, ln(1/x) → ∞, so c₂ must be 0.",
+      "Then c₁·e⁰ = 3 → c₁ = 3.",
+      "Sum = 3."
+     ],
+     "answer": "3",
+     "officialKey": "3 to 3",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf"
+    },
+    {
+     "ref": "GATE CS 2024 Set 1, Q.11",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "f(x) = max{x, x³}. At which points is it not differentiable?",
+     "solution": [
+      "x = x³ at x = −1, 0, 1.",
+      "Slope of x is 1; slope of x³ is 3, 0, 3 at these points.",
+      "The larger curve switches at each point with a different slope, so all three are corners."
+     ],
+     "answer": "D: {−1, 0, 1}",
+     "officialKey": "D",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf"
+    },
+    {
+     "ref": "GATE CS 2022, Q.34",
+     "type": "NAT",
+     "marks": 1,
+     "idea": "Find the limit of x/(1 − e^(2x)) as x → 0.",
+     "solution": [
+      "e^(2x) ≈ 1 + 2x, so the bottom ≈ −2x.",
+      "x/(−2x) = −1/2."
+     ],
+     "answer": "−0.5",
+     "officialKey": "-0.5 to -0.5",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf"
+    },
+    {
+     "ref": "GATE CS 2026 Set 2, Q.64",
+     "type": "NAT",
+     "marks": 2,
+     "idea": "On (0,1), f(r) = 1 if the second decimal digit of r is 2, 3, 6 or 7, else 0. How many points of discontinuity?",
+     "solution": [
+      "For each first digit (10 choices), f is 1 on two blocks: second digit 2-3 and 6-7.",
+      "Each block has a jump at its start and at its end: 4 jumps.",
+      "10 × 4 = 40."
+     ],
+     "answer": "40",
+     "officialKey": "40 to 40",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf"
+    },
+    {
+     "ref": "GATE CS 2021 Set 1, Q.20 (CS part)",
+     "type": "NAT",
+     "marks": 1,
+     "idea": "Find the limit of (√(2x+22) − 4)/(x+3) as x → −3.",
+     "solution": [
+      "At x = −3 the root is √16 = 4, so this is the derivative of √(2x+22) at −3.",
+      "Derivative = 1/√(2x+22) = 1/4."
+     ],
+     "answer": "0.25",
+     "officialKey": "0.25 to 0.25",
+     "keyVerified": true,
+     "source": "https://gateoverflow.in/tag/gate2021-cse-set1?start=30"
+    }
+   ]
+  },
+  {
+   "id": "calc-maxmin",
+   "title": "Maxima and minima",
+   "syllabus": [
+    "Maxima and minima"
+   ],
+   "priority": "medium",
+   "priorityWhy": "Counted in the official papers of 2022-2026 (8 papers): 2 questions (2023 and 2026 Set 1).",
+   "mustKnow": [
+    "Critical points: f′ = 0 or f′ does not exist.",
+    "First derivative test, for f continuous at c: f′ changes + to − → local maximum; − to + → local minimum; no change → neither.",
+    "Second derivative test at f′(c) = 0: f″(c) < 0 → local max; f″(c) > 0 → local min; f″(c) = 0 → no conclusion.",
+    "Example of no conclusion: x³ has neither at 0, x⁴ has a minimum at 0.",
+    "A continuous function on a closed interval [a,b] always has an absolute maximum and minimum. Check critical points AND endpoints.",
+    "Inflection point: where the concavity (sign of f″) changes.",
+    "A cubic has two turning points when f′ has two different real roots, otherwise none.",
+    "f″ ≥ 0 on an interval: convex. Then any local minimum there is global."
+   ],
+   "formulas": [
+    {
+     "name": "Quadratic ax² + bx + c",
+     "formula": "turning point at x = −b/(2a), value c − b²/(4a)",
+     "when": "a > 0: minimum; a < 0: maximum"
+    },
+    {
+     "name": "AM ≥ GM",
+     "formula": "(a+b)/2 ≥ √(ab)",
+     "when": "a, b ≥ 0; equality when a = b"
+    },
+    {
+     "name": "Useful form",
+     "formula": "x + k/x has minimum 2√k at x = √k",
+     "when": "x > 0, k > 0"
+    },
+    {
+     "name": "Fixed sum",
+     "formula": "xy is largest when x = y",
+     "when": "x + y fixed, x, y ≥ 0"
+    },
+    {
+     "name": "n-th derivative test",
+     "formula": "first non-zero derivative at c has order n: n even → max if negative, min if positive; n odd → neither",
+     "when": "f′(c) = ... = 0 up to order n−1, n ≥ 2"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Cubic max/min in 10 seconds",
+     "steps": [
+      "f′ is a quadratic. Find its discriminant D.",
+      "D > 0 and leading coefficient positive: local max at the smaller root, local min at the larger one.",
+      "D ≤ 0: no local max or min."
+     ],
+     "validWhen": "cubic polynomials",
+     "failsWhen": "other functions"
+    },
+    {
+     "title": "Closed interval",
+     "steps": [
+      "List f at every critical point inside and at both ends.",
+      "Largest is the maximum, smallest is the minimum."
+     ],
+     "validWhen": "continuous on [a,b]",
+     "failsWhen": "open intervals: the maximum may not exist"
+    }
+   ],
+   "traps": [
+    "f′(c) = 0 means max or min -> x³ at 0 breaks this.",
+    "Forgetting endpoints for the absolute maximum.",
+    "Forgetting points where f′ does not exist -> |x| has its minimum at such a point."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2023, Q.28",
+     "type": "MSQ",
+     "marks": 1,
+     "idea": "f(x) = x³ + 15x² − 33x − 36. Does it have a local maximum? A local minimum?",
+     "solution": [
+      "f′ = 3x² + 30x − 33 = 3(x+11)(x−1).",
+      "f″ = 6x + 30: at −11 it is −36 (max), at 1 it is 36 (min)."
+     ],
+     "answer": "B and D: it has both",
+     "officialKey": "B, D",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf"
+    },
+    {
+     "ref": "GATE CS 2026 Set 1, Q.46",
+     "type": "MSQ",
+     "marks": 2,
+     "idea": "f(x) = (|x|/2 − x)·(x − |x|/2). Which hold: has a local maximum; has a local minimum; f′ is continuous on ℝ; f′ is not differentiable on all of ℝ?",
+     "solution": [
+      "f(x) = −(x − |x|/2)².",
+      "x ≥ 0: −x²/4. x < 0: −9x²/4. So the maximum is at 0, and there is no minimum.",
+      "f′ is −x/2 and −9x/2: both 0 at 0, so continuous. Slopes −1/2 and −9/2 differ, so f′ is not differentiable at 0."
+     ],
+     "answer": "A, C, D: has a local maximum; f′ is continuous on ℝ; f′ is not differentiable on all of ℝ",
+     "officialKey": "A;C;D",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf"
+    }
+   ]
+  },
+  {
+   "id": "calc-mvt",
+   "title": "Mean value theorem",
+   "syllabus": [
+    "Mean value theorem"
+   ],
+   "priority": "low",
+   "priorityWhy": "Counted in the official papers of 2022-2026 (8 papers): no direct question. It is named in the syllabus, so learn the three statements and one method.",
+   "mustKnow": [
+    "Rolle: f continuous on [a,b], differentiable on (a,b), f(a) = f(b) → some c in (a,b) has f′(c) = 0.",
+    "Lagrange MVT: f continuous on [a,b], differentiable on (a,b) → some c in (a,b) has f′(c) = (f(b) − f(a))/(b − a).",
+    "Cauchy MVT: for two such functions, (f(b) − f(a))·g′(c) = (g(b) − g(a))·f′(c) for some c.",
+    "Intermediate value theorem: a continuous f on [a,b] takes every value between f(a) and f(b). If f(a) and f(b) have opposite signs, there is a root.",
+    "The theorems say at least one c exists. There may be more.",
+    "f′ = 0 on an interval → f is constant there. f′ > 0 → f is strictly increasing.",
+    "Between two roots of a differentiable f there is a root of f′. So if f′ has k real roots, f has at most k+1 real roots.",
+    "If the hypotheses fail, the theorem says nothing: |x| on [−1,1] has equal ends but no point with slope 0."
+   ],
+   "formulas": [
+    {
+     "name": "Lagrange MVT",
+     "formula": "f′(c) = (f(b) − f(a))/(b − a)",
+     "when": "continuous on [a,b], differentiable on (a,b)"
+    },
+    {
+     "name": "Quadratic",
+     "formula": "c = (a+b)/2 exactly",
+     "when": "f is a quadratic polynomial"
+    },
+    {
+     "name": "Bounds on a change",
+     "formula": "m(b−a) ≤ f(b) − f(a) ≤ M(b−a)",
+     "when": "m ≤ f′ ≤ M on (a,b), MVT conditions hold"
+    },
+    {
+     "name": "Mean value theorem for integrals",
+     "formula": "∫ₐᵇ f(x)dx = f(c)·(b − a) for some c in (a,b)",
+     "when": "f continuous on [a,b]"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "\"There exists y with ...\" questions",
+     "steps": [
+      "Move everything to one side and call it g(y).",
+      "Find g at the two ends. Opposite signs → a root exists.",
+      "Example: f continuous on [0,2], f(0) = f(2) = −1, f(1) = 1. Take g(y) = f(y) − f(y+1): g(0) = −2, g(1) = 2, so f(y) = f(y+1) for some y in (0,1)."
+     ],
+     "validWhen": "g is continuous",
+     "failsWhen": "equal signs at the ends: no conclusion from this test"
+    },
+    {
+     "title": "Count real roots",
+     "steps": [
+      "Use sign changes to show that at least that many roots exist.",
+      "Use the number of roots of f′ to limit them from above."
+     ],
+     "validWhen": "differentiable functions",
+     "failsWhen": "never wrong, but the two bounds may not meet"
+    }
+   ],
+   "traps": [
+    "Applying Rolle without checking differentiability inside the interval.",
+    "Thinking c is always the middle point -> only for quadratics is this guaranteed."
+   ],
+   "pyqs": []
+  },
+  {
+   "id": "calc-integration",
+   "title": "Integration",
+   "syllabus": [
+    "Integration"
+   ],
+   "priority": "high",
+   "priorityWhy": "Counted in the official papers of 2022-2026 (8 papers): 4 questions (2023, 2024 Set 2, 2025 Set 2, 2026 Set 2). All were short if you know the symmetry rules.",
+   "mustKnow": [
+    "If F′ = f and f is continuous on [a,b], then ∫ₐᵇ f = F(b) − F(a).",
+    "Odd function over [−a,a]: integral 0. Even function: 2 × the integral over [0,a].",
+    "Swapping the limits changes the sign.",
+    "Area between curves: ∫ (upper − lower). Split where they cross.",
+    "For |f|, split where f changes sign.",
+    "By parts order: Log, Inverse trig, Algebraic, Trig, Exponential (choose u from the left).",
+    "In a double or triple integral with constant limits, a product f(x)g(y)h(z) separates into a product of integrals.",
+    "Improper integral ∫ from 1 to ∞ of 1/xᵖ converges ⇔ p > 1. ∫ from 0 to 1 of 1/xᵖ converges ⇔ p < 1.",
+    "Substitution: put u = g(x), du = g′(x)dx, and change the limits to g(a) and g(b). Example: ∫₀¹ 2x·e^(x²) dx = ∫₀¹ eᵘ du = e − 1."
+   ],
+   "formulas": [
+    {
+     "name": "Basic",
+     "formula": "∫xⁿ = xⁿ⁺¹/(n+1) ;  ∫1/x = ln|x| ;  ∫eᵃˣ = eᵃˣ/a ;  ∫sin x = −cos x ;  ∫cos x = sin x ;  ∫1/(1+x²) = tan⁻¹x",
+     "when": "add + C; n ≠ −1; a ≠ 0"
+    },
+    {
+     "name": "By parts",
+     "formula": "∫u dv = uv − ∫v du",
+     "when": "differentiable u and v"
+    },
+    {
+     "name": "Mirror rule (King rule)",
+     "formula": "∫ₐᵇ f(x)dx = ∫ₐᵇ f(a+b−x)dx",
+     "when": "always"
+    },
+    {
+     "name": "Consequence",
+     "formula": "if f(x) + f(a+b−x) = k, then ∫ₐᵇ f = k(b−a)/2",
+     "when": "k constant on [a,b]"
+    },
+    {
+     "name": "Leibniz",
+     "formula": "d/dx ∫ from u(x) to v(x) of f(t)dt = f(v)v′ − f(u)u′",
+     "when": "f continuous, u and v differentiable"
+    },
+    {
+     "name": "x ln x",
+     "formula": "∫ x ln x dx = (x²/2)ln x − x²/4 + C",
+     "when": "x > 0"
+    },
+    {
+     "name": "Wallis",
+     "formula": "∫₀^(π/2) sinⁿx dx = ((n−1)/n)·((n−3)/(n−2))·... ending in 1/2 and then × π/2 if n is even, ending in 2/3 if n is odd",
+     "when": "n ≥ 2 integer; the same for cos"
+    },
+    {
+     "name": "Gaussian and factorial",
+     "formula": "∫ over ℝ of e^(−x²) = √π ;  ∫₀^∞ xⁿe^(−x) dx = n!",
+     "when": "n = 0,1,2,..."
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "First look at a definite integral",
+     "steps": [
+      "Limits −a to a? Delete the odd parts.",
+      "Limits a to b? Try x → a+b−x and add the two forms.",
+      "Only then start real integration."
+     ],
+     "validWhen": "any definite integral",
+     "failsWhen": "the function is not integrable on the interval, e.g. 1/x on [−1,1]"
+    },
+    {
+     "title": "f(x) + f(c − x) = constant given",
+     "steps": [
+      "Average value of f on [0,c] is half the constant.",
+      "Integral = c × constant / 2."
+     ],
+     "validWhen": "the limits are exactly 0 to c",
+     "failsWhen": "other limits"
+    }
+   ],
+   "traps": [
+    "∫ from −1 to 1 of 1/x = 0 by oddness -> it is improper and does not converge.",
+    "Forgetting to change limits after a substitution.",
+    "Area asked but signed integral computed -> take absolute value on each part."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2024 Set 2, Q.16",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "f is continuous with f(x) = 1 − f(2−x). Find ∫₀² f(x)dx.",
+     "solution": [
+      "f(x) + f(2−x) = 1, and the limits are 0 to 2.",
+      "Integral = 1·2/2 = 1."
+     ],
+     "answer": "B: 1",
+     "officialKey": "B",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf"
+    },
+    {
+     "ref": "GATE CS 2025 Set 2, Q.12",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "For x > 1, ∫ from 1 to x of t·ln t dt = 1/4. Find x.",
+     "solution": [
+      "Integral = (x²/2)ln x − x²/4 + 1/4.",
+      "Set equal to 1/4: x²(ln x/2 − 1/4) = 0 → ln x = 1/2.",
+      "x = √e."
+     ],
+     "answer": "A: √e",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2025/CS22025.pdf"
+    },
+    {
+     "ref": "GATE CS 2026 Set 2, Q.27",
+     "type": "MSQ",
+     "marks": 1,
+     "idea": "I(a) = ∫₋₁¹ (3x² − ax + 1)dx. Which hold: does not depend on a; can change with a; positive for some a; negative for some a?",
+     "solution": [
+      "−ax is odd: contributes 0.",
+      "∫(3x² + 1) = 2 + 2 = 4 for every a."
+     ],
+     "answer": "A and C: does not depend on a; positive for some a (it is always 4)",
+     "officialKey": "A;C",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf"
+    },
+    {
+     "ref": "GATE CS 2023, Q.31",
+     "type": "NAT",
+     "marks": 1,
+     "idea": "Evaluate the triple integral of (4x²y − z³) over x in [−3,3], y in [−2,2], z in [−1,1], to the nearest integer.",
+     "solution": [
+      "4x²y is odd in y → 0.",
+      "z³ is odd in z → 0.",
+      "Total 0."
+     ],
+     "answer": "0",
+     "officialKey": "0 to 0",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf"
+    }
+   ]
+  },
+  {
+   "id": "prob-conditional",
+   "title": "Probability basics, conditional probability and Bayes theorem",
+   "syllabus": [
+    "Conditional probability and Bayes theorem"
+   ],
+   "priority": "high",
+   "priorityWhy": "Counted in the official papers of 2022-2026 (8 papers): probability appears in 7 of the 8 CS sections, 15 questions; 9 of them were on events, conditional probability or Bayes. 2022 had no separate probability question in the CS part.",
+   "mustKnow": [
+    "Equally likely outcomes: P = favourable/total.",
+    "P(A|B) = P(A∩B)/P(B): shrink the world to B.",
+    "Independent: P(A∩B) = P(A)P(B). Then A and Bᶜ, and Aᶜ and Bᶜ, are independent too.",
+    "Mutually exclusive: P(A∩B) = 0. If both events have positive probability, exclusive events are NOT independent.",
+    "Pairwise independent does not mean mutually independent. (Two fair coins: A = first is H, B = second is H, C = both same.)",
+    "Total probability: split into cases that cover everything and do not overlap.",
+    "Bayes reverses the direction: from P(evidence|cause) to P(cause|evidence).",
+    "\"At least one\" = 1 − none.",
+    "Without replacement: the totals change after each draw."
+   ],
+   "formulas": [
+    {
+     "name": "Union",
+     "formula": "P(A∪B) = P(A) + P(B) − P(A∩B)",
+     "when": "always"
+    },
+    {
+     "name": "Neither",
+     "formula": "P(Aᶜ∩Bᶜ) = 1 − P(A∪B)",
+     "when": "always"
+    },
+    {
+     "name": "Only A",
+     "formula": "P(A∩Bᶜ) = P(A) − P(A∩B)",
+     "when": "always"
+    },
+    {
+     "name": "Chain rule",
+     "formula": "P(A∩B∩C) = P(A)·P(B|A)·P(C|A∩B)",
+     "when": "the conditions have positive probability"
+    },
+    {
+     "name": "Total probability",
+     "formula": "P(E) = Σ P(Hᵢ)·P(E|Hᵢ)",
+     "when": "H₁..Hₙ cover everything and do not overlap"
+    },
+    {
+     "name": "Bayes",
+     "formula": "P(Hⱼ|E) = P(Hⱼ)P(E|Hⱼ) / Σ P(Hᵢ)P(E|Hᵢ)",
+     "when": "P(E) > 0"
+    },
+    {
+     "name": "Birthday type",
+     "formula": "P(some two equal) = 1 − n(n−1)...(n−k+1)/nᵏ",
+     "when": "k independent uniform picks from n values"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Bayes as a small table",
+     "steps": [
+      "One row per cause: write prior × likelihood.",
+      "Answer = wanted row / sum of all rows.",
+      "Multiply all rows by a common number to remove fractions."
+     ],
+     "validWhen": "a finite list of causes",
+     "failsWhen": "continuous causes: replace the sum by an integral"
+    },
+    {
+     "title": "Conditional questions by counting",
+     "steps": [
+      "If all outcomes are equally likely, list only the outcomes in the condition.",
+      "Count how many of them also satisfy the event."
+     ],
+     "validWhen": "equally likely outcomes",
+     "failsWhen": "unequal outcomes: use probabilities"
+    },
+    {
+     "title": "\"i before j\" in a random permutation",
+     "steps": [
+      "Each order of the chosen items is equally likely: 1/2 for two items, 1/k! for a fixed order of k items.",
+      "Statements about disjoint item sets are independent."
+     ],
+     "validWhen": "uniform random permutation",
+     "failsWhen": "statements that share an item may be dependent"
+    }
+   ],
+   "traps": [
+    "Mixing P(A|B) with P(B|A).",
+    "Mixing independent with mutually exclusive.",
+    "Given \"first ball is red\", still multiplying by P(first red) -> the condition has already happened."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2025 Set 1, Q.32",
+     "type": "NAT",
+     "marks": 1,
+     "idea": "5 coins: 4 fair, 1 fake with heads on every toss. One coin is picked at random and tossed twice: two heads. Probability that it is the fake one?",
+     "solution": [
+      "Fake row: 1/5 × 1 = 4/20. Fair row: 4/5 × 1/4 = 4/20.",
+      "Fake/(sum) = 1/2."
+     ],
+     "answer": "0.50",
+     "officialKey": "0.49 to 0.51",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf"
+    },
+    {
+     "ref": "GATE CS 2026 Set 1, Q.11",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "An urn has 1 red and 1 blue ball. Twice: pick a ball, put it back with one more of the same colour. Probability of equal numbers after two steps?",
+     "solution": [
+      "Need 2 red and 2 blue: picks are RB or BR.",
+      "RB: 1/2 × 1/3 = 1/6. BR: the same.",
+      "Total 1/3."
+     ],
+     "answer": "B: 1/3",
+     "officialKey": "B",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf"
+    },
+    {
+     "ref": "GATE CS 2026 Set 2, Q.63",
+     "type": "NAT",
+     "marks": 2,
+     "idea": "6 fair tosses. E1: at least two heads among tosses 2, 4, 6. E2: equal heads and tails among tosses 1, 2, 3, 5. Find P(E1|E2).",
+     "solution": [
+      "The only shared toss is 2. By H/T symmetry, given E2, toss 2 is H with probability 1/2.",
+      "Toss 2 = H: need at least one head in 4, 6: 3/4. Toss 2 = T: need both heads: 1/4.",
+      "½·¾ + ½·¼ = 1/2."
+     ],
+     "answer": "0.5",
+     "officialKey": "0.5 to 0.5",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf"
+    },
+    {
+     "ref": "GATE CS 2024 Set 1, Q.14",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "Random permutation of 1..n, n ≥ 4. X: 1 comes before 2. Y: 3 comes before 4. Which is true: exclusive, independent, one of them must occur, or X more likely?",
+     "solution": [
+      "P(X) = P(Y) = 1/2.",
+      "All 24 orders of 1,2,3,4 are equally likely, and 6 satisfy both: 1/4 = ½·½.",
+      "So they are independent."
+     ],
+     "answer": "B: independent",
+     "officialKey": "B",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf"
+    },
+    {
+     "ref": "GATE CS 2024 Set 1, Q.63",
+     "type": "NAT",
+     "marks": 2,
+     "idea": "10 red and 15 blue balls, two drawn without replacement. The first is red. Probability that both are red?",
+     "solution": [
+      "Now 9 red remain among 24 balls.",
+      "9/24 = 0.375."
+     ],
+     "answer": "0.375",
+     "officialKey": "0.370 to 0.380",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf"
+    },
+    {
+     "ref": "GATE CS 2023, Q.53",
+     "type": "MSQ",
+     "marks": 2,
+     "idea": "Two fair coins. A: both heads. B: first is head. C: second is head. Which hold: A, B independent; A, C independent; B, C independent; P(B|C) = P(B)?",
+     "solution": [
+      "P(A∩B) = 1/4 but P(A)P(B) = 1/8: not independent. The same for A and C.",
+      "P(B∩C) = 1/4 = ½·½: independent, so P(B|C) = P(B)."
+     ],
+     "answer": "C and D: B and C are independent, and P(B|C) = P(B)",
+     "officialKey": "C, D",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf"
+    }
+   ]
+  },
+  {
+   "id": "prob-rv",
+   "title": "Random variables, expectation and variance",
+   "syllabus": [
+    "Random variables"
+   ],
+   "priority": "high",
+   "priorityWhy": "Counted in the official papers of 2022-2026 (8 papers): 3 questions on expectation (2024 Set 2, 2025 Set 2, 2026 Set 1), all worth 2 marks.",
+   "mustKnow": [
+    "Discrete: probabilities add to 1. Continuous: the density f(x) ≥ 0 has total area 1.",
+    "For a continuous variable P(X = a) = 0. The density itself can be greater than 1.",
+    "CDF F(x) = P(X ≤ x) goes from 0 to 1 and never decreases. f = F′ where the derivative exists.",
+    "E[X+Y] = E[X] + E[Y], even when X and Y are dependent (both expectations must exist).",
+    "E[XY] = E[X]E[Y] if X, Y are independent. The reverse is not true.",
+    "Independent → covariance 0. Covariance 0 does not → independent.",
+    "Adding a constant does not change the variance.",
+    "Indicator trick: E[number of events that happen] = sum of their probabilities."
+   ],
+   "formulas": [
+    {
+     "name": "Expectation",
+     "formula": "E[X] = Σ x·P(x)  or  ∫ x·f(x)dx",
+     "when": "the sum or integral converges"
+    },
+    {
+     "name": "Function of X",
+     "formula": "E[g(X)] = Σ g(x)P(x)  or  ∫ g(x)f(x)dx",
+     "when": "the same"
+    },
+    {
+     "name": "Variance",
+     "formula": "Var(X) = E[X²] − (E[X])²",
+     "when": "E[X²] is finite"
+    },
+    {
+     "name": "Linear change",
+     "formula": "E[aX+b] = aE[X]+b ;  Var(aX+b) = a²Var(X)",
+     "when": "constants a, b"
+    },
+    {
+     "name": "Sum",
+     "formula": "Var(X+Y) = Var X + Var Y + 2Cov(X,Y) ;  Cov = E[XY] − E[X]E[Y]",
+     "when": "covariance is 0 if independent"
+    },
+    {
+     "name": "Tail sum",
+     "formula": "E[X] = Σ (k ≥ 1) P(X ≥ k)",
+     "when": "X takes values 0,1,2,..."
+    },
+    {
+     "name": "Interval containing a fixed point",
+     "formula": "expected length = 1/2 + p(1−p)",
+     "when": "(0,1) is cut at one uniform point; p is a fixed point"
+    },
+    {
+     "name": "Waiting time",
+     "formula": "expected number of trials until the first success = 1/p",
+     "when": "independent trials, success probability p (geometric)"
+    },
+    {
+     "name": "Probability from the CDF",
+     "formula": "P(a < X ≤ b) = F(b) − F(a)",
+     "when": "any random variable, a < b"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Expected counts by indicators",
+     "steps": [
+      "Write the count as X₁+...+Xₙ with Xᵢ = 1 when event i happens.",
+      "Add P(event i). No independence needed."
+     ],
+     "validWhen": "expected value of a count",
+     "failsWhen": "variance: then covariances matter"
+    },
+    {
+     "title": "Find the missing constant",
+     "steps": [
+      "Set total area (or sum) = 1, solve for C, then integrate over the asked range.",
+      "Ratio trick: answer = ∫(asked range) shape / ∫(full range) shape, so C is not needed."
+     ],
+     "validWhen": "any density of the form C × shape",
+     "failsWhen": "C appears more than once"
+    }
+   ],
+   "traps": [
+    "E[X²] = (E[X])² -> only if X is constant.",
+    "Var(X − Y) = Var X − Var Y -> for independent variables it is the SUM.",
+    "E[1/X] = 1/E[X] -> false in general."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2026 Set 1, Q.58",
+     "type": "NAT",
+     "marks": 2,
+     "idea": "X takes values 1..8. P = 1/6 for each of 1, 2, 5, 7 and 1/12 for each of 3, 4, 6, 8. Find E[X].",
+     "solution": [
+      "(1+2+5+7)/6 = 15/6 = 2.5.",
+      "(3+4+6+8)/12 = 21/12 = 1.75.",
+      "Total 4.25."
+     ],
+     "answer": "4.25",
+     "officialKey": "4.24 to 4.26",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf"
+    },
+    {
+     "ref": "GATE CS 2025 Set 2, Q.65",
+     "type": "NAT",
+     "marks": 2,
+     "idea": "(0,1) is cut at a uniformly random point U. Find the expected length of the piece that contains 0.4.",
+     "solution": [
+      "U > 0.4: piece is (0,U), length U. U < 0.4: length 1−U.",
+      "∫ from 0.4 to 1 of u = 0.42. ∫ from 0 to 0.4 of (1−u) = 0.32.",
+      "Total 0.74."
+     ],
+     "answer": "0.74",
+     "officialKey": "0.70 to 0.80",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2025/CS22025.pdf"
+    },
+    {
+     "ref": "GATE CS 2024 Set 2, Q.44",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "x and y are random variables in [0,1], maybe dependent, and z = xy. Which is always true: mean z = (mean x)(mean y); ≤ it; ≥ it; or mean z ≤ mean x?",
+     "solution": [
+      "y ≤ 1 and x ≥ 0, so xy ≤ x at every outcome. Hence mean z ≤ mean x.",
+      "The others depend on whether x and y move together or opposite."
+     ],
+     "answer": "D: mean z ≤ mean x",
+     "officialKey": "D",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf"
+    }
+   ]
+  },
+  {
+   "id": "prob-discrete",
+   "title": "Binomial and Poisson distributions",
+   "syllabus": [
+    "Uniform, normal, exponential, Poisson and binomial distributions"
+   ],
+   "priority": "medium",
+   "priorityWhy": "Counted in the official papers of 2022-2026 (8 papers): binomial ideas appeared in 2025 Set 1 (bit errors) and in the 2026 Set 2 aptitude part. No direct Poisson calculation in these papers; the one below is from 2017.",
+   "mustKnow": [
+    "Binomial(n,p): number of successes in n independent trials with the same p.",
+    "Poisson(λ): number of events in a fixed time or space with average λ, events independent.",
+    "Poisson: mean = variance = λ.",
+    "Sum of independent Poissons is Poisson with the rates added.",
+    "Binomial with large n and small p is close to Poisson with λ = np.",
+    "Scale λ to the interval: 3 per hour = 1.5 per half hour.",
+    "Sum of independent Binomial(n,p) and Binomial(m,p) with the SAME p is Binomial(n+m,p).",
+    "Discrete uniform on 1..n: every value has probability 1/n."
+   ],
+   "formulas": [
+    {
+     "name": "Binomial",
+     "formula": "P(X=k) = C(n,k)pᵏ(1−p)^(n−k) ;  mean np ;  variance np(1−p)",
+     "when": "k = 0..n"
+    },
+    {
+     "name": "Poisson",
+     "formula": "P(X=k) = e^(−λ)λᵏ/k! ;  mean λ ;  variance λ",
+     "when": "k = 0,1,2,..."
+    },
+    {
+     "name": "Poisson second moment",
+     "formula": "E[X²] = λ + λ²",
+     "when": "X ~ Poisson(λ)"
+    },
+    {
+     "name": "No error in n bits",
+     "formula": "(1−p)ⁿ",
+     "when": "independent bit errors with probability p"
+    },
+    {
+     "name": "Discrete uniform 1..n",
+     "formula": "mean (n+1)/2 ;  variance (n²−1)/12",
+     "when": "equally likely 1..n"
+    },
+    {
+     "name": "Even number of heads",
+     "formula": "P = (1 + (1−2p)ⁿ)/2",
+     "when": "n independent tosses, P(head) = p"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Fair coin: exactly k heads",
+     "steps": [
+      "C(n,k)/2ⁿ. For n = 4: 1,4,6,4,1 over 16."
+     ],
+     "validWhen": "p = 1/2, independent tosses",
+     "failsWhen": "p ≠ 1/2"
+    },
+    {
+     "title": "Poisson \"at least\"",
+     "steps": [
+      "P(X ≥ 1) = 1 − e^(−λ). P(X ≥ 2) = 1 − e^(−λ)(1+λ)."
+     ],
+     "validWhen": "Poisson variable",
+     "failsWhen": "first scale λ to the asked interval"
+    }
+   ],
+   "traps": [
+    "Forgetting C(n,k) -> pᵏ(1−p)^(n−k) is only one arrangement.",
+    "Using the hourly λ for a 10-minute question.",
+    "Taking the variance of Poisson as λ² -> it is λ."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2025 Set 1, Q.56",
+     "type": "NAT",
+     "marks": 2,
+     "idea": "A 5-bit message goes through a channel that flips each bit independently with probability 0.01. Probability that it arrives without any error?",
+     "solution": [
+      "0.99⁵ = 0.95099."
+     ],
+     "answer": "0.951",
+     "officialKey": "0.949 to 0.952",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf"
+    },
+    {
+     "ref": "GATE CS 2026 Set 2, Q.3",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "(Aptitude part) Each day is cloudy with probability 0.5, independently. Probability of exactly 3 cloudy days in 4 days?",
+     "solution": [
+      "C(4,3)/2⁴ = 4/16 = 1/4."
+     ],
+     "answer": "A: 1/4",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf"
+    },
+    {
+     "ref": "GATE CS 2017 Set 2, Q.48",
+     "type": "NAT",
+     "marks": 2,
+     "idea": "X is Poisson with mean 5. Find E[(X+2)²].",
+     "solution": [
+      "E[X²] = λ + λ² = 5 + 25 = 30.",
+      "30 + 4·5 + 4 = 54."
+     ],
+     "answer": "54",
+     "officialKey": "",
+     "keyVerified": false,
+     "source": "https://gateoverflow.in/118513/gate-cse-2017-set-2-question-48"
+    }
+   ]
+  },
+  {
+   "id": "prob-continuous",
+   "title": "Uniform, normal and exponential distributions",
+   "syllabus": [
+    "Uniform, normal, exponential, Poisson and binomial distributions"
+   ],
+   "priority": "high",
+   "priorityWhy": "Counted in the official papers of 2022-2026 (8 papers): a normal density question in 2026 Set 2, a general density in 2025 Set 1 and a uniform cut point in 2025 Set 2; exponential was asked in 2021 Set 1.",
+   "mustKnow": [
+    "Uniform(a,b): every point is equally likely; P = length asked / total length.",
+    "Normal(μ,σ²): bell curve, symmetric about μ; mean = median = mode = μ.",
+    "Standard normal: Z = (X−μ)/σ. P(Z < −z) = 1 − P(Z < z).",
+    "Normal areas: about 68.3% within μ±σ, 95.4% within ±2σ, 99.7% within ±3σ.",
+    "The sum of independent normals is normal: means add, VARIANCES add.",
+    "Exponential(λ): waiting time with rate λ. It has no memory: P(X > s+t | X > s) = P(X > t).",
+    "Exponential: mean = standard deviation = 1/λ. Median = ln 2/λ, smaller than the mean.",
+    "Events arriving as a Poisson process with rate λ → gaps between events are exponential with the same λ.",
+    "The minimum of independent exponentials is exponential with the rates added."
+   ],
+   "formulas": [
+    {
+     "name": "Uniform(a,b)",
+     "formula": "f = 1/(b−a) ;  mean (a+b)/2 ;  variance (b−a)²/12",
+     "when": "a < x < b"
+    },
+    {
+     "name": "Normal",
+     "formula": "f(x) = (1/(σ√(2π)))·e^(−(x−μ)²/(2σ²))",
+     "when": "all real x, σ > 0"
+    },
+    {
+     "name": "Exponential",
+     "formula": "f = λe^(−λx) ;  P(X > x) = e^(−λx) ;  mean 1/λ ;  variance 1/λ²",
+     "when": "x ≥ 0"
+    },
+    {
+     "name": "Exponential beats its mean",
+     "formula": "P(X > mean) = e^(−1) ≈ 0.368",
+     "when": "for every λ"
+    },
+    {
+     "name": "Which comes first",
+     "formula": "P(X < Y) = λ₁/(λ₁+λ₂)",
+     "when": "independent exponentials with rates λ₁, λ₂"
+    },
+    {
+     "name": "Max and min of n uniforms on (0,1)",
+     "formula": "E[max] = n/(n+1) ;  E[min] = 1/(n+1)",
+     "when": "independent"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Read a normal density",
+     "steps": [
+      "Look at the exponent −(x−μ)²/(2σ²). The number under the square gives 2σ².",
+      "Example: exp(−x²/18) → 2σ² = 18 → σ = 3, μ = 0. The front must be 1/(3√(2π))."
+     ],
+     "validWhen": "density of the form const·e^(−quadratic)",
+     "failsWhen": "the exponent is linear in x: then think exponential"
+    },
+    {
+     "title": "Uniform in two variables",
+     "steps": [
+      "Draw the square. Probability = shaded area / total area."
+     ],
+     "validWhen": "X, Y independent and uniform",
+     "failsWhen": "not independent, or not uniform"
+    }
+   ],
+   "traps": [
+    "Taking λ as the mean of an exponential -> the mean is 1/λ. Read whether \"parameter\" means rate or mean.",
+    "Adding standard deviations -> add variances.",
+    "Putting P(X = a) > 0 for a continuous variable -> it is 0."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2026 Set 2, Q.14",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "The density is (1/(3√(2π)))·exp(−x²/18) on all real x. Which type: exponential, normal, Poisson, uniform?",
+     "solution": [
+      "Match with the normal density: μ = 0, 2σ² = 18, σ = 3.",
+      "The front factor 1/(3√(2π)) agrees."
+     ],
+     "answer": "B: normal",
+     "officialKey": "B",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf"
+    },
+    {
+     "ref": "GATE CS 2025 Set 1, Q.58",
+     "type": "NAT",
+     "marks": 2,
+     "idea": "Density P(x) = Cx² on [1,4], and 0 outside. Find P(2 ≤ x ≤ 3).",
+     "solution": [
+      "Ratio trick: ∫₂³ x² / ∫₁⁴ x² = (27−8)/(64−1) = 19/63.",
+      "= 0.3016."
+     ],
+     "answer": "0.302",
+     "officialKey": "0.300 to 0.302",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf"
+    },
+    {
+     "ref": "GATE CS 2021 Set 1, Q.18 (CS part)",
+     "type": "NAT",
+     "marks": 1,
+     "idea": "A lifetime is exponential with parameter (rate) 2. Probability that it exceeds its expected value?",
+     "solution": [
+      "Mean = 1/2.",
+      "P(X > 1/2) = e^(−2·½) = e^(−1) = 0.37."
+     ],
+     "answer": "0.37",
+     "officialKey": "0.35 to 0.39",
+     "keyVerified": true,
+     "source": "https://testbook.com/question-answer/the-lifetime-of-a-component-of-a-certain-type-is-a--60349bdf4954c1c8ef625388"
+    }
+   ]
+  },
+  {
+   "id": "prob-stats",
+   "title": "Mean, median, mode and standard deviation",
+   "syllabus": [
+    "Mean, median, mode and standard deviation"
+   ],
+   "priority": "medium",
+   "priorityWhy": "Counted in the official papers of 2022-2026 (8 papers): not asked in the CS part directly, but median (2024 Set 1) and corrected average (2025 Set 1) were asked in the aptitude part.",
+   "mustKnow": [
+    "Mean = sum/count. Median = middle value after sorting. Mode = most frequent value (there can be more than one).",
+    "Even count: the median is the average of the two middle values.",
+    "One extreme value moves the mean a lot, the median very little.",
+    "Adding c to every value: mean, median and mode increase by c; standard deviation stays the same.",
+    "Multiplying every value by k: mean, median and mode are multiplied by k; standard deviation by |k|; variance by k².",
+    "Standard deviation is 0 ⇔ all the values are equal.",
+    "The median of a continuous distribution is the m with F(m) = 1/2. The mode is where the density is highest.",
+    "Right-skewed data usually has mean > median > mode."
+   ],
+   "formulas": [
+    {
+     "name": "Population variance",
+     "formula": "σ² = Σ(x−μ)²/N = (Σx²)/N − μ²",
+     "when": "all N values are known"
+    },
+    {
+     "name": "Sample variance",
+     "formula": "s² = Σ(x−x̄)²/(n−1)",
+     "when": "the question says \"sample\" or \"unbiased\""
+    },
+    {
+     "name": "Coefficient of variation",
+     "formula": "σ/μ",
+     "when": "μ ≠ 0"
+    },
+    {
+     "name": "Joined groups",
+     "formula": "mean = (n₁m₁ + n₂m₂)/(n₁+n₂)",
+     "when": "two groups of size n₁, n₂"
+    },
+    {
+     "name": "First n natural numbers",
+     "formula": "mean (n+1)/2, variance (n²−1)/12",
+     "when": "1..n"
+    },
+    {
+     "name": "Empirical relation",
+     "formula": "mode ≈ 3·median − 2·mean",
+     "when": "only an approximation, for mildly skewed data"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Assumed mean",
+     "steps": [
+      "Pick a round number a. Average the differences (x − a). Add a back.",
+      "Variance can also be computed from x − a directly."
+     ],
+     "validWhen": "always",
+     "failsWhen": "never"
+    },
+    {
+     "title": "Corrected average",
+     "steps": [
+      "Change in total = change in average × count.",
+      "So count = change in total / change in average."
+     ],
+     "validWhen": "one or more entries are corrected and the count stays the same",
+     "failsWhen": "the count changes; then use totals"
+    }
+   ],
+   "traps": [
+    "Finding the median without sorting.",
+    "Averaging two group means without weights -> only right when the groups are equal in size.",
+    "Dividing by n−1 when the full population is given."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2024 Set 1, Q.3",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "(Aptitude part) Find the median of 9, 18, 11, 14, 15, 17, 10, 69, 11, 13.",
+     "solution": [
+      "Sorted: 9, 10, 11, 11, 13, 14, 15, 17, 18, 69.",
+      "10 values: average of 5th and 6th = (13+14)/2 = 13.5."
+     ],
+     "answer": "A: 13.5",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf"
+    },
+    {
+     "ref": "GATE CS 2025 Set 1, Q.3",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "(Aptitude part) The class average was 30.8. One mark was entered as 24 instead of 42. After the correction it is 31.4. How many students?",
+     "solution": [
+      "Total rises by 18. Average rises by 0.6.",
+      "18/0.6 = 30."
+     ],
+     "answer": "C: 30",
+     "officialKey": "C",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf"
+    }
+   ]
+  }
+ ],
+ "unverified": [
+  "No mean value theorem question was found in the official papers of 2022-2026, so that topic has no past question. GATE CS 2014 Set 1 Q.47 was removed: two of its options can be proved and the official key was not opened.",
+  "GATE CS 2017 Set 2 Q.48: read on GATE Overflow, answer computed, official 2017 key not opened.",
+  "The 2021 question papers were not opened from an official site; the two 2021 questions used were read on GATE Overflow and Testbook and matched to the official 2021 key.",
+  "GATE CS 2022 aptitude Q.2 (area under a step function) could not be read reliably from the PDF text, so it was left out."
+ ]
+}

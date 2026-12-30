@@ -1,0 +1,1088 @@
+{
+ "id": "toc",
+ "name": "Theory of Computation",
+ "sources": [
+  {
+   "title": "GATE CS 2021 paper with keys (both sets)",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2021/cs_2021.pdf"
+  },
+  {
+   "title": "GATE CS 2022 paper with key",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf"
+  },
+  {
+   "title": "GATE CS 2023 paper",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf"
+  },
+  {
+   "title": "GATE CS 2024 Set 1 paper",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf"
+  },
+  {
+   "title": "GATE CS 2024 Set 2 paper",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf"
+  },
+  {
+   "title": "GATE CS 2025 Set 1 paper",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf"
+  },
+  {
+   "title": "GATE CS 2025 Set 2 paper",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2025/CS22025.pdf"
+  },
+  {
+   "title": "GATE CS 2026 Set 1 paper",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf"
+  },
+  {
+   "title": "GATE CS 2026 Set 2 paper",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf"
+  },
+  {
+   "title": "GATE CS 2021 final key",
+   "url": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf"
+  },
+  {
+   "title": "GATE CS 2023 final key",
+   "url": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2023/CS_ANS_GATE2023.pdf"
+  },
+  {
+   "title": "GATE CS 2025 Set 1 key",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS1_Keys.pdf"
+  },
+  {
+   "title": "GATE CS 2025 Set 2 key",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS2_Keys.pdf"
+  },
+  {
+   "title": "GATE CS 2026 Set 1 key",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS1_Keys.pdf"
+  },
+  {
+   "title": "GATE CS 2026 Set 2 key",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS2_Keys.pdf"
+  },
+  {
+   "title": "GATE CS 2024 Set 1 final key",
+   "url": "https://gate2024.iisc.ac.in/wp-content/uploads/2024/CS1FinalAnswerKey.pdf"
+  },
+  {
+   "title": "GATE CS 2024 Set 2 final key",
+   "url": "https://gate2024.iisc.ac.in/wp-content/uploads/2024/CS2FinalAnswerKey.pdf"
+  },
+  {
+   "title": "Mandrioli and Pradella, survey with closure and decidability of language families",
+   "url": "https://arxiv.org/pdf/1705.00984"
+  },
+  {
+   "title": "UIUC CS373 lecture 26: closure of recursive and RE languages",
+   "url": "https://courses.grainger.illinois.edu/cs373/sp2013/Lectures/lec26.pdf"
+  },
+  {
+   "title": "Queen's University CISC 462 notes: decidability",
+   "url": "https://research.cs.queensu.ca/home/cisc462/moni/m3.pdf"
+  },
+  {
+   "title": "MIT 18.404 lecture 7: decidability",
+   "url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/78c0346bd81b6abcb2b1dde899adfc88_MIT18_404f20_lec7.pdf"
+  },
+  {
+   "title": "Wikipedia: Context-free language",
+   "url": "https://en.wikipedia.org/wiki/Context-free_language"
+  },
+  {
+   "title": "Wikipedia: Deterministic context-free language",
+   "url": "https://en.wikipedia.org/wiki/Deterministic_context-free_language"
+  },
+  {
+   "title": "Wikipedia: Deterministic pushdown automaton",
+   "url": "https://en.wikipedia.org/wiki/Deterministic_pushdown_automaton"
+  },
+  {
+   "title": "Wikipedia: Recursively enumerable language",
+   "url": "https://en.wikipedia.org/wiki/Recursively_enumerable_language"
+  },
+  {
+   "title": "Wikipedia: Recursive language",
+   "url": "https://en.wikipedia.org/wiki/Recursive_language"
+  },
+  {
+   "title": "Wikipedia: Rice's theorem",
+   "url": "https://en.wikipedia.org/wiki/Rice%27s_theorem"
+  },
+  {
+   "title": "Wikipedia: Rice–Shapiro theorem",
+   "url": "https://en.wikipedia.org/wiki/Rice%E2%80%93Shapiro_theorem"
+  },
+  {
+   "title": "Wikipedia: Pumping lemma for regular languages",
+   "url": "https://en.wikipedia.org/wiki/Pumping_lemma_for_regular_languages"
+  },
+  {
+   "title": "Wikipedia: Pumping lemma for context-free languages",
+   "url": "https://en.wikipedia.org/wiki/Pumping_lemma_for_context-free_languages"
+  },
+  {
+   "title": "Wikipedia: Myhill–Nerode theorem",
+   "url": "https://en.wikipedia.org/wiki/Myhill%E2%80%93Nerode_theorem"
+  },
+  {
+   "title": "Wikipedia: Chomsky normal form",
+   "url": "https://en.wikipedia.org/wiki/Chomsky_normal_form"
+  },
+  {
+   "title": "Wikipedia: Undecidable problem",
+   "url": "https://en.wikipedia.org/wiki/Undecidable_problem"
+  },
+  {
+   "title": "Löding: Decision problems for deterministic pushdown automata (regularity decidable, inclusion undecidable)",
+   "url": "https://arxiv.org/pdf/1405.5596"
+  },
+  {
+   "title": "Eremondi, Ibarra, McQuillan: deletion operations (DCFL closed under right but not left quotient with regular languages)",
+   "url": "https://arxiv.org/pdf/1607.00931"
+  }
+ ],
+ "topics": [
+  {
+   "id": "toc-regex-fa",
+   "title": "Regular expressions, DFA and NFA",
+   "syllabus": [
+    "Regular expressions and finite automata."
+   ],
+   "priority": "high",
+   "priorityWhy": "Finite automata or regular expressions appeared in all 10 CS papers from 2021 to 2026.",
+   "mustKnow": [
+    "A DFA has exactly one move for every (state, symbol) pair. An NFA can have zero, one or many moves. An ε-NFA can also move without reading input.",
+    "DFA, NFA, ε-NFA, regular expressions and regular (left-linear or right-linear) grammars all describe exactly the regular languages.",
+    "A DFA accepts w if its single run ends in a final state. An NFA accepts w if at least one run ends in a final state.",
+    "ε is accepted by a DFA if and only if the start state is final. In an ε-NFA, check whether the ε-closure of the start state contains a final state.",
+    "Subset construction turns an n-state NFA into a DFA with at most 2ⁿ states, counting the empty set (dead state). Most of these subsets are often unreachable.",
+    "Regex precedence: star first, then concatenation, then union (+).",
+    "∅ is the empty language. ε is the string of length 0. ∅* = {ε}. ε* = {ε}. ∅·R = ∅. ε·R = R.",
+    "Swapping final and non-final states gives the complement only for a complete DFA. It does not work for an NFA in general.",
+    "Reversing all arrows of a DFA and swapping the roles of start and final gives an NFA (possibly many start states) for the reversed language.",
+    "A grammar with only right-linear rules (or only left-linear rules) is regular. If both kinds are mixed, the language may be non-regular. Example: S→aA, A→Sb, S→ε gives aⁿbⁿ.",
+    "Every finite language is regular.",
+    "If an n-state DFA accepts any string, it accepts one of length less than n. Its language is infinite if and only if it accepts a string w with n ≤ |w| < 2n."
+   ],
+   "formulas": [
+    {
+     "name": "Arden's rule",
+     "formula": "R = Q + RP has the solution R = QP*",
+     "when": "The solution is unique when P does not contain ε"
+    },
+    {
+     "name": "Star of a union",
+     "formula": "(a+b)* = (a*b*)* = (a* + b*)* = (a*b)*a* = a*(ba*)*",
+     "when": "Always; a and b may be any regular expressions"
+    },
+    {
+     "name": "Shift rule",
+     "formula": "(PQ)*P = P(QP)*",
+     "when": "Always"
+    },
+    {
+     "name": "Star facts",
+     "formula": "R*R* = R*;  (R*)* = R*;  ε + RR* = R*",
+     "when": "Always"
+    },
+    {
+     "name": "Subset construction bound",
+     "formula": "DFA states ≤ 2ⁿ",
+     "when": "n = number of NFA states; the empty subset is included"
+    },
+    {
+     "name": "Number of strings",
+     "formula": "k^L strings of length exactly L;  (k^(L+1) − 1)/(k − 1) strings of length at most L",
+     "when": "k = alphabet size; the second needs k > 1"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Match a regex to an automaton by testing short strings",
+     "steps": [
+      "List the shortest accepted strings of the automaton: ε, then length 1, 2, 3.",
+      "Cross out every option that rejects one of them.",
+      "List short rejected strings and cross out every option that accepts one of them.",
+      "Stop when one option is left."
+     ],
+     "validWhen": "MCQ where exactly one option is correct. Finding one mismatched string is a full proof that an option is wrong.",
+     "failsWhen": "Several options survive your tests, or the question is MSQ. Then you must prove equality by state elimination."
+    },
+    {
+     "title": "State elimination by loops at one state",
+     "steps": [
+      "Pick the start state X.",
+      "Write every path that leaves X and returns to X for the first time. Join them with +. Call this Loop.",
+      "Write every path from X to a final state that never returns to X. Call this Exit.",
+      "Answer = (Loop)*(Exit). Add ε to Exit if X is final."
+     ],
+     "validWhen": "Always correct for any finite automaton, if Loop and Exit include every such path.",
+     "failsWhen": "You miss an inner loop on a path, for example a self loop on a middle state."
+    },
+    {
+     "title": "Simulate an NFA with a set",
+     "steps": [
+      "Start with the ε-closure of the start state.",
+      "For each symbol, replace the set by all states reachable on that symbol, then take the ε-closure.",
+      "Accept if the final set contains a final state."
+     ],
+     "validWhen": "Always.",
+     "failsWhen": "Only wrong if you forget an ε-closure step."
+    }
+   ],
+   "traps": [
+    "Flipping final states of an NFA gives the complement -> convert to a complete DFA first.",
+    "∅* is empty -> ∅* = {ε}.",
+    "An equivalent DFA always needs more states than the NFA -> 2ⁿ is only an upper limit. The DFA can be the same size or smaller.",
+    "(a+b)* and a*+b* are the same -> a*+b* has no string that mixes a and b.",
+    "Every regex must have one unique DFA -> only the minimal complete DFA is unique, up to renaming of states."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2022, Q.12",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "NFA with non-final start S. S goes to P on a and to Q on b. P is final, loops on b, and also goes to S on b. Q is final, loops on a, and also goes to S on a. Which regex is correct? A: ab*bab*+ba*aba*. B: (ab*b)*ab*+(ba*a)*ba*. C: (ab*b+ba*a)*(a*+b*). D: (ba*a+ab*b)*(ab*+ba*).",
+     "solution": [
+      "First-return loops at S: a b* b through P, and b a* a through Q. So Loop = ab*b + ba*a.",
+      "Exits from S: ab* (end in P) and ba* (end in Q). So Exit = ab* + ba*.",
+      "Regex = (ab*b + ba*a)*(ab* + ba*).",
+      "C is wrong because it accepts ε, but S is not final. B cannot mix the two loops."
+     ],
+     "answer": "D",
+     "officialKey": "D",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf"
+    },
+    {
+     "ref": "GATE CS 2023, Q.14",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "DFA: start s goes to p on 1 and to a dead state on 0. p is final, loops on 0, and goes to q on 1. q goes back to p on 1 and to the dead state on 0. Which regex is correct? A: 1(0*11)*. B: 0(0+1)*. C: 1(0+11)*. D: 1(110*)*.",
+     "solution": [
+      "The string must start with 1 to reach p.",
+      "Loops at p: 0, or 11 through q.",
+      "p is final, so the regex is 1(0+11)*.",
+      "A and D reject 10, which the DFA accepts. B starts with 0."
+     ],
+     "answer": "C (1(0+11)*)",
+     "officialKey": "C",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf"
+    },
+    {
+     "ref": "GATE CS 2024 Set 2, Q.22",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "A two-state DFA loops on 0 in both states. Symbol 1 moves to the other state. Only the second state is final. Which regex is correct? A: 0*1(0+10*1)*. B: 0*(10*11)*0*. C: 0*1(010*1)*0*. D: 0(1+0*10*1)*0*.",
+     "solution": [
+      "The machine accepts strings with an odd number of 1s.",
+      "Reach the final state for the first time: 0*1.",
+      "Loops at the final state: 0, or 10*1.",
+      "Regex = 0*1(0+10*1)*.",
+      "B accepts ε, which has no 1. C rejects 111. D accepts 0, which has no 1."
+     ],
+     "answer": "A (0*1(0+10*1)*)",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf"
+    },
+    {
+     "ref": "GATE CS 2024 Set 1, Q.61",
+     "type": "NAT",
+     "marks": 2,
+     "idea": "Count binary strings of length at most 5 that are in neither 0*+1* nor 01*+10*.",
+     "solution": [
+      "Total strings of length ≤ 5 = 2⁶ − 1 = 63.",
+      "0*+1* has ε plus 2 strings for each length 1 to 5: 11 strings.",
+      "01*+10* has 2 strings for each length 1 to 5: 10 strings.",
+      "Overlap is the strings 0 and 1: 2 strings.",
+      "Union = 11 + 10 − 2 = 19. Answer = 63 − 19 = 44."
+     ],
+     "answer": "44",
+     "officialKey": "44",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf"
+    }
+   ]
+  },
+  {
+   "id": "toc-dfa-count",
+   "title": "Minimal DFA and counting states",
+   "syllabus": [
+    "Regular expressions and finite automata."
+   ],
+   "priority": "high",
+   "priorityWhy": "Minimal state count or state equivalence was asked in 2021 Set 2, 2023, 2024 Set 1, 2025 Set 2 and 2026 Set 1.",
+   "mustKnow": [
+    "Two states are equivalent if no string takes one to a final state and the other to a non-final state.",
+    "Minimise a DFA: remove unreachable states, split final from non-final, then keep splitting groups whose moves go to different groups. Stop when nothing splits.",
+    "The minimal complete DFA of a regular language is unique up to state names. A minimal NFA need not be unique.",
+    "Myhill-Nerode: a language is regular if and only if its number of equivalence classes is finite. That number equals the number of states of the minimal complete DFA.",
+    "Strings x and y are in different classes if some z makes exactly one of xz and yz belong to L.",
+    "Dead state: count it when the question asks for a DFA. By the standard definition a DFA is complete.",
+    "L and its complement have minimal complete DFAs of the same size.",
+    "For a product of two DFAs with m and n states, mn is only an upper limit. The minimal machine can be smaller."
+   ],
+   "formulas": [
+    {
+     "name": "Contains substring w",
+     "formula": "|w| + 1 states",
+     "when": "Any fixed string w; alphabet contains the symbols of w"
+    },
+    {
+     "name": "Ends with w",
+     "formula": "|w| + 1 states",
+     "when": "Any fixed string w"
+    },
+    {
+     "name": "Starts with w",
+     "formula": "|w| + 2 states",
+     "when": "w not empty, alphabet has at least 2 symbols (one dead state)"
+    },
+    {
+     "name": "Length exactly k / at most k / at least k",
+     "formula": "k + 2 / k + 2 / k + 1 states",
+     "when": "k ≥ 0, no other condition"
+    },
+    {
+     "name": "Length ≡ r (mod k)",
+     "formula": "k states",
+     "when": "0 ≤ r < k"
+    },
+    {
+     "name": "n_a ≡ r (mod m) AND n_b ≡ s (mod n)",
+     "formula": "m·n states",
+     "when": "a and b are different symbols of the alphabet"
+    },
+    {
+     "name": "kth symbol from the LEFT is fixed",
+     "formula": "k + 2 states",
+     "when": "k ≥ 1, alphabet size ≥ 2"
+    },
+    {
+     "name": "nth symbol from the RIGHT is fixed",
+     "formula": "DFA: 2ⁿ states; NFA: n + 1 states",
+     "when": "Alphabet size ≥ 2, n ≥ 1 (only \"a or not a\" matters in each place)"
+    },
+    {
+     "name": "Binary number divisible by k",
+     "formula": "m + p states, where k = m·2ᵖ and m is odd",
+     "when": "Input read from the most significant bit, leading zeros allowed, ε counted as value 0"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Count what you must remember",
+     "steps": [
+      "Ask: what facts about the prefix decide the future?",
+      "List all different facts, including \"already failed\" (dead) and \"already succeeded\".",
+      "For every pair, find one ending that separates them.",
+      "Number of facts = number of minimal states."
+     ],
+     "validWhen": "Always, if every pair is really separated by some ending. This is Myhill-Nerode.",
+     "failsWhen": "You skip the separation check. Then your count may be too big."
+    },
+    {
+     "title": "Products modulo a prime",
+     "steps": [
+      "States are the reachable remainders of the running product.",
+      "Start at 1 (the empty product).",
+      "Remainder 0 becomes a dead state only if a symbol can make it 0.",
+      "Different non-zero remainders are always separated when every remainder can be reached from every other."
+     ],
+     "validWhen": "Prime modulus, a target that is not 0, and symbols that generate all non-zero remainders.",
+     "failsWhen": "The symbols generate only some remainders. Then count only the reachable ones. If the target remainder is not reachable, the language is empty and the minimal DFA has 1 state."
+    },
+    {
+     "title": "Possible DFA sizes from an n-state NFA",
+     "steps": [
+      "The minimal DFA has between 1 and 2ⁿ states.",
+      "Any number above 2ⁿ is impossible."
+     ],
+     "validWhen": "Always as an upper limit.",
+     "failsWhen": "You use it as an exact answer. It is only a limit."
+    }
+   ],
+   "traps": [
+    "Forgetting the dead state in \"starts with\" and \"length exactly k\" -> add 1 for it.",
+    "Divisible by 4 needs 4 states -> with binary input read from the left it needs only 3 (4 = 1·2², so 1 + 2).",
+    "n_a even OR n_b even needs fewer states than AND -> both need the same 4 states. Only the final states change.",
+    "n_a and n_b have the same parity needs 4 states -> it is just \"length is even\", so 2 states."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2023, Q.63",
+     "type": "NAT",
+     "marks": 2,
+     "idea": "Binary strings that do not contain three 1s in a row. How many states does the minimal DFA have?",
+     "solution": [
+      "Complement is \"contains 111\". It needs |w| + 1 = 4 states.",
+      "A language and its complement have the same minimal size.",
+      "Answer 4."
+     ],
+     "answer": "4",
+     "officialKey": "4",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf"
+    },
+    {
+     "ref": "GATE CS 2025 Set 2, Q.60",
+     "type": "NAT",
+     "marks": 2,
+     "idea": "Alphabet {1,2,3,4}. L is the set of strings whose product of symbols is 2 modulo 7. The empty product is 1. Find the minimal DFA size.",
+     "solution": [
+      "The symbols are never 0 modulo 7, so remainder 0 cannot occur.",
+      "3 generates all non-zero remainders modulo 7: 3, 2, 6, 4, 5, 1. So all 6 are reachable.",
+      "For two different remainders r and s, pick a string whose product takes r to 2. It does not take s to 2. So all 6 are different states.",
+      "Answer 6."
+     ],
+     "answer": "6",
+     "officialKey": "6",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2025/CS22025.pdf"
+    },
+    {
+     "ref": "GATE CS 2026 Set 1, Q.26",
+     "type": "MSQ",
+     "marks": 1,
+     "idea": "An NFA has 6 states. Which of these cannot be the size of the minimal DFA of its language? A: 32. B: 65. C: 1. D: 128.",
+     "solution": [
+      "Upper limit is 2⁶ = 64.",
+      "65 and 128 are above 64, so they are impossible.",
+      "32 and 1 are within the limit and can happen."
+     ],
+     "answer": "B;D",
+     "officialKey": "B;D",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf"
+    },
+    {
+     "ref": "GATE CS 2024 Set 1, Q.50",
+     "type": "MSQ",
+     "marks": 2,
+     "idea": "DFA with state 1 as start and final. Moves (on 0, on 1): 1→(2,4), 2→(3,1), 3→(1,2), 4→(1,5), 5→(4,1). Which are FALSE? A: 2 and 4 are distinguishable. B: 3 and 4 are distinguishable. C: 2 and 5 are distinguishable. D: every string with equal 0s and 1s is accepted.",
+     "solution": [
+      "Give each state the value (number of 0s − number of 1s) mod 3: state 1 = 0, state 2 = 1, state 4 = 2, state 3 = 2, state 5 = 1.",
+      "All moves agree with these values. So 3 and 4 are equivalent, and 2 and 5 are equivalent.",
+      "2 and 4 have different values, so A is true. B and C are false.",
+      "Equal counts give value 0, so D is true."
+     ],
+     "answer": "B;C",
+     "officialKey": "B;C",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf"
+    }
+   ]
+  },
+  {
+   "id": "toc-cfg-pda",
+   "title": "Context-free grammars and pushdown automata",
+   "syllabus": [
+    "Context-free grammars and push-down automata."
+   ],
+   "priority": "high",
+   "priorityWhy": "Asked in 8 of the 10 papers from 2021 to 2026.",
+   "mustKnow": [
+    "A pushdown automaton (PDA) is a finite automaton with a stack. A move looks at the state, the next input symbol (or ε) and the top of the stack. It changes the state and replaces the top symbol by a string.",
+    "A CFG rule has one variable on the left side. CFGs and nondeterministic PDAs describe exactly the context-free languages (CFL).",
+    "Each parse tree has exactly one leftmost derivation and exactly one rightmost derivation.",
+    "A grammar is ambiguous if some string has two parse trees. Two different derivations in mixed order do not prove ambiguity. Two leftmost derivations do.",
+    "A language is inherently ambiguous if every grammar for it is ambiguous. Example: {aⁱbʲcᵏ : i = j or j = k}.",
+    "Checking whether a given CFG is ambiguous is undecidable in general.",
+    "Deterministic PDA (DPDA) is weaker than PDA. {wwᴿ} is accepted by a PDA but not by any DPDA. {wcwᴿ} is accepted by a DPDA.",
+    "Every regular language is a DCFL. Every DCFL is a CFL. Both inclusions are strict.",
+    "Every DCFL has an unambiguous grammar. The reverse is false: {wwᴿ} has an unambiguous grammar but is not a DCFL.",
+    "For nondeterministic PDAs, acceptance by final state and by empty stack have the same power.",
+    "For DPDAs, empty stack is weaker. It accepts only prefix-free DCFLs (no string of the language is a proper prefix of another).",
+    "A PDA with two stacks has the power of a Turing machine.",
+    "Chomsky normal form (CNF): A → BC or A → a. S → ε is allowed only for the start symbol, which then is not used on a right side.",
+    "Greibach normal form (GNF): A → aα, with α a string of variables.",
+    "To simplify a grammar: remove ε-rules, then unit rules, then variables that generate nothing, then unreachable symbols.",
+    "CYK checks membership in O(n³) time for a grammar in CNF."
+   ],
+   "formulas": [
+    {
+     "name": "CNF derivation length",
+     "formula": "2n − 1 steps",
+     "when": "String of length n ≥ 1, grammar in CNF"
+    },
+    {
+     "name": "GNF derivation length",
+     "formula": "n steps",
+     "when": "String of length n ≥ 1, grammar in GNF"
+    },
+    {
+     "name": "Number of parse trees of E → E+E | id",
+     "formula": "C(2n, n)/(n + 1): 1, 2, 5, 14, 42 for n = 1 to 5",
+     "when": "n = number of + operators"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Find the language of a grammar",
+     "steps": [
+      "Solve the variables that do not depend on others first. Example: B → b | bB gives b⁺.",
+      "Substitute upward.",
+      "Check with the 3 or 4 shortest strings."
+     ],
+     "validWhen": "Works when variables can be solved bottom-up, or when each recursive rule adds a clear pattern.",
+     "failsWhen": "Mutual recursion with a complex pattern. Then use counting arguments."
+    },
+    {
+     "title": "Check count claims (na versus nb)",
+     "steps": [
+      "For each rule, write what it adds to (na − nb).",
+      "If every rule adds ≥ 0 after counting its variables, the claim na ≥ nb is true for all strings (induction).",
+      "To disprove a claim, find one short string."
+     ],
+     "validWhen": "Always. It is induction on the derivation.",
+     "failsWhen": "You only test a few strings and call the claim true."
+    },
+    {
+     "title": "Spot an ambiguous grammar",
+     "steps": [
+      "Look for A → A…A (such as E → E+E), or rules that can add the same symbol in two orders (S → aS | Sa).",
+      "Find a short string and draw two trees."
+     ],
+     "validWhen": "Finding two trees is a full proof of ambiguity.",
+     "failsWhen": "You find no such string. That does not prove the grammar is unambiguous."
+    }
+   ],
+   "traps": [
+    "Two derivations mean ambiguity -> you need two parse trees or two leftmost derivations.",
+    "A PDA and a DPDA are equal like NFA and DFA -> false. DPDA is strictly weaker.",
+    "A DPDA accepts every CFL -> false. It accepts every regular language and every DCFL, but not wwᴿ for example.",
+    "An unambiguous grammar means the language is a DCFL -> false. Even-length palindromes are a counterexample."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2024 Set 1, Q.59",
+     "type": "NAT",
+     "marks": 2,
+     "idea": "A grammar in Chomsky normal form generates a³⁰b³⁰c³⁰. How many derivation steps are used?",
+     "solution": [
+      "Length n = 90.",
+      "n − 1 steps of type A → BC and n steps of type A → a.",
+      "2·90 − 1 = 179."
+     ],
+     "answer": "179",
+     "officialKey": "179",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf"
+    },
+    {
+     "ref": "GATE CS 2025 Set 1, Q.19",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "Grammar: S → aaB | Abb, A → a | aA, B → b | bB. Find the language. A: {a²bⁿ} ∪ {aⁿb²}. B: {aⁿb²ⁿ} ∪ {a²ⁿbⁿ}. C: {aⁿbⁿ}. D: {a²ⁿb²ⁿ}. In all options n ≥ 1.",
+     "solution": [
+      "A gives a⁺ and B gives b⁺.",
+      "S → aaB gives a²bⁿ with n ≥ 1.",
+      "S → Abb gives aⁿb² with n ≥ 1.",
+      "Take the union: {a²bⁿ : n ≥ 1} ∪ {aⁿb² : n ≥ 1}."
+     ],
+     "answer": "A ({a²bⁿ} ∪ {aⁿb²}, n ≥ 1)",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf"
+    },
+    {
+     "ref": "GATE CS 2023, Q.40",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "PDA accepting by empty stack, start s, bottom symbol ⊥. In s, each a pushes A. On b with A on top, pop and go to p; p keeps popping one A per b. From s and p, with A on top, an ε-move pops A and goes to q. State q pops A and ⊥ with ε-moves. Find the language. Options: A {aᵐbⁿ: 1 ≤ m, n < m}. B {aᵐbⁿ: 0 ≤ n ≤ m}. C all aᵐbⁿ. D a* or b*.",
+     "solution": [
+      "To empty the stack you must reach q, because only q pops ⊥.",
+      "Going to q needs at least one A still on the stack.",
+      "So the number of b is less than the number of a: n < m, and m ≥ 1."
+     ],
+     "answer": "A",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf"
+    },
+    {
+     "ref": "GATE CS 2026 Set 1, Q.52",
+     "type": "MSQ",
+     "marks": 2,
+     "idea": "Grammar: S → abaABAbba, A → aaBBAb | bBabaa, B → aBb | ab. n1 = number of a, n2 = number of b. A: some string has n1 < n2. B: n1 ≥ n2 always. C: some string has n1 > 2·n2. D: n1 ≤ 2·n2 always.",
+     "solution": [
+      "B adds equal a and b.",
+      "A → aaBBAb adds 2 a and 1 b beyond B and A. A → bBabaa adds 3 a and 2 b beyond B.",
+      "S itself adds 3 a and 3 b.",
+      "So every rule has a ≥ b, and B is true, A is false.",
+      "Every rule also has a ≤ 2b, so D is true, C is false."
+     ],
+     "answer": "B;D",
+     "officialKey": "B;D",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf"
+    },
+    {
+     "ref": "GATE CS 2026 Set 2, Q.29",
+     "type": "MSQ",
+     "marks": 1,
+     "idea": "Which grammars are ambiguous? A: S→aSb|ε. B: E→E+E|E*E|id. C: S→aS|Sa|ε. D: S→aS|ε.",
+     "solution": [
+      "B: id+id*id has two trees.",
+      "C: the string a comes from aS or from Sa. Two trees.",
+      "A and D have one choice for each string."
+     ],
+     "answer": "B;C",
+     "officialKey": "B;C",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf"
+    }
+   ]
+  },
+  {
+   "id": "toc-classification",
+   "title": "Classifying languages and the pumping lemma",
+   "syllabus": [
+    "Regular and context-free languages, pumping lemma."
+   ],
+   "priority": "high",
+   "priorityWhy": "Asked in both 2021 sets, 2022 (two questions), 2025 Set 1 (two questions), 2025 Set 2 and 2026 Set 2. Most carry 2 marks.",
+   "mustKnow": [
+    "Order of classes: Finite ⊂ Regular ⊂ DCFL ⊂ CFL ⊂ CSL ⊂ Recursive ⊂ RE. All are strict.",
+    "Chomsky hierarchy: type 3 = regular grammars = finite automata; type 2 = context-free grammars = PDA; type 1 = context-sensitive grammars = linear bounded automata; type 0 = unrestricted grammars = Turing machines (RE).",
+    "Pumping lemma (regular): there is p such that every w in L with |w| ≥ p splits as w = xyz with |xy| ≤ p, |y| ≥ 1, and xyⁱz in L for all i ≥ 0.",
+    "Pumping lemma (CFL): there is p such that every w in L with |w| ≥ p splits as w = uvxyz with |vxy| ≤ p, |vy| ≥ 1, and uvⁱxyⁱz in L for all i ≥ 0.",
+    "Both lemmas are necessary, not sufficient. You can use them only to prove a language is NOT regular or NOT context-free.",
+    "Example that passes the regular pumping lemma but is not regular: {aⁱbʲcᵏ : i = 0 or j = k}.",
+    "To prove a language is regular: give a DFA, NFA, regex or a finite number of Myhill-Nerode classes.",
+    "Over a one-letter alphabet, every CFL is regular. So {aⁿ : n is prime}, {aᵏ : k is a perfect square} and {aᵏ : k is a power of 2} are not CFL.",
+    "DCFL examples: aⁿbⁿ; aⁿb²ⁿ; na = nb; wcwᴿ; aⁿbᵐcᵐdⁿ; aⁿbⁿcᵐ; aᵐbⁿc^(m+n).",
+    "CFL but not DCFL: wwᴿ; {aⁱbʲcᵏ : i = j or j = k}; {aⁿbⁿ} ∪ {aⁿb²ⁿ}.",
+    "Not CFL but recursive: ww; wcw; aⁿbⁿcⁿ; aⁿbᵐcⁿdᵐ; na = nb = nc; aᵐbᵐc^(m+n).",
+    "The complements of {ww} and of {aⁿbⁿcⁿ} are CFLs.",
+    "Regular ones that look hard: number of \"ab\" equals number of \"ba\" over {a,b}; {wxwᴿ : w, x non-empty} (only first symbol = last symbol matters, length ≥ 3); any language with a fixed upper limit on counts."
+   ],
+   "formulas": [
+    {
+     "name": "Unary language aⁿ",
+     "formula": "Regular if and only if the set of lengths is eventually periodic",
+     "when": "One-letter alphabet"
+    },
+    {
+     "name": "Intersection test",
+     "formula": "If R is regular and L ∩ R is not a CFL, then L is not a CFL",
+     "when": "Always, because CFLs are closed under intersection with regular sets"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "One-stack test for block languages",
+     "steps": [
+      "Write each equality as a link between blocks.",
+      "Nested links (1–4 and 2–3) or side-by-side links (1–2 and 3–4): CFL.",
+      "Crossing links (1–3 and 2–4): not CFL.",
+      "One single linear equation such as i + k = j + l: CFL. One signed counter is enough.",
+      "The same number needed twice (three equal blocks, a = b = c): not CFL. Simplify first: i+j = k+l with j = k only says i = l and j = k, which is nested, so CFL."
+     ],
+     "validWhen": "Languages of the form aⁱbʲcᵏdˡ with linear equalities where each letter block is distinct.",
+     "failsWhen": "Letters repeat across blocks, or unions and \"or\" conditions are present. Then study each part alone."
+    },
+    {
+     "title": "Shrink the repeated part",
+     "steps": [
+      "In a pattern like w x wᴿ with w and x non-empty and x free, take w as one symbol. The rest of w and of wᴿ lies next to x, so x absorbs it.",
+      "In aⁿ w aⁿ with n ≥ 1 and w free, take n = 1. The other a symbols are part of w.",
+      "The new, smaller condition must describe the same language. Then it is regular."
+     ],
+     "validWhen": "The pattern is w x wᴿ with w any non-empty string and x any (non-empty) string over the full alphabet, or aⁿ x aⁿ with n ≥ 1.",
+     "failsWhen": "The pattern is w x w with w and x non-empty over {a,b}. Here the rest of w does not touch x on both sides, so nothing is absorbed. Example: abaab is w x w with w = ab, but its first and last symbols differ. That language is not regular. The shortcut also fails when x or w is limited, for example w = aⁿb."
+    },
+    {
+     "title": "Bounded or unbounded?",
+     "steps": [
+      "Ask: does the machine need to remember an unlimited number?",
+      "No → regular. One number with last-in first-out use → CFL.",
+      "Pushing and popping points are clear from the input → DCFL."
+     ],
+     "validWhen": "Good first guess for typical GATE languages.",
+     "failsWhen": "It is a guess, not a proof. Confirm with a DFA, PDA or pumping lemma."
+    }
+   ],
+   "traps": [
+    "L satisfies the pumping lemma, so it is regular -> false. The lemma is one-way.",
+    "A subset of a regular language is regular -> false. aⁿbⁿ is a subset of a*b*.",
+    "aⁿbᵐcⁿdᵐ is a CFL because there are only two matches -> the matches cross, so it is not a CFL.",
+    "The union of non-regular languages is non-regular -> false. aⁿbⁿ together with its complement gives Σ*."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2022, Q.47",
+     "type": "MSQ",
+     "marks": 2,
+     "idea": "Over {a,b}: L1 = {aⁿwaⁿ}, w any string. L2 = {wxwᴿ : w and x non-empty}. A: both are regular. B: both are context-free. C: L1 regular and L2 context-free. D: both context-free but not regular.",
+     "solution": [
+      "L1: w can absorb the extra a symbols. If n ≥ 1, L1 = a(a+b)*a. If n = 0 is allowed, L1 = (a+b)*. Regular in both cases.",
+      "L2: take |w| = 1. The language is all strings of length ≥ 3 whose first and last symbols are equal. Regular.",
+      "Regular languages are also context-free, so A, B and C are true. D is false."
+     ],
+     "answer": "A;B;C",
+     "officialKey": "A;B;C",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf"
+    },
+    {
+     "ref": "GATE CS 2025 Set 1, Q.44",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "L1 = {αβα : α and β are non-empty over {a,b}}. L2 is the same but α is from a⁺. Options: A both regular; B only L1 regular; C only L2 regular; D neither regular.",
+     "solution": [
+      "L2: take α = a. Then L2 = a(a+b)⁺a. Regular.",
+      "L1: α can start with a different pattern that has no short border, such as aⁿb. Then the whole aⁿb must be compared, so no DFA can do it.",
+      "So L1 is not regular and L2 is regular."
+     ],
+     "answer": "C",
+     "officialKey": "C",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf"
+    },
+    {
+     "ref": "GATE CS 2025 Set 1, Q.45",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "L1 = {aᵐbᵐc^(m+n)}, L2 = {aᵐbⁿc^(m+n)}, m, n ≥ 1. Options: A both are CFLs; B only L1; C only L2; D neither.",
+     "solution": [
+      "L2: push for each a and each b, pop for each c. A CFL.",
+      "L1: needs a = b and also c greater than that count. After matching a with b, the stack no longer remembers m. Pumping aᵖbᵖc^(p+1) breaks it.",
+      "So L1 is not a CFL."
+     ],
+     "answer": "C",
+     "officialKey": "C",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf"
+    },
+    {
+     "ref": "GATE CS 2026 Set 2, Q.48",
+     "type": "MSQ",
+     "marks": 2,
+     "idea": "L = strings aⁱbʲcᵏdˡ with a condition. For which conditions is L context-free? A: i+k = j+l. B: i = k and j = l. C: i = l and j = k. D: i+j = k+l.",
+     "solution": [
+      "A: one equation. Use the stack as a signed counter. CFL.",
+      "B: links a–c and b–d cross. Not CFL.",
+      "C: links a–d and b–c are nested. CFL.",
+      "D: push a and b, pop c and d. CFL."
+     ],
+     "answer": "A;C;D",
+     "officialKey": "A;C;D",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf"
+    },
+    {
+     "ref": "GATE CS 2021 Set 2, Q.41 (CS section)",
+     "type": "MSQ",
+     "marks": 2,
+     "idea": "Over {0,1}, w and x are any strings. Which languages are context-free? A: w x wᴿ xᴿ. B: w wᴿ x xᴿ. C: w x wᴿ. D: w x xᴿ wᴿ.",
+     "solution": [
+      "B: two palindromes side by side. CFL.",
+      "C: take w = ε, so it is Σ*. Regular, so CFL.",
+      "D: this is u uᴿ with u = wx. CFL.",
+      "A: the links cross. Not CFL."
+     ],
+     "answer": "B;C;D",
+     "officialKey": "B;C;D",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2021/cs_2021.pdf"
+    }
+   ]
+  },
+  {
+   "id": "toc-closure",
+   "title": "Closure properties",
+   "syllabus": [
+    "Regular and context-free languages, pumping lemma.",
+    "Turing machines and undecidability."
+   ],
+   "priority": "high",
+   "priorityWhy": "Asked in 2022, 2023, 2024 Set 1, 2025 Set 2 and 2026 Set 1. Quick marks if the table is memorised.",
+   "mustKnow": [
+    "Regular: closed under union, intersection, complement, difference, concatenation, star, reversal, homomorphism, inverse homomorphism.",
+    "DCFL: closed under complement, inverse homomorphism, intersection and union with a regular language, and right quotient by a regular language (not left quotient).",
+    "DCFL: NOT closed under union, intersection, difference, concatenation, star, reversal, homomorphism.",
+    "CFL: closed under union, concatenation, star, reversal, homomorphism, inverse homomorphism, and intersection with a regular language.",
+    "CFL: NOT closed under intersection, complement, difference.",
+    "Recursive: closed under union, intersection, complement, difference, concatenation, star, reversal, inverse homomorphism, and intersection with a regular language.",
+    "Recursive: NOT closed under general homomorphism. Closed when no symbol is mapped to ε.",
+    "RE: closed under union, intersection, concatenation, star, reversal, homomorphism, inverse homomorphism, and intersection with a regular language.",
+    "RE: NOT closed under complement and difference.",
+    "Right quotient L/R by a regular language R: regular, DCFL, CFL and RE are closed, recursive is not. A regular language divided by any language is regular. CFL divided by CFL need not be a CFL.",
+    "CFL minus regular is a CFL. Regular minus CFL may fail to be a CFL.",
+    "RE minus recursive is RE.",
+    "If L and its complement are both RE, then L is recursive.",
+    "The complement of a CFL is always recursive.",
+    "Regular languages are not closed under subset, superset or infinite union."
+   ],
+   "formulas": [
+    {
+     "name": "Difference",
+     "formula": "L1 − L2 = L1 ∩ complement(L2)",
+     "when": "Always. Use it to get the difference row from the other two"
+    },
+    {
+     "name": "De Morgan",
+     "formula": "L1 ∩ L2 = complement(complement(L1) ∪ complement(L2))",
+     "when": "Always. So a class closed under complement is closed under both ∪ and ∩, or under neither"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Remember the \"No\" cells only",
+     "steps": [
+      "Regular: no \"No\".",
+      "DCFL: only three \"Yes\" in this list: complement, inverse homomorphism, ∩ regular.",
+      "CFL: three \"No\": ∩, complement, −.",
+      "Recursive: one \"No\": homomorphism that can erase.",
+      "RE: two \"No\": complement, −."
+     ],
+     "validWhen": "For these operations: ∪, ∩, complement, −, concatenation, star, reversal, homomorphism, inverse homomorphism, ∩ regular.",
+     "failsWhen": "Other operations such as quotient (see the quotient line above) or infinite union. They are not in this list."
+    },
+    {
+     "title": "\"Must be\" versus \"can be\"",
+     "steps": [
+      "For \"must be\", use the closure table.",
+      "For \"not closed\", remember that the result may still be in the class for some inputs.",
+      "Test with easy languages: ∅, Σ*, aⁿbⁿ and its complement."
+     ],
+     "validWhen": "Always.",
+     "failsWhen": "You read \"not closed\" as \"never in the class\"."
+    }
+   ],
+   "traps": [
+    "CFLs are closed under complement because DCFLs are -> false. Only DCFLs are.",
+    "L1 ∩ L2 is regular and L2 is regular, so L1 is regular -> false. Take L2 = ∅ and L1 any language.",
+    "L regular ∪ non-regular is always non-regular -> false. Take the regular one as Σ*.",
+    "If L is not regular its complement may be regular -> false. Regular languages are closed under complement, so both are regular or both are not."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2023, Q.24",
+     "type": "MSQ",
+     "marks": 1,
+     "idea": "Which classes are closed under intersection? A: regular. B: context-free. C: recursive. D: recursively enumerable.",
+     "solution": [
+      "Read the ∩ column: regular yes, CFL no, recursive yes, RE yes.",
+      "CFL counterexample: {aⁿbⁿcᵐ} ∩ {aᵐbⁿcⁿ} = {aⁿbⁿcⁿ}."
+     ],
+     "answer": "A;C;D",
+     "officialKey": "A;C;D",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf"
+    },
+    {
+     "ref": "GATE CS 2024 Set 1, Q.23",
+     "type": "MSQ",
+     "marks": 1,
+     "idea": "L1 and L2 are regular, L3 is not. Which are always true? A: L1 = L2 if and only if L1 ∩ complement(L2) is empty. B: L1 ∪ L3 is not regular. C: complement(L3) is not regular. D: complement(L1) ∪ complement(L2) is regular.",
+     "solution": [
+      "A: the condition only says L1 ⊆ L2. False.",
+      "B: take L1 = Σ*. The union is Σ*. False.",
+      "C: if complement(L3) were regular, L3 would be regular. True.",
+      "D: closure. True."
+     ],
+     "answer": "C;D",
+     "officialKey": "C;D",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf"
+    },
+    {
+     "ref": "GATE CS 2022, Q.48",
+     "type": "MSQ",
+     "marks": 2,
+     "idea": "L1 = {ww}, L2 = {aⁿbⁿcᵐ}, L3 = {aᵐbⁿcⁿ}. Which are FALSE? A: L1 is not a CFL but L2 and L3 are DCFLs. B: neither L1 nor L2 is a CFL. C: L2, L3 and L2 ∩ L3 are all CFLs. D: neither L1 nor its complement is a CFL.",
+     "solution": [
+      "A is true.",
+      "B is false, because L2 is a CFL.",
+      "C is false, because L2 ∩ L3 = {aⁿbⁿcⁿ}.",
+      "D is false, because the complement of {ww} is a CFL."
+     ],
+     "answer": "B;C;D",
+     "officialKey": "B;C;D",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf"
+    },
+    {
+     "ref": "GATE CS 2026 Set 1, Q.51",
+     "type": "MSQ",
+     "marks": 2,
+     "idea": "L2 and L1 ∩ L2 are both regular. What must be true? A: L1 is regular. B: L1 ∪ L2 is regular. C: L2 is context-free. D: L1 is context-free.",
+     "solution": [
+      "Every regular language is context-free, so L2 is context-free.",
+      "Nothing follows about L1. Take L2 = ∅ and L1 anything, even non-RE."
+     ],
+     "answer": "C",
+     "officialKey": "C",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf"
+    }
+   ]
+  },
+  {
+   "id": "toc-tm",
+   "title": "Turing machines, decidability and undecidability",
+   "syllabus": [
+    "Turing machines and undecidability."
+   ],
+   "priority": "medium",
+   "priorityWhy": "Asked in 4 of the 6 years 2021-2026: 2021, 2022 (two questions), 2025 and 2026. The table gives quick marks.",
+   "mustKnow": [
+    "A Turing machine (TM) has a finite control and an unlimited read-write tape. In one move it reads a cell, writes a symbol, moves the head left or right and changes state. It halts when it accepts or rejects.",
+    "A language is recursive (decidable) if some TM halts on every input and gives the right answer.",
+    "A language is recursively enumerable (RE, semi-decidable) if some TM accepts every string in it. On other strings the TM may loop.",
+    "Multi-tape, multi-track, two-way infinite tape and nondeterministic TMs all have the same power as a one-tape TM. Only the speed changes.",
+    "\"M decides L\" means M halts on every input, accepts all strings in L and rejects all others.",
+    "The set of all TMs is countable. The set of all languages over a non-empty alphabet is uncountable. So some languages are not RE.",
+    "REGULAR languages (DFA given): membership, emptiness, finiteness, L = Σ*, equality, subset, disjointness are all decidable.",
+    "DCFL (DPDA given): membership, emptiness, finiteness, L = Σ*, equality and \"is it regular?\" are decidable. Subset and disjointness are undecidable.",
+    "CFL (CFG given): membership, emptiness, finiteness are decidable. L = Σ*, equality, subset, disjointness, \"is it regular?\" and ambiguity are undecidable.",
+    "CFL compared with a regular language R: L ∩ R = ∅ and L ⊆ R are decidable. R ⊆ L and L = R are undecidable.",
+    "RECURSIVE (a TM that always halts is given): membership is decidable. Emptiness, finiteness, L = Σ*, equality, subset, disjointness are undecidable.",
+    "RE (any TM given): all of these are undecidable, even membership.",
+    "Halting problem and TM membership: RE but not recursive. Their complements are not RE.",
+    "\"L(M) is empty\": not RE, but its complement is RE. \"L(M1) = L(M2)\", \"L(M) = Σ*\" and \"L(M) is finite\": neither they nor their complements are RE.",
+    "Rice's theorem: every non-trivial property of the LANGUAGE of a TM is undecidable. Non-trivial means some RE languages have it and some do not.",
+    "Rice's theorem does not cover questions about the machine itself: number of states, number of steps, tape cells used.",
+    "If A reduces to B (A ≤ₘ B): B decidable gives A decidable. A undecidable gives B undecidable. The same holds with RE in place of decidable."
+   ],
+   "formulas": [
+    {
+     "name": "Post's theorem",
+     "formula": "L is recursive ⇔ L is RE and complement(L) is RE",
+     "when": "Always"
+    },
+    {
+     "name": "Reduction direction",
+     "formula": "A ≤ₘ B and A hard ⇒ B hard;  A ≤ₘ B and B easy ⇒ A easy",
+     "when": "\"hard\" = undecidable or not RE; \"easy\" = decidable or RE"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Step-limit questions are decidable",
+     "steps": [
+      "See a fixed number of steps k in the question (\"more than 2021 steps\").",
+      "In k steps a TM reads at most the first k cells of the input.",
+      "So test only the inputs of length ≤ k, for k steps each. That is a finite job."
+     ],
+     "validWhen": "The step limit is a fixed number (or is given as input), and the question is about steps for some input or all inputs.",
+     "failsWhen": "No step limit is given, or the question asks about the language. Then use Rice."
+    },
+    {
+     "title": "Prove RE by searching",
+     "steps": [
+      "Can a \"yes\" be confirmed after a finite search? Run M on all inputs in parallel (dovetailing).",
+      "Yes → RE. Example: \"L(M) is not empty\", \"L(M) has at least 10 strings\".",
+      "Can a \"no\" be confirmed the same way? Yes → the complement is RE.",
+      "Both → decidable."
+     ],
+     "validWhen": "Finding a finite search is a full proof of RE.",
+     "failsWhen": "You find no search. That alone does not prove \"not RE\". Use a reduction."
+    },
+    {
+     "title": "Rice in 3 checks",
+     "steps": [
+      "Is the input a general TM?",
+      "Is the property only about L(M)?",
+      "Does one RE language have it and another not have it?",
+      "Three yes → undecidable."
+     ],
+     "validWhen": "All three answers are yes.",
+     "failsWhen": "The property is about steps, states or tape. Or the input is a DFA, CFG or a TM promised to halt."
+    }
+   ],
+   "traps": [
+    "Equality of CFGs is decidable because emptiness is -> false. Equality is undecidable for CFGs, but decidable for DPDAs.",
+    "If L is RE then its complement is not RE -> only true when L is not recursive.",
+    "A nondeterministic TM accepts more languages than a deterministic TM -> same languages.",
+    "A ≤ₘ B with B undecidable proves A undecidable -> wrong direction.",
+    "Every subset of an RE language is RE -> false. Σ* is RE and every language is its subset."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2021 Set 1, Q.39 (CS section)",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "L1 = codes of TMs that take more than 2021 steps on all inputs. L2 = codes of TMs that take more than 2021 steps on some input. For each language, say if it is decidable.",
+     "solution": [
+      "In 2021 steps a TM can see only the first 2021 input cells.",
+      "So testing all inputs of length ≤ 2021 is enough for both languages.",
+      "The test is finite, so both are decidable."
+     ],
+     "answer": "A (both are decidable)",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2021/cs_2021.pdf"
+    },
+    {
+     "ref": "GATE CS 2022, Q.46",
+     "type": "MSQ",
+     "marks": 2,
+     "idea": "Which are undecidable? A: L(M1) = L(M2) for two TMs. B: L(M) is regular. C: M accepts every string. D: M takes more than 1073 steps on every string.",
+     "solution": [
+      "A: equality of TMs is undecidable.",
+      "B and C: non-trivial language properties. Undecidable by Rice.",
+      "D: fixed step limit. Decidable."
+     ],
+     "answer": "A;B;C",
+     "officialKey": "A;B;C",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf"
+    },
+    {
+     "ref": "GATE CS 2022, Q.23",
+     "type": "MSQ",
+     "marks": 1,
+     "idea": "Which are true? A: every subset of an RE language is recursive. B: if L and its complement are both RE, L is recursive. C: the complement of a CFL is recursive. D: if L1 and L2 are regular, L1 ∩ L2 is a DCFL.",
+     "solution": [
+      "A: Σ* is RE and every language is its subset, even the non-RE ones. False.",
+      "B: this is Post's theorem. True.",
+      "C: every CFL is recursive, and recursive languages are closed under complement. True.",
+      "D: L1 ∩ L2 is regular, and every regular language is a DCFL. True."
+     ],
+     "answer": "B;C;D",
+     "officialKey": "B;C;D",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf"
+    },
+    {
+     "ref": "GATE CS 2025 Set 2, Q.25",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "G1, G2 are CFGs and R is a regular expression. Which is decidable? A: L(G1) = L(G2). B: L(G1) ∩ L(G2) = ∅. C: L(G1) = L(R). D: L(G1) = ∅.",
+     "solution": [
+      "Emptiness of a CFG: mark variables that can generate a terminal string. Decidable.",
+      "The other three are standard undecidable problems."
+     ],
+     "answer": "D",
+     "officialKey": "D",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2025/CS22025.pdf"
+    },
+    {
+     "ref": "GATE CS 2026 Set 2, Q.13",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "What must a TM M do, on strings in L and on strings outside L, if M decides L?",
+     "solution": [
+      "Deciding needs a halt with the right answer on every input.",
+      "Only accepting the strings in L is recognising, not deciding."
+     ],
+     "answer": "D (accepts every string in L and rejects every string not in L)",
+     "officialKey": "D",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf"
+    }
+   ]
+  }
+ ],
+ "unverified": [
+  "A few standard textbook facts (Arden's rule, GNF derivation length, CYK O(n³), regex identities) come from general textbook knowledge and short proofs, not from a cited page."
+ ]
+}

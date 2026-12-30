@@ -1,0 +1,218 @@
+{
+ "id": "cn-old-routing",
+ "blocks": [
+  {
+   "t": "p",
+   "text": "This topic comes from the older syllabus. The GATE 2027 syllabus does not name it, so read it once. It still helps you to understand link state routing."
+  },
+  {
+   "t": "h",
+   "text": "Flooding: the simplest way to deliver"
+  },
+  {
+   "t": "p",
+   "text": "Imagine that you must get news to everybody in a town and you have no map. You tell all your neighbours, and each tells all of theirs. **Flooding** does this with packets: a router sends each incoming packet on **every link except the one it came from**. It needs no routing table and no knowledge of the network."
+  },
+  {
+   "t": "p",
+   "text": "The words: a **router** passes packets between networks. A **link** joins two routers. A **hop** is one step over a link. A **routing table** tells for each destination which link to use."
+  },
+  {
+   "t": "p",
+   "text": "The danger is clear. If the network has a loop, copies go around forever and their number grows. There are two cures:"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Hop limit**: each packet carries a counter. Every router lowers it by 1, and drops the packet at 0.",
+    "**Remember**: each packet carries its source and a sequence number. A router that has seen this pair before drops the copy."
+   ]
+  },
+  {
+   "t": "example",
+   "title": "How fast do copies grow?",
+   "problem": "Every router in a large network has 3 links. Nobody remembers packets, and the hop limit lets a packet travel 4 hops. How many times is one packet sent in total?",
+   "steps": [
+    "Hop 1: the source sends on all 3 links: 3.",
+    "After that, each copy is sent on by its receiver on the 2 other links, so the number doubles.",
+    "Hops 2, 3 and 4: 6, 12, 24.",
+    "Total 3 + 6 + 12 + 24 = 45."
+   ],
+   "answer": "45 transmissions"
+  },
+  {
+   "t": "p",
+   "text": "So a hop limit alone stops the copies, but only after many of them. Remembering is much cheaper. The hop limit must be at least the number of hops to the farthest router, or that router gets nothing."
+  },
+  {
+   "t": "graph",
+   "caption": "A small network with link costs. It is used in both examples below.",
+   "nodes": [
+    {
+     "id": "a",
+     "label": "A",
+     "x": 0,
+     "y": 1,
+     "hl": true
+    },
+    {
+     "id": "b",
+     "label": "B",
+     "x": 1.6,
+     "y": 0
+    },
+    {
+     "id": "c",
+     "label": "C",
+     "x": 1.6,
+     "y": 2
+    },
+    {
+     "id": "d",
+     "label": "D",
+     "x": 3.2,
+     "y": 1
+    }
+   ],
+   "edges": [
+    {
+     "from": "a",
+     "to": "b",
+     "label": "2",
+     "dir": false
+    },
+    {
+     "from": "a",
+     "to": "c",
+     "label": "5",
+     "dir": false
+    },
+    {
+     "from": "b",
+     "to": "c",
+     "label": "1",
+     "dir": false
+    },
+    {
+     "from": "b",
+     "to": "d",
+     "label": "6",
+     "dir": false
+    },
+    {
+     "from": "c",
+     "to": "d",
+     "label": "2",
+     "dir": false
+    }
+   ]
+  },
+  {
+   "t": "example",
+   "title": "Count the copies",
+   "problem": "A floods one packet in the network above. Each router remembers the packet and drops repeats. How many times is the packet sent on a link in total?",
+   "steps": [
+    "A sends on both its links: 2.",
+    "B gets it first from A and sends to C and D: 2. C gets it first from A and sends to B and D: 2.",
+    "D gets two copies. It forwards only the first, to its one other link: 1.",
+    "B and C get repeats and drop them.",
+    "Total 2 + 2 + 2 + 1 = 7."
+   ],
+   "answer": "7 transmissions"
+  },
+  {
+   "t": "p",
+   "text": "In general, the source sends on all its links, and every other router on all links but one. The sum of all link ends is 2E, so:"
+  },
+  {
+   "t": "formula",
+   "text": "Transmissions = 2E - (N - 1)",
+   "where": "E links (each joins two routers) and N routers in a connected network. No copy is lost, the hop limit is not reached, the source sends once on all its links, and every other router forwards only the first copy, on all links but the one it came from. Copies that are later dropped are counted too. Here 2 × 5 - 3 = 7."
+  },
+  {
+   "t": "p",
+   "text": "Flooding tries all paths, so if no copy is lost and the hop limit is large enough, the first copy to arrive took the fastest path. It also survives broken links, as long as any path is left. The price is a lot of traffic. **Link state routing** uses reliable flooding to give every router the same map."
+  },
+  {
+   "t": "p",
+   "text": "Why **reliable** flooding? A link state packet must reach every router, so each neighbour confirms it, and it is sent again if no confirmation comes. The sequence number also shows which packet is newer. An older one is ignored."
+  },
+  {
+   "t": "h",
+   "text": "Shortest path routing"
+  },
+  {
+   "t": "p",
+   "text": "When each router has the map, it can compute the cheapest path to every other router. **Dijkstra** does it like this: keep a tentative distance for each router. Again and again, take the nearest router that is not finished, fix its distance, and see if the way through it is better for its neighbours. This is right only if **no cost is negative**, because then no later detour can make a fixed distance smaller. **Bellman-Ford** instead repeats the step \"my distance = cheapest over my neighbours of (link cost + neighbour distance)\". Distance vector routing is built on it."
+  },
+  {
+   "t": "example",
+   "title": "Dijkstra from A",
+   "problem": "Find the cheapest distances and the next hop from A in the network above.",
+   "steps": [
+    "Start: A = 0, B = 2, C = 5, D = ∞.",
+    "Take B (2). C through B = 2 + 1 = 3, better than 5. D through B = 2 + 6 = 8.",
+    "Take C (3). D through C = 3 + 2 = 5, better than 8.",
+    "Take D (5). Finished.",
+    "The path to D is A, B, C, D. So the next hop from A is B for all three."
+   ],
+   "answer": "B = 2, C = 3, D = 5, next hop always B"
+  },
+  {
+   "t": "example",
+   "title": "Bellman-Ford from A",
+   "problem": "Use the same network. In each round every router uses the distances of the round before. Write the distances to A.",
+   "steps": [
+    "Start: A = 0, all others ∞.",
+    "Round 1 (paths of 1 link): B = 2, C = 5, D = ∞.",
+    "Round 2 (at most 2 links): C = min(5, 2 + 1) = 3. D = min(2 + 6, 5 + 2) = 7.",
+    "Round 3 (at most 3 links): D = 3 + 2 = 5. Nothing else changes."
+   ],
+   "answer": "B = 2, C = 3, D = 5 after 3 rounds"
+  },
+  {
+   "t": "p",
+   "text": "Both methods agree. In round k you have the best path with at most k links. A shortest path in a network of N routers has at most N - 1 links, so N - 1 rounds are always enough (if there is no cycle of negative cost)."
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Statements on flooding:** needs no table, is robust, wastes bandwidth, needs a hop limit or a memory of packets.",
+    "**Count transmissions with memory:** 2E - (N - 1). Check the conditions in the formula. If routers do not remember packets, count hop by hop instead.",
+    "**Shortest path tables:** see the chapter on distance vector and link state routing. The 2027 syllabus names those two."
+   ]
+  },
+  {
+   "t": "summary",
+   "items": [
+    "Flooding sends each packet on every link except the one it came from. It needs no routing table.",
+    "Loops would make endless copies. A hop limit or a memory of (source, sequence number) stops them.",
+    "With memory and no loss, one flooded packet is sent 2E - (N - 1) times in a connected network with E links and N routers.",
+    "Flooding is very robust but wastes bandwidth. Link state routing uses reliable flooding to give every router the same map.",
+    "Dijkstra fixes the nearest unfinished router again and again. It needs costs that are not negative.",
+    "Bellman-Ford repeats: my distance = smallest (link cost + distance of the neighbour). At most N - 1 rounds are needed. Distance vector routing is built on it."
+   ]
+  },
+  {
+   "t": "check",
+   "q": "Why does flooding need no routing table?",
+   "a": "A router makes no choice. It sends on every link except the one the packet came from."
+  },
+  {
+   "t": "check",
+   "q": "A connected network has 6 routers and 7 links. One packet is flooded and routers drop repeats. How many transmissions?",
+   "a": "2 × 7 - (6 - 1) = 9."
+  },
+  {
+   "t": "check",
+   "q": "Name two ways to stop endless copies.",
+   "a": "A hop limit in the packet, or remembering (source, sequence number) and dropping repeats."
+  }
+ ]
+}

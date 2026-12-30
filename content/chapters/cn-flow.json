@@ -1,0 +1,706 @@
+{
+ "id": "cn-flow",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "The problem: fast sender, slow receiver, bad line"
+  },
+  {
+   "t": "p",
+   "text": "Imagine a fast computer sending to a small, slow device. If it sends without stopping, the memory of the receiver fills up and data is lost. **Flow control** makes the sender slow down to what the **receiver** can take. Do not mix it with **congestion control**, which protects the **network** in the middle."
+  },
+  {
+   "t": "p",
+   "text": "The tool is the **acknowledgement** (ACK): a small message that says \"this arrived\". The sender also keeps a **timer**. If no ACK comes in time (a **timeout**), it sends the data again. So the same mechanism also repairs losses."
+  },
+  {
+   "t": "p",
+   "text": "Protocols that repair losses with ACKs and timers are called **ARQ** (automatic repeat request). There are three: stop-and-wait, Go-Back-N and Selective Repeat. In all of them, a frame with a wrong CRC is simply dropped, so for the sender it looks the same as a lost frame."
+  },
+  {
+   "t": "h",
+   "text": "Stop-and-wait"
+  },
+  {
+   "t": "p",
+   "text": "The simplest rule: send one frame, wait for its ACK, send the next. If the ACK is lost, the sender repeats a frame that the receiver already has. The receiver must see that it is a copy. So frames carry a **sequence number**. One bit (0, 1, 0, 1, ...) is enough, because only two neighbouring frames can ever be confused."
+  },
+  {
+   "t": "seq",
+   "caption": "Stop-and-wait. The ACK of frame 0 is lost. The number 0 shows the receiver that the second frame is a copy.",
+   "actors": [
+    "Sender",
+    "Receiver"
+   ],
+   "msgs": [
+    {
+     "from": "Sender",
+     "to": "Receiver",
+     "label": "frame 0"
+    },
+    {
+     "from": "Receiver",
+     "to": "Sender",
+     "label": "ACK",
+     "lost": true
+    },
+    {
+     "from": "Sender",
+     "to": "Sender",
+     "label": "timeout"
+    },
+    {
+     "from": "Sender",
+     "to": "Receiver",
+     "label": "frame 0 again"
+    },
+    {
+     "from": "Receiver",
+     "to": "Receiver",
+     "label": "copy: throw away, ACK again"
+    },
+    {
+     "from": "Receiver",
+     "to": "Sender",
+     "label": "ACK"
+    },
+    {
+     "from": "Sender",
+     "to": "Receiver",
+     "label": "frame 1",
+     "hl": true
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "How well does it use the link? Let Tt = L/B be the time to push a frame, and Tp the propagation delay, the time to travel. The sender works for Tt. The frame needs Tp to travel, and the ACK needs Tp to come back. So a cycle is Tt + 2Tp, plus the push time of the ACK if it matters. With a = Tp/Tt:"
+  },
+  {
+   "t": "formula",
+   "text": "U = Tt/(Tt + 2Tp + Tack) = 1/(1 + 2a)",
+   "where": "U = utilisation, the part of the time the link is busy with data. The second form is for a negligible ACK time. No loss and no processing time."
+  },
+  {
+   "t": "example",
+   "title": "Stop-and-wait",
+   "problem": "Frames have 1000 bytes, the link has 1 Mbps, and the one way delay is 10 ms. ACK time is negligible. Find the utilisation.",
+   "steps": [
+    "Tt = 8000/10⁶ = 8 ms.",
+    "a = 10/8 = 1.25.",
+    "U = 1/(1 + 2 × 1.25) = 1/3.5 = 0.2857.",
+    "Check with times: 8/(8 + 20) = 8/28 = 0.2857."
+   ],
+   "answer": "28.57%"
+  },
+  {
+   "t": "h",
+   "text": "Sliding window: do not wait after every frame"
+  },
+  {
+   "t": "p",
+   "text": "The waste comes from waiting. So let the sender have up to **W frames** without an ACK at the same time. W is the **window size**. When the oldest frame is acknowledged, the window **slides** by one and a new frame may go."
+  },
+  {
+   "t": "cells",
+   "tight": false,
+   "caption": "Sender window with W = 4. Frames 0 and 1 are done. Frames 2 and 3 are sent but not acknowledged. Frames 4 and 5 may be sent now. Frame 6 must wait until ACK for frame 2 comes.",
+   "rows": [
+    {
+     "label": "Frames",
+     "cells": [
+      {
+       "v": "0\ndone",
+       "w": 1
+      },
+      {
+       "v": "1\ndone",
+       "w": 1
+      },
+      {
+       "v": "2\nsent",
+       "w": 1,
+       "hl": true
+      },
+      {
+       "v": "3\nsent",
+       "w": 1,
+       "hl": true
+      },
+      {
+       "v": "4\nmay go",
+       "w": 1,
+       "hl": true
+      },
+      {
+       "v": "5\nmay go",
+       "w": 1,
+       "hl": true
+      },
+      {
+       "v": "6\nwait",
+       "w": 1
+      },
+      {
+       "v": "7\nwait",
+       "w": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "In one cycle (Tt + 2Tp) the sender can now push W frames, not one. So the utilisation is W times larger, until the link is full at 100%:"
+  },
+  {
+   "t": "gantt",
+   "caption": "Same link as in the example (Tt = 8, 2Tp = 20), now with W = 3. Three frames go out, then the sender waits until the ACK of F1 arrives at 28 ms.",
+   "unit": "ms",
+   "bars": [
+    {
+     "row": "Sender",
+     "label": "F1",
+     "from": 0,
+     "to": 8,
+     "hl": true
+    },
+    {
+     "row": "Sender",
+     "label": "F2",
+     "from": 8,
+     "to": 16,
+     "hl": true
+    },
+    {
+     "row": "Sender",
+     "label": "F3",
+     "from": 16,
+     "to": 24,
+     "hl": true
+    },
+    {
+     "row": "Sender",
+     "label": "idle",
+     "from": 24,
+     "to": 28
+    },
+    {
+     "row": "Sender",
+     "label": "F4",
+     "from": 28,
+     "to": 36,
+     "hl": true
+    },
+    {
+     "row": "ACK of F1",
+     "label": "travel of F1 and ACK: 2Tp",
+     "from": 8,
+     "to": 28
+    }
+   ]
+  },
+  {
+   "t": "formula",
+   "text": "U = min(1, W/(1 + 2a))     Full use: W ≥ 1 + 2a",
+   "where": "Take the ceiling (round up) of 1 + 2a. The sender always has data, no loss, ACK time ignored. The 1 is the frame being pushed, 2a are the frames that fit in the round trip."
+  },
+  {
+   "t": "p",
+   "text": "With W = 3 the picture gives U = 24/28 = 85.71%, the same as 3/3.5. For 100% we need W ≥ 3.5, so W = 4. If you want only a part u of the link, use W = ceil(u × (1 + 2a)). Always round **up**, or you miss the target."
+  },
+  {
+   "t": "p",
+   "text": "The rate that you really get is **U × B**. For stop-and-wait this is L/(cycle time). You can also turn the formula around and ask for the frame size. For U ≥ 50% you need Tt ≥ 2Tp, so L ≥ 2 × Tp × B. For example, 1 Mbps and Tp = 10 ms need L ≥ 2 × 0.01 × 10⁶ = 20,000 bits."
+  },
+  {
+   "t": "example",
+   "title": "When the ACK time matters",
+   "problem": "Frames have 4000 bits, ACKs have 400 bits, both directions run at 1 Mbps, and the one way delay is 10 ms. Find the smallest window for at least 50% utilisation.",
+   "steps": [
+    "Tt = 4 ms and Tack = 0.4 ms.",
+    "Cycle = 4 + 20 + 0.4 = 24.4 ms.",
+    "We need W × 4 ≥ 0.5 × 24.4 = 12.2.",
+    "W ≥ 3.05, so W = 4.",
+    "If you ignore the ACK you get 12/4 = 3, which is too small."
+   ],
+   "answer": "W = 4"
+  },
+  {
+   "t": "h",
+   "text": "What if a frame is lost? Two answers"
+  },
+  {
+   "t": "p",
+   "text": "**Go-Back-N** (GBN) keeps the receiver simple. It accepts only the next frame in order: its window is 1. Everything else is thrown away. Its ACK is **cumulative**: it means \"I have everything before this number\". On timeout, the sender goes back to the lost frame and sends **all frames from there** again."
+  },
+  {
+   "t": "p",
+   "text": "A cumulative ACK has a nice effect: if one ACK is lost, the next one covers it. If that next ACK comes before the timeout, nothing must be sent again. The receiver may also send a **NAK** (negative ACK), which says \"this frame is missing\", so that the sender need not wait for the timer. When both sides send data, an ACK can ride in the header of a data frame. This is called **piggybacking** and saves a separate ACK frame."
+  },
+  {
+   "t": "seq",
+   "caption": "Go-Back-N with W = 3. Frame 1 is lost. Frames 2 and 3 arrive but are thrown away. Here ACK n means \"I expect frame n next\".",
+   "actors": [
+    "Sender",
+    "Receiver"
+   ],
+   "msgs": [
+    {
+     "from": "Sender",
+     "to": "Receiver",
+     "label": "frame 0"
+    },
+    {
+     "from": "Receiver",
+     "to": "Sender",
+     "label": "ACK 1"
+    },
+    {
+     "from": "Sender",
+     "to": "Receiver",
+     "label": "frame 1",
+     "lost": true
+    },
+    {
+     "from": "Sender",
+     "to": "Receiver",
+     "label": "frame 2"
+    },
+    {
+     "from": "Sender",
+     "to": "Receiver",
+     "label": "frame 3"
+    },
+    {
+     "from": "Receiver",
+     "to": "Receiver",
+     "label": "2 and 3 thrown away"
+    },
+    {
+     "from": "Sender",
+     "to": "Sender",
+     "label": "timeout for frame 1"
+    },
+    {
+     "from": "Sender",
+     "to": "Receiver",
+     "label": "frame 1 again",
+     "hl": true
+    },
+    {
+     "from": "Sender",
+     "to": "Receiver",
+     "label": "frame 2 again",
+     "hl": true
+    },
+    {
+     "from": "Sender",
+     "to": "Receiver",
+     "label": "frame 3 again",
+     "hl": true
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "**Selective Repeat** (SR) uses more memory to save bandwidth. The receiver has a window larger than 1 and **stores** frames that come out of order. Only the lost frame is sent again."
+  },
+  {
+   "t": "p",
+   "text": "Usually each frame gets its **own** ACK here, and the sender keeps a timer for each frame. The sender window can slide only when its **oldest** frame is acknowledged. If the receiver gets a copy of an old frame that it already gave to the layer above, it must still send the ACK again. Otherwise the sender would repeat it forever."
+  },
+  {
+   "t": "seq",
+   "caption": "Selective Repeat, same loss. Frames 2 and 3 are stored, so only frame 1 is repeated.",
+   "actors": [
+    "Sender",
+    "Receiver"
+   ],
+   "msgs": [
+    {
+     "from": "Sender",
+     "to": "Receiver",
+     "label": "frame 0"
+    },
+    {
+     "from": "Sender",
+     "to": "Receiver",
+     "label": "frame 1",
+     "lost": true
+    },
+    {
+     "from": "Sender",
+     "to": "Receiver",
+     "label": "frame 2"
+    },
+    {
+     "from": "Sender",
+     "to": "Receiver",
+     "label": "frame 3"
+    },
+    {
+     "from": "Receiver",
+     "to": "Receiver",
+     "label": "2 and 3 stored"
+    },
+    {
+     "from": "Sender",
+     "to": "Sender",
+     "label": "timeout for frame 1"
+    },
+    {
+     "from": "Sender",
+     "to": "Receiver",
+     "label": "frame 1 again",
+     "hl": true
+    },
+    {
+     "from": "Receiver",
+     "to": "Receiver",
+     "label": "1, 2, 3 go up in order"
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Count an example: 6 frames, W = 3, and frame 4 is lost once. GBN sends 1 2 3 4 5 6 and then 4 5 6, together 9 frames. SR sends 1 2 3 4 5 6 and then 4, together 7."
+  },
+  {
+   "t": "example",
+   "title": "Count the transmissions",
+   "problem": "8 frames must be sent. W = 4. Every 6th transmission is lost (the 6th, the 12th and so on, repeats count too). ACKs are never lost, and the sender fills its window before the timeout. How many transmissions are needed in Go-Back-N and in Selective Repeat?",
+   "steps": [
+    "Send 1 2 3 4 5 6. The 6th transmission is frame 6, and it is lost.",
+    "Frames 1 to 5 are acknowledged, so the window is 6 7 8 9. The sender also sends 7 and 8 (there is no 9). Now 8 transmissions are done.",
+    "GBN: 7 and 8 were thrown away. Send 6 7 8 again. These are transmissions 9, 10 and 11, and none is lost.",
+    "GBN total = 11.",
+    "SR: 7 and 8 were stored. Send only 6 again, transmission 9.",
+    "SR total = 9."
+   ],
+   "answer": "GBN 11, SR 9"
+  },
+  {
+   "t": "p",
+   "text": "Always write this list by hand and number **every** transmission. The next lost one depends on the repeats too."
+  },
+  {
+   "t": "table",
+   "head": [
+    "",
+    "Stop-and-wait",
+    "Go-Back-N",
+    "Selective Repeat"
+   ],
+   "rows": [
+    [
+     "Sender window",
+     "1",
+     "W",
+     "W"
+    ],
+    [
+     "Receiver window",
+     "1",
+     "1",
+     "W (usual case)"
+    ],
+    [
+     "Out of order frame",
+     "cannot happen",
+     "thrown away",
+     "stored"
+    ],
+    [
+     "Sent again after a loss",
+     "that frame",
+     "all from the lost one",
+     "only the lost one"
+    ],
+    [
+     "Largest W with n bits",
+     "1 (n = 1)",
+     "2ⁿ - 1",
+     "2^(n-1)"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "How many sequence numbers?"
+  },
+  {
+   "t": "p",
+   "text": "Sequence numbers have a fixed number of bits, so they repeat. The danger: an **old copy** has the same number as a **new frame** that the receiver is waiting for."
+  },
+  {
+   "t": "seq",
+   "caption": "Selective Repeat with 2 bit numbers (0 to 3) and window 3, which is too large. The receiver takes an old frame 0 as a new one.",
+   "actors": [
+    "Sender",
+    "Receiver"
+   ],
+   "msgs": [
+    {
+     "from": "Sender",
+     "to": "Receiver",
+     "label": "frames 0, 1, 2"
+    },
+    {
+     "from": "Receiver",
+     "to": "Receiver",
+     "label": "window is now 3, 0, 1"
+    },
+    {
+     "from": "Receiver",
+     "to": "Sender",
+     "label": "all ACKs",
+     "lost": true
+    },
+    {
+     "from": "Sender",
+     "to": "Sender",
+     "label": "timeout"
+    },
+    {
+     "from": "Sender",
+     "to": "Receiver",
+     "label": "old frame 0 again",
+     "hl": true
+    },
+    {
+     "from": "Receiver",
+     "to": "Receiver",
+     "label": "0 fits: taken as new"
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "In the worst case the receiver has all W frames and has moved on to the next receiver window, while the sender still repeats the old W frames. These two groups must not share a number. So:"
+  },
+  {
+   "t": "formula",
+   "text": "Sender window + receiver window ≤ number of sequence numbers (2ⁿ)",
+   "where": "GBN: W + 1 ≤ 2ⁿ. SR: W + W ≤ 2ⁿ. The link must not change the order of frames."
+  },
+  {
+   "t": "example",
+   "title": "From the link to the number of bits",
+   "problem": "A link has Tt = 1 ms and a one way delay of 25 ms. Find the smallest window for 100% use, and the bits for the sequence number in GBN and in SR.",
+   "steps": [
+    "a = 25/1 = 25.",
+    "W = 1 + 2 × 25 = 51.",
+    "GBN: 2ⁿ ≥ 51 + 1 = 52. 2⁵ = 32 is too small, 2⁶ = 64 is enough: 6 bits.",
+    "SR: 2ⁿ ≥ 2 × 51 = 102. 2⁶ = 64 is too small, 2⁷ = 128 is enough: 7 bits."
+   ],
+   "answer": "W = 51, GBN 6 bits, SR 7 bits"
+  },
+  {
+   "t": "example",
+   "title": "Everything in one question",
+   "problem": "A link is 4000 km long, has 2 Mbps and a signal speed of 2 × 10⁸ m/s. Frames have 500 bytes, ACKs are negligible. (a) Which window gives full use? (b) With 4 bit sequence numbers, what are the best utilisation and rate for GBN and for SR?",
+   "steps": [
+    "Tt = 4000 bits/2 Mbps = 2 ms. Tp = 4 × 10⁶/(2 × 10⁸) = 20 ms. a = 10.",
+    "(a) W = 1 + 2 × 10 = 21.",
+    "(b) 4 bits give 16 numbers. GBN: W = 15, U = 15/21 = 0.7143, rate 0.7143 × 2 = 1.43 Mbps.",
+    "SR: W = 8, U = 8/21 = 0.3810, rate 0.76 Mbps.",
+    "For full use GBN needs 2ⁿ ≥ 22 and SR needs 2ⁿ ≥ 42: 5 bits and 6 bits."
+   ],
+   "answer": "(a) 21. (b) GBN 71.43% and 1.43 Mbps, SR 38.10% and 0.76 Mbps"
+  },
+  {
+   "t": "p",
+   "text": "If the question says only that each frame in flight needs its own number, use 2ⁿ ≥ W. Read the words with care."
+  },
+  {
+   "t": "h",
+   "text": "Utilisation with losses"
+  },
+  {
+   "t": "p",
+   "text": "Let each frame be lost with probability p, independently. ACKs are never lost, and the timeout comes one round trip after sending ends. In **stop-and-wait** every try costs one full cycle, and a part 1 - p of the tries succeed. So U is multiplied by (1 - p). In **Go-Back-N** with a full window (W ≥ 1 + 2a), a good frame costs 1 frame time, but a loss costs the whole cycle of 1 + 2a frame times. For each good frame there are p/(1 - p) losses on average. The cost of one good frame is 1 + (1 + 2a) × p/(1 - p) = (1 + 2ap)/(1 - p). Turn it over:"
+  },
+  {
+   "t": "formula",
+   "text": "Stop-and-wait: U = (1 - p)/(1 + 2a)     Go-Back-N: U = (1 - p)/(1 + 2a × p)",
+   "where": "Loss model as above. The GBN formula needs W ≥ 1 + 2a."
+  },
+  {
+   "t": "p",
+   "text": "With a = 25 and p = 0.1: stop-and-wait gives 0.9/51 = 1.76%, and GBN gives 0.9/(1 + 5) = 15%. In **Selective Repeat** only the lost frame is repeated, so a good frame costs 1/(1 - p) frame times. This gives U = 1 - p, here 90%. Books use this simple formula for W ≥ 1 + 2a. It assumes that the sender never has to stop because an old frame is still missing. With a window of just 1 + 2a the real value is lower."
+  },
+  {
+   "t": "h",
+   "text": "Flow control in TCP"
+  },
+  {
+   "t": "p",
+   "text": "TCP uses a sliding window that counts **bytes**, not frames. The ACK number is cumulative and gives the **next byte expected**. TCP receivers usually keep data that came out of order, so TCP is a mix of GBN and SR."
+  },
+  {
+   "t": "p",
+   "text": "The window is not fixed. In every segment the receiver tells its free buffer space in the **Window** field. This value is called **rwnd** (receive window)."
+  },
+  {
+   "t": "formula",
+   "text": "rwnd = buffer size - (bytes received in order and not yet read)",
+   "where": "Computed by the receiver. \"Read\" means that the application took the bytes."
+  },
+  {
+   "t": "formula",
+   "text": "Usable window = min(cwnd, rwnd) - (LastByteSent - LastByteAcked)",
+   "where": "Computed by the sender. cwnd is the congestion window, a separate limit for the network. The bracket is the data already in flight."
+  },
+  {
+   "t": "example",
+   "title": "How much may TCP send now?",
+   "problem": "At a TCP sender LastByteSent = 9000 and LastByteAcked = 5000. The receiver advertised rwnd = 6000 bytes, and cwnd = 5000 bytes. How many more bytes may be sent?",
+   "steps": [
+    "In flight: 9000 - 5000 = 4000 bytes.",
+    "Allowed in flight: min(5000, 6000) = 5000 bytes.",
+    "Usable = 5000 - 4000 = 1000 bytes.",
+    "If cwnd were 10,000, the limit would be rwnd: 6000 - 4000 = 2000 bytes."
+   ],
+   "answer": "1000 bytes"
+  },
+  {
+   "t": "seq",
+   "caption": "TCP flow control with a buffer of 4000 bytes. The application reads nothing at first, then 3000 bytes. \"ack\" is the next byte expected and the first byte has number 0.",
+   "actors": [
+    "Sender",
+    "Receiver"
+   ],
+   "msgs": [
+    {
+     "from": "Sender",
+     "to": "Receiver",
+     "label": "bytes 0 to 1999"
+    },
+    {
+     "from": "Receiver",
+     "to": "Sender",
+     "label": "ack 2000, rwnd 2000"
+    },
+    {
+     "from": "Sender",
+     "to": "Receiver",
+     "label": "bytes 2000 to 3999"
+    },
+    {
+     "from": "Receiver",
+     "to": "Sender",
+     "label": "ack 4000, rwnd 0",
+     "hl": true
+    },
+    {
+     "from": "Sender",
+     "to": "Sender",
+     "label": "must stop, sends small probes"
+    },
+    {
+     "from": "Receiver",
+     "to": "Receiver",
+     "label": "application reads 3000"
+    },
+    {
+     "from": "Receiver",
+     "to": "Sender",
+     "label": "ack 4000, rwnd 3000"
+    },
+    {
+     "from": "Sender",
+     "to": "Receiver",
+     "label": "bytes 4000 to 6999"
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "If rwnd is 0 the sender stops. But what if the message that opens the window again is lost? Both sides would wait forever. So the sender sends small **probe** segments from time to time, and the answer carries the new rwnd."
+  },
+  {
+   "t": "p",
+   "text": "**Silly window syndrome** means that many tiny segments are sent, each with a full header. The receiver helps by waiting until a useful amount is free, such as one MSS (maximum segment size), before it opens the window. The sender helps with the **Nagle rule**: hold small data while earlier data is not yet acknowledged."
+  },
+  {
+   "t": "p",
+   "text": "The Window field has 16 bits, so at most 65,535 bytes. On long fast links this is too small, because throughput is at most window/RTT. The **window scale** option shifts the value left by up to 14 bits, which gives 65,535 × 2¹⁴ = 1,073,725,440 bytes, about 2³⁰. It is sent only in SYN segments, at the start of the connection."
+  },
+  {
+   "t": "note",
+   "title": "Traps",
+   "text": "The full window is 1 + 2a, not 2a. If RTT is given, 2Tp = RTT, so 2a = RTT/Tt. Do not double it again."
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "p",
+   "text": "Sliding window questions came in 2021, 2025 and 2026. All of them are the cycle picture with other numbers."
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "Put all times in ms: Tt = L/B, 2Tp or RTT, and Tack = ACK bits/B if an ACK size is given.",
+    "Cycle = Tt + 2Tp + Tack.",
+    "Utilisation = W × Tt/cycle, at most 1. Stop-and-wait is W = 1.",
+    "Smallest window for a target u: W = u × cycle/Tt, rounded **up**.",
+    "Sequence bits: GBN 2ⁿ ≥ W + 1, SR 2ⁿ ≥ 2W. If you are given n, the largest W is 2ⁿ - 1 or 2^(n-1)."
+   ]
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**\"Delay 100 ms\"**: check if it is one way or round trip. One way must be doubled, RTT must not.",
+    "**Count transmissions**: write the list, as in the example above. GBN repeats all from the lost frame, SR only the lost one.",
+    "**Loss probability**: multiply stop-and-wait by (1 - p). For GBN use (1 - p)/(1 + 2ap), and for SR use 1 - p, but only if W ≥ 1 + 2a.",
+    "**TCP window**: subtract the bytes in flight from min(cwnd, rwnd). The shortcut W/RTT for the rate fails if it is larger than the link rate."
+   ]
+  },
+  {
+   "t": "summary",
+   "items": [
+    "Flow control protects the receiver. Congestion control protects the network.",
+    "Stop-and-wait sends one frame and waits. U = Tt/(Tt + 2Tp + Tack) = 1/(1 + 2a) without ACK time, with a = Tp/Tt.",
+    "With a window of W frames, U = min(1, W/(1 + 2a)). Full use needs W ≥ 1 + 2a, rounded up.",
+    "Go-Back-N: receiver window 1, cumulative ACK, all frames from the lost one are sent again.",
+    "Selective Repeat: the receiver stores frames that are out of order, and only the lost frame is sent again.",
+    "Sender window + receiver window ≤ 2ⁿ. So GBN allows W = 2ⁿ - 1 and SR allows W = 2^(n-1).",
+    "With loss p: stop-and-wait U = (1 - p)/(1 + 2a), GBN U = (1 - p)/(1 + 2ap) and SR U = 1 - p, both only for W ≥ 1 + 2a.",
+    "TCP counts bytes. The ACK number is the next byte expected, and rwnd is the free buffer of the receiver.",
+    "The TCP sender may send min(cwnd, rwnd) minus the bytes in flight.",
+    "If rwnd = 0 the sender sends small probes, so that a lost window message cannot stop both sides forever.",
+    "Main traps: the window is 1 + 2a and not 2a, and RTT is already 2 × Tp."
+   ]
+  },
+  {
+   "t": "check",
+   "q": "Tt = 2 ms and RTT = 30 ms. Find the smallest window for full use.",
+   "a": "2a = RTT/Tt = 30/2 = 15. W = 1 + 15 = 16."
+  },
+  {
+   "t": "check",
+   "q": "Sequence numbers have 4 bits. What is the largest sender window in GBN and SR?",
+   "a": "There are 16 numbers. GBN: 16 - 1 = 15. SR: 16/2 = 8."
+  },
+  {
+   "t": "check",
+   "q": "W = 10, a = 7. What is the utilisation?",
+   "a": "1 + 2a = 15. U = 10/15 = 66.67%."
+  },
+  {
+   "t": "check",
+   "q": "A TCP receiver has a buffer of 8000 bytes. 5000 bytes came in order, and the application has read 2000 of them. What is rwnd?",
+   "a": "Not yet read: 5000 - 2000 = 3000. rwnd = 8000 - 3000 = 5000 bytes."
+  },
+  {
+   "t": "check",
+   "q": "Why can Go-Back-N not use a window of 2ⁿ?",
+   "a": "If all 2ⁿ frames arrive and all ACKs are lost, the sender repeats frame 0. The receiver expects a new frame with the same number 0, so it accepts the old one. One number must stay free."
+  }
+ ]
+}

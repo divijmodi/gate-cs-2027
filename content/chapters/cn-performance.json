@@ -1,0 +1,580 @@
+{
+ "id": "cn-performance",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "Two different questions: how much and how soon"
+  },
+  {
+   "t": "p",
+   "text": "Think of a motorway. One question is how many cars pass per minute. Another is how long one car needs from start to end. Networks have the same two questions. **Bandwidth** is the highest rate of a link in bits per second. **Delay** (latency) is the time for data to arrive. More lanes let more cars pass, but one car does not drive faster."
+  },
+  {
+   "t": "h",
+   "text": "The four parts of delay"
+  },
+  {
+   "t": "p",
+   "text": "At each node a packet meets four delays:"
+  },
+  {
+   "t": "p",
+   "text": "All four are times, so they are simply added. If you know them for every node on the path, the **end to end delay** is the sum over all nodes."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Processing**: the router reads the header and picks the output link. Usually very small.",
+    "**Queueing**: the packet waits while other packets are sent. It depends on traffic. If n packets of equal size arrive together, the last one waits for n - 1 packets. The average wait is (n - 1)/2 packet times.",
+    "**Transmission** (Tt): the time to **push all bits** onto the link.",
+    "**Propagation** (Tp): the time for **one bit to travel** to the other end."
+   ]
+  },
+  {
+   "t": "cells",
+   "tight": false,
+   "caption": "Total delay at one node = the sum of the four parts.",
+   "rows": [
+    {
+     "label": "Delay",
+     "cells": [
+      {
+       "v": "processing",
+       "w": 1
+      },
+      {
+       "v": "queueing",
+       "w": 1
+      },
+      {
+       "v": "transmission",
+       "w": 1,
+       "hl": true
+      },
+      {
+       "v": "propagation",
+       "w": 1,
+       "hl": true
+      }
+     ]
+    },
+    {
+     "label": "Depends on",
+     "cells": [
+      {
+       "v": "router speed",
+       "w": 1
+      },
+      {
+       "v": "traffic",
+       "w": 1
+      },
+      {
+       "v": "size, bandwidth",
+       "w": 1
+      },
+      {
+       "v": "distance, signal",
+       "w": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "formula",
+   "text": "Tt = L/B     and     Tp = d/v",
+   "where": "L = packet size in bits, B = bandwidth in bits/s, d = distance in metres, v = signal speed in the medium in m/s."
+  },
+  {
+   "t": "p",
+   "text": "Tt does not depend on distance. Tp does not depend on size or bandwidth. A higher bandwidth cuts only Tt. It does not make the signal travel faster. The signal speed v depends only on the medium (the kind of cable, or air)."
+  },
+  {
+   "t": "p",
+   "text": "**How bad can queueing be?** Let packets of L bits arrive at a link of B bits/s at an average rate of λ (lambda) packets per second. The link must push λ × L bits every second. The number **λ × L/B** is called the **traffic intensity**. If it is close to 0, there is almost no queue. When it comes near 1, the average wait grows very fast. Above 1, more bits come in than can go out, so the queue grows without end and packets are dropped. Example: 900 packets/s of 10,000 bits on 10 Mbps give 9,000,000/10,000,000 = 0.9. With 1200 packets/s it is 1.2: the link can send only 1000 packets/s, so the queue grows by 200 packets every second."
+  },
+  {
+   "t": "p",
+   "text": "Packets that arrive **together** are easier. Five equal packets with Tt = 2 ms arrive at the same time at an empty link. They wait 0, 2, 4, 6 and 8 ms. The average is 20/5 = 4 ms, the same as (n - 1)/2 × Tt = 2 × 2."
+  },
+  {
+   "t": "p",
+   "text": "The packet has fully arrived when its **last** bit arrives. The last bit leaves at time Tt and then travels for Tp. So one hop takes Tt + Tp, if there is no queueing and no processing."
+  },
+  {
+   "t": "gantt",
+   "caption": "A 1500 byte packet, 10 Mbps, 400 km. The first bit arrives at 2 ms. The last bit leaves at 1.2 ms and arrives at 3.2 ms.",
+   "unit": "ms",
+   "bars": [
+    {
+     "row": "A pushes bits",
+     "label": "Tt = 1.2",
+     "from": 0,
+     "to": 1.2,
+     "hl": true
+    },
+    {
+     "row": "First bit travels",
+     "label": "Tp = 2",
+     "from": 0,
+     "to": 2
+    },
+    {
+     "row": "Last bit travels",
+     "label": "Tp = 2",
+     "from": 1.2,
+     "to": 3.2
+    },
+    {
+     "row": "B receives bits",
+     "label": "Tt = 1.2",
+     "from": 2,
+     "to": 3.2,
+     "hl": true
+    }
+   ]
+  },
+  {
+   "t": "example",
+   "title": "One link",
+   "problem": "A 1500 byte packet goes over a 400 km link of 10 Mbps. Signal speed is 2 × 10⁸ m/s. When is it fully received?",
+   "steps": [
+    "Change bytes to bits: L = 1500 × 8 = 12,000 bits.",
+    "Tt = 12,000/10⁷ = 0.0012 s = 1.2 ms.",
+    "Tp = 400,000/(2 × 10⁸) = 0.002 s = 2 ms.",
+    "Total = 1.2 + 2 = 3.2 ms."
+   ],
+   "answer": "3.2 ms"
+  },
+  {
+   "t": "example",
+   "title": "Two links and a router",
+   "problem": "The same 1500 byte packet crosses link 1 (10 Mbps, Tp = 2 ms), a router that needs 0.5 ms of processing, and link 2 (1 Mbps, Tp = 5 ms). There is no queueing. Find the total delay.",
+   "steps": [
+    "Link 1: Tt = 1.2 ms, Tp = 2 ms, so the router has the whole packet at 3.2 ms.",
+    "Processing: 0.5 ms, so sending on link 2 starts at 3.7 ms.",
+    "Link 2: Tt = 12,000/10⁶ = 12 ms, Tp = 5 ms.",
+    "Total = 3.7 + 12 + 5 = 20.7 ms.",
+    "Tt is paid again on link 2 because the router stores the whole packet first."
+   ],
+   "answer": "20.7 ms"
+  },
+  {
+   "t": "note",
+   "title": "Units",
+   "text": "For rates, 1 kbps = 10³ bits/s and 1 Mbps = 10⁶ bits/s. For memory and window sizes, KB is often 2¹⁰ bytes. Read the note in the question. Handy numbers: 1000 bits at 1 Mbps = 1 ms, and 1000 **bytes** at 1 Mbps = 8 ms. Ten times the rate gives one tenth of the time."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Prefix",
+    "Rate or size",
+    "Time prefix",
+    "Time"
+   ],
+   "rows": [
+    [
+     "k (kilo)",
+     "10³",
+     "ms (milli)",
+     "10⁻³ s"
+    ],
+    [
+     "M (mega)",
+     "10⁶",
+     "µs (micro)",
+     "10⁻⁶ s"
+    ],
+    [
+     "G (giga)",
+     "10⁹",
+     "ns (nano)",
+     "10⁻⁹ s"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Useful pairs: bits / Mbps gives µs, and bits / kbps gives ms. A small **b** means bit and a capital **B** means byte, so MB/s is 8 times Mbps. (In formulas on this page B alone is the bandwidth.)"
+  },
+  {
+   "t": "h",
+   "text": "Bandwidth-delay product: the size of the pipe"
+  },
+  {
+   "t": "p",
+   "text": "Think of the link as a pipe. Its length is the delay and its width is the bandwidth. The number of bits inside a full pipe is the **bandwidth-delay product** (BDP). It is easy to see why: the sender adds B bits every second, and a bit stays inside for \"delay\" seconds."
+  },
+  {
+   "t": "formula",
+   "text": "BDP = B × delay",
+   "where": "Use the **one way** delay to count bits on the wire. Use the **round trip time** (RTT) to count bits sent before the first acknowledgement can come back."
+  },
+  {
+   "t": "cells",
+   "tight": false,
+   "caption": "A small link: B = 1 Mbps, one way delay 8 µs. The wire holds 1 × 8 = 8 bits. Bit 1 is just arriving when bit 9 is about to enter.",
+   "rows": [
+    {
+     "label": "Wire",
+     "cells": [
+      {
+       "v": "bit 8",
+       "w": 1,
+       "top": "sender"
+      },
+      {
+       "v": "bit 7",
+       "w": 1
+      },
+      {
+       "v": "bit 6",
+       "w": 1
+      },
+      {
+       "v": "bit 5",
+       "w": 1
+      },
+      {
+       "v": "bit 4",
+       "w": 1
+      },
+      {
+       "v": "bit 3",
+       "w": 1
+      },
+      {
+       "v": "bit 2",
+       "w": 1
+      },
+      {
+       "v": "bit 1",
+       "w": 1,
+       "hl": true,
+       "top": "receiver"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "One bit has a length on the wire: it lasts 1/B seconds and moves at speed v, so it covers **v/B** metres. At 10 Mbps and 2 × 10⁸ m/s one bit is 20 m long. At 1 Gbps it is only 0.2 m long."
+  },
+  {
+   "t": "p",
+   "text": "**RTT** is the time for a small message to go and its answer to come back. In simple problems RTT = 2 × Tp. An **acknowledgement** (ACK) is a small message that says \"I got it\". To keep a link busy, a sender must be allowed to send about B × RTT bits (plus one frame) before it needs an ACK."
+  },
+  {
+   "t": "h",
+   "text": "Throughput: what you really get"
+  },
+  {
+   "t": "p",
+   "text": "**Throughput** is the rate really achieved. It is never above the bandwidth. **Goodput** counts only useful data: no headers and no repeated packets. **Utilisation** = throughput / bandwidth."
+  },
+  {
+   "t": "p",
+   "text": "On a path with several links, a long transfer can go only as fast as the slowest link, called the **bottleneck**."
+  },
+  {
+   "t": "p",
+   "text": "If n transfers share the bottleneck equally, each gets rate/n there. So ten transfers over the 20 Mbps link in the picture get 2 Mbps each, as long as no other link gives them less."
+  },
+  {
+   "t": "graph",
+   "caption": "The path rate is min(100, 20, 50) = 20 Mbps. Making the 100 Mbps link faster changes nothing.",
+   "nodes": [
+    {
+     "id": "a",
+     "label": "Host A",
+     "x": 0,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "r1",
+     "label": "R1",
+     "x": 1.5,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "r2",
+     "label": "R2",
+     "x": 3,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "b",
+     "label": "Host B",
+     "x": 4.5,
+     "y": 0,
+     "shape": "box"
+    }
+   ],
+   "edges": [
+    {
+     "from": "a",
+     "to": "r1",
+     "label": "100 M"
+    },
+    {
+     "from": "r1",
+     "to": "r2",
+     "label": "20 M",
+     "hl": true
+    },
+    {
+     "from": "r2",
+     "to": "b",
+     "label": "50 M"
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Two more limits are common in questions. First, a client may spend one RTT on the request before data comes. The time is then RTT + size/B:"
+  },
+  {
+   "t": "formula",
+   "text": "Throughput of a transfer = size / (RTT + size/B)",
+   "where": "One RTT for the request, then the data flows without waiting for ACKs."
+  },
+  {
+   "t": "seq",
+   "caption": "One RTT is lost before the first data bit arrives. Then the data needs size/B.",
+   "actors": [
+    "Client",
+    "Server"
+   ],
+   "msgs": [
+    {
+     "from": "Client",
+     "to": "Server",
+     "label": "request"
+    },
+    {
+     "from": "Server",
+     "to": "Client",
+     "label": "first data bit",
+     "hl": true
+    },
+    {
+     "from": "Client",
+     "to": "Client",
+     "label": "1 RTT has passed"
+    },
+    {
+     "from": "Server",
+     "to": "Client",
+     "label": "last data bit"
+    },
+    {
+     "from": "Client",
+     "to": "Client",
+     "label": "RTT + size/B has passed"
+    }
+   ]
+  },
+  {
+   "t": "example",
+   "title": "A faster link does not help forever",
+   "problem": "A client asks for a file of 1,000,000 bytes. RTT is 100 ms. Find the throughput on a 100 Mbps link and on a 1 Gbps link.",
+   "steps": [
+    "Size = 8,000,000 bits.",
+    "100 Mbps: size/B = 80 ms. Total = 100 + 80 = 180 ms. Throughput = 8,000,000/0.18 = 44.44 Mbps.",
+    "1 Gbps: size/B = 8 ms. Total = 100 + 8 = 108 ms. Throughput = 8,000,000/0.108 = 74.07 Mbps.",
+    "The link is 10 times faster but the transfer is less than 2 times faster. The RTT did not change."
+   ],
+   "answer": "44.44 Mbps and 74.07 Mbps"
+  },
+  {
+   "t": "example",
+   "title": "Waiting after every packet",
+   "problem": "A client asks for a file. The server sends it as 100 packets of 10,000 bits at 10 Mbps. RTT is 40 ms. How long does it take from the request to the last bit, (a) if packets are sent back to back, (b) if the server waits one RTT for an ACK after each packet?",
+   "steps": [
+    "Tt = 10,000/10⁷ = 1 ms.",
+    "(a) The request travels RTT/2, pushing takes 100 × 1 ms, the last bit travels RTT/2: 40 + 100 = 140 ms.",
+    "(b) There are 99 waits between 100 packets, each one RTT: 99 × 40 = 3960 ms more.",
+    "Total (b) = 140 + 3960 = 4100 ms.",
+    "Most of the time in (b) is waiting. This is why real protocols use a window."
+   ],
+   "answer": "(a) 140 ms, (b) 4100 ms"
+  },
+  {
+   "t": "p",
+   "text": "Second, a sender may be allowed to send only W bits per RTT. This limit W is called a **window**. Then it cannot go faster than W/RTT:"
+  },
+  {
+   "t": "formula",
+   "text": "Throughput = min(B, W/RTT)",
+   "where": "W = bits sent per RTT. Valid when the push time of one frame is small compared with RTT."
+  },
+  {
+   "t": "example",
+   "title": "The window is the limit",
+   "problem": "A path has B = 1 Gbps and RTT = 40 ms. The sender window is 65,535 bytes. Find the BDP in bytes, the throughput and the utilisation.",
+   "steps": [
+    "BDP = 10⁹ × 0.04 = 40,000,000 bits = 5,000,000 bytes.",
+    "The window is much smaller than this, so the pipe is mostly empty.",
+    "Throughput = 65,535 × 8/0.04 = 13,107,000 bits/s = 13.107 Mbps.",
+    "Utilisation = 13.107/1000 = 0.0131."
+   ],
+   "answer": "BDP 5,000,000 bytes, throughput 13.107 Mbps, utilisation about 1.31%"
+  },
+  {
+   "t": "h",
+   "text": "The ratio a, and what happens when things change"
+  },
+  {
+   "t": "p",
+   "text": "The number **a = Tp/Tt** compares travel time with push time. It tells how many frames fit on the wire one way. Put the formulas in: a = (d × B)/(v × L)."
+  },
+  {
+   "t": "p",
+   "text": "In **stop-and-wait** the sender sends one frame and waits for its ACK. In each cycle it is busy for Tt out of Tt + 2Tp. So the utilisation is Tt/(Tt + 2Tp) = 1/(1 + 2a). A large a is bad:"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Change",
+    "Effect",
+    "a",
+    "Utilisation (stop-and-wait)"
+   ],
+   "rows": [
+    [
+     "Longer link",
+     "Tp up",
+     "up",
+     "down"
+    ],
+    [
+     "Higher rate",
+     "Tt down",
+     "up",
+     "**down**"
+    ],
+    [
+     "Bigger frame",
+     "Tt up",
+     "down",
+     "up"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The middle row surprises many students. A faster link finishes the frame sooner and then waits the same time, so a bigger part of its capacity is wasted. The transfer itself is still a little faster. The same table holds for a fixed window that does not yet fill the link, with no loss. If the link is already 100% used and the window stays big enough, it stays at 100%. On lossy links, bigger frames also get more errors."
+  },
+  {
+   "t": "h",
+   "text": "Two small extras: jitter and bit errors"
+  },
+  {
+   "t": "p",
+   "text": "**Jitter** is the change in delay from packet to packet. It comes mostly from queues, and it hurts voice and video."
+  },
+  {
+   "t": "p",
+   "text": "If each bit flips with probability p, independently, one bit is safe with probability 1 - p. All n bits are safe only if every single one is safe, so we multiply:"
+  },
+  {
+   "t": "formula",
+   "text": "P(no error in n bits) = (1 - p)ⁿ",
+   "where": "Each bit flips independently with probability p."
+  },
+  {
+   "t": "p",
+   "text": "With p = 0.0001, a frame of 1000 bits is clean with probability 0.9999¹⁰⁰⁰ = 0.9048. A frame of 8000 bits is clean with probability only 0.4493. This is why bigger frames suffer on bad links."
+  },
+  {
+   "t": "p",
+   "text": "From this one formula you can answer more questions. \"At least one error\" is the opposite of \"no error\", so its probability is 1 - (1 - p)ⁿ. \"Exactly j errors\" means: choose the j wrong places, those bits flip, all others do not. That is C(n, j) × pʲ × (1 - p)^(n-j), where C(n, j) is the number of ways to choose j things from n."
+  },
+  {
+   "t": "example",
+   "title": "A short message on a noisy channel",
+   "problem": "A message has 10 bits. Each bit flips with probability 0.01, independently. Find the probability of (a) no error, (b) at least one error, (c) exactly one error.",
+   "steps": [
+    "(a) 0.99¹⁰ = 0.9044.",
+    "(b) 1 - 0.9044 = 0.0956.",
+    "(c) 10 × 0.01 × 0.99⁹ = 0.0914."
+   ],
+   "answer": "0.9044, 0.0956 and 0.0914"
+  },
+  {
+   "t": "p",
+   "text": "If a damaged frame is sent again until it is clean, and a frame is clean with probability s, then on average **1/s** tries are needed (each try is independent of the others). For the 8000 bit frame above, that is 1/0.4493 = 2.23 tries. The average number of tries is 1/s because a try succeeds in a part s of all cases."
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "p",
+   "text": "Seen in past papers: time until a satellite packet is received (2022), when utilisation is lowest (2023), chance of no bit error (2025). The numbers are easy, the units cost the marks."
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "Write L in **bits**, B in bits/s, d in metres, v in m/s.",
+    "Compute Tt = L/B and Tp = d/v separately, both in ms.",
+    "Add only what the question asks: \"fully received\" = Tt + Tp. \"First bit arrives\" = Tp. Each store and forward node adds one more Tt.",
+    "If data goes up to a satellite and down again, the distance counts twice. If only one direction is asked, it counts once.",
+    "Round only at the end."
+   ]
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**What changes if ...?** Write a = d × B/(v × L). A larger a gives a lower stop-and-wait utilisation. This fails when a window already fills the link.",
+    "**Bits on the wire or window size?** Wire: B × Tp. Window: B × RTT, plus one frame.",
+    "**Throughput**: min(slowest link, W/RTT). For a short transfer use size/(RTT + size/B).",
+    "**Bit errors**: start from (1 - p)ⁿ. It is not valid if errors come in bursts, because then bits are not independent."
+   ]
+  },
+  {
+   "t": "summary",
+   "items": [
+    "Total delay at a node = processing + queueing + transmission + propagation.",
+    "Transmission delay Tt = L/B depends on size and bandwidth. Propagation delay Tp = d/v depends on distance and signal speed.",
+    "One hop takes Tt + Tp until the last bit has arrived. Every store and forward node adds a new Tt.",
+    "Bandwidth is the highest rate, throughput is the achieved rate, goodput counts only useful data.",
+    "A long transfer runs at the rate of the slowest link, the bottleneck.",
+    "Bits on the wire = B × one way delay. To keep the link busy the sender needs about B × RTT bits plus one frame in flight.",
+    "With a window of W bits, throughput = min(B, W/RTT).",
+    "a = Tp/Tt. Stop-and-wait utilisation is 1/(1 + 2a), so longer or faster links lower it and bigger frames raise it.",
+    "Traffic intensity λ × L/B must stay below 1, or the queue grows without end.",
+    "n independent bits arrive without error with probability (1 - p)ⁿ.",
+    "Main traps: 1 byte = 8 bits, and more bandwidth never cuts propagation delay."
+   ]
+  },
+  {
+   "t": "check",
+   "q": "You double the bandwidth of a link. Which delays change?",
+   "a": "Transmission delay becomes half. Propagation delay stays the same, because it depends only on distance and signal speed."
+  },
+  {
+   "t": "check",
+   "q": "A 200 km link has rate 50 Mbps and signal speed 2 × 10⁸ m/s. How many bits are on the wire when it is full?",
+   "a": "Tp = 200,000/(2 × 10⁸) = 1 ms. Bits = 50 × 10⁶ × 0.001 = 50,000 bits. We use the one way delay because the question asks for bits on the wire."
+  },
+  {
+   "t": "check",
+   "q": "Frame 1000 bits, rate 1 Mbps, Tp = 2 ms, stop-and-wait. Find a and the utilisation.",
+   "a": "Tt = 1 ms, so a = 2/1 = 2. Utilisation = 1/(1 + 4) = 0.2 = 20%."
+  },
+  {
+   "t": "check",
+   "q": "What is the difference between throughput and goodput?",
+   "a": "Throughput counts all bits delivered per second. Goodput counts only the useful data, without headers and without retransmitted copies. So goodput is not larger than throughput."
+  }
+ ]
+}

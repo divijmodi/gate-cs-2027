@@ -1,0 +1,1010 @@
+{
+ "id": "disc-groups",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "1. One idea behind many systems"
+  },
+  {
+   "t": "p",
+   "text": "Adding integers, multiplying matrices, joining strings, combining clock hours: these look different, but they follow common rules. If you prove something from the rules alone, it is true in all systems at once. That is why we study **algebraic structures**: a set together with an operation."
+  },
+  {
+   "t": "p",
+   "text": "A **binary operation** * on a set S takes two elements and gives one result. For n elements the operation table has n² cells and each can hold any of n values. So there are n^(n²) binary operations. For a commutative one (a*b = b*a), only the diagonal and one half are free, n(n+1)/2 cells, which gives n^(n(n+1)/2). For n = 2 these are 16 and 8."
+  },
+  {
+   "t": "h",
+   "text": "2. The ladder: closed, semigroup, monoid, group"
+  },
+  {
+   "t": "p",
+   "text": "Climb the ladder one rule at a time. Each step adds one promise."
+  },
+  {
+   "t": "graph",
+   "gapX": 170,
+   "gapY": 92,
+   "nodes": [
+    {
+     "id": "m",
+     "label": "closed: magma\n(groupoid)",
+     "x": 0,
+     "y": 3,
+     "shape": "box"
+    },
+    {
+     "id": "s",
+     "label": "+ associative\nsemigroup",
+     "x": 0.75,
+     "y": 2,
+     "shape": "box"
+    },
+    {
+     "id": "o",
+     "label": "+ identity\nmonoid",
+     "x": 1.5,
+     "y": 1,
+     "shape": "box"
+    },
+    {
+     "id": "g",
+     "label": "+ inverses\ngroup",
+     "x": 2.25,
+     "y": 0,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "ab",
+     "label": "+ commutative\nabelian group",
+     "x": 3.5,
+     "y": 0,
+     "shape": "box",
+     "hl": true
+    }
+   ],
+   "edges": [
+    {
+     "from": "m",
+     "to": "s"
+    },
+    {
+     "from": "s",
+     "to": "o"
+    },
+    {
+     "from": "o",
+     "to": "g"
+    },
+    {
+     "from": "g",
+     "to": "ab"
+    }
+   ],
+   "caption": "Each box keeps all the earlier rules and adds one. A structure is named by the highest box it reaches."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Rule",
+    "Meaning"
+   ],
+   "rows": [
+    [
+     "Closed",
+     "a*b is again in S, for all a, b in S"
+    ],
+    [
+     "Associative",
+     "(a*b)*c = a*(b*c); brackets do not matter"
+    ],
+    [
+     "Identity e",
+     "a*e = e*a = a for every a"
+    ],
+    [
+     "Inverse of a",
+     "some b with a*b = b*a = e"
+    ],
+    [
+     "Commutative",
+     "a*b = b*a; order does not matter"
+    ]
+   ]
+  },
+  {
+   "t": "table",
+   "head": [
+    "Structure",
+    "Stops because",
+    "Name"
+   ],
+   "rows": [
+    [
+     "(ℤ, −)",
+     "(5−3)−1 = 1 but 5−(3−1) = 3",
+     "only closed"
+    ],
+    [
+     "({1, 2, 3, ...}, +)",
+     "no 0, so no identity",
+     "semigroup"
+    ],
+    [
+     "({0, 1, 2, ...}, +)",
+     "3 has no inverse; −3 is missing",
+     "monoid"
+    ],
+    [
+     "(ℤ, ×)",
+     "2 has no inverse; 1/2 is missing",
+     "monoid"
+    ],
+    [
+     "Strings with joining, empty string included",
+     "you cannot undo a join",
+     "monoid"
+    ],
+    [
+     "n×n matrices, ×",
+     "the zero matrix has no inverse",
+     "monoid"
+    ],
+    [
+     "Invertible n×n matrices, ×",
+     "nothing missing",
+     "group, not abelian for n ≥ 2"
+    ],
+    [
+     "(ℤ, +), (ℚ, +), (ℝ − {0}, ×)",
+     "nothing missing",
+     "abelian group"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "**The identity is unique.** If e and f are both identities, then e*f = f (because e is an identity) and e*f = e (because f is). So e = f. **In a group, inverses are unique too.** If b and c are both inverses of a, then b = b*(a*c) = (b*a)*c = c. This proof used associativity, so it needs at least a monoid."
+  },
+  {
+   "t": "example",
+   "title": "Is it a group?",
+   "problem": "On the real numbers without 1, define a ∘ b = a + b − ab. Which structure is it?",
+   "steps": [
+    "Closed? Compute 1 − (a ∘ b) = 1 − a − b + ab = (1 − a)(1 − b). If a ≠ 1 and b ≠ 1, this is not 0, so a ∘ b ≠ 1. Closed.",
+    "Associative? By the same formula, 1 − ((a ∘ b) ∘ c) = (1−a)(1−b)(1−c), and the other bracketing gives the same. Yes.",
+    "Identity? Need a + e − ae = a for all a, so e(1 − a) = 0, so e = 0.",
+    "Inverse? a + b − ab = 0 gives b = a/(a − 1), which exists because a ≠ 1. It is never 1. For a = 3: b = 3/2 and 3 + 1.5 − 4.5 = 0.",
+    "Commutative? The rule is the same if you swap a and b. Yes."
+   ],
+   "answer": "An abelian group"
+  },
+  {
+   "t": "note",
+   "title": "Why 1 was removed",
+   "text": "For a = 1 the inverse formula divides by 0. With 1 included the system is only a monoid. Always look for the one bad element."
+  },
+  {
+   "t": "h",
+   "text": "3. Working inside a group"
+  },
+  {
+   "t": "p",
+   "text": "We often write ab for a*b, e for the identity and a⁻¹ for the inverse."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Cancellation:** ab = ac gives b = c. Multiply both sides on the left by a⁻¹. The same works on the right.",
+    "**Inverse of a product:** (ab)⁻¹ = b⁻¹a⁻¹. Check: (ab)(b⁻¹a⁻¹) = a(bb⁻¹)a⁻¹ = e. The order turns around, like socks and shoes.",
+    "**You may not swap** ab into ba unless the group is abelian. So (ab)² is abab, not a²b²."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Two tests for abelian. If (xy)² = x²y² for all x, y, then xyxy = xxyy. Cancel x on the left and y on the right: yx = xy. And if x² = e for every x, each element is its own inverse, so xy = (xy)⁻¹ = y⁻¹x⁻¹ = yx."
+  },
+  {
+   "t": "p",
+   "text": "An example of the second kind: all subsets of a set X with symmetric difference Δ. The identity is ∅, and A Δ A = ∅, so every set is its own inverse. It is abelian."
+  },
+  {
+   "t": "h",
+   "text": "4. Reading a Cayley table"
+  },
+  {
+   "t": "p",
+   "text": "A finite operation can be written as a table: row a, column b holds a*b. Here is (ℤ₄, +), the numbers 0 to 3 with addition mod 4."
+  },
+  {
+   "t": "cells",
+   "tight": true,
+   "rows": [
+    {
+     "label": "",
+     "cells": [
+      {
+       "v": "·"
+      },
+      {
+       "v": "0"
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "3"
+      }
+     ]
+    },
+    {
+     "label": "",
+     "cells": [
+      {
+       "v": "0"
+      },
+      {
+       "v": "0",
+       "hl": true
+      },
+      {
+       "v": "1",
+       "hl": false
+      },
+      {
+       "v": "2",
+       "hl": false
+      },
+      {
+       "v": "3",
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "",
+     "cells": [
+      {
+       "v": "1"
+      },
+      {
+       "v": "1",
+       "hl": false
+      },
+      {
+       "v": "2",
+       "hl": false
+      },
+      {
+       "v": "3",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "hl": true
+      }
+     ]
+    },
+    {
+     "label": "",
+     "cells": [
+      {
+       "v": "2"
+      },
+      {
+       "v": "2",
+       "hl": false
+      },
+      {
+       "v": "3",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "hl": true
+      },
+      {
+       "v": "1",
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "",
+     "cells": [
+      {
+       "v": "3"
+      },
+      {
+       "v": "3",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "hl": true
+      },
+      {
+       "v": "1",
+       "hl": false
+      },
+      {
+       "v": "2",
+       "hl": false
+      }
+     ]
+    }
+   ],
+   "caption": "Table of (ℤ₄, +). The highlighted zeros mark inverse pairs: 1 + 3 = 0, 2 + 2 = 0. So 2 is its own inverse."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Identity:** its row and its column both copy the headers.",
+    "**Inverses:** find the identity inside the table; its row and column labels are inverse to each other.",
+    "**Commutative:** the table is symmetric about the main diagonal.",
+    "**Each once:** in a group every row and column has each element exactly once. Two equal entries ab = ac in a row would break cancellation."
+   ]
+  },
+  {
+   "t": "note",
+   "title": "\"Each once\" is not enough",
+   "text": "Subtraction mod 3 also has each element once in every row and column, but it is not associative: (0−1)−1 = 1 and 0−(1−1) = 0. The table test can reject a group, but it cannot prove one."
+  },
+  {
+   "t": "h",
+   "text": "5. Groups from modular arithmetic"
+  },
+  {
+   "t": "p",
+   "text": "**Addition.** (ℤₙ, + mod n) is a group for every n ≥ 1. The inverse of a is n − a (and 0 for 0). When is a its own inverse? 2a must be divisible by n. If n is odd, only a = 0 works. If n is even, 0 and n/2 work."
+  },
+  {
+   "t": "p",
+   "text": "**Multiplication.** 0 never has an inverse, so drop it. Is {1, ..., n−1} then a group? For n = 6 no: 2·3 = 0 falls out of the set. The number a has an inverse mod n exactly when gcd(a, n) = 1. So keep only those numbers. They form the group **Uₙ**, and its size is Euler's **φ(n)**. If n = p is prime, all of 1..p−1 stay."
+  },
+  {
+   "t": "formula",
+   "text": "φ(n) = n · Π (1 − 1/p) over the different primes p dividing n",
+   "where": "φ(n) = how many of 1..n share no factor with n. Reason: a fraction 1/p of the numbers is divisible by p; remove it for every prime. φ(12) = 12·(1/2)·(2/3) = 4, and U₁₂ = {1, 5, 7, 11}."
+  },
+  {
+   "t": "h",
+   "text": "6. Order of an element, cyclic groups"
+  },
+  {
+   "t": "p",
+   "text": "Combine an element a with itself again and again: a, a², a³, ... In a finite group two of these powers must be equal, say aⁱ = aʲ with i < j. Cancel aⁱ and you get aʲ⁻ⁱ = e, so you return to e at some time. The **order of a** is the smallest k ≥ 1 with aᵏ = e. In an additive group \"aᵏ\" means a + a + ... + a (k times). The identity is the only element of order 1."
+  },
+  {
+   "t": "p",
+   "text": "If the powers of one element, negative powers a⁻¹, a⁻², ... included, give the **whole** group, the group is **cyclic** and that element is a **generator**. Every cyclic group is abelian, because aⁱaʲ = aʲaⁱ."
+  },
+  {
+   "t": "graph",
+   "nodes": [
+    {
+     "id": "n0",
+     "label": "0",
+     "x": 1.5,
+     "y": 0,
+     "hl": true
+    },
+    {
+     "id": "n1",
+     "label": "1",
+     "x": 2.25,
+     "y": 0.21435935394489802,
+     "hl": false
+    },
+    {
+     "id": "n2",
+     "label": "2",
+     "x": 2.799038105676658,
+     "y": 0.7999999999999998,
+     "hl": false
+    },
+    {
+     "id": "n3",
+     "label": "3",
+     "x": 3,
+     "y": 1.6,
+     "hl": true
+    },
+    {
+     "id": "n4",
+     "label": "4",
+     "x": 2.799038105676658,
+     "y": 2.4,
+     "hl": false
+    },
+    {
+     "id": "n5",
+     "label": "5",
+     "x": 2.25,
+     "y": 2.985640646055102,
+     "hl": false
+    },
+    {
+     "id": "n6",
+     "label": "6",
+     "x": 1.5000000000000002,
+     "y": 3.2,
+     "hl": true
+    },
+    {
+     "id": "n7",
+     "label": "7",
+     "x": 0.7500000000000004,
+     "y": 2.9856406460551024,
+     "hl": false
+    },
+    {
+     "id": "n8",
+     "label": "8",
+     "x": 0.20096189432334222,
+     "y": 2.400000000000001,
+     "hl": false
+    },
+    {
+     "id": "n9",
+     "label": "9",
+     "x": 0,
+     "y": 1.6000000000000003,
+     "hl": true
+    },
+    {
+     "id": "n10",
+     "label": "10",
+     "x": 0.200961894323342,
+     "y": 0.7999999999999998,
+     "hl": false
+    },
+    {
+     "id": "n11",
+     "label": "11",
+     "x": 0.7499999999999993,
+     "y": 0.2143593539448987,
+     "hl": false
+    }
+   ],
+   "edges": [
+    {
+     "from": "n0",
+     "to": "n3"
+    },
+    {
+     "from": "n3",
+     "to": "n6"
+    },
+    {
+     "from": "n6",
+     "to": "n9"
+    },
+    {
+     "from": "n9",
+     "to": "n0"
+    }
+   ],
+   "caption": "ℤ₁₂ as a clock. Start at 0 and jump by 3: 3, 6, 9, 0. You return after 4 jumps, so the order of 3 is 4. The visited set {0, 3, 6, 9} is a subgroup. Jumping by 5 would visit all 12 numbers, so 5 is a generator."
+  },
+  {
+   "t": "formula",
+   "text": "order of aᵏ = n / gcd(n, k)",
+   "where": "a has order n. Jumping k steps on a circle of n points: you are back after the first multiple of k that is also a multiple of n, which takes lcm(n,k)/k = n/gcd(n,k) jumps."
+  },
+  {
+   "t": "p",
+   "text": "A generator needs gcd(n, k) = 1. So **a cyclic group of order n has φ(n) generators**. For ℤ₁₂ these are 1, 5, 7, 11."
+  },
+  {
+   "t": "example",
+   "title": "Orders in ℤ₁₂",
+   "problem": "Find the order of 8 in (ℤ₁₂, +), and count the elements of each order.",
+   "steps": [
+    "Order of 8 = 12/gcd(12, 8) = 12/4 = 3. Check: 8, 16 = 4, 24 = 0. Yes.",
+    "Order 1: only 0. Order 2: only 6.",
+    "Order 3: 4 and 8. Order 4: 3 and 9. Order 6: 2 and 10.",
+    "Order 12: 1, 5, 7, 11.",
+    "Pattern: for each divisor d of 12 there are φ(d) elements of order d. 1 + 1 + 2 + 2 + 2 + 4 = 12."
+   ],
+   "answer": "Order of 8 is 3; counts for orders 1, 2, 3, 4, 6, 12 are 1, 1, 2, 2, 2, 4"
+  },
+  {
+   "t": "h",
+   "text": "7. Subgroups"
+  },
+  {
+   "t": "p",
+   "text": "A **subgroup** is a subset that is a group under the same operation. You must check: it contains e, it is closed, and it contains inverses. One test does all three: a non-empty subset H is a subgroup when a, b in H always gives ab⁻¹ in H. (b = a gives e; then a = e gives inverses; then ab = a(b⁻¹)⁻¹ gives closure.) For a **finite** non-empty subset, closed is enough. Take a in it. Its powers stay inside and must reach e, and the power just before e is a⁻¹."
+  },
+  {
+   "t": "p",
+   "text": "Every subgroup of an abelian group is abelian, since the operation is the same. Every subgroup of a cyclic group is cyclic. And a cyclic group of order n has **exactly one subgroup for each divisor of n**."
+  },
+  {
+   "t": "graph",
+   "gapX": 110,
+   "gapY": 110,
+   "nodes": [
+    {
+     "id": "1",
+     "label": "{0}\nsize 1",
+     "x": 1,
+     "y": 3,
+     "hl": false
+    },
+    {
+     "id": "2",
+     "label": "⟨6⟩\nsize 2",
+     "x": 0.2,
+     "y": 2,
+     "hl": false
+    },
+    {
+     "id": "3",
+     "label": "⟨4⟩\nsize 3",
+     "x": 1.8,
+     "y": 2,
+     "hl": false
+    },
+    {
+     "id": "4",
+     "label": "⟨3⟩\nsize 4",
+     "x": 0.2,
+     "y": 1,
+     "hl": false
+    },
+    {
+     "id": "6",
+     "label": "⟨2⟩\nsize 6",
+     "x": 1.8,
+     "y": 1,
+     "hl": false
+    },
+    {
+     "id": "12",
+     "label": "ℤ₁₂\nsize 12",
+     "x": 1,
+     "y": 0,
+     "hl": false
+    }
+   ],
+   "edges": [
+    {
+     "from": "1",
+     "to": "2",
+     "dir": false
+    },
+    {
+     "from": "1",
+     "to": "3",
+     "dir": false
+    },
+    {
+     "from": "2",
+     "to": "4",
+     "dir": false
+    },
+    {
+     "from": "2",
+     "to": "6",
+     "dir": false
+    },
+    {
+     "from": "3",
+     "to": "6",
+     "dir": false
+    },
+    {
+     "from": "4",
+     "to": "12",
+     "dir": false
+    },
+    {
+     "from": "6",
+     "to": "12",
+     "dir": false
+    }
+   ],
+   "caption": "All subgroups of ℤ₁₂, ordered by ⊆. ⟨a⟩ means \"everything generated by a\". The six sizes are the six divisors of 12, and the picture is the Hasse diagram of D(12)."
+  },
+  {
+   "t": "p",
+   "text": "**A group is never the union of two proper subgroups H and K.** If it were, neither would contain the other. Take h in H but not in K, and k in K but not in H. Where is hk? If hk is in H, then k = h⁻¹(hk) is in H, a contradiction. If it is in K, then h is in K, again a contradiction."
+  },
+  {
+   "t": "h",
+   "text": "8. Lagrange's theorem"
+  },
+  {
+   "t": "p",
+   "text": "Let H be a subgroup of a finite group G. For any g, the set gH = {gh : h in H} is a **coset**. It is a shifted copy of H. Cosets have two properties: each has exactly |H| elements (cancellation: different h give different gh), and two cosets are equal or disjoint (if x lies in both gH and kH, then gH = xH = kH). Every g lies in its own coset gH, because e is in H. So they tile G in equal blocks."
+  },
+  {
+   "t": "cells",
+   "rows": [
+    {
+     "label": "H = 0 + H",
+     "cells": [
+      {
+       "v": "0",
+       "hl": true
+      },
+      {
+       "v": "4",
+       "hl": true
+      },
+      {
+       "v": "8",
+       "hl": true
+      }
+     ]
+    },
+    {
+     "label": "1 + H",
+     "cells": [
+      {
+       "v": "1",
+       "hl": false
+      },
+      {
+       "v": "5",
+       "hl": false
+      },
+      {
+       "v": "9",
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "2 + H",
+     "cells": [
+      {
+       "v": "2",
+       "hl": false
+      },
+      {
+       "v": "6",
+       "hl": false
+      },
+      {
+       "v": "10",
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "3 + H",
+     "cells": [
+      {
+       "v": "3",
+       "hl": false
+      },
+      {
+       "v": "7",
+       "hl": false
+      },
+      {
+       "v": "11",
+       "hl": false
+      }
+     ]
+    }
+   ],
+   "caption": "G = ℤ₁₂ and H = {0, 4, 8}. Four cosets of size 3 cover all 12 elements with no overlap: 12 = 4·3."
+  },
+  {
+   "t": "formula",
+   "text": "|H| divides |G|",
+   "where": "Lagrange: H is a subgroup of a finite group G. The number of cosets is |G| / |H|."
+  },
+  {
+   "t": "p",
+   "text": "What follows from it:"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "The powers of a form a subgroup whose size is the order of a. So **the order of every element divides |G|**, and a^|G| = e.",
+    "**A group of prime order p is cyclic.** Any a ≠ e has order dividing p and not 1, so p. It generates everything.",
+    "**Every group with at most 5 elements is abelian.** Sizes 1, 2, 3, 5 are trivial or prime. In size 4, either some element has order 4 (cyclic), or all have order 1 or 2, and then x² = e for all x."
+   ]
+  },
+  {
+   "t": "note",
+   "title": "The converse is false",
+   "text": "A divisor of |G| need not be the size of a subgroup. The group A₄ (the 12 even permutations of 4 things) has no subgroup of size 6. For cyclic groups the converse does hold."
+  },
+  {
+   "t": "example",
+   "title": "Use Lagrange to pin down a size",
+   "problem": "G has 45 elements. H is a subgroup with H ≠ G. H contains an element of order 5 and has at least 6 elements. Find |H|.",
+   "steps": [
+    "|H| divides 45: possible sizes 1, 3, 5, 9, 15, 45.",
+    "H contains an element of order 5. Apply Lagrange inside H: 5 divides |H|. Left: 5, 15, 45.",
+    "At least 6 elements: 5 is out. H ≠ G: 45 is out."
+   ],
+   "answer": "15"
+  },
+  {
+   "t": "h",
+   "text": "9. The smallest non-abelian group: S₃"
+  },
+  {
+   "t": "p",
+   "text": "**Sₙ** is the group of all n! arrangements (permutations) of n things, with composition as the operation. S₃ has 6 elements. Let p swap places 1 and 2, and let q swap places 2 and 3. Apply both, in the two possible orders."
+  },
+  {
+   "t": "graph",
+   "gapX": 120,
+   "gapY": 62,
+   "nodes": [
+    {
+     "id": "a01",
+     "label": "1",
+     "x": 0,
+     "y": 0
+    },
+    {
+     "id": "a11",
+     "label": "1",
+     "x": 1,
+     "y": 0
+    },
+    {
+     "id": "a21",
+     "label": "1",
+     "x": 2,
+     "y": 0
+    },
+    {
+     "id": "a02",
+     "label": "2",
+     "x": 0,
+     "y": 1
+    },
+    {
+     "id": "a12",
+     "label": "2",
+     "x": 1,
+     "y": 1
+    },
+    {
+     "id": "a22",
+     "label": "2",
+     "x": 2,
+     "y": 1
+    },
+    {
+     "id": "a03",
+     "label": "3",
+     "x": 0,
+     "y": 2
+    },
+    {
+     "id": "a13",
+     "label": "3",
+     "x": 1,
+     "y": 2
+    },
+    {
+     "id": "a23",
+     "label": "3",
+     "x": 2,
+     "y": 2
+    },
+    {
+     "id": "b01",
+     "label": "1",
+     "x": 3,
+     "y": 0
+    },
+    {
+     "id": "b11",
+     "label": "1",
+     "x": 4,
+     "y": 0
+    },
+    {
+     "id": "b21",
+     "label": "1",
+     "x": 5,
+     "y": 0
+    },
+    {
+     "id": "b02",
+     "label": "2",
+     "x": 3,
+     "y": 1
+    },
+    {
+     "id": "b12",
+     "label": "2",
+     "x": 4,
+     "y": 1
+    },
+    {
+     "id": "b22",
+     "label": "2",
+     "x": 5,
+     "y": 1
+    },
+    {
+     "id": "b03",
+     "label": "3",
+     "x": 3,
+     "y": 2
+    },
+    {
+     "id": "b13",
+     "label": "3",
+     "x": 4,
+     "y": 2
+    },
+    {
+     "id": "b23",
+     "label": "3",
+     "x": 5,
+     "y": 2
+    }
+   ],
+   "edges": [
+    {
+     "from": "a01",
+     "to": "a11",
+     "hl": true
+    },
+    {
+     "from": "a02",
+     "to": "a13",
+     "hl": false
+    },
+    {
+     "from": "a03",
+     "to": "a12",
+     "hl": false
+    },
+    {
+     "from": "a11",
+     "to": "a22",
+     "hl": true
+    },
+    {
+     "from": "a12",
+     "to": "a21",
+     "hl": false
+    },
+    {
+     "from": "a13",
+     "to": "a23",
+     "hl": false
+    },
+    {
+     "from": "b01",
+     "to": "b12",
+     "hl": true
+    },
+    {
+     "from": "b02",
+     "to": "b11",
+     "hl": false
+    },
+    {
+     "from": "b03",
+     "to": "b13",
+     "hl": false
+    },
+    {
+     "from": "b11",
+     "to": "b21",
+     "hl": false
+    },
+    {
+     "from": "b12",
+     "to": "b23",
+     "hl": true
+    },
+    {
+     "from": "b13",
+     "to": "b22",
+     "hl": false
+    }
+   ],
+   "caption": "Left: first q, then p. Follow the marked path: 1 ends at 2. Right: first p, then q. Now 1 ends at 3. The results differ, so pq ≠ qp."
+  },
+  {
+   "t": "p",
+   "text": "S₃ has one element of order 1, three swaps of order 2 and two rotations of order 3. No element has order 6, so S₃ is not cyclic."
+  },
+  {
+   "t": "h",
+   "text": "10. Product groups"
+  },
+  {
+   "t": "p",
+   "text": "**G × H** is the set of pairs (g, h), combined part by part. Its size is |G|·|H|. A pair returns to the identity only when both parts do at the same time, so:"
+  },
+  {
+   "t": "formula",
+   "text": "order of (a, b) = lcm(order of a, order of b)",
+   "where": "Finite orders. As a result, ℤₘ × ℤₙ is cyclic exactly when gcd(m, n) = 1."
+  },
+  {
+   "t": "example",
+   "title": "Elements of a given order in a product",
+   "problem": "How many elements of order 6 are in ℤ₄ × ℤ₆? Is this group cyclic?",
+   "steps": [
+    "Orders in ℤ₄: 1 (one element), 2 (one), 4 (two). Orders in ℤ₆: 1 (one), 2 (one), 3 (two), 6 (two).",
+    "Need lcm = 6. Order 4 in the first part is impossible, since 4 does not divide 6. So the first order is 1 or 2.",
+    "First order 1 (1 element): second must be 6 (2 elements): 2 pairs.",
+    "First order 2 (1 element): second is 3 or 6 (2 + 2 = 4 elements): 4 pairs.",
+    "Total 2 + 4 = 6. Cyclic? The largest order is lcm(4, 6) = 12, less than 24."
+   ],
+   "answer": "6 elements; not cyclic"
+  },
+  {
+   "t": "p",
+   "text": "If the condition is about each part alone, like \"x is its own inverse\", simply multiply the counts of the parts. \"Order exactly 6\" is not such a condition, so it needs the lcm rule."
+  },
+  {
+   "t": "h",
+   "text": "10a. When are two groups \"the same\"?"
+  },
+  {
+   "t": "p",
+   "text": "A **homomorphism** is a function f from one group to another that respects the operations: f(ab) = f(a)f(b). Example: f(x) = x mod 4 from (ℤ, +) to (ℤ₄, +), because the remainder of a sum is the sum of the remainders mod 4. It always sends identity to identity: f(e) = f(ee) = f(e)f(e), and cancelling f(e) leaves e = f(e). It also sends inverses to inverses, because f(a)f(a⁻¹) = f(e) = e."
+  },
+  {
+   "t": "p",
+   "text": "An **isomorphism** is a homomorphism that is also a bijection. Then the two groups are the same up to renaming: same orders of elements, and both cyclic or both not. For example x → (x mod 2, x mod 3) is an isomorphism from ℤ₆ to ℤ₂ × ℤ₃. To show that two groups are **not** isomorphic, find a difference, such as an element of order 4 in only one of them."
+  },
+  {
+   "t": "h",
+   "text": "11. Mistakes to avoid"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "Calling (ℕ, +) a group. There are no negatives; it is a monoid when 0 is included.",
+    "Forgetting closure. Odd integers under + are not even closed: 1 + 1 = 2.",
+    "Using complement as the inverse in (P(X), Δ). The inverse of A is A.",
+    "Reading Lagrange backwards. It only rules sizes out.",
+    "Testing one bracketing with nice numbers and calling it associative. One failure disproves it, but one success proves nothing."
+   ]
+  },
+  {
+   "t": "check",
+   "q": "Is U₈ = {1, 3, 5, 7} under multiplication mod 8 cyclic? Compare with U₁₀ = {1, 3, 7, 9}.",
+   "a": "U₈: 3² = 9 = 1, 5² = 25 = 1, 7² = 49 = 1. All orders are 1 or 2, so there is no element of order 4 and it is not cyclic. U₁₀: 3, 9, 27 = 7, 21 = 1. So 3 has order 4 and U₁₀ is cyclic. Same size, different structure."
+  },
+  {
+   "t": "check",
+   "q": "What structure is ({0, 1, 2, ...}, max)?",
+   "a": "Closed and associative, and the identity is 0 because max(a, 0) = a. But max(a, b) = 0 is impossible for a > 0, so there are no inverses. A commutative monoid."
+  },
+  {
+   "t": "check",
+   "q": "How many generators does a cyclic group of order 60 have, and how many subgroups?",
+   "a": "φ(60) = 60·(1/2)·(2/3)·(4/5) = 16 generators. 60 = 2²·3·5 has 3·2·2 = 12 divisors, so 12 subgroups."
+  },
+  {
+   "t": "check",
+   "q": "On a set with 3 elements, how many binary operations have an identity element?",
+   "a": "Choose the identity: 3 ways. Its row and column are then fixed. The other 2×2 = 4 cells are free with 3 values each: 3⁴ = 81. Total 3·81 = 243. There is no double counting because an identity is unique."
+  },
+  {
+   "t": "check",
+   "q": "In a group with a⁵ = e and a³ = e, what is a?",
+   "a": "The order of a divides both 5 and 3, so it is 1 and a = e. Directly: a = a⁶·a⁻⁵ = e·e = e."
+  }
+ ]
+}

@@ -1,0 +1,1188 @@
+{
+ "id": "ga-vocab",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "What is tested"
+  },
+  {
+   "t": "p",
+   "text": "You are not expected to know every word in the dictionary. The question nearly always gives you **clues**: the rest of the sentence, a series of related words, or options that look alike. So this chapter teaches two things: how to use the clues, and a compact list of words and idioms worth knowing."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Type",
+    "What you must do"
+   ],
+   "rows": [
+    [
+     "Fill the blank",
+     "find the word that fits meaning, tone and grammar"
+    ],
+    [
+     "Synonym / replacement",
+     "find a word with the same meaning **in that sentence**"
+    ],
+    [
+     "Antonym",
+     "find the opposite"
+    ],
+    [
+     "Order of strength",
+     "continue a series from weak to strong"
+    ],
+    [
+     "Idiom or phrase",
+     "give the hidden meaning, not the word-by-word meaning"
+    ],
+    [
+     "Look-alike words",
+     "choose the spelling that has the needed meaning"
+    ],
+    [
+     "Word group",
+     "find the word that belongs with the given words"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "A **synonym** is a word with nearly the same meaning (quick, fast). An **antonym** is a word with the opposite meaning (quick, slow)."
+  },
+  {
+   "t": "h",
+   "text": "Read the clue before the options"
+  },
+  {
+   "t": "p",
+   "text": "Options are designed to pull you. A word that looks clever or familiar feels right. So first cover the options and put your own simple word in the blank. Then find the option nearest to it."
+  },
+  {
+   "t": "p",
+   "text": "**Signal words** tell you which way the sentence turns. Think of the sentence as a road. \"Because\" keeps you going in the same direction. \"Although\" makes a U-turn."
+  },
+  {
+   "t": "graph",
+   "caption": "A signal word decides whether the blank agrees with the clue or opposes it.",
+   "nodes": [
+    {
+     "id": "c",
+     "label": "clue in the\nsentence",
+     "x": 0,
+     "y": 0.5,
+     "shape": "box"
+    },
+    {
+     "id": "s",
+     "label": "because, so,\nand, therefore",
+     "x": 1.8,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "o",
+     "label": "although, but,\ndespite, however",
+     "x": 1.8,
+     "y": 1,
+     "shape": "box"
+    },
+    {
+     "id": "x",
+     "label": "blank has a\nsimilar sense",
+     "x": 3.6,
+     "y": 0,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "y",
+     "label": "blank has the\nopposite sense",
+     "x": 3.6,
+     "y": 1,
+     "shape": "box",
+     "hl": true
+    }
+   ],
+   "edges": [
+    {
+     "from": "c",
+     "to": "s"
+    },
+    {
+     "from": "c",
+     "to": "o"
+    },
+    {
+     "from": "s",
+     "to": "x"
+    },
+    {
+     "from": "o",
+     "to": "y"
+    }
+   ]
+  },
+  {
+   "t": "example",
+   "title": "Fill the blank",
+   "problem": "\"Although the manual was long, its explanations were so __ that even a beginner could follow them.\" Options: verbose, lucid, redundant, obscure.",
+   "steps": [
+    "The clue is \"even a beginner could follow them\". My own word: **clear**.",
+    "\"Although the manual was long\" sets up a contrast: long, but still good. So the blank is positive.",
+    "verbose = using too many words, redundant = not needed, obscure = hard to understand. All three are negative.",
+    "lucid = clear and easy to understand."
+   ],
+   "answer": "lucid"
+  },
+  {
+   "t": "p",
+   "text": "One word can have several meanings. \"Resolve\" means a firm decision in \"her resolve was strong\", but it means settle in \"resolve the dispute\". Always put the option back in the sentence and read it."
+  },
+  {
+   "t": "example",
+   "title": "A contrast word that is only a frame",
+   "problem": "\"Despite the heavy losses, her __ to rebuild the shop did not weaken.\" Options: hesitation, resolve, regret, revolve.",
+   "steps": [
+    "\"Despite the heavy losses\" is the bad news. The main part goes against it, so the blank is something positive and strong.",
+    "Grammar: after \"her\" we need a noun. \"revolve\" (turn round) is a verb. It is there only because it looks like \"resolve\".",
+    "hesitation and regret are negative. Also, \"her regret to rebuild\" is not good English.",
+    "resolve (noun) = firm decision. \"Her resolve to rebuild did not weaken\" makes sense."
+   ],
+   "answer": "resolve"
+  },
+  {
+   "t": "h",
+   "text": "Tone and strength"
+  },
+  {
+   "t": "p",
+   "text": "If two options have the right meaning, compare two more things. **Tone**: is the word praise or criticism? \"Thrifty\" praises a person who saves money, while \"stingy\" blames him. **Strength**: how strong is the word? \"Annoyed\" and \"furious\" are both about anger, but they are not equal."
+  },
+  {
+   "t": "cells",
+   "caption": "Strength rises from left to right in each row. The strongest word is highlighted.",
+   "rows": [
+    {
+     "label": "heat",
+     "cells": [
+      {
+       "v": "warm"
+      },
+      {
+       "v": "hot"
+      },
+      {
+       "v": "scorching",
+       "hl": true
+      }
+     ]
+    },
+    {
+     "label": "anger",
+     "cells": [
+      {
+       "v": "annoyed"
+      },
+      {
+       "v": "angry"
+      },
+      {
+       "v": "furious",
+       "hl": true
+      }
+     ]
+    },
+    {
+     "label": "joy",
+     "cells": [
+      {
+       "v": "pleased"
+      },
+      {
+       "v": "delighted"
+      },
+      {
+       "v": "ecstatic",
+       "hl": true
+      }
+     ]
+    },
+    {
+     "label": "cold",
+     "cells": [
+      {
+       "v": "cool"
+      },
+      {
+       "v": "cold"
+      },
+      {
+       "v": "freezing",
+       "hl": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "In a strength question, every step must go up, and all words must describe the **same thing**. \"Warm, hot, sunny\" fails because sunny is about light and not about more heat. Also learn hungry → famished (very hungry) and dry → arid (very dry)."
+  },
+  {
+   "t": "p",
+   "text": "More chains to know: damp → wet → soaked; whisper → talk → shout; sip → drink → gulp; surprised → astonished; afraid → terrified; tired → exhausted; big → enormous; small → tiny. To **soak** is to make very wet, and to **gulp** is to swallow fast in large amounts. **Parched** is dried out completely, and it is placed above arid in such chains, although dictionaries give \"very dry\" for both. **Fazed** means disturbed or worried, and **daunted** is stronger: discouraged by a hard task."
+  },
+  {
+   "t": "example",
+   "title": "Order of strength",
+   "problem": "Which word completes the series: drizzle → rain → __ ? Options: cloud, downpour, puddle, breeze.",
+   "steps": [
+    "Say what grows: the **amount of falling rain**. Drizzle is light rain, and rain is stronger.",
+    "The next word must be very heavy rain.",
+    "cloud, puddle and breeze are about weather, but none is a kind of falling rain. downpour = heavy rain."
+   ],
+   "answer": "downpour"
+  },
+  {
+   "t": "h",
+   "text": "Break the word into parts"
+  },
+  {
+   "t": "p",
+   "text": "Many English words are built from a prefix (front part), a root and a suffix (end part). If you know the prefix, you can often guess whether the word is positive, negative or opposite."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Prefix",
+    "Sense",
+    "Examples"
+   ],
+   "rows": [
+    [
+     "mal- / bene-",
+     "bad / good",
+     "malfunction / beneficial"
+    ],
+    [
+     "anti- / pro-",
+     "against / for",
+     "antisocial / pro-reform"
+    ],
+    [
+     "inter- / intra-",
+     "between / within",
+     "international / intranet"
+    ],
+    [
+     "pre- / post-",
+     "before / after",
+     "preview / postpone"
+    ],
+    [
+     "sub- / hyper-",
+     "under / too much",
+     "submarine / hyperactive"
+    ],
+    [
+     "omni-",
+     "all",
+     "omnipresent = present everywhere"
+    ],
+    [
+     "mis-",
+     "wrongly",
+     "misread, mislead"
+    ],
+    [
+     "un-, in-, im-, il-, ir-",
+     "not",
+     "unfair, invisible, impossible, illegal, irregular"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The **suffix** tells you the part of speech, and that alone can remove options."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Suffix",
+    "Makes a",
+    "Examples"
+   ],
+   "rows": [
+    [
+     "-tion, -ment, -ness, -ity",
+     "noun",
+     "creation, movement, kindness, clarity"
+    ],
+    [
+     "-ful, -ous, -able, -less",
+     "adjective",
+     "helpful, famous, washable, useless (-less = without)"
+    ],
+    [
+     "-ise / -ize, -ify",
+     "verb",
+     "modernise, simplify"
+    ],
+    [
+     "-ly",
+     "usually an adverb",
+     "clearly, slowly (but \"friendly\" is an adjective)"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "A few roots also help: **-cide** = killing (insecticide), **-phobia** = fear (hydrophobia = fear of water), **-ology** = study of (geology), **auto-** = self (autobiography), **mono-** = one (monotone), **multi-** = many (multilingual), **semi-** = half or partly (semicircle)."
+  },
+  {
+   "t": "note",
+   "title": "A guess, not a proof",
+   "text": "Prefixes sometimes mislead. \"Invaluable\" means **very valuable**, not \"without value\". \"Inflammable\" means **easily set on fire**. Use the sentence to confirm the guess."
+  },
+  {
+   "t": "h",
+   "text": "Words worth knowing"
+  },
+  {
+   "t": "p",
+   "text": "Learn each word with a short picture, not alone. The third column gives that picture."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Word",
+    "Meaning",
+    "Picture"
+   ],
+   "rows": [
+    [
+     "myopic",
+     "short-sighted; not thinking ahead",
+     "selling the well to buy water"
+    ],
+    [
+     "pragmatic",
+     "practical",
+     "choosing what works"
+    ],
+    [
+     "ambivalence",
+     "mixed feelings",
+     "wanting to go and to stay"
+    ],
+    [
+     "resolve (noun)",
+     "firm decision",
+     "she kept her resolve"
+    ],
+    [
+     "expedite",
+     "speed up",
+     "expedite a passport"
+    ],
+    [
+     "mitigate",
+     "make less severe",
+     "trees mitigate heat"
+    ],
+    [
+     "exacerbate",
+     "make worse",
+     "salt on a wound"
+    ],
+    [
+     "ubiquitous",
+     "found everywhere",
+     "mobile phones"
+    ],
+    [
+     "ephemeral",
+     "lasting a short time",
+     "a soap bubble"
+    ],
+    [
+     "candid",
+     "frank, open",
+     "a candid reply"
+    ],
+    [
+     "meticulous",
+     "very careful about detail",
+     "a watchmaker"
+    ],
+    [
+     "frugal",
+     "careful with money",
+     "repairs old shoes"
+    ],
+    [
+     "benevolent",
+     "kind, wanting to do good",
+     "a generous king"
+    ],
+    [
+     "reticent",
+     "unwilling to speak",
+     "one-word answers"
+    ],
+    [
+     "garrulous",
+     "talks too much",
+     "a talkative neighbour"
+    ],
+    [
+     "arduous",
+     "needing great effort",
+     "a steep climb"
+    ],
+    [
+     "daunted",
+     "discouraged, a little afraid",
+     "facing a huge task"
+    ],
+    [
+     "redundant",
+     "more than needed",
+     "two words, same meaning"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Here is a second set of common test words, with an opposite or a close word where that helps."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Word",
+    "Meaning",
+    "Compare with"
+   ],
+   "rows": [
+    [
+     "lucid",
+     "clear, easy to understand",
+     "opposite: obscure"
+    ],
+    [
+     "verbose",
+     "uses too many words",
+     "opposite: concise"
+    ],
+    [
+     "concise",
+     "short but complete",
+     "a concise summary"
+    ],
+    [
+     "ambiguous",
+     "has more than one possible meaning",
+     "opposite: clear"
+    ],
+    [
+     "obsolete",
+     "no longer used",
+     "opposite: current"
+    ],
+    [
+     "plausible",
+     "seems likely to be true",
+     "a plausible excuse"
+    ],
+    [
+     "feasible",
+     "possible to do in practice",
+     "a feasible plan"
+    ],
+    [
+     "inevitable",
+     "cannot be avoided",
+     "death and taxes"
+    ],
+    [
+     "futile",
+     "useless, sure to fail",
+     "opposite: fruitful"
+    ],
+    [
+     "trivial",
+     "of little importance",
+     "opposite: significant"
+    ],
+    [
+     "lucrative",
+     "makes a lot of money",
+     "a lucrative job"
+    ],
+    [
+     "stringent",
+     "strict",
+     "stringent rules"
+    ],
+    [
+     "prudent",
+     "wise and careful",
+     "opposite: reckless"
+    ],
+    [
+     "diligent",
+     "hard-working and careful",
+     "opposite: lazy"
+    ],
+    [
+     "tenacious",
+     "does not give up",
+     "holds on firmly"
+    ],
+    [
+     "adamant",
+     "refuses to change his mind",
+     "close: obstinate (stubborn)"
+    ],
+    [
+     "impartial",
+     "fair to all sides",
+     "opposite: biased"
+    ],
+    [
+     "sceptical",
+     "full of doubt",
+     "opposite: trusting"
+    ],
+    [
+     "gullible",
+     "easily fooled",
+     "believes every advert"
+    ],
+    [
+     "reluctant",
+     "unwilling",
+     "opposite: eager"
+    ],
+    [
+     "indifferent",
+     "not interested, does not care",
+     "opposite: concerned"
+    ],
+    [
+     "amiable",
+     "friendly",
+     "opposite: hostile"
+    ],
+    [
+     "colossal",
+     "extremely large",
+     "opposite: tiny"
+    ],
+    [
+     "fortuitous",
+     "happening by chance, often lucky",
+     "opposite: planned"
+    ],
+    [
+     "refute",
+     "prove wrong",
+     "refute a claim"
+    ],
+    [
+     "endorse",
+     "support openly",
+     "endorse a plan"
+    ],
+    [
+     "deter",
+     "discourage from doing",
+     "locks deter thieves"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Words in groups"
+  },
+  {
+   "t": "p",
+   "text": "Another question gives you three words of similar meaning and asks for the fourth. Say the shared idea in one simple word. Then look for the option with that idea. The opposite of the idea is often among the options as a trap."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Shared idea",
+    "Words",
+    "Opposite group"
+   ],
+   "rows": [
+    [
+     "make faster",
+     "expedite, hasten, accelerate",
+     "delay, impede, retard (= slow down)"
+    ],
+    [
+     "make less bad",
+     "mitigate, alleviate, ease",
+     "aggravate, exacerbate, worsen"
+    ],
+    [
+     "praise",
+     "commend, laud, compliment",
+     "condemn, censure, criticise"
+    ],
+    [
+     "brave",
+     "bold, intrepid, courageous",
+     "timid, cowardly"
+    ],
+    [
+     "stubborn",
+     "obstinate, adamant, rigid",
+     "flexible, yielding"
+    ],
+    [
+     "careful with money",
+     "frugal, thrifty, economical",
+     "wasteful, extravagant"
+    ],
+    [
+     "careless",
+     "negligent, inattentive",
+     "meticulous, diligent"
+    ],
+    [
+     "real",
+     "genuine, authentic",
+     "fake, counterfeit"
+    ],
+    [
+     "happy",
+     "pleased, delighted, ecstatic",
+     "sad, miserable"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "**Opposites** are easy to learn as pairs: protagonist (main character) / antagonist (the opponent), optimist / pessimist, ascend / descend, explicit (said openly) / implicit (hinted), transparent / opaque, scarce / abundant, novice (beginner) / expert, lethargic (without energy) / energetic, mitigate / exacerbate, reticent / garrulous."
+  },
+  {
+   "t": "p",
+   "text": "More pairs: expand / contract, reveal / conceal, permit / forbid, victory / defeat, temporary / permanent, artificial / natural, ancient / modern, generous / selfish, arrogant / humble, guilty / innocent. Do not confuse an opposite with a word that only **looks** related to the subject. For \"protagonist\", the opposite is antagonist. A wrong option may simply start or end with similar letters."
+  },
+  {
+   "t": "h",
+   "text": "Look-alikes and sound-alikes"
+  },
+  {
+   "t": "p",
+   "text": "The examiner likes words that differ by one or two letters. Learn a small hook for each pair."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Pair",
+    "Difference",
+    "Hook"
+   ],
+   "rows": [
+    [
+     "affect / effect",
+     "affect: usually a verb, to influence / effect: usually a noun, a result",
+     "**a**ffect = **a**ction, **e**ffect = **e**nd result"
+    ],
+    [
+     "principal / principle",
+     "head, main / a rule",
+     "the princi**pal** is your **pal**"
+    ],
+    [
+     "stationary / stationery",
+     "not moving / paper and pens",
+     "station**e**ry has **e**nvelopes"
+    ],
+    [
+     "complement / compliment",
+     "completes / praise",
+     "compl**e**ment compl**e**tes"
+    ],
+    [
+     "advise / advice",
+     "verb / noun",
+     "advice is a thing, like ice"
+    ],
+    [
+     "lose / loose",
+     "fail to keep / not tight",
+     "lose has lost an o"
+    ],
+    [
+     "eminent / imminent",
+     "famous / about to happen",
+     "**imm**inent = **imm**ediate"
+    ],
+    [
+     "faze / phase",
+     "disturb / a stage",
+     "phase 1, phase 2"
+    ],
+    [
+     "fare / fair",
+     "ticket price / just",
+     "a fair fare"
+    ],
+    [
+     "elicit / illicit",
+     "draw out / illegal",
+     "**ill**icit = **ill**egal"
+    ],
+    [
+     "discreet / discrete",
+     "careful not to reveal / separate",
+     "in discr**ete** the e's are separated by t"
+    ],
+    [
+     "accept / except",
+     "take, agree / leaving out",
+     "**ex**cept = **ex**clude"
+    ],
+    [
+     "adapt / adopt",
+     "change to fit / take as your own",
+     "ad**o**pt a child, ad**a**pt to a new city"
+    ],
+    [
+     "precede / proceed",
+     "come before / go forward",
+     "**pre**cede: pre- = before"
+    ],
+    [
+     "adverse / averse",
+     "harmful / strongly disliking",
+     "adverse weather; averse **to** risk"
+    ],
+    [
+     "cite / site / sight",
+     "quote / place / thing seen",
+     "cite a paper, a building site, a fine sight"
+    ],
+    [
+     "council / counsel",
+     "a committee / advice",
+     "a city council"
+    ],
+    [
+     "moral / morale",
+     "about right and wrong / confidence of a group",
+     "the team’s morale is high"
+    ],
+    [
+     "economic / economical",
+     "of the economy / not wasteful",
+     "economic policy; an economical car"
+    ],
+    [
+     "ingenious / ingenuous",
+     "clever / innocent, too trusting",
+     "in**genious** ~ **genius**"
+    ],
+    [
+     "allusion / illusion",
+     "indirect mention / false impression",
+     "illusion: a trick on the eye"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "\"Effect\" can also be a verb: \"to **effect** a change\" means to bring it about. \"Discrete\" is a word you already use in Discrete Mathematics: separate items, not a continuous flow."
+  },
+  {
+   "t": "example",
+   "title": "Two look-alikes in one sentence",
+   "problem": "\"The new rule will __ everyone, and its main __ will be seen next year.\" Choose the pair: (A) effect, affect (B) affect, effect (C) affect, affect (D) effect, effect.",
+   "steps": [
+    "Blank 1 comes after \"will\", so it needs a verb. The rule acts on people, so the meaning is influence: **affect**. Options A and D go.",
+    "Blank 2 comes after \"its main\", so it needs a noun meaning result: **effect**. Option C goes."
+   ],
+   "answer": "(B) affect, effect"
+  },
+  {
+   "t": "h",
+   "text": "Idioms"
+  },
+  {
+   "t": "p",
+   "text": "An **idiom** is a group of words with a meaning you cannot get from the single words. If an option gives the word-by-word meaning, it is usually the trap."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Idiom",
+    "Meaning"
+   ],
+   "rows": [
+    [
+     "once in a blue moon",
+     "very rarely"
+    ],
+    [
+     "at the eleventh hour",
+     "at the last moment"
+    ],
+    [
+     "bite the bullet",
+     "accept something hard and do it"
+    ],
+    [
+     "burn the midnight oil",
+     "work late into the night"
+    ],
+    [
+     "hit the nail on the head",
+     "be exactly right"
+    ],
+    [
+     "cut corners",
+     "skip steps to save time or money, so quality falls"
+    ],
+    [
+     "a blessing in disguise",
+     "something that looks bad but turns out good"
+    ],
+    [
+     "spill the beans; let the cat out of the bag",
+     "reveal a secret (the second one usually by mistake)"
+    ],
+    [
+     "beat around the bush",
+     "avoid the main point"
+    ],
+    [
+     "break the ice",
+     "make people relaxed at a first meeting"
+    ],
+    [
+     "turn a blind eye",
+     "ignore something on purpose"
+    ],
+    [
+     "pull someone's leg",
+     "tease someone"
+    ],
+    [
+     "the last straw",
+     "the final problem that ends your patience"
+    ],
+    [
+     "see eye to eye",
+     "agree fully"
+    ],
+    [
+     "sit on the fence",
+     "refuse to take a side"
+    ],
+    [
+     "a white elephant",
+     "a costly thing of little use"
+    ],
+    [
+     "leave no stone unturned",
+     "try everything possible"
+    ],
+    [
+     "back to square one",
+     "back to the start after a failure"
+    ],
+    [
+     "read between the lines",
+     "find a meaning that is not said openly"
+    ],
+    [
+     "face the music",
+     "accept the unpleasant result of what you did"
+    ],
+    [
+     "add fuel to the fire",
+     "make a quarrel or bad situation worse"
+    ],
+    [
+     "call it a day",
+     "stop working"
+    ],
+    [
+     "a piece of cake",
+     "a very easy task"
+    ],
+    [
+     "cost an arm and a leg",
+     "be very expensive"
+    ],
+    [
+     "under the weather",
+     "slightly ill"
+    ],
+    [
+     "on cloud nine",
+     "very happy"
+    ],
+    [
+     "turn over a new leaf",
+     "start behaving better"
+    ],
+    [
+     "nip in the bud",
+     "stop something at an early stage"
+    ],
+    [
+     "bury the hatchet",
+     "end a quarrel"
+    ],
+    [
+     "red tape",
+     "slow official rules and paperwork"
+    ],
+    [
+     "take with a grain of salt",
+     "not believe completely"
+    ],
+    [
+     "through thick and thin",
+     "in good and bad times"
+    ],
+    [
+     "by leaps and bounds",
+     "very fast (progress)"
+    ],
+    [
+     "smell a rat",
+     "suspect that something is wrong"
+    ],
+    [
+     "the ball is in your court",
+     "it is your turn to act or decide"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Phrasal verbs"
+  },
+  {
+   "t": "p",
+   "text": "A **phrasal verb** is a verb plus a small word, and the small word changes the meaning. Compare the family of \"put\" and \"look\": the verb is the same but the meanings are far apart."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Phrasal verb",
+    "Meaning",
+    "Phrasal verb",
+    "Meaning"
+   ],
+   "rows": [
+    [
+     "put off",
+     "postpone",
+     "look into",
+     "investigate"
+    ],
+    [
+     "put up with",
+     "tolerate",
+     "look down on",
+     "think of as lower"
+    ],
+    [
+     "call off",
+     "cancel",
+     "look up to",
+     "admire"
+    ],
+    [
+     "turn down",
+     "refuse",
+     "look forward to",
+     "await with pleasure"
+    ],
+    [
+     "give up",
+     "stop trying",
+     "bring up",
+     "raise a topic or a child"
+    ],
+    [
+     "break down",
+     "stop working",
+     "bring about",
+     "cause"
+    ],
+    [
+     "carry out",
+     "do, perform",
+     "come across",
+     "find by chance"
+    ],
+    [
+     "run out of",
+     "have none left",
+     "do away with",
+     "remove, end"
+    ],
+    [
+     "take after",
+     "resemble a parent",
+     "look after",
+     "care for"
+    ],
+    [
+     "take over",
+     "get control of",
+     "get over",
+     "recover from"
+    ],
+    [
+     "give in",
+     "yield, admit defeat",
+     "rule out",
+     "remove as a possibility"
+    ],
+    [
+     "fall through",
+     "fail to happen",
+     "set off",
+     "begin a journey"
+    ],
+    [
+     "back out",
+     "withdraw from a promise",
+     "point out",
+     "mention, show"
+    ],
+    [
+     "get along with",
+     "be on good terms with",
+     "keep up with",
+     "stay level with"
+    ]
+   ]
+  },
+  {
+   "t": "note",
+   "title": "Two close pairs",
+   "text": "**Put off** means do it later. **Call off** means it will not happen. An option that swaps them is a common trap."
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "p",
+   "text": "The GATE CS papers of 2022 to 2026 had 7 vocabulary questions together, most of them for 1 mark. The table shows these and closely related forms."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Form",
+    "Safest first step",
+    "When it fails"
+   ],
+   "rows": [
+    [
+     "two blanks with look-alikes (fare, fair)",
+     "give each spelling its meaning, then test both blanks",
+     "you know only one: use it to remove options"
+    ],
+    [
+     "weak → strong series",
+     "name the one thing that grows",
+     "an option has the right topic but no higher strength"
+    ],
+    [
+     "replace a word (myopic)",
+     "find the explanation inside the sentence",
+     "no explanation: use tone, then prefix"
+    ],
+    [
+     "blank after \"despite\"",
+     "decide positive or negative",
+     "two words of one tone: test the grammar"
+    ],
+    [
+     "antonym",
+     "say the meaning first, then its opposite",
+     "a synonym among the options tempts you"
+    ],
+    [
+     "fourth word of a group",
+     "say the shared idea in one word",
+     "the opposite idea is also offered"
+    ]
+   ]
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "Read the sentence. Note whether it asks for the **same** or the **opposite** meaning.",
+    "Find the clue and the signal word. Say your own word.",
+    "Remove options with the wrong part of speech, then the wrong tone, then the wrong strength.",
+    "Put the answer in the sentence and read it once."
+   ]
+  },
+  {
+   "t": "summary",
+   "items": [
+    "Cover the options, find the clue, and put your own simple word in the blank first.",
+    "Because, so, and, therefore keep the direction. Although, but, despite, however reverse it.",
+    "If two options have the right meaning, compare tone (praise or blame), then strength, then part of speech.",
+    "In a weak → strong series every word describes the same thing, and each step is stronger: warm, hot, scorching; dry, arid, parched.",
+    "Prefixes give a first guess: mal- bad, bene- good, inter- between, intra- within, omni- all, mis- wrongly. Invaluable (very valuable) and inflammable (easily set on fire) are exceptions.",
+    "Suffixes show the part of speech: -tion, -ness noun; -ous, -less adjective; -ise verb; -ly usually adverb.",
+    "Look-alikes: affect is usually the verb, effect usually the noun; principal = main, principle = rule; stationary = not moving; imminent = about to happen; fare = ticket price.",
+    "Key opposites: mitigate / exacerbate, expedite / impede, reticent / garrulous, lucid / obscure, protagonist / antagonist, frugal / wasteful.",
+    "An idiom has a hidden meaning. The word-by-word meaning is the trap: \"bite the bullet\" = accept something hard and do it.",
+    "Put off = postpone; call off = cancel; put up with = tolerate; look down on = think of as lower; turn down = refuse.",
+    "Main trap: choosing a word that only looks similar or only belongs to the same topic. Always read the full sentence with your answer."
+   ]
+  },
+  {
+   "t": "check",
+   "q": "\"The minister was candid about the losses.\" Which word can replace candid: frank, angry, silent, careless?",
+   "a": "frank. Candid means open and honest. Nothing in the sentence shows anger or carelessness, and \"silent\" is nearly the opposite."
+  },
+  {
+   "t": "check",
+   "q": "Complete the series from weak to strong: dislike → hate → __ (loathe, ignore, avoid, doubt).",
+   "a": "loathe. It means hate very strongly. Ignore and avoid are actions, and doubt is not about dislike."
+  },
+  {
+   "t": "check",
+   "q": "\"The meeting was not cancelled, only moved to Friday.\" Which fits: the meeting was called off, put off, turned down, or run out of?",
+   "a": "put off. It means postponed. \"Called off\" means cancelled, which the sentence denies."
+  },
+  {
+   "t": "check",
+   "q": "Choose: \"The storm is __ (eminent/imminent), so close the windows.\"",
+   "a": "imminent, which means about to happen. Eminent means famous or respected."
+  },
+  {
+   "t": "check",
+   "q": "\"He never sits on the fence.\" Does this mean he avoids danger, or he states his side clearly?",
+   "a": "He states his side clearly. To sit on the fence is to avoid choosing a side, and he never does that."
+  },
+  {
+   "t": "check",
+   "q": "Which word belongs with mitigate, ease, lessen: aggravate, alleviate, elevate, allocate?",
+   "a": "alleviate. The shared idea is \"make less bad\". Aggravate is the opposite. Elevate (raise) and allocate (give a share) only look similar."
+  },
+  {
+   "t": "check",
+   "q": "\"The __ (council/counsel) voted to __ (adapt/adopt) the new plan exactly as it was written.\" Choose both.",
+   "a": "council, adopt. A council is a committee. To adopt a plan is to take it as your own. To adapt it would mean to change it, but the plan stays exactly as it was written."
+  }
+ ]
+}

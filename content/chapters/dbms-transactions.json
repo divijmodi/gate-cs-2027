@@ -1,0 +1,582 @@
+{
+ "id": "dbms-transactions",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "The problem: half-done work and mixed work"
+  },
+  {
+   "t": "p",
+   "text": "You send ₹500 from account A to account B. The database must take 500 from A and add 500 to B. Two things can go wrong. The computer may crash between the two steps, and the money is gone. Or another program may work on the same accounts at the same moment, and the two spoil each other’s work."
+  },
+  {
+   "t": "p",
+   "text": "A **transaction** is a group of operations that belong together as one unit of work. In this topic we look only at four operations: `R(X)` reads item X, `W(X)` writes item X, `C` commits (ends with success) and `A` aborts (gives up and undoes everything). `R1(X)` means that transaction T1 reads X."
+  },
+  {
+   "t": "h",
+   "text": "ACID: the four promises"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Property",
+    "Promise",
+    "Who takes care"
+   ],
+   "rows": [
+    [
+     "**Atomicity**",
+     "All of it happens, or nothing",
+     "Recovery system"
+    ],
+    [
+     "**Consistency**",
+     "A correct database stays correct",
+     "Programmer and constraints, helped by the other three"
+    ],
+    [
+     "**Isolation**",
+     "It looks as if each transaction ran alone",
+     "Concurrency control"
+    ],
+    [
+     "**Durability**",
+     "After commit, the effect survives a crash",
+     "Recovery system"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "They are separate. If two transactions mix badly, isolation is broken, but atomicity may still be fine: each one did all its steps."
+  },
+  {
+   "t": "h",
+   "text": "The life of a transaction"
+  },
+  {
+   "t": "graph",
+   "gapX": 240,
+   "gapY": 110,
+   "nodes": [
+    {
+     "id": "a",
+     "label": "Active",
+     "x": 0,
+     "y": 0,
+     "shape": "box",
+     "start": true
+    },
+    {
+     "id": "p",
+     "label": "Partially\ncommitted",
+     "x": 1,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "c",
+     "label": "Committed",
+     "x": 2,
+     "y": 0,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "f",
+     "label": "Failed",
+     "x": 1,
+     "y": 1,
+     "shape": "box"
+    },
+    {
+     "id": "b",
+     "label": "Aborted",
+     "x": 2,
+     "y": 1,
+     "shape": "box",
+     "hl": true
+    }
+   ],
+   "edges": [
+    {
+     "from": "a",
+     "to": "p",
+     "label": "last step"
+    },
+    {
+     "from": "p",
+     "to": "c",
+     "label": "log on disk"
+    },
+    {
+     "from": "a",
+     "to": "f",
+     "label": "error"
+    },
+    {
+     "from": "p",
+     "to": "f",
+     "label": "error"
+    },
+    {
+     "from": "f",
+     "to": "b",
+     "label": "undo all"
+    }
+   ],
+   "caption": "Transaction states. Only the two coloured states are final."
+  },
+  {
+   "t": "p",
+   "text": "**Partially committed** means that the last operation is done, but the result may still be only in memory. A crash can still make it fail. It is **committed** when all its log records, with the commit record as the last one, are safe on disk. (The log is a file that lists every change. The next chapter explains it.) From then on it can never be undone. If it was a mistake, you need a new transaction with the opposite effect (a **compensating transaction**). **Aborted** means that all its changes were rolled back."
+  },
+  {
+   "t": "h",
+   "text": "Schedules"
+  },
+  {
+   "t": "p",
+   "text": "Running transactions one after another is safe but slow: while one waits for the disk, the others could work. So the system mixes their operations. A **schedule** is the order in which all the operations run. The order **inside** each transaction never changes. In a **serial** schedule, each transaction finishes before the next one starts."
+  },
+  {
+   "t": "p",
+   "text": "Mixing can go wrong. X is 100. T1 takes away 10, and T2 adds 20. The right result is 110."
+  },
+  {
+   "t": "seq",
+   "actors": [
+    "T1",
+    "Database",
+    "T2"
+   ],
+   "msgs": [
+    {
+     "from": "Database",
+     "to": "T1",
+     "label": "R1(X) = 100"
+    },
+    {
+     "from": "Database",
+     "to": "T2",
+     "label": "R2(X) = 100"
+    },
+    {
+     "from": "T1",
+     "to": "Database",
+     "label": "W1(X) = 90"
+    },
+    {
+     "from": "T2",
+     "to": "Database",
+     "label": "W2(X) = 120",
+     "hl": true
+    }
+   ],
+   "caption": "Lost update. T2 still works with the old value 100, so its write destroys the work of T1. The final value is 120, not 110."
+  },
+  {
+   "t": "formula",
+   "text": "serial schedules = n!      all schedules = (n₁ + n₂ + …)! / (n₁! × n₂! × …)",
+   "where": "n transactions, and nᵢ operations in Tᵢ. From all orders of the operations, divide by the orders inside each transaction, because these are fixed."
+  },
+  {
+   "t": "p",
+   "text": "For two transactions with 3 and 2 operations: 5! / (3! × 2!) = 10 schedules, and only 2 are serial. A schedule is good if it has the same effect as **some** serial schedule. It is then called **serialisable**. Any serial order is accepted."
+  },
+  {
+   "t": "h",
+   "text": "Conflicts"
+  },
+  {
+   "t": "p",
+   "text": "Two neighbouring operations of different transactions can be swapped if the result stays the same. When can they not? They **conflict** if all three are true:"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "they are from **different** transactions,",
+    "they use the **same** item,",
+    "at least one of them is a **write**."
+   ]
+  },
+  {
+   "t": "table",
+   "head": [
+    "Pair on the same item",
+    "Conflict?",
+    "Why"
+   ],
+   "rows": [
+    [
+     "R1(X), R2(X)",
+     "No",
+     "Reading changes nothing"
+    ],
+    [
+     "R1(X), W2(X)",
+     "Yes",
+     "T1 reads another value if you swap"
+    ],
+    [
+     "W1(X), R2(X)",
+     "Yes",
+     "T2 reads another value if you swap"
+    ],
+    [
+     "W1(X), W2(X)",
+     "Yes",
+     "Another final value stays"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Two schedules are **conflict equivalent** if they have the same operations and every conflicting pair is in the same order. A schedule is **conflict serialisable** if it is conflict equivalent to a serial schedule."
+  },
+  {
+   "t": "h",
+   "text": "The precedence graph test"
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "Draw one node for each transaction.",
+    "For each conflicting pair, draw an edge from the transaction that comes **first** to the one that comes later. An edge Ti → Tj means: in the serial order, Ti must be before Tj.",
+    "If the graph has a **cycle**, the schedule is not conflict serialisable. If it has no cycle, it is."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Why? A cycle T1 → T2 → T1 says T1 must be before T2 and also after it. This is impossible. Without a cycle you can always put the nodes in an order that respects all edges (a **topological order**). Each such order is an equivalent serial schedule."
+  },
+  {
+   "t": "p",
+   "text": "Work **one item at a time**. Write only the operations on X, find the edges, then do the same for Y. Commits play no role in this test."
+  },
+  {
+   "t": "example",
+   "title": "Test two schedules",
+   "problem": "S1: R1(X) R2(Y) W3(X) R2(X) W1(Z) R3(Z).   S2: R2(Y) W1(X) R3(X) W2(X) W3(Z) R1(Z).",
+   "steps": [
+    "S1, item X: R1 W3 R2. R1 before W3 gives T1 → T3. W3 before R2 gives T3 → T2. R1 and R2 do not conflict.",
+    "S1, item Z: W1 R3 gives T1 → T3 again. Item Y is only read.",
+    "S1 has the edges T1 → T3 → T2. No cycle. The only order is T1, T3, T2.",
+    "S2, item X: W1 R3 W2. This gives T1 → T3, T1 → T2, T3 → T2.",
+    "S2, item Z: W3 R1 gives T3 → T1. Together with T1 → T3 this is a cycle."
+   ],
+   "answer": "S1 is conflict serialisable (T1, T3, T2). S2 is not"
+  },
+  {
+   "t": "graph",
+   "gapX": 150,
+   "gapY": 85,
+   "nodes": [
+    {
+     "id": "1",
+     "label": "T1",
+     "x": 0,
+     "y": 0
+    },
+    {
+     "id": "3",
+     "label": "T3",
+     "x": 1,
+     "y": 0
+    },
+    {
+     "id": "2",
+     "label": "T2",
+     "x": 0.5,
+     "y": 1
+    }
+   ],
+   "edges": [
+    {
+     "from": "1",
+     "to": "3",
+     "label": "X",
+     "curve": -0.4,
+     "hl": true
+    },
+    {
+     "from": "3",
+     "to": "1",
+     "label": "Z",
+     "curve": -0.4,
+     "hl": true
+    },
+    {
+     "from": "1",
+     "to": "2",
+     "label": "X"
+    },
+    {
+     "from": "3",
+     "to": "2",
+     "label": "X"
+    }
+   ],
+   "caption": "The precedence graph of S2. T1 and T3 form a cycle. The label is the item that causes the edge."
+  },
+  {
+   "t": "p",
+   "text": "There can be more than one serial order. In R1(X) W2(X) R3(Y) W2(Y) the edges are T1 → T2 and T3 → T2. T1 and T3 are free against each other, so both T1, T3, T2 and T3, T1, T2 are correct. The number of equivalent serial orders is the number of topological orders."
+  },
+  {
+   "t": "example",
+   "title": "Count the serial orders",
+   "problem": "Four transactions have the edges T1 → T2 and T1 → T3. T4 has no edge. How many conflict equivalent serial schedules are there? What if there is also T3 → T4?",
+   "steps": [
+    "Without T4: T1 must be first, then T2 and T3 in any order. That gives 2 orders.",
+    "T4 can go to any of the 4 places in each of them: 2 × 4 = 8.",
+    "With T3 → T4: T1 is first and T3 is before T4. T2 can stand in any of 3 places after T1.",
+    "Orders: 1 2 3 4, 1 3 2 4 and 1 3 4 2."
+   ],
+   "answer": "8, and 3 with the extra edge"
+  },
+  {
+   "t": "example",
+   "title": "Count the good schedules",
+   "problem": "T1: R(X) W(Y). T2: W(X) W(Y). How many schedules are there, and how many are conflict serialisable?",
+   "steps": [
+    "All schedules: 4! / (2! × 2!) = 6.",
+    "Conflicts: R1(X) with W2(X), and W1(Y) with W2(Y). For a serial result, both must go in the same direction.",
+    "T1 first in both: R1(X) W1(Y) W2(X) W2(Y) and R1(X) W2(X) W1(Y) W2(Y).",
+    "T2 first in both: W2(X) W2(Y) R1(X) W1(Y) and W2(X) R1(X) W2(Y) W1(Y).",
+    "The other two schedules have one conflict in each direction, so they have a cycle."
+   ],
+   "answer": "6 schedules, 4 of them conflict serialisable"
+  },
+  {
+   "t": "h",
+   "text": "View serialisability"
+  },
+  {
+   "t": "p",
+   "text": "Conflict serialisability is a bit too strict. It refuses some schedules that are fine. Two schedules are **view equivalent** if for each item:"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "the same transactions read the **initial** value,",
+    "each read gets its value from the **same writer**,",
+    "the same transaction does the **final** write."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "So every transaction sees the same values, and the end result is the same. A schedule is **view serialisable** if it is view equivalent to a serial one."
+  },
+  {
+   "t": "example",
+   "title": "View serialisable, but not conflict serialisable",
+   "problem": "S: R1(X) W2(X) W1(X) W3(X).",
+   "steps": [
+    "Conflict test: R1 before W2 gives T1 → T2. W2 before W1 gives T2 → T1. Cycle. Not conflict serialisable.",
+    "Blind writes: T2 and T3 write X without reading it first. So a view test is worth doing.",
+    "Initial read: T1 reads the initial X. So T1 must be before T2 and T3.",
+    "Final write: T3 writes last. So T3 is the last one.",
+    "The order T1, T2, T3 fits. In it, T1 reads the initial value and T3 writes last, the same as in S."
+   ],
+   "answer": "View serialisable, equal to T1, T2, T3. Not conflict serialisable"
+  },
+  {
+   "t": "p",
+   "text": "Every conflict serialisable schedule is view serialisable. The reverse is false. A schedule that is view but not conflict serialisable **always has a blind write**: a write by a transaction that did not read the item before. So if there is a cycle and no blind write, stop: it is not view serialisable. Testing view serialisability is **NP-complete** in general: nobody knows a method that is always fast. The conflict test takes only polynomial time, so it is fast even for long schedules."
+  },
+  {
+   "t": "h",
+   "text": "What if a transaction aborts?"
+  },
+  {
+   "t": "p",
+   "text": "A **dirty read** is reading a value written by a transaction that has not committed yet. If the writer aborts, the reader has used a value that never officially existed. So the reader must be undone too. If the reader has already committed, it cannot be undone. This is the worst case."
+  },
+  {
+   "t": "p",
+   "text": "We say that Tj **reads from** Ti if Tj reads a value of X that Ti wrote, and nobody else wrote X in between. If Tj reads its own value or the initial value, it reads from no other transaction."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Schedule type",
+    "Rule"
+   ],
+   "rows": [
+    [
+     "**Recoverable**",
+     "If Tj reads from Ti, then Ti commits before Tj commits"
+    ],
+    [
+     "**Cascadeless**",
+     "If Tj reads a value written by Ti, then Ti has committed **before that read** (no dirty reads)"
+    ],
+    [
+     "**Strict**",
+     "Nobody reads **or writes** an item until its last writer has committed or aborted"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "**Cascading rollback:** in W1(X) R2(X) W2(Y) R3(Y) A1, T2 read from T1, and T3 read from T2. When T1 aborts, T2 must abort, and then T3 too. Cascadeless schedules avoid this. Strict schedules also make undo simple: just put the old value back."
+  },
+  {
+   "t": "example",
+   "title": "Classify by commit order",
+   "problem": "(a) W1(X) R2(X) C2 C1   (b) W1(X) R2(X) C1 C2   (c) W1(X) W2(X) C1 C2   (d) W1(X) C1 R2(X) W2(X) C2",
+   "steps": [
+    "(a) T2 reads from T1 and commits first. If T1 aborts now, T2 cannot be undone. **Not recoverable.**",
+    "(b) T2 reads from T1, and T1 commits first. Recoverable. But the read was dirty, so not cascadeless.",
+    "(c) Nobody reads, so there is no dirty read: cascadeless. But T2 writes over uncommitted data of T1, so not strict.",
+    "(d) T2 touches X only after C1. Strict."
+   ],
+   "answer": "(a) not recoverable, (b) recoverable only, (c) cascadeless, not strict, (d) strict"
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox=\"0 0 640 236\" width=\"640\" height=\"236\"><rect x=\"8\" y=\"8\" width=\"306\" height=\"220\" rx=\"8\" class=\"nd\"/><text x=\"20\" y=\"30\">All schedules</text><rect x=\"26\" y=\"42\" width=\"270\" height=\"176\" rx=\"8\" class=\"nd\"/><text x=\"38\" y=\"64\">Recoverable</text><rect x=\"44\" y=\"76\" width=\"234\" height=\"132\" rx=\"8\" class=\"nd\"/><text x=\"56\" y=\"98\">Cascadeless</text><rect x=\"62\" y=\"110\" width=\"198\" height=\"88\" rx=\"8\" class=\"nd\"/><text x=\"74\" y=\"132\">Strict</text><rect x=\"80\" y=\"146\" width=\"162\" height=\"40\" rx=\"8\" class=\"hl\"/><text x=\"92\" y=\"168\" class=\"th\">Serial</text><rect x=\"326\" y=\"8\" width=\"306\" height=\"220\" rx=\"8\" class=\"nd\"/><text x=\"338\" y=\"30\">All schedules</text><rect x=\"344\" y=\"42\" width=\"270\" height=\"176\" rx=\"8\" class=\"nd\"/><text x=\"356\" y=\"64\">View serialisable</text><rect x=\"362\" y=\"76\" width=\"234\" height=\"132\" rx=\"8\" class=\"nd\"/><text x=\"374\" y=\"98\">Conflict serialisable</text><rect x=\"380\" y=\"146\" width=\"198\" height=\"40\" rx=\"8\" class=\"hl\"/><text x=\"392\" y=\"168\" class=\"th\">Serial</text></svg>",
+   "caption": "Two separate ladders. Left: how safe the schedule is when a transaction aborts. Right: how correct the mixing is."
+  },
+  {
+   "t": "note",
+   "title": "The two ladders are independent",
+   "text": "Schedule (a) is conflict serialisable (T1, T2) but not recoverable. And R1(X) W2(X) C2 R1(X) C1 is strict, but not serialisable: X gives T1 → T2 and T2 → T1."
+  },
+  {
+   "t": "h",
+   "text": "The four problems and the SQL isolation levels"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Lost update** (write-write): one write destroys another, as in the picture above.",
+    "**Dirty read** (write-read): you read uncommitted data.",
+    "**Unrepeatable read** (read-write): you read X twice in one transaction and get two values, because another one changed X in between.",
+    "**Phantom:** you run the same query twice, and new rows appear, because another transaction inserted them."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "SQL lets you choose how much safety you want. This is what the SQL standard allows:"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Level",
+    "Dirty read",
+    "Unrepeatable read",
+    "Phantom"
+   ],
+   "rows": [
+    [
+     "Read uncommitted",
+     "possible",
+     "possible",
+     "possible"
+    ],
+    [
+     "Read committed",
+     "no",
+     "possible",
+     "possible"
+    ],
+    [
+     "Repeatable read",
+     "no",
+     "no",
+     "possible"
+    ],
+    [
+     "Serialisable",
+     "no",
+     "no",
+     "no"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "For the serialisable level, the standard asks for more than the three “no” entries: the result must be the same as for some serial order. Stopping only these three problems would not be enough."
+  },
+  {
+   "t": "h",
+   "text": "Common mistakes"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "Drawing an edge for read-read. Two reads never conflict.",
+    "Taking the commit order as the serial order. Only the graph decides.",
+    "“Serialisable means recoverable.” False.",
+    "Stopping after one serial order when the question asks for all of them.",
+    "In a cascading rollback, forgetting the transactions that read from the **second** one."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Is it conflict serialisable?** One item at a time, draw the edges, look for a cycle. If one cycle appears, stop. This always works.",
+    "**Which serial orders are equivalent?** Write the edges. An option is right if it respects **every** edge. A transaction without edges can stand anywhere. More than one option may be right.",
+    "**Is it view serialisable?** First the conflict test: if it passes, yes. If it fails and there is no blind write, no. Only then look at the initial reads, reads-from pairs and final writes. Testing only the final writes is not enough.",
+    "**Recoverable, cascadeless, strict?** Mark each read of another transaction’s value. Compare the commit of the writer first with the read, then with the commit of the reader. For strict, also check writes over uncommitted data. If there is such a read and no commits are given, you cannot decide recoverability.",
+    "**Who must roll back?** Start with the aborted transaction. Add everybody who read from it, then everybody who read from those. Look only at reads after the write.",
+    "**Which ACID property is broken?** Half of the work is there: atomicity. A rule of the data is broken, for example money is lost: consistency. One transaction disturbs another: isolation. A committed change is gone: durability.",
+    "**Count schedules.** Use the formula for all schedules. For the serialisable ones, fix the direction of the conflicts and count."
+   ]
+  },
+  {
+   "t": "summary",
+   "items": [
+    "A transaction is one unit of work. ACID: atomicity, consistency, isolation, durability.",
+    "Recovery takes care of atomicity and durability. Concurrency control takes care of isolation.",
+    "Two operations conflict if they are from different transactions, use the same item, and at least one is a write.",
+    "Precedence graph: draw an edge from the transaction whose operation comes first. No cycle means conflict serialisable.",
+    "Every topological order of the graph is an equivalent serial schedule. There may be several.",
+    "View equivalent: the same initial reads, the same reads-from pairs, the same final writes.",
+    "Conflict serialisable implies view serialisable. View but not conflict serialisable always needs a blind write.",
+    "Recoverable: the writer commits before the reader commits. Cascadeless: the writer commits before the read. Strict: also no writing over uncommitted data.",
+    "Strict is inside cascadeless, and cascadeless is inside recoverable. Serialisability is a separate question.",
+    "There are n! serial schedules, and (n₁ + n₂ + …)! / (n₁! × n₂! × …) schedules in total.",
+    "Isolation levels: read committed stops dirty reads, repeatable read also stops unrepeatable reads, serialisable also stops phantoms.",
+    "Main trap: using the commit order as the serial order. Only the conflicts decide."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Check yourself"
+  },
+  {
+   "t": "check",
+   "q": "S: R1(A) W2(A) W2(B) R3(B) W1(C). Is it conflict serialisable? Give the serial order.",
+   "a": "A: R1 before W2 gives T1 → T2. B: W2 before R3 gives T2 → T3. C: only T1. No cycle. **Yes: T1, T2, T3**, although T1 does its last step at the very end."
+  },
+  {
+   "t": "check",
+   "q": "T1: R(X) W(X). T2: R(X) W(X). How many schedules are there, and how many are conflict serialisable?",
+   "a": "4! / (2! × 2!) = **6** schedules. If both reads come before a write of the other one, you get edges in both directions. This happens in every non-serial schedule here. So only the **2** serial ones are conflict serialisable."
+  },
+  {
+   "t": "check",
+   "q": "S: R1(X) W1(X) R2(X) W2(Y) C1 C2. Recoverable? Cascadeless?",
+   "a": "T2 reads X from T1 before C1. So it is a dirty read: **not cascadeless**. T1 commits before T2: **recoverable**."
+  },
+  {
+   "t": "check",
+   "q": "S: R2(A) W1(A) W2(A) W3(A). Is it view serialisable?",
+   "a": "Conflicts: T2 → T1 (R2, W1) and T1 → T2 (W1, W2), a cycle. There are blind writes (T1, T3). T2 reads the initial A, so T2 is before T1 and T3. T3 writes last. **Yes: T2, T1, T3.**"
+  }
+ ]
+}

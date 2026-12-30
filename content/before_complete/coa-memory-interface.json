@@ -1,0 +1,555 @@
+{
+ "id": "coa-memory-interface",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "The problem: chips are small, memory is big"
+  },
+  {
+   "t": "p",
+   "text": "A CPU wants one large memory with wide words. A factory sells memory chips of fixed sizes, often smaller or narrower than you need. **Memory interfacing** is the job of joining many chips so that the CPU sees one simple memory: give an address, get a word."
+  },
+  {
+   "t": "p",
+   "text": "Think of a hotel with several buildings. A room number like 3-07 has two parts: which building (3) and which room inside it (07). A memory address works the same way. Some bits choose the **chip**. The others choose the **place inside the chip**."
+  },
+  {
+   "t": "h",
+   "text": "One memory chip"
+  },
+  {
+   "t": "p",
+   "text": "A chip written **W × b** has W locations (words), and each location holds b bits. Its total size is W × b bits. So 8K × 8 means 8192 locations of 8 bits. (K = 2¹⁰, M = 2²⁰, G = 2³⁰.) The pins are:"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Address lines:** ⌈log₂ W⌉ of them. For 8K = 2¹³ that is 13 lines.",
+    "**Data lines:** b of them, used for both reading and writing.",
+    "**CS** (chip select, also called chip enable): the chip works only when CS is active. Otherwise it leaves the data lines alone, as if it were not connected.",
+    "**Read/write control:** tells the chip to give data or to store data."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "CS is the important pin. Many chips share the same data wires. If two of them put data on a wire together, the values fight. So at any time only the wanted chips may be selected. On many real chips CS is active when it is 0. In this chapter \"CS is on\" means the chip is selected."
+  },
+  {
+   "t": "h",
+   "text": "Two ways to grow"
+  },
+  {
+   "t": "p",
+   "text": "**More bits per word (wider).** Put chips side by side. Give them the same address and the same CS. Each chip gives some of the bits. Two 8K × 8 chips give 8K × 16."
+  },
+  {
+   "t": "p",
+   "text": "**More words (deeper).** Put chips in rows. All rows get the low address bits, and all rows share the data lines. The extra high address bits go to a **decoder**. A 2×4 decoder takes 2 bits and turns on exactly one of its 4 outputs. Each output is the CS of one row."
+  },
+  {
+   "t": "p",
+   "text": "Usually you need both. The figure shows a 32K × 16 memory. The CPU gives 15 address bits because 32K = 2¹⁵. Each chip needs 13. The remaining 2 bits, A14 and A13, choose the row."
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox='0 0 690 400' width='690' height='400'><defs><marker id='arC1' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' class='ah'/></marker></defs><text x='14' y='35' text-anchor='start' class='el'>A12 to A0 (13 lines, to every chip)</text><path d='M14 48H610' class='ed'/><rect x='80' y='140' width='90' height='190' rx='4' class='hl'/><text x='125' y='231.5' text-anchor='middle' class='th'>2×4</text><text x='125' y='248.5' text-anchor='middle' class='th'>decoder</text><text x='14' y='217' text-anchor='start' class=''>A14</text><text x='14' y='263' text-anchor='start' class=''>A13</text><path d='M46 212H79' class='ed' marker-end='url(#arC1)'/><path d='M46 258H79' class='ed' marker-end='url(#arC1)'/><path d='M170 165H232V104H299' class='ed' marker-end='url(#arC1)'/><rect x='300' y='76' width='110' height='56' rx='4' class='nd'/><text x='355' y='100.5' text-anchor='middle' class=''>8K × 8</text><text x='355' y='117.5' text-anchor='middle' class=''>high byte</text><rect x='470' y='76' width='110' height='56' rx='4' class='nd'/><text x='525' y='100.5' text-anchor='middle' class=''>8K × 8</text><text x='525' y='117.5' text-anchor='middle' class=''>low byte</text><path d='M280 104V140H450V104H469' class='ed' marker-end='url(#arC1)'/><circle cx='280' cy='104' r='4' class='ah'/><path d='M610 86H581' class='ed' marker-end='url(#arC1)'/><path d='M440 86H411' class='ed' marker-end='url(#arC1)'/><path d='M170 205H216V184H299' class='ed' marker-end='url(#arC1)'/><rect x='300' y='156' width='110' height='56' rx='4' class='nd'/><text x='355' y='180.5' text-anchor='middle' class=''>8K × 8</text><text x='355' y='197.5' text-anchor='middle' class=''>high byte</text><rect x='470' y='156' width='110' height='56' rx='4' class='nd'/><text x='525' y='180.5' text-anchor='middle' class=''>8K × 8</text><text x='525' y='197.5' text-anchor='middle' class=''>low byte</text><path d='M280 184V220H450V184H469' class='ed' marker-end='url(#arC1)'/><circle cx='280' cy='184' r='4' class='ah'/><path d='M610 166H581' class='ed' marker-end='url(#arC1)'/><path d='M440 166H411' class='ed' marker-end='url(#arC1)'/><path d='M170 264H216V264H299' class='ed' marker-end='url(#arC1)'/><rect x='300' y='236' width='110' height='56' rx='4' class='nd'/><text x='355' y='260.5' text-anchor='middle' class=''>8K × 8</text><text x='355' y='277.5' text-anchor='middle' class=''>high byte</text><rect x='470' y='236' width='110' height='56' rx='4' class='nd'/><text x='525' y='260.5' text-anchor='middle' class=''>8K × 8</text><text x='525' y='277.5' text-anchor='middle' class=''>low byte</text><path d='M280 264V300H450V264H469' class='ed' marker-end='url(#arC1)'/><circle cx='280' cy='264' r='4' class='ah'/><path d='M610 246H581' class='ed' marker-end='url(#arC1)'/><path d='M440 246H411' class='ed' marker-end='url(#arC1)'/><path d='M170 305H232V344H299' class='ed' marker-end='url(#arC1)'/><rect x='300' y='316' width='110' height='56' rx='4' class='nd'/><text x='355' y='340.5' text-anchor='middle' class=''>8K × 8</text><text x='355' y='357.5' text-anchor='middle' class=''>high byte</text><rect x='470' y='316' width='110' height='56' rx='4' class='nd'/><text x='525' y='340.5' text-anchor='middle' class=''>8K × 8</text><text x='525' y='357.5' text-anchor='middle' class=''>low byte</text><path d='M280 344V380H450V344H469' class='ed' marker-end='url(#arC1)'/><circle cx='280' cy='344' r='4' class='ah'/><path d='M610 326H581' class='ed' marker-end='url(#arC1)'/><path d='M440 326H411' class='ed' marker-end='url(#arC1)'/><path d='M610 48V326' class='ed'/><path d='M440 48V326' class='ed'/><circle cx='440' cy='48' r='4' class='ah'/><circle cx='610' cy='86' r='4' class='ah'/><circle cx='440' cy='86' r='4' class='ah'/><text x='268' y='97' text-anchor='end' class='el'>CS0</text><circle cx='610' cy='166' r='4' class='ah'/><circle cx='440' cy='166' r='4' class='ah'/><text x='268' y='177' text-anchor='end' class='el'>CS1</text><circle cx='610' cy='246' r='4' class='ah'/><circle cx='440' cy='246' r='4' class='ah'/><text x='268' y='257' text-anchor='end' class='el'>CS2</text><text x='268' y='337' text-anchor='end' class='el'>CS3</text><text x='355' y='397' text-anchor='middle' class='el'>D15 to D8</text><text x='525' y='397' text-anchor='middle' class='el'>D7 to D0</text><text x='650' y='200' text-anchor='middle' class='el'>4 rows,</text><text x='650' y='217' text-anchor='middle' class='el'>2 chips</text><text x='650' y='234' text-anchor='middle' class='el'>each</text></svg>",
+   "caption": "A 32K × 16 memory from eight 8K × 8 chips. The decoder turns on one row (one CS line). Both chips of that row work together and give 8 bits each. Data wires are not drawn: chips in one column share the same data lines."
+  },
+  {
+   "t": "cells",
+   "rows": [
+    {
+     "label": "Address",
+     "cells": [
+      {
+       "v": "row",
+       "w": 2,
+       "top": "A14 A13",
+       "hl": true
+      },
+      {
+       "v": "location inside the chip",
+       "w": 13,
+       "top": "A12 to A0"
+      }
+     ]
+    }
+   ],
+   "caption": "How the 15 address bits are split. The high part goes to the decoder. The low part goes to all chips."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Row",
+    "A14 A13",
+    "First address (hex)",
+    "Last address (hex)"
+   ],
+   "rows": [
+    [
+     "0",
+     "00",
+     "0000",
+     "1FFF"
+    ],
+    [
+     "1",
+     "01",
+     "2000",
+     "3FFF"
+    ],
+    [
+     "2",
+     "10",
+     "4000",
+     "5FFF"
+    ],
+    [
+     "3",
+     "11",
+     "6000",
+     "7FFF"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Because the high bits choose the row, each row holds one **continuous block** of addresses."
+  },
+  {
+   "t": "formula",
+   "text": "number of chips = (W_total / W_chip) × (b_total / b_chip)",
+   "where": "First factor: rows. Second factor: chips in one row. If a ratio is not a whole number, round it up before you multiply."
+  },
+  {
+   "t": "formula",
+   "text": "decoder outputs needed = number of rows = W_total / W_chip",
+   "where": "One chip select for each row. All chips of a row share it."
+  },
+  {
+   "t": "example",
+   "title": "How many chips, how many lines?",
+   "problem": "Build a 16 MB memory for a CPU with 32-bit words, using 1M × 8 chips. Find the number of chips, the decoder and the use of each address bit. The CPU is byte-addressable.",
+   "steps": [
+    "16 MB in words of 4 bytes: 16M / 4 = 4M words. So we need 4M × 32.",
+    "Rows: 4M / 1M = 4. Chips per row: 32 / 8 = 4. Total: 16 chips.",
+    "Byte addresses: 16M = 2²⁴, so A23 to A0.",
+    "A1 A0 choose the byte inside the 4-byte word. They do not go to the chips as address. They decide which of the 4 chips in the row are used for a byte write.",
+    "A21 to A2 (20 bits, since 1M = 2²⁰) go to all chips.",
+    "A23 A22 go to a 2×4 decoder, which selects the row.",
+    "Check: 2 + 20 + 2 = 24 bits."
+   ],
+   "answer": "16 chips in 4 rows of 4; one 2×4 decoder on A23 A22"
+  },
+  {
+   "t": "h",
+   "text": "Too many rows for one decoder"
+  },
+  {
+   "t": "p",
+   "text": "Suppose there are 16 rows but you only have 2×4 decoders. A decoder has an **enable** input: when enable is off, all its outputs are off. So build a tree. Four decoders give the 4 × 4 = 16 chip selects. One more decoder in front turns on exactly one of these four. Total: 4 + 1 = 5 decoders. The first decoder gets the 2 highest address bits. The other four all get the next 2 bits."
+  },
+  {
+   "t": "p",
+   "text": "The general method: divide the number of rows by the number of decoder outputs, round up, and repeat with the result until you reach 1. Then add all the results. For 16 rows: 16/4 = 4, 4/4 = 1, sum 5. Use this when the number of rows is a power of 2."
+  },
+  {
+   "t": "h",
+   "text": "Finding the address range from the logic"
+  },
+  {
+   "t": "p",
+   "text": "Exams often give the CS logic and ask for the range. The method: fix the bits that the logic demands. Fill all free bits with 0 for the lowest address and with 1 for the highest."
+  },
+  {
+   "t": "example",
+   "title": "Range of a RAM chip",
+   "problem": "A CPU has 16 address lines and byte-addressable memory. An 8K × 8 RAM has CS = A15 · A14′ · A13. A12 to A0 go to the chip. Which addresses does the RAM use?",
+   "steps": [
+    "CS is on when A15 A14 A13 = 1 0 1.",
+    "Lowest: 101 0 0000 0000 0000 = `A000`.",
+    "Highest: 101 1 1111 1111 1111 = `BFFF`.",
+    "Size check: 13 free bits give 2¹³ = 8192 addresses, the same as the chip size."
+   ],
+   "answer": "A000 to BFFF (hex)"
+  },
+  {
+   "t": "p",
+   "text": "This works in one step because the free bits are the lowest bits. If a free bit lies **between or above** the fixed bits, the chip has more than one separate range. Then list each range."
+  },
+  {
+   "t": "h",
+   "text": "Full and partial decoding"
+  },
+  {
+   "t": "p",
+   "text": "In **full decoding** every address bit is used, either by the chip or by the select logic. Each location then has exactly one address. In **partial decoding** some bits are not connected at all. This saves gates, but the hardware cannot see those bits, so addresses that differ only in them reach the same location. These extra addresses are called **aliases**."
+  },
+  {
+   "t": "formula",
+   "text": "addresses per location = 2^u",
+   "where": "u = number of address lines that are not used by the chip or the select logic."
+  },
+  {
+   "t": "p",
+   "text": "Take the last example, but connect a **4K × 8** chip with the same CS logic. The chip needs only A11 to A0. Nobody looks at A12, so u = 1. Location 234 (hex) of the chip now answers at both A234 and B234. The chip appears twice in the memory map."
+  },
+  {
+   "t": "h",
+   "text": "A memory map with ROM, RAM and I/O"
+  },
+  {
+   "t": "p",
+   "text": "Real systems mix devices in one address space. **ROM** (read-only memory) holds the start-up program. **RAM** holds data and programs. In **memory-mapped I/O**, device registers also get memory addresses, so normal LOAD and STORE instructions reach them. In **isolated I/O** the devices have a separate address space and special IN and OUT instructions, so no memory addresses are lost."
+  },
+  {
+   "t": "cells",
+   "tight": true,
+   "rows": [
+    {
+     "label": "0000 to 1FFF",
+     "cells": [
+      {
+       "v": "ROM, 8K",
+       "w": 6,
+       "hl": true
+      }
+     ]
+    },
+    {
+     "label": "2000 to 3FFF",
+     "cells": [
+      {
+       "v": "empty",
+       "w": 6
+      }
+     ]
+    },
+    {
+     "label": "4000 to 7FFF",
+     "cells": [
+      {
+       "v": "RAM, 16K",
+       "w": 6,
+       "hl": true
+      }
+     ]
+    },
+    {
+     "label": "8000 to EFFF",
+     "cells": [
+      {
+       "v": "empty",
+       "w": 6
+      }
+     ]
+    },
+    {
+     "label": "F000 to FFFF",
+     "cells": [
+      {
+       "v": "I/O registers, 4K",
+       "w": 6,
+       "hl": true
+      }
+     ]
+    }
+   ],
+   "caption": "A 64K memory map. Hex addresses are on the left. ROM is selected by A15 A14 A13 = 000, RAM by A15 A14 = 01, and I/O by A15 to A12 = 1111. Row heights are not to scale."
+  },
+  {
+   "t": "p",
+   "text": "Each device needs its own number of fixed bits: a bigger device leaves more bits free, so it has fewer fixed bits. The 16K RAM has 14 free bits and 2 fixed bits. The 4K I/O area has 12 free bits and 4 fixed bits."
+  },
+  {
+   "t": "h",
+   "text": "What if low bits go to the decoder?"
+  },
+  {
+   "t": "p",
+   "text": "Nobody forces you to use the high bits. Take four chips of 16 bytes each, 64 bytes in total. Send A5 A4 to the decoder, and chip 0 holds 0 to 15. Send A1 A0 to the decoder in their place, and chip 0 holds 0, 4, 8, 12, ... Neighbouring addresses are now in different chips. This is **low-order interleaving**."
+  },
+  {
+   "t": "cells",
+   "rows": [
+    {
+     "label": "Chip 0",
+     "cells": [
+      {
+       "v": "0",
+       "w": 1,
+       "hl": true
+      },
+      {
+       "v": "4",
+       "w": 1
+      },
+      {
+       "v": "8",
+       "w": 1
+      },
+      {
+       "v": "12",
+       "w": 1
+      },
+      {
+       "v": "...",
+       "w": 1
+      }
+     ]
+    },
+    {
+     "label": "Chip 1",
+     "cells": [
+      {
+       "v": "1",
+       "w": 1,
+       "hl": true
+      },
+      {
+       "v": "5",
+       "w": 1
+      },
+      {
+       "v": "9",
+       "w": 1
+      },
+      {
+       "v": "13",
+       "w": 1
+      },
+      {
+       "v": "...",
+       "w": 1
+      }
+     ]
+    },
+    {
+     "label": "Chip 2",
+     "cells": [
+      {
+       "v": "2",
+       "w": 1,
+       "hl": true
+      },
+      {
+       "v": "6",
+       "w": 1
+      },
+      {
+       "v": "10",
+       "w": 1
+      },
+      {
+       "v": "14",
+       "w": 1
+      },
+      {
+       "v": "...",
+       "w": 1
+      }
+     ]
+    },
+    {
+     "label": "Chip 3",
+     "cells": [
+      {
+       "v": "3",
+       "w": 1,
+       "hl": true
+      },
+      {
+       "v": "7",
+       "w": 1
+      },
+      {
+       "v": "11",
+       "w": 1
+      },
+      {
+       "v": "15",
+       "w": 1
+      },
+      {
+       "v": "...",
+       "w": 1
+      }
+     ]
+    }
+   ],
+   "caption": "Low-order interleaving: A1 A0 choose the chip. The highlighted addresses 0, 1, 2, 3 are in four different chips. So always read the figure before you assume that high bits choose the chip."
+  },
+  {
+   "t": "p",
+   "text": "Why do it? A cache usually needs a whole block of consecutive words. If they are in different chips (banks), all banks can work **at the same time**. Then only the transfer on the bus is done one by one."
+  },
+  {
+   "t": "gantt",
+   "unit": "cycles",
+   "scale": 24,
+   "bars": [
+    {
+     "row": "One bank",
+     "label": "word 0",
+     "from": 0,
+     "to": 6
+    },
+    {
+     "row": "One bank",
+     "label": "word 1",
+     "from": 6,
+     "to": 12
+    },
+    {
+     "row": "One bank",
+     "label": "word 2",
+     "from": 12,
+     "to": 18
+    },
+    {
+     "row": "One bank",
+     "label": "word 3",
+     "from": 18,
+     "to": 24
+    },
+    {
+     "row": "Bank 0",
+     "label": "read",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "row": "Bank 1",
+     "label": "read",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "row": "Bank 2",
+     "label": "read",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "row": "Bank 3",
+     "label": "read",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "row": "Bus",
+     "label": "0",
+     "from": 5,
+     "to": 6,
+     "hl": true
+    },
+    {
+     "row": "Bus",
+     "label": "1",
+     "from": 6,
+     "to": 7,
+     "hl": true
+    },
+    {
+     "row": "Bus",
+     "label": "2",
+     "from": 7,
+     "to": 8,
+     "hl": true
+    },
+    {
+     "row": "Bus",
+     "label": "3",
+     "from": 8,
+     "to": 9,
+     "hl": true
+    }
+   ],
+   "caption": "Reading 4 words. Sending the address takes 1 cycle, the memory read 4, the bus transfer 1 per word. One bank: 4 × 6 = 24 cycles. Four banks: 1 + 4 + 4 = 9 cycles."
+  },
+  {
+   "t": "formula",
+   "text": "one bank: W × (t_addr + t_mem + t_bus)",
+   "where": "W words, and each word is finished before the next one starts. The bus carries one word."
+  },
+  {
+   "t": "formula",
+   "text": "interleaved: t_addr + t_mem + W × t_bus",
+   "where": "At least W banks, all started together. The bus carries one word at a time."
+  },
+  {
+   "t": "h",
+   "text": "SRAM, DRAM and refresh"
+  },
+  {
+   "t": "p",
+   "text": "**SRAM** (static RAM) stores a bit in a flip-flop. It is fast and keeps the bit as long as power is on, but one bit needs several transistors, so it is costly. It is used for cache. **DRAM** (dynamic RAM) stores a bit as charge on a tiny capacitor. It is small and cheap, so it is used for main memory. But the charge leaks away, so every bit must be read and written back again and again. This is called **refresh**."
+  },
+  {
+   "t": "p",
+   "text": "A DRAM chip is a grid of rows and columns. The address is sent in two halves on the same pins: first the row, with a signal called **RAS** (row address strobe), then the column, with **CAS** (column address strobe). So a chip with 2²⁴ locations and equal halves needs 12 address pins, not 24."
+  },
+  {
+   "t": "p",
+   "text": "Refresh works on **a whole row at once**. And all chips can refresh the same row number at the same time. So the total refresh work depends only on the number of rows in **one** chip, not on how many chips you have."
+  },
+  {
+   "t": "formula",
+   "text": "refresh overhead = (rows in one chip × time per row) / refresh period",
+   "where": "All chips are refreshed in parallel, one row at a time. Time left for read and write = 1 − overhead."
+  },
+  {
+   "t": "example",
+   "title": "Time lost to refresh",
+   "problem": "A 256 MB memory with 32-bit words uses 64M × 4 DRAM chips. Each chip has 2¹³ rows. Refreshing one row takes 80 ns. Every row must be refreshed once in 8 ms. What percent of the time is left for reads and writes?",
+   "steps": [
+    "Chips: 32/4 = 8 in one row, and 64M words × 4 bytes = 256 MB. So 8 chips. This number is not needed.",
+    "Work in one period: 2¹³ × 80 ns = 655360 ns = 0.65536 ms.",
+    "Overhead: 0.65536 / 8 = 0.08192 = 8.192%.",
+    "Left: 100 − 8.192 = 91.808%.",
+    "Multiplying by the 8 chips would give an overhead of 65.5%. That is a common mistake, because the chips refresh in parallel."
+   ],
+   "answer": "About 91.8%"
+  },
+  {
+   "t": "h",
+   "text": "Mistakes to avoid"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "256M × 4 bits is 128 MB, not 256 MB. Check bits against bytes.",
+    "If the CPU word is 32 bits and a chip gives 4 bits, one row already has 8 chips.",
+    "For refresh, use the rows of one chip.",
+    "Do not assume that the high bits select the chip. Look at the figure."
+   ]
+  },
+  {
+   "t": "check",
+   "q": "How many 32K × 8 chips are needed for a 128K × 16 memory, and what size decoder?",
+   "a": "Rows: 128K/32K = 4. Per row: 16/8 = 2. Total 8 chips. A 2×4 decoder selects one of the 4 rows."
+  },
+  {
+   "t": "check",
+   "q": "A chip has CS = A15′ · A14 · A13 · A12, and A11 to A0 go to the chip. The CPU has 16 address lines. What is the range?",
+   "a": "The fixed bits are 0111. Range 7000 to 7FFF (hex), which is 4096 addresses."
+  },
+  {
+   "t": "check",
+   "q": "A memory has 64 rows of chips. You have only 3×8 decoders with an enable input. How many do you need?",
+   "a": "8 decoders give 64 outputs. One more decoder enables one of these 8. Total 9."
+  },
+  {
+   "t": "check",
+   "q": "Two address lines of a system are left unconnected. How many addresses reach the same location?",
+   "a": "2² = 4 addresses."
+  },
+  {
+   "t": "check",
+   "q": "A block of 8 words is read from memory. Address 1 cycle, memory 10 cycles, bus 1 cycle per word. Compare one bank with 8 interleaved banks.",
+   "a": "One bank: 8 × 12 = 96 cycles. Eight banks: 1 + 10 + 8 = 19 cycles. That is about 5.05 times faster."
+  }
+ ]
+}

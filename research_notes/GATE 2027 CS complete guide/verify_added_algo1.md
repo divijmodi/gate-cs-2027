@@ -1,0 +1,107 @@
+# Check of added text: algo1 (asymptotic, recurrences, searching, sorting, hashing, divide and conquer)
+Read: every new block, then each chapter in order, the notes in content/algo.json and the 107 dictionary entries of these topics.
+Recomputed: scratchpad/add_algo1/v.js (66 named checks plus random tests against brute force, 0 wrong) and s.c (gcc, insertion and bubble sort code on 50,000 arrays with repeated keys: sorted, stable, moves = inversions).
+Looked at: new code, tables and the one new diagram (bitonic array); data match the text.
+Old blocks and content/algo.json: not changed, no error found.
+
+## Sources opened
+- Master theorem (k > -1, k = -1, k < -1, regularity): https://en.wikipedia.org/wiki/Master_theorem_(analysis_of_algorithms)
+- Quadratic probing (prime m up to half full; power of 2 with triangular steps reaches all slots): https://en.wikipedia.org/wiki/Quadratic_probing ; also enumerated by script
+- Bucket sort (average linear for uniform keys and about n buckets, worst n^2 with insertion sort): https://en.wikipedia.org/wiki/Bucket_sort
+- k-way merge, Θ(n log k): https://en.wikipedia.org/wiki/K-way_merge_algorithm
+Seen only as a search-result summary, not opened: bucket sort lecture notes https://www.cs.unm.edu/~saia/classes/361-s04/lec/ho-lec12.pdf ; Hoare partition makes fewer swaps and need not place the pivot, https://arxiv.org/pdf/cs/0312054
+
+## Changes (before -> after, reason)
+- **algo-asymptotic.json** (only exact for powers of 2)
+  - before: It is also the number of times you can halve n before you reach 1: 8 → 4 → 2 → 1.
+  - after: It is also the number of times you can halve n before you reach 1: 8 → 4 → 2 → 1 (exact when n is a power of 2, rounded otherwise).
+- **algo-asymptotic.json** (the four tests miss decreasing functions; f = O(f²) is a standard example)
+  - before: and also think of functions that jump up and down.
+  - after: and also think of functions that jump up and down and of functions that get smaller, such as 1/n. Example: "f = O(f²)" passes all four tests, but it fails for f(n) = 1/n, because f² = 1/n² is much smaller than f.
+- **algo-asymptotic.json** (passing the tests was not enough)
+  - before: Try log n, n, n² and 2ⁿ. One failure removes the option.
+  - after: Try log n, n, n² and 2ⁿ, and also 1/n if f may get smaller. One failure removes the option, but passing the tests is not a proof.
+- **algo-asymptotic.json** (the deepest chain is not always the most expensive one (chapter's own formula says most expensive path))
+  - before: For recursion, take the deepest chain of open calls and add the space of the calls on it.
+  - after: For recursion, take the chain of open calls that uses the most memory (often the deepest one) and add the space of the calls on it.
+- **algo-asymptotic.json** (without the condition it gives n log n for the chapter's own array example, whose answer is Θ(n))
+  - before: Extra space of recursion = maximum depth × space per call, not the total number of calls.
+  - after: Extra space of recursion = maximum depth × space per call if all calls use about the same space; otherwise add the space along the most expensive chain of open calls. The total number of calls does not matter.
+- **algo-recurrences.json** (k ≤ −1 was left open)
+  - before: If a < b^c: Θ(f). The reason:
+  - after: If a < b^c: Θ(f). If a = b^c and k = −1, use the log log rule below; if k < −1, the answer is just Θ(n^c). The reason:
+- **algo-recurrences.json** (fails for k = −1 (gives log n))
+  - before: T(n−1) + n^k
+  - after: T(n−1) + n^k, constant k ≥ 0
+- **algo-recurrences.json** (same condition)
+  - before: a·T(n−1) + n^k·aⁿ
+  - after: a·T(n−1) + n^k·aⁿ, constant k ≥ 0
+- **algo-recurrences.json** (condition missing; the next item (k = −1) contradicted it)
+  - before: f = n^p·(log n)^k gives Θ(n^p·(log n)^(k+1)); f larger
+  - after: f = n^p·(log n)^k with k > −1 gives Θ(n^p·(log n)^(k+1)); f larger
+- **algo-recurrences.json** (condition missing)
+  - before: T(αn) + T(βn) + cn is Θ(n) if α + β < 1 and Θ(n log n) if α + β = 1.
+  - after: T(αn) + T(βn) + cn with constants 0 < α, β < 1 is Θ(n) if α + β < 1 and Θ(n log n) if α + β = 1.
+- **algo-recurrences.json** (condition made explicit)
+  - before: The answer is A·r₁ⁿ + B·r₂ⁿ, or (A + Bn)·rⁿ for a double root.
+  - after: For two different roots the answer is A·r₁ⁿ + B·r₂ⁿ; for a double root it is (A + Bn)·rⁿ.
+- **algo-searching.json** (n = 1024: average 9.01, worst 11, so 'about 1' is wrong outside full trees)
+  - before: So the average successful search needs only about 1 check less than the worst case.
+  - after: So the average successful search needs only about 1 check less than the worst case. For other sizes the gap is a little different, but always less than 2 checks.
+- **algo-searching.json** (index can leave the array)
+  - before: the item 4 places after the first copy must also be x.
+  - after: the item 4 places after the first copy must also be x. (If x is not found, or if that place is past the end of the array, the answer is no.)
+- **algo-sorting.json** (n was not tied to the items)
+  - before: spread the items over n equal ranges (buckets)
+  - after: spread the n items over n equal ranges (buckets)
+- **algo-sorting.json** (reason added)
+  - before: If all keys fall in one bucket, the worst case is Θ(n²).
+  - after: If all keys fall in one bucket, insertion sort has to do all the work, so the worst case is Θ(n²).
+- **algo-sorting.json** (unsafe step: heapsort also puts the i largest at the end)
+  - before: The i largest at the end: bubble. The i smallest at the front: selection.
+  - after: The i largest at the end: bubble **or heapsort**. In heapsort the rest of the array is a max-heap (every parent ≥ its children); in bubble sort the rest is still close to the input order. The i smallest at the front: selection.
+- **algo-sorting.json** (contradicted the Hoare paragraph)
+  - before: This is safe only after exactly one partition with distinct keys.
+  - after: This is safe only after exactly one partition with distinct keys, and with a version that puts the pivot in its final place (Lomuto does, the usual Hoare version need not).
+- **algo-sorting.json** (both taught in the chapter but missing from the summary)
+  - before: (no summary item)
+  - after: Bucket sort is Θ(n) on average for n keys spread evenly at random over n buckets, but Θ(n²) in the worst case with insertion sort inside. Merging k sorted lists with n items in total takes Θ(n log k).
+- **algo-hashing.json** (m = 13 divides 26: every word ending in T collides, so the example taught a bad table size)
+  - before: Then use any of the methods above: 1371 mod 13 = 6. Just adding
+  - after: Then use any of the methods above: 1371 mod 11 = 7. Do not choose an m that divides 26, such as 13: then 26 mod m = 0 and only the last letter counts, so CAT, DOT and HAT would all go to slot 6. Just adding
+- **algo-hashing.json** (title was unclear)
+  - before: Quadratic probing with a full path
+  - after: Quadratic probing when two slots are full
+- **algo-hashing.json** (condition)
+  - before: and also the expected number of keys in one slot.
+  - after: and also the expected number of keys in one slot if every key reaches every slot with probability 1/m.
+- **algo-hashing.json** (condition)
+  - before: P(no collision) = m(m−1)...(m−n+1)/m^n; expected empty
+  - after: With uniform, independent keys: P(no collision) = m(m−1)...(m−n+1)/m^n; expected empty
+- **algo-divide-conquer.json** (peak step can drop the wrong half with equal neighbours)
+  - before: A **bitonic** array first rises and then falls.
+  - after: A **bitonic** array first rises and then falls (here strictly, so no two neighbours are equal).
+- **algo-divide-conquer.json** (no example, and it was unclear what is kept)
+  - before: so drop them. Half of the items go in each step: Θ(log n).
+  - after: so drop them. Drop the same number of items from both arrays and keep the two medians themselves. About half of the items go in each step: Θ(log n). Example: [3, 9, 14, 20, 31] and [5, 6, 17, 25, 40]. The medians are 14 and 17, so keep [14, 20, 31] and [5, 6, 17]. Now the medians are 20 and 6, so keep [14, 20] and [6, 17]. Sorted, these four are 6, 14, 17, 20. The two middle items are 14 and 17, and the median of all 10 items is their mean, 15.5.
+- **algo-divide-conquer.json** (without this base the code does 7 multiplications for x¹³ and 10 for x¹⁰⁰, but the chapter says 5 and 8)
+  - before: power(x, n): /   if (n == 0) return 1; / 
+  - after: power(x, n): /   if (n == 0) return 1; /   if (n == 1) return x;     // saves 2 multiplications / 
+- **algo-divide-conquer.json** (wording compared an exponent with a function, and a log can also come from f itself)
+  - before: Compare the exponents log_b a with the extra work. Only when they are equal does a log appear.
+  - after: Solve each recurrence first: compare n^(log_b a) with the extra work. When the two are equal, the answer gets one extra log factor. Then compare the results.
+- **algo-divide-conquer.json** (missing from the summary)
+  - before: (no summary item)
+  - after: Maximum subarray: the best block is in the left half, in the right half, or crosses the middle. This gives 2T(n/2) + Θ(n) = Θ(n log n); dynamic programming needs only Θ(n).
+- **algo.json** (exact only for powers of 2)
+  - before: It is also the number of times you can halve n until you reach 1.
+  - after: It is also about the number of times you can halve n until you reach 1.
+- **algo.json** (even case)
+  - before: The middle item when the items are sorted.
+  - after: The middle item when the items are sorted. With an even number of items it is usually the mean of the two middle ones.
+- **algo.json** (0! needed for C(n, k))
+  - before: It is the number of ways to order n different items.
+  - after: It is the number of ways to order n different items. 0! = 1.
+- **algo-recurrences.json** (the k = −1 case, a common exam form)
+  - before: (no row)
+  - after: T(n−1) + 1/n | 1/i, harmonic sum | Θ(log n)

@@ -1,0 +1,318 @@
+{
+ "id": "ga-geometry",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "What you need for these questions"
+  },
+  {
+   "t": "p",
+   "text": "**Mensuration** means measuring lengths, areas and volumes. In aptitude questions the figures are simple. The difficulty is to see the one idea that makes the question short. So learn a few ideas well, and learn the formulas together with the reason."
+  },
+  {
+   "t": "h",
+   "text": "Angles and triangles"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "The angles of a triangle add to 180°.",
+    "Triangle inequality: any two sides together are longer than the third side. So 3, 4, 8 cannot be a triangle, because the two short sides cannot meet.",
+    "A convex polygon (no corner pointing inwards) with n sides can be cut from one corner into n − 2 triangles. So its interior angles add to (n − 2)·180°. The sum is the same for polygons that are not convex. For a regular octagon each angle is 6·180/8 = 135°.",
+    "The exterior angles of a convex polygon add to 360°: walking once around it turns you one full circle."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "**Pythagoras:** in a right triangle, a² + b² = c², where c is the longest side (hypotenuse). Learn the whole-number sets 3-4-5, 5-12-13, 8-15-17 and 7-24-25. Multiples work too, for example 6-8-10."
+  },
+  {
+   "t": "p",
+   "text": "Two special right triangles come from cutting nice shapes in half. Half a square has angles 45-45-90 and sides 1 : 1 : √2. Half an equilateral triangle has angles 30-60-90 and sides 1 : √3 : 2."
+  },
+  {
+   "t": "h",
+   "text": "Area of a triangle: always half of a rectangle"
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox=\"0 0 400 215\" width=\"400\" height=\"215\" role=\"img\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"ah\"/></marker></defs><rect x=\"50\" y=\"40\" width=\"300\" height=\"130\" class=\"nd\"/><polygon points=\"50,170 350,170 230,40\" class=\"hl\"/><path d=\"M230 40L230 170\" class=\"ed da\"/><text x=\"36\" y=\"187\" text-anchor=\"middle\" class=\"\">A</text><text x=\"364\" y=\"187\" text-anchor=\"middle\" class=\"\">B</text><text x=\"364\" y=\"33\" text-anchor=\"middle\" class=\"\">C</text><text x=\"36\" y=\"33\" text-anchor=\"middle\" class=\"\">D</text><text x=\"230\" y=\"27\" text-anchor=\"middle\" class=\"\">P</text><text x=\"200\" y=\"195\" text-anchor=\"middle\" class=\"el\">base</text></svg>",
+   "caption": "Rectangle ABCD and triangle ABP stand on the same base AB, and P lies on the opposite side. The dashed height from P cuts the rectangle into two smaller rectangles. The triangle takes exactly half of each."
+  },
+  {
+   "t": "p",
+   "text": "Look at the two parts beside the dashed line. In each part, a diagonal cuts a rectangle in half. So the triangle has half the area of the whole rectangle, **wherever P is on that side**. The same is true with a parallelogram in place of the rectangle."
+  },
+  {
+   "t": "formula",
+   "text": "area = ½ × base × height\narea = √(s(s − a)(s − b)(s − c)),  s = (a + b + c)/2\nequilateral triangle: (√3/4)a²",
+   "where": "The height is perpendicular to the base. The second formula (Heron) needs only the three sides. The third is only for equal sides."
+  },
+  {
+   "t": "p",
+   "text": "Two results follow at once. If two triangles have the same height, their areas are in the ratio of their bases. If they have the same base, their areas are in the ratio of their heights."
+  },
+  {
+   "t": "h",
+   "text": "Similar shapes: the k, k², k³ rule"
+  },
+  {
+   "t": "p",
+   "text": "Two shapes are **similar** if one is an enlarged copy of the other: same angles, all lengths multiplied by the same number k. Area is made of length × length, so it is multiplied by k². Volume is length × length × length, so it is multiplied by k³."
+  },
+  {
+   "t": "formula",
+   "text": "lengths × k        areas × k²        volumes × k³",
+   "where": "similar shapes only. Doubling a radius makes the area 4 times, not 2 times."
+  },
+  {
+   "t": "p",
+   "text": "A line parallel to the base of a triangle cuts off a smaller **similar** triangle at the top. This is the most useful picture of the chapter."
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox=\"0 0 420 245\" width=\"420\" height=\"245\" role=\"img\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"ah\"/></marker></defs><polygon points=\"200,25 30,205 370,205\" class=\"nd\"/><polygon points=\"143.33,85 256.67,85 313.33,145 86.67,145\" class=\"hl\"/><text x=\"200\" y=\"73\" text-anchor=\"middle\" class=\"\">1</text><text x=\"200\" y=\"120\" text-anchor=\"middle\" class=\"th\">3</text><text x=\"200\" y=\"180\" text-anchor=\"middle\" class=\"\">5</text><path d=\"M392 25L392 85\" class=\"ed\" marker-end=\"url(#ar)\"/><path d=\"M392 85L392 145\" class=\"ed\" marker-end=\"url(#ar)\"/><path d=\"M392 145L392 205\" class=\"ed\" marker-end=\"url(#ar)\"/><text x=\"380\" y=\"60\" text-anchor=\"end\" class=\"el\">h</text><text x=\"380\" y=\"120\" text-anchor=\"end\" class=\"el\">h</text><text x=\"380\" y=\"180\" text-anchor=\"end\" class=\"el\">h</text><text x=\"200\" y=\"233\" text-anchor=\"middle\" class=\"el\">base</text></svg>",
+   "caption": "A triangle cut by two lines parallel to the base. The three strips have the same height. Their areas are 1, 3 and 5 parts."
+  },
+  {
+   "t": "example",
+   "title": "Strips of a triangle",
+   "problem": "Two lines parallel to the base cut the height of a triangle into three equal parts. In what ratio are the areas of the three strips?",
+   "steps": [
+    "Measured from the top, the three triangles (small, middle, whole) have heights 1, 2 and 3. They are all similar.",
+    "Their areas are in the ratio 1² : 2² : 3² = 1 : 4 : 9.",
+    "Each strip is a difference: 1, then 4 − 1 = 3, then 9 − 4 = 5."
+   ],
+   "answer": "1 : 3 : 5"
+  },
+  {
+   "t": "p",
+   "text": "This works only if the cutting line is parallel to the base. If only ratios are asked, you may also choose easy lengths, for example height 3 and base 6, and calculate."
+  },
+  {
+   "t": "h",
+   "text": "Other flat shapes"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Shape",
+    "Area",
+    "Why"
+   ],
+   "rows": [
+    [
+     "Parallelogram",
+     "base × height",
+     "cut a triangle from one end, move it to the other: a rectangle"
+    ],
+    [
+     "Trapezium",
+     "½(a + b)h",
+     "average width × height; a and b are the parallel sides"
+    ],
+    [
+     "Rhombus",
+     "½·d₁·d₂",
+     "the diagonals are perpendicular and cut it into 4 right triangles"
+    ],
+    [
+     "Regular hexagon",
+     "(3√3/2)a²",
+     "6 equilateral triangles of side a"
+    ],
+    [
+     "Circle",
+     "πr²",
+     "circumference is 2πr"
+    ],
+    [
+     "Sector of θ°",
+     "(θ/360)·πr²",
+     "a fraction of the full circle"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Circles"
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox=\"0 0 440 245\" width=\"440\" height=\"245\" role=\"img\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"ah\"/></marker></defs><circle cx=\"110\" cy=\"115\" r=\"80\" class=\"nd\"/><polygon points=\"30,115 190,115 155.89,49.47\" class=\"rg\"/><circle cx=\"110\" cy=\"115\" r=\"3\" class=\"ah\"/><text x=\"16\" y=\"120\" text-anchor=\"middle\" class=\"\">A</text><text x=\"204\" y=\"120\" text-anchor=\"middle\" class=\"\">B</text><text x=\"165.89\" y=\"40.47\" text-anchor=\"middle\" class=\"\">P</text><text x=\"145.89\" y=\"78.47\" text-anchor=\"middle\" class=\"el\">90°</text><circle cx=\"320\" cy=\"115\" r=\"80\" class=\"nd\"/><path d=\"M254.47 160.89L320 115L385.53 160.89\" class=\"ed eh\"/><path d=\"M254.47 160.89L306.11 36.22L385.53 160.89\" class=\"ed\"/><text x=\"242.47\" y=\"175.89\" text-anchor=\"middle\" class=\"\">U</text><text x=\"397.53\" y=\"175.89\" text-anchor=\"middle\" class=\"\">V</text><text x=\"302.11\" y=\"27.22\" text-anchor=\"middle\" class=\"\">Q</text><text x=\"320\" y=\"147\" text-anchor=\"middle\" class=\"el\">110°</text><text x=\"310.11\" y=\"79.22\" text-anchor=\"middle\" class=\"el\">55°</text><text x=\"110\" y=\"227\" text-anchor=\"middle\" class=\"el\">angle in a semicircle</text><text x=\"320\" y=\"227\" text-anchor=\"middle\" class=\"el\">centre and circle</text></svg>",
+   "caption": "Left: AB is a diameter, so the angle at P on the circle is 90°. Right: the same arc UV is seen from the centre under 110° and from the point Q on the circle under half of it, 55°."
+  },
+  {
+   "t": "p",
+   "text": "**Angle at the centre = 2 × angle at the circle** on the same arc. Here the point on the circle must lie outside that arc, like Q in the picture. The semicircle rule is a special case: a diameter makes 180° at the centre, so it makes 90° at the circle. One more fact: a **tangent**, a line that touches the circle at one point, is perpendicular to the radius drawn to that point."
+  },
+  {
+   "t": "example",
+   "title": "Spot the right angle",
+   "problem": "AB is a diameter of length 13 cm. P is on the circle and AP = 5 cm. Find the area of triangle APB.",
+   "steps": [
+    "AB is a diameter, so the angle at P is 90°.",
+    "PB² = 13² − 5² = 169 − 25 = 144, so PB = 12. (This is the 5-12-13 set.)",
+    "AP and PB are perpendicular, so use them as base and height: ½ × 5 × 12."
+   ],
+   "answer": "30 cm²"
+  },
+  {
+   "t": "h",
+   "text": "Points with coordinates"
+  },
+  {
+   "t": "formula",
+   "text": "distance = √((x₂ − x₁)² + (y₂ − y₁)²)\ntriangle area = ½|x₁(y₂ − y₃) + x₂(y₃ − y₁) + x₃(y₁ − y₂)|",
+   "where": "The distance is just Pythagoras: go across, then up."
+  },
+  {
+   "t": "p",
+   "text": "Example: (1, 1), (7, 1), (4, 5). The formula gives ½|1·(1 − 5) + 7·(5 − 1) + 4·(1 − 1)| = ½|−4 + 28 + 0| = 12. Check: base 6 and height 4 give ½·6·4 = 12."
+  },
+  {
+   "t": "h",
+   "text": "Figures inside figures"
+  },
+  {
+   "t": "p",
+   "text": "Shaded areas are almost always a **difference**: a simple shape minus another simple shape. First name the two shapes, then calculate. Do not look for a formula for the shaded part itself."
+  },
+  {
+   "t": "example",
+   "title": "A shaded segment",
+   "problem": "A circle has radius 6 cm. Two radii OA and OB make an angle of 60°. Find the area between the chord AB and the arc.",
+   "steps": [
+    "The part is: sector OAB minus triangle OAB.",
+    "Sector: (60/360)·π·6² = 6π.",
+    "OA = OB and the angle between them is 60°, so the triangle is equilateral with side 6. Its area is (√3/4)·36 = 9√3.",
+    "Difference: 6π − 9√3 ≈ 18.85 − 15.59."
+   ],
+   "answer": "6π − 9√3 ≈ 3.26 cm²"
+  },
+  {
+   "t": "h",
+   "text": "Solids"
+  },
+  {
+   "t": "p",
+   "text": "One idea covers prisms and cylinders: **volume = area of the base × height**. If the solid narrows to a point (cone, pyramid), the volume is one third of that."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Solid",
+    "Volume",
+    "Surface"
+   ],
+   "rows": [
+    [
+     "Cube, side a",
+     "a³",
+     "6a²; longest diagonal a√3"
+    ],
+    [
+     "Cuboid l, b, h",
+     "lbh",
+     "2(lb + bh + hl); longest diagonal √(l² + b² + h²)"
+    ],
+    [
+     "Cylinder",
+     "πr²h",
+     "curved 2πrh; closed 2πr(r + h)"
+    ],
+    [
+     "Cone",
+     "⅓πr²h",
+     "curved πrl, with l = √(r² + h²)"
+    ],
+    [
+     "Sphere",
+     "(4/3)πr³",
+     "4πr²"
+    ],
+    [
+     "Half sphere, solid",
+     "(2/3)πr³",
+     "3πr² = curved 2πr² + flat πr²"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "For a cone, h is the straight height and l is the slanted side. Use h in the volume and l in the curved surface. Mixing them up is a common error."
+  },
+  {
+   "t": "example",
+   "title": "Melt and recast",
+   "problem": "A solid sphere of radius 6 cm is melted and made into cones of radius 3 cm and height 4 cm. How many cones are made?",
+   "steps": [
+    "Melting keeps the volume the same.",
+    "Sphere: (4/3)π·6³ = (4/3)π·216 = 288π.",
+    "One cone: ⅓π·3²·4 = 12π.",
+    "288π/12π = 24. Keep π as a letter: it cancels."
+   ],
+   "answer": "24 cones"
+  },
+  {
+   "t": "h",
+   "text": "Rolling a sheet into a tube"
+  },
+  {
+   "t": "p",
+   "text": "Take a rectangular sheet and roll it so that two opposite edges meet. **The edges that are joined become the height.** The other side goes around and becomes the circumference."
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox=\"0 0 520 265\" width=\"520\" height=\"265\" role=\"img\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"ah\"/></marker></defs><rect x=\"20\" y=\"70\" width=\"180\" height=\"90\" class=\"nd\"/><text x=\"110\" y=\"59\" text-anchor=\"middle\" class=\"\">20</text><text x=\"212\" y=\"120\" text-anchor=\"start\" class=\"\">10</text><text x=\"110\" y=\"120\" text-anchor=\"middle\" class=\"\">sheet</text><path d=\"M285.68 35V215A14.32 4.3 0 0 0 314.32 215V35\" class=\"nd\"/><ellipse cx=\"300\" cy=\"35\" rx=\"14.32\" ry=\"4.3\" class=\"hl\"/><text x=\"300\" y=\"245\" text-anchor=\"middle\" class=\"el\">height 20</text><text x=\"300\" y=\"262\" text-anchor=\"middle\" class=\"el\">around 10</text><path d=\"M401.35 90V180A28.65 8.59 0 0 0 458.65 180V90\" class=\"nd\"/><ellipse cx=\"430\" cy=\"90\" rx=\"28.65\" ry=\"8.59\" class=\"hl\"/><text x=\"430\" y=\"227\" text-anchor=\"middle\" class=\"el\">height 10</text><text x=\"430\" y=\"244\" text-anchor=\"middle\" class=\"el\">around 20</text></svg>",
+   "caption": "One 20 × 10 sheet, two tubes. Joining the long edges gives the tall thin tube. Joining the short edges gives the short wide tube."
+  },
+  {
+   "t": "example",
+   "title": "Two ways to roll",
+   "problem": "A 20 cm × 10 cm sheet is rolled into a tube without overlap. Compare the volumes of the two possible tubes.",
+   "steps": [
+    "A tube with height p and circumference q has 2πr = q, so r = q/(2π).",
+    "Volume = πr²p = π·q²/(4π²)·p = p·q²/(4π).",
+    "Long edges joined: p = 20, q = 10. Volume = 20·100/(4π) = 500/π ≈ 159.2 cm³.",
+    "Short edges joined: p = 10, q = 20. Volume = 10·400/(4π) = 1000/π ≈ 318.3 cm³."
+   ],
+   "answer": "The short wide tube has twice the volume of the tall thin tube."
+  },
+  {
+   "t": "formula",
+   "text": "volume = p·q²/(4π)",
+   "where": "p = length of the joined edges (height), q = the other side (circumference); no overlap"
+  },
+  {
+   "t": "p",
+   "text": "The circumference is squared because the radius enters the volume twice. That is why the wide tube wins, although both tubes have the same curved surface of 200 cm²."
+  },
+  {
+   "t": "check",
+   "q": "The sides of a square grow by 50%. By what percentage does the area grow?",
+   "a": "k = 1.5, so the area is multiplied by 1.5² = 2.25. It grows by 125%."
+  },
+  {
+   "t": "check",
+   "q": "Find the longest straight stick that fits in a box of 3 × 4 × 12.",
+   "a": "It is the longest diagonal: √(9 + 16 + 144) = √169 = 13."
+  },
+  {
+   "t": "check",
+   "q": "Find the area of a triangle with sides 5, 6 and 7.",
+   "a": "s = 18/2 = 9. Area = √(9·4·3·2) = √216 = 6√6 ≈ 14.70."
+  },
+  {
+   "t": "check",
+   "q": "What part of a square is covered by the largest circle inside it?",
+   "a": "Let the side be 2r. The square has area 4r², the circle πr². The part is π/4 ≈ 78.5%, whatever the size."
+  },
+  {
+   "t": "check",
+   "q": "Each interior angle of a regular polygon is 165°. How many sides does it have?",
+   "a": "Each exterior angle is 180 − 165 = 15°. They add to 360°, so there are 360/15 = 24 sides."
+  }
+ ]
+}

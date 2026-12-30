@@ -1,0 +1,661 @@
+{
+ "id": "os-deadlock",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "What a deadlock is"
+  },
+  {
+   "t": "p",
+   "text": "Two children want to draw. One holds the pencil and waits for the paper. The other holds the paper and waits for the pencil. Nobody gives up, so nobody ever draws. In an OS, a **deadlock** is a set of processes in which each one waits for something that only another process in the set can release."
+  },
+  {
+   "t": "p",
+   "text": "A process uses a resource (a printer, a lock, a tape drive) in three steps: request it, use it, release it. If the resource is not free, the process blocks. A type of resource can have several equal units, called **instances**."
+  },
+  {
+   "t": "h",
+   "text": "Four necessary conditions"
+  },
+  {
+   "t": "p",
+   "text": "A deadlock can exist only if all four of these hold at the same time:"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Mutual exclusion:** a unit can be used by only one process at a time.",
+    "**Hold and wait:** a process keeps what it has while it waits for more.",
+    "**No preemption:** the OS cannot take a unit away by force.",
+    "**Circular wait:** P1 waits for P2, P2 waits for P3, and so on, and the last one waits for P1."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "They are **necessary**: if even one is missing, no deadlock is possible. That is the idea behind prevention, later in this chapter."
+  },
+  {
+   "t": "h",
+   "text": "Resource allocation graph"
+  },
+  {
+   "t": "p",
+   "text": "We draw processes as circles and resource types as boxes. There are two kinds of edges, and the direction matters:"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Request edge**, process → resource: the process is waiting for it.",
+    "**Assignment edge**, resource → process: one unit is held by that process."
+   ]
+  },
+  {
+   "t": "graph",
+   "caption": "Each resource has one instance. P1 holds R1 and wants R2. P2 holds R2 and wants R1. This is a deadlock.",
+   "nodes": [
+    {
+     "id": "p",
+     "label": "P1",
+     "x": 0,
+     "y": 0.8,
+     "shape": "circle"
+    },
+    {
+     "id": "r1",
+     "label": "R1 (1 unit)",
+     "x": 1.5,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "q",
+     "label": "P2",
+     "x": 3,
+     "y": 0.8,
+     "shape": "circle"
+    },
+    {
+     "id": "r2",
+     "label": "R2 (1 unit)",
+     "x": 1.5,
+     "y": 1.6,
+     "shape": "box"
+    }
+   ],
+   "edges": [
+    {
+     "from": "r1",
+     "to": "p",
+     "label": "held by",
+     "curve": 0,
+     "hl": true
+    },
+    {
+     "from": "p",
+     "to": "r2",
+     "label": "wants",
+     "curve": 0,
+     "hl": true
+    },
+    {
+     "from": "r2",
+     "to": "q",
+     "label": "held by",
+     "curve": 0,
+     "hl": true
+    },
+    {
+     "from": "q",
+     "to": "r1",
+     "label": "wants",
+     "curve": 0,
+     "hl": true
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Follow the arrows: P1 → R2 → P2 → R1 → P1. This is a cycle. Each resource has a single unit, so every process in the cycle waits for the next one. Now compare a graph with two units of each resource."
+  },
+  {
+   "t": "graph",
+   "caption": "Each resource has two units. The highlighted edges form a cycle, but P3 and P4 are not waiting, so there is no deadlock.",
+   "nodes": [
+    {
+     "id": "p",
+     "label": "P1",
+     "x": 0,
+     "y": 0.8,
+     "shape": "circle"
+    },
+    {
+     "id": "r1",
+     "label": "R1 (2 units)",
+     "x": 1.6,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "q",
+     "label": "P2",
+     "x": 3.2,
+     "y": 0.8,
+     "shape": "circle"
+    },
+    {
+     "id": "r2",
+     "label": "R2 (2 units)",
+     "x": 1.6,
+     "y": 1.6,
+     "shape": "box"
+    },
+    {
+     "id": "s",
+     "label": "P3",
+     "x": 3.4,
+     "y": 0,
+     "shape": "circle"
+    },
+    {
+     "id": "t",
+     "label": "P4",
+     "x": -0.2,
+     "y": 1.6,
+     "shape": "circle"
+    }
+   ],
+   "edges": [
+    {
+     "from": "r1",
+     "to": "p",
+     "label": "",
+     "curve": 0,
+     "hl": true
+    },
+    {
+     "from": "p",
+     "to": "r2",
+     "label": "",
+     "curve": 0,
+     "hl": true
+    },
+    {
+     "from": "r2",
+     "to": "q",
+     "label": "",
+     "curve": 0,
+     "hl": true
+    },
+    {
+     "from": "q",
+     "to": "r1",
+     "label": "",
+     "curve": 0,
+     "hl": true
+    },
+    {
+     "from": "r1",
+     "to": "s",
+     "label": "",
+     "curve": 0
+    },
+    {
+     "from": "r2",
+     "to": "t",
+     "label": "",
+     "curve": 0
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The same cycle is here. But P3 holds the second unit of R1 and wants nothing more. It will finish and release that unit. P2 then gets R1, finishes, and releases R2 for P1. So everybody finishes."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Graph",
+    "One unit per resource",
+    "Several units"
+   ],
+   "rows": [
+    [
+     "No cycle",
+     "No deadlock",
+     "No deadlock"
+    ],
+    [
+     "Cycle",
+     "Deadlock",
+     "Deadlock possible, not certain"
+    ]
+   ]
+  },
+  {
+   "t": "note",
+   "title": "How to decide with several units",
+   "text": "Reduce the graph. Remove any process whose requests can be met with the free units, and add its units to the free ones. Repeat. If all processes can be removed, there is no deadlock. Those that remain are deadlocked."
+  },
+  {
+   "t": "h",
+   "text": "How many units make deadlock impossible?"
+  },
+  {
+   "t": "p",
+   "text": "Take one resource type. Process i needs at most `maxᵢ` units and asks for them one at a time. When is a deadlock worst? When every process holds as much as it can without finishing. That is one less than its maximum. If all units are used up in this way, everyone waits. Now add one more unit. Some process gets it, reaches its maximum, finishes, and returns its units. Then others can finish too."
+  },
+  {
+   "t": "formula",
+   "text": "smallest safe number of units:  R = Σ(maxᵢ − 1) + 1",
+   "where": "One resource type, units requested one at a time, each maxᵢ ≥ 1. If all n processes have the same maximum m, then R = n(m − 1) + 1. Deadlock is possible for R = Σ(maxᵢ − 1) and fewer units."
+  },
+  {
+   "t": "p",
+   "text": "The same rule in another form: with R units and n processes, deadlock is impossible if the sum of all maximum needs is **less than R + n**. It is the formula above with the n moved to the other side."
+  },
+  {
+   "t": "cells",
+   "caption": "Three processes with maximum needs 3, 4 and 6. Each holds one less than its maximum. The highlighted 11th unit breaks the deadlock.",
+   "rows": [
+    {
+     "label": "units",
+     "cells": [
+      {
+       "v": "P1: 2",
+       "w": 2
+      },
+      {
+       "v": "P2: 3",
+       "w": 3
+      },
+      {
+       "v": "P3: 5",
+       "w": 5
+      },
+      {
+       "v": "+1",
+       "w": 1,
+       "hl": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "example",
+   "title": "Minimum units",
+   "problem": "Three processes need at most 3, 4 and 6 units of one resource type, one at a time. Find the largest number of units for which deadlock is possible, and the smallest for which it is impossible.",
+   "steps": [
+    "One less each: 2, 3 and 5.",
+    "Sum = 10. With 10 units, all can be held while every process waits.",
+    "One more unit: 10 + 1 = 11."
+   ],
+   "answer": "possible with up to 10 units; impossible from 11"
+  },
+  {
+   "t": "example",
+   "title": "Turn the formula around",
+   "problem": "A system has 13 units of one type. Each process needs at most 4. What is the largest number of processes n for which deadlock is impossible?",
+   "steps": [
+    "We need R ≥ n(m − 1) + 1, so 13 ≥ 3n + 1.",
+    "3n ≤ 12, so n ≤ 4.",
+    "Check n = 5: each can hold 2 or 3 units so that all 13 are used and nobody has 4 (for example 3, 3, 3, 2, 2). Deadlock is possible."
+   ],
+   "answer": "n = 4"
+  },
+  {
+   "t": "h",
+   "text": "Ways to handle deadlock"
+  },
+  {
+   "t": "p",
+   "text": "**1. Ignore it.** This is the ostrich method. If deadlocks are rare, a restart may be cheaper than constant checking."
+  },
+  {
+   "t": "p",
+   "text": "**2. Prevention.** Make the rules such that one of the four conditions can never hold."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Condition broken",
+    "How",
+    "Problem"
+   ],
+   "rows": [
+    [
+     "Mutual exclusion",
+     "Make things sharable, such as read-only files",
+     "A printer or a lock cannot be shared"
+    ],
+    [
+     "Hold and wait",
+     "Request everything at the start, or release all before asking for more",
+     "Poor use of resources, starvation"
+    ],
+    [
+     "No preemption",
+     "If a request fails, take away what the process holds",
+     "Works only if the state can be saved"
+    ],
+    [
+     "Circular wait",
+     "Number all resources and request in increasing order only",
+     "The order must be fixed in advance"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Why does numbering work? In a circular wait, each process waits for a resource with a larger number than any it holds. Go round the circle and the numbers must keep rising, but you come back to the start. That is impossible."
+  },
+  {
+   "t": "p",
+   "text": "A small example: number the scanner 1, the disk 2 and the printer 3. A process that holds the printer may not ask for the scanner. If it needs both, it must take the scanner first. The rule can force you to take a resource earlier than you need it."
+  },
+  {
+   "t": "p",
+   "text": "**3. Avoidance.** Allow all four conditions, but check each request and refuse the dangerous ones. This is the Banker's algorithm, below."
+  },
+  {
+   "t": "p",
+   "text": "**4. Detection and recovery.** Let deadlocks happen, find them, and repair."
+  },
+  {
+   "t": "h",
+   "text": "Safe and unsafe states"
+  },
+  {
+   "t": "p",
+   "text": "For avoidance, each process must declare its maximum need in advance. A state is **safe** if there is some order in which every process can get its full remaining need, finish, and return its units. Such an order is a **safe sequence**."
+  },
+  {
+   "t": "svg",
+   "caption": "Every state is safe or unsafe. Deadlock states (highlighted) are only a part of the unsafe ones.",
+   "svg": "<svg viewBox='0 0 560 180' width='560' height='180'><rect class='nd' x='4' y='4' width='250' height='172' rx='8'/><rect class='nd' x='262' y='4' width='294' height='172' rx='8'/><rect class='hl' x='390' y='66' width='150' height='90' rx='8'/><text x='129' y='32' text-anchor='middle'>Safe</text><text class='el' x='129' y='92' text-anchor='middle'>a safe sequence exists</text><text x='326' y='32' text-anchor='middle'>Unsafe</text><text class='el' x='326' y='104' text-anchor='middle'>only a risk</text><text class='th' x='465' y='116' text-anchor='middle'>Deadlock</text></svg>"
+  },
+  {
+   "t": "p",
+   "text": "**Unsafe does not mean deadlocked.** In an unsafe state, the OS cannot promise that all will finish if every process asks for its maximum. But they may ask for less, or release something early. A safe state, on the other hand, always has a way out."
+  },
+  {
+   "t": "h",
+   "text": "Banker's algorithm, step by step"
+  },
+  {
+   "t": "p",
+   "text": "The name comes from a careful bank: it lends money only if it can still satisfy all customers in some order. We need these tables:"
+  },
+  {
+   "t": "formula",
+   "text": "Need = Max − Allocation          Available = Total − (sum of the Allocation column)",
+   "where": "Allocation = what each process holds now. Max = declared maximum. Need = what it may still ask for."
+  },
+  {
+   "t": "example",
+   "title": "Is the state safe?",
+   "problem": "Totals: A = 11, B = 7, C = 5. Allocation: P1 (2,1,1), P2 (3,2,0), P3 (2,0,1), P4 (1,2,2). Max: P1 (3,4,2), P2 (4,5,0), P3 (3,2,1), P4 (4,2,4). Is this state safe?",
+   "steps": [
+    "Allocated in total: A = 2+3+2+1 = 8, B = 1+2+0+2 = 5, C = 1+0+1+2 = 4. So Available = (3,2,1).",
+    "Need: P1 (1,3,1), P2 (1,3,0), P3 (1,2,0), P4 (3,0,2).",
+    "Compare each Need with (3,2,1) in every column. P1 and P2 need 3 of B: no. P4 needs 2 of C: no. P3 fits.",
+    "P3 finishes and returns (2,0,1): Available = (5,2,2).",
+    "P1 and P2 still need 3 of B. P4 needs (3,0,2): fits. It returns (1,2,2): Available = (6,4,4).",
+    "P1 fits and returns (2,1,1): Available = (8,5,5).",
+    "P2 fits and returns (3,2,0): Available = (11,7,5). This equals the totals, so the sums are right."
+   ],
+   "answer": "Safe, with the sequence P3, P4, P1, P2 (P3, P4, P2, P1 also works)"
+  },
+  {
+   "t": "p",
+   "text": "If several processes fit, pick any one. You never need to go back, because a finished process only adds units to Available. A process that fits now will still fit later. But if the question asks **how many** safe sequences exist, you must follow every choice."
+  },
+  {
+   "t": "example",
+   "title": "How many safe sequences?",
+   "problem": "In the last example the state is safe. How many different safe sequences exist?",
+   "steps": [
+    "Start: Available = (3,2,1). Only P3 fits. So every sequence starts with P3.",
+    "Then Available = (5,2,2). Only P4 fits. So P4 is second.",
+    "Then Available = (6,4,4). P1 needs (1,3,1) and P2 needs (1,3,0). Both fit, so there are 2 choices.",
+    "The last place is fixed. Total 1 × 1 × 2 = 2."
+   ],
+   "answer": "2: P3, P4, P1, P2 and P3, P4, P2, P1"
+  },
+  {
+   "t": "example",
+   "title": "Smallest number of free units",
+   "problem": "One resource type. Allocation: P1 3, P2 4, P3 2. Max: P1 9, P2 6, P3 7. x units are free. What is the smallest x for which the state is safe?",
+   "steps": [
+    "Need = Max − Allocation: P1 6, P2 2, P3 5.",
+    "Somebody must be able to start. The smallest need is 2, so x must be at least 2.",
+    "Try x = 2: P2 finishes, free = 2 + 4 = 6. Now P1 (6) and P3 (5) both fit.",
+    "P1 finishes, free = 9. Then P3 finishes. All are done."
+   ],
+   "answer": "x = 2 (always test the whole sequence, not only the first step)"
+  },
+  {
+   "t": "p",
+   "text": "When a process requests more, the algorithm does this:"
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "If Request > Need in any column, it is an error: more than the declared maximum.",
+    "If Request > Available in any column, the process must wait.",
+    "Otherwise **pretend** to grant it: Available − Request, Allocation + Request, Need − Request.",
+    "Run the safety check. If the new state is safe, grant it. If not, undo it and let the process wait."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The cost: with n processes and m resource types, the safety check needs on the order of m × n² steps. Up to n rounds look at up to n processes, and each look compares m numbers."
+  },
+  {
+   "t": "p",
+   "text": "If every resource has a **single** instance, a graph is enough. Add a dashed **claim edge** from a process to each resource it may ask for in the future. When it asks, the claim edge becomes a request edge. Grant the request only if turning it into an assignment edge makes no cycle, with the claim edges counted. A cycle here means an unsafe state. When the resource is released, its assignment edge becomes a claim edge again."
+  },
+  {
+   "t": "example",
+   "title": "Two requests",
+   "problem": "Go back to the state of the example “Is the state safe?” (processes P1 to P4, types A, B, C, Available = (3,2,1)). (a) P4 requests (1,0,1). (b) Instead, P2 requests (1,1,0). Is each one granted?",
+   "steps": [
+    "(a) (1,0,1) ≤ Need of P4 (3,0,2), and ≤ Available (3,2,1). Pretend: Available = (2,2,0), Need of P4 = (2,0,1).",
+    "P3 needs (1,2,0): fits. Available = (4,2,1). Then P4 fits, and it returns its (2,2,3): Available = (6,4,4). Then P1 and P2 fit. Safe, so grant.",
+    "(b) (1,1,0) ≤ Need of P2 (1,3,0), and ≤ Available. Pretend: Available = (2,1,1), Need of P2 = (0,2,0).",
+    "Now P1 needs 3 of B, P2 needs 2 of B, P3 needs 2 of B, and only 1 is free. P4 needs 3 of A, and only 2 are free. Nobody fits. Unsafe, so P2 must wait."
+   ],
+   "answer": "(a) granted, (b) refused although the units are free"
+  },
+  {
+   "t": "p",
+   "text": "Part (b) is the heart of avoidance. The units were available, but giving them away would lead to an unsafe state."
+  },
+  {
+   "t": "h",
+   "text": "Detection and recovery"
+  },
+  {
+   "t": "p",
+   "text": "With one unit per resource, remove the resource boxes and draw only who waits for whom. This is the **wait-for graph**. A cycle means deadlock."
+  },
+  {
+   "t": "graph",
+   "caption": "A wait-for graph with single-unit resources. P2, P3 and P4 are deadlocked. P1 and P5 are not in the cycle, but they are stuck behind it.",
+   "nodes": [
+    {
+     "id": "5",
+     "label": "P5",
+     "x": 0,
+     "y": 0.7,
+     "shape": "circle"
+    },
+    {
+     "id": "1",
+     "label": "P1",
+     "x": 1,
+     "y": 0.7,
+     "shape": "circle"
+    },
+    {
+     "id": "2",
+     "label": "P2",
+     "x": 2,
+     "y": 0.7,
+     "shape": "circle"
+    },
+    {
+     "id": "3",
+     "label": "P3",
+     "x": 3.1,
+     "y": 0,
+     "shape": "circle"
+    },
+    {
+     "id": "4",
+     "label": "P4",
+     "x": 3.1,
+     "y": 1.4,
+     "shape": "circle"
+    }
+   ],
+   "edges": [
+    {
+     "from": "5",
+     "to": "1",
+     "label": "",
+     "curve": 0
+    },
+    {
+     "from": "1",
+     "to": "2",
+     "label": "",
+     "curve": 0
+    },
+    {
+     "from": "2",
+     "to": "3",
+     "label": "",
+     "curve": 0,
+     "hl": true
+    },
+    {
+     "from": "3",
+     "to": "4",
+     "label": "",
+     "curve": 0,
+     "hl": true
+    },
+    {
+     "from": "4",
+     "to": "2",
+     "label": "",
+     "curve": 0,
+     "hl": true
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "With several units, use a table method like Banker's, with one change: compare the **current request**, not the maximum need. We ask who is really stuck now, not who might be stuck later."
+  },
+  {
+   "t": "example",
+   "title": "Detection with several units",
+   "problem": "Available = (0,0). Allocation: P1 (0,1), P2 (2,0), P3 (1,1), P4 (1,0). Current requests: P1 (1,0), P2 (0,1), P3 (0,0), P4 (2,2). Is there a deadlock? What if P3 also requests (0,1)?",
+   "steps": [
+    "P3 requests nothing, so assume it finishes. Available = (1,1).",
+    "P1 needs (1,0): fits. Available = (1,2).",
+    "P2 needs (0,1): fits. Available = (3,2).",
+    "P4 needs (2,2): fits. Available = (4,2). All are done, so there is no deadlock.",
+    "If P3 requests (0,1), every process has a request and nothing is free. Nobody can be removed."
+   ],
+   "answer": "No deadlock at first; with P3's request, all four are deadlocked"
+  },
+  {
+   "t": "p",
+   "text": "To **recover**, the OS can kill processes, all at once or one at a time, until the cycle is gone. Or it can take resources away from a victim and roll it back to an earlier point. It should not choose the same victim every time, or that process starves."
+  },
+  {
+   "t": "p",
+   "text": "Which victim should be chosen? Every cycle must lose at least one process. So look for a process that is in all cycles."
+  },
+  {
+   "t": "example",
+   "title": "Clear all cycles",
+   "problem": "Single-instance resources. Wait-for edges: P1→P2, P2→P3, P3→P1, P3→P4, P4→P5, P5→P3. Which single process can be killed to clear the deadlock? Does killing P1 and P4 work? And P1 and P2?",
+   "steps": [
+    "Find the cycles: P1, P2, P3 and P3, P4, P5.",
+    "P3 is in both. Killing P3 clears both. Any other single process leaves one cycle.",
+    "P1 and P4: one from each cycle, so it works.",
+    "P1 and P2 are both in the first cycle. The cycle P3, P4, P5 stays."
+   ],
+   "answer": "P3 alone; P1 and P4 together also work; P1 and P2 do not"
+  },
+  {
+   "t": "note",
+   "title": "Three words that look alike",
+   "text": "**Deadlock:** the processes are blocked and nothing changes. **Livelock:** they keep acting and changing state, but no work gets done, like two people stepping aside in the same direction again and again. **Starvation:** one process waits for ever while others move on."
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "**Minimum units, or maximum processes.** Give each process one unit less than its maximum, add, plus 1. Valid for one resource type with one unit asked at a time. With several resource types use a graph or the table method.",
+    "**Is the state safe? Is the request granted?** Compute Available from the totals first. Then Need. Then cross out processes one by one, and compare **every** column. If all processes could be crossed out, Available must now equal the totals. If it does not, you made an adding mistake.",
+    "**All units are in use, and some processes need nothing more.** Those can finish. Add what they return. With one resource type, another process can continue only if its need is at most this sum. So nobody else can finish if the sum is less than the **smallest** remaining need.",
+    "**Which processes must be removed?** Draw the wait-for graph and list all cycles. The victims must hit every cycle. This is exact only for single-unit resources.",
+    "**True or false statements.** Check these four first: a cycle proves deadlock only with single units; unsafe is not the same as deadlocked; Banker's is avoidance; an assignment edge goes from the resource to the process.",
+    "**A strange new protocol** (for example, a process takes resources away from others or restarts them). Go through the four conditions. If waiting while holding, or no preemption, is gone, there is no deadlock. Then ask separately about livelock and starvation, because these can still happen."
+   ]
+  },
+  {
+   "t": "summary",
+   "items": [
+    "A deadlock is a set of processes where each waits for something that only another one in the set can release.",
+    "It needs four conditions together: mutual exclusion, hold and wait, no preemption, circular wait. Breaking one is enough for prevention.",
+    "In a resource graph, a request edge goes process → resource and an assignment edge goes resource → process.",
+    "No cycle means no deadlock. A cycle means deadlock for sure only if every resource has a single unit.",
+    "With one resource type, deadlock is impossible from R = Σ(maxᵢ − 1) + 1 units, or n(m − 1) + 1 if all n processes need at most m.",
+    "Need = Max − Allocation, and Available = Total − all allocated units.",
+    "A state is safe if some order lets every process get its full need and finish. Safe means no deadlock now. Unsafe means only that a deadlock may come.",
+    "Banker's algorithm is avoidance: it pretends to grant a request, checks safety, and refuses if the new state is unsafe, even when the units are free.",
+    "Detection uses a wait-for graph (single units) or a table with the current requests instead of the need. Recovery kills or rolls back processes.",
+    "Livelock: the processes keep acting but make no progress. Starvation: one waits for ever while others go on.",
+    "Main trap: “unsafe” is not “deadlocked”, and “cycle” is not always “deadlock”."
+   ]
+  },
+  {
+   "t": "check",
+   "q": "Is Banker's algorithm prevention or avoidance? Why?",
+   "a": "Avoidance. It does not remove any of the four conditions. It checks each request and keeps the system in safe states."
+  },
+  {
+   "t": "check",
+   "q": "Four processes share one resource type, and each needs at most 3 units, one at a time. What is the smallest number of units with no deadlock?",
+   "a": "4 × (3 − 1) + 1 = 9."
+  },
+  {
+   "t": "check",
+   "q": "A graph contains only assignment edges. Can there be a deadlock?",
+   "a": "No. There is no request edge, so nobody is waiting."
+  },
+  {
+   "t": "check",
+   "q": "In the Banker's example, P1 requests (0,0,2). What happens?",
+   "a": "P1's Need is (1,3,1). It asks for 2 of C but may ask for only 1 more. This is an error, because it exceeds the declared maximum."
+  },
+  {
+   "t": "check",
+   "q": "Every program takes lock L1 before lock L2. Which condition is broken?",
+   "a": "Circular wait. A process that holds L2 never asks for L1, so no circle can form."
+  }
+ ]
+}

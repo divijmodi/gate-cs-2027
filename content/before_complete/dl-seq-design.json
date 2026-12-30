@@ -1,0 +1,588 @@
+{
+ "id": "dl-seq-design",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "From words to a circuit with memory"
+  },
+  {
+   "t": "p",
+   "text": "In the last chapter you were given a circuit and you traced it. That is **analysis**. Now you go the other way. You get a sentence such as \"give 1 whenever the last three bits were 101\", and you must produce the flip-flops and gates. That is **design**, and the syllabus names it."
+  },
+  {
+   "t": "p",
+   "text": "The key question is always: **what must the circuit remember?** Each different thing worth remembering becomes one **state**. The steps after that are mechanical."
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "Draw the state diagram.",
+    "Write the state table.",
+    "Merge equal states (state reduction).",
+    "Give each state a binary code.",
+    "Choose the flip-flop type.",
+    "Use the excitation table to find the needed flip-flop inputs.",
+    "Minimise each input and each output with a K-map.",
+    "Draw the circuit and check the unused states."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Mealy and Moore machines"
+  },
+  {
+   "t": "p",
+   "text": "In a **Moore** machine the output depends only on the state. It is written inside the state circle. In a **Mealy** machine the output depends on the state **and** the present input. It is written on the arrow as `input/output`."
+  },
+  {
+   "t": "p",
+   "text": "Let us draw both for one job: output 1 when the last three input bits are 101. **Overlapping** is allowed, so the last 1 of one match may be the first 1 of the next."
+  },
+  {
+   "t": "graph",
+   "gapX": 170,
+   "nodes": [
+    {
+     "id": "S0",
+     "label": "S0",
+     "x": 0,
+     "y": 0,
+     "start": true
+    },
+    {
+     "id": "S1",
+     "label": "S1",
+     "x": 1,
+     "y": 0
+    },
+    {
+     "id": "S2",
+     "label": "S2",
+     "x": 2,
+     "y": 0
+    }
+   ],
+   "edges": [
+    {
+     "from": "S0",
+     "to": "S0",
+     "label": "0/0"
+    },
+    {
+     "from": "S0",
+     "to": "S1",
+     "label": "1/0"
+    },
+    {
+     "from": "S1",
+     "to": "S1",
+     "label": "1/0"
+    },
+    {
+     "from": "S1",
+     "to": "S2",
+     "label": "0/0",
+     "curve": -0.35
+    },
+    {
+     "from": "S2",
+     "to": "S1",
+     "label": "1/1",
+     "curve": -0.35,
+     "hl": true
+    },
+    {
+     "from": "S2",
+     "to": "S0",
+     "label": "0/0",
+     "curve": -0.55
+    }
+   ],
+   "caption": "Mealy detector for 101. S0: nothing useful yet. S1: the last bit was 1. S2: the last two bits were 10. The red arrow finds the match."
+  },
+  {
+   "t": "p",
+   "text": "Each state name is a promise about the past. S1 means \"I have seen 1, the first part of the pattern\". S2 means \"I have seen 10\". Now fill in the arrows with this rule: after reading a bit, go to the state for the **longest ending of the input that is also a beginning of the pattern**."
+  },
+  {
+   "t": "p",
+   "text": "From S2 a 1 arrives: the input ends with 101. That is a match, so the output is 1. The longest useful ending is now `1`, so go to S1 and not to S0. This is what makes overlapping work. From S2 a 0 arrives: the input ends with 100, and no ending of it starts the pattern. Go to S0."
+  },
+  {
+   "t": "graph",
+   "gapX": 150,
+   "nodes": [
+    {
+     "id": "S0",
+     "label": "S0\n0",
+     "x": 0,
+     "y": 0,
+     "start": true,
+     "l": "S0\n0"
+    },
+    {
+     "id": "S1",
+     "label": "S1\n0",
+     "x": 1,
+     "y": 0,
+     "l": "S1\n0"
+    },
+    {
+     "id": "S2",
+     "label": "S2\n0",
+     "x": 2,
+     "y": 0,
+     "l": "S2\n0"
+    },
+    {
+     "id": "S3",
+     "label": "S3\n1",
+     "x": 3,
+     "y": 0,
+     "l": "S3\n1",
+     "hl": true
+    }
+   ],
+   "edges": [
+    {
+     "from": "S0",
+     "to": "S0",
+     "label": "0"
+    },
+    {
+     "from": "S0",
+     "to": "S1",
+     "label": "1"
+    },
+    {
+     "from": "S1",
+     "to": "S1",
+     "label": "1"
+    },
+    {
+     "from": "S1",
+     "to": "S2",
+     "label": "0"
+    },
+    {
+     "from": "S2",
+     "to": "S3",
+     "label": "1",
+     "curve": -0.35
+    },
+    {
+     "from": "S3",
+     "to": "S2",
+     "label": "0",
+     "curve": -0.35
+    },
+    {
+     "from": "S3",
+     "to": "S1",
+     "label": "1",
+     "curve": 0.55
+    },
+    {
+     "from": "S2",
+     "to": "S0",
+     "label": "0",
+     "curve": -0.45
+    }
+   ],
+   "caption": "Moore detector for the same job. It needs one more state, S3, only to hold the output 1."
+  },
+  {
+   "t": "p",
+   "text": "So a Mealy detector for one pattern of length n needs n states (overlapping), and the Moore version needs n+1. The Mealy output appears in the same clock period as the last input bit. The Moore output appears after the next clock edge. But a Mealy output can also change in the middle of a clock period if the input changes, while a Moore output is steady."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Input",
+    "1",
+    "1",
+    "0",
+    "1",
+    "0",
+    "1",
+    "1"
+   ],
+   "rows": [
+    [
+     "Mealy output",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "1",
+     "0"
+    ],
+    [
+     "State after",
+     "S1",
+     "S1",
+     "S2",
+     "S1",
+     "S2",
+     "S1",
+     "S1"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Excitation tables: asking the question backwards"
+  },
+  {
+   "t": "p",
+   "text": "A **characteristic table** says: given the inputs, what is the next state? In design you know the present state Q and the next state Q⁺ that you want. You ask: **what inputs will do this?** The answer is the **excitation table**."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Q → Q⁺",
+    "D",
+    "T",
+    "J K",
+    "S R"
+   ],
+   "rows": [
+    [
+     "0 → 0",
+     "0",
+     "0",
+     "0 X",
+     "0 X"
+    ],
+    [
+     "0 → 1",
+     "1",
+     "1",
+     "1 X",
+     "1 0"
+    ],
+    [
+     "1 → 0",
+     "0",
+     "1",
+     "X 1",
+     "0 1"
+    ],
+    [
+     "1 → 1",
+     "1",
+     "0",
+     "X 0",
+     "X 0"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Do not learn this as 16 separate facts. Reason it out. For JK, take 0 → 1. You can **set** (J=1, K=0) or **toggle** (J=1, K=1). So J must be 1 and K does not matter: `1 X`. Take 1 → 0. You can **reset** (0,1) or toggle (1,1): `X 1`. For SR there is no toggle, so 0 → 1 needs exactly `1 0`."
+  },
+  {
+   "t": "formula",
+   "text": "D = Q⁺        T = Q ⊕ Q⁺",
+   "where": "D just copies the next state. T is 1 when the bit has to change."
+  },
+  {
+   "t": "formula",
+   "text": "Q⁺ = J·Q' + K'·Q   →   J = Q⁺ when Q = 0,   K = (Q⁺)' when Q = 1",
+   "where": "A quick way to read J and K from a next-state equation. Put Q = 0 to get J. Put Q = 1 and complement to get K."
+  },
+  {
+   "t": "p",
+   "text": "JK has the most X entries. More X means bigger K-map groups, so JK logic is often the smallest. D is the easiest to design, because there is nothing to convert."
+  },
+  {
+   "t": "h",
+   "text": "Full design 1: the 101 detector with D flip-flops"
+  },
+  {
+   "t": "p",
+   "text": "The Mealy machine has 3 states, so it needs ⌈log₂ 3⌉ = 2 flip-flops. Call them A and B. Use the codes S0 = 00, S1 = 01, S2 = 10. The code 11 is unused, so its rows are don't cares."
+  },
+  {
+   "t": "table",
+   "head": [
+    "A B x",
+    "Next A B",
+    "z"
+   ],
+   "rows": [
+    [
+     "0 0 0",
+     "0 0",
+     "0"
+    ],
+    [
+     "0 0 1",
+     "0 1",
+     "0"
+    ],
+    [
+     "0 1 0",
+     "1 0",
+     "0"
+    ],
+    [
+     "0 1 1",
+     "0 1",
+     "0"
+    ],
+    [
+     "1 0 0",
+     "0 0",
+     "0"
+    ],
+    [
+     "1 0 1",
+     "0 1",
+     "1"
+    ],
+    [
+     "1 1 –",
+     "X X",
+     "X"
+    ]
+   ]
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox='0 0 770 210' width='770' height='210'><text x='154' y='15' text-anchor='middle' class=''>D_A = Bx'</text><text x='26' y='53' text-anchor='middle' class='el'>A\\Bx</text><text x='82' y='53' text-anchor='middle' class='el'>00</text><text x='130' y='53' text-anchor='middle' class='el'>01</text><text x='178' y='53' text-anchor='middle' class='el'>11</text><text x='226' y='53' text-anchor='middle' class='el'>10</text><text x='30' y='102' text-anchor='middle' class='el'>0</text><rect x='58' y='64' width='48' height='66' class='nd'/><text x='82' y='94' text-anchor='middle' class=''>0</text><text x='82' y='112' text-anchor='middle' class='el'>0</text><rect x='106' y='64' width='48' height='66' class='nd'/><text x='130' y='94' text-anchor='middle' class=''>0</text><text x='130' y='112' text-anchor='middle' class='el'>1</text><rect x='154' y='64' width='48' height='66' class='nd'/><text x='178' y='94' text-anchor='middle' class=''>0</text><text x='178' y='112' text-anchor='middle' class='el'>3</text><rect x='202' y='64' width='48' height='66' class='nd'/><text x='226' y='94' text-anchor='middle' class=''>1</text><text x='226' y='112' text-anchor='middle' class='el'>2</text><text x='30' y='168' text-anchor='middle' class='el'>1</text><rect x='58' y='130' width='48' height='66' class='nd'/><text x='82' y='160' text-anchor='middle' class=''>0</text><text x='82' y='178' text-anchor='middle' class='el'>4</text><rect x='106' y='130' width='48' height='66' class='nd'/><text x='130' y='160' text-anchor='middle' class=''>0</text><text x='130' y='178' text-anchor='middle' class='el'>5</text><rect x='154' y='130' width='48' height='66' class='nd'/><text x='178' y='160' text-anchor='middle' class=''>X</text><text x='178' y='178' text-anchor='middle' class='el'>7</text><rect x='202' y='130' width='48' height='66' class='nd'/><text x='226' y='160' text-anchor='middle' class=''>X</text><text x='226' y='178' text-anchor='middle' class='el'>6</text><rect x='207' y='69' width='38' height='122' rx='12' class='ed eh'/><text x='409' y='15' text-anchor='middle' class=''>D_B = x</text><text x='281' y='53' text-anchor='middle' class='el'>A\\Bx</text><text x='337' y='53' text-anchor='middle' class='el'>00</text><text x='385' y='53' text-anchor='middle' class='el'>01</text><text x='433' y='53' text-anchor='middle' class='el'>11</text><text x='481' y='53' text-anchor='middle' class='el'>10</text><text x='285' y='102' text-anchor='middle' class='el'>0</text><rect x='313' y='64' width='48' height='66' class='nd'/><text x='337' y='94' text-anchor='middle' class=''>0</text><text x='337' y='112' text-anchor='middle' class='el'>0</text><rect x='361' y='64' width='48' height='66' class='nd'/><text x='385' y='94' text-anchor='middle' class=''>1</text><text x='385' y='112' text-anchor='middle' class='el'>1</text><rect x='409' y='64' width='48' height='66' class='nd'/><text x='433' y='94' text-anchor='middle' class=''>1</text><text x='433' y='112' text-anchor='middle' class='el'>3</text><rect x='457' y='64' width='48' height='66' class='nd'/><text x='481' y='94' text-anchor='middle' class=''>0</text><text x='481' y='112' text-anchor='middle' class='el'>2</text><text x='285' y='168' text-anchor='middle' class='el'>1</text><rect x='313' y='130' width='48' height='66' class='nd'/><text x='337' y='160' text-anchor='middle' class=''>0</text><text x='337' y='178' text-anchor='middle' class='el'>4</text><rect x='361' y='130' width='48' height='66' class='nd'/><text x='385' y='160' text-anchor='middle' class=''>1</text><text x='385' y='178' text-anchor='middle' class='el'>5</text><rect x='409' y='130' width='48' height='66' class='nd'/><text x='433' y='160' text-anchor='middle' class=''>X</text><text x='433' y='178' text-anchor='middle' class='el'>7</text><rect x='457' y='130' width='48' height='66' class='nd'/><text x='481' y='160' text-anchor='middle' class=''>X</text><text x='481' y='178' text-anchor='middle' class='el'>6</text><rect x='366' y='69' width='86' height='122' rx='12' class='ed eh'/><text x='664' y='15' text-anchor='middle' class=''>z = Ax</text><text x='536' y='53' text-anchor='middle' class='el'>A\\Bx</text><text x='592' y='53' text-anchor='middle' class='el'>00</text><text x='640' y='53' text-anchor='middle' class='el'>01</text><text x='688' y='53' text-anchor='middle' class='el'>11</text><text x='736' y='53' text-anchor='middle' class='el'>10</text><text x='540' y='102' text-anchor='middle' class='el'>0</text><rect x='568' y='64' width='48' height='66' class='nd'/><text x='592' y='94' text-anchor='middle' class=''>0</text><text x='592' y='112' text-anchor='middle' class='el'>0</text><rect x='616' y='64' width='48' height='66' class='nd'/><text x='640' y='94' text-anchor='middle' class=''>0</text><text x='640' y='112' text-anchor='middle' class='el'>1</text><rect x='664' y='64' width='48' height='66' class='nd'/><text x='688' y='94' text-anchor='middle' class=''>0</text><text x='688' y='112' text-anchor='middle' class='el'>3</text><rect x='712' y='64' width='48' height='66' class='nd'/><text x='736' y='94' text-anchor='middle' class=''>0</text><text x='736' y='112' text-anchor='middle' class='el'>2</text><text x='540' y='168' text-anchor='middle' class='el'>1</text><rect x='568' y='130' width='48' height='66' class='nd'/><text x='592' y='160' text-anchor='middle' class=''>0</text><text x='592' y='178' text-anchor='middle' class='el'>4</text><rect x='616' y='130' width='48' height='66' class='nd'/><text x='640' y='160' text-anchor='middle' class=''>1</text><text x='640' y='178' text-anchor='middle' class='el'>5</text><rect x='664' y='130' width='48' height='66' class='nd'/><text x='688' y='160' text-anchor='middle' class=''>X</text><text x='688' y='178' text-anchor='middle' class='el'>7</text><rect x='712' y='130' width='48' height='66' class='nd'/><text x='736' y='160' text-anchor='middle' class=''>X</text><text x='736' y='178' text-anchor='middle' class='el'>6</text><rect x='623' y='137' width='82' height='52' rx='12' class='ed eh'/></svg>",
+   "caption": "With D flip-flops, the next-state bits are the D inputs. There is one K-map for each D input and one for the output z."
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox='0 0 630 204' width='630' height='204'><path d='M34 30L470 30L470 70L500 70' class='ed'/><path d='M70 30L70 120L110 120' class='ed'/><path d='M180 120L260 120' class='ed'/><path d='M165 30L165 70L190 70' class='ed'/><path d='M234 70L245 70L245 100L260 100' class='ed'/><path d='M318 110L370 110' class='ed'/><path d='M440 110L482 110L482 90L500 90' class='ed'/><path d='M558 80L600 80' class='ed'/><path d='M64 182L405 182L405 140' class='ed'/><path d='M145 182L145 150' class='ed'/><text x='22' y='35' text-anchor='middle' class=''>x</text><circle cx='70' cy='30' r='4' class='ah'/><rect x='110' y='90' width='70' height='60' rx='4' class='nd'/><text x='145' y='125' text-anchor='middle' class=''>D  B  Q</text><text x='210' y='139' text-anchor='middle' class=''>B</text><circle cx='165' cy='30' r='4' class='ah'/><path d='M190 52L224 70L190 88z' class='nd'/><circle cx='229' cy='70' r='5' class='nd'/><path d='M260 90h38a20 20 0 0 1 0 40h-38z' class='nd'/><text x='287' y='115' text-anchor='middle' class='el'>AND</text><text x='256' y='83' text-anchor='start' class=''>x'</text><text x='344' y='101' text-anchor='middle' class=''>D_A</text><rect x='370' y='80' width='70' height='60' rx='4' class='nd'/><text x='405' y='115' text-anchor='middle' class=''>D  A  Q</text><text x='462' y='129' text-anchor='middle' class=''>A</text><path d='M500 60h38a20 20 0 0 1 0 40h-38z' class='nd'/><text x='527' y='85' text-anchor='middle' class='el'>AND</text><text x='608' y='85' text-anchor='start' class=''>z</text><circle cx='145' cy='182' r='4' class='ah'/><text x='56' y='187' text-anchor='end' class=''>Clock</text></svg>",
+   "caption": "The finished 101 detector: two D flip-flops, two AND gates and one inverter. D_B is x itself."
+  },
+  {
+   "t": "p",
+   "text": "Now check the unused state 11. With x = 0 it goes to A⁺B⁺ = 10, and with x = 1 it goes to 01. Both are used states, so the machine comes back by itself. It is **self-starting**. A design whose unused states only lead to each other would be locked out for ever if noise put it there."
+  },
+  {
+   "t": "h",
+   "text": "Full design 2: a mod-5 counter with JK flip-flops"
+  },
+  {
+   "t": "example",
+   "title": "counter with JK",
+   "problem": "Design a synchronous counter 0 → 1 → 2 → 3 → 4 → 0 with JK flip-flops Q2 Q1 Q0. Then check the unused states 5, 6 and 7.",
+   "steps": [
+    "Three flip-flops are needed, since 2² < 5 ≤ 2³. States 5, 6, 7 are don't cares.",
+    "Q2: it goes 0 → 1 only at state 3 (011), so J2 = 1 there. The other Q2 = 0 rows need J2 = 0. The K-map gives J2 = Q1Q0. It goes 1 → 0 at state 4, the only used row with Q2 = 1, so K2 = 1.",
+    "Q1: J matters in states 0, 1, 4 and must be 1 only at state 1. This gives J1 = Q0. K matters in states 2, 3 and must be 1 only at state 3. This gives K1 = Q0.",
+    "Q0: J matters in states 0, 2, 4 and must be 1, 1, 0. This gives J0 = Q2'. K matters in states 1, 3 and must be 1 in both. So K0 = 1.",
+    "Unused state 5 (101): Q2 → 0, Q1 toggles to 1, Q0 → 0. Next state 2.",
+    "Unused state 6 (110): Q2 → 0, Q1 holds 1, Q0 stays 0. Next state 2.",
+    "Unused state 7 (111): Q2 toggles to 0, Q1 toggles to 0, Q0 → 0. Next state 0."
+   ],
+   "answer": "J2 = Q1Q0, K2 = 1, J1 = K1 = Q0, J0 = Q2', K0 = 1; the counter is self-starting"
+  },
+  {
+   "t": "graph",
+   "gapX": 110,
+   "gapY": 90,
+   "nodes": [
+    {
+     "id": "0",
+     "label": "0",
+     "x": 0,
+     "y": 0,
+     "start": true
+    },
+    {
+     "id": "1",
+     "label": "1",
+     "x": 1,
+     "y": 0
+    },
+    {
+     "id": "2",
+     "label": "2",
+     "x": 2,
+     "y": 0
+    },
+    {
+     "id": "3",
+     "label": "3",
+     "x": 3,
+     "y": 0
+    },
+    {
+     "id": "4",
+     "label": "4",
+     "x": 4,
+     "y": 0
+    },
+    {
+     "id": "7",
+     "label": "7",
+     "x": 0,
+     "y": 1.5,
+     "hl": true
+    },
+    {
+     "id": "5",
+     "label": "5",
+     "x": 1.5,
+     "y": 1.5,
+     "hl": true
+    },
+    {
+     "id": "6",
+     "label": "6",
+     "x": 2.5,
+     "y": 1.5,
+     "hl": true
+    }
+   ],
+   "edges": [
+    {
+     "from": "0",
+     "to": "1"
+    },
+    {
+     "from": "1",
+     "to": "2"
+    },
+    {
+     "from": "2",
+     "to": "3"
+    },
+    {
+     "from": "3",
+     "to": "4"
+    },
+    {
+     "from": "4",
+     "to": "0",
+     "curve": 0.35
+    },
+    {
+     "from": "7",
+     "to": "0",
+     "dash": true
+    },
+    {
+     "from": "5",
+     "to": "2",
+     "dash": true
+    },
+    {
+     "from": "6",
+     "to": "2",
+     "dash": true
+    }
+   ],
+   "caption": "Mod-5 counter. The marked states are unused. Dashed arrows show that each one falls back into the main cycle."
+  },
+  {
+   "t": "h",
+   "text": "State reduction"
+  },
+  {
+   "t": "p",
+   "text": "A first state diagram often has two states that do the same job. Two states are **equal** if, for every input, they give the same output and go to equal states. No test from outside can tell them apart, so you can merge them. The **partition method** finds all such states:"
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "Put states with the same output row into one group.",
+    "For each state, look at which **groups** its next states are in.",
+    "If two states of a group go to different groups, split them.",
+    "Repeat until nothing splits. The number of groups is the minimum number of states."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "We begin by hoping that as many states as possible are equal, and split only when there is proof that they differ. That is why the result is the smallest machine. This simple form needs a table with no don't cares."
+  },
+  {
+   "t": "example",
+   "title": "GATE level: reduce a machine",
+   "problem": "Reduce this Mealy machine. Entries are next state / output for x = 0 and x = 1.  A: B/0, C/0.  B: A/0, F/1.  C: C/0, F/0.  D: E/0, C/0.  E: D/0, F/1.  F: A/1, C/1.",
+   "steps": [
+    "Group by output row. 00: {A, C, D}. 01: {B, E}. 11: {F}.",
+    "Group {A, C, D} on x = 0: A goes to B, D goes to E (both in {B, E}), but C goes to C. So C splits off.",
+    "Now {A, D} on x = 1: both go to C. No split.",
+    "Group {B, E}: on 0 they go to A and D, which are in the same group. On 1 both go to F. No split.",
+    "Check again: nothing changes. Final groups: {A, D}, {B, E}, {C}, {F}."
+   ],
+   "answer": "4 states, so 2 flip-flops are enough (6 states would need 3)"
+  },
+  {
+   "t": "h",
+   "text": "Changing one flip-flop into another"
+  },
+  {
+   "t": "p",
+   "text": "This is a small design problem too. You have flip-flop type X and you want it to behave like type Y. Write the next state that Y should give, then make X produce it."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**T from D**: you want Q⁺ = T⊕Q, and D = Q⁺. So `D = T⊕Q`.",
+    "**JK from D**: `D = JQ' + K'Q`.",
+    "**D from T**: `T = Q⊕Q⁺ = Q⊕D`.",
+    "**D from JK**: `J = D`, `K = D'`."
+   ]
+  },
+  {
+   "t": "example",
+   "title": "a T flip-flop from an SR",
+   "problem": "You have an SR flip-flop. What must you connect to S and R to make a T flip-flop?",
+   "steps": [
+    "T = 0 must hold, and T = 1 must toggle.",
+    "If T = 1 and Q = 0, you need 0 → 1: S R = 1 0.",
+    "If T = 1 and Q = 1, you need 1 → 0: S R = 0 1.",
+    "If T = 0: with Q = 0 the need is 0 X, and with Q = 1 it is X 0. Choose S = R = 0.",
+    "So S is 1 only for T = 1, Q = 0, and R is 1 only for T = 1, Q = 1. S and R are never 1 together, as required."
+   ],
+   "answer": "S = TQ', R = TQ"
+  },
+  {
+   "t": "h",
+   "text": "Exam shortcut"
+  },
+  {
+   "t": "p",
+   "text": "An MCQ (multiple choice question) may give four sets of D equations. You do not need all the K-maps. Take one row of the state table, put its state and input into each option, and reject every option that gives a wrong next bit. Two or three rows usually leave only one option."
+  },
+  {
+   "t": "note",
+   "title": "Traps",
+   "text": "Use the excitation table for design, not the characteristic table. JK for 1 → 0 is X 1, so J is X and not 0. n states need ⌈log₂ n⌉ flip-flops in binary code. Only the one-hot code uses one flip-flop per state."
+  },
+  {
+   "t": "h",
+   "text": "Check yourself"
+  },
+  {
+   "t": "check",
+   "q": "Draw in words the overlapping Mealy detector for 1101. Where does it go after a match?",
+   "a": "States: nothing, 1, 11, 110. From state 110, input 1 completes 1101 with output 1. The longest ending that starts the pattern is 1, so go to state 1. Also, from state 11 the input 1 keeps it in state 11."
+  },
+  {
+   "t": "check",
+   "q": "A machine has 9 states. How many flip-flops are needed in binary code and in one-hot code?",
+   "a": "Binary: ⌈log₂ 9⌉ = 4. One-hot: 9."
+  },
+  {
+   "t": "check",
+   "q": "The next-state equation is Q⁺ = xQ' + yQ. Find J and K.",
+   "a": "Put Q = 0: J = x. Put Q = 1: Q⁺ = y, so K = y'."
+  },
+  {
+   "t": "check",
+   "q": "Machine: P: Q/0, R/0. Q: P/0, R/0. R: R/0, P/1. S: Q/0, R/0 (next state / output for x = 0, x = 1). How many states remain after reduction?",
+   "a": "Group by output: {P, Q, S} and {R}. On 0, P goes to Q, Q goes to P, S goes to Q: all in the first group. On 1 all go to R. Nothing splits. So 2 states remain."
+  }
+ ]
+}

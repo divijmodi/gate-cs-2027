@@ -1,0 +1,713 @@
+{
+ "id": "ga-patterns",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "What these questions test"
+  },
+  {
+   "t": "p",
+   "text": "You see pieces, tiles or a stack of cubes and must find what fits, what comes next, or what it looks like from another side. Looking is not enough, because wrong options are made to look right. The trick is to **turn the picture into numbers** and to check the numbers."
+  },
+  {
+   "t": "h",
+   "text": "Assembling: does the piece fit?"
+  },
+  {
+   "t": "p",
+   "text": "Use three tests in this order, from cheap to expensive."
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "**Area.** The areas must add up exactly. Count the missing cells and remove each piece with another count.",
+    "**Edges.** Every bump needs a gap of the same size on the other piece. Compare the hole row by row.",
+    "**Handedness.** Pieces may be turned. They may be flipped only if the question says so. So a mirror image is a wrong option."
+   ]
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox=\"0 0 520 200\" width=\"520\" height=\"200\" role=\"img\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"ah\"/></marker></defs><rect x=\"76\" y=\"48\" width=\"28\" height=\"28\" class=\"ed da\"/><rect x=\"104\" y=\"48\" width=\"28\" height=\"28\" class=\"ed da\"/><rect x=\"48\" y=\"76\" width=\"28\" height=\"28\" class=\"ed da\"/><rect x=\"76\" y=\"76\" width=\"28\" height=\"28\" class=\"ed da\"/><rect x=\"76\" y=\"104\" width=\"28\" height=\"28\" class=\"ed da\"/><rect x=\"20\" y=\"20\" width=\"28\" height=\"28\" class=\"nd\"/><rect x=\"48\" y=\"20\" width=\"28\" height=\"28\" class=\"nd\"/><rect x=\"76\" y=\"20\" width=\"28\" height=\"28\" class=\"nd\"/><rect x=\"104\" y=\"20\" width=\"28\" height=\"28\" class=\"nd\"/><rect x=\"132\" y=\"20\" width=\"28\" height=\"28\" class=\"nd\"/><rect x=\"20\" y=\"48\" width=\"28\" height=\"28\" class=\"nd\"/><rect x=\"48\" y=\"48\" width=\"28\" height=\"28\" class=\"nd\"/><rect x=\"132\" y=\"48\" width=\"28\" height=\"28\" class=\"nd\"/><rect x=\"20\" y=\"76\" width=\"28\" height=\"28\" class=\"nd\"/><rect x=\"104\" y=\"76\" width=\"28\" height=\"28\" class=\"nd\"/><rect x=\"132\" y=\"76\" width=\"28\" height=\"28\" class=\"nd\"/><rect x=\"20\" y=\"104\" width=\"28\" height=\"28\" class=\"nd\"/><rect x=\"48\" y=\"104\" width=\"28\" height=\"28\" class=\"nd\"/><rect x=\"104\" y=\"104\" width=\"28\" height=\"28\" class=\"nd\"/><rect x=\"132\" y=\"104\" width=\"28\" height=\"28\" class=\"nd\"/><rect x=\"20\" y=\"132\" width=\"28\" height=\"28\" class=\"nd\"/><rect x=\"48\" y=\"132\" width=\"28\" height=\"28\" class=\"nd\"/><rect x=\"76\" y=\"132\" width=\"28\" height=\"28\" class=\"nd\"/><rect x=\"104\" y=\"132\" width=\"28\" height=\"28\" class=\"nd\"/><rect x=\"132\" y=\"132\" width=\"28\" height=\"28\" class=\"nd\"/><rect x=\"195\" y=\"50\" width=\"22\" height=\"22\" class=\"hl\"/><rect x=\"217\" y=\"50\" width=\"22\" height=\"22\" class=\"hl\"/><rect x=\"217\" y=\"72\" width=\"22\" height=\"22\" class=\"hl\"/><rect x=\"217\" y=\"94\" width=\"22\" height=\"22\" class=\"hl\"/><text x=\"228\" y=\"143\" text-anchor=\"middle\" class=\"\">A</text><rect x=\"301\" y=\"50\" width=\"22\" height=\"22\" class=\"hl\"/><rect x=\"279\" y=\"72\" width=\"22\" height=\"22\" class=\"hl\"/><rect x=\"301\" y=\"72\" width=\"22\" height=\"22\" class=\"hl\"/><rect x=\"301\" y=\"94\" width=\"22\" height=\"22\" class=\"hl\"/><rect x=\"323\" y=\"94\" width=\"22\" height=\"22\" class=\"hl\"/><text x=\"312\" y=\"143\" text-anchor=\"middle\" class=\"\">B</text><rect x=\"385\" y=\"50\" width=\"22\" height=\"22\" class=\"hl\"/><rect x=\"363\" y=\"72\" width=\"22\" height=\"22\" class=\"hl\"/><rect x=\"385\" y=\"72\" width=\"22\" height=\"22\" class=\"hl\"/><rect x=\"407\" y=\"72\" width=\"22\" height=\"22\" class=\"hl\"/><rect x=\"407\" y=\"94\" width=\"22\" height=\"22\" class=\"hl\"/><text x=\"396\" y=\"143\" text-anchor=\"middle\" class=\"\">C</text><rect x=\"469\" y=\"50\" width=\"22\" height=\"22\" class=\"hl\"/><rect x=\"447\" y=\"72\" width=\"22\" height=\"22\" class=\"hl\"/><rect x=\"469\" y=\"72\" width=\"22\" height=\"22\" class=\"hl\"/><rect x=\"491\" y=\"72\" width=\"22\" height=\"22\" class=\"hl\"/><rect x=\"469\" y=\"94\" width=\"22\" height=\"22\" class=\"hl\"/><text x=\"480\" y=\"143\" text-anchor=\"middle\" class=\"\">D</text></svg>",
+   "caption": "Left: a 5 × 5 square with a hole. Right: four pieces. A piece may be turned but not flipped."
+  },
+  {
+   "t": "example",
+   "title": "Which piece fills the hole?",
+   "problem": "Use the figure above. Which piece fits into the hole without flipping?",
+   "steps": [
+    "Count the missing cells: row 2 has 2, row 3 has 2, row 4 has 1. Total 5. Piece A has only 4 cells, so it is out.",
+    "The hole has a middle cell with exactly three neighbours. The fifth cell sits beside the end of one arm. Piece D has a middle cell with four neighbours, so it is out.",
+    "B and C both have the right parts. Now test the handedness. In the hole, stand in the middle cell. The arms point up, left and down, and the extra cell is at the up arm, on its right side.",
+    "Turn the hole by 90° clockwise: the arms point right, up and left, and the extra cell is at the right arm, on its lower side. This is exactly piece C.",
+    "In piece B the extra cell is on the other side. B is the mirror image."
+   ],
+   "answer": "Piece C"
+  },
+  {
+   "t": "p",
+   "text": "If there are curved edges, you cannot count cells. Then follow the border: the piece must bend outwards where the hole bends inwards, at the same place and by the same amount."
+  },
+  {
+   "t": "example",
+   "title": "Write the missing cells as a list",
+   "problem": "A 4 × 4 square is cut into two parts. One part is highlighted below. Describe the other part.",
+   "steps": [
+    "Go row by row and write the columns that are missing. Row 1: none. Row 2: columns 3 and 4. Row 3: columns 2 and 3. Row 4: none.",
+    "So the other part has 4 cells: two on top, and two below that are moved one step to the left.",
+    "Remove options with another number of cells.",
+    "The mirror image has columns 2, 3 on top and 3, 4 below. It is offered often, and it is wrong if flipping is not allowed."
+   ],
+   "answer": "cells 3, 4 above cells 2, 3"
+  },
+  {
+   "t": "cells",
+   "tight": true,
+   "rows": [
+    {
+     "label": "row 1",
+     "cells": [
+      {
+       "v": " ",
+       "hl": true,
+       "top": "1"
+      },
+      {
+       "v": " ",
+       "hl": true,
+       "top": "2"
+      },
+      {
+       "v": " ",
+       "hl": true,
+       "top": "3"
+      },
+      {
+       "v": " ",
+       "hl": true,
+       "top": "4"
+      }
+     ]
+    },
+    {
+     "label": "row 2",
+     "cells": [
+      {
+       "v": " ",
+       "hl": true
+      },
+      {
+       "v": " ",
+       "hl": true
+      },
+      {
+       "v": "",
+       "hl": false
+      },
+      {
+       "v": "",
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "row 3",
+     "cells": [
+      {
+       "v": " ",
+       "hl": true
+      },
+      {
+       "v": "",
+       "hl": false
+      },
+      {
+       "v": "",
+       "hl": false
+      },
+      {
+       "v": " ",
+       "hl": true
+      }
+     ]
+    },
+    {
+     "label": "row 4",
+     "cells": [
+      {
+       "v": " ",
+       "hl": true
+      },
+      {
+       "v": " ",
+       "hl": true
+      },
+      {
+       "v": " ",
+       "hl": true
+      },
+      {
+       "v": " ",
+       "hl": true
+      }
+     ]
+    }
+   ],
+   "caption": "The highlighted part has 12 cells, so the other part has 16 − 12 = 4."
+  },
+  {
+   "t": "note",
+   "title": "Equal area is needed, but it is not enough",
+   "text": "Take a chessboard and cut off two opposite corner squares. 62 squares are left, enough for 31 dominoes of 2 squares. Still it is impossible: each domino covers one white and one black square, but the two lost corners had the same colour. So 32 squares of one colour and 30 of the other are left. For tile questions, test colours or edges after the area."
+  },
+  {
+   "t": "h",
+   "text": "Grouping: the odd one out"
+  },
+  {
+   "t": "p",
+   "text": "You get several figures. All except one share a property. Do not wait for an idea. Go through a list of properties:"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "number of sides, corners, dots or lines",
+    "number of closed regions",
+    "open or closed figure",
+    "lines of symmetry: how many?",
+    "direction: is one figure a mirror image while the others are only turned?",
+    "relation between the inner and the outer figure"
+   ]
+  },
+  {
+   "t": "cells",
+   "rows": [
+    {
+     "label": "letter",
+     "cells": [
+      {
+       "v": "V",
+       "hl": false
+      },
+      {
+       "v": "N",
+       "hl": true
+      },
+      {
+       "v": "M",
+       "hl": false
+      },
+      {
+       "v": "W",
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "mirror line?",
+     "cells": [
+      {
+       "v": "yes",
+       "hl": false
+      },
+      {
+       "v": "no",
+       "hl": true
+      },
+      {
+       "v": "yes",
+       "hl": false
+      },
+      {
+       "v": "yes",
+       "hl": false
+      }
+     ]
+    }
+   ],
+   "caption": "Which letter does not belong? Closed regions do not help: no letter has one. The symmetry test does: V, M and W have a vertical mirror line, N has none."
+  },
+  {
+   "t": "note",
+   "title": "One exception only",
+   "text": "The right property separates exactly ONE figure from all the others. If your property separates two, look for another property."
+  },
+  {
+   "t": "cells",
+   "rows": [
+    {
+     "label": "sides",
+     "cells": [
+      {
+       "v": "5",
+       "hl": false
+      },
+      {
+       "v": "3",
+       "hl": false
+      },
+      {
+       "v": "4",
+       "hl": true
+      },
+      {
+       "v": "6",
+       "hl": false
+      },
+      {
+       "v": "8",
+       "hl": false
+      },
+      {
+       "v": "7",
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "dots inside",
+     "cells": [
+      {
+       "v": "5",
+       "hl": false
+      },
+      {
+       "v": "3",
+       "hl": false
+      },
+      {
+       "v": "6",
+       "hl": true
+      },
+      {
+       "v": "6",
+       "hl": false
+      },
+      {
+       "v": "8",
+       "hl": false
+      },
+      {
+       "v": "7",
+       "hl": false
+      }
+     ]
+    }
+   ],
+   "caption": "Six polygons with dots inside. Neither the sides alone nor the dots alone single out one figure. The relation does: dots = sides in all figures except the third one, a 4-sided figure with 6 dots."
+  },
+  {
+   "t": "h",
+   "text": "Tile tables"
+  },
+  {
+   "t": "p",
+   "text": "In a table of tiles, write a number for each tile: dots, sides or an angle. Then test rows, columns and diagonals. The rule can be a steady step (2, 4, 6), a constant sum, or “third = first + second”."
+  },
+  {
+   "t": "cells",
+   "tight": true,
+   "rows": [
+    {
+     "cells": [
+      {
+       "v": "2",
+       "hl": false
+      },
+      {
+       "v": "5",
+       "hl": false
+      },
+      {
+       "v": "3",
+       "hl": false
+      }
+     ]
+    },
+    {
+     "cells": [
+      {
+       "v": "4",
+       "hl": false
+      },
+      {
+       "v": "1",
+       "hl": false
+      },
+      {
+       "v": "5",
+       "hl": false
+      }
+     ]
+    },
+    {
+     "cells": [
+      {
+       "v": "4",
+       "hl": false
+      },
+      {
+       "v": "4",
+       "hl": false
+      },
+      {
+       "v": "?",
+       "hl": true
+      }
+     ]
+    }
+   ],
+   "caption": "Each number is the count of dots on a tile. Rows 1 and 2 add to 10, and columns 1 and 2 add to 10. So the last tile must have 2 dots, and both its row and its column agree."
+  },
+  {
+   "t": "p",
+   "text": "A famous case is the **magic square**: the numbers 1 to n², each used once, with equal sums in all rows, columns and both diagonals. For n = 3 the sum is 15 and the centre is 5. Why 15? The numbers 1 to 9 add to 45, and three equal rows share this total."
+  },
+  {
+   "t": "formula",
+   "text": "magic sum = n(n² + 1)/2",
+   "where": "numbers 1 to n², each used once. n = 3 gives 15, n = 4 gives 34."
+  },
+  {
+   "t": "p",
+   "text": "If no number changes from tile to tile, the rule is probably a movement. Then follow **one** mark, for example a black corner, and see whether it turns by 90° or jumps across a line in every step."
+  },
+  {
+   "t": "p",
+   "text": "In a 3 × 3 table of **line figures**, the third picture in a row is often made from the first two. Three rules cover most cases: put both pictures on top of each other (addition), take away what the second one shows (subtraction), or keep only what they do not have in common."
+  },
+  {
+   "t": "cells",
+   "tight": true,
+   "rows": [
+    {
+     "cells": [
+      {
+       "v": "| — "
+      },
+      {
+       "v": "—"
+      },
+      {
+       "v": "|"
+      }
+     ]
+    },
+    {
+     "cells": [
+      {
+       "v": "/ \\"
+      },
+      {
+       "v": "/"
+      },
+      {
+       "v": "\\"
+      }
+     ]
+    },
+    {
+     "cells": [
+      {
+       "v": "| — / \\"
+      },
+      {
+       "v": "— /"
+      },
+      {
+       "v": "?",
+       "hl": true
+      }
+     ]
+    }
+   ],
+   "caption": "Each cell lists the lines of a small picture. In rows 1 and 2 the third picture is the first one without the lines of the second. So the last cell has the lines | and \\. The columns agree: row 3 is row 1 and row 2 put together."
+  },
+  {
+   "t": "h",
+   "text": "Growing patterns"
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox=\"0 0 480 165\" width=\"480\" height=\"165\" role=\"img\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"ah\"/></marker></defs><rect x=\"31\" y=\"66\" width=\"18\" height=\"18\" class=\"hl\"/><text x=\"40\" y=\"155\" text-anchor=\"middle\" class=\"el\">step 1: 1</text><rect x=\"131\" y=\"48\" width=\"18\" height=\"18\" class=\"hl\"/><rect x=\"113\" y=\"66\" width=\"18\" height=\"18\" class=\"hl\"/><rect x=\"131\" y=\"66\" width=\"18\" height=\"18\" class=\"nd\"/><rect x=\"149\" y=\"66\" width=\"18\" height=\"18\" class=\"hl\"/><rect x=\"131\" y=\"84\" width=\"18\" height=\"18\" class=\"hl\"/><text x=\"140\" y=\"155\" text-anchor=\"middle\" class=\"el\">step 2: 5</text><rect x=\"256\" y=\"30\" width=\"18\" height=\"18\" class=\"hl\"/><rect x=\"238\" y=\"48\" width=\"18\" height=\"18\" class=\"hl\"/><rect x=\"256\" y=\"48\" width=\"18\" height=\"18\" class=\"nd\"/><rect x=\"274\" y=\"48\" width=\"18\" height=\"18\" class=\"hl\"/><rect x=\"220\" y=\"66\" width=\"18\" height=\"18\" class=\"hl\"/><rect x=\"238\" y=\"66\" width=\"18\" height=\"18\" class=\"nd\"/><rect x=\"256\" y=\"66\" width=\"18\" height=\"18\" class=\"nd\"/><rect x=\"274\" y=\"66\" width=\"18\" height=\"18\" class=\"nd\"/><rect x=\"292\" y=\"66\" width=\"18\" height=\"18\" class=\"hl\"/><rect x=\"238\" y=\"84\" width=\"18\" height=\"18\" class=\"hl\"/><rect x=\"256\" y=\"84\" width=\"18\" height=\"18\" class=\"nd\"/><rect x=\"274\" y=\"84\" width=\"18\" height=\"18\" class=\"hl\"/><rect x=\"256\" y=\"102\" width=\"18\" height=\"18\" class=\"hl\"/><text x=\"265\" y=\"155\" text-anchor=\"middle\" class=\"el\">step 3: 13</text><rect x=\"401\" y=\"12\" width=\"18\" height=\"18\" class=\"hl\"/><rect x=\"383\" y=\"30\" width=\"18\" height=\"18\" class=\"hl\"/><rect x=\"401\" y=\"30\" width=\"18\" height=\"18\" class=\"nd\"/><rect x=\"419\" y=\"30\" width=\"18\" height=\"18\" class=\"hl\"/><rect x=\"365\" y=\"48\" width=\"18\" height=\"18\" class=\"hl\"/><rect x=\"383\" y=\"48\" width=\"18\" height=\"18\" class=\"nd\"/><rect x=\"401\" y=\"48\" width=\"18\" height=\"18\" class=\"nd\"/><rect x=\"419\" y=\"48\" width=\"18\" height=\"18\" class=\"nd\"/><rect x=\"437\" y=\"48\" width=\"18\" height=\"18\" class=\"hl\"/><rect x=\"347\" y=\"66\" width=\"18\" height=\"18\" class=\"hl\"/><rect x=\"365\" y=\"66\" width=\"18\" height=\"18\" class=\"nd\"/><rect x=\"383\" y=\"66\" width=\"18\" height=\"18\" class=\"nd\"/><rect x=\"401\" y=\"66\" width=\"18\" height=\"18\" class=\"nd\"/><rect x=\"419\" y=\"66\" width=\"18\" height=\"18\" class=\"nd\"/><rect x=\"437\" y=\"66\" width=\"18\" height=\"18\" class=\"nd\"/><rect x=\"455\" y=\"66\" width=\"18\" height=\"18\" class=\"hl\"/><rect x=\"365\" y=\"84\" width=\"18\" height=\"18\" class=\"hl\"/><rect x=\"383\" y=\"84\" width=\"18\" height=\"18\" class=\"nd\"/><rect x=\"401\" y=\"84\" width=\"18\" height=\"18\" class=\"nd\"/><rect x=\"419\" y=\"84\" width=\"18\" height=\"18\" class=\"nd\"/><rect x=\"437\" y=\"84\" width=\"18\" height=\"18\" class=\"hl\"/><rect x=\"383\" y=\"102\" width=\"18\" height=\"18\" class=\"hl\"/><rect x=\"401\" y=\"102\" width=\"18\" height=\"18\" class=\"nd\"/><rect x=\"419\" y=\"102\" width=\"18\" height=\"18\" class=\"hl\"/><rect x=\"401\" y=\"120\" width=\"18\" height=\"18\" class=\"hl\"/><text x=\"410\" y=\"155\" text-anchor=\"middle\" class=\"el\">step 4: 25</text></svg>",
+   "caption": "A growing pattern. The highlighted outer ring is new in each step. The rings have 4, 8 and 12 cells."
+  },
+  {
+   "t": "p",
+   "text": "Ask what is **new** in each step. Here step 2 adds 4 cells, step 3 adds 8 and step 4 adds 12. So step 5 adds 16 and has 25 + 16 = 41 cells. This is safer than guessing a formula from the totals 1, 5, 13, 25."
+  },
+  {
+   "t": "p",
+   "text": "Matchstick patterns work in the same way. One square needs 4 matches. Each further square in the row shares a side, so it needs only 3 new ones: 4, 7, 10, ... For n squares in a row that is 3n + 1. The usual mistake is 4n, which counts the shared sides twice."
+  },
+  {
+   "t": "p",
+   "text": "Counting figures inside a grid also needs a system: count size by size. In a 4 × 4 grid there are 16 squares of side 1, then 9, 4 and 1. Total 30."
+  },
+  {
+   "t": "formula",
+   "text": "squares in an n × n grid = 1² + 2² + ... + n² = n(n + 1)(2n + 1)/6",
+   "where": "all sizes, with sides along the grid lines"
+  },
+  {
+   "t": "p",
+   "text": "**Counting triangles.** In the figure below every triangle has its tip at the top and is closed by the base line. So a triangle is fixed by choosing 2 of the 5 lines that start at the tip: ⁵C₂ = 10."
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox=\"0 0 340 195\" width=\"340\" height=\"195\" role=\"img\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"ah\"/></marker></defs><path d=\"M170 22L40 160\" class=\"ed\"/><path d=\"M170 22L105 160\" class=\"ed\"/><path d=\"M170 22L170 160\" class=\"ed\"/><path d=\"M170 22L235 160\" class=\"ed\"/><path d=\"M170 22L300 160\" class=\"ed\"/><path d=\"M40 160L300 160\" class=\"ed\"/><text x=\"40\" y=\"180\" text-anchor=\"middle\" class=\"el\">1</text><text x=\"105\" y=\"180\" text-anchor=\"middle\" class=\"el\">2</text><text x=\"170\" y=\"180\" text-anchor=\"middle\" class=\"el\">3</text><text x=\"235\" y=\"180\" text-anchor=\"middle\" class=\"el\">4</text><text x=\"300\" y=\"180\" text-anchor=\"middle\" class=\"el\">5</text></svg>",
+   "caption": "Five lines from one tip to a base. Any two of them, for example 2 and 5, make a triangle with the base."
+  },
+  {
+   "t": "p",
+   "text": "If one more line parallel to the base crosses the figure, each pair of lines makes 2 triangles, one with each parallel line, so 20. For other figures count by size: first the smallest pieces, then triangles made of 2 pieces, of 3 pieces, and so on. Write the numbers down and add at the end."
+  },
+  {
+   "t": "h",
+   "text": "Which tiles fill a floor?"
+  },
+  {
+   "t": "p",
+   "text": "At each point where corners meet, the angles must add to exactly 360° (if the point lies in the middle of another tile’s side, that side counts as 180°). Regular polygons that fill the plane alone need an angle that divides 360°. The triangle has 60° (6 meet), the square 90° (4 meet), the hexagon 120° (3 meet). The pentagon has 108°, and 360/108 is not a whole number, so gaps stay. For more than 6 sides the angle is more than 120°, so only two would fit. So **only the triangle, the square and the hexagon** work."
+  },
+  {
+   "t": "h",
+   "text": "Views of a solid"
+  },
+  {
+   "t": "p",
+   "text": "A view is what you see when you look straight at one side, without perspective. The **front view** shows width and height. The **side view** shows depth and height. The **top view** shows width and depth."
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox=\"0 0 300 235\" width=\"300\" height=\"235\" role=\"img\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"ah\"/></marker></defs><polygon points=\"101.62,123.5 125,137 125,110 101.62,96.5\" class=\"nd\"/><polygon points=\"148.38,123.5 125,137 125,110 148.38,96.5\" class=\"nd\"/><polygon points=\"125,83 148.38,96.5 125,110 101.62,96.5\" class=\"hl\"/><polygon points=\"101.62,96.5 125,110 125,83 101.62,69.5\" class=\"nd\"/><polygon points=\"148.38,96.5 125,110 125,83 148.38,69.5\" class=\"nd\"/><polygon points=\"125,56 148.38,69.5 125,83 101.62,69.5\" class=\"hl\"/><polygon points=\"101.62,69.5 125,83 125,56 101.62,42.5\" class=\"nd\"/><polygon points=\"148.38,69.5 125,83 125,56 148.38,42.5\" class=\"nd\"/><polygon points=\"125,29 148.38,42.5 125,56 101.62,42.5\" class=\"hl\"/><polygon points=\"125,137 148.38,150.5 148.38,123.5 125,110\" class=\"nd\"/><polygon points=\"171.77,137 148.38,150.5 148.38,123.5 171.77,110\" class=\"nd\"/><polygon points=\"148.38,96.5 171.77,110 148.38,123.5 125,110\" class=\"hl\"/><polygon points=\"125,110 148.38,123.5 148.38,96.5 125,83\" class=\"nd\"/><polygon points=\"171.77,110 148.38,123.5 148.38,96.5 171.77,83\" class=\"nd\"/><polygon points=\"148.38,69.5 171.77,83 148.38,96.5 125,83\" class=\"hl\"/><polygon points=\"125,83 148.38,96.5 148.38,69.5 125,56\" class=\"nd\"/><polygon points=\"171.77,83 148.38,96.5 148.38,69.5 171.77,56\" class=\"nd\"/><polygon points=\"148.38,42.5 171.77,56 148.38,69.5 125,56\" class=\"hl\"/><polygon points=\"78.23,137 101.62,150.5 101.62,123.5 78.23,110\" class=\"nd\"/><polygon points=\"125,137 101.62,150.5 101.62,123.5 125,110\" class=\"nd\"/><polygon points=\"101.62,96.5 125,110 101.62,123.5 78.23,110\" class=\"hl\"/><polygon points=\"78.23,110 101.62,123.5 101.62,96.5 78.23,83\" class=\"nd\"/><polygon points=\"125,110 101.62,123.5 101.62,96.5 125,83\" class=\"nd\"/><polygon points=\"101.62,69.5 125,83 101.62,96.5 78.23,83\" class=\"hl\"/><polygon points=\"148.38,150.5 171.77,164 171.77,137 148.38,123.5\" class=\"nd\"/><polygon points=\"195.15,150.5 171.77,164 171.77,137 195.15,123.5\" class=\"nd\"/><polygon points=\"171.77,110 195.15,123.5 171.77,137 148.38,123.5\" class=\"hl\"/><polygon points=\"101.62,150.5 125,164 125,137 101.62,123.5\" class=\"nd\"/><polygon points=\"148.38,150.5 125,164 125,137 148.38,123.5\" class=\"nd\"/><polygon points=\"125,110 148.38,123.5 125,137 101.62,123.5\" class=\"hl\"/><polygon points=\"54.85,150.5 78.23,164 78.23,137 54.85,123.5\" class=\"nd\"/><polygon points=\"101.62,150.5 78.23,164 78.23,137 101.62,123.5\" class=\"nd\"/><polygon points=\"78.23,110 101.62,123.5 78.23,137 54.85,123.5\" class=\"hl\"/><polygon points=\"54.85,123.5 78.23,137 78.23,110 54.85,96.5\" class=\"nd\"/><polygon points=\"101.62,123.5 78.23,137 78.23,110 101.62,96.5\" class=\"nd\"/><polygon points=\"78.23,83 101.62,96.5 78.23,110 54.85,96.5\" class=\"hl\"/><polygon points=\"125,164 148.38,177.5 148.38,150.5 125,137\" class=\"nd\"/><polygon points=\"171.77,164 148.38,177.5 148.38,150.5 171.77,137\" class=\"nd\"/><polygon points=\"148.38,123.5 171.77,137 148.38,150.5 125,137\" class=\"hl\"/><text x=\"62\" y=\"210\" text-anchor=\"middle\" class=\"el\">front</text><text x=\"200\" y=\"210\" text-anchor=\"middle\" class=\"el\">right</text></svg>",
+   "caption": "A stack of unit cubes. The tops are highlighted. “Front” is the side facing the lower left, “right” is the side facing the lower right."
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox=\"0 0 520 170\" width=\"520\" height=\"170\" role=\"img\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"ah\"/></marker></defs><rect x=\"40\" y=\"30\" width=\"26\" height=\"26\" class=\"hl\"/><text x=\"53\" y=\"48\" text-anchor=\"middle\" class=\"th\">3</text><rect x=\"66\" y=\"30\" width=\"26\" height=\"26\" class=\"hl\"/><text x=\"79\" y=\"48\" text-anchor=\"middle\" class=\"th\">3</text><rect x=\"92\" y=\"30\" width=\"26\" height=\"26\" class=\"hl\"/><text x=\"105\" y=\"48\" text-anchor=\"middle\" class=\"th\">1</text><rect x=\"40\" y=\"56\" width=\"26\" height=\"26\" class=\"hl\"/><text x=\"53\" y=\"74\" text-anchor=\"middle\" class=\"th\">2</text><rect x=\"66\" y=\"56\" width=\"26\" height=\"26\" class=\"hl\"/><text x=\"79\" y=\"74\" text-anchor=\"middle\" class=\"th\">1</text><rect x=\"92\" y=\"56\" width=\"26\" height=\"26\" class=\"hl\"/><text x=\"105\" y=\"74\" text-anchor=\"middle\" class=\"th\">1</text><rect x=\"40\" y=\"82\" width=\"26\" height=\"26\" class=\"hl\"/><text x=\"53\" y=\"100\" text-anchor=\"middle\" class=\"th\">2</text><rect x=\"66\" y=\"82\" width=\"26\" height=\"26\" class=\"ed da\"/><text x=\"79\" y=\"100\" text-anchor=\"middle\" class=\"el\">0</text><rect x=\"92\" y=\"82\" width=\"26\" height=\"26\" class=\"ed da\"/><text x=\"105\" y=\"100\" text-anchor=\"middle\" class=\"el\">0</text><rect x=\"210\" y=\"82\" width=\"26\" height=\"26\" class=\"nd\"/><rect x=\"210\" y=\"56\" width=\"26\" height=\"26\" class=\"nd\"/><rect x=\"210\" y=\"30\" width=\"26\" height=\"26\" class=\"nd\"/><rect x=\"236\" y=\"82\" width=\"26\" height=\"26\" class=\"nd\"/><rect x=\"236\" y=\"56\" width=\"26\" height=\"26\" class=\"nd\"/><rect x=\"236\" y=\"30\" width=\"26\" height=\"26\" class=\"nd\"/><rect x=\"262\" y=\"82\" width=\"26\" height=\"26\" class=\"nd\"/><rect x=\"380\" y=\"82\" width=\"26\" height=\"26\" class=\"nd\"/><rect x=\"380\" y=\"56\" width=\"26\" height=\"26\" class=\"nd\"/><rect x=\"406\" y=\"82\" width=\"26\" height=\"26\" class=\"nd\"/><rect x=\"406\" y=\"56\" width=\"26\" height=\"26\" class=\"nd\"/><rect x=\"432\" y=\"82\" width=\"26\" height=\"26\" class=\"nd\"/><rect x=\"432\" y=\"56\" width=\"26\" height=\"26\" class=\"nd\"/><rect x=\"432\" y=\"30\" width=\"26\" height=\"26\" class=\"nd\"/><text x=\"79\" y=\"137\" text-anchor=\"middle\" class=\"el\">top view</text><text x=\"249\" y=\"137\" text-anchor=\"middle\" class=\"el\">front view</text><text x=\"419\" y=\"137\" text-anchor=\"middle\" class=\"el\">right view</text><text x=\"419\" y=\"155\" text-anchor=\"middle\" class=\"el\">(front edge at the left)</text></svg>",
+   "caption": "The three views of the stack. The numbers in the top view are the heights of the columns; the front of the stack is the lower side of the top view."
+  },
+  {
+   "t": "p",
+   "text": "The best tool is the top view with a height in each cell. From it you get everything. In the front view, each column shows the **largest** height behind it. The columns of the top view are (3, 2, 2), (3, 1, 0) and (1, 1, 0), so the front view has heights 3, 3, 1. For the right view take the largest height in each row, starting from the front row: 2, 2, 3."
+  },
+  {
+   "t": "example",
+   "title": "Count all cubes",
+   "problem": "How many cubes are in the stack above, if every cube rests on another cube or on the floor?",
+   "steps": [
+    "Do not count the visible cubes. Cubes below others are hidden, but they are needed as support.",
+    "Add the heights row by row: 3 + 3 + 1 = 7, 2 + 1 + 1 = 4, 2 + 0 + 0 = 2.",
+    "7 + 4 + 2 = 13."
+   ],
+   "answer": "13 cubes"
+  },
+  {
+   "t": "p",
+   "text": "**Surface of a stack.** Every square that you see from the front also exists on the back, seen from behind, and the same is true for left and right, top and bottom. Here the front view has 3 + 3 + 1 = 7 squares, the right view 2 + 2 + 3 = 7 and the top view 7. Total surface = 2 × (7 + 7 + 7) = 42 squares, with the bottom included. This works only if there is no dent, that is, no low place with higher columns on both sides, because the walls inside a dent are not seen in the views."
+  },
+  {
+   "t": "p",
+   "text": "Two views alone do not fix the solid. If only the front heights and side heights are known, you can find the largest possible number of cubes: a cell can be as high as the **smaller** of its two limits."
+  },
+  {
+   "t": "example",
+   "title": "Most cubes from two views",
+   "problem": "On a 3 × 3 floor the front view shows heights 3, 1, 2 and the side view shows heights 2, 3, 1 for the three rows. What is the largest possible number of cubes?",
+   "steps": [
+    "Each cell belongs to one column (front limit) and one row (side limit). Take the smaller limit.",
+    "Row with limit 2: min with 3, 1, 2 gives 2, 1, 2. Sum 5.",
+    "Row with limit 3: 3, 1, 2. Sum 6.",
+    "Row with limit 1: 1, 1, 1. Sum 3.",
+    "5 + 6 + 3 = 14. (The smallest possible number is 6: put columns of 3, 2 and 1 in three different rows and columns.)"
+   ],
+   "answer": "14 cubes"
+  },
+  {
+   "t": "h",
+   "text": "Turning a flat shape into a solid"
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox=\"0 0 560 195\" width=\"560\" height=\"195\" role=\"img\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"ah\"/></marker></defs><rect x=\"25\" y=\"45\" width=\"30\" height=\"80\" class=\"hl\"/><path d=\"M25 18L25 150\" class=\"ed da\"/><path d=\"M100 45V125A30 9 0 0 0 160 125V45\" class=\"nd\"/><ellipse cx=\"130\" cy=\"45\" rx=\"30\" ry=\"9\" class=\"nd\"/><path d=\"M64 85L92 85\" class=\"ed\" marker-end=\"url(#ar)\"/><polygon points=\"215,45 215,125 245,125\" class=\"hl\"/><path d=\"M215 18L215 150\" class=\"ed da\"/><path d=\"M320 45L290 125A30 9 0 0 0 350 125Z\" class=\"nd\"/><path d=\"M254 85L284 85\" class=\"ed\" marker-end=\"url(#ar)\"/><path d=\"M405 45A40 40 0 0 1 405 125Z\" class=\"hl\"/><path d=\"M405 18L405 150\" class=\"ed da\"/><circle cx=\"510\" cy=\"85\" r=\"40\" class=\"nd\"/><path d=\"M470 85A40 12 0 0 0 550 85\" class=\"ed\"/><path d=\"M452 85L464 85\" class=\"ed\" marker-end=\"url(#ar)\"/><text x=\"92\" y=\"180\" text-anchor=\"middle\" class=\"el\">cylinder</text><text x=\"285\" y=\"180\" text-anchor=\"middle\" class=\"el\">cone</text><text x=\"470\" y=\"180\" text-anchor=\"middle\" class=\"el\">sphere</text></svg>",
+   "caption": "Turning a flat shape (highlighted) once around the dashed line. A rectangle makes a cylinder, a right triangle makes a cone, a half disc makes a sphere."
+  },
+  {
+   "t": "p",
+   "text": "Think of a fast-turning door. Each point of the shape makes a circle around the line. That is why every cut perpendicular to the line is round. The line matters: a right triangle turned about its longest side gives two cones joined at their bases."
+  },
+  {
+   "t": "h",
+   "text": "Slicing a solid"
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox=\"0 0 560 240\" width=\"560\" height=\"240\" role=\"img\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"ah\"/></marker></defs><polygon points=\"80.5,85 133,137.5 154,64\" class=\"hl\"/><path d=\"M28 190L28 85\" class=\"ed\"/><path d=\"M28 190L70 148\" class=\"ed da\"/><path d=\"M28 190L133 190\" class=\"ed\"/><path d=\"M70 148L70 43\" class=\"ed da\"/><path d=\"M28 85L70 43\" class=\"ed\"/><path d=\"M28 85L133 85\" class=\"ed\"/><path d=\"M133 190L133 85\" class=\"ed\"/><path d=\"M133 190L175 148\" class=\"ed\"/><path d=\"M70 148L175 148\" class=\"ed da\"/><path d=\"M175 148L175 43\" class=\"ed\"/><path d=\"M133 85L175 43\" class=\"ed\"/><path d=\"M70 43L175 43\" class=\"ed\"/><text x=\"100\" y=\"233\" text-anchor=\"middle\" class=\"el\">3 sides</text><polygon points=\"208,137.5 313,137.5 355,95.5 250,95.5\" class=\"hl\"/><path d=\"M208 190L208 85\" class=\"ed\"/><path d=\"M208 190L250 148\" class=\"ed da\"/><path d=\"M208 190L313 190\" class=\"ed\"/><path d=\"M250 148L250 43\" class=\"ed da\"/><path d=\"M208 85L250 43\" class=\"ed\"/><path d=\"M208 85L313 85\" class=\"ed\"/><path d=\"M313 190L313 85\" class=\"ed\"/><path d=\"M313 190L355 148\" class=\"ed\"/><path d=\"M250 148L355 148\" class=\"ed da\"/><path d=\"M355 148L355 43\" class=\"ed\"/><path d=\"M313 85L355 43\" class=\"ed\"/><path d=\"M250 43L355 43\" class=\"ed\"/><text x=\"280\" y=\"233\" text-anchor=\"middle\" class=\"el\">4 sides</text><polygon points=\"514,169 535,95.5 482.5,43 409,64 388,137.5 440.5,190\" class=\"hl\"/><path d=\"M388 190L388 85\" class=\"ed\"/><path d=\"M388 190L430 148\" class=\"ed da\"/><path d=\"M388 190L493 190\" class=\"ed\"/><path d=\"M430 148L430 43\" class=\"ed da\"/><path d=\"M388 85L430 43\" class=\"ed\"/><path d=\"M388 85L493 85\" class=\"ed\"/><path d=\"M493 190L493 85\" class=\"ed\"/><path d=\"M493 190L535 148\" class=\"ed\"/><path d=\"M430 148L535 148\" class=\"ed da\"/><path d=\"M535 148L535 43\" class=\"ed\"/><path d=\"M493 85L535 43\" class=\"ed\"/><path d=\"M430 43L535 43\" class=\"ed\"/><text x=\"460\" y=\"233\" text-anchor=\"middle\" class=\"el\">6 sides</text></svg>",
+   "caption": "Three ways to slice a cube. Left: cutting off a corner gives a triangle. Middle: a cut parallel to a face gives a square. Right: a plane through the middle points of six edges gives a regular hexagon."
+  },
+  {
+   "t": "p",
+   "text": "A plane can cut each face of the cube in at most one line. A cube has 6 faces, so a slice has **at most 6 sides**. Slices with 3, 4, 5 or 6 sides are all possible. For a cylinder: a cut parallel to the base gives a circle, a cut parallel to the axis gives a rectangle, and a slanting cut that misses both ends gives an ellipse."
+  },
+  {
+   "t": "p",
+   "text": "More slices worth knowing. A **sphere** cut by any plane gives a circle. A **cone** cut parallel to the base gives a circle, cut straight down through the tip a triangle, and cut by a slightly slanting plane that meets only the side an ellipse. To find the shape of a slice, ask of each face: does the plane cross it? Every crossed flat face gives one straight side, every crossed round surface gives a curve (or a straight line in special positions, such as along the side of a cylinder)."
+  },
+  {
+   "t": "h",
+   "text": "Corners, edges and faces"
+  },
+  {
+   "t": "formula",
+   "text": "V − E + F = 2",
+   "where": "V corners, E edges, F faces; valid for convex solids with flat faces"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Solid",
+    "V",
+    "E",
+    "F"
+   ],
+   "rows": [
+    [
+     "Triangular pyramid",
+     "4",
+     "6",
+     "4"
+    ],
+    [
+     "Cube",
+     "8",
+     "12",
+     "6"
+    ],
+    [
+     "Triangular prism",
+     "6",
+     "9",
+     "5"
+    ],
+    [
+     "Square pyramid",
+     "5",
+     "8",
+     "5"
+    ],
+    [
+     "Octahedron",
+     "6",
+     "12",
+     "8"
+    ]
+   ]
+  },
+  {
+   "t": "example",
+   "title": "Count edges without a picture",
+   "problem": "A closed solid like a football is made of 12 pentagons and 20 hexagons with flat faces. How many edges and corners does it have?",
+   "steps": [
+    "Faces: 12 + 20 = 32.",
+    "Add the sides of all pieces: 12 × 5 + 20 × 6 = 60 + 120 = 180.",
+    "Each edge belongs to exactly two faces, so it was counted twice: E = 180/2 = 90.",
+    "Euler: V = 2 + E − F = 2 + 90 − 32 = 60."
+   ],
+   "answer": "90 edges, 60 corners"
+  },
+  {
+   "t": "p",
+   "text": "**Smooth surfaces** have no edges or corners at all. A surface that bulges outwards, like a ball, is convex. A surface that bends inwards, like the inside of a bowl, is concave. One smooth object can have both: a pear is convex at the bottom and bends inwards near its neck."
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Question type",
+    "Shortest safe way",
+    "When it fails"
+   ],
+   "rows": [
+    [
+     "Missing part of a square",
+     "list the missing cells row by row, count, compare the row that differs between the options",
+     "curved edges: compare the border"
+    ],
+    [
+     "Missing tiles with dots",
+     "write the numbers; test equal sums, then steps",
+     "the rule is a movement: follow one mark"
+    ],
+    [
+     "Odd one out",
+     "sides, closed regions, symmetry, direction, relation",
+     "your property leaves two figures: go on"
+    ],
+    [
+     "How many cubes",
+     "heights in the top view, add them",
+     "only views from the side are given: the number may not be fixed, only its smallest and largest value"
+    ],
+    [
+     "Statements about a solid or a surface",
+     "look for one everyday object that breaks the statement (pear, bowl, cube)",
+     "the statement is a theorem, for example “at most 6 sides”"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "In picture options, do not compare whole pictures. First find where the options **differ** from each other. Often three rows are equal in all options and only one or two cells decide. Test only those."
+  },
+  {
+   "t": "summary",
+   "items": [
+    "Assembling: first the area (count cells), then the edges, then the handedness. A mirror image is wrong unless flipping is allowed.",
+    "Odd one out: find a property that separates exactly one figure; test sides, closed regions, symmetry, direction, relations.",
+    "Tile tables: write numbers and test equal sums or steady steps in rows and columns.",
+    "Magic square with 1 to n²: each line adds to n(n² + 1)/2, so 15 for n = 3, with 5 in the centre.",
+    "Growing patterns: ask what is new in each step.",
+    "Among the regular polygons, only the equilateral triangle, the square and the hexagon fill a floor alone, because their angles divide 360°.",
+    "Front view = width and height, side view = depth and height, top view = width and depth. Cubes = sum of the heights in the top view.",
+    "Turned around a line: rectangle → cylinder, right triangle about a short side → cone, half disc about its diameter → sphere.",
+    "A slice of a cube has 3 to 6 sides, never more, because the cube has 6 faces.",
+    "Convex solids with flat faces: V − E + F = 2, and E = (sum of the sides of all faces)/2."
+   ]
+  },
+  {
+   "t": "check",
+   "q": "A convex solid has 12 corners and 30 edges. How many faces does it have?",
+   "a": "F = 2 − V + E = 2 − 12 + 30 = 20."
+  },
+  {
+   "t": "check",
+   "q": "An 8 × 8 board is covered with 4 × 2 tiles without gaps or overlaps. How many tiles are needed?",
+   "a": "Area test: 64/8 = 8 tiles. It is possible: 4 rows of 2 tiles."
+  },
+  {
+   "t": "check",
+   "q": "Which solid do you get by turning a rectangle about one of its sides?",
+   "a": "A cylinder. The side on the line is the height, and the other side is the radius."
+  },
+  {
+   "t": "check",
+   "q": "The front view of a stack is a 2 × 2 square. Must the stack be a 2 × 2 × 2 cube?",
+   "a": "No. The front view tells nothing about the depth or about lower cubes behind. The stack could be a single wall of 4 cubes."
+  },
+  {
+   "t": "check",
+   "q": "Why can a slice of a cube not have 7 sides?",
+   "a": "Each side of the slice lies on a different face, and a cube has only 6 faces."
+  },
+  {
+   "t": "check",
+   "q": "How many matches are needed for 10 squares in one row, where neighbours share a side?",
+   "a": "3 × 10 + 1 = 31."
+  }
+ ]
+}

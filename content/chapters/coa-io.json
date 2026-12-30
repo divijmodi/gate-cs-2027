@@ -1,0 +1,689 @@
+{
+ "id": "coa-io",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "The problem: devices are slow and work at their own time"
+  },
+  {
+   "t": "p",
+   "text": "A CPU does a billion simple steps in a second. A person presses maybe five keys in a second. A disk is faster than a person but still far slower than the CPU. And the CPU does not know **when** the next key or the next disk word will come."
+  },
+  {
+   "t": "p",
+   "text": "So two questions come up. Who notices that the device is ready? And who moves the data between the device and memory? Three methods give three answers."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Method",
+    "Who notices?",
+    "Who moves the data?"
+   ],
+   "rows": [
+    [
+     "Programmed I/O (polling)",
+     "CPU, by asking again and again",
+     "CPU"
+    ],
+    [
+     "Interrupt-driven I/O",
+     "Device tells the CPU",
+     "CPU"
+    ],
+    [
+     "DMA",
+     "DMA controller",
+     "DMA controller"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Devices are not wired straight to the CPU. Between them sits an **I/O interface** (or device controller). It has a **data register**, a **status register** (for example a “ready” bit) and a **control register** for commands. The CPU reads and writes these registers."
+  },
+  {
+   "t": "p",
+   "text": "How does the CPU name these registers? With **memory-mapped I/O** they get normal memory addresses, so every load and store instruction can reach them, but these addresses are lost for memory. With **isolated I/O** (I/O-mapped) they have a separate address space and need special instructions such as `IN` and `OUT`; a control line tells whether an address is for memory or for I/O."
+  },
+  {
+   "t": "graph",
+   "gapX": 150,
+   "gapY": 85,
+   "nodes": [
+    {
+     "id": "cpu",
+     "label": "CPU",
+     "x": 0,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "mem",
+     "label": "Main\nmemory",
+     "x": 1.4,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "dma",
+     "label": "DMA\ncontroller",
+     "x": 2.8,
+     "y": 0,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "bus",
+     "label": "System bus",
+     "x": 1.4,
+     "y": 1,
+     "shape": "box"
+    },
+    {
+     "id": "i1",
+     "label": "I/O interface\n(keyboard)",
+     "x": 0.5,
+     "y": 2,
+     "shape": "box"
+    },
+    {
+     "id": "i2",
+     "label": "I/O interface\n(disk)",
+     "x": 2.3,
+     "y": 2,
+     "shape": "box"
+    }
+   ],
+   "edges": [
+    {
+     "from": "cpu",
+     "to": "bus",
+     "dir": false
+    },
+    {
+     "from": "mem",
+     "to": "bus",
+     "dir": false
+    },
+    {
+     "from": "dma",
+     "to": "bus",
+     "dir": false
+    },
+    {
+     "from": "i1",
+     "to": "bus",
+     "dir": false
+    },
+    {
+     "from": "i2",
+     "to": "bus",
+     "dir": false
+    }
+   ],
+   "caption": "Everything shares one system bus (address, data and control lines). Only one unit can control the bus at a time. Normally it is the CPU; with DMA it is sometimes the DMA controller."
+  },
+  {
+   "t": "h",
+   "text": "Method 1: programmed I/O (polling)"
+  },
+  {
+   "t": "p",
+   "text": "The CPU reads the status register in a loop: ready? ready? ready? When the bit says yes, the CPU moves one item, and starts asking again. This is like opening the door every minute to see if the postman has come."
+  },
+  {
+   "t": "p",
+   "text": "It is simple and needs no hardware beyond the I/O interface. But the CPU wastes time asking when nothing has happened. A gentler form asks only at fixed times, for example 100 times a second."
+  },
+  {
+   "t": "formula",
+   "text": "Polling overhead = (polls per second × time per poll) + (events per second × service time)",
+   "where": "The result is the fraction of each second used by the CPU. The second part is needed only if the service time is given separately. The polls are paid even when no event happens."
+  },
+  {
+   "t": "h",
+   "text": "Method 2: interrupts"
+  },
+  {
+   "t": "p",
+   "text": "Now the postman rings the bell. The CPU does other work. When the device is ready it sends a signal, the **interrupt request**. The CPU stops its program for a moment, runs a small routine called the **interrupt service routine (ISR)**, and then goes back."
+  },
+  {
+   "t": "p",
+   "text": "The return must be perfect: the stopped program must not notice anything. This explains the order of steps."
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "**Finish the present instruction.** The CPU checks for interrupts at the end of each instruction, so nothing is left half done.",
+    "**Save the PC and the status register** (flags), usually on the stack. The PC (program counter) holds the address of the next instruction of the stopped program.",
+    "**Load the PC with the address of the ISR.** This must come after step 2, or the old PC would be lost.",
+    "**Run the ISR.** It saves any other registers it uses, moves the data, and puts those registers back.",
+    "**Return from interrupt**: restore the status and the PC. The program goes on."
+   ]
+  },
+  {
+   "t": "seq",
+   "actors": [
+    "Device",
+    "CPU",
+    "Memory"
+   ],
+   "msgs": [
+    {
+     "from": "Device",
+     "to": "CPU",
+     "label": "interrupt request",
+     "hl": true
+    },
+    {
+     "from": "CPU",
+     "to": "CPU",
+     "label": "finish present instruction"
+    },
+    {
+     "from": "CPU",
+     "to": "Memory",
+     "label": "save PC and status on stack"
+    },
+    {
+     "from": "CPU",
+     "to": "Device",
+     "label": "acknowledge"
+    },
+    {
+     "from": "Device",
+     "to": "CPU",
+     "label": "vector: who am I"
+    },
+    {
+     "from": "Memory",
+     "to": "CPU",
+     "label": "ISR address goes into PC"
+    },
+    {
+     "from": "CPU",
+     "to": "CPU",
+     "label": "run ISR: move the data"
+    },
+    {
+     "from": "Memory",
+     "to": "CPU",
+     "label": "restore PC and status"
+    }
+   ],
+   "caption": "One vectored interrupt from start to end. The exact place of the acknowledge can differ between CPUs, but PC is always saved before it is loaded with the ISR address."
+  },
+  {
+   "t": "p",
+   "text": "Terms you must know:"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Vectored interrupt**: the device sends a number (the **vector**) that leads the CPU straight to the right ISR. **Non-vectored**: the CPU jumps to one common ISR, which must first find out which device called, usually by asking each one. So a vectored interrupt starts its ISR faster.",
+    "**Maskable** interrupts can be switched off for a while. **Non-maskable** ones cannot; they are for serious events like power failure.",
+    "**External (device) interrupts** are asynchronous: they come from outside, at any time. **Traps and exceptions** come from the running instruction itself, like a system call, a division by zero or a page fault."
+   ]
+  },
+  {
+   "t": "note",
+   "title": "Page fault is different",
+   "text": "A page fault means the instruction needs a page that is not in memory. The instruction cannot finish, so it is stopped in the middle. After the page is loaded, the **same** instruction runs again. For a device interrupt the present instruction finishes first."
+  },
+  {
+   "t": "p",
+   "text": "**Can an interrupt be interrupted?** The CPU has an **interrupt enable bit**. When it accepts a maskable interrupt, it usually switches this bit off, so that a second request must wait while the PC is being saved. (The request can still come; the CPU just does not accept it yet.) The ISR may switch it on again; then a more important device can interrupt the running ISR. These are **nested interrupts**, and the saved PCs lie on the stack, last in, first out. The time from the request to the first instruction of the ISR is the **interrupt latency**."
+  },
+  {
+   "t": "h",
+   "text": "Many devices: who goes first?"
+  },
+  {
+   "t": "p",
+   "text": "Two devices may ask at the same moment. One hardware answer is the **daisy chain**. All devices share one request line. The CPU sends one acknowledge signal, which enters the first device. If that device did not ask, it passes the signal on. If it did ask, it keeps the signal and puts its vector on the bus."
+  },
+  {
+   "t": "graph",
+   "gapX": 150,
+   "nodes": [
+    {
+     "id": "c",
+     "label": "CPU",
+     "x": 0,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "a",
+     "label": "Device 1\nno request",
+     "x": 1.2,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "b",
+     "label": "Device 2\nrequest",
+     "x": 2.6,
+     "y": 0,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "d",
+     "label": "Device 3\nrequest",
+     "x": 4,
+     "y": 0,
+     "shape": "box"
+    }
+   ],
+   "edges": [
+    {
+     "from": "c",
+     "to": "a",
+     "label": "ack"
+    },
+    {
+     "from": "a",
+     "to": "b",
+     "label": "pass"
+    },
+    {
+     "from": "b",
+     "to": "d",
+     "label": "stops",
+     "dash": true
+    },
+    {
+     "from": "d",
+     "to": "c",
+     "label": "shared interrupt request line",
+     "curve": -0.3
+    }
+   ],
+   "caption": "Devices 2 and 3 both ask. Device 1 passes the acknowledge on. Device 2 keeps it, so device 3 must wait. The device nearest to the CPU has the highest priority."
+  },
+  {
+   "t": "p",
+   "text": "Notice that the CPU does **not** ask the devices one by one. The signal moves through hardware. So “in a daisy chain the CPU polls each device” is false."
+  },
+  {
+   "t": "p",
+   "text": "Three ways to decide priority, side by side:"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Method",
+    "How the winner is found",
+    "Remember"
+   ],
+   "rows": [
+    [
+     "Software polling",
+     "One common ISR asks the devices in a fixed order",
+     "First asked = highest priority. Cheap but slow"
+    ],
+    [
+     "Daisy chain",
+     "The acknowledge passes through the devices in series",
+     "Nearest to the CPU = highest priority. Far devices may wait long"
+    ],
+    [
+     "Parallel priority",
+     "Each device sets its own bit in a register; a priority encoder (a circuit that outputs the number of the active input with the highest priority) gives the number used to build the vector",
+     "Fast. A **mask register** can switch off single devices"
+    ]
+   ]
+  },
+  {
+   "t": "formula",
+   "text": "Interrupt overhead = events per second × time per interrupt",
+   "where": "The fraction of each second used by the CPU. Time per interrupt includes saving, ISR and restoring, if the question gives the total. No event means no cost."
+  },
+  {
+   "t": "example",
+   "title": "Polling or interrupts for a slow device",
+   "problem": "A sensor gives 5 readings per second. Polling: the CPU checks every 2 ms, each check takes 4 µs, and each reading needs 20 µs more to process. Interrupts: each reading costs 60 µs in total. Find the CPU time per second for both.",
+   "steps": [
+    "Checks per second = 1 s / 2 ms = 500.",
+    "Polling = 500 × 4 µs + 5 × 20 µs = 2000 + 100 = 2100 µs.",
+    "Interrupts = 5 × 60 µs = 300 µs.",
+    "Ratio = 2100 / 300 = 7. One interrupt is more costly than one check, but there are far fewer interrupts."
+   ],
+   "answer": "Polling 2100 µs, interrupts 300 µs: 7 times less"
+  },
+  {
+   "t": "example",
+   "title": "What does an interrupt per byte allow?",
+   "problem": "A device sends 20 KB/s (1 KB = 10³ bytes), one byte at a time. Every byte causes one interrupt, which costs 5 µs in total. (a) How much CPU time is saved compared with a CPU that waits in a loop for each byte? (b) What is the fastest device that this method can serve?",
+   "steps": [
+    "(a) One byte comes every 1 / 20000 s = 50 µs.",
+    "In the waiting loop the CPU is busy for the whole 50 µs of each byte. With interrupts it is busy for 5 µs.",
+    "Ratio = 50 / 5 = 10.",
+    "(b) The next byte must not come before the interrupt is finished: at most 1 byte per 5 µs = 200,000 bytes per second = 200 KB/s."
+   ],
+   "answer": "(a) 10 times less CPU time (b) 200 KB/s"
+  },
+  {
+   "t": "h",
+   "text": "Method 3: DMA"
+  },
+  {
+   "t": "p",
+   "text": "Interrupts are fine for a keyboard. For a disk they are not: moving 1 MB with one interrupt for every few bytes means a huge number of interrupts. The CPU is not even doing anything clever; it only copies. So we give this work to a special unit, the **DMA controller** (DMA = direct memory access). It moves the data between device and memory **without the CPU**."
+  },
+  {
+   "t": "p",
+   "text": "The CPU gives the DMA controller the **starting memory address**, the **word count** and the **direction** (read or write), and says go. Then:"
+  },
+  {
+   "t": "seq",
+   "actors": [
+    "CPU",
+    "DMA ctrl",
+    "Device",
+    "Memory"
+   ],
+   "msgs": [
+    {
+     "from": "CPU",
+     "to": "DMA ctrl",
+     "label": "set-up"
+    },
+    {
+     "from": "Device",
+     "to": "DMA ctrl",
+     "label": "a word is ready"
+    },
+    {
+     "from": "DMA ctrl",
+     "to": "CPU",
+     "label": "bus request"
+    },
+    {
+     "from": "CPU",
+     "to": "DMA ctrl",
+     "label": "bus grant"
+    },
+    {
+     "from": "Device",
+     "to": "Memory",
+     "label": "one word",
+     "hl": true
+    },
+    {
+     "from": "DMA ctrl",
+     "to": "DMA ctrl",
+     "label": "update registers"
+    },
+    {
+     "from": "DMA ctrl",
+     "to": "CPU",
+     "label": "interrupt: done"
+    }
+   ],
+   "caption": "DMA input. Set-up = address, count and direction. After each word the DMA controller updates its registers: address up by one (it can also go down), count down by one. The middle steps repeat until the count is 0. The CPU works only at the start and at the end (one interrupt for the whole block)."
+  },
+  {
+   "t": "p",
+   "text": "**When does the CPU give the bus away?** It can do so between two bus cycles, even in the middle of an instruction. Nothing in the CPU changes; it only waits if it needs the bus. An interrupt is different: it runs other code, so it waits for the end of the instruction."
+  },
+  {
+   "t": "h",
+   "text": "Three ways to share the bus"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Burst mode**: the DMA controller keeps the bus until the whole block is moved. Fastest transfer, but the CPU may wait long for the bus.",
+    "**Cycle stealing**: it takes the bus for one word, gives it back, and takes it again for the next word. The CPU slows down a little.",
+    "**Transparent mode**: it uses the bus only in cycles when the CPU does not need it. No slowdown for the CPU, but the transfer is the slowest."
+   ]
+  },
+  {
+   "t": "gantt",
+   "unit": "bus cycles",
+   "bars": [
+    {
+     "row": "Burst",
+     "label": "CPU",
+     "from": 0,
+     "to": 2
+    },
+    {
+     "row": "Burst",
+     "label": "DMA: 4 words",
+     "from": 2,
+     "to": 6,
+     "hl": true
+    },
+    {
+     "row": "Burst",
+     "label": "CPU",
+     "from": 6,
+     "to": 12
+    },
+    {
+     "row": "Cycle stealing",
+     "label": "CPU",
+     "from": 0,
+     "to": 2
+    },
+    {
+     "row": "Cycle stealing",
+     "label": "DMA",
+     "from": 2,
+     "to": 3,
+     "hl": true
+    },
+    {
+     "row": "Cycle stealing",
+     "label": "CPU",
+     "from": 3,
+     "to": 5
+    },
+    {
+     "row": "Cycle stealing",
+     "label": "DMA",
+     "from": 5,
+     "to": 6,
+     "hl": true
+    },
+    {
+     "row": "Cycle stealing",
+     "label": "CPU",
+     "from": 6,
+     "to": 8
+    },
+    {
+     "row": "Cycle stealing",
+     "label": "DMA",
+     "from": 8,
+     "to": 9,
+     "hl": true
+    },
+    {
+     "row": "Cycle stealing",
+     "label": "CPU",
+     "from": 9,
+     "to": 11
+    },
+    {
+     "row": "Cycle stealing",
+     "label": "DMA",
+     "from": 11,
+     "to": 12,
+     "hl": true
+    }
+   ],
+   "caption": "Who owns the bus while 4 words are moved. In burst mode the 4 words go together. In cycle stealing one word goes at a time, and the CPU gets the bus in between. Both use 4 bus cycles in total."
+  },
+  {
+   "t": "h",
+   "text": "DMA numericals"
+  },
+  {
+   "t": "formula",
+   "text": "Transfer rate = f_cpu × fraction of cycles stolen × bytes per stolen cycle",
+   "where": "One transfer in each stolen cycle. Multiply by 8 for bits per second. If a transfer needs c cycles, divide by c."
+  },
+  {
+   "t": "formula",
+   "text": "Fraction of cycles stolen = device rate / (f_cpu × bytes per transfer)",
+   "where": "The same relation turned around. One CPU cycle per transfer."
+  },
+  {
+   "t": "formula",
+   "text": "CPU time lost = t_transfer / t_ready",
+   "where": "Cycle stealing. The device prepares the next word (t_ready) WHILE the earlier word is being moved, and t_transfer < t_ready. The CPU is assumed to need the bus all the time."
+  },
+  {
+   "t": "p",
+   "text": "Why? Every t_ready seconds one word becomes ready, and in each such period the bus is taken for t_transfer. If instead the device must stop preparing while a word is moved, the period is longer and the fraction becomes t_transfer / (t_ready + t_transfer). Read the question to see which case it describes."
+  },
+  {
+   "t": "formula",
+   "text": "Burst mode: fraction of time the bus is taken = (words per block × time per word) / time between two blocks",
+   "where": "The device collects a full block in its own buffer (a small memory) and goes on collecting while the block is moved."
+  },
+  {
+   "t": "example",
+   "title": "Burst mode",
+   "problem": "A disk delivers 4 MB/s (10⁶) into its buffer. When a block of 8000 bytes is ready, DMA moves it in one burst. The bus moves 4 bytes in 10 ns. What fraction of time can the CPU not use the bus?",
+   "steps": [
+    "A block is ready every 8000 / (4 × 10⁶) s = 2 ms = 2000 µs.",
+    "Moving it: 8000 / 4 = 2000 words × 10 ns = 20 µs.",
+    "Fraction = 20 / 2000 = 1%. But it comes in one piece: the CPU may have to wait up to 20 µs."
+   ],
+   "answer": "1%"
+  },
+  {
+   "t": "example",
+   "title": "Cycle stealing",
+   "problem": "A device sends data at 2 MB/s (1 MB = 10⁶ bytes). The DMA controller moves 4 bytes in one stolen CPU cycle. The CPU runs at 100 MHz. What percentage of the CPU cycles is stolen?",
+   "steps": [
+    "Transfers per second = 2 × 10⁶ / 4 = 500,000.",
+    "Each takes 1 cycle, so 500,000 cycles are stolen per second.",
+    "Fraction = 500,000 / 100,000,000 = 0.005 = 0.5%.",
+    "Check backwards: 100 × 10⁶ × 0.005 × 4 = 2 × 10⁶ bytes per second."
+   ],
+   "answer": "0.5%"
+  },
+  {
+   "t": "example",
+   "title": "All three methods on one disk",
+   "problem": "A disk sends 4 MB/s (10⁶) while it is working. CPU clock 1 GHz. Polling: one check costs 400 cycles and moves 16 bytes. Interrupt: 500 cycles for every 16 bytes. DMA: 1500 cycles of CPU work (set-up and final interrupt) for every block of 8000 bytes; ignore stolen bus cycles. Find the CPU load of each while the disk is working.",
+   "steps": [
+    "Units of 16 bytes per second = 4 × 10⁶ / 16 = 250,000.",
+    "Polling (it must check at least that often to lose nothing) = 250,000 × 400 = 10⁸ cycles per second. Load = 10⁸ / 10⁹ = 10%.",
+    "Interrupt = 250,000 × 500 = 1.25 × 10⁸ cycles per second. Load = 12.5%.",
+    "DMA = (4 × 10⁶ / 8000) × 1500 = 500 × 1500 = 750,000 cycles per second. Load = 0.075%."
+   ],
+   "answer": "10%, 12.5% and 0.075%"
+  },
+  {
+   "t": "p",
+   "text": "See two lessons here. For a fast busy device an interrupt for every small piece can cost **more** than polling. The gain of interrupts is that they cost nothing when the disk is idle: if the disk works only 10% of the time, the interrupt load falls to 1.25%, but polling stays at 10%. And for bulk data DMA wins by far."
+  },
+  {
+   "t": "p",
+   "text": "The **count register** limits how much one DMA set-up can move. With a c-bit register, the maximum is taken as 2^c units. (The strict largest number is 2^c − 1. Use that if the question says so.)"
+  },
+  {
+   "t": "formula",
+   "text": "Number of DMA set-ups = ⌈data to move / 2^c⌉",
+   "where": "c-bit count register; data counted in the same unit as the register (bytes or words). Maximum taken as 2^c."
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "table",
+   "head": [
+    "The question gives or asks",
+    "Safe steps",
+    "When the short way fails"
+   ],
+   "rows": [
+    [
+     "Clock, percent of cycles stolen, bytes per transfer",
+     "Rate = f × fraction × bytes; × 8 for bits",
+     "A transfer that takes more than one cycle: divide by the number of cycles"
+    ],
+    [
+     "Polling against interrupts",
+     "Count polls per second and events per second. Multiply each by its cost and add",
+     "Do not forget polls that find nothing, and the extra service time"
+    ],
+    [
+     "Order of steps of an interrupt",
+     "Finish instruction → save PC → load ISR address → run → restore",
+     "Page fault: the instruction does not finish; it is run again"
+    ],
+    [
+     "True or false statements",
+     "Ask who notices, who moves the data, and whether it is hardware or software",
+     "“Always” is risky: for a very busy device polling can cost less than interrupts"
+    ],
+    [
+     "Count register size, number of set-ups",
+     "Data / 2^c, rounded up",
+     "Check the unit (bytes or words), and whether the maximum is 2^c or 2^c − 1"
+    ]
+   ]
+  },
+  {
+   "t": "note",
+   "title": "Common mistakes",
+   "text": "DMA still needs the CPU, at the start and at the end. Data rates usually use 10³ and 10⁶, memory sizes use 2^10 and 2^20: read the question. A daisy chain is hardware, not polling by the CPU. Burst is the fastest DMA mode, not the kindest to the CPU."
+  },
+  {
+   "t": "summary",
+   "items": [
+    "Programmed I/O: the CPU asks again and again and moves the data itself.",
+    "Interrupt I/O: the device calls the CPU; the CPU moves the data in the ISR.",
+    "DMA: the controller moves the block without the CPU; the CPU only gives address, count and direction, and gets one interrupt at the end. Set-ups needed = ⌈data / 2^c⌉ for a c-bit count register.",
+    "Interrupt order: finish the instruction, save PC and status, load the ISR address, run the ISR, restore.",
+    "Vectored: the device gives the vector, so the ISR starts faster. Non-vectored: a common ISR must look for the device.",
+    "Daisy chain is hardware; the device nearest to the CPU has the highest priority.",
+    "Device interrupts are asynchronous and wait for the end of the instruction. Page faults come from the instruction itself, which is restarted.",
+    "The bus can go to DMA between bus cycles, even inside an instruction.",
+    "Burst: whole block at once, fastest. Cycle stealing: one word at a time. Transparent: only when the CPU does not need the bus.",
+    "Cycle stealing: rate = f × fraction stolen × bytes per cycle (× 8 for bits). Share of time the CPU loses = t_transfer / t_ready, if the device prepares the next word during the transfer.",
+    "Overhead = events per second × time per event; for polling add polls per second × time per poll.",
+    "Memory-mapped I/O uses normal load and store; isolated I/O has its own addresses and instructions."
+   ]
+  },
+  {
+   "t": "check",
+   "q": "Put in order: load PC with ISR address, restore PC, save PC, run ISR, finish present instruction.",
+   "a": "Finish present instruction → save PC → load PC with ISR address → run ISR → restore PC."
+  },
+  {
+   "t": "check",
+   "q": "The count register of a DMA controller has 12 bits and counts words of 4 bytes. How many set-ups are needed for 100 KB (1 KB = 1024 B)? Take the maximum count as 2^12.",
+   "a": "One set-up moves 4096 words = 16384 bytes. 100 KB = 102400 bytes. 102400 / 16384 = 6.25, so 7 set-ups."
+  },
+  {
+   "t": "check",
+   "q": "A device makes a word ready every 2 µs, also while the earlier word is moved. Moving one word takes 0.1 µs of bus time in cycle stealing mode. What fraction of time can the CPU not use the bus?",
+   "a": "0.1 / 2 = 0.05 = 5%. (If the device had to stop while a word is moved, it would be 0.1 / 2.1, about 4.76%.)"
+  },
+  {
+   "t": "check",
+   "q": "Why can the CPU grant the bus to DMA in the middle of an instruction, but take an interrupt only at the end of it?",
+   "a": "DMA only borrows the bus. The PC and registers of the CPU do not change, so the instruction can simply go on later. An interrupt makes the CPU run other code, so the CPU must be at a clean point where saving the PC is enough to come back."
+  },
+  {
+   "t": "check",
+   "q": "Which mode suits a system where the CPU must never be slowed down, even if the transfer takes long?",
+   "a": "Transparent mode. DMA uses only the cycles in which the CPU does not need the bus."
+  }
+ ]
+}

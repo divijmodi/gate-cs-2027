@@ -1,0 +1,1017 @@
+{
+ "id": "ga-grammar",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "What the question looks like"
+  },
+  {
+   "t": "p",
+   "text": "GATE does not ask you to name grammar terms. It gives you a sentence with one or more blanks, or asks which sentence is correct. You need a small set of rules, and the habit of asking one question first: **what job does this word do in the sentence?**"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Part of speech",
+    "Its job",
+    "Example"
+   ],
+   "rows": [
+    [
+     "Noun",
+     "names a person, thing or idea",
+     "student, advice, honesty"
+    ],
+    [
+     "Pronoun",
+     "stands in place of a noun",
+     "he, them, whose"
+    ],
+    [
+     "Verb",
+     "shows an action or a state",
+     "runs, is, has eaten"
+    ],
+    [
+     "Adjective",
+     "describes a noun",
+     "a **near** miss"
+    ],
+    [
+     "Adverb",
+     "describes a verb, an adjective or another adverb",
+     "she **nearly** fell"
+    ],
+    [
+     "Preposition",
+     "links a noun to the rest of the sentence",
+     "on the table, at noon"
+    ],
+    [
+     "Conjunction",
+     "joins words or clauses",
+     "and, although, because"
+    ],
+    [
+     "Article",
+     "marks a noun as general or known",
+     "a, an, the"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "A **clause** is a group of words with its own subject and verb (\"the rain stopped\"). A **phrase** has no subject and verb pair (\"after the rain\"). This difference decides many conjunction and preposition questions. In a normal sentence the **subject** is who or what does the action, and the **object** receives it: \"Ravi (subject) kicked the ball (object)\". The subject is also the word that the verb agrees with."
+  },
+  {
+   "t": "h",
+   "text": "Articles: a, an, the, or nothing"
+  },
+  {
+   "t": "p",
+   "text": "An article tells the listener whether they can already identify the thing. \"I saw **a** dog\" means one of many dogs, and you do not know which. \"**The** dog barked\" means the dog we both now have in mind. So the first mention usually takes a/an and later mentions take **the**. A noun is **countable** if you can count it (one pen, two pens) and **uncountable** if you cannot (water, advice). Normally only a singular countable noun takes a/an."
+  },
+  {
+   "t": "graph",
+   "caption": "Choosing an article. Start at the left and answer each question. Names such as India or Mount Everest follow the list further below.",
+   "nodes": [
+    {
+     "id": "q1",
+     "label": "Can the listener\ntell which one?",
+     "x": 0,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "q2",
+     "label": "One countable\nthing?",
+     "x": 1.75,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "q3",
+     "label": "First sound\nis a vowel?",
+     "x": 3.4,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "the",
+     "label": "the",
+     "x": 0,
+     "y": 1.3,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "no",
+     "label": "no article",
+     "x": 1.75,
+     "y": 1.3,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "a",
+     "label": "a",
+     "x": 3.4,
+     "y": 1.3,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "an",
+     "label": "an",
+     "x": 4.55,
+     "y": 0,
+     "shape": "box",
+     "hl": true
+    }
+   ],
+   "edges": [
+    {
+     "from": "q1",
+     "to": "the",
+     "label": "yes"
+    },
+    {
+     "from": "q1",
+     "to": "q2",
+     "label": "no"
+    },
+    {
+     "from": "q2",
+     "to": "q3",
+     "label": "yes"
+    },
+    {
+     "from": "q2",
+     "to": "no",
+     "label": "no"
+    },
+    {
+     "from": "q3",
+     "to": "an",
+     "label": "yes"
+    },
+    {
+     "from": "q3",
+     "to": "a",
+     "label": "no"
+    }
+   ],
+   "gapX": 108
+  },
+  {
+   "t": "p",
+   "text": "The last question is about **sound**, not spelling. We add the \"n\" only because two vowel sounds in a row are hard to say. \"University\" starts with the sound \"yu\", which is a consonant sound, so it is **a** university. \"Hour\" has a silent h, so it is **an** hour. Say the word aloud in your head."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Takes a",
+    "Takes an"
+   ],
+   "rows": [
+    [
+     "a university, a European, a useful idea",
+     "an hour, an honest man, an heir"
+    ],
+    [
+     "a one-rupee coin (sound \"w\")",
+     "an orange, an umbrella"
+    ],
+    [
+     "a house, a PhD student (sound \"p\")",
+     "an MBA (sound \"em\"), an FIR (sound \"ef\")"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The article looks at the word **right after it**, not at the noun. So we write \"an old university\" but \"a university\"."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "Use **the** for unique things (the sun), superlatives (the best) and ordinals that point to one known item (the first page). With **a**, an ordinal means \"one more\": \"She got **a second** chance.\"",
+    "Use **the** for rivers, seas, deserts and mountain ranges: the Ganga, the Pacific, the Himalayas. Use it for countries with a plural or descriptive name: the Netherlands, the United States.",
+    "Use **no article** for most countries and cities, single mountains, languages, sports and school subjects: India, Mount Everest, Hindi, cricket, physics.",
+    "Use **no article** when you speak of something in general: \"Water is essential\", \"Dogs are loyal\". But \"**The** water in this glass is dirty\" points to particular water."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Tenses: place the action on a timeline"
+  },
+  {
+   "t": "p",
+   "text": "A tense tells **when** an action happens and how it connects to another time. Draw a small line in your mind and mark the points. V3 below means the third form of the verb (go, went, **gone**)."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Tense",
+    "Use it for",
+    "Example"
+   ],
+   "rows": [
+    [
+     "Simple present",
+     "habits and facts",
+     "The sun rises in the east."
+    ],
+    [
+     "Present continuous",
+     "happening now",
+     "She is reading now."
+    ],
+    [
+     "Present perfect (has/have + V3)",
+     "past action that matters now, or continues till now",
+     "I have lost my key. I have lived here since 2020."
+    ],
+    [
+     "Present perfect continuous (has/have been + -ing)",
+     "started in the past and still going on, or only just stopped",
+     "It has been raining for two hours."
+    ],
+    [
+     "Simple past",
+     "finished action at a finished time",
+     "I saw him yesterday."
+    ],
+    [
+     "Past continuous",
+     "a longer past action, often interrupted",
+     "I **was reading** when the phone rang."
+    ],
+    [
+     "Past perfect (had + V3)",
+     "the earlier of two past actions",
+     "The train had left before we arrived."
+    ],
+    [
+     "Past perfect continuous (had been + -ing)",
+     "a longer action that went on up to a past moment",
+     "She **had been waiting** for an hour when the bus came."
+    ],
+    [
+     "Simple future",
+     "later than now",
+     "It will rain tonight."
+    ],
+    [
+     "Future continuous (will be + -ing)",
+     "in progress at a future moment",
+     "This time tomorrow I **will be flying** to Pune."
+    ],
+    [
+     "Future perfect (will have + V3)",
+     "finished before a future time",
+     "By 2030 she will have finished her degree."
+    ]
+   ]
+  },
+  {
+   "t": "graph",
+   "caption": "\"The train had left before we arrived.\" The earlier past action takes had + V3.",
+   "nodes": [
+    {
+     "id": "a",
+     "label": "train had left\n(past perfect)",
+     "x": 0,
+     "y": 0,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "b",
+     "label": "we arrived\n(simple past)",
+     "x": 1.7,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "c",
+     "label": "now",
+     "x": 3,
+     "y": 0,
+     "shape": "box"
+    }
+   ],
+   "edges": [
+    {
+     "from": "a",
+     "to": "b"
+    },
+    {
+     "from": "b",
+     "to": "c"
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The diagram shows why we need **had**. Both actions are in the past, so the simple past alone may not show which came first. \"Had left\" moves the first action one step further back."
+  },
+  {
+   "t": "p",
+   "text": "The present perfect always touches **now**. That is why it cannot go with a finished time. \"I have seen him yesterday\" is wrong, because \"yesterday\" is over. Say \"I saw him yesterday\" or \"I have seen him today\"."
+  },
+  {
+   "t": "p",
+   "text": "**Since** takes a starting point (since Monday, since 2020). **For** takes a length of time (for three days, for five years)."
+  },
+  {
+   "t": "p",
+   "text": "V3 is easy for regular verbs, because it is the same as the past form: walk, walked, walked. Irregular verbs must be learnt. A common wrong option uses the past form where V3 is needed: \"I have **went**\" is wrong, \"I have **gone**\" is right."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Verb",
+    "Past",
+    "V3",
+    "Verb",
+    "Past",
+    "V3"
+   ],
+   "rows": [
+    [
+     "begin",
+     "began",
+     "begun",
+     "give",
+     "gave",
+     "given"
+    ],
+    [
+     "break",
+     "broke",
+     "broken",
+     "lie (rest)",
+     "lay",
+     "lain"
+    ],
+    [
+     "choose",
+     "chose",
+     "chosen",
+     "lay (put down)",
+     "laid",
+     "laid"
+    ],
+    [
+     "come",
+     "came",
+     "come",
+     "rise (go up)",
+     "rose",
+     "risen"
+    ],
+    [
+     "drink",
+     "drank",
+     "drunk",
+     "raise (lift)",
+     "raised",
+     "raised"
+    ],
+    [
+     "fall",
+     "fell",
+     "fallen",
+     "write",
+     "wrote",
+     "written"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Two pairs in this table are often confused. **Rise** and **lie** have no object: \"Prices **rose**\", \"He **lay** on the bed.\" **Raise** and **lay** need one: \"They **raised** the price\", \"She **laid** the book on the table.\""
+  },
+  {
+   "t": "h",
+   "text": "If-sentences (conditionals)"
+  },
+  {
+   "t": "p",
+   "text": "The verb form tells how real the condition is. As the idea becomes less real, the verb moves one step into the past."
+  },
+  {
+   "t": "table",
+   "head": [
+    "How real",
+    "If part",
+    "Main part"
+   ],
+   "rows": [
+    [
+     "Real and possible",
+     "If it **rains**,",
+     "we **will stay** at home."
+    ],
+    [
+     "Imagined now",
+     "If I **had** a car,",
+     "I **would drive** you."
+    ],
+    [
+     "Impossible, it is over",
+     "If you **had asked**,",
+     "I **would have helped**."
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "When an if-part states a **condition** for the future, use the present, not \"will\": \"If it **rains**, we will stay\", not \"If it will rain\". The same holds for **time clauses** with when, until, after and as soon as: \"Call me when you **arrive**.\" The reason is that \"will\" in the main part already shows the future. In an imagined condition, formal English uses **were** for every person: \"If I **were** you, I would wait.\""
+  },
+  {
+   "t": "note",
+   "title": "When \"if\" means \"whether\"",
+   "text": "\"I don't know **if it will rain**\" is correct. Here \"if\" does not state a condition. It reports a yes/no question: will it rain? Test it: if you can put \"whether\" in its place, \"will\" is allowed."
+  },
+  {
+   "t": "h",
+   "text": "Helping verbs, passive and reported speech"
+  },
+  {
+   "t": "p",
+   "text": "A **modal** is a helping verb such as can, could, may, might, must, should, will or would. After a modal use the plain verb: \"She can **swim**\", not \"can swims\" or \"can to swim\". A modal with **have + V3** is a judgement about the past."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Form",
+    "Meaning",
+    "Example"
+   ],
+   "rows": [
+    [
+     "must have + V3",
+     "I am almost sure it happened",
+     "The road is wet. It **must have rained**."
+    ],
+    [
+     "may / might have + V3",
+     "possible, not sure",
+     "She **might have missed** the bus."
+    ],
+    [
+     "could have + V3",
+     "it was possible, but usually it did not happen",
+     "You **could have won**, but you gave up."
+    ],
+    [
+     "can't have + V3",
+     "I am almost sure it did not happen",
+     "He **can't have finished** so soon."
+    ],
+    [
+     "should have + V3",
+     "it was right, but it was not done",
+     "You **should have called** me."
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "**Active and passive.** In the active voice the subject does the action: \"Riya wrote the code.\" In the passive the subject receives it: \"The code **was written** by Riya.\" The passive is normally a form of **be + V3**. Only \"be\" changes with the tense: is written, is being written, was written, has been written, will be written. Informal English also uses **get**: \"The glass got broken.\" Only a verb that has an object can become passive, so \"was happened\" is wrong: say \"It **happened**.\""
+  },
+  {
+   "t": "p",
+   "text": "**Reported speech** tells what somebody said without quoting it. If the reporting verb is past (said, told), the tense usually moves one step back, and I, now and tomorrow change to fit the new speaker and time. \"I **am** busy **today**\" becomes \"He said that he **was** busy **that day**.\" If the fact is still true, the present may stay: \"She said that the Earth **is** round.\" A reported question keeps the normal word order: \"He asked where I **lived**\", not \"where did I live\". A yes/no question takes **if** or **whether**: \"She asked **if** I was ready.\""
+  },
+  {
+   "t": "p",
+   "text": "**After suggest, recommend, demand and insist**, when you want something to be done, formal English uses the plain verb for every person: \"I suggest that he **take** a break\", \"They demanded that the report **be** published.\" \"That he **should take** a break\" is also correct and is common in British English, where even \"that he takes\" is heard. In an exam, prefer \"take\". But when **insist** only states a fact, the verb is normal: \"He insists that he **is** innocent.\""
+  },
+  {
+   "t": "h",
+   "text": "Subject and verb agreement"
+  },
+  {
+   "t": "p",
+   "text": "A singular subject takes a singular verb. That is easy when they stand together. The examiner puts other nouns between them, so your ear matches the verb with the wrong noun. The cure is to cut out everything in between."
+  },
+  {
+   "t": "graph",
+   "caption": "Cut the middle part. The verb belongs to \"list\", so it is singular.",
+   "nodes": [
+    {
+     "id": "s",
+     "label": "The list",
+     "x": 0,
+     "y": 0,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "m",
+     "label": "of selected items",
+     "x": 1.5,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "v",
+     "label": "is long",
+     "x": 3,
+     "y": 0,
+     "shape": "box",
+     "hl": true
+    }
+   ],
+   "edges": [
+    {
+     "from": "s",
+     "to": "m",
+     "dash": true,
+     "dir": false
+    },
+    {
+     "from": "m",
+     "to": "v",
+     "dash": true,
+     "dir": false
+    },
+    {
+     "from": "s",
+     "to": "v",
+     "label": "agrees",
+     "curve": 0.45,
+     "hl": true
+    }
+   ]
+  },
+  {
+   "t": "table",
+   "head": [
+    "Pattern",
+    "Verb follows",
+    "Example"
+   ],
+   "rows": [
+    [
+     "A **of** B (A is a normal noun)",
+     "A",
+     "The box of pens **is** here."
+    ],
+    [
+     "most of, some of, half of + B",
+     "B",
+     "Most of the water **is** clean. Most of the shops **are** open."
+    ],
+    [
+     "A along with B, A as well as B",
+     "A",
+     "The teacher, as well as the students, **is** happy."
+    ],
+    [
+     "A and B",
+     "both: plural",
+     "Ravi and Sita **are** here."
+    ],
+    [
+     "either A or B, neither A nor B",
+     "the nearer one",
+     "Neither the boys nor the girl **is** ready."
+    ],
+    [
+     "each, every, either, neither, everyone, nobody",
+     "singular",
+     "Each of the rooms **has** a fan."
+    ],
+    [
+     "the number of",
+     "singular",
+     "The number of seats **is** small."
+    ],
+    [
+     "a number of (= many)",
+     "plural",
+     "A number of seats **are** empty."
+    ],
+    [
+     "one of the + plural noun",
+     "singular",
+     "One of my friends **is** a pilot."
+    ],
+    [
+     "there is / there are",
+     "the noun after it",
+     "There **are** two reasons."
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Two more patterns are asked because the ear misleads you. \"She is one of the students who **work** hard\": \"who\" stands for \"students\", so the usual rule is a plural verb. (Some good guides also accept a singular verb here, but the plural is the safer choice.) \"She is **the only one** of the students who **works** hard\": now \"who\" stands for one person. Also, a group word such as team, class or committee is singular when the group acts as one unit: \"The team **is** winning.\" British English often allows a plural here, so look at the other options before you call it wrong."
+  },
+  {
+   "t": "p",
+   "text": "Why is \"as well as\" different from \"and\"? \"And\" adds two subjects. \"As well as\" only gives extra information, like a remark in brackets, so the subject stays A."
+  },
+  {
+   "t": "p",
+   "text": "**News, mathematics and physics** end in s but take a singular verb. **Information, advice, furniture and equipment** are uncountable. They have no plural form, so write \"pieces of advice\", never \"advices\". An amount taken as one unit is singular: \"Ten kilometres **is** a long walk.\""
+  },
+  {
+   "t": "p",
+   "text": "Some nouns from Greek and Latin have unusual plurals: one criterion, two **criteria**; one phenomenon, two **phenomena**; one analysis, two **analyses**; one hypothesis, two **hypotheses**. So \"This criteria is\" is wrong. When a number and a unit stand before a noun as one adjective, the unit stays singular: \"a **five-year** plan\", \"a **ten-rupee** note\"."
+  },
+  {
+   "t": "example",
+   "title": "Two verbs in one sentence",
+   "problem": "Choose the verbs: \"The quality of the mangoes __ (was/were) good, but a number of them __ (was/were) small.\"",
+   "steps": [
+    "First blank: cut \"of the mangoes\". The subject is \"quality\", which is singular: **was**.",
+    "Second blank: \"a number of them\" means \"many of them\", which is plural: **were**.",
+    "Read the result: \"The quality of the mangoes was good, but a number of them were small.\""
+   ],
+   "answer": "was, were"
+  },
+  {
+   "t": "h",
+   "text": "Adjectives and adverbs"
+  },
+  {
+   "t": "p",
+   "text": "Ask what is being described. If it is a noun, use an adjective: \"a **quick** reply\". If it is a verb, use an adverb: \"she replied **quickly**\". After be, seem, look, taste and feel, use an adjective when the word describes the subject: \"The soup tastes **good**.\""
+  },
+  {
+   "t": "p",
+   "text": "Some pairs look alike but differ in meaning. \"He works **hard**\" means with effort. \"He **hardly** works\" means almost not at all. In the same way, \"late\" means after the time, and \"lately\" means recently."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "The plain form compares nothing (tall). The **comparative** compares two sides (taller). The **superlative** picks the top or bottom of a group (the tallest, the least useful). For equal things use **as + plain form + as**: \"as tall as\".",
+    "When you compare a person with the rest of his own group, add **other**: \"Ravi is taller than any **other** boy in his class.\" Ravi is also in the class, and he cannot be taller than himself. With a group he does **not** belong to, leave \"other\" out: \"Ravi is taller than any boy in his sister’s class.\" In both sentences one side of the comparison is Ravi, so -er is right although the group is large.",
+    "Compare two with **-er/more + than**. Compare three or more with **the + -est/most**. Never use both: \"more better\" is wrong.",
+    "**Senior, junior, superior, inferior** and **prefer** take **to**, not than: \"She is senior to me\", \"I prefer tea **to** coffee\", \"I prefer reading **to** watching TV\". With \"prefer to + verb\", use **rather than**: \"I prefer to read **rather than** watch TV.\"",
+    "**Many, few, fewer** go with countable nouns (fewer cars). **Much, little, less** go with uncountable nouns (less traffic).",
+    "**A few / a little** means some. **Few / little** means almost none. \"I have few friends\" is a sad sentence.",
+    "Several adjectives usually go in the order opinion, size, shape, age, colour, origin, material: \"a lovely small old wooden box\"."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Prepositions"
+  },
+  {
+   "t": "p",
+   "text": "For time and place, think of a target. **At** is the exact point, **on** is a line or surface, and **in** is the wide space around you."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Word",
+    "Time",
+    "Place"
+   ],
+   "rows": [
+    [
+     "at (point)",
+     "at 5 pm, at noon",
+     "at the bus stop"
+    ],
+    [
+     "on (day, surface)",
+     "on Monday, on 5 May",
+     "on the wall"
+    ],
+    [
+     "in (long period, space)",
+     "in June, in 2027",
+     "in the room"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Many verbs and adjectives have a fixed partner. No logic gives it, so you must learn the pair."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Partner",
+    "Pairs to learn"
+   ],
+   "rows": [
+    [
+     "of",
+     "afraid of, capable of, consist of, accused of, aware of"
+    ],
+    [
+     "to",
+     "married to, similar to, according to, look forward to (+ -ing)"
+    ],
+    [
+     "on",
+     "depend on, insist on, congratulate someone on"
+    ],
+    [
+     "in",
+     "interested in, succeed in, believe in"
+    ],
+    [
+     "with",
+     "comply with, agree with a person, satisfied with"
+    ],
+    [
+     "at, from",
+     "good at, different from, prevent someone from"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "After a preposition a verb takes the **-ing** form: \"good at **solving**\", \"without **asking**\". This explains \"look forward to **meeting** you\": here \"to\" is a preposition and not the \"to\" of \"to meet\". Test it: if \"it\" can follow (\"look forward to it\"), use -ing. One exception: after \"do nothing **but**\" or \"do nothing **except**\" comes the plain verb: \"He did nothing but **complain**.\""
+  },
+  {
+   "t": "p",
+   "text": "Use **between** for two. Use it also for three or more when they are separate, named items: \"an agreement between India, Nepal and Bhutan\". Use **among** for a group taken as a whole: \"popular among students\". **Beside** means next to. **Besides** means in addition to."
+  },
+  {
+   "t": "note",
+   "title": "Verbs that need no preposition",
+   "text": "Say \"**discuss** the plan\", not \"discuss about the plan\". Say \"**enter** the room\", not \"enter into the room\" (but we do say \"enter into an agreement\"). Say \"**despite** the rain\" or \"**in spite of** the rain\", never \"despite of\"."
+  },
+  {
+   "t": "h",
+   "text": "Two verbs together: -ing or to?"
+  },
+  {
+   "t": "p",
+   "text": "When one verb follows another, the **first** verb decides the form of the second. An -ing form used like a noun is called a **gerund**, and \"to + plain verb\" is called an **infinitive**."
+  },
+  {
+   "t": "table",
+   "head": [
+    "First verb",
+    "Second verb",
+    "Example"
+   ],
+   "rows": [
+    [
+     "enjoy, avoid, finish, mind, suggest, consider, give up",
+     "-ing",
+     "She avoids **driving** at night."
+    ],
+    [
+     "want, decide, hope, plan, agree, refuse, promise",
+     "to + verb",
+     "They decided **to wait**."
+    ],
+    [
+     "make, let",
+     "plain verb",
+     "He made me **laugh**."
+    ],
+    [
+     "used to (past habit or state)",
+     "plain verb",
+     "I used to **play** chess."
+    ],
+    [
+     "be used to (accustomed)",
+     "-ing or noun",
+     "I am used to **waking** early."
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "With **stop, remember, forget** and **try** both forms exist, but the meaning changes. \"He stopped **smoking**\" means he gave it up. \"He stopped **to smoke**\" means he paused another activity in order to smoke. \"I remember **locking** the door\" is a memory of it, but \"Remember **to lock** the door\" is a duty. \"I forgot **to call**\" means I did not call. \"Try **restarting** it\" means test whether this helps, but \"I tried **to lift** it\" means I made an effort. Note also: \"I **used to** play\", but after did: \"I **didn’t use to** play\" (some guides also accept \"didn’t used to\")."
+  },
+  {
+   "t": "h",
+   "text": "Small words after a verb: fixed phrases"
+  },
+  {
+   "t": "p",
+   "text": "Some questions leave blanks for small words such as up, down, out, on or for. The meaning belongs to the whole phrase, so you cannot build it word by word. Look at one family, the phrases with \"head\"."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Phrase",
+    "Meaning"
+   ],
+   "rows": [
+    [
+     "keep your head down",
+     "avoid trouble or attention; work quietly"
+    ],
+    [
+     "keep your head / lose your head",
+     "stay calm / stop being calm"
+    ],
+    [
+     "have a head for figures",
+     "be good at working with numbers"
+    ],
+    [
+     "head out / head for a place",
+     "leave / go towards a place"
+    ],
+    [
+     "over my head",
+     "too difficult for me to understand"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "If you do not know the phrase, first fill the blank you do know, and remove options. The vocabulary chapter lists more phrases of this kind."
+  },
+  {
+   "t": "h",
+   "text": "Conjunctions, pronouns and parallel form"
+  },
+  {
+   "t": "p",
+   "text": "**Although** joins a clause: \"Although it rained, we played.\" **Despite** takes a noun or an -ing form: \"Despite the rain, we played.\" Do not use \"although\" and \"but\" together, because each one already shows the contrast."
+  },
+  {
+   "t": "p",
+   "text": "Some conjunctions come in pairs. If you see one half, look for the other."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "either ... or; neither ... nor; both ... and; not only ... but also",
+    "**no sooner ... than**: \"No sooner had I fallen asleep than the phone rang.\"",
+    "**hardly / scarcely ... when**: \"Hardly had I fallen asleep when the phone rang.\""
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Notice \"had I\" in the last two lines. When these words open the sentence, the helping verb comes before the subject."
+  },
+  {
+   "t": "p",
+   "text": "For **pronouns**, use I, he, she, we, they, who as the subject. Use me, him, her, us, them, whom as the object and after a preposition: \"between you and **me**\". To test who or whom, answer with he or him. \"__ did you call?\" \"I called **him**\", so \"**Whom** did you call?\" Also, **its** means belonging to it, and **it's** means it is or it has."
+  },
+  {
+   "t": "p",
+   "text": "**Who, which, that** and **whose** can join a clause to a noun: \"the man **who** called\", \"the phone **which** rang\", \"the girl **whose** bag was lost\". Use who for people and which for things and animals. **Whose** shows belonging and may refer to things too: \"a house **whose** roof leaks\". \"That\" works for both, but only when the clause tells us **which one** we mean. If the clause is only extra information, it stands between commas, and \"that\" is not used: \"My father, **who** is 60, still runs.\""
+  },
+  {
+   "t": "p",
+   "text": "**Parallel form** means that items in a list have the same shape: \"She likes reading, writing and **swimming**\", not \"and to swim\". The same holds for pairs: \"not only **in** Delhi but also **in** Pune\"."
+  },
+  {
+   "t": "p",
+   "text": "**A describing phrase must stand next to the thing it describes.** \"Walking to school, the rain started\" is wrong, because it says that the rain was walking. Write \"Walking to school, **I** got caught in the rain.\" The place of **only** matters in the same way. \"Only Ravi eats fish\" means nobody else eats it. \"Ravi eats only fish\" means he eats nothing else. In speech people often say \"Ravi **only eats** fish\" for the second meaning, and good dictionaries accept that. In formal writing and in an exam, put \"only\" directly before the word it limits."
+  },
+  {
+   "t": "p",
+   "text": "**So** and **such** also differ. Use \"so + adjective or adverb + that\" and \"such + (a/an) + (adjective) + noun + that\": \"It was **so hot** that we stopped\", \"It was **such a hot day** that we stopped\". But many, much, few and little take **so** even before a noun: \"**so many people** that we left\". **Enough** comes after an adjective or adverb (\"old **enough** to vote\") but before a noun (\"**enough money**\")."
+  },
+  {
+   "t": "example",
+   "title": "Three blanks, solved by elimination",
+   "problem": "\"__ honest officer refused to comply __ the order, although he __ senior to nobody there.\" Options: (A) A, to, was (B) An, with, was (C) An, to, were (D) A, with, were.",
+   "steps": [
+    "Blank 1: \"honest\" has a silent h, so it begins with a vowel sound: **An**. Options A and D go.",
+    "Blank 2: the fixed pair is \"comply **with**\". Option C goes.",
+    "Check blank 3: \"he\" is singular: **was**. The full sentence reads well."
+   ],
+   "answer": "(B) An, with, was"
+  },
+  {
+   "t": "example",
+   "title": "Find the correct sentence",
+   "problem": "Which one is correct? (A) No sooner had the match begun when it rained. (B) Each of the players have a kit. (C) If she had left early, she would have caught the bus. (D) He has finished the work last night.",
+   "steps": [
+    "A: \"no sooner\" needs **than**, not \"when\". Wrong.",
+    "B: \"each\" is singular, so it must be \"**has** a kit\". Wrong.",
+    "C: if + had V3, then would have + V3. The pattern is right.",
+    "D: \"last night\" is a finished time, so it must be \"He **finished**\". Wrong."
+   ],
+   "answer": "(C)"
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "p",
+   "text": "In the GATE CS papers of 2022 to 2026 the direct grammar questions were fill-in-the-blank questions: three articles (2025), four small words in one text (2024) and an adverb (2023). The table gives the quickest safe test for these and for the related types."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Question type",
+    "First test",
+    "When it can fail"
+   ],
+   "rows": [
+    [
+     "a / an / the",
+     "is the thing already known? Then **the**",
+     "not known: say the next word aloud. Vowel sound: an, else a. Plural or uncountable: no article"
+    ],
+    [
+     "near / nearly, hard / hardly",
+     "what is described: noun or verb?",
+     "two adverbs left: compare meanings"
+    ],
+    [
+     "small words (up, on, for)",
+     "find the fixed phrase",
+     "phrase unknown: solve another blank first"
+    ],
+    [
+     "is / are, has / have",
+     "cut out the middle, keep the subject",
+     "either-or, there is, most of"
+    ],
+    [
+     "tense",
+     "look for the time word: yesterday, since, by",
+     "no time word: which action came first?"
+    ],
+    [
+     "correct sentence",
+     "find one sure error in each option",
+     "two seem right: check pairs and word order"
+    ]
+   ]
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "Solve the easiest blank first and cross out options.",
+    "For agreement, read only the subject and the verb. For either/or and there is/are, look at the nearer noun or the noun after the verb.",
+    "Read the complete sentence once with your choice."
+   ]
+  },
+  {
+   "t": "note",
+   "title": "Common traps",
+   "text": "\"One of my friend are\" → One of my **friends is**. \"He is elder than me\" → He is **older** than me (\"elder\" goes before the noun: my elder brother). \"An university\" → **a** university."
+  },
+  {
+   "t": "summary",
+   "items": [
+    "Ask what job the word does: adjectives describe nouns; adverbs describe verbs, adjectives and other adverbs.",
+    "Choose **a** or **an** by the first **sound** of the next word: a university, an hour, an MBA. Use **the** when the listener knows which one, and no article for things in general.",
+    "Simple past goes with a finished time (yesterday). Present perfect (has/have + V3) touches now. Past perfect (had + V3) is the earlier of two past actions.",
+    "If + present → will; if + past → would; if + had V3 → would have V3. No \"will\" in a condition or time clause about the future.",
+    "The verb agrees with the real subject: cut out \"of ...\" and \"along with ...\". Each, every and \"the number of\" are singular; \"a number of\" is plural; with either/or and neither/nor use the nearer noun.",
+    "The passive is normally be + V3. After a modal use the plain verb. After said or told, the tense usually moves one step back.",
+    "Learn fixed partners: comply with, depend on, capable of, senior to, prefer A to B. At is a point, on a day or surface, in a longer period or space.",
+    "After a preposition use -ing. Enjoy, avoid and finish take -ing; want, decide and refuse take to + verb.",
+    "Although + clause; despite + noun or -ing. No sooner ... than; hardly ... when; not only ... but also. Items in a list have the same form.",
+    "Few and many are for countable nouns, little and much for uncountable ones. \"A few\" means some; \"few\" means almost none.",
+    "Main trap: matching the verb with the nearest noun instead of the subject. Solve the easiest blank first, then read the full sentence once."
+   ]
+  },
+  {
+   "t": "check",
+   "q": "Fill in: \"She bought __ umbrella and __ uniform. __ umbrella was red.\"",
+   "a": "an, a, The. \"Umbrella\" begins with a vowel sound. \"Uniform\" begins with the sound \"yu\". The umbrella has been mentioned before, so it takes \"the\"."
+  },
+  {
+   "t": "check",
+   "q": "is or are: \"The captain, along with his players, __ on the bus.\"",
+   "a": "is. \"Along with his players\" is extra information. The subject is \"captain\"."
+  },
+  {
+   "t": "check",
+   "q": "Correct this: \"When I reached the hall, the film already started.\"",
+   "a": "\"When I reached the hall, the film **had** already started.\" The film started before I reached, so it takes the past perfect."
+  },
+  {
+   "t": "check",
+   "q": "Choose: \"He could __ (hard/hardly) hear the speaker, so he moved closer.\"",
+   "a": "hardly. The result (he moved closer) shows that he heard almost nothing. \"Hardly\" means almost not."
+  },
+  {
+   "t": "check",
+   "q": "Choose: \"__ (Although/Despite) being tired, she finished the race.\"",
+   "a": "Despite. \"Being tired\" is an -ing phrase and not a full clause. After \"although\" we normally use a subject and verb: \"Although she was tired\"."
+  },
+  {
+   "t": "check",
+   "q": "Choose: \"She is looking forward to __ (join/joining) the course, and she has decided __ (to take/taking) a loan.\"",
+   "a": "joining, to take. In \"look forward to\", the word \"to\" is a preposition, so -ing follows. \"Decide\" takes to + verb."
+  },
+  {
+   "t": "check",
+   "q": "Correct this: \"The street is wet, so it must rained last night.\"",
+   "a": "\"it must **have** rained last night.\" A judgement about the past needs modal + have + V3."
+  }
+ ]
+}

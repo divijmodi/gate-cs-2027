@@ -1,0 +1,208 @@
+{
+ "id": "cn-old-models-udp",
+ "blocks": [
+  {
+   "t": "p",
+   "text": "This topic comes from the older syllabus. The GATE 2027 syllabus does not name it, so read it once and do not spend much time here."
+  },
+  {
+   "t": "h",
+   "text": "Why layers?"
+  },
+  {
+   "t": "p",
+   "text": "Sending data from one program to another needs many jobs: wires, addresses, routes, resending, data formats. One huge program for all of this would be impossible to change. So the work is cut into **layers**. Each layer does one job, uses the layer below, and serves the layer above. You can replace Wi-Fi with a cable without touching the browser."
+  },
+  {
+   "t": "cells",
+   "caption": "The seven OSI layers and the TCP/IP model. The top three OSI layers become one application layer.",
+   "rows": [
+    {
+     "label": "OSI",
+     "cells": [
+      {
+       "v": "Physical",
+       "w": 1
+      },
+      {
+       "v": "Data link",
+       "w": 1
+      },
+      {
+       "v": "Network",
+       "w": 1
+      },
+      {
+       "v": "Transport",
+       "w": 1
+      },
+      {
+       "v": "Session",
+       "w": 1
+      },
+      {
+       "v": "Present-\nation",
+       "w": 1
+      },
+      {
+       "v": "Application",
+       "w": 1
+      }
+     ]
+    },
+    {
+     "label": "TCP/IP",
+     "cells": [
+      {
+       "v": "Link",
+       "w": 2
+      },
+      {
+       "v": "Internet",
+       "w": 1
+      },
+      {
+       "v": "Transport",
+       "w": 1,
+       "hl": true
+      },
+      {
+       "v": "Application",
+       "w": 3
+      }
+     ]
+    }
+   ],
+   "unit": 92
+  },
+  {
+   "t": "p",
+   "text": "OSI (Open Systems Interconnection) is a reference model, good for talking about networks. TCP/IP is what the Internet uses. From the bottom, OSI has:"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Layer",
+    "Job"
+   ],
+   "rows": [
+    [
+     "1 Physical",
+     "bits as signals on the medium"
+    ],
+    [
+     "2 Data link",
+     "frames between neighbours on one link"
+    ],
+    [
+     "3 Network",
+     "packets from host to host, routing"
+    ],
+    [
+     "4 Transport",
+     "data from process to process, ports"
+    ],
+    [
+     "5 Session",
+     "dialogue control: who may talk, restart points"
+    ],
+    [
+     "6 Presentation",
+     "data format, encryption, compression"
+    ],
+    [
+     "7 Application",
+     "services for the user, such as mail and web"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "TCP/IP has no separate session and presentation layers. The application does that work itself if it needs it. (Some books draw the link layer as two layers, physical and data link, and then count five.)"
+  },
+  {
+   "t": "h",
+   "text": "UDP: almost nothing on top of IP"
+  },
+  {
+   "t": "p",
+   "text": "IP brings a packet to a host, but not to a program. **UDP** (User Datagram Protocol) adds just that: **ports**, a length, and a checksum. It has no connection, no order, no resending, and no flow or congestion control. Why use it? There is no handshake to wait for, and no state to keep. It fits short questions with short answers, or cases where late data is useless. DNS queries, DHCP and RIP use it. UDP also **keeps message boundaries**: one send is one datagram."
+  },
+  {
+   "t": "cells",
+   "caption": "The UDP header: 4 fields of 16 bits = 8 bytes.",
+   "rows": [
+    {
+     "cells": [
+      {
+       "v": "Source port",
+       "w": 16
+      },
+      {
+       "v": "Destination port",
+       "w": 16
+      }
+     ]
+    },
+    {
+     "cells": [
+      {
+       "v": "Length (header + data)",
+       "w": 16,
+       "hl": true
+      },
+      {
+       "v": "Checksum",
+       "w": 16
+      }
+     ]
+    },
+    {
+     "cells": [
+      {
+       "v": "Data",
+       "w": 32
+      }
+     ]
+    }
+   ],
+   "tight": true
+  },
+  {
+   "t": "p",
+   "text": "**Length counts the header too**, so its smallest value is 8. In IPv4 the checksum is optional: the value 0 means that it is not used. (If the computed checksum happens to be 0, the sender writes all 1s instead.)"
+  },
+  {
+   "t": "formula",
+   "text": "Largest UDP data over IPv4 = 65535 - 20 - 8 = 65507 bytes",
+   "where": "IP Total Length has 16 bits, so at most 65535 bytes. Subtract an IP header without options and the UDP header."
+  },
+  {
+   "t": "example",
+   "title": "Read a UDP header",
+   "problem": "The first six bytes of a UDP header are C0 00 00 35 00 2C in hexadecimal. Find the ports, the data size, and what service this is for.",
+   "steps": [
+    "Source port C000 = 12 × 4096 = 49152.",
+    "Destination port 0035 = 3 × 16 + 5 = 53, which is DNS.",
+    "Length 002C = 2 × 16 + 12 = 44 bytes, with the header.",
+    "Data = 44 - 8 = 36 bytes."
+   ],
+   "answer": "from port 49152 to 53 (DNS), 36 data bytes"
+  },
+  {
+   "t": "check",
+   "q": "Which OSI layer does encryption and data formats? Where is it in TCP/IP?",
+   "a": "The presentation layer. In TCP/IP this work belongs to the application layer."
+  },
+  {
+   "t": "check",
+   "q": "A program sends 1400 bytes in one UDP datagram over IPv4 without options. What is the IP Total Length?",
+   "a": "1400 + 8 + 20 = 1428 bytes."
+  },
+  {
+   "t": "check",
+   "q": "Name two things that TCP does and UDP does not.",
+   "a": "Any two of: connection setup, putting data in order, resending lost data, flow control, congestion control."
+  }
+ ]
+}

@@ -1,0 +1,674 @@
+{
+ "id": "toc-classification",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "The question behind this chapter"
+  },
+  {
+   "t": "p",
+   "text": "A typical exam question gives you a set of strings and asks: how strong a machine does it need? Is a finite automaton enough? Is one stack enough? Or do you need more? This is called **classifying** a language. You need two skills: showing that a language **is** in a class (build a machine or a grammar), and showing that it is **not** (pumping lemma or a closure argument)."
+  },
+  {
+   "t": "h",
+   "text": "The classes, from weak to strong"
+  },
+  {
+   "t": "formula",
+   "text": "Finite ⊂ Regular ⊂ DCFL ⊂ CFL ⊂ CSL ⊂ Recursive ⊂ RE",
+   "where": "⊂ means \"is strictly inside\": every language of the left class is also in the right class, and some language of the right class is missing on the left."
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox='0 0 620 330' width='620' height='330'><rect class='nd' x='10' y='10' width='600' height='310' rx='12'/><text class='el' x='310' y='33' text-anchor='middle'>RE: a TM accepts it (halting problem)</text><rect class='nd' x='38' y='46' width='544' height='262' rx='12'/><text class='el' x='310' y='69' text-anchor='middle'>Recursive: a TM always halts</text><rect class='nd' x='66' y='82' width='488' height='214' rx='12'/><text class='el' x='310' y='105' text-anchor='middle'>CSL: aⁿbⁿcⁿ, ww</text><rect class='nd' x='94' y='118' width='432' height='166' rx='12'/><text class='el' x='310' y='141' text-anchor='middle'>CFL: wwᴿ</text><rect class='nd' x='122' y='154' width='376' height='118' rx='12'/><text class='el' x='310' y='177' text-anchor='middle'>DCFL: aⁿbⁿ, wcwᴿ</text><rect class='hl' x='150' y='190' width='320' height='70' rx='12'/><text class='th' x='310' y='213' text-anchor='middle'>Regular: (ab)*</text></svg>",
+   "caption": "Each class contains all classes drawn inside it. The examples belong to their own box and not to the next inner box."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Regular**: a finite automaton accepts it. The machine has fixed memory.",
+    "**DCFL** (deterministic context-free language): a PDA (pushdown automaton, a finite automaton with a stack) without choices accepts it.",
+    "**CFL** (context-free language): a PDA with choices accepts it.",
+    "**CSL** (context-sensitive language): a **linear bounded automaton** accepts it. That is a nondeterministic Turing machine that may use only the cells holding the input.",
+    "**Recursive** (decidable): a Turing machine (TM) that always halts gives the answer.",
+    "**RE** (recursively enumerable): a TM accepts every string in it, but may run forever on others."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The **Chomsky hierarchy** numbers four of these by their grammars."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Type",
+    "Grammar",
+    "Machine"
+   ],
+   "rows": [
+    [
+     "3",
+     "regular: A → aB, A → a",
+     "finite automaton"
+    ],
+    [
+     "2",
+     "context-free: one variable on the left",
+     "PDA"
+    ],
+    [
+     "1",
+     "context-sensitive: the right side is never shorter than the left (only exception: S → ε, when ε is in the language)",
+     "linear bounded automaton"
+    ],
+    [
+     "0",
+     "no restriction",
+     "Turing machine (RE)"
+    ]
+   ]
+  },
+  {
+   "t": "note",
+   "title": "Read the words carefully",
+   "text": "\"L is context-free\" does not mean \"not regular\". Every regular language is also a DCFL, a CFL, a CSL, recursive and RE. In questions with several correct options this matters a lot."
+  },
+  {
+   "t": "h",
+   "text": "First guess: what must be remembered?"
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "Does the machine need to remember an **unlimited** number or an unlimited piece of the string? If not, the language is regular.",
+    "If it does, can a **stack** do it, with last in, first out use? Then it is a CFL.",
+    "Is the moment to switch from pushing to popping visible in the input, and is it clear how to pop? Then it is a DCFL.",
+    "If the same unlimited number is needed twice (aⁿbⁿcⁿ), if two comparisons cross (aⁿbᵐcⁿdᵐ), or if a piece must be compared in the same order and not reversed (ww), it is usually not a CFL. Two comparisons one after the other (aⁿbⁿcᵐdᵐ) are fine."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "This is a guess, not a proof. The next sections give the proofs."
+  },
+  {
+   "t": "h",
+   "text": "Proving that a language is regular"
+  },
+  {
+   "t": "p",
+   "text": "Give a DFA, an NFA or a regex, or show that there are finitely many Myhill-Nerode classes (finitely many different things to remember). Some languages only **look** hard:"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Counts modulo a number**: n_a ≡ 1 (mod 3) and n_b ≡ 2 (mod 4). Remainders are bounded, so 12 states are enough.",
+    "**Counts with a fixed limit**: {aⁿbⁿ : n ≤ 100} is finite, so it is regular.",
+    "**Parity conditions**: {aⁿbᵐ : n + m is even} is (aa)*(bb)* + (aa)*ab(bb)*.",
+    "**Number of \"ab\" equals number of \"ba\"** over {a, b}. Reading left to right, the two patterns must alternate, so their counts differ by at most 1. They are equal exactly when the first and last symbols are the same (or the string is ε)."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Free parts can swallow the condition"
+  },
+  {
+   "t": "p",
+   "text": "Take {w x wᴿ : w and x non-empty over {a, b}}. It seems to need a stack. But split off the first symbol of w. Say it is a (for b it works the same way), so w = a·u. Then w x wᴿ = a·(u x uᴿ)·a, and the middle is just another non-empty string. So only the first and the last symbol matter: the language is all strings of length at least 3 whose first and last symbols are equal. Regular."
+  },
+  {
+   "t": "p",
+   "text": "Now take {w x w : w and x non-empty}. Here the second copy is not reversed. With w = a·u you get a·(u x a)·u, and the string ends with u, not with a. Nothing is swallowed. For example abaab is in the language with w = ab and x = a, although its first and last symbols differ. This language is **not regular**. Proof: for m < k the prefixes aᵐb and aᵏb are separated by the ending b aᵐ b. The string aᵐb·b·aᵐb has the form w x w, but aᵏb·b·aᵐb does not. So there are infinitely many classes."
+  },
+  {
+   "t": "note",
+   "title": "When may you shrink?",
+   "text": "Shrink only if you can **prove** that the smaller condition describes the same language. It works for w x wᴿ when w may be **any** non-empty string and x any (non-empty) string over the whole alphabet, and for aⁿ x aⁿ with n ≥ 1. It fails if x is limited to some letters, and also if w is limited. Example: if w must have the form aⁿb, then w x wᴿ = aⁿb x baⁿ. The two outer blocks of a must now be equal, and the language is not regular."
+  },
+  {
+   "t": "h",
+   "text": "The pumping lemma for regular languages"
+  },
+  {
+   "t": "p",
+   "text": "Let a DFA have p states and read a string of length at least p. It visits at least p + 1 states, so some state repeats, and this already happens within the first p symbols. The part between the two visits is a **loop**. You may run the loop zero times, once, or many times, and the end of the run is the same."
+  },
+  {
+   "t": "graph",
+   "nodes": [
+    {
+     "id": "s",
+     "label": "start",
+     "x": 0,
+     "y": 0,
+     "shape": "circle",
+     "double": false,
+     "start": true,
+     "hl": false
+    },
+    {
+     "id": "r",
+     "label": "r",
+     "x": 2,
+     "y": 0,
+     "shape": "circle",
+     "double": false,
+     "start": false,
+     "hl": true
+    },
+    {
+     "id": "f",
+     "label": "end",
+     "x": 4,
+     "y": 0,
+     "shape": "circle",
+     "double": true,
+     "start": false,
+     "hl": false
+    }
+   ],
+   "edges": [
+    {
+     "from": "s",
+     "to": "r",
+     "label": "x",
+     "dir": true,
+     "curve": 0,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "r",
+     "to": "r",
+     "label": "y",
+     "dir": true,
+     "curve": 0,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "r",
+     "to": "f",
+     "label": "z",
+     "dir": true,
+     "curve": 0,
+     "dash": false,
+     "hl": false
+    }
+   ],
+   "caption": "State r is visited twice. x leads to r, y is the loop, z leads from r to the end. So xz, xyz, xyyz, … are all accepted."
+  },
+  {
+   "t": "formula",
+   "text": "If L is regular, there is a number p such that every w in L with |w| ≥ p can be cut as w = xyz with  |xy| ≤ p,  |y| ≥ 1,  and  xyⁱz in L for all i ≥ 0.",
+   "where": "p is the pumping length. The number of states of any DFA for L works as p."
+  },
+  {
+   "t": "p",
+   "text": "Use it as a game to prove that L is **not** regular. The opponent chooses p. **You** choose w in L with |w| ≥ p. The opponent chooses the cut. **You** choose i so that the new string is outside L. You must win against **every** allowed cut."
+  },
+  {
+   "t": "example",
+   "title": "Example 1: more a than b",
+   "problem": "Show that L = {aⁿbᵐ : n > m} is not regular.",
+   "steps": [
+    "Assume L is regular with pumping length p.",
+    "Choose w = a^(p+1) bᵖ. It is in L.",
+    "Since |xy| ≤ p, the part xy lies inside the block of a symbols. So y = aᵏ with k ≥ 1.",
+    "Choose i = 0: xz = a^(p+1−k) bᵖ. Now the number of a is at most p, so it is not larger than the number of b.",
+    "xz is not in L. This is a contradiction for every cut."
+   ],
+   "answer": "L is not regular. Note that pumping up (i ≥ 2) would not help here. The choice i = 0 is allowed and often needed."
+  },
+  {
+   "t": "p",
+   "text": "**Myhill-Nerode** is often faster: find infinitely many prefixes that are pairwise separated. For aⁿbⁿ take the prefixes a, aa, aaa, … The ending bⁿ is good only after aⁿ. So no finite automaton can exist."
+  },
+  {
+   "t": "note",
+   "title": "The lemma works in one direction only",
+   "text": "Regular ⇒ can be pumped. The reverse is false. {aⁱbʲcᵏ : i = 0 or j = k} can be pumped but is not regular: with i ≥ 1 pump the first a (i = 0 is also allowed), with i = 0 pump the first symbol of a string from b*c*. Its intersection with ab*c* is {abⁿcⁿ}, which is not regular. So never use the lemma to prove that a language **is** regular."
+  },
+  {
+   "t": "h",
+   "text": "One-letter alphabets"
+  },
+  {
+   "t": "formula",
+   "text": "A language over {a} is regular ⇔ its set of lengths is eventually periodic.",
+   "where": "Eventually periodic: from some length on, the pattern of accepted lengths repeats with a fixed period. Finite sets count too."
+  },
+  {
+   "t": "p",
+   "text": "A DFA with one symbol is a path that ends in a circle, and this gives the rule. Over one letter **every CFL is regular**. So {aⁿ : n is a perfect square}, {aⁿ : n is prime} and {aⁿ : n is a power of 2} are not regular and not even context-free. The gaps between the squares keep growing, so no period fits."
+  },
+  {
+   "t": "example",
+   "title": "Example 2: a CFG over one letter",
+   "problem": "S → aSaa | a. Is the generated language regular?",
+   "steps": [
+    "Each use of the first rule adds 3 symbols. The last rule adds 1.",
+    "Lengths: 1, 4, 7, 10, … This is periodic with period 3."
+   ],
+   "answer": "Yes, it is a(aaa)*. A grammar that is not of regular form can still generate a regular language."
+  },
+  {
+   "t": "h",
+   "text": "The pumping lemma for context-free languages"
+  },
+  {
+   "t": "p",
+   "text": "Take a grammar in Chomsky normal form with k variables. A long string has a tall parse tree. On a path with more than k variables, some variable A repeats. The smaller tree under the lower A can be put in place of the bigger tree, or the other way round, again and again. Each repetition adds a piece v on the left **and** a piece y on the right."
+  },
+  {
+   "t": "cells",
+   "tight": false,
+   "rows": [
+    {
+     "label": "w =",
+     "cells": [
+      {
+       "v": "u",
+       "w": 1.4
+      },
+      {
+       "v": "v",
+       "w": 1,
+       "hl": true
+      },
+      {
+       "v": "x",
+       "w": 1.2
+      },
+      {
+       "v": "y",
+       "w": 1,
+       "hl": true
+      },
+      {
+       "v": "z",
+       "w": 1.4
+      }
+     ]
+    },
+    {
+     "label": "i = 2",
+     "cells": [
+      {
+       "v": "u",
+       "w": 1.4
+      },
+      {
+       "v": "v",
+       "w": 1,
+       "hl": true
+      },
+      {
+       "v": "v",
+       "w": 1,
+       "hl": true
+      },
+      {
+       "v": "x",
+       "w": 1.2
+      },
+      {
+       "v": "y",
+       "w": 1,
+       "hl": true
+      },
+      {
+       "v": "y",
+       "w": 1,
+       "hl": true
+      },
+      {
+       "v": "z",
+       "w": 1.4
+      }
+     ]
+    },
+    {
+     "label": "i = 0",
+     "cells": [
+      {
+       "v": "u",
+       "w": 1.4
+      },
+      {
+       "v": "x",
+       "w": 1.2
+      },
+      {
+       "v": "z",
+       "w": 1.4
+      }
+     ]
+    }
+   ],
+   "caption": "The highlighted parts v and y are repeated together, the same number of times."
+  },
+  {
+   "t": "formula",
+   "text": "If L is a CFL, there is a number p such that every w in L with |w| ≥ p can be cut as w = uvxyz with  |vxy| ≤ p,  |vy| ≥ 1,  and  uvⁱxyⁱz in L for all i ≥ 0.",
+   "where": "p is the pumping length for L. The window vxy is short, but it may lie anywhere in w."
+  },
+  {
+   "t": "example",
+   "title": "Example 3: three equal counts",
+   "problem": "Show that {aⁿbⁿcⁿ : n ≥ 0} is not a CFL.",
+   "steps": [
+    "Assume it is, with pumping length p. Choose w = aᵖbᵖcᵖ.",
+    "The window vxy has length at most p, so it cannot touch both a and c. (There are p symbols b in between.)",
+    "So v and y together contain at most two kinds of letters, and at least one letter.",
+    "With i = 2, one or two of the counts grow and at least one stays p. The counts are no longer equal."
+   ],
+   "answer": "Not a CFL. One stack can compare two counts, but then the first number is used up."
+  },
+  {
+   "t": "p",
+   "text": "This lemma is also one-way. It can only prove that a language is **not** context-free."
+  },
+  {
+   "t": "h",
+   "text": "Languages made of blocks: draw the links"
+  },
+  {
+   "t": "p",
+   "text": "For languages of the form aⁱbʲcᵏdˡ with equalities, draw a link between the blocks that must be equal. A stack gives back the last thing first. So links may be **nested** or **side by side**, but they may not **cross**."
+  },
+  {
+   "t": "graph",
+   "nodes": [
+    {
+     "id": "a",
+     "label": "a",
+     "x": 0,
+     "y": 0,
+     "shape": "box",
+     "double": false,
+     "start": false,
+     "hl": false
+    },
+    {
+     "id": "b",
+     "label": "b",
+     "x": 1,
+     "y": 0,
+     "shape": "box",
+     "double": false,
+     "start": false,
+     "hl": false
+    },
+    {
+     "id": "c",
+     "label": "c",
+     "x": 2,
+     "y": 0,
+     "shape": "box",
+     "double": false,
+     "start": false,
+     "hl": false
+    },
+    {
+     "id": "d",
+     "label": "d",
+     "x": 3,
+     "y": 0,
+     "shape": "box",
+     "double": false,
+     "start": false,
+     "hl": false
+    }
+   ],
+   "edges": [
+    {
+     "from": "a",
+     "to": "d",
+     "label": "i = l",
+     "dir": false,
+     "curve": -0.45,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "b",
+     "to": "c",
+     "label": "j = k",
+     "dir": false,
+     "curve": -0.6,
+     "dash": false,
+     "hl": false
+    }
+   ],
+   "caption": "Nested links: aⁱbʲcʲdⁱ. The stack returns the b symbols first and then the a symbols. This is a CFL."
+  },
+  {
+   "t": "graph",
+   "nodes": [
+    {
+     "id": "a",
+     "label": "a",
+     "x": 0,
+     "y": 0,
+     "shape": "box",
+     "double": false,
+     "start": false,
+     "hl": false
+    },
+    {
+     "id": "b",
+     "label": "b",
+     "x": 1,
+     "y": 0,
+     "shape": "box",
+     "double": false,
+     "start": false,
+     "hl": false
+    },
+    {
+     "id": "c",
+     "label": "c",
+     "x": 2,
+     "y": 0,
+     "shape": "box",
+     "double": false,
+     "start": false,
+     "hl": false
+    },
+    {
+     "id": "d",
+     "label": "d",
+     "x": 3,
+     "y": 0,
+     "shape": "box",
+     "double": false,
+     "start": false,
+     "hl": false
+    }
+   ],
+   "edges": [
+    {
+     "from": "a",
+     "to": "c",
+     "label": "i = k",
+     "dir": false,
+     "curve": -0.55,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "b",
+     "to": "d",
+     "label": "j = l",
+     "dir": false,
+     "curve": 0.55,
+     "dash": false,
+     "hl": false
+    }
+   ],
+   "caption": "Crossing links: aⁱbʲcⁱdʲ. When c arrives, the b symbols lie on top of the a symbols. Not a CFL. (One link is drawn below only to keep it readable.)"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**One linear equation** over the block lengths, such as j = i + k or 2i = j, is a CFL. One signed counter is enough: the stack stores how far ahead one side is.",
+    "**The same number needed twice**, such as i = j and j = k (three equal blocks), is not a CFL.",
+    "**i = j or j = k** is a CFL (a union: guess which one to check), but not a DCFL.",
+    "**Inequalities** work the same way. {aⁱbʲcᵏ : i < j and j < k} is not a CFL, because the middle block is needed twice.",
+    "**Simplify before you judge.** \"i + j = k + l and j = k\" looks like two equations on the same blocks, but it only says i = l and j = k. These links are nested, so it is a CFL. The test also needs different letters in the blocks. If letters repeat, or a part is free, study the language directly."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "CFL but not deterministic"
+  },
+  {
+   "t": "p",
+   "text": "A DPDA must know what to do without guessing. It fails when the middle of the string is not marked, or when two different ways of popping are possible."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "{wcwᴿ} is a DCFL because c marks the middle. {wwᴿ}, the palindromes of even length (a **palindrome** reads the same in both directions), is a CFL but not a DCFL.",
+    "{aⁿbⁿ} is a DCFL and {aⁿb²ⁿ} is a DCFL. Their union is a CFL but not a DCFL: after the a symbols, the machine does not know whether to pop one A per b or one A per two b.",
+    "{w : n_a = n_b} is a DCFL. The stack holds the surplus of whichever letter is ahead."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Copies: ww is hard, but its complement is easy"
+  },
+  {
+   "t": "p",
+   "text": "{ww : w over {a, b}} is not a CFL. To compare the second copy you need the **oldest** symbol first, but a stack gives the newest first. {wcw} is not a CFL either: a marker does not change the order. But the complement of {ww} **is** a CFL. A string is outside {ww} if its length is odd, or if some symbol of the first half differs from the symbol at the same place in the second half. A PDA can guess that one place. In the same way the complement of {aⁿbⁿcⁿ} is a CFL: guess one thing that is wrong."
+  },
+  {
+   "t": "h",
+   "text": "Using closure instead of pumping"
+  },
+  {
+   "t": "formula",
+   "text": "If R is regular and L ∩ R is not a CFL, then L is not a CFL. If L ∩ R is not regular, then L is not regular.",
+   "where": "R is any regular language. This holds because CFLs, and regular languages, are closed under intersection with a regular language."
+  },
+  {
+   "t": "example",
+   "title": "Example 4: clean up with a regular filter",
+   "problem": "L = {w over {a, b, c} : n_a = n_b = n_c}. Is L context-free?",
+   "steps": [
+    "The letters may be in any order, which makes pumping messy.",
+    "Intersect with the regular language a*b*c*. This keeps only the sorted strings.",
+    "L ∩ a*b*c* = {aⁿbⁿcⁿ}, which is not a CFL (Example 3)."
+   ],
+   "answer": "L is not a CFL. It is recursive: a program can simply count."
+  },
+  {
+   "t": "h",
+   "text": "Reference table"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Class",
+    "Examples"
+   ],
+   "rows": [
+    [
+     "Regular",
+     "counts mod k; bounded counts; {w x wᴿ : w, x ≠ ε}; number of ab = number of ba"
+    ],
+    [
+     "DCFL, not regular",
+     "aⁿbⁿ; aⁿb²ⁿ; n_a = n_b; wcwᴿ; aⁿbᵐcᵐdⁿ; aⁿbⁿcᵐ; aᵐbⁿc^(m+n)"
+    ],
+    [
+     "CFL, not DCFL",
+     "wwᴿ; i = j or j = k; {aⁿbⁿ} ∪ {aⁿb²ⁿ}"
+    ],
+    [
+     "Recursive, not CFL",
+     "ww; wcw; aⁿbⁿcⁿ; aⁿbᵐcⁿdᵐ; aᵐbᵐc^(m+n); a^(n²)"
+    ],
+    [
+     "RE, not recursive",
+     "the halting problem"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**\"Which of these is regular?\"** Look for bounded memory: remainders, fixed limits, or a free part that swallows the condition. If a true unlimited comparison stays, find infinitely many separated prefixes.",
+    "**\"Which is context-free?\"** For blocks, draw the links. For copies, ask whether the second part comes back reversed (stack works) or in the same order (stack fails). Remember that a free part w may be ε, if the question allows it, and can make the language trivial.",
+    "**\"L1 is…, L2 is…, both…\"** Classify each one alone. Then test every option, and remember that regular implies context-free.",
+    "**Check small cases.** Read the limits (n ≥ 0 or n ≥ 1, x non-empty or not). They can change the class.",
+    "**When the guess is not safe:** unions, \"or\", repeated letters. Split the language into parts, or intersect with a regular filter."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Traps"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "\"L satisfies the pumping lemma, so it is regular.\" False. The lemma is one-way.",
+    "\"A subset of a regular language is regular.\" False: aⁿbⁿ is a subset of a*b*. The class depends on the condition, not on the size.",
+    "\"The union of two non-regular languages is non-regular.\" False: aⁿbⁿ together with its complement gives Σ*.",
+    "\"Two matches, one stack, so aⁿbᵐcⁿdᵐ is a CFL.\" False: the links cross."
+   ]
+  },
+  {
+   "t": "summary",
+   "items": [
+    "Finite ⊂ Regular ⊂ DCFL ⊂ CFL ⊂ CSL ⊂ Recursive ⊂ RE, all strict. A language in one class is in all larger ones.",
+    "A language is regular if the machine needs only a bounded memory, such as remainders or limited counts.",
+    "Pumping lemma (regular): w = xyz, |xy| ≤ p, |y| ≥ 1, and xyⁱz stays in L for all i ≥ 0. It comes from a loop in the DFA.",
+    "Pumping lemma (CFL): w = uvxyz, |vxy| ≤ p, |vy| ≥ 1, and uvⁱxyⁱz stays in L. It comes from a repeated variable in a tall parse tree.",
+    "Both lemmas can only prove \"not regular\" or \"not context-free\". You choose w and i, the opponent chooses p and the cut.",
+    "Over one letter, regular = context-free = eventually periodic lengths.",
+    "For blocks: nested or side-by-side links are CFL, crossing links are not, and three equal blocks (i = j = k) are not. Simplify the equations first.",
+    "A CFL is not a DCFL when the machine must guess, as in wwᴿ or {aⁿbⁿ} ∪ {aⁿb²ⁿ}.",
+    "ww and aⁿbⁿcⁿ are not CFLs, but their complements are.",
+    "w x wᴿ with any non-empty w and x is regular; w x w is not.",
+    "To simplify a proof, intersect with a regular language such as a*b*c*."
+   ]
+  },
+  {
+   "t": "check",
+   "q": "Classify {aⁱbʲ : i ≠ j}.",
+   "a": "It is a DCFL and not regular. Compare the counts with a stack and accept if they differ. It is not regular, because its complement inside a*b* is {aⁿbⁿ}, and regular languages are closed under complement and intersection."
+  },
+  {
+   "t": "check",
+   "q": "Classify {aⁱbʲcᵏ : j = i + k}.",
+   "a": "DCFL, not regular. Push for each a. Each b pops while a symbols are left and is pushed after that. Each c pops one of those b symbols. Grammar: S → AC, A → aAb | ε, C → bCc | ε."
+  },
+  {
+   "t": "check",
+   "q": "Is {x y : x, y over {a, b}, |x| = |y|} regular?",
+   "a": "Yes. Any string of even length can be cut into two equal halves, and there is no other condition. It is ((a+b)(a+b))*."
+  },
+  {
+   "t": "check",
+   "q": "L has the property that every long string in it can be pumped. What do you know about L?",
+   "a": "Nothing certain. It may be regular or not. Only the failure of pumping gives a conclusion: then L is not regular."
+  },
+  {
+   "t": "check",
+   "q": "Is {aⁿ : n is a multiple of 4 or n = 7} regular?",
+   "a": "Yes. After length 7 the lengths follow the period 4, so the set is eventually periodic. Regex: (aaaa)* + aaaaaaa."
+  }
+ ]
+}

@@ -1,0 +1,886 @@
+{
+ "id": "toc-regex-fa",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "The problem: a machine with almost no memory"
+  },
+  {
+   "t": "p",
+   "text": "Think of a door lock with a keypad, a vending machine, or the part of a compiler that recognises names and numbers. Each one reads symbols one by one, remembers only a small fixed amount, and at the end says yes or no. A **finite automaton** is the exact model of such a machine. A **regular expression** is a short way to write down which inputs get a yes. This chapter teaches both, and how to change one into the other."
+  },
+  {
+   "t": "h",
+   "text": "Words you need first"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Alphabet** Σ (sigma): a finite set of symbols, for example Σ = {a, b}.",
+    "**String**: a finite sequence of symbols, for example `abba`. Its length is written |abba| = 4.",
+    "**ε** (epsilon): the empty string. Its length is 0. It is a string, just one with no symbols.",
+    "**Language**: any set of strings. It may be finite, infinite or empty.",
+    "**∅**: the empty language, a set with no strings. {ε} is not empty: it holds one string.",
+    "**Σ***: all strings over Σ, including ε. **Σ⁺** is the same without ε.",
+    "**Concatenation**: `xy` means x followed by y. **wᴿ** is w written backwards."
+   ]
+  },
+  {
+   "t": "formula",
+   "text": "strings of length exactly L = kᴸ;   strings of length at most L = (k^(L+1) − 1)/(k − 1)",
+   "where": "k = number of symbols in the alphabet. The second formula needs k > 1. It is the sum 1 + k + k² + … + kᴸ."
+  },
+  {
+   "t": "p",
+   "text": "Why kᴸ: each of the L places can be filled in k ways. With 2 symbols there are 2⁴ = 16 strings of length 4 and 2⁵ − 1 = 31 strings of length at most 4 (ε is counted)."
+  },
+  {
+   "t": "h",
+   "text": "DFA: one move for every symbol"
+  },
+  {
+   "t": "p",
+   "text": "A **deterministic finite automaton (DFA)** has five parts: a finite set of states Q, an alphabet Σ, a transition function δ (delta), a start state q₀, and a set F of final (accepting) states. δ(q, a) = r means: in state q, on reading a, go to r. **Deterministic** means there is exactly one move for every pair (state, symbol). The DFA reads the whole string and **accepts** it if the run ends in a final state."
+  },
+  {
+   "t": "p",
+   "text": "Below is a DFA for \"strings over {a, b} that end with ab\". The states remember the useful part of what was just read: S = nothing useful, A = the last symbol is a, B = the last two symbols are ab."
+  },
+  {
+   "t": "graph",
+   "nodes": [
+    {
+     "id": "S",
+     "label": "S",
+     "x": 0,
+     "y": 0,
+     "shape": "circle",
+     "double": false,
+     "start": true,
+     "hl": false
+    },
+    {
+     "id": "A",
+     "label": "A",
+     "x": 1.3,
+     "y": 0,
+     "shape": "circle",
+     "double": false,
+     "start": false,
+     "hl": false
+    },
+    {
+     "id": "B",
+     "label": "B",
+     "x": 2.6,
+     "y": 0,
+     "shape": "circle",
+     "double": true,
+     "start": false,
+     "hl": false
+    }
+   ],
+   "edges": [
+    {
+     "from": "S",
+     "to": "S",
+     "label": "b",
+     "dir": true,
+     "curve": 0,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "S",
+     "to": "A",
+     "label": "a",
+     "dir": true,
+     "curve": 0,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "A",
+     "to": "A",
+     "label": "a",
+     "dir": true,
+     "curve": 0,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "A",
+     "to": "B",
+     "label": "b",
+     "dir": true,
+     "curve": 0.3,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "B",
+     "to": "A",
+     "label": "a",
+     "dir": true,
+     "curve": 0.3,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "B",
+     "to": "S",
+     "label": "b",
+     "dir": true,
+     "curve": -0.55,
+     "dash": false,
+     "hl": false
+    }
+   ],
+   "caption": "DFA for strings ending with ab. The double circle is the accepting state. The arrow with no source marks the start."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Read so far",
+    "(start)",
+    "a",
+    "ab",
+    "aba",
+    "abaa",
+    "abaab"
+   ],
+   "rows": [
+    [
+     "State",
+     "S",
+     "A",
+     "B",
+     "A",
+     "A",
+     "B"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The run on `abaab` ends in B, so it is accepted. The run on `abb` goes S, A, B, S and is rejected. Passing through a final state in the middle does not matter. Only the last state counts."
+  },
+  {
+   "t": "note",
+   "title": "Two quick facts",
+   "text": "A DFA accepts ε if and only if its start state is final, because on ε the run ends where it began. If a diagram leaves out some arrows, the missing arrows go to a **dead state** (trap state): a non-final state that you can never leave."
+  },
+  {
+   "t": "h",
+   "text": "NFA: many moves are allowed"
+  },
+  {
+   "t": "p",
+   "text": "A **nondeterministic finite automaton (NFA)** may have zero, one or many moves for a pair (state, symbol). It accepts a string if **at least one** run ends in a final state. Runs that get stuck or end elsewhere do no harm. You can think of it as a machine that always guesses right."
+  },
+  {
+   "t": "p",
+   "text": "For strings ending with ab, an NFA is easier to draw: stay in P while guessing, and move to Q when you guess that the last two symbols start now."
+  },
+  {
+   "t": "graph",
+   "nodes": [
+    {
+     "id": "P",
+     "label": "P",
+     "x": 0,
+     "y": 0,
+     "shape": "circle",
+     "double": false,
+     "start": true,
+     "hl": false
+    },
+    {
+     "id": "Q",
+     "label": "Q",
+     "x": 1.3,
+     "y": 0,
+     "shape": "circle",
+     "double": false,
+     "start": false,
+     "hl": false
+    },
+    {
+     "id": "R",
+     "label": "R",
+     "x": 2.6,
+     "y": 0,
+     "shape": "circle",
+     "double": true,
+     "start": false,
+     "hl": false
+    }
+   ],
+   "edges": [
+    {
+     "from": "P",
+     "to": "P",
+     "label": "a, b",
+     "dir": true,
+     "curve": 0,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "P",
+     "to": "Q",
+     "label": "a",
+     "dir": true,
+     "curve": 0,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "Q",
+     "to": "R",
+     "label": "b",
+     "dir": true,
+     "curve": 0,
+     "dash": false,
+     "hl": false
+    }
+   ],
+   "caption": "NFA for the same language. In P, symbol a has two moves. In R there is no move at all."
+  },
+  {
+   "t": "p",
+   "text": "An **ε-NFA** may also move without reading anything, on an arrow marked ε. The **ε-closure** of a state is that state plus everything you can reach from it by ε arrows only. An ε-NFA accepts ε if the ε-closure of the start state contains a final state."
+  },
+  {
+   "t": "h",
+   "text": "Running an NFA by hand: use sets"
+  },
+  {
+   "t": "p",
+   "text": "Do not try to follow each run alone. Keep the **set** of all states the machine could be in. Begin with the ε-closure of the start state. For each symbol, replace the set by every state reachable on that symbol, then add the ε-closure. At the end, accept if the set contains a final state. On `aab` the NFA above goes {P} → {P, Q} → {P, Q} → {P, R}. R is final, so `aab` is accepted."
+  },
+  {
+   "t": "h",
+   "text": "Subset construction: NFA to DFA"
+  },
+  {
+   "t": "p",
+   "text": "The set idea gives a DFA. Make one DFA state for each set that can really occur. This proves that NFAs are not more powerful than DFAs."
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "Start state = ε-closure of the NFA start state.",
+    "For each new set and each symbol, compute the next set (move, then ε-closure).",
+    "Repeat until no new set appears. The empty set ∅ is a state too: it is the dead state.",
+    "A set is final if it contains at least one final state of the NFA."
+   ]
+  },
+  {
+   "t": "formula",
+   "text": "number of DFA states ≤ 2ⁿ",
+   "where": "n = number of NFA states. A set of n things has 2ⁿ subsets, and ∅ is one of them. It is an upper limit. Usually many subsets never occur."
+  },
+  {
+   "t": "graph",
+   "nodes": [
+    {
+     "id": "A",
+     "label": "A",
+     "x": 0,
+     "y": 0.5,
+     "shape": "circle",
+     "double": false,
+     "start": true,
+     "hl": false
+    },
+    {
+     "id": "B",
+     "label": "B",
+     "x": 1.4,
+     "y": 0,
+     "shape": "circle",
+     "double": true,
+     "start": false,
+     "hl": false
+    },
+    {
+     "id": "C",
+     "label": "C",
+     "x": 1.4,
+     "y": 1,
+     "shape": "circle",
+     "double": true,
+     "start": false,
+     "hl": false
+    },
+    {
+     "id": "D",
+     "label": "D",
+     "x": 2.8,
+     "y": 1,
+     "shape": "circle",
+     "double": false,
+     "start": false,
+     "hl": false
+    }
+   ],
+   "edges": [
+    {
+     "from": "A",
+     "to": "B",
+     "label": "ε",
+     "dir": true,
+     "curve": 0,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "A",
+     "to": "C",
+     "label": "ε",
+     "dir": true,
+     "curve": 0,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "B",
+     "to": "B",
+     "label": "a",
+     "dir": true,
+     "curve": 0,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "C",
+     "to": "D",
+     "label": "b",
+     "dir": true,
+     "curve": 0.3,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "D",
+     "to": "C",
+     "label": "a",
+     "dir": true,
+     "curve": 0.3,
+     "dash": false,
+     "hl": false
+    }
+   ],
+   "caption": "An ε-NFA. The top branch accepts a*. The bottom branch accepts (ba)*."
+  },
+  {
+   "t": "example",
+   "title": "Example 1: subset construction with ε-moves",
+   "problem": "Convert the ε-NFA above to a DFA.",
+   "steps": [
+    "ε-closure(A) = {A, B, C}. This is the start state. It contains B, so it is final (ε is accepted).",
+    "From {A, B, C} on a: only B moves, to B. New state {B}. On b: only C moves, to D. New state {D}.",
+    "From {B} on a: {B}. On b: nothing moves, so ∅.",
+    "From {D} on a: {C}. On b: ∅.",
+    "From {C} on a: ∅. On b: {D}.",
+    "From ∅ every symbol gives ∅.",
+    "Final sets: those with B or C, so {A, B, C}, {B} and {C}."
+   ],
+   "answer": "5 states: {A,B,C}, {B}, {D}, {C}, ∅. This is far below the limit 2⁴ = 16."
+  },
+  {
+   "t": "graph",
+   "nodes": [
+    {
+     "id": "s",
+     "label": "ABC",
+     "x": 0,
+     "y": 0.5,
+     "shape": "circle",
+     "double": true,
+     "start": true,
+     "hl": false
+    },
+    {
+     "id": "B",
+     "label": "B",
+     "x": 1.4,
+     "y": 0,
+     "shape": "circle",
+     "double": true,
+     "start": false,
+     "hl": false
+    },
+    {
+     "id": "D",
+     "label": "D",
+     "x": 1.4,
+     "y": 1,
+     "shape": "circle",
+     "double": false,
+     "start": false,
+     "hl": false
+    },
+    {
+     "id": "C",
+     "label": "C",
+     "x": 2.8,
+     "y": 1,
+     "shape": "circle",
+     "double": true,
+     "start": false,
+     "hl": false
+    },
+    {
+     "id": "x",
+     "label": "∅",
+     "x": 2.8,
+     "y": 0,
+     "shape": "circle",
+     "double": false,
+     "start": false,
+     "hl": false
+    }
+   ],
+   "edges": [
+    {
+     "from": "s",
+     "to": "B",
+     "label": "a",
+     "dir": true,
+     "curve": 0,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "s",
+     "to": "D",
+     "label": "b",
+     "dir": true,
+     "curve": 0,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "B",
+     "to": "B",
+     "label": "a",
+     "dir": true,
+     "curve": 0,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "B",
+     "to": "x",
+     "label": "b",
+     "dir": true,
+     "curve": 0,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "D",
+     "to": "C",
+     "label": "a",
+     "dir": true,
+     "curve": 0.3,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "C",
+     "to": "D",
+     "label": "b",
+     "dir": true,
+     "curve": 0.3,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "D",
+     "to": "x",
+     "label": "b",
+     "dir": true,
+     "curve": 0,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "C",
+     "to": "x",
+     "label": "a",
+     "dir": true,
+     "curve": 0,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "x",
+     "to": "x",
+     "label": "a, b",
+     "dir": true,
+     "curve": 0,
+     "dash": false,
+     "hl": false
+    }
+   ],
+   "caption": "The DFA built in Example 1. ∅ is the dead state."
+  },
+  {
+   "t": "note",
+   "title": "Common mistake",
+   "text": "\"An equivalent DFA always needs more states than the NFA\" is false. For \"ends with ab\" the NFA and the DFA both have 3 states. A DFA is also a special NFA, so the smallest NFA never has more states than the smallest DFA."
+  },
+  {
+   "t": "h",
+   "text": "Regular expressions"
+  },
+  {
+   "t": "p",
+   "text": "A **regular expression (regex)** builds a language from single symbols with three operations: **union** R + S (either one), **concatenation** RS (one after the other), and **star** R* (zero or more pieces, each taken from R). In exams + between two expressions is union. A raised plus, R⁺ = RR*, means one or more. Star is done first, then concatenation, then union. So `ab*+c` means (a(b*)) + c."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Expression",
+    "Language"
+   ],
+   "rows": [
+    [
+     "∅",
+     "no string at all"
+    ],
+    [
+     "ε",
+     "only the empty string"
+    ],
+    [
+     "∅* and ε*",
+     "{ε}: zero pieces is always allowed"
+    ],
+    [
+     "∅R",
+     "∅: you cannot pick the first piece"
+    ],
+    [
+     "εR",
+     "R"
+    ],
+    [
+     "(a+b)*",
+     "all strings over {a, b}"
+    ],
+    [
+     "a*+b*",
+     "only a symbols, or only b symbols. ab is not in it"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Useful patterns: `(a+b)*ab(a+b)*` contains ab. `ab(a+b)*` starts with ab. `((a+b)(a+b))*` has even length. `(b+ab)*(a+ε)` has no two a symbols side by side, because every a is followed by a b, except perhaps the last one."
+  },
+  {
+   "t": "p",
+   "text": "These identities are always true. P, Q and R stand for any regular expressions."
+  },
+  {
+   "t": "formula",
+   "text": "(P+Q)* = (P*Q*)* = (P*+Q*)* = (P*Q)*P* = P*(QP*)*",
+   "where": "Read the last one as: some P pieces, then every Q followed by its P pieces."
+  },
+  {
+   "t": "formula",
+   "text": "(PQ)*P = P(QP)*;   R*R* = R*;   (R*)* = R*;   ε + RR* = R*",
+   "where": "The first is the shift rule. Both sides are P Q P Q … P, only the brackets move."
+  },
+  {
+   "t": "h",
+   "text": "From regex to automaton"
+  },
+  {
+   "t": "p",
+   "text": "Any regex can be turned into an ε-NFA piece by piece (Thompson's construction). A single symbol is one arrow. For RS, join the end of R to the start of S with ε. For R + S, a new start goes by ε to both, and both ends go by ε to a new end. For R*, first add a **new start and a new end** around R: new start → start of R, and end of R → new end. Then add an ε from the end of R back to its start (repeat), and an ε from the new start to the new end (zero pieces). The new states are needed: if you put the skip arrow on the old start of a*b, the machine for (a*b)* can loop on a, come back to the old start and skip to the end, so it wrongly accepts a. So every regex describes a language that a finite automaton accepts. Next comes the other direction."
+  },
+  {
+   "t": "h",
+   "text": "From automaton to regex: loops at one state"
+  },
+  {
+   "t": "p",
+   "text": "Exam questions often show a machine and ask for the regex. The safest hand method is this."
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "Take the start state X.",
+    "**Loop** = all paths that leave X and come back to X for the first time, joined with +.",
+    "**Exit** = all paths from X to a final state that never return to X, joined with +. If X itself is final, add ε.",
+    "The regex is (Loop)*(Exit)."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "It is correct because every accepted run can be cut at its visits to X: some full loops, and then a last part that never comes back."
+  },
+  {
+   "t": "graph",
+   "nodes": [
+    {
+     "id": "X",
+     "label": "X",
+     "x": 0,
+     "y": 0,
+     "shape": "circle",
+     "double": false,
+     "start": true,
+     "hl": false
+    },
+    {
+     "id": "Y",
+     "label": "Y",
+     "x": 1.3,
+     "y": 0,
+     "shape": "circle",
+     "double": false,
+     "start": false,
+     "hl": false
+    },
+    {
+     "id": "Z",
+     "label": "Z",
+     "x": 2.6,
+     "y": 0,
+     "shape": "circle",
+     "double": true,
+     "start": false,
+     "hl": false
+    }
+   ],
+   "edges": [
+    {
+     "from": "X",
+     "to": "Y",
+     "label": "a",
+     "dir": true,
+     "curve": 0.3,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "Y",
+     "to": "X",
+     "label": "b",
+     "dir": true,
+     "curve": 0.3,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "Y",
+     "to": "Z",
+     "label": "a",
+     "dir": true,
+     "curve": 0.3,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "Z",
+     "to": "Y",
+     "label": "b",
+     "dir": true,
+     "curve": 0.3,
+     "dash": false,
+     "hl": false
+    }
+   ],
+   "caption": "Machine for Example 2. Missing arrows go to a dead state."
+  },
+  {
+   "t": "example",
+   "title": "Example 2: a loop hidden inside a path",
+   "problem": "Find a regex for the machine above.",
+   "steps": [
+    "Loop at X: go to Y with a, then return with b. But before returning, the run may go Y → Z → Y any number of times. That inner loop is (ab)*.",
+    "So Loop = a(ab)*b.",
+    "Exit from X: go to Y with a, do the inner loop (ab)*, then go to Z with a. So Exit = a(ab)*a.",
+    "Regex = (a(ab)*b)*a(ab)*a.",
+    "Test with short strings: aa ✓ (X, Y, Z). abaa ✓ (X, Y, X, Y, Z). aaba ✓ (X, Y, Z, Y, Z). ε and a are rejected by both."
+   ],
+   "answer": "(a(ab)*b)*a(ab)*a. Taking Y as the centre gives the equal regex a(ba+ab)*a."
+  },
+  {
+   "t": "p",
+   "text": "This example shows two things. The usual mistake is to forget the inner loop. And two very different regexes can describe the same language, so never reject an option just because it looks different from yours."
+  },
+  {
+   "t": "h",
+   "text": "From automaton to regex: Arden's rule"
+  },
+  {
+   "t": "formula",
+   "text": "R = Q + RP  has the solution  R = QP*",
+   "where": "P, Q, R are regular expressions. The solution is unique when P does not contain ε."
+  },
+  {
+   "t": "p",
+   "text": "Why: put R into itself again and again. R = Q + QP + QPP + …, which is QP*. To use it, write one equation per state: each state equals the sum of (state before)(symbol on the arrow), and the start state also gets + ε."
+  },
+  {
+   "t": "example",
+   "title": "Example 3: Arden's rule",
+   "problem": "X is the start and loops on b. X goes to Y on a. Y loops on b. Y goes to Z on a. Z is final and loops on b. Find the regex.",
+   "steps": [
+    "X = ε + Xb. With Q = ε and P = b: X = b*.",
+    "Y = Xa + Yb. With Q = b*a and P = b: Y = b*ab*.",
+    "Z = Ya + Zb. With Q = b*ab*a and P = b: Z = b*ab*ab*.",
+    "Z is the only final state, so the answer is Z."
+   ],
+   "answer": "b*ab*ab*, the strings with exactly two a symbols."
+  },
+  {
+   "t": "h",
+   "text": "Complement, reverse and regular grammars"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Complement** (all strings not in L): take a **complete DFA** and swap final and non-final states. If the diagram leaves out arrows, draw the dead state first, because it becomes final. The swap works because each string has exactly one run. For an NFA it fails: a string can have one accepting run and one rejecting run, so it stays accepted after the swap.",
+    "**Reverse** of L: reverse all arrows and swap the roles of start and final states. The result is an NFA, because several arrows with the same symbol may now leave one state, and there may be several start states.",
+    "**Regular grammar**: every rule has the form A → aB or A → a (right-linear), or every rule has the form A → Ba or A → a (left-linear). A → ε is also allowed. A right-linear rule A → aB is just the arrow from A to B on a. Many books also allow several terminals, as in A → abB. The power is the same: it is just two arrows in a row."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Do not mix the two kinds. The rules S → aA, A → Sb, S → ε are each linear, but together they give aⁿbⁿ, which no finite automaton accepts."
+  },
+  {
+   "t": "p",
+   "text": "So DFA, NFA, ε-NFA, regex, right-linear grammar and left-linear grammar all describe the same class: the **regular languages**. Every finite language is regular: join its strings with +."
+  },
+  {
+   "t": "h",
+   "text": "Two automata at once"
+  },
+  {
+   "t": "p",
+   "text": "To run two DFAs together, use pairs (state of first, state of second). This **product** machine has at most m·n states. Final pairs decide the operation: both final for intersection, at least one final for union, first final and second not final for the difference L1 − L2. L1 ⊆ L2 exactly when L1 − L2 is empty, and L1 = L2 when both differences are empty."
+  },
+  {
+   "t": "example",
+   "title": "Example 4: intersection of two machines",
+   "problem": "D1 accepts strings of even length (states E, O). D2 accepts strings that end with a (states N, Y). What does the product accept?",
+   "steps": [
+    "Start pair (E, N). Every symbol swaps E and O. Symbol a leads to Y and symbol b leads to N.",
+    "(E, N): a → (O, Y), b → (O, N). (O, Y): a → (E, Y), b → (E, N).",
+    "(O, N): a → (E, Y), b → (E, N). (E, Y): a → (O, Y), b → (O, N).",
+    "For intersection the final pair is (E, Y): even length and last symbol a.",
+    "An even length with a last symbol means: some pairs, then one free symbol, then a."
+   ],
+   "answer": "All 4 pairs are reachable. The language is ((a+b)(a+b))*(a+b)a. The product is not always minimal: here (O, Y) and (O, N) have the same moves and are both non-final, so they can be merged, leaving 3 states."
+  },
+  {
+   "t": "h",
+   "text": "Emptiness, infinity and counting strings"
+  },
+  {
+   "t": "formula",
+   "text": "An n-state DFA with a non-empty language accepts some string of length < n. The language is infinite ⇔ it accepts some w with n ≤ |w| < 2n.",
+   "where": "n = number of states."
+  },
+  {
+   "t": "p",
+   "text": "Why: a run on n or more symbols visits n + 1 or more states, so some state repeats and there is a loop. Cut the loop out and you get a shorter accepted string. Repeat the loop and you get longer ones, without end."
+  },
+  {
+   "t": "p",
+   "text": "Some questions ask **how many** strings of a given length are accepted. Do not list them. Count the runs that reach each state, one symbol at a time."
+  },
+  {
+   "t": "example",
+   "title": "Example 5: count accepted strings",
+   "problem": "How many strings of length 6 over {a, b} never have two a symbols side by side?",
+   "steps": [
+    "State U = last symbol is not a (start). State V = last symbol is a. Both are final. aa goes to the dead state.",
+    "New U = old U + old V (read b from either). New V = old U (read a only from U).",
+    "Length 0: U = 1, V = 0.",
+    "Lengths 1 to 6 give (U, V) = (1, 1), (2, 1), (3, 2), (5, 3), (8, 5), (13, 8).",
+    "Total at length 6: 13 + 8."
+   ],
+   "answer": "21 strings."
+  },
+  {
+   "t": "p",
+   "text": "For a small length and two or more simple regexes, count each set and use |A ∪ B| = |A| + |B| − |A ∩ B|. Forgetting the overlap is the usual mistake. Short strings such as ε, a and b are often in both sets."
+  },
+  {
+   "t": "note",
+   "title": "Machines with output",
+   "text": "A **Moore machine** prints a symbol for each state. A **Mealy machine** prints a symbol for each move. On an input of length n, a Mealy machine prints n symbols and a Moore machine prints n + 1, because the start state also prints. They have equal power, apart from that first symbol."
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**\"Which regex matches this machine?\"** List the shortest accepted strings (ε, length 1, 2, 3) and cross out options that reject one. Then list short rejected strings and cross out options that accept one. One wrong string is a full proof against an option. If two options survive, or if several may be correct, derive the regex with Loop and Exit.",
+    "**\"Which language does this DFA accept?\"** Name each state by what it remembers. Then test each option with a short string that should fail.",
+    "**\"Is this string accepted by the NFA?\"** Use the set method and never skip the ε-closure.",
+    "**\"How many strings of length at most L are in, or not in, these regexes?\"** Total = 2^(L+1) − 1 for two symbols. Count each set by length, subtract the overlap, and count ε only once.",
+    "**\"How many strings of length L does the machine accept?\"** Use a table of counts per state, as in Example 5.",
+    "**\"Compare two automata\"** (equal, subset, intersection): build the reachable pairs and look at which pairs are final. Testing strings can only disprove equality, never prove it."
+   ]
+  },
+  {
+   "t": "summary",
+   "items": [
+    "A DFA has exactly one move for each (state, symbol) pair and accepts if its single run ends in a final state.",
+    "An NFA may have zero or many moves, and it accepts if at least one run ends in a final state. An ε-NFA can also move without reading.",
+    "Subset construction turns an n-state NFA into a DFA with at most 2ⁿ states. The empty set is the dead state.",
+    "DFA, NFA, ε-NFA, regex and one-sided linear grammars all describe exactly the regular languages.",
+    "In a regex, star comes first, then concatenation, then union. ∅* = ε* = {ε}, and ∅R = ∅.",
+    "(a+b)* is all strings, but a*+b* never mixes the two symbols.",
+    "To get a regex, use (Loop)*(Exit) at the start state, and never forget inner loops. Arden: R = Q + RP gives R = QP*.",
+    "For the complement, swap final states of a complete DFA. This does not work on an NFA.",
+    "The product machine of pairs gives intersection, union and difference, and it lets you compare two machines.",
+    "An n-state DFA with a non-empty language accepts a string shorter than n. It is infinite exactly when it accepts a string of length from n to 2n − 1.",
+    "To count accepted strings of length L, count the runs reaching each state, step by step."
+   ]
+  },
+  {
+   "t": "check",
+   "q": "How many strings over {a, b} of length at most 4 are in a*b* or in b*a*?",
+   "a": "a*b* has L + 1 strings of each length L: 1 + 2 + 3 + 4 + 5 = 15. b*a* also has 15. Strings in both use one symbol only: ε plus 2 for each length 1 to 4, which is 9. Answer: 15 + 15 − 9 = 21."
+  },
+  {
+   "t": "check",
+   "q": "Does (a+b)*a(a+b)* describe the same language as b*a(a+b)*?",
+   "a": "Yes. Both describe the strings with at least one a. The second one says that the marked a is the first a, so only b symbols come before it."
+  },
+  {
+   "t": "check",
+   "q": "An NFA has final state R and no final start state. You swap its final and non-final states. Do you always get the complement?",
+   "a": "No. In the NFA for \"ends with ab\", after the swap P is final. The string ab still has the run P, P, P, so ab is accepted by both machines. Convert to a complete DFA first."
+  },
+  {
+   "t": "check",
+   "q": "A DFA with 5 states accepts at least one string of length 7. Is its language infinite?",
+   "a": "Yes. 7 lies between n = 5 and 2n − 1 = 9. The run on 7 symbols must repeat a state, and that loop can be repeated any number of times."
+  },
+  {
+   "t": "check",
+   "q": "Write a regex for strings over {a, b} in which every a is followed directly by a b.",
+   "a": "(b + ab)*. Each piece is a single b, or an a together with its b."
+  }
+ ]
+}

@@ -1,0 +1,871 @@
+{
+ "id": "coa-pipeline",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "The idea: do not wait for the whole job to finish"
+  },
+  {
+   "t": "p",
+   "text": "Think of washing clothes. Washing, drying and folding take one hour each. For 4 loads, doing one load completely before the next takes 12 hours. But when the first load moves to the dryer, the washing machine is free. If you start the second load then, 4 loads take only 6 hours."
+  },
+  {
+   "t": "p",
+   "text": "Each load still takes 3 hours. Only the **overlap** saves time. This is **pipelining**: split the work of an instruction into **stages**, and let different instructions use different stages at the same time."
+  },
+  {
+   "t": "h",
+   "text": "The five stages"
+  },
+  {
+   "t": "p",
+   "text": "The standard example is a simple RISC processor (RISC = simple instructions of one size, where only load and store use memory)."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Stage",
+    "Name",
+    "What it does"
+   ],
+   "rows": [
+    [
+     "IF",
+     "Instruction fetch",
+     "Read the instruction from memory; PC moves to the next one"
+    ],
+    [
+     "ID",
+     "Instruction decode",
+     "Find out what it is; read its registers"
+    ],
+    [
+     "EX",
+     "Execute",
+     "ALU (the arithmetic unit) computes a result or a memory address"
+    ],
+    [
+     "MEM",
+     "Memory access",
+     "Load reads data memory, store writes it; others pass through"
+    ],
+    [
+     "WB",
+     "Write back",
+     "Write the result into the register"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Between two stages sits a **latch** (also called pipeline register or buffer). At each clock tick it catches the output of one stage and holds it still for the next stage. Without it, the values of two instructions would mix."
+  },
+  {
+   "t": "graph",
+   "gapX": 84,
+   "nodes": [
+    {
+     "id": "IF",
+     "label": "IF",
+     "x": 0,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "L0",
+     "label": "L",
+     "x": 0.95,
+     "y": 0,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "ID",
+     "label": "ID",
+     "x": 1.9,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "L1",
+     "label": "L",
+     "x": 2.8499999999999996,
+     "y": 0,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "EX",
+     "label": "EX",
+     "x": 3.8,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "L2",
+     "label": "L",
+     "x": 4.75,
+     "y": 0,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "MEM",
+     "label": "MEM",
+     "x": 5.699999999999999,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "L3",
+     "label": "L",
+     "x": 6.6499999999999995,
+     "y": 0,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "WB",
+     "label": "WB",
+     "x": 7.6,
+     "y": 0,
+     "shape": "box"
+    }
+   ],
+   "edges": [
+    {
+     "from": "IF",
+     "to": "L0"
+    },
+    {
+     "from": "L0",
+     "to": "ID"
+    },
+    {
+     "from": "ID",
+     "to": "L1"
+    },
+    {
+     "from": "L1",
+     "to": "EX"
+    },
+    {
+     "from": "EX",
+     "to": "L2"
+    },
+    {
+     "from": "L2",
+     "to": "MEM"
+    },
+    {
+     "from": "MEM",
+     "to": "L3"
+    },
+    {
+     "from": "L3",
+     "to": "WB"
+    }
+   ],
+   "caption": "Five stages with a latch (L) between neighbours. All latches use the same clock, so all stages move forward together."
+  },
+  {
+   "t": "gantt",
+   "unit": "clock cycles",
+   "bars": [
+    {
+     "row": "I1",
+     "label": "IF",
+     "from": 0,
+     "to": 1
+    },
+    {
+     "row": "I1",
+     "label": "ID",
+     "from": 1,
+     "to": 2
+    },
+    {
+     "row": "I1",
+     "label": "EX",
+     "from": 2,
+     "to": 3
+    },
+    {
+     "row": "I1",
+     "label": "MEM",
+     "from": 3,
+     "to": 4
+    },
+    {
+     "row": "I1",
+     "label": "WB",
+     "from": 4,
+     "to": 5
+    },
+    {
+     "row": "I2",
+     "label": "IF",
+     "from": 5,
+     "to": 6
+    },
+    {
+     "row": "I2",
+     "label": "ID",
+     "from": 6,
+     "to": 7
+    },
+    {
+     "row": "I2",
+     "label": "EX",
+     "from": 7,
+     "to": 8
+    },
+    {
+     "row": "I2",
+     "label": "MEM",
+     "from": 8,
+     "to": 9
+    },
+    {
+     "row": "I2",
+     "label": "WB",
+     "from": 9,
+     "to": 10
+    }
+   ],
+   "caption": "Without pipelining: I2 starts only after I1 has finished. Two instructions take 10 cycles."
+  },
+  {
+   "t": "gantt",
+   "unit": "clock cycles",
+   "bars": [
+    {
+     "row": "I1",
+     "label": "IF",
+     "from": 0,
+     "to": 1,
+     "hl": true
+    },
+    {
+     "row": "I1",
+     "label": "ID",
+     "from": 1,
+     "to": 2
+    },
+    {
+     "row": "I1",
+     "label": "EX",
+     "from": 2,
+     "to": 3
+    },
+    {
+     "row": "I1",
+     "label": "MEM",
+     "from": 3,
+     "to": 4
+    },
+    {
+     "row": "I1",
+     "label": "WB",
+     "from": 4,
+     "to": 5
+    },
+    {
+     "row": "I2",
+     "label": "IF",
+     "from": 1,
+     "to": 2,
+     "hl": true
+    },
+    {
+     "row": "I2",
+     "label": "ID",
+     "from": 2,
+     "to": 3
+    },
+    {
+     "row": "I2",
+     "label": "EX",
+     "from": 3,
+     "to": 4
+    },
+    {
+     "row": "I2",
+     "label": "MEM",
+     "from": 4,
+     "to": 5
+    },
+    {
+     "row": "I2",
+     "label": "WB",
+     "from": 5,
+     "to": 6
+    },
+    {
+     "row": "I3",
+     "label": "IF",
+     "from": 2,
+     "to": 3,
+     "hl": true
+    },
+    {
+     "row": "I3",
+     "label": "ID",
+     "from": 3,
+     "to": 4
+    },
+    {
+     "row": "I3",
+     "label": "EX",
+     "from": 4,
+     "to": 5
+    },
+    {
+     "row": "I3",
+     "label": "MEM",
+     "from": 5,
+     "to": 6
+    },
+    {
+     "row": "I3",
+     "label": "WB",
+     "from": 6,
+     "to": 7
+    },
+    {
+     "row": "I4",
+     "label": "IF",
+     "from": 3,
+     "to": 4,
+     "hl": true
+    },
+    {
+     "row": "I4",
+     "label": "ID",
+     "from": 4,
+     "to": 5
+    },
+    {
+     "row": "I4",
+     "label": "EX",
+     "from": 5,
+     "to": 6
+    },
+    {
+     "row": "I4",
+     "label": "MEM",
+     "from": 6,
+     "to": 7
+    },
+    {
+     "row": "I4",
+     "label": "WB",
+     "from": 7,
+     "to": 8
+    }
+   ],
+   "caption": "With pipelining: a new instruction starts in every cycle (cycle 1 is drawn from 0 to 1). Four instructions take 8 cycles. In cycle 4 (from 3 to 4) four instructions are at work, each in a different stage."
+  },
+  {
+   "t": "note",
+   "title": "Throughput, not latency",
+   "text": "**Throughput** = instructions finished per second. **Latency** = time for one instruction. Pipelining improves throughput. The latency of one instruction does not get shorter; it often gets a little longer, because of the latches and because every stage must wait for the slowest one."
+  },
+  {
+   "t": "h",
+   "text": "How long is one clock cycle?"
+  },
+  {
+   "t": "p",
+   "text": "All stages move together, so the clock must be long enough for the **slowest** stage, plus the time the latch needs to store the value."
+  },
+  {
+   "t": "formula",
+   "text": "T_p = max(stage delay) + latch delay",
+   "where": "All stages share one clock. If the question gives different latch delays, take the largest value of (stage + its latch)."
+  },
+  {
+   "t": "gantt",
+   "unit": "ns",
+   "bars": [
+    {
+     "row": "IF",
+     "label": "work",
+     "from": 0,
+     "to": 8
+    },
+    {
+     "row": "IF",
+     "label": "wait",
+     "from": 8,
+     "to": 14
+    },
+    {
+     "row": "IF",
+     "label": "L",
+     "from": 14,
+     "to": 15,
+     "hl": true
+    },
+    {
+     "row": "ID",
+     "label": "work",
+     "from": 0,
+     "to": 12
+    },
+    {
+     "row": "ID",
+     "label": "wait",
+     "from": 12,
+     "to": 14
+    },
+    {
+     "row": "ID",
+     "label": "L",
+     "from": 14,
+     "to": 15,
+     "hl": true
+    },
+    {
+     "row": "EX",
+     "label": "work",
+     "from": 0,
+     "to": 10
+    },
+    {
+     "row": "EX",
+     "label": "wait",
+     "from": 10,
+     "to": 14
+    },
+    {
+     "row": "EX",
+     "label": "L",
+     "from": 14,
+     "to": 15,
+     "hl": true
+    },
+    {
+     "row": "MEM",
+     "label": "work",
+     "from": 0,
+     "to": 14
+    },
+    {
+     "row": "MEM",
+     "label": "L",
+     "from": 14,
+     "to": 15,
+     "hl": true
+    },
+    {
+     "row": "WB",
+     "label": "work",
+     "from": 0,
+     "to": 6
+    },
+    {
+     "row": "WB",
+     "label": "wait",
+     "from": 6,
+     "to": 14
+    },
+    {
+     "row": "WB",
+     "label": "L",
+     "from": 14,
+     "to": 15,
+     "hl": true
+    }
+   ],
+   "caption": "Stage delays 8, 12, 10, 14, 6 ns and latch delay 1 ns. MEM is the slowest, so the cycle is 14 + 1 = 15 ns. The other stages wait for part of each cycle."
+  },
+  {
+   "t": "h",
+   "text": "Time for n instructions"
+  },
+  {
+   "t": "p",
+   "text": "With k stages, the first instruction needs k cycles to come out. After that the pipe is full, and one instruction comes out in every cycle. So the other n − 1 instructions need n − 1 more cycles."
+  },
+  {
+   "t": "formula",
+   "text": "Time = (k + n − 1) × T_p",
+   "where": "k stages, n instructions, no stalls, one instruction started per cycle."
+  },
+  {
+   "t": "formula",
+   "text": "Time with stalls = (k + n − 1 + total stall cycles) × T_p",
+   "where": "A stall cycle is a cycle in which an instruction must wait in its place. The instructions behind it wait too; the ones ahead of it go on. Count the stalls of the whole run."
+  },
+  {
+   "t": "h",
+   "text": "Speedup"
+  },
+  {
+   "t": "p",
+   "text": "Speedup compares old time with new time. The old machine (no pipeline) does one instruction completely, then the next. It needs no latches, so its time per instruction is the **sum of the stage delays**, unless the question gives its CPI and clock."
+  },
+  {
+   "t": "formula",
+   "text": "S = n·k / (k + n − 1)",
+   "where": "Special case: non-pipelined time per instruction = k × T_p, and no stalls."
+  },
+  {
+   "t": "p",
+   "text": "Look at what happens for k = 5 when n grows:"
+  },
+  {
+   "t": "table",
+   "head": [
+    "n",
+    "Speedup",
+    "Efficiency = S / k"
+   ],
+   "rows": [
+    [
+     "1",
+     "1.00",
+     "20.0%"
+    ],
+    [
+     "5",
+     "2.78",
+     "55.6%"
+    ],
+    [
+     "10",
+     "3.57",
+     "71.4%"
+    ],
+    [
+     "100",
+     "4.81",
+     "96.2%"
+    ],
+    [
+     "1000",
+     "4.98",
+     "99.6%"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "With one instruction there is no gain. With many, the k − 1 start cycles stop to matter and S comes close to k. So the **maximum speedup is k**, and only if all stages take equal time, there is no latch delay, there are no stalls, and n is large."
+  },
+  {
+   "t": "formula",
+   "text": "Efficiency = S / k = n / (k + n − 1)      Throughput = n / total time",
+   "where": "Efficiency formula: equal stages, no latch delay, no stalls. For large n the throughput becomes 1 / (CPI × T_p)."
+  },
+  {
+   "t": "example",
+   "title": "Clock, time and speedup",
+   "problem": "A 5-stage pipeline has stage delays 8, 12, 10, 14, 6 ns and a latch delay of 1 ns. There are no stalls. Find (a) the clock period, (b) the time for 100 instructions, (c) the speedup over a non-pipelined machine for 100 instructions, (d) the same for very large n.",
+   "steps": [
+    "(a) T_p = 14 + 1 = 15 ns.",
+    "(b) Cycles = 5 + 100 − 1 = 104. Time = 104 × 15 = 1560 ns.",
+    "(c) Non-pipelined: 8 + 12 + 10 + 14 + 6 = 50 ns per instruction, no latch. For 100: 5000 ns. S = 5000 / 1560 = 3.21.",
+    "(d) One instruction per 15 ns: S = 50 / 15 = 3.33.",
+    "The limit 5 is not reached because the stages are not equal and the latch costs time."
+   ],
+   "answer": "15 ns, 1560 ns, 3.21, 3.33"
+  },
+  {
+   "t": "h",
+   "text": "Splitting the slowest stage"
+  },
+  {
+   "t": "p",
+   "text": "Only the slowest stage limits the clock, so only splitting that one helps. Split the 14 ns stage above into two stages of 7 ns. The next slowest is 12 ns, so T_p = 12 + 1 = 13 ns, and k is now 6. For 100 instructions: (6 + 99) × 13 = 1365 ns. The gain is 1560 / 1365 = 1.14."
+  },
+  {
+   "t": "p",
+   "text": "Splitting the 6 ns stage instead would not change the clock at all, and would add one cycle at the start. Compute the clock again after every change."
+  },
+  {
+   "t": "h",
+   "text": "Stalls and CPI"
+  },
+  {
+   "t": "p",
+   "text": "**CPI** = cycles per instruction. In an ideal pipeline one instruction finishes per cycle, so CPI = 1. In real programs some instructions must wait. The next chapter explains why. Here we only count."
+  },
+  {
+   "t": "formula",
+   "text": "CPI = 1 + Σ (fraction of instructions × stall cycles of each)",
+   "where": "Ideal CPI is 1, n is large, and the stalls of different causes simply add up."
+  },
+  {
+   "t": "formula",
+   "text": "S = (CPI_np × T_np) / (CPI_p × T_p)",
+   "where": "np = non-pipelined, p = pipelined. Same program, large n. Do not cancel the clock periods unless they are equal."
+  },
+  {
+   "t": "example",
+   "title": "More stages: is it always better?",
+   "problem": "The logic of an instruction takes 10 ns in total and can be cut into equal stages. Each latch costs 0.5 ns. 20% of instructions are branches. In a 5-stage design each branch stalls 2 cycles; in a 10-stage design each branch stalls 6 cycles. Compare the average time per instruction for large n.",
+   "steps": [
+    "5 stages: T_p = 10/5 + 0.5 = 2.5 ns. CPI = 1 + 0.2 × 2 = 1.4. Time = 1.4 × 2.5 = 3.5 ns.",
+    "10 stages: T_p = 10/10 + 0.5 = 1.5 ns. CPI = 1 + 0.2 × 6 = 2.2. Time = 2.2 × 1.5 = 3.3 ns.",
+    "Gain = 3.5 / 3.3 = 1.06.",
+    "The clock is 1.67 times faster, but the program is only 6% faster. Latches and longer stalls eat the gain."
+   ],
+   "answer": "3.5 ns and 3.3 ns: a speedup of only 1.06"
+  },
+  {
+   "t": "h",
+   "text": "When a stage needs more than one cycle"
+  },
+  {
+   "t": "p",
+   "text": "Multiplication may need several cycles in EX. While it sits there, the next instruction cannot enter EX and must wait, and so must all the ones behind it. This is a **structural** stall: the hardware is busy."
+  },
+  {
+   "t": "formula",
+   "text": "Extra cycles for one instruction = ⌈operation time / clock period⌉ − 1",
+   "where": "One EX unit that is not itself pipelined, in-order pipeline, no data dependences. Add over all instructions."
+  },
+  {
+   "t": "example",
+   "title": "Slow multiplication",
+   "problem": "Five independent instructions run on a 5-stage pipeline: ADD, MUL, ADD, MUL, SUB. MUL needs 3 cycles in EX, everything else 1 cycle. How many cycles are needed?",
+   "steps": [
+    "Without extra cycles: 5 + 5 − 1 = 9.",
+    "Each MUL adds 3 − 1 = 2 cycles. Two MULs add 4.",
+    "Total = 9 + 4 = 13 cycles.",
+    "The picture below shows the same: the last WB is in cycle 13."
+   ],
+   "answer": "13 cycles"
+  },
+  {
+   "t": "gantt",
+   "unit": "clock cycles",
+   "bars": [
+    {
+     "row": "ADD",
+     "label": "IF",
+     "from": 0,
+     "to": 1
+    },
+    {
+     "row": "ADD",
+     "label": "ID",
+     "from": 1,
+     "to": 2
+    },
+    {
+     "row": "ADD",
+     "label": "EX",
+     "from": 2,
+     "to": 3
+    },
+    {
+     "row": "ADD",
+     "label": "MEM",
+     "from": 3,
+     "to": 4
+    },
+    {
+     "row": "ADD",
+     "label": "WB",
+     "from": 4,
+     "to": 5
+    },
+    {
+     "row": "MUL",
+     "label": "IF",
+     "from": 1,
+     "to": 2
+    },
+    {
+     "row": "MUL",
+     "label": "ID",
+     "from": 2,
+     "to": 3
+    },
+    {
+     "row": "MUL",
+     "label": "EX",
+     "from": 3,
+     "to": 6,
+     "hl": true
+    },
+    {
+     "row": "MUL",
+     "label": "MEM",
+     "from": 6,
+     "to": 7
+    },
+    {
+     "row": "MUL",
+     "label": "WB",
+     "from": 7,
+     "to": 8
+    },
+    {
+     "row": "ADD 2",
+     "label": "IF",
+     "from": 2,
+     "to": 3
+    },
+    {
+     "row": "ADD 2",
+     "label": "stall",
+     "from": 3,
+     "to": 5
+    },
+    {
+     "row": "ADD 2",
+     "label": "ID",
+     "from": 5,
+     "to": 6
+    },
+    {
+     "row": "ADD 2",
+     "label": "EX",
+     "from": 6,
+     "to": 7
+    },
+    {
+     "row": "ADD 2",
+     "label": "MEM",
+     "from": 7,
+     "to": 8
+    },
+    {
+     "row": "ADD 2",
+     "label": "WB",
+     "from": 8,
+     "to": 9
+    },
+    {
+     "row": "MUL 2",
+     "label": "IF",
+     "from": 5,
+     "to": 6
+    },
+    {
+     "row": "MUL 2",
+     "label": "ID",
+     "from": 6,
+     "to": 7
+    },
+    {
+     "row": "MUL 2",
+     "label": "EX",
+     "from": 7,
+     "to": 10,
+     "hl": true
+    },
+    {
+     "row": "MUL 2",
+     "label": "MEM",
+     "from": 10,
+     "to": 11
+    },
+    {
+     "row": "MUL 2",
+     "label": "WB",
+     "from": 11,
+     "to": 12
+    },
+    {
+     "row": "SUB",
+     "label": "IF",
+     "from": 6,
+     "to": 7
+    },
+    {
+     "row": "SUB",
+     "label": "stall",
+     "from": 7,
+     "to": 9
+    },
+    {
+     "row": "SUB",
+     "label": "ID",
+     "from": 9,
+     "to": 10
+    },
+    {
+     "row": "SUB",
+     "label": "EX",
+     "from": 10,
+     "to": 11
+    },
+    {
+     "row": "SUB",
+     "label": "MEM",
+     "from": 11,
+     "to": 12
+    },
+    {
+     "row": "SUB",
+     "label": "WB",
+     "from": 12,
+     "to": 13
+    }
+   ],
+   "caption": "The timing of the example. “stall” = the instruction waits because EX is busy. We draw the wait between IF and ID; many books show it as a longer ID. The total is the same. EX is the long highlighted bar for MUL."
+  },
+  {
+   "t": "p",
+   "text": "If **every** stage time is different for each instruction, use a table. Fill it row by row (instruction) and column by column (stage):"
+  },
+  {
+   "t": "formula",
+   "text": "finish(i, s) = max( finish(i, s−1), finish(i−1, s) ) + time(i, s)",
+   "where": "An instruction enters stage s when it has left stage s−1 AND the instruction before it has left stage s. In-order; there is room to wait between stages; no data dependences."
+  },
+  {
+   "t": "example",
+   "title": "Different stage times",
+   "problem": "Four instructions pass through stages S1 to S4. Cycles needed: I1: 1, 2, 1, 1. I2: 1, 1, 3, 1. I3: 2, 1, 1, 2. I4: 1, 2, 1, 1. Find the total number of cycles.",
+   "steps": [
+    "I1 finishes the stages at 1, 3, 4, 5.",
+    "I2: S1 at 1 + 1 = 2. S2 must wait for I1 (free at 3): 3 + 1 = 4. S3: max(4, 4) + 3 = 7. S4: max(7, 5) + 1 = 8.",
+    "I3: S1: 2 + 2 = 4. S2: max(4, 4) + 1 = 5. S3: max(5, 7) + 1 = 8. S4: max(8, 8) + 2 = 10.",
+    "I4: S1: 4 + 1 = 5. S2: max(5, 5) + 2 = 7. S3: max(7, 8) + 1 = 9. S4: max(9, 10) + 1 = 11.",
+    "For these numbers the answer is the same if an instruction must hold its stage until the next one is free."
+   ],
+   "answer": "11 cycles"
+  },
+  {
+   "t": "note",
+   "title": "Beyond one per cycle",
+   "text": "A **superscalar** processor starts more than one instruction in each clock cycle. Then the CPI can go below 1. A 2-way machine has an ideal CPI of 0.5."
+  },
+  {
+   "t": "note",
+   "title": "Common mistakes",
+   "text": "Leaving out the latch delay in the pipeline clock, or adding it to the non-pipelined time. Using the average stage delay instead of the largest. Writing k × n cycles instead of k + n − 1. Cancelling two clock rates that are different."
+  },
+  {
+   "t": "check",
+   "q": "A 4-stage pipeline has delays 5, 9, 6, 8 ns and a latch delay of 1 ns. How long do 50 instructions take with no stalls?",
+   "a": "T_p = 9 + 1 = 10 ns. Cycles = 4 + 50 − 1 = 53. Time = 530 ns."
+  },
+  {
+   "t": "check",
+   "q": "In the last question, what is the speedup over a non-pipelined machine for a very large number of instructions?",
+   "a": "Non-pipelined time = 5 + 9 + 6 + 8 = 28 ns. S = 28 / 10 = 2.8, less than 4."
+  },
+  {
+   "t": "check",
+   "q": "Old CPU: 1 GHz, 4 cycles per instruction. New pipelined CPU: 1.5 GHz, ideal CPI 1, and 25% of the instructions stall 2 cycles. Speedup?",
+   "a": "Old time = 4 × 1 = 4 ns. New CPI = 1 + 0.25 × 2 = 1.5, new time = 1.5 / 1.5 = 1 ns. Speedup = 4."
+  },
+  {
+   "t": "check",
+   "q": "Can the speedup of a k-stage pipeline over the machine it was cut from be larger than k?",
+   "a": "Not with one instruction started per cycle. The clock is at least (sum of delays) / k because the slowest stage is at least the average, and the CPI is at least 1. So S ≤ k."
+  },
+  {
+   "t": "check",
+   "q": "The clock is 2 ns. An operation takes 5 ns in EX. How many stall cycles does each such instruction cause if there are no other hazards?",
+   "a": "Cycles needed = ⌈5 / 2⌉ = 3. Extra cycles = 3 − 1 = 2."
+  }
+ ]
+}

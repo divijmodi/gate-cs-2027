@@ -1,0 +1,1055 @@
+[
+ {
+  "term": "Compile error",
+  "meaning": "The compiler rejects the program, so nothing runs at all.",
+  "topic": "pds-c-basics"
+ },
+ {
+  "term": "Run-time error",
+  "meaning": "The program starts but fails while it is running, for example by dividing an integer by 0.",
+  "topic": "pds-c-basics"
+ },
+ {
+  "term": "Integer promotion",
+  "meaning": "Before arithmetic, C turns small types such as char into int.",
+  "topic": "pds-c-basics"
+ },
+ {
+  "term": "ASCII",
+  "full": "American Standard Code for Information Interchange",
+  "meaning": "The usual table of character codes. For example '0' is 48, 'A' is 65 and 'a' is 97.",
+  "topic": "pds-c-basics"
+ },
+ {
+  "term": "sizeof",
+  "meaning": "A C operator that gives the size of a type or object in bytes. It normally does not run its operand.",
+  "topic": "pds-c-basics"
+ },
+ {
+  "term": "Precedence",
+  "meaning": "The rule that says which operator takes its operands first when there are no brackets. For example * is higher than +.",
+  "topic": "pds-c-basics"
+ },
+ {
+  "term": "Associativity",
+  "meaning": "The rule that groups operators of equal precedence, from the left (a - b - c) or from the right (a = b = c).",
+  "topic": "pds-c-basics"
+ },
+ {
+  "term": "Short circuit",
+  "meaning": "The operators && and || skip their right side when the left side already decides the result.",
+  "topic": "pds-c-basics"
+ },
+ {
+  "term": "Undefined behaviour",
+  "meaning": "The C standard gives no meaning to the program, so anything may happen. Example: i = i++ + 1.",
+  "topic": "pds-c-basics"
+ },
+ {
+  "term": "Unspecified behaviour",
+  "meaning": "C allows several results and the compiler need not say which one it takes. Example: the order of evaluating function arguments.",
+  "topic": "pds-c-basics"
+ },
+ {
+  "term": "Implementation-defined behaviour",
+  "meaning": "The compiler chooses the result and must document its choice. Example: the size of int.",
+  "topic": "pds-c-basics"
+ },
+ {
+  "term": "Two's complement",
+  "meaning": "The usual way to store negative integers: to get -x, flip all bits of x and add 1.",
+  "topic": "pds-c-basics"
+ },
+ {
+  "term": "Overflow (integer)",
+  "meaning": "A result does not fit in its type. Unsigned values wrap around; signed overflow is undefined behaviour.",
+  "topic": "pds-c-basics"
+ },
+ {
+  "term": "Unsigned",
+  "meaning": "An integer type without negative values. With w bits it holds 0 to 2ʷ - 1.",
+  "topic": "pds-c-basics"
+ },
+ {
+  "term": "Cast",
+  "meaning": "A written type conversion, such as (double)x.",
+  "topic": "pds-c-basics"
+ },
+ {
+  "term": "Bitwise operators",
+  "meaning": "The operators & (AND), | (OR), ^ (XOR) and ~ (NOT), which work on each bit separately.",
+  "topic": "pds-c-basics"
+ },
+ {
+  "term": "XOR",
+  "full": "Exclusive or",
+  "meaning": "Gives 1 when two bits are different and 0 when they are equal. In C it is written ^.",
+  "topic": "pds-c-basics"
+ },
+ {
+  "term": "<< and >>",
+  "full": "Left shift and right shift",
+  "meaning": "x << k moves the bits of x left by k places (times 2ᵏ), and x >> k moves them right (divide by 2ᵏ), for non-negative x when the result fits.",
+  "topic": "pds-c-basics"
+ },
+ {
+  "term": "Lvalue",
+  "meaning": "An expression that names a place in memory, so it may stand on the left of =.",
+  "topic": "pds-c-basics"
+ },
+ {
+  "term": "Comma operator",
+  "meaning": "Runs its left side, throws that value away, and gives the value of its right side.",
+  "topic": "pds-c-basics"
+ },
+ {
+  "term": "Ternary operator (?:)",
+  "meaning": "t ? a : b gives a if t is true and b otherwise. Only the chosen part is run.",
+  "topic": "pds-c-basics"
+ },
+ {
+  "term": "Fall-through",
+  "meaning": "In a switch, the program runs on into the next case until it meets a break.",
+  "topic": "pds-c-basics"
+ },
+ {
+  "term": "break",
+  "meaning": "Leaves the nearest loop or switch at once.",
+  "topic": "pds-c-basics"
+ },
+ {
+  "term": "continue",
+  "meaning": "Skips the rest of the loop body and starts the next round of the nearest loop.",
+  "topic": "pds-c-basics"
+ },
+ {
+  "term": "Dangling else",
+  "meaning": "The question of which if an else belongs to. In C it is the nearest if that has no else yet.",
+  "topic": "pds-c-basics"
+ },
+ {
+  "term": "Trace table",
+  "meaning": "A table with one column per variable, used to follow a program by hand.",
+  "topic": "pds-c-basics"
+ },
+ {
+  "term": "GCD",
+  "full": "Greatest common divisor",
+  "meaning": "The largest number that divides two given integers. gcd(48, 18) = 6.",
+  "topic": "pds-c-basics"
+ },
+ {
+  "term": "Octal",
+  "meaning": "Base 8. In C a number that starts with 0 is octal, so 012 means 10.",
+  "topic": "pds-c-basics"
+ },
+ {
+  "term": "Hexadecimal",
+  "meaning": "Base 16, with the digits 0-9 and a-f. In C it starts with 0x, so 0x1F means 31.",
+  "topic": "pds-c-basics"
+ },
+ {
+  "term": "EOF (End of file)",
+  "meaning": "A negative value that scanf returns when the input ended before anything was read.",
+  "topic": "pds-c-basics"
+ },
+ {
+  "term": "Stack frame",
+  "meaning": "The private memory of one function call: parameters, local variables and the return address. It is also called an activation record.",
+  "topic": "pds-c-functions"
+ },
+ {
+  "term": "Return address",
+  "meaning": "The place in the calling function where the work continues after the return.",
+  "topic": "pds-c-functions"
+ },
+ {
+  "term": "Parameter",
+  "meaning": "The variable in a function definition that receives a value from the call. It is also called a formal parameter.",
+  "topic": "pds-c-functions"
+ },
+ {
+  "term": "Argument",
+  "meaning": "The value given to a function in a call. It is also called an actual parameter.",
+  "topic": "pds-c-functions"
+ },
+ {
+  "term": "Call by value",
+  "meaning": "The function gets copies of the arguments, so changing a parameter does not change the caller's variable. C always works this way.",
+  "topic": "pds-c-functions"
+ },
+ {
+  "term": "Call by reference",
+  "meaning": "The parameter is another name for the caller's variable. C does not have it; C programs pass an address instead.",
+  "topic": "pds-c-functions"
+ },
+ {
+  "term": "Scope",
+  "meaning": "The part of the program text where a name can be used.",
+  "topic": "pds-c-functions"
+ },
+ {
+  "term": "Lifetime",
+  "meaning": "The time during which a variable exists in memory.",
+  "topic": "pds-c-functions"
+ },
+ {
+  "term": "Static variable",
+  "meaning": "A variable that exists for the whole program. A static local is set once and keeps its value between calls.",
+  "topic": "pds-c-functions"
+ },
+ {
+  "term": "extern",
+  "meaning": "A C word that says: this name is defined somewhere else, please use that one.",
+  "topic": "pds-c-functions"
+ },
+ {
+  "term": "Linkage",
+  "meaning": "Tells whether a name can be used from other files. A global marked static has internal linkage (this file only).",
+  "topic": "pds-c-functions"
+ },
+ {
+  "term": "Storage class",
+  "meaning": "The kind of storage of a C variable: auto, register, static or extern.",
+  "topic": "pds-c-functions"
+ },
+ {
+  "term": "Static scoping",
+  "meaning": "A name is resolved by where the code is written. It is also called lexical scoping, and C uses it.",
+  "topic": "pds-c-functions"
+ },
+ {
+  "term": "Dynamic scoping",
+  "meaning": "A name is resolved by looking at the functions that called this one, the newest first. C does not use it.",
+  "topic": "pds-c-functions"
+ },
+ {
+  "term": "Call stack",
+  "meaning": "The memory area that holds the frames of all functions that are active at the moment.",
+  "topic": "pds-c-functions"
+ },
+ {
+  "term": "Heap (memory area)",
+  "meaning": "The memory area from which malloc and calloc take blocks. It has nothing to do with the heap data structure.",
+  "topic": "pds-c-functions"
+ },
+ {
+  "term": "Static data area",
+  "meaning": "The memory area for globals and static variables. They start at 0 if no value is given.",
+  "topic": "pds-c-functions"
+ },
+ {
+  "term": "struct",
+  "meaning": "A C type that groups several members, each with its own memory.",
+  "topic": "pds-c-functions"
+ },
+ {
+  "term": "union",
+  "meaning": "A C type whose members all share the same memory, so only one is useful at a time.",
+  "topic": "pds-c-functions"
+ },
+ {
+  "term": "Padding",
+  "meaning": "Unused bytes that the compiler adds in a struct so that every member is aligned.",
+  "topic": "pds-c-functions"
+ },
+ {
+  "term": "Alignment",
+  "meaning": "The rule that a value should start at an address that is a multiple of a certain number, often its size.",
+  "topic": "pds-c-functions"
+ },
+ {
+  "term": "Little-endian",
+  "meaning": "The lowest byte of a number is stored at the lowest address. Big-endian is the opposite.",
+  "topic": "pds-c-functions"
+ },
+ {
+  "term": "Macro",
+  "meaning": "A name made with #define. It is replaced by its text before compilation.",
+  "topic": "pds-c-functions"
+ },
+ {
+  "term": "enum",
+  "meaning": "A C type that gives names to int constants: 0, 1, 2, ... unless you set other values.",
+  "topic": "pds-c-functions"
+ },
+ {
+  "term": "typedef",
+  "meaning": "Gives a new name to an existing C type.",
+  "topic": "pds-c-functions"
+ },
+ {
+  "term": "Prototype",
+  "meaning": "A declaration of a function: its name, return type and parameter types, without the body.",
+  "topic": "pds-c-functions"
+ },
+ {
+  "term": "Block (in C)",
+  "meaning": "The part of a program between { and }. A name declared inside it can be used only there.",
+  "topic": "pds-c-functions"
+ },
+ {
+  "term": "Local variable",
+  "meaning": "A variable declared inside a block or function. A normal one is new in each call and starts with an unknown value.",
+  "topic": "pds-c-functions"
+ },
+ {
+  "term": "Global variable",
+  "meaning": "A variable declared outside all functions. It exists for the whole program and starts at 0 if no value is given.",
+  "topic": "pds-c-functions"
+ },
+ {
+  "term": "Declaration / definition",
+  "meaning": "A declaration tells the compiler a name and its type. A definition also creates the variable or gives the function body.",
+  "topic": "pds-c-functions"
+ },
+ {
+  "term": "Pointer",
+  "meaning": "A variable that stores the address of another object.",
+  "topic": "pds-c-pointers"
+ },
+ {
+  "term": "Address",
+  "meaning": "The number of a byte in memory. &x is the address of x.",
+  "topic": "pds-c-pointers"
+ },
+ {
+  "term": "Dereference",
+  "meaning": "To go to the object that a pointer points to, written *p.",
+  "topic": "pds-c-pointers"
+ },
+ {
+  "term": "NULL",
+  "meaning": "A special pointer value that means \"points nowhere\". Dereferencing it is undefined behaviour.",
+  "topic": "pds-c-pointers"
+ },
+ {
+  "term": "Array decay",
+  "meaning": "In most expressions an array name turns into a pointer to its first element.",
+  "topic": "pds-c-pointers"
+ },
+ {
+  "term": "Pointer arithmetic",
+  "meaning": "Adding k to a pointer moves it by k elements, not by k bytes.",
+  "topic": "pds-c-pointers"
+ },
+ {
+  "term": "String literal",
+  "meaning": "Text in double quotes in the program. It must not be changed.",
+  "topic": "pds-c-pointers"
+ },
+ {
+  "term": "\\0",
+  "full": "Null character",
+  "meaning": "The character with code 0 that marks the end of a C string.",
+  "topic": "pds-c-pointers"
+ },
+ {
+  "term": "strlen",
+  "meaning": "Library function that counts the characters of a string before the \\0. The result is unsigned.",
+  "topic": "pds-c-pointers"
+ },
+ {
+  "term": "strcmp",
+  "meaning": "Library function that compares two strings and returns 0 when they are equal.",
+  "topic": "pds-c-pointers"
+ },
+ {
+  "term": "void *",
+  "meaning": "A pointer without a target type. Convert it to a typed pointer before you dereference it.",
+  "topic": "pds-c-pointers"
+ },
+ {
+  "term": "malloc",
+  "full": "Memory allocation",
+  "meaning": "Library function that takes a block of bytes from the heap. The content is unknown. It returns NULL if there is no memory.",
+  "topic": "pds-c-pointers"
+ },
+ {
+  "term": "calloc",
+  "meaning": "Like malloc for k items of n bytes each, but the memory is filled with zeros.",
+  "topic": "pds-c-pointers"
+ },
+ {
+  "term": "realloc",
+  "meaning": "Changes the size of a heap block and keeps the old content up to the smaller size. The block may move, so use the pointer it returns.",
+  "topic": "pds-c-pointers"
+ },
+ {
+  "term": "free",
+  "meaning": "Gives a heap block back. Call it once for each block.",
+  "topic": "pds-c-pointers"
+ },
+ {
+  "term": "Dangling pointer",
+  "meaning": "A pointer to memory that no longer belongs to the program, for example after free.",
+  "topic": "pds-c-pointers"
+ },
+ {
+  "term": "Memory leak",
+  "meaning": "Heap memory that was never freed and can no longer be reached.",
+  "topic": "pds-c-pointers"
+ },
+ {
+  "term": "Function pointer",
+  "meaning": "A pointer that stores where a function is, so functions can be passed as arguments.",
+  "topic": "pds-c-pointers"
+ },
+ {
+  "term": "Recursion",
+  "meaning": "A function solves a problem by calling itself on a smaller problem.",
+  "topic": "pds-recursion"
+ },
+ {
+  "term": "Base case",
+  "meaning": "The input of a recursion that is so small that the answer is known without another call.",
+  "topic": "pds-recursion"
+ },
+ {
+  "term": "Stack overflow",
+  "meaning": "The program needs more stack memory than it has, often because a recursion never ends.",
+  "topic": "pds-recursion"
+ },
+ {
+  "term": "Recursion tree",
+  "meaning": "A picture in which each node is one call and its children are the calls it makes.",
+  "topic": "pds-recursion"
+ },
+ {
+  "term": "Tail recursion",
+  "meaning": "The recursive call is the last action of the function, so it can be replaced by a loop.",
+  "topic": "pds-recursion"
+ },
+ {
+  "term": "Mutual recursion",
+  "meaning": "Two or more functions that call each other, such as even and odd.",
+  "topic": "pds-recursion"
+ },
+ {
+  "term": "Nested recursion",
+  "meaning": "The argument of the recursive call is itself a recursive call, as in f(f(n + 3)).",
+  "topic": "pds-recursion"
+ },
+ {
+  "term": "Memoisation",
+  "meaning": "Storing results that were already calculated, so each one is calculated only once.",
+  "topic": "pds-recursion"
+ },
+ {
+  "term": "Fibonacci numbers",
+  "meaning": "The sequence 0, 1, 1, 2, 3, 5, 8, ... in which each number is the sum of the two before it.",
+  "topic": "pds-recursion"
+ },
+ {
+  "term": "Tower of Hanoi",
+  "meaning": "A puzzle with 3 pegs and n discs that needs at least 2ⁿ - 1 moves.",
+  "topic": "pds-recursion"
+ },
+ {
+  "term": "⌊x⌋",
+  "full": "Floor of x",
+  "meaning": "x rounded down to a whole number. ⌊3.7⌋ = 3.",
+  "topic": "pds-recursion"
+ },
+ {
+  "term": "Recurrence",
+  "meaning": "A formula that gives T(n) by using T of smaller inputs, for example T(n) = 2T(n-1) + 1.",
+  "topic": "pds-recursion"
+ },
+ {
+  "term": "Euclid's algorithm",
+  "meaning": "Finds the gcd with gcd(a, b) = gcd(b, a mod b) until b is 0.",
+  "topic": "pds-recursion"
+ },
+ {
+  "term": "Array",
+  "meaning": "Elements of the same type stored side by side in memory, so any element is reached in O(1).",
+  "topic": "pds-arrays"
+ },
+ {
+  "term": "Base address",
+  "meaning": "The address where an array starts.",
+  "topic": "pds-arrays"
+ },
+ {
+  "term": "Row-major order",
+  "meaning": "A matrix is stored row after row. C does this, so the last index changes fastest.",
+  "topic": "pds-arrays"
+ },
+ {
+  "term": "Column-major order",
+  "meaning": "A matrix is stored column after column, so the first index changes fastest.",
+  "topic": "pds-arrays"
+ },
+ {
+  "term": "Lower bound (of an index)",
+  "meaning": "The smallest allowed index of an array. In C it is always 0.",
+  "topic": "pds-arrays"
+ },
+ {
+  "term": "Lower triangular matrix",
+  "meaning": "All elements above the main diagonal are 0, so only n(n+1)/2 elements are stored.",
+  "topic": "pds-arrays"
+ },
+ {
+  "term": "Upper triangular matrix",
+  "meaning": "All elements below the main diagonal are 0, so only n(n+1)/2 elements are stored.",
+  "topic": "pds-arrays"
+ },
+ {
+  "term": "Tridiagonal matrix",
+  "meaning": "Only the main diagonal and the two diagonals next to it can be non-zero: 3n - 2 elements (n ≥ 2).",
+  "topic": "pds-arrays"
+ },
+ {
+  "term": "Symmetric matrix",
+  "meaning": "A matrix with A[i][j] = A[j][i] for all i and j, so one triangle is enough.",
+  "topic": "pds-arrays"
+ },
+ {
+  "term": "Subarray",
+  "meaning": "A run of neighbouring elements of an array.",
+  "topic": "pds-arrays"
+ },
+ {
+  "term": "Subsequence",
+  "meaning": "Elements in their original order, where gaps are allowed.",
+  "topic": "pds-arrays"
+ },
+ {
+  "term": "Kadane's algorithm",
+  "meaning": "Finds the largest sum of a subarray in O(n) by keeping the best sum that ends at the current position.",
+  "topic": "pds-arrays"
+ },
+ {
+  "term": "Stack",
+  "meaning": "A list where items are added and removed at the same end, the top.",
+  "topic": "pds-stacks"
+ },
+ {
+  "term": "LIFO",
+  "full": "Last in, first out",
+  "meaning": "The item added last is removed first. This is the rule of a stack.",
+  "topic": "pds-stacks"
+ },
+ {
+  "term": "Push / pop",
+  "meaning": "Push puts an item on top of a stack. Pop removes the top item.",
+  "topic": "pds-stacks"
+ },
+ {
+  "term": "Overflow / underflow (stack, queue)",
+  "meaning": "Overflow is adding to a full structure. Underflow is removing from an empty one.",
+  "topic": "pds-stacks"
+ },
+ {
+  "term": "Infix",
+  "meaning": "The operator stands between its operands: a + b.",
+  "topic": "pds-stacks"
+ },
+ {
+  "term": "Postfix",
+  "meaning": "The operator stands after its operands: a b +. No brackets are needed.",
+  "topic": "pds-stacks"
+ },
+ {
+  "term": "Prefix",
+  "meaning": "The operator stands before its operands: + a b. No brackets are needed.",
+  "topic": "pds-stacks"
+ },
+ {
+  "term": "Operand",
+  "meaning": "A value that an operator works on. In a + b the operands are a and b.",
+  "topic": "pds-stacks"
+ },
+ {
+  "term": "Stack permutation",
+  "meaning": "An output order that one stack can produce when 1, 2, ..., n are pushed in order.",
+  "topic": "pds-stacks"
+ },
+ {
+  "term": "Catalan number",
+  "meaning": "C(2n, n)/(n + 1): 1, 2, 5, 14, 42, ... It counts stack output orders, binary tree shapes and BSTs.",
+  "topic": "pds-stacks"
+ },
+ {
+  "term": "C(n, k)",
+  "full": "Binomial coefficient, \"n choose k\"",
+  "meaning": "The number of ways to choose k items from n.",
+  "topic": "pds-stacks"
+ },
+ {
+  "term": "Amortised cost",
+  "meaning": "The average cost per operation over any long sequence, even if one single operation is slow.",
+  "topic": "pds-stacks"
+ },
+ {
+  "term": "Next greater element",
+  "meaning": "For an array item, the first larger item to its right. A stack finds it for all items in O(n).",
+  "topic": "pds-stacks"
+ },
+ {
+  "term": "Queue",
+  "meaning": "A list where items join at the rear and leave from the front.",
+  "topic": "pds-queues"
+ },
+ {
+  "term": "FIFO",
+  "full": "First in, first out",
+  "meaning": "The item added first is removed first. This is the rule of a queue.",
+  "topic": "pds-queues"
+ },
+ {
+  "term": "Enqueue / dequeue",
+  "meaning": "Enqueue adds an item at the rear of a queue. Dequeue removes the item at the front.",
+  "topic": "pds-queues"
+ },
+ {
+  "term": "Circular queue",
+  "meaning": "An array queue in which the cell after the last one is cell 0, so free cells are used again.",
+  "topic": "pds-queues"
+ },
+ {
+  "term": "Deque",
+  "full": "Double-ended queue",
+  "meaning": "Items can be inserted and deleted at both ends.",
+  "topic": "pds-queues"
+ },
+ {
+  "term": "Priority queue",
+  "meaning": "The item with the best priority leaves first, not the oldest. It is usually built with a heap.",
+  "topic": "pds-queues"
+ },
+ {
+  "term": "mod",
+  "full": "Modulo",
+  "meaning": "The remainder of a division. 13 mod 8 = 5. In C it is written % for non-negative numbers.",
+  "topic": "pds-queues"
+ },
+ {
+  "term": "Rotation (queue)",
+  "meaning": "Dequeue the front item and enqueue it again at the rear.",
+  "topic": "pds-queues"
+ },
+ {
+  "term": "Linked list",
+  "meaning": "A list in which each item sits in its own node and points to the next node.",
+  "topic": "pds-linked-lists"
+ },
+ {
+  "term": "Node",
+  "meaning": "One element of a list, tree or graph. In lists and trees it holds data and pointers to other nodes.",
+  "topic": "pds-linked-lists"
+ },
+ {
+  "term": "Head pointer",
+  "meaning": "A pointer to the first node of a linked list.",
+  "topic": "pds-linked-lists"
+ },
+ {
+  "term": "Tail pointer",
+  "meaning": "A pointer to the last node of a linked list.",
+  "topic": "pds-linked-lists"
+ },
+ {
+  "term": "Singly linked list",
+  "meaning": "Each node points only to the next node.",
+  "topic": "pds-linked-lists"
+ },
+ {
+  "term": "Doubly linked list",
+  "meaning": "Each node points to the next and to the previous node.",
+  "topic": "pds-linked-lists"
+ },
+ {
+  "term": "Circular linked list",
+  "meaning": "The last node points back to the first one, so there is no NULL at the end.",
+  "topic": "pds-linked-lists"
+ },
+ {
+  "term": "Random access",
+  "meaning": "Reaching any item directly in O(1), as in an array. Linked lists do not have it.",
+  "topic": "pds-linked-lists"
+ },
+ {
+  "term": "Floyd's cycle detection",
+  "meaning": "A slow and a fast pointer walk along a list. They meet exactly when the list has a cycle.",
+  "topic": "pds-linked-lists"
+ },
+ {
+  "term": "Dummy node",
+  "meaning": "A fake first node that saves special cases for the head of a list.",
+  "topic": "pds-linked-lists"
+ },
+ {
+  "term": "Tree",
+  "meaning": "A structure with one root in which every other node has exactly one parent.",
+  "topic": "pds-trees"
+ },
+ {
+  "term": "Root",
+  "meaning": "The top node of a tree. It has no parent.",
+  "topic": "pds-trees"
+ },
+ {
+  "term": "Leaf",
+  "meaning": "A node without children.",
+  "topic": "pds-trees"
+ },
+ {
+  "term": "Internal node",
+  "meaning": "A node with at least one child.",
+  "topic": "pds-trees"
+ },
+ {
+  "term": "Ancestor",
+  "meaning": "Any node on the way from a node up to the root. The node below is called a descendant.",
+  "topic": "pds-trees"
+ },
+ {
+  "term": "Subtree",
+  "meaning": "A node together with everything below it.",
+  "topic": "pds-trees"
+ },
+ {
+  "term": "Depth",
+  "meaning": "Number of edges from the root down to a node.",
+  "topic": "pds-trees"
+ },
+ {
+  "term": "Height",
+  "meaning": "Number of edges on the longest path from a node down to a leaf. Some questions count nodes instead.",
+  "topic": "pds-trees"
+ },
+ {
+  "term": "Binary tree",
+  "meaning": "A tree in which each node has at most a left and a right child.",
+  "topic": "pds-trees"
+ },
+ {
+  "term": "Full binary tree",
+  "meaning": "Every node has 0 or 2 children. It is also called strict.",
+  "topic": "pds-trees"
+ },
+ {
+  "term": "Complete binary tree",
+  "meaning": "All levels are full except maybe the last one, which is filled from the left.",
+  "topic": "pds-trees"
+ },
+ {
+  "term": "Perfect binary tree",
+  "meaning": "Every internal node has 2 children and all leaves are on the same level.",
+  "topic": "pds-trees"
+ },
+ {
+  "term": "k-ary tree",
+  "meaning": "A tree in which each node has at most k children.",
+  "topic": "pds-trees"
+ },
+ {
+  "term": "Forest",
+  "meaning": "A set of separate trees.",
+  "topic": "pds-trees"
+ },
+ {
+  "term": "Traversal",
+  "meaning": "Visiting every node of a tree or graph once in some order.",
+  "topic": "pds-trees"
+ },
+ {
+  "term": "Preorder",
+  "meaning": "Visit the root, then the left subtree, then the right subtree.",
+  "topic": "pds-trees"
+ },
+ {
+  "term": "Inorder",
+  "meaning": "Visit the left subtree, then the root, then the right subtree.",
+  "topic": "pds-trees"
+ },
+ {
+  "term": "Postorder",
+  "meaning": "Visit the left subtree, then the right subtree, then the root.",
+  "topic": "pds-trees"
+ },
+ {
+  "term": "Level order",
+  "meaning": "Visit a tree level by level from the top, with the help of a queue.",
+  "topic": "pds-trees"
+ },
+ {
+  "term": "Expression tree",
+  "meaning": "A tree with values in the leaves and operators in the internal nodes.",
+  "topic": "pds-trees"
+ },
+ {
+  "term": "Left-child right-sibling form",
+  "meaning": "Stores a general tree as a binary tree: one pointer to the first child and one to the next sibling.",
+  "topic": "pds-trees"
+ },
+ {
+  "term": "BST",
+  "full": "Binary search tree",
+  "meaning": "A binary tree in which, at every node, smaller keys are on the left and larger keys are on the right.",
+  "topic": "pds-bst"
+ },
+ {
+  "term": "Key",
+  "meaning": "The value by which items are searched and ordered.",
+  "topic": "pds-bst"
+ },
+ {
+  "term": "Inorder successor",
+  "meaning": "The next larger key in a BST.",
+  "topic": "pds-bst"
+ },
+ {
+  "term": "Inorder predecessor",
+  "meaning": "The next smaller key in a BST.",
+  "topic": "pds-bst"
+ },
+ {
+  "term": "Balanced tree",
+  "meaning": "A tree whose height stays O(log n).",
+  "topic": "pds-bst"
+ },
+ {
+  "term": "AVL tree",
+  "full": "Named after Adelson-Velsky and Landis",
+  "meaning": "A BST in which the heights of the two subtrees of every node differ by at most 1.",
+  "topic": "pds-bst"
+ },
+ {
+  "term": "Balance factor",
+  "meaning": "Height of the left subtree minus height of the right subtree (some books use right minus left). In an AVL tree it is -1, 0 or 1.",
+  "topic": "pds-bst"
+ },
+ {
+  "term": "Rotation (tree)",
+  "meaning": "A small change of pointers that lowers one side of a BST and keeps the sorted order.",
+  "topic": "pds-bst"
+ },
+ {
+  "term": "LL, RR, LR, RL",
+  "meaning": "The four AVL repair cases. The letters are the two steps from the unbalanced node towards the new key.",
+  "topic": "pds-bst"
+ },
+ {
+  "term": "LCA",
+  "full": "Lowest common ancestor",
+  "meaning": "The deepest node that has both given nodes in its subtree.",
+  "topic": "pds-bst"
+ },
+ {
+  "term": "Binary heap",
+  "meaning": "A complete binary tree in which every parent is not larger (min-heap) or not smaller (max-heap) than its children.",
+  "topic": "pds-heaps"
+ },
+ {
+  "term": "Min-heap",
+  "meaning": "A heap with the smallest key at the root.",
+  "topic": "pds-heaps"
+ },
+ {
+  "term": "Max-heap",
+  "meaning": "A heap with the largest key at the root.",
+  "topic": "pds-heaps"
+ },
+ {
+  "term": "Sift up",
+  "meaning": "Move a key upwards by swapping it with its parent until the heap order is right.",
+  "topic": "pds-heaps"
+ },
+ {
+  "term": "Sift down",
+  "meaning": "Move a key downwards by swapping it with the smaller child (min-heap) or the larger child (max-heap) until the heap order is right.",
+  "topic": "pds-heaps"
+ },
+ {
+  "term": "Heapify",
+  "meaning": "Repair the heap order. In exam questions it often means building a heap from a whole array.",
+  "topic": "pds-heaps"
+ },
+ {
+  "term": "Build-heap",
+  "meaning": "Turns any array into a heap from the last internal node back to the root, in O(n).",
+  "topic": "pds-heaps"
+ },
+ {
+  "term": "Heapsort",
+  "meaning": "Sorting by building a max-heap and moving the root to the end again and again, in O(n log n).",
+  "topic": "pds-heaps"
+ },
+ {
+  "term": "In place",
+  "meaning": "The method needs only O(1) extra memory.",
+  "topic": "pds-heaps"
+ },
+ {
+  "term": "Stable sort",
+  "meaning": "Equal keys keep their old order.",
+  "topic": "pds-heaps"
+ },
+ {
+  "term": "d-ary heap",
+  "meaning": "A heap in which each node has up to d children instead of 2.",
+  "topic": "pds-heaps"
+ },
+ {
+  "term": "Meld",
+  "meaning": "Join two structures of the same kind into one.",
+  "topic": "pds-heaps"
+ },
+ {
+  "term": "Graph",
+  "meaning": "A set of vertices (points) and edges (connections between them).",
+  "topic": "pds-graphs"
+ },
+ {
+  "term": "Vertex",
+  "meaning": "A point of a graph. The plural is vertices.",
+  "topic": "pds-graphs"
+ },
+ {
+  "term": "Edge",
+  "meaning": "A connection between two vertices of a graph, or between a parent and a child in a tree.",
+  "topic": "pds-graphs"
+ },
+ {
+  "term": "Directed graph",
+  "meaning": "A graph in which each edge has a direction, from u to v.",
+  "topic": "pds-graphs"
+ },
+ {
+  "term": "Degree",
+  "meaning": "In an undirected graph, the number of edges at a vertex. For a tree node it often means the number of children.",
+  "topic": "pds-graphs"
+ },
+ {
+  "term": "In-degree / out-degree",
+  "meaning": "The number of arrows that enter / leave a vertex of a directed graph.",
+  "topic": "pds-graphs"
+ },
+ {
+  "term": "Simple graph",
+  "meaning": "A graph without self-loops and without repeated edges.",
+  "topic": "pds-graphs"
+ },
+ {
+  "term": "Self-loop",
+  "meaning": "An edge from a vertex to itself.",
+  "topic": "pds-graphs"
+ },
+ {
+  "term": "Path",
+  "meaning": "A way along edges that does not repeat a vertex.",
+  "topic": "pds-graphs"
+ },
+ {
+  "term": "Walk",
+  "meaning": "A way along edges in which vertices and edges may repeat.",
+  "topic": "pds-graphs"
+ },
+ {
+  "term": "Cycle",
+  "meaning": "A closed walk that repeats no edge and no vertex except that the start is also the end.",
+  "topic": "pds-graphs"
+ },
+ {
+  "term": "Connected graph",
+  "meaning": "An undirected graph with a path between every two vertices.",
+  "topic": "pds-graphs"
+ },
+ {
+  "term": "Connected component",
+  "meaning": "A largest connected part of an undirected graph.",
+  "topic": "pds-graphs"
+ },
+ {
+  "term": "Adjacency matrix",
+  "meaning": "A V × V table in which cell (i, j) is 1 when there is an edge from i to j.",
+  "topic": "pds-graphs"
+ },
+ {
+  "term": "Adjacency list",
+  "meaning": "For each vertex, a list of its neighbours. The total space is Θ(V + E).",
+  "topic": "pds-graphs"
+ },
+ {
+  "term": "Incidence matrix",
+  "meaning": "A table with a row per vertex and a column per edge that marks the ends of each edge.",
+  "topic": "pds-graphs"
+ },
+ {
+  "term": "Sparse / dense graph",
+  "meaning": "Sparse means E is much smaller than V². Dense means E is close to V².",
+  "topic": "pds-graphs"
+ },
+ {
+  "term": "DAG",
+  "full": "Directed acyclic graph",
+  "meaning": "A directed graph without a directed cycle.",
+  "topic": "pds-graphs"
+ },
+ {
+  "term": "Bipartite graph",
+  "meaning": "The vertices can be split into two groups so that every edge joins one group to the other.",
+  "topic": "pds-graphs"
+ },
+ {
+  "term": "Complete graph (Kₙ)",
+  "meaning": "A graph in which every pair of its n vertices is joined by an edge.",
+  "topic": "pds-graphs"
+ },
+ {
+  "term": "Strongly connected",
+  "meaning": "In a directed graph, every vertex can be reached from every other vertex.",
+  "topic": "pds-graphs"
+ },
+ {
+  "term": "Spanning tree",
+  "meaning": "A subgraph of a connected graph that is a tree and contains all the vertices.",
+  "topic": "pds-graphs"
+ },
+ {
+  "term": "Transpose of a graph",
+  "meaning": "The same directed graph with every arrow turned around.",
+  "topic": "pds-graphs"
+ },
+ {
+  "term": "Trace of a matrix",
+  "meaning": "The sum of the numbers on the main diagonal.",
+  "topic": "pds-graphs"
+ },
+ {
+  "term": "Perfect matching",
+  "meaning": "A set of edges in which every vertex is the end of exactly one edge.",
+  "topic": "pds-graphs"
+ },
+ {
+  "term": "Weighted graph",
+  "meaning": "A graph in which each edge has a number, such as a distance.",
+  "topic": "pds-graphs"
+ },
+ {
+  "term": "BFS",
+  "full": "Breadth-first search",
+  "meaning": "Visits a graph in order of distance from the start, using a queue.",
+  "topic": "pds-graphs"
+ },
+ {
+  "term": "DFS",
+  "full": "Depth-first search",
+  "meaning": "Visits a graph by going as deep as possible and then stepping back, using a stack or recursion.",
+  "topic": "pds-graphs"
+ },
+ {
+  "term": "Source / sink (graph)",
+  "meaning": "A source is a vertex with no incoming arrow. A sink is a vertex with no outgoing arrow.",
+  "topic": "pds-graphs"
+ },
+ {
+  "term": "Edge list",
+  "meaning": "An array with one pair (u, v) for each edge of a graph.",
+  "topic": "pds-graphs"
+ }
+]

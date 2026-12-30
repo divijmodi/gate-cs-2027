@@ -1,0 +1,1074 @@
+[
+ {
+  "term": "Interface",
+  "meaning": "One connection point of a machine to a network, such as a network card. Each one has its own IP address.",
+  "topic": "cn-cidr"
+ },
+ {
+  "term": "Host",
+  "meaning": "An end machine such as a laptop or server that sends and receives data.",
+  "topic": "cn-cidr"
+ },
+ {
+  "term": "IP",
+  "full": "Internet Protocol",
+  "meaning": "The rules that carry packets from host to host. The version with 32 bit addresses is IPv4.",
+  "topic": "cn-cidr"
+ },
+ {
+  "term": "IPv4 address",
+  "meaning": "A 32 bit number that names one interface. It is written as four numbers from 0 to 255 with dots.",
+  "topic": "cn-cidr"
+ },
+ {
+  "term": "CIDR",
+  "full": "Classless Inter-Domain Routing",
+  "meaning": "Way of writing a block of addresses as address/n, where the cut between network and host part can be at any bit.",
+  "topic": "cn-cidr"
+ },
+ {
+  "term": "Prefix",
+  "meaning": "The first n bits of an address. They name the network.",
+  "topic": "cn-cidr"
+ },
+ {
+  "term": "Prefix length (/n)",
+  "meaning": "The number of network bits. A bigger n means a smaller block.",
+  "topic": "cn-cidr"
+ },
+ {
+  "term": "Subnet mask",
+  "meaning": "32 bits with 1 in every network bit and 0 in every host bit. An address AND the mask gives the network address.",
+  "topic": "cn-cidr"
+ },
+ {
+  "term": "Block step",
+  "meaning": "256 minus the mask byte in the byte that is neither 0 nor 255. Blocks start at multiples of it.",
+  "topic": "cn-cidr"
+ },
+ {
+  "term": "Network address",
+  "meaning": "The first address of a block, with all host bits 0. It names the network and is given to no host.",
+  "topic": "cn-cidr"
+ },
+ {
+  "term": "Broadcast address",
+  "meaning": "The last address of a block, with all host bits 1. It means all hosts of that network.",
+  "topic": "cn-cidr"
+ },
+ {
+  "term": "Limited broadcast",
+  "meaning": "The address 255.255.255.255. It means all hosts on the own link, and routers never pass it on.",
+  "topic": "cn-cidr"
+ },
+ {
+  "term": "Subnet",
+  "meaning": "A smaller network cut out of a bigger block by making the prefix longer.",
+  "topic": "cn-cidr"
+ },
+ {
+  "term": "VLSM",
+  "full": "Variable length subnet masking",
+  "meaning": "Cutting a block into subnets of different sizes.",
+  "topic": "cn-cidr"
+ },
+ {
+  "term": "Aggregation",
+  "meaning": "Joining neighbouring blocks into one shorter prefix. It is also called supernetting.",
+  "topic": "cn-cidr"
+ },
+ {
+  "term": "Aligned block",
+  "meaning": "A block whose first address is a multiple of its size. Only such a block can be written as one prefix.",
+  "topic": "cn-cidr"
+ },
+ {
+  "term": "Longest prefix match",
+  "meaning": "The rule that a router uses the matching table row with the longest prefix.",
+  "topic": "cn-cidr"
+ },
+ {
+  "term": "Default route",
+  "meaning": "The table row 0.0.0.0/0. It matches every address and is used only if nothing else matches.",
+  "topic": "cn-cidr"
+ },
+ {
+  "term": "Next hop",
+  "meaning": "The next router to which a packet is sent.",
+  "topic": "cn-cidr"
+ },
+ {
+  "term": "Address classes",
+  "meaning": "The old fixed split of IPv4 addresses into A, B, C, D and E by the first bits. CIDR replaced it.",
+  "topic": "cn-cidr"
+ },
+ {
+  "term": "Loopback",
+  "meaning": "The addresses 127.0.0.0/8, with which a host talks to itself.",
+  "topic": "cn-cidr"
+ },
+ {
+  "term": "ISP",
+  "full": "Internet service provider",
+  "meaning": "A company that connects homes and offices to the Internet.",
+  "topic": "cn-cidr"
+ },
+ {
+  "term": "NAT",
+  "full": "Network Address Translation",
+  "meaning": "Changing the IP address of packets at the edge of a private network, so that many machines can share few public addresses.",
+  "topic": "cn-nat"
+ },
+ {
+  "term": "NAPT",
+  "full": "Network Address and Port Translation",
+  "meaning": "NAT that changes the port as well as the address, so one public address serves many hosts. Also called PAT.",
+  "topic": "cn-nat"
+ },
+ {
+  "term": "PAT",
+  "full": "Port Address Translation",
+  "meaning": "Another name for NAPT.",
+  "topic": "cn-nat"
+ },
+ {
+  "term": "Private address",
+  "meaning": "An address from 10.0.0.0/8, 172.16.0.0/12 or 192.168.0.0/16. It is used inside a site and is not routed on the public Internet.",
+  "topic": "cn-nat"
+ },
+ {
+  "term": "Public address",
+  "meaning": "An address that is unique in the whole Internet.",
+  "topic": "cn-nat"
+ },
+ {
+  "term": "NAT table",
+  "meaning": "The list in the NAT router that links each private address and port with a public address and port.",
+  "topic": "cn-nat"
+ },
+ {
+  "term": "Port forwarding",
+  "meaning": "A fixed row in the NAT table that lets outside hosts reach one inside server.",
+  "topic": "cn-nat"
+ },
+ {
+  "term": "TTL (IP)",
+  "full": "Time to live",
+  "meaning": "A counter in the IP header. Every router lowers it by 1 and drops the packet when it becomes 0.",
+  "topic": "cn-nat"
+ },
+ {
+  "term": "Header checksum",
+  "meaning": "A 16 bit value that lets a router find errors in the IP header. It must be computed again whenever the header changes.",
+  "topic": "cn-nat"
+ },
+ {
+  "term": "Pseudo header",
+  "meaning": "A few fields, among them both IP addresses, that are added only for computing the TCP or UDP checksum. It is not sent.",
+  "topic": "cn-nat"
+ },
+ {
+  "term": "Query ID",
+  "meaning": "A number in ICMP echo messages. NAPT uses it in place of a port.",
+  "topic": "cn-nat"
+ },
+ {
+  "term": "IPv6",
+  "full": "Internet Protocol version 6",
+  "meaning": "The newer version of IP with addresses of 128 bits.",
+  "topic": "cn-nat"
+ },
+ {
+  "term": "Well-known port",
+  "meaning": "A port from 0 to 1023 that belongs to a standard service, such as 80 for HTTP.",
+  "topic": "cn-tcp"
+ },
+ {
+  "term": "Window scale",
+  "meaning": "A TCP option that allows windows above 65,535 bytes.",
+  "topic": "cn-tcp"
+ },
+ {
+  "term": "Nagle rule",
+  "meaning": "Hold small data while older data is not yet acknowledged, to avoid tiny segments.",
+  "topic": "cn-tcp"
+ },
+ {
+  "term": "Silly window syndrome",
+  "meaning": "Many tiny segments are sent because the window opens in very small steps.",
+  "topic": "cn-tcp"
+ },
+ {
+  "term": "Checksum",
+  "meaning": "A value computed from the data, with which the receiver can find errors.",
+  "topic": "cn-tcp"
+ },
+ {
+  "term": "PSH",
+  "full": "Push flag",
+  "meaning": "TCP flag that asks to give the data to the application without waiting.",
+  "topic": "cn-tcp"
+ },
+ {
+  "term": "URG",
+  "full": "Urgent flag",
+  "meaning": "TCP flag that says that the urgent pointer is valid.",
+  "topic": "cn-tcp"
+ },
+ {
+  "term": "TCP",
+  "full": "Transmission Control Protocol",
+  "meaning": "A protocol in the end hosts that gives two programs a reliable, ordered stream of bytes on top of IP.",
+  "topic": "cn-tcp"
+ },
+ {
+  "term": "Port",
+  "meaning": "A 16 bit number that names a program on a host.",
+  "topic": "cn-tcp"
+ },
+ {
+  "term": "Ephemeral port",
+  "meaning": "A port that the system picks for a client for a short time.",
+  "topic": "cn-tcp"
+ },
+ {
+  "term": "Segment",
+  "meaning": "One piece of data that TCP sends, with its TCP header.",
+  "topic": "cn-tcp"
+ },
+ {
+  "term": "Sequence number",
+  "meaning": "The number of the first data byte in a TCP segment.",
+  "topic": "cn-tcp"
+ },
+ {
+  "term": "ACK",
+  "full": "Acknowledgement",
+  "meaning": "The message that data has arrived. In TCP the ACK number is the next byte that the receiver expects.",
+  "topic": "cn-tcp"
+ },
+ {
+  "term": "Cumulative ACK",
+  "meaning": "An ACK that covers all bytes before its number.",
+  "topic": "cn-tcp"
+ },
+ {
+  "term": "Piggybacking",
+  "meaning": "Sending an ACK in the same segment as data for the other direction.",
+  "topic": "cn-tcp"
+ },
+ {
+  "term": "Full duplex",
+  "meaning": "Both sides can send at the same time.",
+  "topic": "cn-tcp"
+ },
+ {
+  "term": "Data Offset",
+  "meaning": "The TCP header field that gives the header length in words of 4 bytes.",
+  "topic": "cn-tcp"
+ },
+ {
+  "term": "IHL",
+  "full": "Internet Header Length",
+  "meaning": "The IP header field that gives the IP header length in words of 4 bytes.",
+  "topic": "cn-tcp"
+ },
+ {
+  "term": "SYN",
+  "full": "Synchronise flag",
+  "meaning": "TCP flag that opens a connection and carries the first sequence number. It uses one number.",
+  "topic": "cn-tcp"
+ },
+ {
+  "term": "FIN",
+  "full": "Finish flag",
+  "meaning": "TCP flag that says: I have no more data to send. It uses one number.",
+  "topic": "cn-tcp"
+ },
+ {
+  "term": "RST",
+  "full": "Reset flag",
+  "meaning": "TCP flag that ends a broken connection at once, or answers a segment for an unknown connection.",
+  "topic": "cn-tcp"
+ },
+ {
+  "term": "Three way handshake",
+  "meaning": "The opening of a TCP connection with SYN, SYN + ACK and ACK.",
+  "topic": "cn-tcp"
+ },
+ {
+  "term": "MSS",
+  "full": "Maximum segment size",
+  "meaning": "The most data bytes in one TCP segment. On Ethernet it is 1460 without options.",
+  "topic": "cn-tcp"
+ },
+ {
+  "term": "MTU",
+  "full": "Maximum transmission unit",
+  "meaning": "The largest packet that a link can carry. Ethernet has 1500 bytes.",
+  "topic": "cn-tcp"
+ },
+ {
+  "term": "Half close",
+  "meaning": "One direction of a TCP connection is closed, the other still carries data.",
+  "topic": "cn-tcp"
+ },
+ {
+  "term": "TIME_WAIT",
+  "meaning": "The state in which the side that closed first waits for 2 × MSL before it forgets the connection.",
+  "topic": "cn-tcp"
+ },
+ {
+  "term": "MSL",
+  "full": "Maximum segment lifetime",
+  "meaning": "The longest time that a segment can live in the network.",
+  "topic": "cn-tcp"
+ },
+ {
+  "term": "RTT",
+  "full": "Round trip time",
+  "meaning": "The time from sending something until its answer is back.",
+  "topic": "cn-tcp"
+ },
+ {
+  "term": "SRTT",
+  "full": "Smoothed round trip time",
+  "meaning": "The running average of the measured RTT values.",
+  "topic": "cn-tcp"
+ },
+ {
+  "term": "RTTVAR",
+  "full": "Round trip time variation",
+  "meaning": "A running measure of how much the RTT values jump.",
+  "topic": "cn-tcp"
+ },
+ {
+  "term": "RTO",
+  "full": "Retransmission timeout",
+  "meaning": "The time that TCP waits for an ACK before it sends a segment again.",
+  "topic": "cn-tcp"
+ },
+ {
+  "term": "Karn rule",
+  "meaning": "Never take an RTT sample from a segment that was sent twice.",
+  "topic": "cn-tcp"
+ },
+ {
+  "term": "Keepalive timer",
+  "meaning": "An optional timer that tests a silent connection, to find out whether the other side still exists.",
+  "topic": "cn-tcp"
+ },
+ {
+  "term": "Delayed ACK",
+  "meaning": "The receiver waits a short time before it sends an ACK, so that one ACK can cover two segments or travel with data.",
+  "topic": "cn-tcp"
+ },
+ {
+  "term": "Wraparound",
+  "meaning": "The sequence numbers reach 2³² - 1 and start again from 0.",
+  "topic": "cn-tcp"
+ },
+ {
+  "term": "NewReno",
+  "meaning": "A version of Reno that handles several losses in one window better.",
+  "topic": "cn-congestion"
+ },
+ {
+  "term": "CUBIC",
+  "meaning": "A newer TCP version in which the window grows as a cubic function of the time since the last loss.",
+  "topic": "cn-congestion"
+ },
+ {
+  "term": "Congestion",
+  "meaning": "Too many packets reach a router, so its buffer fills, delay grows and packets are dropped.",
+  "topic": "cn-congestion"
+ },
+ {
+  "term": "cwnd",
+  "full": "Congestion window",
+  "meaning": "The limit that the sender sets for itself to protect the network.",
+  "topic": "cn-congestion"
+ },
+ {
+  "term": "rwnd",
+  "full": "Receiver window",
+  "meaning": "The free buffer space that the receiver tells the sender in the Window field.",
+  "topic": "cn-congestion"
+ },
+ {
+  "term": "Flow control",
+  "meaning": "Protecting the receiver from a sender that is too fast.",
+  "topic": "cn-congestion"
+ },
+ {
+  "term": "Bandwidth-delay product",
+  "meaning": "Bandwidth times RTT. It is the amount of data in flight that keeps a link busy.",
+  "topic": "cn-congestion"
+ },
+ {
+  "term": "Slow start",
+  "meaning": "The phase in which cwnd grows by 1 MSS for each ACK and so doubles in each RTT.",
+  "topic": "cn-congestion"
+ },
+ {
+  "term": "ssthresh",
+  "full": "Slow start threshold",
+  "meaning": "The window at which TCP changes from slow start to congestion avoidance.",
+  "topic": "cn-congestion"
+ },
+ {
+  "term": "Congestion avoidance",
+  "meaning": "The phase in which cwnd grows by about 1 MSS in each RTT.",
+  "topic": "cn-congestion"
+ },
+ {
+  "term": "Duplicate ACK",
+  "meaning": "The same ACK number again. It shows that a later segment arrived but an earlier one is missing.",
+  "topic": "cn-congestion"
+ },
+ {
+  "term": "Fast retransmit",
+  "meaning": "Resending a segment after 3 duplicate ACKs, without waiting for the timer.",
+  "topic": "cn-congestion"
+ },
+ {
+  "term": "Fast recovery",
+  "meaning": "After a fast retransmit, Reno goes on from half the window instead of starting again from 1.",
+  "topic": "cn-congestion"
+ },
+ {
+  "term": "Tahoe",
+  "meaning": "An old TCP version that goes back to cwnd = 1 after every loss.",
+  "topic": "cn-congestion"
+ },
+ {
+  "term": "Reno",
+  "meaning": "A TCP version that halves the window after 3 duplicate ACKs and goes to 1 only after a timeout.",
+  "topic": "cn-congestion"
+ },
+ {
+  "term": "AIMD",
+  "full": "Additive increase, multiplicative decrease",
+  "meaning": "Add 1 MSS per RTT, halve on loss. It leads flows to equal shares.",
+  "topic": "cn-congestion"
+ },
+ {
+  "term": "ECN",
+  "full": "Explicit congestion notification",
+  "meaning": "Routers mark packets instead of dropping them, to tell senders to slow down.",
+  "topic": "cn-congestion"
+ },
+ {
+  "term": "fork",
+  "meaning": "The Unix call that copies the running process. A server can use it to make one child per client.",
+  "topic": "cn-socket"
+ },
+ {
+  "term": "AF_INET",
+  "meaning": "The constant for IPv4 addresses in the socket calls.",
+  "topic": "cn-socket"
+ },
+ {
+  "term": "shutdown",
+  "meaning": "The call that closes one direction of a connection, while the other can stay open.",
+  "topic": "cn-socket"
+ },
+ {
+  "term": "Network byte order",
+  "meaning": "The byte order used in protocol headers. It is big endian.",
+  "topic": "cn-socket"
+ },
+ {
+  "term": "API",
+  "full": "Application programming interface",
+  "meaning": "A set of functions that a program can call to use a service.",
+  "topic": "cn-socket"
+ },
+ {
+  "term": "Socket",
+  "meaning": "One end point of communication. A program reads and writes through it as through an open file.",
+  "topic": "cn-socket"
+ },
+ {
+  "term": "Socket descriptor",
+  "meaning": "The small number that names a socket in a program.",
+  "topic": "cn-socket"
+ },
+ {
+  "term": "SOCK_STREAM",
+  "meaning": "The socket type for TCP.",
+  "topic": "cn-socket"
+ },
+ {
+  "term": "SOCK_DGRAM",
+  "meaning": "The socket type for UDP.",
+  "topic": "cn-socket"
+ },
+ {
+  "term": "bind",
+  "meaning": "The call that ties a socket to a local IP address and port.",
+  "topic": "cn-socket"
+ },
+ {
+  "term": "listen",
+  "meaning": "The call that makes a TCP socket passive, so that it waits for connections.",
+  "topic": "cn-socket"
+ },
+ {
+  "term": "accept",
+  "meaning": "The call that takes one finished connection from the queue and returns a new socket for it.",
+  "topic": "cn-socket"
+ },
+ {
+  "term": "connect",
+  "meaning": "The call that starts the handshake on TCP. On UDP it only fixes the peer.",
+  "topic": "cn-socket"
+ },
+ {
+  "term": "Backlog",
+  "meaning": "The argument of listen that limits the queue of connections waiting for accept.",
+  "topic": "cn-socket"
+ },
+ {
+  "term": "Blocking call",
+  "meaning": "A call that makes the program wait until it can be done.",
+  "topic": "cn-socket"
+ },
+ {
+  "term": "Concurrent server",
+  "meaning": "A server that uses a child process or thread for each client, so that it serves many at the same time.",
+  "topic": "cn-socket"
+ },
+ {
+  "term": "INADDR_ANY",
+  "meaning": "The address 0.0.0.0 in bind. The server then accepts connections on all its interfaces.",
+  "topic": "cn-socket"
+ },
+ {
+  "term": "Big endian",
+  "meaning": "The high byte is stored or sent first. The network uses this order.",
+  "topic": "cn-socket"
+ },
+ {
+  "term": "Little endian",
+  "meaning": "The low byte is stored first.",
+  "topic": "cn-socket"
+ },
+ {
+  "term": "htons",
+  "full": "Host to network short",
+  "meaning": "Converts a 16 bit number, such as a port, to network byte order. ntohs goes back.",
+  "topic": "cn-socket"
+ },
+ {
+  "term": "htonl",
+  "full": "Host to network long",
+  "meaning": "Converts a 32 bit number, such as an IPv4 address, to network byte order. ntohl goes back.",
+  "topic": "cn-socket"
+ },
+ {
+  "term": "GET",
+  "meaning": "The HTTP method that reads an object.",
+  "topic": "cn-dns-http"
+ },
+ {
+  "term": "POST",
+  "meaning": "The HTTP method that sends data to be processed, such as a form.",
+  "topic": "cn-dns-http"
+ },
+ {
+  "term": "Status code",
+  "meaning": "The three digit number in an HTTP response that tells the result, such as 200 or 404.",
+  "topic": "cn-dns-http"
+ },
+ {
+  "term": "DNS",
+  "full": "Domain Name System",
+  "meaning": "The distributed database that turns names into IP addresses.",
+  "topic": "cn-dns-http"
+ },
+ {
+  "term": "TLD",
+  "full": "Top level domain",
+  "meaning": "The last part of a name, such as com, edu or in.",
+  "topic": "cn-dns-http"
+ },
+ {
+  "term": "Zone",
+  "meaning": "A part of the DNS tree that one owner manages.",
+  "topic": "cn-dns-http"
+ },
+ {
+  "term": "Authoritative server",
+  "meaning": "The DNS server that holds the true records of a zone.",
+  "topic": "cn-dns-http"
+ },
+ {
+  "term": "Resolver",
+  "meaning": "The server that looks up names for your host and keeps the answers for some time.",
+  "topic": "cn-dns-http"
+ },
+ {
+  "term": "Recursive query",
+  "meaning": "A question where the asked server must find the full answer.",
+  "topic": "cn-dns-http"
+ },
+ {
+  "term": "Iterative query",
+  "meaning": "A question where the asked server may answer with the name of the next server to ask.",
+  "topic": "cn-dns-http"
+ },
+ {
+  "term": "Referral",
+  "meaning": "A DNS reply that points to another server.",
+  "topic": "cn-dns-http"
+ },
+ {
+  "term": "TTL (DNS)",
+  "full": "Time to live",
+  "meaning": "The number of seconds that a copy of a DNS record may be kept.",
+  "topic": "cn-dns-http"
+ },
+ {
+  "term": "A record",
+  "meaning": "The DNS record with the IPv4 address of a name. AAAA is the same for IPv6.",
+  "topic": "cn-dns-http"
+ },
+ {
+  "term": "NS record",
+  "full": "Name server record",
+  "meaning": "The DNS record that names the server of a zone.",
+  "topic": "cn-dns-http"
+ },
+ {
+  "term": "CNAME record",
+  "full": "Canonical name record",
+  "meaning": "The DNS record that gives the real name for an alias.",
+  "topic": "cn-dns-http"
+ },
+ {
+  "term": "MX record",
+  "full": "Mail exchange record",
+  "meaning": "The DNS record that names the mail server of a domain. The lowest preference number is tried first.",
+  "topic": "cn-dns-http"
+ },
+ {
+  "term": "PTR record",
+  "full": "Pointer record",
+  "meaning": "The DNS record that gives the name for an address.",
+  "topic": "cn-dns-http"
+ },
+ {
+  "term": "SOA record",
+  "full": "Start of authority record",
+  "meaning": "The DNS record with the basic data of a zone.",
+  "topic": "cn-dns-http"
+ },
+ {
+  "term": "Zone transfer",
+  "meaning": "Copying all records of a zone to another server. It uses TCP.",
+  "topic": "cn-dns-http"
+ },
+ {
+  "term": "HTTP",
+  "full": "Hypertext Transfer Protocol",
+  "meaning": "The request and response protocol of the web.",
+  "topic": "cn-dns-http"
+ },
+ {
+  "term": "HTTPS",
+  "full": "HTTP Secure",
+  "meaning": "HTTP with encryption, on port 443.",
+  "topic": "cn-dns-http"
+ },
+ {
+  "term": "URL",
+  "full": "Uniform resource locator",
+  "meaning": "A web address: protocol, host, port and path.",
+  "topic": "cn-dns-http"
+ },
+ {
+  "term": "Stateless",
+  "meaning": "The server does not have to remember earlier requests.",
+  "topic": "cn-dns-http"
+ },
+ {
+  "term": "Cookie",
+  "meaning": "A small text that a server gives to a browser, which sends it back with later requests.",
+  "topic": "cn-dns-http"
+ },
+ {
+  "term": "Idempotent",
+  "meaning": "Doing it twice has the same intended effect as doing it once.",
+  "topic": "cn-dns-http"
+ },
+ {
+  "term": "Non-persistent HTTP",
+  "meaning": "A new TCP connection for each object.",
+  "topic": "cn-dns-http"
+ },
+ {
+  "term": "Persistent HTTP",
+  "meaning": "One TCP connection is used for many objects of the same server.",
+  "topic": "cn-dns-http"
+ },
+ {
+  "term": "Pipelining",
+  "meaning": "Sending several requests without waiting for the replies.",
+  "topic": "cn-dns-http"
+ },
+ {
+  "term": "Head-of-line blocking",
+  "meaning": "One slow or lost item holds back everything behind it.",
+  "topic": "cn-dns-http"
+ },
+ {
+  "term": "QUIC",
+  "meaning": "A transport protocol on top of UDP. HTTP/3 uses it.",
+  "topic": "cn-dns-http"
+ },
+ {
+  "term": "Proxy",
+  "meaning": "A server in the middle that many users share. It can keep copies of web objects.",
+  "topic": "cn-dns-http"
+ },
+ {
+  "term": "Conditional GET",
+  "meaning": "A GET that asks for the object only if it has changed. The reply 304 means that the copy is still good.",
+  "topic": "cn-dns-http"
+ },
+ {
+  "term": "ETag",
+  "full": "Entity tag",
+  "meaning": "A label for one version of a web object. A cache can use it to ask if its copy is still good.",
+  "topic": "cn-dns-http"
+ },
+ {
+  "term": "Hit rate",
+  "meaning": "The part of the requests that a cache can answer itself.",
+  "topic": "cn-dns-http"
+ },
+ {
+  "term": "Frame",
+  "meaning": "The unit of data that one machine sends to its neighbour on the same link.",
+  "topic": "cn-old-link"
+ },
+ {
+  "term": "Framing",
+  "meaning": "Marking where a frame begins and ends.",
+  "topic": "cn-old-link"
+ },
+ {
+  "term": "Flag",
+  "meaning": "A special pattern that marks the beginning and end of a frame, for example 01111110.",
+  "topic": "cn-old-link"
+ },
+ {
+  "term": "Bit stuffing",
+  "meaning": "Adding a 0 after every five 1s in the data, so that the data never looks like the flag.",
+  "topic": "cn-old-link"
+ },
+ {
+  "term": "Byte stuffing",
+  "meaning": "Putting an escape byte in front of each flag or escape byte in the data.",
+  "topic": "cn-old-link"
+ },
+ {
+  "term": "ESC",
+  "full": "Escape byte",
+  "meaning": "The byte that says: the next byte is data, not a flag.",
+  "topic": "cn-old-link"
+ },
+ {
+  "term": "LAN",
+  "full": "Local area network",
+  "meaning": "A network in one building or room.",
+  "topic": "cn-old-link"
+ },
+ {
+  "term": "Bridge",
+  "meaning": "A device that joins LANs and sends frames on by their MAC address. A switch is a bridge with many ports.",
+  "topic": "cn-old-link"
+ },
+ {
+  "term": "Learning table",
+  "meaning": "The table of a bridge that says behind which port each MAC address is.",
+  "topic": "cn-old-link"
+ },
+ {
+  "term": "Spanning tree",
+  "meaning": "A set of links with exactly one path between any two LANs. Bridges block the other ports to avoid loops.",
+  "topic": "cn-old-link"
+ },
+ {
+  "term": "Root bridge",
+  "meaning": "The bridge with the smallest ID. The spanning tree is built from it.",
+  "topic": "cn-old-link"
+ },
+ {
+  "term": "Designated bridge",
+  "meaning": "The bridge that carries the traffic of one LAN towards the root.",
+  "topic": "cn-old-link"
+ },
+ {
+  "term": "BPDU",
+  "full": "Bridge protocol data unit",
+  "meaning": "The small message with which bridges build the spanning tree.",
+  "topic": "cn-old-link"
+ },
+ {
+  "term": "Router",
+  "meaning": "A device that joins networks and passes packets between them.",
+  "topic": "cn-old-routing"
+ },
+ {
+  "term": "Hop",
+  "meaning": "One step of a packet over a link from one router to the next.",
+  "topic": "cn-old-routing"
+ },
+ {
+  "term": "Flooding",
+  "meaning": "Sending a packet on every link except the one it came from.",
+  "topic": "cn-old-routing"
+ },
+ {
+  "term": "Dijkstra algorithm",
+  "meaning": "Finds the cheapest paths by fixing the nearest unfinished node again and again. Costs must not be negative.",
+  "topic": "cn-old-routing"
+ },
+ {
+  "term": "Bellman-Ford algorithm",
+  "meaning": "Finds the cheapest paths by repeating: smallest of link cost plus distance of the neighbour.",
+  "topic": "cn-old-routing"
+ },
+ {
+  "term": "Link state routing",
+  "meaning": "Every router floods the state of its links, so all routers have the same map and compute paths on it.",
+  "topic": "cn-old-routing"
+ },
+ {
+  "term": "MAC address",
+  "full": "Media access control address",
+  "meaning": "The 48 bit hardware address of a network card. It is used only on one link.",
+  "topic": "cn-old-support"
+ },
+ {
+  "term": "ARP",
+  "full": "Address Resolution Protocol",
+  "meaning": "Finds the MAC address for an IP address on the same LAN.",
+  "topic": "cn-old-support"
+ },
+ {
+  "term": "Broadcast",
+  "meaning": "Sending one message to all machines on a link.",
+  "topic": "cn-old-support"
+ },
+ {
+  "term": "Unicast",
+  "meaning": "Sending a message to one machine.",
+  "topic": "cn-old-support"
+ },
+ {
+  "term": "Multicast",
+  "meaning": "Sending a message to a group of machines.",
+  "topic": "cn-old-support"
+ },
+ {
+  "term": "Default router",
+  "meaning": "The router to which a host sends all packets for other networks.",
+  "topic": "cn-old-support"
+ },
+ {
+  "term": "DHCP",
+  "full": "Dynamic Host Configuration Protocol",
+  "meaning": "Gives a host its IP address, mask, default router and DNS server for a limited time.",
+  "topic": "cn-old-support"
+ },
+ {
+  "term": "Lease",
+  "meaning": "The time for which DHCP lends an address.",
+  "topic": "cn-old-support"
+ },
+ {
+  "term": "Relay agent",
+  "meaning": "A machine, often a router, that passes DHCP messages to a server in another network.",
+  "topic": "cn-old-support"
+ },
+ {
+  "term": "ICMP",
+  "full": "Internet Control Message Protocol",
+  "meaning": "Carries error messages and tests for IP.",
+  "topic": "cn-old-support"
+ },
+ {
+  "term": "ping",
+  "meaning": "A tool that tests whether a host answers, with ICMP echo messages.",
+  "topic": "cn-old-support"
+ },
+ {
+  "term": "traceroute",
+  "meaning": "A tool that finds the routers on a path by sending packets with TTL 1, 2, 3 and so on.",
+  "topic": "cn-old-support"
+ },
+ {
+  "term": "IGMP",
+  "full": "Internet Group Management Protocol",
+  "meaning": "Lets hosts join and leave multicast groups. It runs directly on IP.",
+  "topic": "cn-old-support"
+ },
+ {
+  "term": "RIP",
+  "full": "Routing Information Protocol",
+  "meaning": "A distance vector routing protocol that runs on UDP.",
+  "topic": "cn-old-support"
+ },
+ {
+  "term": "OSPF",
+  "full": "Open Shortest Path First",
+  "meaning": "A link state routing protocol that runs directly on IP.",
+  "topic": "cn-old-support"
+ },
+ {
+  "term": "OSI model",
+  "full": "Open Systems Interconnection model",
+  "meaning": "A reference model that cuts networking into seven layers.",
+  "topic": "cn-old-models-udp"
+ },
+ {
+  "term": "TCP/IP model",
+  "meaning": "The layer model of the Internet: link, internet, transport and application.",
+  "topic": "cn-old-models-udp"
+ },
+ {
+  "term": "Layer",
+  "meaning": "A part of the network software that does one job, uses the layer below and serves the layer above.",
+  "topic": "cn-old-models-udp"
+ },
+ {
+  "term": "Encapsulation",
+  "meaning": "Each layer puts its own header in front of the data of the layer above.",
+  "topic": "cn-old-models-udp"
+ },
+ {
+  "term": "Session layer",
+  "meaning": "OSI layer 5. It controls the dialogue between two programs.",
+  "topic": "cn-old-models-udp"
+ },
+ {
+  "term": "Presentation layer",
+  "meaning": "OSI layer 6. It handles data format, encryption and compression.",
+  "topic": "cn-old-models-udp"
+ },
+ {
+  "term": "UDP",
+  "full": "User Datagram Protocol",
+  "meaning": "A simple transport protocol: ports, length and checksum, but no connection and no resending.",
+  "topic": "cn-old-models-udp"
+ },
+ {
+  "term": "Datagram",
+  "meaning": "A message that is sent on its own, without a connection.",
+  "topic": "cn-old-models-udp"
+ },
+ {
+  "term": "Multiplexing",
+  "meaning": "Many programs share one network connection, kept apart by their ports.",
+  "topic": "cn-old-models-udp"
+ },
+ {
+  "term": "SMTP",
+  "full": "Simple Mail Transfer Protocol",
+  "meaning": "Sends mail to a server and between servers, on TCP port 25.",
+  "topic": "cn-old-apps"
+ },
+ {
+  "term": "POP3",
+  "full": "Post Office Protocol version 3",
+  "meaning": "Reads mail from a server, usually by downloading it. TCP port 110.",
+  "topic": "cn-old-apps"
+ },
+ {
+  "term": "IMAP",
+  "full": "Internet Message Access Protocol",
+  "meaning": "Reads mail that stays in folders on the server. TCP port 143.",
+  "topic": "cn-old-apps"
+ },
+ {
+  "term": "MIME",
+  "full": "Multipurpose Internet Mail Extensions",
+  "meaning": "A format for putting pictures and other languages into mail.",
+  "topic": "cn-old-apps"
+ },
+ {
+  "term": "Base64",
+  "meaning": "A way to write binary data as text: 3 bytes become 4 characters.",
+  "topic": "cn-old-apps"
+ },
+ {
+  "term": "FTP",
+  "full": "File Transfer Protocol",
+  "meaning": "Copies files, with one connection for commands and new ones for data.",
+  "topic": "cn-old-apps"
+ },
+ {
+  "term": "Out of band",
+  "meaning": "Commands use a separate connection from the data, as in FTP.",
+  "topic": "cn-old-apps"
+ },
+ {
+  "term": "In band",
+  "meaning": "Commands and data use the same connection, as in HTTP.",
+  "topic": "cn-old-apps"
+ },
+ {
+  "term": "Active mode (FTP)",
+  "meaning": "The server opens the data connection to the client, from port 20.",
+  "topic": "cn-old-apps"
+ },
+ {
+  "term": "Passive mode (FTP)",
+  "meaning": "The client opens the data connection to a port that the server names.",
+  "topic": "cn-old-apps"
+ },
+ {
+  "term": "SSH",
+  "full": "Secure Shell",
+  "meaning": "Gives you an encrypted command line on another machine. Port 22.",
+  "topic": "cn-old-apps"
+ },
+ {
+  "term": "Telnet",
+  "meaning": "Gives you a command line on another machine without encryption. Port 23.",
+  "topic": "cn-old-apps"
+ },
+ {
+  "term": "Directed broadcast",
+  "meaning": "The last address of one named network, for example 172.20.95.255 for 172.20.88.0/21. It means all hosts of that network.",
+  "topic": "cn-cidr"
+ },
+ {
+  "term": "Iterative server",
+  "meaning": "A server that finishes one client before it takes the next one.",
+  "topic": "cn-socket"
+ },
+ {
+  "term": "Passive socket",
+  "meaning": "A TCP socket after listen. It waits for connections and does not call others.",
+  "topic": "cn-socket"
+ },
+ {
+  "term": "SO_REUSEADDR",
+  "meaning": "A socket option that lets a restarted server bind its port again while old connections are in TIME_WAIT.",
+  "topic": "cn-socket"
+ },
+ {
+  "term": "Safe method",
+  "meaning": "An HTTP method that only reads, such as GET and HEAD.",
+  "topic": "cn-dns-http"
+ },
+ {
+  "term": "Demultiplexing",
+  "meaning": "At the receiver: giving each arriving segment or datagram to the right program by its port.",
+  "topic": "cn-old-models-udp"
+ }
+]

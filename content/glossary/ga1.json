@@ -1,0 +1,430 @@
+[
+ {
+  "term": "Clause",
+  "meaning": "A group of words with its own subject and verb, such as \"the rain stopped\".",
+  "topic": "ga-grammar"
+ },
+ {
+  "term": "Phrase",
+  "meaning": "A group of words without a subject and verb pair, such as \"after the rain\".",
+  "topic": "ga-grammar"
+ },
+ {
+  "term": "Subject (grammar)",
+  "meaning": "Who or what does the action or is described by the verb. The verb agrees with it.",
+  "topic": "ga-grammar"
+ },
+ {
+  "term": "Object (grammar)",
+  "meaning": "The person or thing that receives the action: \"the ball\" in \"Ravi kicked the ball\".",
+  "topic": "ga-grammar"
+ },
+ {
+  "term": "Noun",
+  "meaning": "A word that names a person, thing or idea: student, advice, honesty.",
+  "topic": "ga-grammar"
+ },
+ {
+  "term": "Pronoun",
+  "meaning": "A word used in place of a noun: he, them, whose.",
+  "topic": "ga-grammar"
+ },
+ {
+  "term": "Adjective",
+  "meaning": "A word that describes a noun: a quick reply.",
+  "topic": "ga-grammar"
+ },
+ {
+  "term": "Adverb",
+  "meaning": "A word that describes a verb, an adjective or another adverb: she replied quickly.",
+  "topic": "ga-grammar"
+ },
+ {
+  "term": "Preposition",
+  "meaning": "A word that links a noun to the rest of the sentence: on the table, at noon.",
+  "topic": "ga-grammar"
+ },
+ {
+  "term": "Conjunction",
+  "meaning": "A word that joins words or clauses: and, although, because.",
+  "topic": "ga-grammar"
+ },
+ {
+  "term": "Article",
+  "meaning": "The words a, an and the. They show whether a noun is general or already known.",
+  "topic": "ga-grammar"
+ },
+ {
+  "term": "Countable noun",
+  "meaning": "A noun you can count: one pen, two pens. It takes many and few.",
+  "topic": "ga-grammar"
+ },
+ {
+  "term": "Uncountable noun",
+  "meaning": "A noun you cannot count: water, advice, furniture. It takes much and little, a singular verb, and normally no a/an.",
+  "topic": "ga-grammar"
+ },
+ {
+  "term": "Tense",
+  "meaning": "The form of a verb that shows when an action happens.",
+  "topic": "ga-grammar"
+ },
+ {
+  "term": "V3",
+  "full": "Past participle",
+  "meaning": "The third form of a verb, used after has, have, had and be: gone, written, eaten.",
+  "topic": "ga-grammar"
+ },
+ {
+  "term": "Past perfect",
+  "meaning": "had + V3. It marks the earlier of two past actions: \"The train had left before we arrived.\"",
+  "topic": "ga-grammar"
+ },
+ {
+  "term": "Present perfect",
+  "meaning": "has/have + V3. It links a past action with now, so it does not go with a finished time such as yesterday.",
+  "topic": "ga-grammar"
+ },
+ {
+  "term": "Conditional",
+  "meaning": "A sentence with an if-part and a main part. The verb forms show how real the condition is.",
+  "topic": "ga-grammar"
+ },
+ {
+  "term": "Subject-verb agreement",
+  "meaning": "The rule that a singular subject takes a singular verb and a plural subject a plural verb.",
+  "topic": "ga-grammar"
+ },
+ {
+  "term": "Modal verb",
+  "meaning": "A helping verb such as can, must, should or may. The plain verb follows it.",
+  "topic": "ga-grammar"
+ },
+ {
+  "term": "Passive voice",
+  "meaning": "A form in which the subject receives the action: normally be + V3, as in \"The code was written by Riya.\"",
+  "topic": "ga-grammar"
+ },
+ {
+  "term": "Reported speech",
+  "meaning": "Telling what somebody said without quoting the exact words: He said that he was busy.",
+  "topic": "ga-grammar"
+ },
+ {
+  "term": "Gerund",
+  "meaning": "An -ing form used like a noun: \"She avoids driving.\"",
+  "topic": "ga-grammar"
+ },
+ {
+  "term": "Infinitive",
+  "meaning": "The plain verb, often with \"to\": \"They decided to wait.\"",
+  "topic": "ga-grammar"
+ },
+ {
+  "term": "Comparative",
+  "meaning": "The form that compares two sides: taller, more useful. It is used with \"than\".",
+  "topic": "ga-grammar"
+ },
+ {
+  "term": "Superlative",
+  "meaning": "The form that picks the top or bottom of a group: the tallest, the most useful.",
+  "topic": "ga-grammar"
+ },
+ {
+  "term": "Ordinal",
+  "meaning": "A number word that gives a position: first, second, third.",
+  "topic": "ga-grammar"
+ },
+ {
+  "term": "Relative pronoun",
+  "meaning": "A word that joins a describing clause to a noun: who, which, that, whose.",
+  "topic": "ga-grammar"
+ },
+ {
+  "term": "Subjunctive",
+  "meaning": "The plain verb used for every person after suggest, recommend, demand or insist: \"I suggest that he take a break.\"",
+  "topic": "ga-grammar"
+ },
+ {
+  "term": "Parallel form",
+  "meaning": "Items in a list or pair that have the same shape: reading, writing and swimming.",
+  "topic": "ga-grammar"
+ },
+ {
+  "term": "Collective noun",
+  "meaning": "A word for a group, such as team or committee. It is usually singular when the group acts as one unit.",
+  "topic": "ga-grammar"
+ },
+ {
+  "term": "Synonym",
+  "meaning": "A word with nearly the same meaning as another: quick and fast.",
+  "topic": "ga-vocab"
+ },
+ {
+  "term": "Antonym",
+  "meaning": "A word with the opposite meaning: quick and slow.",
+  "topic": "ga-vocab"
+ },
+ {
+  "term": "Idiom",
+  "meaning": "A group of words whose meaning you cannot get from the single words: \"bite the bullet\" means accept something hard and do it.",
+  "topic": "ga-vocab"
+ },
+ {
+  "term": "Phrasal verb",
+  "meaning": "A verb plus a small word that together have a new meaning: \"put off\" means postpone.",
+  "topic": "ga-vocab"
+ },
+ {
+  "term": "Prefix",
+  "meaning": "A part added at the front of a word that changes its meaning: mis- in mislead.",
+  "topic": "ga-vocab"
+ },
+ {
+  "term": "Suffix",
+  "meaning": "A part added at the end of a word. It often shows the part of speech: -ness makes a noun.",
+  "topic": "ga-vocab"
+ },
+ {
+  "term": "Root (of a word)",
+  "meaning": "The main part of a word, to which prefixes and suffixes are added.",
+  "topic": "ga-vocab"
+ },
+ {
+  "term": "Signal word",
+  "meaning": "A word such as although or because that tells you whether a sentence turns or goes on in the same direction.",
+  "topic": "ga-vocab"
+ },
+ {
+  "term": "Tone (of a word)",
+  "meaning": "Whether a word praises, blames or is neutral: thrifty praises, stingy blames.",
+  "topic": "ga-vocab"
+ },
+ {
+  "term": "Degree of intensity",
+  "meaning": "How strong a word is. Warm, hot, scorching rise in intensity.",
+  "topic": "ga-vocab"
+ },
+ {
+  "term": "Inference",
+  "meaning": "A conclusion that is not written in the text but follows from it. In GATE it must be certain.",
+  "topic": "ga-reading"
+ },
+ {
+  "term": "Main idea",
+  "meaning": "The one point that the whole passage supports. It is neither a single detail nor a new topic.",
+  "topic": "ga-reading"
+ },
+ {
+  "term": "Denial test",
+  "meaning": "A check for inference: assume the option is false. If the passage then breaks, the option follows.",
+  "topic": "ga-reading"
+ },
+ {
+  "term": "Extreme word",
+  "meaning": "A word that leaves no exception: always, never, all, none, only. The passage must be just as strong.",
+  "topic": "ga-reading"
+ },
+ {
+  "term": "False cause",
+  "meaning": "Treating two events that happen together as cause and effect although the text does not say so.",
+  "topic": "ga-reading"
+ },
+ {
+  "term": "Metaphor",
+  "meaning": "A picture that says one thing is another: \"Her words were a warm blanket.\"",
+  "topic": "ga-reading"
+ },
+ {
+  "term": "Simile",
+  "meaning": "A comparison with \"like\" or \"as\": \"The road shone like a mirror.\"",
+  "topic": "ga-reading"
+ },
+ {
+  "term": "Personification",
+  "meaning": "Giving human acts or feelings to a thing: \"The old door complained.\"",
+  "topic": "ga-reading"
+ },
+ {
+  "term": "Irony",
+  "meaning": "Saying the opposite of what is meant, such as \"What lovely weather!\" in a storm.",
+  "topic": "ga-reading"
+ },
+ {
+  "term": "Tone (of a passage)",
+  "meaning": "The feeling of the writer behind the words, such as neutral, critical, sceptical or appreciative.",
+  "topic": "ga-reading"
+ },
+ {
+  "term": "Coherent passage",
+  "meaning": "A text whose sentences fit together in a logical order.",
+  "topic": "ga-sequencing"
+ },
+ {
+  "term": "Hook (sentence order)",
+  "meaning": "A small word or phrase that ties a sentence to an earlier one, such as he, this event or therefore.",
+  "topic": "ga-sequencing"
+ },
+ {
+  "term": "Opener",
+  "meaning": "The sentence that can stand first because it introduces its topic and leans on nothing before it.",
+  "topic": "ga-sequencing"
+ },
+ {
+  "term": "Deduction",
+  "meaning": "Reasoning from given rules to a result that must be true if the rules are true.",
+  "topic": "ga-logic"
+ },
+ {
+  "term": "Induction (reasoning)",
+  "meaning": "Reasoning from examples to a likely general rule. One counterexample can break it.",
+  "topic": "ga-logic"
+ },
+ {
+  "term": "Counterexample",
+  "meaning": "A single case that shows a general claim is false.",
+  "topic": "ga-logic"
+ },
+ {
+  "term": "Premise",
+  "meaning": "A given statement that you accept as true and reason from.",
+  "topic": "ga-logic"
+ },
+ {
+  "term": "Conclusion",
+  "meaning": "The statement that is claimed to follow from the premises.",
+  "topic": "ga-logic"
+ },
+ {
+  "term": "P → Q",
+  "meaning": "\"If P then Q\". It is broken only when P is true and Q is false.",
+  "topic": "ga-logic"
+ },
+ {
+  "term": "Contrapositive",
+  "meaning": "For \"if P then Q\" it is \"if not Q then not P\". It always has the same truth as the original.",
+  "topic": "ga-logic"
+ },
+ {
+  "term": "Converse",
+  "meaning": "For \"if P then Q\" it is \"if Q then P\". It does not follow from the original.",
+  "topic": "ga-logic"
+ },
+ {
+  "term": "Inverse",
+  "meaning": "For \"if P then Q\" it is \"if not P then not Q\". It does not follow from the original.",
+  "topic": "ga-logic"
+ },
+ {
+  "term": "Necessary condition",
+  "meaning": "Something without which a result is impossible. In P → Q, Q is necessary for P.",
+  "topic": "ga-logic"
+ },
+ {
+  "term": "Sufficient condition",
+  "meaning": "Something that is enough to guarantee a result. In P → Q, P is sufficient for Q.",
+  "topic": "ga-logic"
+ },
+ {
+  "term": "Syllogism",
+  "meaning": "A problem with two or more \"all, no, some\" statements and conclusions that may or may not follow.",
+  "topic": "ga-logic"
+ },
+ {
+  "term": "Some (in logic)",
+  "meaning": "At least one, and possibly all.",
+  "topic": "ga-logic"
+ },
+ {
+  "term": "Analogy",
+  "meaning": "A statement that two pairs have the same relation: bird is to nest as bee is to hive.",
+  "topic": "ga-analogy"
+ },
+ {
+  "term": "A : B :: C : D",
+  "meaning": "Read \"A is to B as C is to D\". The sign : means \"is to\" and :: means \"as\".",
+  "topic": "ga-analogy"
+ },
+ {
+  "term": "Bridge sentence",
+  "meaning": "An exact sentence that states the relation of the first pair and is then tested on the second pair.",
+  "topic": "ga-analogy"
+ },
+ {
+  "term": "Opposite letter",
+  "meaning": "The letter at the same place from the other end of the alphabet: A and Z, B and Y. The two positions add up to 27.",
+  "topic": "ga-analogy"
+ },
+ {
+  "term": "Letter shift",
+  "meaning": "Moving a letter by a fixed number of places in the alphabet: D moved by +2 is F.",
+  "topic": "ga-analogy"
+ },
+ {
+  "term": "Coding and decoding",
+  "meaning": "Finding the rule that turns a word into its code, and then using it on another word.",
+  "topic": "ga-reasoning"
+ },
+ {
+  "term": "Palindrome",
+  "meaning": "A word or number that reads the same forwards and backwards, such as LEVEL.",
+  "topic": "ga-reasoning"
+ },
+ {
+  "term": "Sibling",
+  "meaning": "A brother or sister.",
+  "topic": "ga-reasoning"
+ },
+ {
+  "term": "Clockwise",
+  "meaning": "Turning the way the hands of a clock move. A right turn is clockwise.",
+  "topic": "ga-reasoning"
+ },
+ {
+  "term": "Anticlockwise",
+  "meaning": "Turning against the way the hands of a clock move. A left turn is anticlockwise.",
+  "topic": "ga-reasoning"
+ },
+ {
+  "term": "Leap year",
+  "meaning": "A year with 366 days. It is divisible by 4, but a century year must be divisible by 400.",
+  "topic": "ga-reasoning"
+ },
+ {
+  "term": "Prime number",
+  "meaning": "A whole number greater than 1 with exactly two factors, 1 and itself. 2 is the only even prime.",
+  "topic": "ga-reasoning"
+ },
+ {
+  "term": "HCF",
+  "full": "Highest common factor",
+  "meaning": "The largest number that divides all the given numbers: HCF of 84 and 120 is 12.",
+  "topic": "ga-reasoning"
+ },
+ {
+  "term": "LCM",
+  "full": "Lowest common multiple",
+  "meaning": "The smallest positive number that all the given numbers divide: LCM of 6, 8 and 9 is 72.",
+  "topic": "ga-reasoning"
+ },
+ {
+  "term": "Remainder",
+  "meaning": "What is left after dividing. 17 divided by 5 leaves remainder 2.",
+  "topic": "ga-reasoning"
+ },
+ {
+  "term": "Knock-out tournament",
+  "meaning": "A contest in which the loser of each game leaves. With n players and no draws it needs n − 1 games.",
+  "topic": "ga-reasoning"
+ },
+ {
+  "term": "Round trip",
+  "meaning": "A trip that starts at a city, visits every other city exactly once and returns to the start.",
+  "topic": "ga-reasoning"
+ },
+ {
+  "term": "Pythagoras theorem",
+  "meaning": "In a right-angled triangle, the square of the longest side is the sum of the squares of the other two sides.",
+  "topic": "ga-reasoning"
+ }
+]

@@ -1,0 +1,154 @@
+{
+ "id": "cn-old-routing",
+ "blocks": [
+  {
+   "t": "p",
+   "text": "This topic comes from the older syllabus. The GATE 2027 syllabus does not name it, so read it once. It still helps you to understand link state routing."
+  },
+  {
+   "t": "h",
+   "text": "Flooding: the simplest way to deliver"
+  },
+  {
+   "t": "p",
+   "text": "Imagine that you must get news to everybody in a town and you have no map. You tell all your neighbours, and each tells all of theirs. **Flooding** does this with packets: a router sends each incoming packet on **every link except the one it came from**. It needs no routing table and no knowledge of the network."
+  },
+  {
+   "t": "p",
+   "text": "The danger is clear. If the network has a loop, copies go around forever and their number grows. There are two cures:"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Hop limit**: each packet carries a counter. Every router lowers it by 1, and drops the packet at 0.",
+    "**Remember**: each packet carries its source and a sequence number. A router that has seen this pair before drops the copy."
+   ]
+  },
+  {
+   "t": "graph",
+   "caption": "A small network with link costs. It is used in both examples below.",
+   "nodes": [
+    {
+     "id": "a",
+     "label": "A",
+     "x": 0,
+     "y": 1,
+     "hl": true
+    },
+    {
+     "id": "b",
+     "label": "B",
+     "x": 1.6,
+     "y": 0
+    },
+    {
+     "id": "c",
+     "label": "C",
+     "x": 1.6,
+     "y": 2
+    },
+    {
+     "id": "d",
+     "label": "D",
+     "x": 3.2,
+     "y": 1
+    }
+   ],
+   "edges": [
+    {
+     "from": "a",
+     "to": "b",
+     "label": "2",
+     "dir": false
+    },
+    {
+     "from": "a",
+     "to": "c",
+     "label": "5",
+     "dir": false
+    },
+    {
+     "from": "b",
+     "to": "c",
+     "label": "1",
+     "dir": false
+    },
+    {
+     "from": "b",
+     "to": "d",
+     "label": "6",
+     "dir": false
+    },
+    {
+     "from": "c",
+     "to": "d",
+     "label": "2",
+     "dir": false
+    }
+   ]
+  },
+  {
+   "t": "example",
+   "title": "Count the copies",
+   "problem": "A floods one packet in the network above. Each router remembers the packet and drops repeats. How many times is the packet sent on a link in total?",
+   "steps": [
+    "A sends on both its links: 2.",
+    "B gets it first from A and sends to C and D: 2. C gets it first from A and sends to B and D: 2.",
+    "D gets two copies. It forwards only the first, to its one other link: 1.",
+    "B and C get repeats and drop them.",
+    "Total 2 + 2 + 2 + 1 = 7."
+   ],
+   "answer": "7 transmissions"
+  },
+  {
+   "t": "p",
+   "text": "In general, the source sends on all its links, and every other router on all links but one. The sum of all link ends is 2E, so:"
+  },
+  {
+   "t": "formula",
+   "text": "Transmissions = 2E - (N - 1)",
+   "where": "E links (each joins two routers) and N routers in a connected network. No copy is lost, the hop limit is not reached, the source sends once on all its links, and every other router forwards only the first copy, on all links but the one it came from. Copies that are later dropped are counted too. Here 2 × 5 - 3 = 7."
+  },
+  {
+   "t": "p",
+   "text": "Flooding tries all paths, so if no copy is lost and the hop limit is large enough, the first copy to arrive took the fastest path. It also survives broken links, as long as any path is left. The price is a lot of traffic. **Link state routing** uses reliable flooding to give every router the same map."
+  },
+  {
+   "t": "h",
+   "text": "Shortest path routing"
+  },
+  {
+   "t": "p",
+   "text": "When each router has the map, it can compute the cheapest path to every other router. **Dijkstra** does it like this: keep a tentative distance for each router. Again and again, take the nearest router that is not finished, fix its distance, and see if the way through it is better for its neighbours. This is right only if **no cost is negative**, because then no later detour can make a fixed distance smaller. **Bellman-Ford** instead repeats the step \"my distance = cheapest over my neighbours of (link cost + neighbour distance)\". Distance vector routing is built on it."
+  },
+  {
+   "t": "example",
+   "title": "Dijkstra from A",
+   "problem": "Find the cheapest distances and the next hop from A in the network above.",
+   "steps": [
+    "Start: A = 0, B = 2, C = 5, D = ∞.",
+    "Take B (2). C through B = 2 + 1 = 3, better than 5. D through B = 2 + 6 = 8.",
+    "Take C (3). D through C = 3 + 2 = 5, better than 8.",
+    "Take D (5). Finished.",
+    "The path to D is A, B, C, D. So the next hop from A is B for all three."
+   ],
+   "answer": "B = 2, C = 3, D = 5, next hop always B"
+  },
+  {
+   "t": "check",
+   "q": "Why does flooding need no routing table?",
+   "a": "A router makes no choice. It sends on every link except the one the packet came from."
+  },
+  {
+   "t": "check",
+   "q": "A connected network has 6 routers and 7 links. One packet is flooded and routers drop repeats. How many transmissions?",
+   "a": "2 × 7 - (6 - 1) = 9."
+  },
+  {
+   "t": "check",
+   "q": "Name two ways to stop endless copies.",
+   "a": "A hop limit in the packet, or remembering (source, sequence number) and dropping repeats."
+  }
+ ]
+}

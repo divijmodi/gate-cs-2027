@@ -1,0 +1,1639 @@
+{
+ "id": "pds",
+ "name": "Programming and Data Structures",
+ "sources": [
+  {
+   "title": "GATE CS 2022 question paper (official)",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf"
+  },
+  {
+   "title": "GATE CS 2023 question paper (official)",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf"
+  },
+  {
+   "title": "GATE CS 2026 Set 1 question paper (official)",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf"
+  },
+  {
+   "title": "GATE CS 2026 Set 2 question paper (official)",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf"
+  },
+  {
+   "title": "GATE CS 2025 Set 1 question paper (official)",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf"
+  },
+  {
+   "title": "GATE CS 2025 Set 2 question paper (official)",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2025/CS22025.pdf"
+  },
+  {
+   "title": "GATE CS 2024 Set 1 question paper (official)",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf"
+  },
+  {
+   "title": "GATE CS 2024 Set 2 question paper (official)",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf"
+  },
+  {
+   "title": "GATE CS 2026 Set 1 answer key (official)",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS1_Keys.pdf"
+  },
+  {
+   "title": "GATE CS 2026 Set 2 answer key (official)",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS2_Keys.pdf"
+  },
+  {
+   "title": "GATE CS 2025 Set 1 answer key (official)",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS1_Keys.pdf"
+  },
+  {
+   "title": "GATE CS 2025 Set 2 answer key (official)",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS2_Keys.pdf"
+  },
+  {
+   "title": "GATE CS 2024 Set 1 answer key (official)",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2024/CS1FinalAnswerKey.pdf"
+  },
+  {
+   "title": "GATE CS 2024 Set 2 answer key (official)",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2024/CS2FinalAnswerKey.pdf"
+  },
+  {
+   "title": "GATE CS 2023 answer key (official)",
+   "url": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2023/CS_ANS_GATE2023.pdf"
+  },
+  {
+   "title": "GATE CS 2022 answer key (official)",
+   "url": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2022/cs_2022.pdf"
+  },
+  {
+   "title": "GATE CS 2021 Set 1 and Set 2 answer key (official)",
+   "url": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf"
+  },
+  {
+   "title": "GATE Overflow: GATE CSE 2021 Set 1 Question 10",
+   "url": "https://gateoverflow.in/357442/gate-cse-2021-set-1-question-10"
+  },
+  {
+   "title": "cppreference: C operator precedence",
+   "url": "https://en.cppreference.com/w/c/language/operator_precedence"
+  },
+  {
+   "title": "cppreference: C order of evaluation",
+   "url": "https://en.cppreference.com/w/c/language/eval_order"
+  },
+  {
+   "title": "cppreference: C storage-class specifiers",
+   "url": "https://en.cppreference.com/w/c/language/storage_duration"
+  },
+  {
+   "title": "Wikipedia: AVL tree",
+   "url": "https://en.wikipedia.org/wiki/AVL_tree"
+  },
+  {
+   "title": "Princeton Algorithms, 4th ed.: cheat sheet",
+   "url": "https://algs4.cs.princeton.edu/cheatsheet/"
+  },
+  {
+   "title": "cppreference: C arithmetic operators",
+   "url": "https://en.cppreference.com/w/c/language/operator_arithmetic"
+  },
+  {
+   "title": "cppreference: C undefined, unspecified and implementation-defined behaviour",
+   "url": "https://en.cppreference.com/w/c/language/behavior"
+  },
+  {
+   "title": "cppreference: C sizeof operator",
+   "url": "https://en.cppreference.com/w/c/language/sizeof"
+  }
+ ],
+ "topics": [
+  {
+   "id": "pds-c-basics",
+   "title": "C basics: types, operators, precedence, control flow",
+   "syllabus": [
+    "Programming in C"
+   ],
+   "priority": "high",
+   "priorityWhy": "All 8 official papers of 2022-2026 have at least one C program or C concept question. Many are pure tracing, so they are quick marks.",
+   "mustKnow": [
+    "Precedence from high to low: postfix () [] . -> x++ x-- ; unary ++x --x ! ~ * & sizeof (cast) ; * / % ; + - ; << >> ; < <= > >= ; == != ; & ; ^ ; | ; && ; || ; ?: ; assignment ; comma.",
+    "Right-to-left associativity: unary operators, ?: and assignment. All other binary operators are left-to-right.",
+    "Precedence decides grouping. It does NOT decide which operand is evaluated first.",
+    "&& and || evaluate the left side first and stop early. In (i++ && ++x), if i is 0 then x is not changed.",
+    "&&, ||, ?: and the comma operator fix the evaluation order. The operands of + - * = and the arguments of a function call have no fixed order (unspecified).",
+    "Changing the same variable twice, or changing it and separately reading it, without a fixed order is undefined behaviour. Examples: i = i++ + 1; a[i] = i++; f(++i, ++i).",
+    "If the question states an order (for example \"arguments are evaluated right to left\"), use that order.",
+    "Integer division cuts towards zero: -7/2 is -3 and -7%2 is -1. The rule is (a/b)*b + a%b == a.",
+    "An assignment is an expression. if (x = 0) assigns 0 and the condition is false. if (x = 5) is always true.",
+    "3 > 2 > 1 is 0, because (3 > 2) is 1 and 1 > 1 is false.",
+    "switch falls through to the next case until a break. default can be written anywhere.",
+    "char is a small integer type. In an expression a char is promoted to int, so 'P' + 1 is an int.",
+    "If signed int and unsigned int are mixed, the signed value is converted to unsigned. So -1 < 1u is false.",
+    "Signed integer overflow is undefined behaviour. Unsigned arithmetic wraps modulo 2^w (w = number of bits).",
+    "x << k multiplies by 2^k and x >> k divides by 2^k (fraction dropped), for non-negative x when there is no overflow. Right shift of a negative number is implementation-defined. A shift by a negative count, or by at least the width of the type, is undefined.",
+    "break leaves only the nearest loop or switch. continue jumps to the next loop round; in a for loop the update step still runs.",
+    "do-while runs its body at least once.",
+    "Undefined: anything may happen (signed overflow, array out of bounds). Unspecified: one of several allowed results, not documented (order of evaluating function arguments). Implementation-defined: the compiler must document its choice (size of int, right shift of a negative number).",
+    "The commas between function arguments are not the comma operator, so they fix no order. int a = (1, 2, 3); uses the comma operator and gives 3.",
+    "sizeof(char) is always 1. In C, 'a' has type int, so sizeof('a') = sizeof(int). sizeof does not run its operand: after sizeof(i++), i is unchanged (exception: variable-length arrays)."
+   ],
+   "formulas": [
+    {
+     "name": "Integer remainder",
+     "formula": "a % b = a - (a / b) * b, with a / b cut towards zero",
+     "when": "C99 and later, b not 0"
+    },
+    {
+     "name": "Subtraction loop",
+     "formula": "while (x != y) { bigger = bigger - smaller } ends with x = y = gcd(x, y)",
+     "when": "x and y are positive integers"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Trace table",
+     "steps": [
+      "Make one column for each variable.",
+      "Write a new row only when a value changes.",
+      "After 2-3 rounds look for a repeated state or a known pattern (gcd, digit reversal, sum)."
+     ],
+     "validWhen": "Always valid. If the full state repeats and there is no input, the loop never ends.",
+     "failsWhen": "Slow for loops with hundreds of rounds. Then find the pattern first."
+    },
+    {
+     "title": "Spot gcd by subtraction",
+     "steps": [
+      "See a loop that keeps subtracting the smaller number from the larger.",
+      "Answer directly = gcd of the starting values."
+     ],
+     "validWhen": "Both starting values are positive and the loop stops when they become equal.",
+     "failsWhen": "If one value is 0 or negative the loop may not stop."
+    },
+    {
+     "title": "Add brackets first",
+     "steps": [
+      "Write brackets using the precedence list, highest first.",
+      "For equal precedence use associativity.",
+      "Then calculate. Remember that &&, || and ?: may skip a part."
+     ],
+     "validWhen": "Any C expression without undefined behaviour.",
+     "failsWhen": "Expressions such as i = i++ + ++i have no defined value at all."
+    }
+   ],
+   "traps": [
+    "1 | 2 == 2 is read as (1 | 2) == 2 -> correct is 1 | (2 == 2), because == is higher than |.",
+    "1 << 2 + 1 is taken as 5 -> it is 1 << 3 = 8, because + is higher than <<.",
+    "\"Left-to-right associativity means the left operand runs first\" -> false. Only grouping is fixed.",
+    "Forgetting integer division: 6/12 is 0, not 0.5.",
+    "Writing one fixed answer for i = i++ + i++ -> it is undefined behaviour."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2024 Set 1, Q.18",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "a = 6, b = 0. While a < 10: a = a/12 + 1, then a += b. After the loop a is printed. What happens? Options: prints 9, prints 10, infinite loop, prints 6.",
+     "solution": [
+      "First round: 6/12 = 0 (integer division), so a = 1. Adding b = 0 keeps it 1.",
+      "Next rounds: 1/12 = 0, so a = 1 again.",
+      "The state repeats and 1 < 10 is always true."
+     ],
+     "answer": "C (infinite loop)",
+     "officialKey": "C",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf"
+    },
+    {
+     "ref": "GATE CS 2022, Q.44",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "a = 'P' (ASCII 80) and b = 'x' (ASCII 120). c = (a & b) + '*' (42), d = (a | b) - '-' (45), e = (a ^ b) + '+' (43). c, d, e are printed with %c. What is printed?",
+     "solution": [
+      "80 = 1010000, 120 = 1111000.",
+      "AND = 80, so c = 122 = 'z'.",
+      "OR = 120, so d = 75 = 'K'.",
+      "XOR = 40, so e = 83 = 'S'."
+     ],
+     "answer": "A (z K S)",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf"
+    },
+    {
+     "ref": "GATE CS 2025 Set 2, Q.33",
+     "type": "NAT",
+     "marks": 1,
+     "idea": "x = 126, y = 105. do { if (x > y) x = x - y; else y = y - x; } while (x != y); then x is printed. Find the output.",
+     "solution": [
+      "This is gcd by subtraction.",
+      "126 = 2·3²·7 and 105 = 3·5·7, so gcd = 21."
+     ],
+     "answer": "21",
+     "officialKey": "21 to 21",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2025/CS22025.pdf"
+    },
+    {
+     "ref": "GATE CS 2024 Set 2, Q.13",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "g(p) and h(q) each print their argument and return it. f(x, y) calls g(x) and then h(y). main calls f(g(10), h(20)). Arguments are evaluated right to left. What is printed?",
+     "solution": [
+      "Right argument first: h(20) prints 20.",
+      "Then g(10) prints 10.",
+      "Inside f: g(10) prints 10, h(20) prints 20."
+     ],
+     "answer": "A (20101020)",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf"
+    }
+   ]
+  },
+  {
+   "id": "pds-c-pointers",
+   "title": "C pointers, arrays and strings",
+   "syllabus": [
+    "Programming in C",
+    "Arrays"
+   ],
+   "priority": "high",
+   "priorityWhy": "Pointer tracing questions are in 2022, 2024 Set 2, 2025 Set 1, 2025 Set 2 and 2026 Set 2.",
+   "mustKnow": [
+    "&x is the address of x. *p is the object that p points to.",
+    "If p is int*, then p + 1 moves by sizeof(int) bytes, not by 1 byte.",
+    "p - q counts elements, not bytes. It is defined only when both point into the same array (or just past its end).",
+    "a[i] means *(a + i). So i[a] also works.",
+    "An array name in an expression becomes a pointer to its first element. Exceptions: sizeof a, &a, and a string literal used to initialise a char array.",
+    "For int a[10]: a + 1 moves by one int, &a + 1 moves by the whole array of 10 ints.",
+    "An array is passed to a function as a pointer. So inside the function, sizeof(parameter) is the pointer size.",
+    "For int a[3][4]: a[i][j] = *(*(a + i) + j). The type of a after conversion is int (*)[4].",
+    "*p++ gives the old target and then moves p. ++*p adds 1 to the target. *++p moves p first and then reads. (*p)++ gives the old target and adds 1 to the target.",
+    "int *p[5] is an array of 5 pointers. int (*p)[5] is a pointer to an array of 5 ints. int (*f)(int) is a pointer to a function.",
+    "char s[] = \"abcd\" makes an array you can modify: sizeof is 5, strlen is 4. char *s = \"abcd\" points to a string literal: changing it is undefined behaviour.",
+    "A string ends with the character \\0. printf(\"%s\") prints until it finds \\0.",
+    "malloc gives uninitialised memory, calloc gives zeroed memory, both from the heap. Use free once.",
+    "Undefined behaviour: reading an uninitialised pointer, using memory after free, freeing twice, going outside the array, dereferencing NULL.",
+    "Returning the address of a normal local variable gives a dangling pointer. The address of a static local is safe.",
+    "void* must be cast (or assigned to a typed pointer) before you dereference it.",
+    "s1 == s2 compares addresses, not text. Use strcmp(s1, s2), which returns 0 when the strings are equal."
+   ],
+   "formulas": [
+    {
+     "name": "Element access",
+     "formula": "a[i] = *(a + i); a[i][j] = *(*(a + i) + j)",
+     "when": "a is an array or a suitable pointer"
+    },
+    {
+     "name": "Pointer step",
+     "formula": "address of (p + k) = address in p + k × sizeof(*p)",
+     "when": "p + k stays inside the array or one past the end"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Box and arrow drawing",
+     "steps": [
+      "Draw a box for each variable and give arrays numbered boxes.",
+      "Draw each pointer as an arrow.",
+      "For each statement change either one arrow (p = ...) or one box (*p = ...)."
+     ],
+     "validWhen": "Always valid for code without undefined behaviour.",
+     "failsWhen": "Nothing useful can be drawn if the code uses an uninitialised pointer."
+    },
+    {
+     "title": "Read declarations from the name outwards",
+     "steps": [
+      "Start at the name.",
+      "Go right for [] or (), then left for *.",
+      "Brackets change the order."
+     ],
+     "validWhen": "All C declarations.",
+     "failsWhen": "Not needed for typedef names; replace those first."
+    }
+   ],
+   "traps": [
+    "q - p for two double pointers next to each other is taken as 8 -> it is 1 (elements).",
+    "A copy loop while(*t) *s++ = *t++; does not copy the \\0 -> old characters stay at the end.",
+    "sizeof(\"abcd\") is taken as 4 -> it is 5 because of \\0.",
+    "*p++ is taken as (*p)++ -> it is *(p++).",
+    "char *s = \"abc\"; s[0] = 'x'; looks fine -> undefined behaviour."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2026 Set 2, Q.60",
+     "type": "NAT",
+     "marks": 2,
+     "idea": "a = 5, b = 11, c = 20. ptr = &a; *ptr = c; ptr = &c; a = *(&b); c = *ptr - a; then c is printed. Find the output.",
+     "solution": [
+      "*ptr = c makes a = 20.",
+      "ptr now points to c.",
+      "a = b = 11.",
+      "c = 20 - 11 = 9."
+     ],
+     "answer": "9",
+     "officialKey": "9 to 9",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf"
+    },
+    {
+     "ref": "GATE CS 2025 Set 2, Q.62",
+     "type": "NAT",
+     "marks": 2,
+     "idea": "arr = {30, 50, 10} in an int array of size 5. ptr = &arr[0] + 1; a = *ptr; (*ptr)++; ptr++; then a + *ptr + arr[1] is printed. Find the output.",
+     "solution": [
+      "ptr points to arr[1], so a = 50.",
+      "(*ptr)++ makes arr[1] = 51.",
+      "ptr++ points to arr[2] = 10.",
+      "Sum = 50 + 10 + 51 = 111."
+     ],
+     "answer": "111",
+     "officialKey": "111 to 111",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2025/CS22025.pdf"
+    },
+    {
+     "ref": "GATE CS 2025 Set 2, Q.19",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "char a[30] = \"@#Hello World!\". A function copies characters from t = a + 2 to s = a with while(*t) *s++ = *t++; and stops there. a is printed. What is the output?",
+     "solution": [
+      "The 12 characters of \"Hello World!\" are copied to positions 0 to 11.",
+      "The \\0 is not copied. Positions 12 and 13 still hold the old \"d!\".",
+      "The old \\0 is at position 14, so printing stops there."
+     ],
+     "answer": "D (Hello World!d!)",
+     "officialKey": "D",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2025/CS22025.pdf"
+    },
+    {
+     "ref": "GATE CS 2024 Set 2, Q.36",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "double a[2] = {20.0, 25.0}; p = a; q = p + 1. The program prints (int)(q - p) and (int)(*q - *p). What is printed?",
+     "solution": [
+      "q - p counts elements: 1.",
+      "*q - *p = 25.0 - 20.0 = 5."
+     ],
+     "answer": "B (1,5)",
+     "officialKey": "B",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf"
+    },
+    {
+     "ref": "GATE CS 2022, Q.21",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "x = 1, z = {10, 11}. p = &x; *p = 10; p = &z[1]; *(&z[0] + 1) += 3; then x, z[0], z[1] are printed. What is printed?",
+     "solution": [
+      "*p = 10 makes x = 10.",
+      "&z[0] + 1 is the address of z[1], so z[1] = 14.",
+      "z[0] stays 10."
+     ],
+     "answer": "D (10, 10, 14)",
+     "officialKey": "D",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf"
+    }
+   ]
+  },
+  {
+   "id": "pds-c-functions",
+   "title": "C functions, scope, static variables, memory areas, struct and union",
+   "syllabus": [
+    "Programming in C"
+   ],
+   "priority": "high",
+   "priorityWhy": "Scope, static, call by value and memory areas were asked in 2023, 2025 (both sets) and 2026 (both sets).",
+   "mustKnow": [
+    "C passes every argument by value. To change a caller variable, pass its address.",
+    "A static local variable is initialised once and keeps its value between calls. Its scope is still only that function.",
+    "Static and global variables without an initialiser start at 0. Automatic local variables start with an unknown (indeterminate) value.",
+    "An inner block can declare a variable with the same name. It hides the outer one until the block ends.",
+    "Two declarations of the same name in the same block (no extern) are a compile error, even with different types.",
+    "static on a global variable or function makes it visible only inside that file (internal linkage). extern refers to a name defined elsewhere.",
+    "Memory areas: code (text); static data (globals and statics); stack (locals, parameters, return address); heap (malloc and calloc).",
+    "A normal (non-static) array declared inside a function is on the stack, not on the heap. If it is declared static, it is in the static data area.",
+    "C uses static (lexical) scoping.",
+    "struct members have separate memory in the declared order, and padding may be added. Union members share the same memory.",
+    "sizeof(struct) >= sum of member sizes. sizeof(union) >= size of the largest member.",
+    "Structures can be assigned and passed by value, but they cannot be compared with ==. p->m is the same as (*p).m.",
+    "#define is text replacement before compilation. #define SQ(x) x*x gives SQ(1+2) = 1+2*1+2 = 5.",
+    "enum constants are ints that start at 0 and go up by 1 unless given a value.",
+    "A static or global variable must be initialised with a constant. static int x = f(); is a compile error in C."
+   ],
+   "formulas": [
+    {
+     "name": "Union size",
+     "formula": "sizeof(union) = largest member size, rounded up to the alignment",
+     "when": "usual compilers"
+    },
+    {
+     "name": "Struct padding (typical)",
+     "formula": "each member starts at a multiple of its alignment; total size is a multiple of the largest alignment",
+     "when": "usual compilers; the C standard leaves padding to the implementation"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Name the copies",
+     "steps": [
+      "When a name is declared again in an inner block, call them i-outer and i-inner.",
+      "Loops inside the block change i-inner only.",
+      "After the closing brace use i-outer."
+     ],
+     "validWhen": "C block scope.",
+     "failsWhen": "A static or global with the same name is still a different object; follow the nearest declaration."
+    },
+    {
+     "title": "Static counter table",
+     "steps": [
+      "Keep one row outside the function for each static variable.",
+      "Never reset it when the function is called again."
+     ],
+     "validWhen": "Any static local variable.",
+     "failsWhen": "Do not use for normal locals; they are new in every call."
+    }
+   ],
+   "traps": [
+    "Re-running the initialiser of a static variable in every call -> it runs only once.",
+    "swap(int a, int b) changes the caller values -> it changes only copies.",
+    "int a = 5; int a = 7; in the same block -> compile error; in an inner block it is allowed.",
+    "A malloc array is on the stack -> the pointer may be on the stack, but the array is on the heap.",
+    "#define SQ(x) x*x works like a function -> it is only text; write ((x)*(x))."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2026 Set 1, Q.34",
+     "type": "NAT",
+     "marks": 1,
+     "idea": "func(i, j) is called with i = 9, j = 10. If i < j, a block declares a new int i = 0 and loops while this i < 10 (j += 2, i++). After the block, i is printed. Find the output.",
+     "solution": [
+      "The i in the block is a different variable.",
+      "After the block the parameter i is visible again and is still 9."
+     ],
+     "answer": "9",
+     "officialKey": "9 to 9",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf"
+    },
+    {
+     "ref": "GATE CS 2023, Q.35",
+     "type": "NAT",
+     "marks": 1,
+     "idea": "funcp() has static int x = 1; it does x++ and returns x. In main: x = funcp(); y = funcp() + x; then x + y is printed. Find the output.",
+     "solution": [
+      "First call returns 2, so main x = 2.",
+      "Second call returns 3, so y = 3 + 2 = 5.",
+      "x + y = 7."
+     ],
+     "answer": "7",
+     "officialKey": "7 to 7",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf"
+    },
+    {
+     "ref": "GATE CS 2026 Set 2, Q.19",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "P1: global int a = 5 and a local int a = 7 in main. P2: int a = 5 and int a = 7 in the same block. P3: int a = 5 and float a = 7 in the same block. Which program(s) compile without error?",
+     "solution": [
+      "P1: different scopes, so the local hides the global. It compiles.",
+      "P2 and P3: the same name twice in one block is an error."
+     ],
+     "answer": "A (only P1)",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf"
+    },
+    {
+     "ref": "GATE CS 2026 Set 2, Q.17",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "Which item is stored on the heap: a static variable of a function, an int array declared inside a function, an array created with malloc, or the return address of a function?",
+     "solution": [
+      "Static variable: static data area.",
+      "Local array and return address: stack.",
+      "malloc memory: heap."
+     ],
+     "answer": "C (the malloc array)",
+     "officialKey": "C",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf"
+    },
+    {
+     "ref": "GATE CS 2025 Set 1, Q.34",
+     "type": "NAT",
+     "marks": 1,
+     "idea": "foo(int *p, int x) does *p = x. In main a = 20, b = 25, z = &a, then foo(z, b) is called and a is printed. Find the output.",
+     "solution": [
+      "p holds the address of a.",
+      "*p = 25 changes a."
+     ],
+     "answer": "25",
+     "officialKey": "25 to 25",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf"
+    }
+   ]
+  },
+  {
+   "id": "pds-recursion",
+   "title": "Recursion",
+   "syllabus": [
+    "Recursion"
+   ],
+   "priority": "high",
+   "priorityWhy": "Recursion tracing is in 5 of the 8 official papers of 2022-2026 (2023, 2024 Set 1, 2025 Set 1, 2026 Set 1 and Set 2).",
+   "mustKnow": [
+    "Every recursion needs a base case and must move towards it.",
+    "Each call has its own locals and parameters on the stack. Static variables are shared by all calls.",
+    "Work written before the recursive call happens on the way down. Work after it happens on the way back, in reverse order.",
+    "Stack space = maximum depth of active calls × space of one call. It is not the total number of calls.",
+    "Tail recursion: the recursive call is the last action. It can be changed to a loop with O(1) extra space.",
+    "Naive Fibonacci uses exponential time but only O(n) stack depth.",
+    "Tower of Hanoi: T(n) = 2T(n-1) + 1 = 2^n - 1 moves, recursion depth O(n).",
+    "f(n) = 1 + f(n/2) with integer division and f(1) = 0 gives floor(log2 n).",
+    "To get the smallest n for a given output, work backwards from the base case."
+   ],
+   "formulas": [
+    {
+     "name": "Hanoi moves",
+     "formula": "2^n - 1",
+     "when": "3 pegs, n discs, minimum moves"
+    },
+    {
+     "name": "Calls in naive Fibonacci",
+     "formula": "number of calls for fib(n) = 2·F(n+1) - 1, where F(1) = F(2) = 1",
+     "when": "base cases fib(0) and fib(1) each make no further call"
+    },
+    {
+     "name": "Halving count",
+     "formula": "1 + bar(n/2), bar(1) = 0 → bar(n) = floor(log2 n)",
+     "when": "n ≥ 1, integer division"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Find the meaning first",
+     "steps": [
+      "Test the function on 2-3 very small inputs.",
+      "Guess the meaning in words (counts blocks, reverses, finds log).",
+      "Check the guess with the recursive step, then use the meaning."
+     ],
+     "validWhen": "When the guess is proved by the base case and the recursive step.",
+     "failsWhen": "When only checked on examples: hidden cases (even/odd, negative) may differ."
+    },
+    {
+     "title": "Fill a table from the base case",
+     "steps": [
+      "Write f(1), f(2), f(3)... in order.",
+      "Use earlier entries for each new entry.",
+      "Many calls become one lookup."
+     ],
+     "validWhen": "The function has no side effects (no printing, no static or global change).",
+     "failsWhen": "Functions that print or change static data. Then draw the call tree."
+    }
+   ],
+   "traps": [
+    "Counting all calls as stack space -> only calls active at the same time count.",
+    "Printing after the recursive call gives the same order -> it gives the reverse order.",
+    "n/2 for odd n is a fraction -> it is floor for positive n."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2026 Set 1, Q.61",
+     "type": "NAT",
+     "marks": 2,
+     "idea": "bar(1) = 0, bar(n) = 1 + bar(n/2). foo(1) = 1, foo(n) = 1 + foo(bar(n)). Division is integer division. Find the smallest positive n with foo(n) = 5.",
+     "solution": [
+      "bar(n) = floor(log2 n).",
+      "foo(1) = 1. foo = 2 first needs bar(n) = 1, so n = 2.",
+      "foo = 3 needs bar(n) = 2, so n = 4. foo = 4 needs bar(n) = 4, so n = 16.",
+      "foo = 5 needs bar(n) = 16, so n = 2^16 = 65536."
+     ],
+     "answer": "65536",
+     "officialKey": "65536 to 65536",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf"
+    },
+    {
+     "ref": "GATE CS 2025 Set 1, Q.61",
+     "type": "NAT",
+     "marks": 2,
+     "idea": "foo(S, size): size 0 returns 0; size 1 returns 1; if S[0] != S[1] return 1 + foo(S+1, size-1), else return foo(S+1, size-1). Find foo for {0,1,2,2,2,0,0,1,1} with size 9.",
+     "solution": [
+      "The function counts blocks of equal neighbours.",
+      "Blocks: 0 | 1 | 2 2 2 | 0 0 | 1 1.",
+      "There are 5 blocks."
+     ],
+     "answer": "5",
+     "officialKey": "5 to 5",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf"
+    },
+    {
+     "ref": "GATE CS 2024 Set 1, Q.19",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "fX reads a character a. If it is not newline it calls fX(). After that, if a is not newline it prints a. Input is 1234 and newline. What happens?",
+     "solution": [
+      "Each call keeps its own a: 1, 2, 3, 4, newline.",
+      "Printing happens on the way back, so the order is reversed."
+     ],
+     "answer": "C (prints 4321 and ends)",
+     "officialKey": "C",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf"
+    },
+    {
+     "ref": "GATE CS 2026 Set 2, Q.61",
+     "type": "NAT",
+     "marks": 2,
+     "idea": "func(start, end) with L = end + 1 - start. If L < 1 or start < 0 or end < 0 return 0. If L%3 = 0 return func(start+1, end). If L%3 = 1 return 1 + func(start, end-1). Else return func(start+2, end). Find the largest value it can return.",
+     "solution": [
+      "L%3 = 0 → length L-1, which is 2 mod 3.",
+      "L%3 = 2 → length L-2, which is 0 mod 3. So from 0 or 2 the function never adds 1.",
+      "L%3 = 1 → adds 1 and goes to length L-1, which is 0 mod 3.",
+      "So 1 is added at most once."
+     ],
+     "answer": "1",
+     "officialKey": "1 to 1",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf"
+    }
+   ]
+  },
+  {
+   "id": "pds-arrays",
+   "title": "Arrays and address calculation",
+   "syllabus": [
+    "Arrays"
+   ],
+   "priority": "medium",
+   "priorityWhy": "Pure address questions are rare now, but array code appears often (2022, 2024 Set 2) and row-major order is also used in OS paging questions (2023 Q.57).",
+   "mustKnow": [
+    "Reading a[i] takes O(1) time.",
+    "Insert or delete at a position in an array of n elements takes O(n) in the worst case because of shifting.",
+    "C stores 2-D arrays in row-major order: a full row, then the next row.",
+    "Row-major: the last index changes fastest. Column-major: the first index changes fastest.",
+    "Visiting a row-major array column by column touches far-apart addresses, so it causes more cache misses and page faults.",
+    "A flat initialiser list fills a multi-dimensional array in row-major order. With inner braces each pair fills its own row: int m[2][3] = {{1},{2,3}} gives rows 1 0 0 and 2 3 0. Missing values become 0.",
+    "For a lower triangular matrix only n(n+1)/2 elements need storage.",
+    "Subarray means consecutive positions. Subsequence means order is kept but gaps are allowed."
+   ],
+   "formulas": [
+    {
+     "name": "1-D address",
+     "formula": "addr(A[i]) = base + (i - L)·w",
+     "when": "L = lowest index, w = element size"
+    },
+    {
+     "name": "2-D row-major",
+     "formula": "addr(A[i][j]) = base + ((i - L1)·C + (j - L2))·w",
+     "when": "C = number of columns"
+    },
+    {
+     "name": "2-D column-major",
+     "formula": "addr(A[i][j]) = base + ((j - L2)·R + (i - L1))·w",
+     "when": "R = number of rows"
+    },
+    {
+     "name": "3-D row-major",
+     "formula": "addr(A[i][j][k]) = base + ((i·D2 + j)·D3 + k)·w",
+     "when": "sizes D1 × D2 × D3, all indices start at 0"
+    },
+    {
+     "name": "Lower triangular, row-major",
+     "formula": "position of (i, j) = i(i-1)/2 + (j - 1)",
+     "when": "i ≥ j, indices start at 1, position starts at 0"
+    },
+    {
+     "name": "Number of non-empty subarrays",
+     "formula": "n(n+1)/2",
+     "when": "array of n elements, counted by position"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Count elements before it",
+     "steps": [
+      "Count how many elements are stored before the wanted one.",
+      "Address = base + count × element size."
+     ],
+     "validWhen": "Any storage order, any start index.",
+     "failsWhen": "Wrong if the count includes the element itself."
+    }
+   ],
+   "traps": [
+    "Using number of rows in the row-major formula -> row-major uses number of COLUMNS.",
+    "Forgetting that indices may start at 1 or a negative number -> subtract the lower bound.",
+    "Thinking a[i][j] with fixed j and changing k in 3-D moves by a row -> k is the last index and moves by one element."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2022, Q.43",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "A 3×3×3 int array is filled with 1 to 27 in order. j stays 0. For i = 0..2 and k = 0..2 the program prints a[i][0][k], one line per i. What is printed?",
+     "solution": [
+      "a[i][j][k] = 9i + 3j + k + 1.",
+      "With j = 0: 9i + k + 1.",
+      "Lines: 1 2 3; 10 11 12; 19 20 21."
+     ],
+     "answer": "A (1 2 3 / 10 11 12 / 19 20 21)",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf"
+    },
+    {
+     "ref": "GATE CS 2024 Set 2, Q.42",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "Code scans positive integers X[i] to find the longest subarray with at most two distinct values. len1 = length of the run of equal values ending at i. len2 = length of the longest valid subarray ending at i. first is the previous value, second is the other value. When X[i] == second, len1 = (P). When X[i] is a new value, len2 = (Q). Find P and Q.",
+     "solution": [
+      "X[i] differs from the previous value, so the equal run restarts: P = 1.",
+      "A new value can join only the last run of equal values, which has length len1 (before the update).",
+      "So Q = len1 + 1."
+     ],
+     "answer": "B (P = 1, Q = len1 + 1)",
+     "officialKey": "B",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf"
+    }
+   ]
+  },
+  {
+   "id": "pds-stacks",
+   "title": "Stacks",
+   "syllabus": [
+    "Stacks"
+   ],
+   "priority": "high",
+   "priorityWhy": "Stacks or queues are in 5 of the 8 official papers of 2022-2026 (2022, 2023, 2024 Set 2, 2025 Set 2, 2026 Set 2).",
+   "mustKnow": [
+    "Stack = last in, first out (LIFO). push, pop and top take O(1).",
+    "Uses: function calls, bracket matching, expression evaluation, DFS, undo.",
+    "Postfix evaluation: scan left to right, push operands; for an operator pop two values. The first popped value is the RIGHT operand. Prefix evaluation: scan right to left; then the first popped value is the LEFT operand.",
+    "Infix to postfix: the stack holds operators. Pop operators of higher precedence, or of equal precedence if left-associative. Do not pop on equal precedence if right-associative. Push \"(\"; on \")\" pop until \"(\".",
+    "Prefix and postfix need no brackets and no precedence rules.",
+    "If 1..n are pushed in order, an output is possible exactly when it has no i<j<k positions with pattern big, small, middle (called 3-1-2).",
+    "MIN in O(1): store with each record a pointer to the minimum so far. One pointer for the whole stack is not enough, because after a pop you do not know the next minimum.",
+    "Two stacks can share one array: grow from both ends. The array is full when the two tops are next to each other.",
+    "One queue can be made from two stacks with O(1) amortised cost per operation."
+   ],
+   "formulas": [
+    {
+     "name": "Stack permutations",
+     "formula": "C(2n, n) / (n + 1)  (Catalan number): 1, 2, 5, 14, 42, 132 ...",
+     "when": "inputs 1..n are pushed in order, pops at any time, each pushed and popped once"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Check an output order",
+     "steps": [
+      "Take each output value in turn.",
+      "All smaller inputs not yet output must be in the stack in increasing order (top is the largest).",
+      "If the wanted value is inside the stack but not on top, the order is impossible."
+     ],
+     "validWhen": "One stack, input order fixed, no size limit.",
+     "failsWhen": "Extra stacks, popped items pushed again, or a size limit. Then simulate the states."
+    },
+    {
+     "title": "Fast infix to postfix",
+     "steps": [
+      "Put full brackets in the infix expression.",
+      "Move each operator to its closing bracket.",
+      "Remove the brackets."
+     ],
+     "validWhen": "Brackets follow the given precedence and associativity.",
+     "failsWhen": "If associativity (for example right for ^) is ignored."
+    }
+   ],
+   "traps": [
+    "For postfix 6 2 / the value is 2/6 -> it is 6/2; first popped is the right operand.",
+    "Treating ^ or a \"right associative minus\" as left-associative -> read the table in the question.",
+    "Keeping MIN as one variable -> it breaks after popping the minimum."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2024 Set 2, Q.48",
+     "type": "MSQ",
+     "marks": 2,
+     "idea": "S1 (capacity 4) holds 100, 200, 300, 400 with 400 on top. S2 (capacity 2) is empty. Allowed: move top of S1 to S2, move top of S2 to S1, or pop from S1 to output. Which orders are possible? A: 100,200,400,300. B: 200,300,400,100. C: 400,200,100,300. D: 300,200,400,100.",
+     "solution": [
+      "For 100 first, the three items 400, 300, 200 must wait in S2, but S2 holds only 2. So A is impossible.",
+      "B: move 400 and 300 to S2, output 200. Bring 300 back and output it, then 400 back and output it, then 100.",
+      "C: output 400, move 300 to S2, output 200, output 100, bring 300 back and output it.",
+      "D: move 400, output 300, output 200, bring 400 back and output it, output 100."
+     ],
+     "answer": "B, C, D (orders 200,300,400,100; 400,200,100,300; 300,200,400,100)",
+     "officialKey": "B;C;D",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf"
+    },
+    {
+     "ref": "GATE CS 2025 Set 2, Q.45",
+     "type": "MSQ",
+     "marks": 2,
+     "idea": "A stack of records with distinct positive keys needs an O(1) MIN operation, without making push or pop slower. Which works? A: with each record keep a pointer to the smallest key below it. B: keep one pointer to the smallest record. C: keep a sorted array of keys. D: keep a min-heap of keys.",
+     "solution": [
+      "A: compare the top record with its stored pointer: O(1). Push and pop stay O(1).",
+      "B: after the minimum is popped, the next minimum must be searched.",
+      "C: insertion into a sorted array costs O(n). D: heap update costs O(log n)."
+     ],
+     "answer": "A (keep in each record a pointer to the smallest key below it)",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2025/CS22025.pdf"
+    },
+    {
+     "ref": "GATE CS 2024 Set 1, Q.33",
+     "type": "NAT",
+     "marks": 1,
+     "idea": "A new precedence table: + highest (left), - high (right), * medium (right), / low (right). Find the value of 3 + 1 + 5 * 2 / 7 + 2 - 4 - 7 - 6 / 2.",
+     "solution": [
+      "Do + first: (3+1+5) = 9 and (7+2) = 9.",
+      "Do - from the right: 9 - (4 - (7 - 6)) = 9 - 3 = 6.",
+      "Do *: 9 * 2 = 18.",
+      "Do / from the right: 18 / (6 / 2) = 18 / 3 = 6."
+     ],
+     "answer": "6",
+     "officialKey": "6 to 6",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf"
+    }
+   ]
+  },
+  {
+   "id": "pds-queues",
+   "title": "Queues",
+   "syllabus": [
+    "Queues"
+   ],
+   "priority": "medium",
+   "priorityWhy": "Queue tracing came in 2022, 2023 and 2026 Set 2, mostly together with stacks.",
+   "mustKnow": [
+    "Queue = first in, first out (FIFO). enqueue at rear, dequeue at front, both O(1).",
+    "A circular queue reuses free cells with (index + 1) mod n.",
+    "If front == rear means empty, one cell is kept free, so the capacity is n - 1. To use all n cells keep a count or a flag.",
+    "Linked list queue: keep front and rear pointers. Enqueue at the tail and dequeue at the head, both O(1). Dequeue from the tail of a singly linked list is O(n).",
+    "With only one pointer in a circular linked list, point to the REAR node; the front is rear->next. Both operations are O(1).",
+    "Deque: insert and delete at both ends. Priority queue: remove by priority, usually made with a heap.",
+    "Uses: BFS, CPU scheduling, buffers.",
+    "A stack can be made from two queues, but in the standard method one of push or pop becomes O(n)."
+   ],
+   "formulas": [
+    {
+     "name": "Circular queue, empty test",
+     "formula": "front == rear",
+     "when": "front = index of first item, rear = index of next free cell"
+    },
+    {
+     "name": "Circular queue, full test",
+     "formula": "(rear + 1) mod n == front",
+     "when": "same convention; capacity is n - 1"
+    },
+    {
+     "name": "Number of items",
+     "formula": "(rear - front + n) mod n",
+     "when": "same convention"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Count with mod",
+     "steps": [
+      "Fix what front and rear mean in the question.",
+      "Use (rear - front + n) mod n if rear is the next free cell.",
+      "If rear is the last filled cell, use (rear - front + 1 + n) mod n. Add the 1 before the mod: added after it, an empty queue gives n instead of 0."
+     ],
+     "validWhen": "Circular array queue with the stated convention.",
+     "failsWhen": "A full queue with no free cell gives the same value as an empty queue."
+    }
+   ],
+   "traps": [
+    "Using all n cells with only front and rear -> full and empty look the same.",
+    "Mixing up \"rear points to the last item\" and \"rear points to the next free cell\" -> read the convention."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2026 Set 2, Q.50",
+     "type": "MSQ",
+     "marks": 2,
+     "idea": "1, 2, 3, 4, 5 arrive in order. Each goes to stack S or queue Q. At the end S is fully popped, then Q is fully emptied. Output: 4 3 1 2 5. Which assignments are possible? A: 1S 2Q 3S 4S 5Q. B: 1Q 2Q 3S 4S 5Q. C: 1Q 2Q 3Q 4S 5S. D: 1S 2S 3S 4Q 5Q.",
+     "solution": [
+      "A: stack gives 4 3 1, queue gives 2 5. Matches.",
+      "B: stack gives 4 3, queue gives 1 2 5. Matches.",
+      "C: starts with 5. D: starts with 3. Both fail."
+     ],
+     "answer": "A, B (1S 2Q 3S 4S 5Q and 1Q 2Q 3S 4S 5Q)",
+     "officialKey": "A;B",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf"
+    },
+    {
+     "ref": "GATE CS 2023, Q.59",
+     "type": "NAT",
+     "marks": 2,
+     "idea": "a = 1, 5, 7, 8, 9, 2. Push all into stack S and enqueue all into queue Q. Then: pop S, dequeue Q, pop S, dequeue Q. Then four times: dequeue from Q and push that item into S. Then pop S twice. What is on top of S?",
+     "solution": [
+      "After two pops S = 1, 5, 7, 8. After two dequeues Q = 7, 8, 9, 2.",
+      "Four transfers: S = 1, 5, 7, 8, 7, 8, 9, 2.",
+      "Two pops remove 2 and 9. The top is 8."
+     ],
+     "answer": "8",
+     "officialKey": "8 to 8",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf"
+    },
+    {
+     "ref": "GATE CS 2022, Q.62",
+     "type": "NAT",
+     "marks": 2,
+     "idea": "Queue Q1 holds 1, 2, 3, 4 (1 at the head). Q2 is empty. Only Enqueue and Dequeue on these two queues are allowed. The goal is Q2 = 4, 3, 2, 1 (4 at the head) and Q1 empty. Find the minimum number of Enqueue operations on Q1.",
+     "solution": [
+      "Use rotation inside Q2 only: dequeue from Q2 and enqueue back to Q2.",
+      "Move 1 to Q2. Move 2 to Q2 and rotate once: 2, 1.",
+      "Move 3 and rotate twice: 3, 2, 1. Move 4 and rotate three times: 4, 3, 2, 1.",
+      "Q1 never needs an Enqueue."
+     ],
+     "answer": "0",
+     "officialKey": "0 to 0",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf"
+    }
+   ]
+  },
+  {
+   "id": "pds-linked-lists",
+   "title": "Linked lists",
+   "syllabus": [
+    "Linked lists"
+   ],
+   "priority": "high",
+   "priorityWhy": "Linked lists are in 5 of the 8 official papers of 2022-2026 (2022, 2023, 2025 Set 1 and Set 2, 2026 Set 1).",
+   "mustKnow": [
+    "Reaching the k-th node takes O(k) time. There is no O(1) random access.",
+    "Insert or delete at the head: O(1). Insert after a given node: O(1).",
+    "Insert at the tail: O(1) with a tail pointer, otherwise O(n).",
+    "Delete the last node of a singly linked list: O(n) even with a tail pointer, because the previous node is needed. In a doubly linked list with a tail pointer it is O(1).",
+    "Delete a node given a pointer to it: O(1) in a doubly linked list; O(n) worst case in a singly linked list.",
+    "Reversing a singly linked list: O(n) time, O(1) extra space with three pointers prev, cur, next.",
+    "Floyd cycle check: slow moves 1 step, fast moves 2 steps. They meet if and only if there is a cycle. O(n) time, O(1) space.",
+    "Middle node: when fast reaches the end, slow is at the middle. For an even number of nodes, while (fast && fast->next) stops at the second of the two middle nodes.",
+    "Binary search is not efficient on a linked list: finding the middle costs O(n).",
+    "Merging two sorted lists of sizes m and n: O(m + n) time, O(1) extra space.",
+    "Always check for NULL before p->next. Save the next pointer before you change a link or free a node.",
+    "Two doubly linked lists with head and tail pointers are joined in O(1)."
+   ],
+   "formulas": [
+    {
+     "name": "Recursive length",
+     "formula": "len(p) = 0 if p is NULL, else 1 + len(p->next)",
+     "when": "list has no cycle"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Check code on 0, 1 and 2 nodes",
+     "steps": [
+      "Run the code on an empty list, one node and two nodes.",
+      "Look for a NULL access, a lost node or an endless loop.",
+      "This removes most wrong options."
+     ],
+     "validWhen": "Good for removing wrong options.",
+     "failsWhen": "It does not prove that the last option is right. Trace that one fully."
+    }
+   ],
+   "traps": [
+    "Deleting ptr->next and then also moving ptr -> after a delete stay at ptr, because the new next node is not checked yet.",
+    "A loop that tests ptr->next never checks the first node -> the head can stay even if it matches.",
+    "Recursion with f(head) instead of f(head->next) -> infinite recursion."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2025 Set 1, Q.62",
+     "type": "NAT",
+     "marks": 2,
+     "idea": "L1 = 1,7,12,3,9,5,11,15,8 and L2 = 1,11,6,9,15,12,4. ptr1 starts at the first node of L1. While ptr1->next is not NULL: if ptr1->next->data is in L2, unlink that next node; else move ptr1 forward. How many nodes stay in L1?",
+     "solution": [
+      "The head node (1) is never tested, so it stays.",
+      "From the others, 12, 9, 11 and 15 are in L2 and are removed.",
+      "Left: 1, 7, 3, 5, 8."
+     ],
+     "answer": "5",
+     "officialKey": "5 to 5",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf"
+    },
+    {
+     "ref": "GATE CS 2026 Set 1, Q.39",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "getListSize(head) for a non-empty singly linked list is: if (E1) return 1; return E2; Choose E1 and E2 so that it counts the nodes.",
+     "solution": [
+      "It returns 1 at the last node, so E1 is head->next == NULL.",
+      "Otherwise count this node and the rest: E2 is 1 + getListSize(head->next)."
+     ],
+     "answer": "B (E1: head->next == NULL; E2: 1 + getListSize(head->next))",
+     "officialKey": "B",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf"
+    },
+    {
+     "ref": "GATE CS 2023, Q.13",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "A function deletes a node when a pointer to the node and the head pointer are given. Compare the worst-case time for a singly linked list and a doubly linked list with n nodes.",
+     "solution": [
+      "Singly: the previous node must be found from the head (for example to delete the last node): O(n).",
+      "Doubly: the previous node is node->prev: O(1)."
+     ],
+     "answer": "D (singly O(n), doubly O(1))",
+     "officialKey": "D",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf"
+    },
+    {
+     "ref": "GATE CS 2022, Q.15",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "What is the best worst-case time to reverse a singly linked list using O(1) extra space?",
+     "solution": [
+      "Every node must be visited, so at least order n.",
+      "The three-pointer method does it in one pass."
+     ],
+     "answer": "A (Θ(n))",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf"
+    }
+   ]
+  },
+  {
+   "id": "pds-trees",
+   "title": "Trees: counting and traversals",
+   "syllabus": [
+    "Trees"
+   ],
+   "priority": "high",
+   "priorityWhy": "Counting or traversal questions are in 2023, 2025 Set 2 and both 2026 sets. The counting facts are also used in heap and BST questions.",
+   "mustKnow": [
+    "A tree with n nodes has n - 1 edges.",
+    "Height here = number of edges on the longest root-to-leaf path. Some questions count nodes, so read the definition.",
+    "Inorder: left, root, right. Preorder: root, left, right. Postorder: left, right, root. Level order uses a queue.",
+    "In any binary tree: number of leaves = number of nodes with two children + 1.",
+    "Inorder + preorder fixes one binary tree (distinct keys). Inorder + postorder also does. Preorder + postorder alone does not, unless every node has 0 or 2 children.",
+    "Full (strict) binary tree: every node has 0 or 2 children. It has an odd number of nodes.",
+    "Perfect: all levels full. Complete: all levels full except maybe the last, which is filled from the left.",
+    "Recursive traversal takes O(n) time and O(h) stack space.",
+    "Expression tree: leaves are operands. Postorder gives postfix and preorder gives prefix.",
+    "The leaves come in the same left-to-right order in inorder, preorder and postorder."
+   ],
+   "formulas": [
+    {
+     "name": "Leaves and two-child nodes",
+     "formula": "n0 = n2 + 1",
+     "when": "every non-empty binary tree"
+    },
+    {
+     "name": "Full binary tree",
+     "formula": "leaves = (n + 1)/2, internal nodes = (n - 1)/2",
+     "when": "every node has 0 or 2 children"
+    },
+    {
+     "name": "Full k-ary tree",
+     "formula": "leaves = (k - 1)·I + 1, total n = k·I + 1",
+     "when": "every internal node has exactly k children, I = internal nodes"
+    },
+    {
+     "name": "Nodes for height h",
+     "formula": "h + 1 ≤ n ≤ 2^(h+1) - 1",
+     "when": "binary tree, height counted in edges"
+    },
+    {
+     "name": "Minimum height",
+     "formula": "floor(log2 n)",
+     "when": "binary tree, n ≥ 1, height in edges"
+    },
+    {
+     "name": "Maximum height of a full binary tree",
+     "formula": "(n - 1)/2",
+     "when": "every node has 0 or 2 children, height in edges"
+    },
+    {
+     "name": "Number of binary tree shapes",
+     "formula": "C(2n, n)/(n + 1)",
+     "when": "n unlabelled nodes"
+    },
+    {
+     "name": "Labelled binary trees",
+     "formula": "n! · C(2n, n)/(n + 1)",
+     "when": "n distinct labels"
+    },
+    {
+     "name": "Trees with maximum height",
+     "formula": "2^(n-1)",
+     "when": "n unlabelled nodes, height n - 1"
+    },
+    {
+     "name": "Trees with the same preorder and postorder",
+     "formula": "2^k, k = nodes with exactly one child",
+     "when": "distinct labels"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Postorder with the arrow method",
+     "steps": [
+      "Draw the tree and walk around its outside from the left of the root.",
+      "Preorder: write a node when you pass its left side.",
+      "Inorder: when you pass below it.",
+      "Postorder: when you pass its right side."
+     ],
+     "validWhen": "Every binary tree drawn correctly.",
+     "failsWhen": "A single child drawn without clear left or right."
+    },
+    {
+     "title": "Rebuild from preorder + inorder",
+     "steps": [
+      "First item of preorder is the root.",
+      "Find it in inorder: left part and right part are the two subtrees.",
+      "Take the same number of items from preorder for the left subtree and repeat."
+     ],
+     "validWhen": "Distinct keys.",
+     "failsWhen": "Repeated keys."
+    },
+    {
+     "title": "Count with edges",
+     "steps": [
+      "Total nodes n = sum over nodes of (children) + 1.",
+      "Write the equation with the given degrees and solve."
+     ],
+     "validWhen": "Every rooted tree.",
+     "failsWhen": "A forest: replace 1 by the number of trees."
+    }
+   ],
+   "traps": [
+    "Mixing height in edges and height in nodes -> they differ by 1.",
+    "Complete = full -> in GATE texts these can differ; read the definition in the question.",
+    "Using n0 = n2 + 1 with one-child nodes added -> n1 does not matter in this formula."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2026 Set 1, Q.33",
+     "type": "NAT",
+     "marks": 1,
+     "idea": "Height = number of edges on the longest root-to-leaf path. Find the maximum height of a full binary tree with 23 nodes.",
+     "solution": [
+      "Each extra level needs at least 2 more nodes.",
+      "Maximum height = (23 - 1)/2 = 11."
+     ],
+     "answer": "11",
+     "officialKey": "11 to 11",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf"
+    },
+    {
+     "ref": "GATE CS 2025 Set 2, Q.13",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "Every node of a binary tree has 0 or 2 children. The tree has n > 0 nodes. How many nodes have exactly two children?",
+     "solution": [
+      "Edges = n - 1 and each two-child node gives 2 edges.",
+      "So the count is (n - 1)/2."
+     ],
+     "answer": "B ((n - 1)/2)",
+     "officialKey": "B",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2025/CS22025.pdf"
+    },
+    {
+     "ref": "GATE CS 2023, Q.47",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "foo(p) returns 0 for NULL. Otherwise it finds p->val + foo(left) + foo(right), prints this value and returns it. The tree has root 10, children 5 and 11; 5 has children 3 and 8; 11 has only a right child 13. What is printed?",
+     "solution": [
+      "It prints subtree sums in postorder.",
+      "3, then 8, then 5+3+8 = 16.",
+      "13, then 11+13 = 24, then 10+16+24 = 50."
+     ],
+     "answer": "C (3 8 16 13 24 50)",
+     "officialKey": "C",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf"
+    }
+   ]
+  },
+  {
+   "id": "pds-bst",
+   "title": "Binary search trees (with AVL basics)",
+   "syllabus": [
+    "Binary search trees"
+   ],
+   "priority": "high",
+   "priorityWhy": "BST questions are in 6 of the 8 official papers of 2022-2026. 2026 Set 1 had two of them.",
+   "mustKnow": [
+    "For every node: all keys in the left subtree are smaller and all keys in the right subtree are larger (whole subtrees, not only children).",
+    "Inorder traversal of a BST gives sorted order. So preorder alone (or postorder alone) fixes the BST.",
+    "Search, insert and delete take O(h). h is between floor(log2 n) and n - 1, so the worst case is O(n).",
+    "A new key is always inserted as a leaf.",
+    "Delete: leaf - remove; one child - connect the child to the parent; two children - replace by the inorder successor (or predecessor) and delete that node.",
+    "Minimum = go left until the end. Maximum = go right until the end.",
+    "Inorder successor: the leftmost node of the right subtree. If there is no right subtree, it is the lowest ancestor whose LEFT subtree contains the node.",
+    "A node with two children has a successor with no left child.",
+    "In an insertion order, every ancestor of a node must be inserted before that node.",
+    "Building a BST from sorted input by simple insertion gives a chain and takes O(n²).",
+    "AVL tree: heights of the two subtrees differ by at most 1 at every node, so h = O(log n).",
+    "AVL rotations: LL → one right rotation; RR → one left rotation; LR → left then right; RL → right then left. An insert needs at most one single or double rotation. A delete may need O(log n) of them."
+   ],
+   "formulas": [
+    {
+     "name": "Number of BSTs",
+     "formula": "C(2n, n)/(n + 1): 1, 2, 5, 14, 42, 132",
+     "when": "n distinct keys"
+    },
+    {
+     "name": "Insertion orders that give one given BST",
+     "formula": "n! / product of the sizes of all subtrees",
+     "when": "distinct keys, plain insertion"
+    },
+    {
+     "name": "Minimum nodes in an AVL tree",
+     "formula": "N(h) = N(h-1) + N(h-2) + 1, N(0) = 1, N(1) = 2 → 1, 2, 4, 7, 12, 20, 33, 54, 88",
+     "when": "height h in edges"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Postorder of a BST from preorder",
+     "steps": [
+      "First key is the root.",
+      "Next keys smaller than the root form the left part; the rest form the right part.",
+      "Postorder = postorder(left), postorder(right), root."
+     ],
+     "validWhen": "Valid BST preorder with distinct keys.",
+     "failsWhen": "If a small key comes after a larger key of the right part, the list is not a BST preorder."
+    },
+    {
+     "title": "Can this search sequence happen?",
+     "steps": [
+      "Keep a range (low, high).",
+      "After visiting x and going right, low = x. Going left, high = x.",
+      "Every next key must be inside the range."
+     ],
+     "validWhen": "Search in any BST with distinct keys.",
+     "failsWhen": "Does not apply to a general binary tree."
+    },
+    {
+     "title": "Which key can be k-th in the insertion order?",
+     "steps": [
+      "Find all ancestors of the key in the final tree, and count its descendants.",
+      "In a tree with n keys, the key can be k-th exactly when (number of ancestors) + 1 ≤ k ≤ n - (number of descendants)."
+     ],
+     "validWhen": "The final BST is fixed.",
+     "failsWhen": "If rotations are used (AVL), the insertion order is not that simple."
+    }
+   ],
+   "traps": [
+    "Checking only parent and child -> the whole left subtree must be smaller.",
+    "BST search is O(log n) in the worst case -> only if it is balanced; in general O(n).",
+    "A BST can be rebuilt from inorder alone -> inorder is just the sorted list."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2026 Set 1, Q.62",
+     "type": "NAT",
+     "marks": 2,
+     "idea": "Preorder of a BST: 50, 25, 13, 40, 30, 47, 75, 60, 70, 80, 77. Find the position (from 1) of 60 in the postorder.",
+     "solution": [
+      "Left part of 50: 25, 13, 40, 30, 47 → postorder 13, 30, 47, 40, 25 (5 items).",
+      "Right part: root 75, left 60 with right child 70, right 80 with left child 77.",
+      "Postorder continues: 70, 60, ... so 60 is at position 7."
+     ],
+     "answer": "7",
+     "officialKey": "7 to 7",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf"
+    },
+    {
+     "ref": "GATE CS 2026 Set 1, Q.40",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "Keys 1 to 15 are inserted into a BST so that the final tree is a complete binary tree. Which key can NEVER be the third one inserted: 4, 2, 10 or 5?",
+     "solution": [
+      "The final tree: root 8; then 4, 12; then 2, 6, 10, 14; leaves are odd numbers.",
+      "5 has ancestors 8, 4, 6. All three must come before it.",
+      "So 5 is fourth at the earliest.",
+      "2 can be third (8, 4, 2), 10 can be third (8, 12, 10), 4 can be third (8, 12, 4)."
+     ],
+     "answer": "D (5)",
+     "officialKey": "D",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf"
+    },
+    {
+     "ref": "GATE CS 2025 Set 2, Q.35",
+     "type": "NAT",
+     "marks": 1,
+     "idea": "Insert 10, -4, 15, 30, 20, 5, 60, 19 into an empty BST in this order. How many edges are on the path from 19 to the root?",
+     "solution": [
+      "19 > 10 → right to 15; 19 > 15 → right to 30; 19 < 30 → left to 20; 19 < 20 → left.",
+      "Path: 10-15-30-20-19, which has 4 edges."
+     ],
+     "answer": "4",
+     "officialKey": "4 to 4",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2025/CS22025.pdf"
+    },
+    {
+     "ref": "GATE CS 2022, Q.28",
+     "type": "NAT",
+     "marks": 1,
+     "idea": "A BST with 1000 distinct keys is also a complete binary tree. It is stored like a heap in an array with indices from 0. Find the index of the 3rd largest key.",
+     "solution": [
+      "The right chain is 0, 2, 6, 14, 30, 62, 126, 254, 510. Children of 510 would be 1021 and 1022, which do not exist.",
+      "Largest: index 510. Second largest: its parent 254.",
+      "Third largest: the maximum of the left subtree of 254, which is index 509 (a leaf, since 1019 > 999)."
+     ],
+     "answer": "509",
+     "officialKey": "509 to 509",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf"
+    },
+    {
+     "ref": "GATE CS 2021 Set 1, Q.10 (CS section)",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "A BST has n distinct elements. What is the time complexity of picking any one element that is smaller than the maximum element? Options: Θ(n log n), Θ(n), Θ(log n), Θ(1).",
+     "solution": [
+      "Take any two elements, for example the root and one child.",
+      "The smaller of the two is surely not the maximum.",
+      "This needs a constant number of steps."
+     ],
+     "answer": "D (Θ(1))",
+     "officialKey": "D",
+     "keyVerified": true,
+     "source": "https://gateoverflow.in/357442/gate-cse-2021-set-1-question-10"
+    }
+   ]
+  },
+  {
+   "id": "pds-heaps",
+   "title": "Binary heaps",
+   "syllabus": [
+    "Binary heaps"
+   ],
+   "priority": "high",
+   "priorityWhy": "Heap questions are in 5 of the 8 official papers of 2022-2026 (2023, 2024 Set 1, 2025 Set 1 and Set 2, 2026 Set 1). 2023 and 2024 Set 1 had two each.",
+   "mustKnow": [
+    "A binary heap is a complete binary tree. Max-heap: parent ≥ children. Min-heap: parent ≤ children.",
+    "Left and right children have no fixed order between them. A heap is not a sorted array.",
+    "Index from 1: children 2i and 2i+1, parent floor(i/2). Index from 0: children 2i+1 and 2i+2, parent floor((i-1)/2).",
+    "Find top: O(1). Insert: O(log n). Extract top: O(log n). Increase or decrease a key at a known position: O(log n).",
+    "Search for any key: O(n). In a min-heap the maximum is at a leaf, so finding it takes Θ(n).",
+    "Build heap bottom-up (heapify from the last internal node to the root): O(n). Inserting n keys one by one: O(n log n) in the worst case.",
+    "Heapsort: O(n log n) worst case, in place, not stable.",
+    "A sorted ascending array is a min-heap. A descending array is a max-heap.",
+    "Joining two array heaps of n elements each: put them in one array and build heap, Θ(n).",
+    "The k-th smallest element of a min-heap of distinct keys is at depth at most k - 1.",
+    "Insert: put at the end and move up. Extract: move the last element to the root and move down, swapping with the smaller child (min-heap) or larger child (max-heap)."
+   ],
+   "formulas": [
+    {
+     "name": "Leaves of a heap",
+     "formula": "indices floor(n/2) + 1 to n (index from 1), or floor(n/2) to n - 1 (index from 0); count = ceil(n/2)",
+     "when": "complete binary tree with n nodes"
+    },
+    {
+     "name": "Height",
+     "formula": "floor(log2 n)",
+     "when": "height in edges"
+    },
+    {
+     "name": "Nodes at height h",
+     "formula": "at most ceil(n / 2^(h+1))",
+     "when": "height counted from the leaves"
+    },
+    {
+     "name": "Sum of all node heights",
+     "formula": "n - (number of 1s in binary n), so less than n",
+     "when": "explains why build heap is O(n)"
+    },
+    {
+     "name": "Number of min-heaps",
+     "formula": "n! / product of the sizes of all subtrees: 1, 1, 2, 3, 8, 20, 80, 210 for n = 1..8",
+     "when": "n distinct keys; same for max-heaps"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Is this array a heap?",
+     "steps": [
+      "Index from 1. For i = 2 to n compare A[i] with A[floor(i/2)].",
+      "One failure is enough to reject."
+     ],
+     "validWhen": "Any binary heap stored in level order.",
+     "failsWhen": "If the index starts from 0 use parent floor((i-1)/2)."
+    },
+    {
+     "title": "Heapify fast by hand",
+     "steps": [
+      "Draw the tree in level order.",
+      "Start at index floor(n/2) and go back to 1.",
+      "At each node swap down with the larger child (max-heap) until it fits."
+     ],
+     "validWhen": "The question says \"heapify\" or \"build heap\".",
+     "failsWhen": "If the question says the keys are inserted one by one, the result can be different."
+    }
+   ],
+   "traps": [
+    "Build heap is O(n log n) -> the bottom-up method is O(n).",
+    "The second largest is at index 2 -> it is at index 2 or 3.",
+    "Extract-Max is O(1) -> only reading the maximum is O(1); removing it is O(log n).",
+    "Heapify and one-by-one insertion give the same array -> not always."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2026 Set 1, Q.23",
+     "type": "MSQ",
+     "marks": 1,
+     "idea": "A min-heap has n elements in an array indexed from 1. n is odd and more than 100. Which indices are NOT leaves: (n+1)/2, (n-1)/2, (n-3)/2, n?",
+     "solution": [
+      "Internal nodes are 1 to floor(n/2) = (n-1)/2.",
+      "So (n-1)/2 and (n-3)/2 are internal.",
+      "(n+1)/2 is the first leaf and n is the last leaf."
+     ],
+     "answer": "B, C ((n-1)/2 and (n-3)/2)",
+     "officialKey": "B;C",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf"
+    },
+    {
+     "ref": "GATE CS 2024 Set 1, Q.43",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "A min-heap holds 105 distinct elements. The maximum element can be at how many different array indices?",
+     "solution": [
+      "The maximum has no children, so it is at a leaf. Every leaf is possible.",
+      "Leaves = ceil(105/2) = 53."
+     ],
+     "answer": "A (53)",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf"
+    },
+    {
+     "ref": "GATE CS 2024 Set 1, Q.41",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "The array 82, 101, 90, 11, 111, 75, 33, 131, 44, 93 is heapified. Which can be the first three elements? Options: 82,90,101; 82,11,93; 131,11,93; 131,111,90.",
+     "solution": [
+      "Build a max-heap bottom-up.",
+      "Result: 131, 111, 90, 101, 93, 75, 33, 11, 44, 82.",
+      "The bottom-up min-heap would start 11, 44, 33, which is not an option."
+     ],
+     "answer": "D (131, 111, 90)",
+     "officialKey": "D",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf"
+    },
+    {
+     "ref": "GATE CS 2023, Q.12",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "Which array A[1..10] is a max-heap? (A) 23,17,10,6,13,14,1,5,7,12 (B) 23,17,14,7,13,10,1,5,6,12 (C) 23,17,14,6,13,10,1,5,7,15 (D) 23,14,17,1,10,13,16,12,7,5",
+     "solution": [
+      "A: A[6] = 14 > A[3] = 10. Fails.",
+      "C: A[10] = 15 > A[5] = 13. Fails.",
+      "D: A[8] = 12 > A[4] = 1. Fails.",
+      "B passes every parent check."
+     ],
+     "answer": "B (23,17,14,7,13,10,1,5,6,12)",
+     "officialKey": "B",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf"
+    },
+    {
+     "ref": "GATE CS 2025 Set 2, Q.38",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "Joining (meld) two instances of size n: P = unsorted doubly linked list with head and tail pointers, Q = min-heap in an array, R = BST. Find the worst-case times.",
+     "solution": [
+      "P: change a few pointers: Θ(1).",
+      "Q: copy into one array and build heap: Θ(n).",
+      "R: two inorder lists, merge, build a balanced BST: Θ(n)."
+     ],
+     "answer": "A (Θ(1), Θ(n), Θ(n))",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2025/CS22025.pdf"
+    }
+   ]
+  },
+  {
+   "id": "pds-graphs",
+   "title": "Graphs: representation and basic facts",
+   "syllabus": [
+    "Graphs"
+   ],
+   "priority": "medium",
+   "priorityWhy": "Adjacency matrix questions came in 2022 (Q.37, Q.52, Q.58) and 2024 Set 2 (Q.17). Representation is also tested inside algorithm questions. Traversals, MST and shortest paths are in the Algorithms subject.",
+   "mustKnow": [
+    "Adjacency matrix: Θ(V²) space, edge check O(1), listing neighbours of a vertex Θ(V).",
+    "Adjacency list: Θ(V + E) space, edge check O(degree), listing neighbours O(degree).",
+    "Use a list for sparse graphs and a matrix for dense graphs.",
+    "An undirected edge is stored twice in the adjacency list, so the list has 2E nodes in total. A directed graph has E nodes.",
+    "The adjacency matrix of an undirected graph is symmetric. With no self-loops the diagonal is 0.",
+    "(A^k)[i][j] = number of walks of length k from i to j.",
+    "For a simple undirected graph (A²)[i][i] = degree of i. The number of triangles is trace(A³)/6.",
+    "In-degree in a directed graph: count of 1s in a column. Out-degree: count of 1s in a row (when A[i][j] = 1 means i → j).",
+    "A connected graph with V vertices has at least V - 1 edges. A tree has exactly V - 1 edges.",
+    "Finding all in-degrees from adjacency lists takes Θ(V + E)."
+   ],
+   "formulas": [
+    {
+     "name": "Degree sum",
+     "formula": "sum of degrees = 2E",
+     "when": "undirected graph"
+    },
+    {
+     "name": "Directed degree sum",
+     "formula": "sum of in-degrees = sum of out-degrees = E",
+     "when": "directed graph"
+    },
+    {
+     "name": "Maximum edges",
+     "formula": "V(V - 1)/2 undirected, V(V - 1) directed",
+     "when": "simple graph, no self-loops"
+    },
+    {
+     "name": "Maximum edges if disconnected",
+     "formula": "(V - 1)(V - 2)/2",
+     "when": "simple undirected graph, V ≥ 2"
+    },
+    {
+     "name": "Forest",
+     "formula": "E = V - (number of trees)",
+     "when": "graph with no cycle"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Time from the representation",
+     "steps": [
+      "List: each vertex once and each edge once or twice → Θ(V + E).",
+      "Matrix: each row is scanned fully → Θ(V²)."
+     ],
+     "validWhen": "Algorithms that scan each vertex's neighbours once, such as BFS and DFS.",
+     "failsWhen": "Algorithms that scan neighbours many times (Bellman-Ford, Floyd-Warshall)."
+    }
+   ],
+   "traps": [
+    "DFS is always O(V + E) -> with an adjacency matrix it is Θ(V²).",
+    "A graph with V - 1 edges is a tree -> only if it is also connected (or has no cycle).",
+    "Every vertex has degree at least 1, so the graph is connected -> false, for example two separate edges."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2022, Q.52",
+     "type": "MSQ",
+     "marks": 2,
+     "idea": "A is the adjacency matrix of a simple undirected graph with n vertices. Which hold? A: the diagonal of A² gives the degrees. B: if the graph is connected, A^(n-1) + I has no zero entry. C: if the sum of all entries is at most 2(n-1), the graph has no cycle. D: if every row and column has a 1, the graph is connected.",
+     "solution": [
+      "A is true: (A²)[i][i] counts the walks i-j-i, one for each neighbour.",
+      "B fails: in a path of 3 vertices the entry for two neighbours in A² + I is 0.",
+      "C fails: a triangle plus isolated vertices has few edges but a cycle.",
+      "D fails: two separate edges."
+     ],
+     "answer": "A (the diagonal of A² gives the degrees)",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf"
+    },
+    {
+     "ref": "GATE CS 2024 Set 1, Q.60",
+     "type": "NAT",
+     "marks": 2,
+     "idea": "DFS on an undirected graph with 100 vertices gives a forest with 40 edges. How many connected components does the graph have?",
+     "solution": [
+      "Each component gives one tree.",
+      "Forest: edges = vertices - trees, so trees = 100 - 40 = 60."
+     ],
+     "answer": "60",
+     "officialKey": "60 to 60",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf"
+    }
+   ]
+  }
+ ],
+ "unverified": [
+  "The official GATE 2021 CS question paper PDF was too large to open here. Only one 2021 question is used in this file: the text is from GATE Overflow and the answer was checked with the official 2021 key.",
+  "Kernighan & Ritchie and CLRS books were not opened. C facts were checked with cppreference and by running small programs with gcc 6.3."
+ ]
+}

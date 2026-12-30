@@ -1,0 +1,723 @@
+{
+ "id": "disc-coloring",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "The problem: keep clashing things apart"
+  },
+  {
+   "t": "p",
+   "text": "Six exams must be scheduled. Two exams clash if some student takes both. Clashing exams need different time slots. How few slots are enough? Draw each exam as a vertex and each clash as an edge. A slot is a **colour**. You must give a colour to every vertex so that neighbours never have the same colour. This is a **proper colouring**. The smallest number of colours that works is the **chromatic number χ** (say \"kai\")."
+  },
+  {
+   "t": "graph",
+   "nodes": [
+    {
+     "id": "A",
+     "label": "A:1",
+     "x": 1.5,
+     "y": 0,
+     "hl": true
+    },
+    {
+     "id": "B",
+     "label": "B:2",
+     "x": 0,
+     "y": 0.7
+    },
+    {
+     "id": "C",
+     "label": "C:3",
+     "x": 1,
+     "y": 1.4
+    },
+    {
+     "id": "D",
+     "label": "D:2",
+     "x": 2,
+     "y": 1.4
+    },
+    {
+     "id": "E",
+     "label": "E:3",
+     "x": 3,
+     "y": 0.7
+    },
+    {
+     "id": "F",
+     "label": "F:1",
+     "x": 1.5,
+     "y": 2.4
+    }
+   ],
+   "edges": [
+    {
+     "from": "A",
+     "to": "B",
+     "dir": false
+    },
+    {
+     "from": "A",
+     "to": "C",
+     "dir": false
+    },
+    {
+     "from": "A",
+     "to": "D",
+     "dir": false
+    },
+    {
+     "from": "A",
+     "to": "E",
+     "dir": false
+    },
+    {
+     "from": "B",
+     "to": "C",
+     "dir": false
+    },
+    {
+     "from": "C",
+     "to": "D",
+     "dir": false
+    },
+    {
+     "from": "D",
+     "to": "E",
+     "dir": false
+    },
+    {
+     "from": "C",
+     "to": "F",
+     "dir": false
+    },
+    {
+     "from": "D",
+     "to": "F",
+     "dir": false
+    }
+   ],
+   "caption": "Six exams with slot numbers. Exam A clashes with B, C, D, E. Three slots are enough, and the triangle A–B–C shows that two are not. So χ = 3."
+  },
+  {
+   "t": "p",
+   "text": "This also shows the exam method. To prove χ = 3 you need **two** things: a colouring with 3 colours (so χ ≤ 3), and a reason why 2 is not enough (so χ ≥ 3)."
+  },
+  {
+   "t": "h",
+   "text": "Values to know, and why"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Graph",
+    "χ",
+    "Why"
+   ],
+   "rows": [
+    [
+     "No edges",
+     "1",
+     "nothing clashes"
+    ],
+    [
+     "Kₙ",
+     "n",
+     "everyone is a neighbour of everyone"
+    ],
+    [
+     "Bipartite with an edge (also every tree with an edge)",
+     "2",
+     "one colour per side"
+    ],
+    [
+     "Cycle Cₙ, n even",
+     "2",
+     "colours alternate 1,2,1,2 and close correctly"
+    ],
+    [
+     "Cycle Cₙ, n odd",
+     "3",
+     "alternating fails at the last vertex, which touches both 1 and 2"
+    ],
+    [
+     "Wheel: Cₙ plus a hub, n even",
+     "3",
+     "the hub needs its own new colour: 2 + 1"
+    ],
+    [
+     "Wheel: Cₙ plus a hub, n odd",
+     "4",
+     "3 + 1"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The wheel rule is general. If one vertex is joined to **all** others, nobody can share its colour. So χ(G) = 1 + χ(G without that vertex). It fails if the vertex misses even one other vertex."
+  },
+  {
+   "t": "graph",
+   "nodes": [
+    {
+     "id": "h",
+     "label": "4",
+     "x": 1.5,
+     "y": 1.35,
+     "hl": true
+    },
+    {
+     "id": "a",
+     "label": "1",
+     "x": 1.5,
+     "y": 0
+    },
+    {
+     "id": "b",
+     "label": "2",
+     "x": 2.9,
+     "y": 1
+    },
+    {
+     "id": "c",
+     "label": "1",
+     "x": 2.4,
+     "y": 2.6
+    },
+    {
+     "id": "d",
+     "label": "2",
+     "x": 0.6,
+     "y": 2.6
+    },
+    {
+     "id": "e",
+     "label": "3",
+     "x": 0.1,
+     "y": 1
+    }
+   ],
+   "edges": [
+    {
+     "from": "a",
+     "to": "b",
+     "dir": false
+    },
+    {
+     "from": "b",
+     "to": "c",
+     "dir": false
+    },
+    {
+     "from": "c",
+     "to": "d",
+     "dir": false
+    },
+    {
+     "from": "d",
+     "to": "e",
+     "dir": false
+    },
+    {
+     "from": "e",
+     "to": "a",
+     "dir": false
+    },
+    {
+     "from": "h",
+     "to": "a",
+     "dir": false
+    },
+    {
+     "from": "h",
+     "to": "b",
+     "dir": false
+    },
+    {
+     "from": "h",
+     "to": "c",
+     "dir": false
+    },
+    {
+     "from": "h",
+     "to": "d",
+     "dir": false
+    },
+    {
+     "from": "h",
+     "to": "e",
+     "dir": false
+    }
+   ],
+   "caption": "Wheel on C₅: the rim needs 1, 2, 1, 2, 3 and the hub needs a fourth colour. χ = 4, yet there is no K₄ in this graph."
+  },
+  {
+   "t": "h",
+   "text": "Lower bounds: χ is at least ..."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Clique bound.** A clique is a set of vertices that are all joined to each other. ω is the size of the largest one. All its vertices need different colours, so χ ≥ ω.",
+    "**Independent set bound.** Vertices with the same colour have no edge between them. So each colour class is an independent set, of size at most α (the largest independent set). k classes cover at most kα vertices, so χ ≥ n/α."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Turn the second one around: with χ classes and n vertices, some class has size at least n/χ. So **some independent set has size ≥ n/χ**."
+  },
+  {
+   "t": "p",
+   "text": "χ can be bigger than ω. C₅ has ω = 2 but χ = 3. So \"χ = k means G contains Kₖ\" is false."
+  },
+  {
+   "t": "h",
+   "text": "Upper bounds: greedy colouring"
+  },
+  {
+   "t": "p",
+   "text": "Take the vertices in some order. Give each one the **smallest colour not used by its already coloured neighbours**. A vertex has at most Δ neighbours (Δ = largest degree). They block at most Δ colours, so one of the colours 1..Δ+1 is always free."
+  },
+  {
+   "t": "formula",
+   "text": "max(ω, ⌈n/α⌉) ≤ χ ≤ Δ + 1",
+   "where": "every simple graph with n ≥ 1"
+  },
+  {
+   "t": "p",
+   "text": "**Brooks’ theorem**: a connected graph has χ ≤ Δ, unless it is a complete graph or an odd cycle. Those two really need Δ + 1."
+  },
+  {
+   "t": "p",
+   "text": "Greedy is always proper, but it is **not always the best**. The order matters. On the path a–b–c–d, order a, b, c, d uses 2 colours. Order a, d, b, c uses 3:"
+  },
+  {
+   "t": "graph",
+   "nodes": [
+    {
+     "id": "a",
+     "label": "a:1",
+     "x": 0,
+     "y": 0
+    },
+    {
+     "id": "b",
+     "label": "b:2",
+     "x": 1,
+     "y": 0
+    },
+    {
+     "id": "c",
+     "label": "c:3",
+     "x": 2,
+     "y": 0,
+     "hl": true
+    },
+    {
+     "id": "d",
+     "label": "d:1",
+     "x": 3,
+     "y": 0
+    }
+   ],
+   "edges": [
+    {
+     "from": "a",
+     "to": "b",
+     "dir": false
+    },
+    {
+     "from": "b",
+     "to": "c",
+     "dir": false
+    },
+    {
+     "from": "c",
+     "to": "d",
+     "dir": false
+    }
+   ],
+   "caption": "Greedy on a path in the order a, d, b, c. a and d both get 1. b sees 1, so 2. c sees 2 (b) and 1 (d), so 3. The best is 2."
+  },
+  {
+   "t": "h",
+   "text": "What χ = k forces"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**At least k(k−1)/2 edges.** Take a colouring with k colours. Between every two colour classes there is an edge. If not, you could merge the two classes into one colour and use k−1. There are k(k−1)/2 pairs of classes.",
+    "**Some vertex of degree ≥ k − 1**, because k ≤ Δ + 1. Degree ≥ k is not guaranteed.",
+    "**An odd cycle**, if k ≥ 3. It does not force a triangle."
+   ]
+  },
+  {
+   "t": "example",
+   "title": "Colours from edges",
+   "problem": "A simple graph has 20 edges. What is the largest possible chromatic number?",
+   "steps": [
+    "We need k(k−1)/2 ≤ 20.",
+    "k = 6 gives 15, which is fine. k = 7 gives 21, too many.",
+    "So χ ≤ 6. K₆ plus 5 more edges (for example a separate path) reaches it."
+   ],
+   "answer": "6"
+  },
+  {
+   "t": "h",
+   "text": "How to find χ in the exam"
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "Is there an odd cycle? If no (and there is an edge), χ = 2. Finished.",
+    "If yes, χ ≥ 3. Look for K₄ or a hub over an odd cycle: then χ ≥ 4.",
+    "Compute n/α if the graph is dense.",
+    "Write an actual colouring that meets your lower bound. If you cannot, colour a triangle first and follow the forced choices."
+   ]
+  },
+  {
+   "t": "example",
+   "title": "Follow the forced choices",
+   "problem": "Vertices 1–6 with edges 12, 13, 23, 24, 34, 35, 45, 46, 56. Find χ.",
+   "steps": [
+    "1, 2, 3 form a triangle: χ ≥ 3. Colour 1 = R, 2 = G, 3 = B.",
+    "4 touches 2 (G) and 3 (B): forced R.",
+    "5 touches 3 (B) and 4 (R): forced G.",
+    "6 touches 4 (R) and 5 (G): B.",
+    "All 9 edges are satisfied with 3 colours."
+   ],
+   "answer": "χ = 3"
+  },
+  {
+   "t": "example",
+   "title": "When the clique bound is not enough",
+   "problem": "Take 7 people in a circle. Join two people when they are **not** next to each other. (This is the complement of C₇: 7 vertices, 14 edges.) Find ω and χ.",
+   "steps": [
+    "An independent set here is a group whose members are all next to each other in the circle. Three people in a circle of 7 cannot all be neighbours of each other. So α = 2.",
+    "χ ≥ 7/2, so χ ≥ 4.",
+    "Colour neighbours in pairs: {1,2}, {3,4}, {5,6}, {7}. This is 4 colours, so χ = 4.",
+    "A clique is a group with no two next to each other in the circle: at most 3 of 7. So ω = 3, and the clique bound alone gives only 3."
+   ],
+   "answer": "ω = 3, χ = 4"
+  },
+  {
+   "t": "h",
+   "text": "Testing for 2 colours"
+  },
+  {
+   "t": "p",
+   "text": "2-colourable, bipartite and \"no odd cycle\" are the same thing. The test is one BFS or DFS: give the start colour 1, give each new neighbour the other colour, and stop if an edge joins two equal colours. It takes O(V + E) with an adjacency list. Even cycles cause no problem."
+  },
+  {
+   "t": "graph",
+   "nodes": [
+    {
+     "id": "s",
+     "label": "s:1",
+     "x": 0,
+     "y": 0.6
+    },
+    {
+     "id": "a",
+     "label": "a:2",
+     "x": 1.2,
+     "y": 0
+    },
+    {
+     "id": "b",
+     "label": "b:2",
+     "x": 1.2,
+     "y": 1.2
+    },
+    {
+     "id": "c",
+     "label": "c:1",
+     "x": 2.4,
+     "y": 0
+    },
+    {
+     "id": "d",
+     "label": "d:1",
+     "x": 2.4,
+     "y": 1.2
+    }
+   ],
+   "edges": [
+    {
+     "from": "s",
+     "to": "a",
+     "dir": false
+    },
+    {
+     "from": "s",
+     "to": "b",
+     "dir": false
+    },
+    {
+     "from": "a",
+     "to": "c",
+     "dir": false
+    },
+    {
+     "from": "b",
+     "to": "d",
+     "dir": false
+    },
+    {
+     "from": "a",
+     "to": "b",
+     "dir": false,
+     "hl": true
+    }
+   ],
+   "caption": "BFS from s gives colour 1 to even levels and 2 to odd levels. The highlighted edge joins two vertices of the same level, both colour 2. It closes an odd cycle, so the graph is not 2-colourable."
+  },
+  {
+   "t": "p",
+   "text": "No similarly fast test is known for 3 colours: that problem is NP-complete."
+  },
+  {
+   "t": "h",
+   "text": "Counting colourings: the chromatic polynomial"
+  },
+  {
+   "t": "p",
+   "text": "Now you have k colours and ask **how many** proper colourings exist. Call it P(G, k). Colour the vertices one by one and multiply the number of choices."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Kₙ**: k choices, then k−1, then k−2, ...",
+    "**Tree**: k for the root. Each other vertex only has to differ from its parent: k−1 each.",
+    "**Cycle**: cut one edge to get a path with k(k−1)^(n−1) colourings. Remove those where the two ends are equal. If the ends are equal you can glue them, which is a cycle with n−1 vertices. So P(Cₙ) = k(k−1)^(n−1) − P(Cₙ₋₁) for n ≥ 4, starting from P(C₃) = k(k−1)(k−2). Solving this gives the formula below."
+   ]
+  },
+  {
+   "t": "formula",
+   "text": "Kₙ: k(k−1)···(k−n+1)     Tree: k(k−1)^(n−1)     Cₙ: (k−1)ⁿ + (−1)ⁿ(k−1)",
+   "where": "k colours, labelled vertices; the cycle needs n ≥ 3. Check: C₃ gives (k−1)³ − (k−1) = k(k−1)(k−2), the same as K₃."
+  },
+  {
+   "t": "p",
+   "text": "χ is the smallest k for which P(G, k) > 0. For C₅: k = 2 gives 1 − 1 = 0, and k = 3 gives 32 − 2 = 30. So χ = 3."
+  },
+  {
+   "t": "example",
+   "title": "Count colourings of a mixed graph",
+   "problem": "A 4-cycle a–b–c–d has an extra vertex e joined only to a. How many proper colourings are there with 4 colours? How many are there with only 3 colours available?",
+   "steps": [
+    "C₄ with k = 4: 3⁴ + 3 = 84.",
+    "e only has to differ from a: 3 choices. Total 84 × 3 = 252.",
+    "With k = 3: C₄ gives 2⁴ + 2 = 18, and e has 2 choices: 36."
+   ],
+   "answer": "252 and 36"
+  },
+  {
+   "t": "h",
+   "text": "Planar graphs, edge colouring and the Petersen graph"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Four colour theorem**: every planar graph has χ ≤ 4. K₄ is planar and needs 4.",
+    "**Planar with no triangle**: χ ≤ 3 (Grötzsch’s theorem).",
+    "**Edge colouring**: edges that share a vertex get different colours. A vertex of degree Δ needs Δ colours. Vizing: a simple graph needs exactly Δ or Δ + 1. A bipartite graph needs exactly Δ."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Example: K₄ has Δ = 3 and 3 edge colours are enough, one perfect matching per colour. K₅ has Δ = 4 but needs 5: it has 10 edges and one colour covers at most 2 edges. In general, for n ≥ 3, **Kₙ needs n − 1 edge colours if n is even and n if n is odd**. With n odd, one colour covers at most (n−1)/2 edges, and there are n(n−1)/2 edges, so n colours are needed."
+  },
+  {
+   "t": "graph",
+   "nodes": [
+    {
+     "id": "p0",
+     "label": "1",
+     "x": 2,
+     "y": 0
+    },
+    {
+     "id": "p1",
+     "label": "2",
+     "x": 3.902,
+     "y": 1.382
+    },
+    {
+     "id": "p2",
+     "label": "1",
+     "x": 3.176,
+     "y": 3.618
+    },
+    {
+     "id": "p3",
+     "label": "2",
+     "x": 0.824,
+     "y": 3.618
+    },
+    {
+     "id": "p4",
+     "label": "3",
+     "x": 0.098,
+     "y": 1.382,
+     "hl": true
+    },
+    {
+     "id": "p5",
+     "label": "2",
+     "x": 2,
+     "y": 1
+    },
+    {
+     "id": "p6",
+     "label": "1",
+     "x": 2.951,
+     "y": 1.691
+    },
+    {
+     "id": "p7",
+     "label": "3",
+     "x": 2.588,
+     "y": 2.809,
+     "hl": true
+    },
+    {
+     "id": "p8",
+     "label": "3",
+     "x": 1.412,
+     "y": 2.809,
+     "hl": true
+    },
+    {
+     "id": "p9",
+     "label": "2",
+     "x": 1.049,
+     "y": 1.691
+    }
+   ],
+   "edges": [
+    {
+     "from": "p0",
+     "to": "p1",
+     "dir": false
+    },
+    {
+     "from": "p0",
+     "to": "p5",
+     "dir": false
+    },
+    {
+     "from": "p5",
+     "to": "p7",
+     "dir": false
+    },
+    {
+     "from": "p1",
+     "to": "p2",
+     "dir": false
+    },
+    {
+     "from": "p1",
+     "to": "p6",
+     "dir": false
+    },
+    {
+     "from": "p6",
+     "to": "p8",
+     "dir": false
+    },
+    {
+     "from": "p2",
+     "to": "p3",
+     "dir": false
+    },
+    {
+     "from": "p2",
+     "to": "p7",
+     "dir": false
+    },
+    {
+     "from": "p7",
+     "to": "p9",
+     "dir": false
+    },
+    {
+     "from": "p3",
+     "to": "p4",
+     "dir": false
+    },
+    {
+     "from": "p3",
+     "to": "p8",
+     "dir": false
+    },
+    {
+     "from": "p8",
+     "to": "p5",
+     "dir": false
+    },
+    {
+     "from": "p4",
+     "to": "p0",
+     "dir": false
+    },
+    {
+     "from": "p4",
+     "to": "p9",
+     "dir": false
+    },
+    {
+     "from": "p9",
+     "to": "p6",
+     "dir": false
+    }
+   ],
+   "caption": "The Petersen graph with a proper 3-colouring: 10 vertices, 15 edges, every degree 3. It has odd cycles (length 5), so χ = 3.",
+   "gapX": 90,
+   "gapY": 90
+  },
+  {
+   "t": "p",
+   "text": "Petersen facts worth remembering: shortest cycle 5, largest independent set 4, a Hamiltonian **path** but no Hamiltonian **cycle**. It is a common breaker for false claims."
+  },
+  {
+   "t": "note",
+   "title": "Common traps",
+   "text": "χ = k does not mean Kₖ is inside. Only degree ≥ k−1 is sure, not k. Greedy gives an upper bound, not χ. For \"colourings with k colours\", you do not have to use all k colours."
+  },
+  {
+   "t": "h",
+   "text": "Check yourself"
+  },
+  {
+   "t": "check",
+   "q": "What is χ of the wheel made from C₈ and a hub? And from C₉?",
+   "a": "C₈ is even: 2 + 1 = 3. C₉ is odd: 3 + 1 = 4."
+  },
+  {
+   "t": "check",
+   "q": "A graph has 13 vertices and its largest independent set has size 3. Give a lower bound for χ.",
+   "a": "χ ≥ 13/3, so χ ≥ 5."
+  },
+  {
+   "t": "check",
+   "q": "A connected graph has every degree 4 and is not K₅. What is the best general upper bound on χ?",
+   "a": "It is not complete, and it is not an odd cycle (degree 2). Brooks gives χ ≤ Δ = 4."
+  },
+  {
+   "t": "check",
+   "q": "How many proper colourings does a tree with 5 vertices have with 3 colours?",
+   "a": "3 × 2⁴ = 48. The shape of the tree does not matter."
+  },
+  {
+   "t": "check",
+   "q": "Greedy colouring used 5 colours on a graph. What do you know?",
+   "a": "χ ≤ 5, and Δ ≥ 4 because greedy never uses more than Δ + 1. You do not know that χ = 5."
+  }
+ ]
+}

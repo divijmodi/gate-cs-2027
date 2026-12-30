@@ -1,0 +1,14 @@
+// node check-chapter.js content/chapters/x.json [...]
+require('./site/draw.js');const fs=require('fs');let bad=0;
+for(const f of process.argv.slice(2)){const er=[],wa=[];let c;try{c=JSON.parse(fs.readFileSync(f,'utf8'))}catch(e){console.log(f,'BAD JSON',e.message);bad++;continue}
+if(!c.id||!f.replace(/\\/g,'/').endsWith('/'+c.id+'.json'))er.push('id must equal the file name');
+let words=0,dg=0,ex=0,ck=0;(c.blocks||[]).forEach((b,i)=>{const s=JSON.stringify(b);if(b.t!='svg')words+=(s.match(/[A-Za-z]{2,}/g)||[]).length;if(![...Draw.drawn,...Draw.plain].includes(b.t))return er.push(`block ${i}: unknown type ${b.t}`);
+try{const h=Draw.block(b);if(/undefined|NaN|Infinity|\[object/.test(h.replace(/undefined behaviou?r|undefined/gi,m=>s.includes(m)?'':m).replace(/NaN|Infinity/g,m=>s.includes(m)?'':m)))er.push(`block ${i} (${b.t}): missing field`);
+if(Draw.drawn.includes(b.t)){dg++;if(!b.caption)er.push(`block ${i}: diagram needs a caption`);const w=+(h.match(/viewBox="[-\d.]+ [-\d.]+ (\d+)/)||[])[1];if(w>1000)wa.push(`block ${i}: ${w}px wide, aim for under 760`)}
+if(b.t=='tree'||b.t=='graph'){const R=[...h.matchAll(/<(rect|circle) ([^>]*class="(?:nd|hl)")/g)].map(m=>{const g=n=>+(m[2].match(new RegExp('(?:^| )'+n+'="([-\\d.]+)'))||[])[1];return m[1]=='rect'?[g('x'),g('y'),g('x')+g('width'),g('y')+g('height')]:[g('cx')-g('r'),g('cy')-g('r'),g('cx')+g('r'),g('cy')+g('r')]});let o=0;R.forEach((p,x)=>R.slice(x+1).forEach(q=>{if(p[0]<q[2]-3&&q[0]<p[2]-3&&p[1]<q[3]-3&&q[1]<p[3]-3)o++}));if(o)er.push(`block ${i} (${b.t}): ${o} overlapping nodes`)}
+if(b.t=='svg'){const v=(b.svg.match(/viewBox=['"]([^'"]+)/)||[])[1]?.split(/[ ,]+/).map(Number);if(v)for(const m of b.svg.matchAll(/<text([^>]*)>([^<]*)</g)){const g=n=>(m[1].match(new RegExp('\\s'+n+'=[\'"]([^\'"]+)'))||[])[1];if(/transform|rotate/.test(m[1]))continue;const x=+g('x'),w=[...m[2].replace(/&\w+;/g,'x')].length*7.4,a=g('text-anchor')||'start',l=a=='middle'?x-w/2:a=='end'?x-w:x;if(l<v[0]-3||l+w>v[0]+v[2]+3)wa.push(`block ${i}: text "${m[2]}" may be cut off`)}}
+if(b.t=='svg'&&/<script|\son\w+=|href|<foreignObject|<image|<style/i.test(b.svg))er.push(`block ${i}: forbidden svg content`);if(b.t=='svg'&&!/viewBox/.test(b.svg))er.push(`block ${i}: svg needs viewBox`);if(b.t=='svg'&&/(fill|stroke)="(?!none|currentColor)/.test(b.svg))er.push(`block ${i}: use the classes, not fixed colours`)
+}catch(e){er.push(`block ${i} (${b.t}): ${e.message}`)}if(b.t=='summary'&&!(b.items?.length>=4))er.push(`block ${i}: summary needs 6-12 items`);if(b.t=='example')ex++;if(b.t=='check')ck++;if(/\\\\(frac|sum|times)|\$\$/.test(s))er.push(`block ${i}: LaTeX is not supported`)});
+{const n=(c.blocks||[]).filter(b=>b.t=='summary').length;if(n>1)er.push('only one summary block')}
+console.log(er.length?'FAIL':'ok',f,`words ${words}, diagrams ${dg}, examples ${ex}, checks ${ck}`,...er.map(x=>'\n   ERROR '+x),...wa.map(x=>'\n   warn '+x));bad+=er.length}
+process.exit(bad?1:0);

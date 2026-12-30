@@ -1,0 +1,531 @@
+{
+ "id": "os-file-systems",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "What a file system does"
+  },
+  {
+   "t": "p",
+   "text": "A disk only knows numbered **blocks** of fixed size. People want names, folders and permissions. The **file system** is the part of the operating system that connects the two. It must remember which blocks belong to which file, which blocks are free, and who may use each file. A block is the smallest unit the file system gives out, so the last block of a file is usually partly empty. That is internal fragmentation."
+  },
+  {
+   "t": "h",
+   "text": "The file control block and the directory"
+  },
+  {
+   "t": "p",
+   "text": "For each file, the system keeps a small record called the **file control block** (FCB). In UNIX it is called an **inode**. It holds the size, owner, permissions, times, link count and the addresses of the data blocks. It does **not** hold the file name. The name is in the **directory**. A directory is a table of pairs: (name, inode number)."
+  },
+  {
+   "t": "p",
+   "text": "A directory can be a simple unsorted list. To **open** or **delete** a file, you search and may stop when you find the name. To **create** a file or **rename** one, you must be sure the new name is not already there, so the whole list is checked. A hash table or a tree makes the search faster."
+  },
+  {
+   "t": "p",
+   "text": "Directories can be organised in several ways. **Single level**: all files in one list, so names collide. **Two level**: one list for each user. **Tree**: directories inside directories. **Acyclic graph**: like a tree, but a file can be shared from two places, with no cycles."
+  },
+  {
+   "t": "h",
+   "text": "Opening a file"
+  },
+  {
+   "t": "p",
+   "text": "Searching the directory at each read would be slow. So `open` searches once and copies the FCB (inode) into memory. It returns a small number, the **file descriptor**. Three tables work together. The descriptor is an index in the **per-process** table of open files. That entry only points to an entry in the **system-wide open file table**. Each call of `open` makes a new system-wide entry. It stores the current position in the file (the **offset**), the mode (read or write), and a count of how many descriptors point to it. That entry points to the inode in memory, which exists once per file."
+  },
+  {
+   "t": "p",
+   "text": "This explains two cases. If two processes open the same file separately, there are two system-wide entries, so each process has its **own** offset. If a process opens a file and then calls `fork`, the child gets a copy of the descriptor. Both copies point to the same system-wide entry, so parent and child **share** the offset: when one reads 10 bytes, the other continues 10 bytes later. An entry is removed when its count falls to 0."
+  },
+  {
+   "t": "graph",
+   "gapX": 190,
+   "gapY": 85,
+   "nodes": [
+    {
+     "id": "a",
+     "label": "process A\nfd 3",
+     "x": 0,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "c",
+     "label": "child of A\nfd 3",
+     "x": 0,
+     "y": 1,
+     "shape": "box"
+    },
+    {
+     "id": "b",
+     "label": "process B\nfd 4",
+     "x": 0,
+     "y": 2,
+     "shape": "box"
+    },
+    {
+     "id": "s",
+     "label": "system-wide entry\noffset 100, count 2",
+     "x": 1.1,
+     "y": 0.5,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "u",
+     "label": "system-wide entry\noffset 900, count 1",
+     "x": 1.1,
+     "y": 2,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "n",
+     "label": "inode in\nmemory",
+     "x": 2.2,
+     "y": 1.25,
+     "shape": "box"
+    },
+    {
+     "id": "d",
+     "label": "data blocks\non disk",
+     "x": 3.1,
+     "y": 1.25,
+     "shape": "box"
+    }
+   ],
+   "edges": [
+    {
+     "from": "a",
+     "to": "s"
+    },
+    {
+     "from": "c",
+     "to": "s"
+    },
+    {
+     "from": "b",
+     "to": "u"
+    },
+    {
+     "from": "s",
+     "to": "n"
+    },
+    {
+     "from": "u",
+     "to": "n"
+    },
+    {
+     "from": "n",
+     "to": "d"
+    }
+   ],
+   "caption": "A opened the file and then called fork, so A and its child share one entry and one offset (100). B opened the same file separately, so it has its own entry and its own offset (900). The inode is stored once."
+  },
+  {
+   "t": "note",
+   "title": "Two pictures in books",
+   "text": "The picture above is how UNIX and Linux work. Some textbooks use only two tables: the offset is drawn in the per-process table, and the system-wide table has one entry per file with an **open count**. If a question describes that model, follow it. For questions about `fork` in UNIX, use the shared offset."
+  },
+  {
+   "t": "h",
+   "text": "Where do the blocks go? Four methods"
+  },
+  {
+   "t": "p",
+   "text": "**Contiguous allocation** puts the file in blocks that follow one another. The directory stores only the start and the length. Block i of the file is disk block start + i, so any block is reached with one access. The problems are the same as for contiguous memory: external fragmentation, and a file cannot grow when the next block is taken."
+  },
+  {
+   "t": "p",
+   "text": "**Linked allocation** lets blocks be anywhere. Each block stores a pointer to the next one. There is no external fragmentation and growing is easy. But to reach block i you must read all blocks before it. The pointer uses space in every block. If one pointer is damaged, the rest of the file is lost."
+  },
+  {
+   "t": "p",
+   "text": "**FAT (file allocation table)** is linked allocation with all pointers taken out of the blocks and put into one table. Entry b of the table holds the number of the block that follows block b. If the table is in memory, you follow the chain there without disk reads."
+  },
+  {
+   "t": "p",
+   "text": "**Indexed allocation** gives every file an **index block**, which is an array of all its block numbers. Entry i gives block i. Direct access is fast and there is no external fragmentation. The cost is the index block itself, even for a very small file."
+  },
+  {
+   "t": "cells",
+   "tight": false,
+   "rows": [
+    {
+     "label": "contiguous",
+     "cells": [
+      {
+       "v": "start 5, length 4: uses blocks 5, 6, 7, 8",
+       "w": 11
+      }
+     ]
+    },
+    {
+     "label": "FAT entry",
+     "cells": [
+      {
+       "v": "11",
+       "w": 1,
+       "top": "2",
+       "hl": true
+      },
+      {
+       "v": "·",
+       "w": 1,
+       "top": "3"
+      },
+      {
+       "v": "9",
+       "w": 1,
+       "top": "4",
+       "hl": true
+      },
+      {
+       "v": "·",
+       "w": 1,
+       "top": "5"
+      },
+      {
+       "v": "·",
+       "w": 1,
+       "top": "6"
+      },
+      {
+       "v": "·",
+       "w": 1,
+       "top": "7"
+      },
+      {
+       "v": "·",
+       "w": 1,
+       "top": "8"
+      },
+      {
+       "v": "2",
+       "w": 1,
+       "top": "9",
+       "hl": true
+      },
+      {
+       "v": "·",
+       "w": 1,
+       "top": "10"
+      },
+      {
+       "v": "end",
+       "w": 1,
+       "top": "11",
+       "hl": true
+      }
+     ]
+    },
+    {
+     "label": "index block",
+     "cells": [
+      {
+       "v": "4",
+       "w": 1,
+       "top": "0"
+      },
+      {
+       "v": "9",
+       "w": 1,
+       "top": "1"
+      },
+      {
+       "v": "2",
+       "w": 1,
+       "top": "2"
+      },
+      {
+       "v": "11",
+       "w": 1,
+       "top": "3"
+      }
+     ]
+    }
+   ],
+   "caption": "One file with four blocks, stored in three ways. In FAT, the directory says the file starts at block 4. Then 4 → 9 → 2 → 11 → end. In indexed allocation the same list sits in the index block."
+  },
+  {
+   "t": "p",
+   "text": "Count disk accesses by thinking about what must be read or written. In this table the FCB or index block is already in memory, the file has 60 blocks numbered 0 to 59, there is free space only after the end, and the linked file also stores its last block address."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Operation",
+    "Contiguous",
+    "Linked",
+    "Indexed"
+   ],
+   "rows": [
+    [
+     "Read block 40",
+     "1",
+     "41 (blocks 0 to 40)",
+     "1"
+    ],
+    [
+     "Add a block at the start",
+     "60 reads + 60 writes + 1 = 121",
+     "1",
+     "1"
+    ],
+    [
+     "Add a block in the middle (after 30 blocks)",
+     "30 reads + 30 writes + 1 = 61",
+     "30 reads + 2 writes = 32",
+     "1"
+    ],
+    [
+     "Add a block at the end",
+     "1",
+     "3: read last, write last, write new",
+     "1"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "For the linked file, adding at the start needs one write, because the new block already contains the pointer to the old first block. In the middle, you must read 30 blocks to find the 30th one. Then you write the new block, and write the 30th block again with its new pointer. In general, reading block i (counted from 0) of a linked file costs i + 1 accesses. Changes to the FCB or index in memory are not counted."
+  },
+  {
+   "t": "example",
+   "title": "space lost in linked allocation",
+   "problem": "Blocks are 512 bytes and the pointer inside each block takes 4 bytes. A file has 10000 bytes. How many blocks are needed, and how many data bytes stay unused in the last block?",
+   "steps": [
+    "Usable bytes per block = 512 − 4 = 508.",
+    "Blocks = ceil(10000/508) = ceil(19.69) = 20.",
+    "Data capacity = 20 × 508 = 10160 bytes. Unused = 160 bytes."
+   ],
+   "answer": "20 blocks, 160 bytes unused"
+  },
+  {
+   "t": "formula",
+   "text": "blocks for a linked file = ceil(file size / (block size − pointer size))",
+   "where": "Pointer stored inside each data block. In FAT the full block is usable, and FAT size = number of disk blocks × entry size."
+  },
+  {
+   "t": "h",
+   "text": "The UNIX inode"
+  },
+  {
+   "t": "p",
+   "text": "One index block is too much for small files and too little for very large files. The inode mixes levels. It has some **direct** pointers to data blocks. Then a **single indirect** pointer leads to a block full of data block addresses. A **double indirect** pointer leads to a block of single indirect blocks. A **triple indirect** pointer adds one more level. Most files are small and need only direct pointers."
+  },
+  {
+   "t": "tree",
+   "root": {
+    "label": "inode",
+    "shape": "box",
+    "hl": true,
+    "children": [
+     {
+      "label": "data\nblocks",
+      "shape": "box",
+      "edge": "direct"
+     },
+     {
+      "label": "k pointers",
+      "shape": "box",
+      "edge": "single",
+      "children": [
+       {
+        "label": "k data\nblocks",
+        "shape": "box"
+       }
+      ]
+     },
+     {
+      "label": "k pointers",
+      "shape": "box",
+      "edge": "double",
+      "children": [
+       {
+        "label": "k × k\npointers",
+        "shape": "box",
+        "children": [
+         {
+          "label": "k² data\nblocks",
+          "shape": "box"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "gap": 40,
+   "caption": "Inode with direct, single indirect and double indirect pointers. Each extra level multiplies the number of blocks by k and costs one more disk access."
+  },
+  {
+   "t": "p",
+   "text": "Let k be the number of addresses in one block. One pointer level reaches k blocks, two levels reach k × k, three reach k × k × k. Add them."
+  },
+  {
+   "t": "formula",
+   "text": "k = block size / address size\nmaximum file size = (d + s·k + b·k² + t·k³) × block size",
+   "where": "d, s, b, t = number of direct, single, double and triple indirect pointers. The file also cannot exceed 2^(address bits) × block size. Take the smaller limit."
+  },
+  {
+   "t": "example",
+   "title": "inode size and access count",
+   "problem": "Blocks are 2 KB and addresses are 4 bytes. An inode has 10 direct, 1 single, 1 double and 1 triple indirect pointer. (a) Find the maximum file size. (b) How many disk accesses read byte 1500000, if the inode is in memory and nothing else is cached?",
+   "steps": [
+    "k = 2048/4 = 512.",
+    "(a) Blocks = 10 + 512 + 512² + 512³ = 10 + 512 + 262144 + 134217728 = 134480394.",
+    "Times 2 KB ≈ 256.5 GB. The triple level alone gives 256 GB, so it decides the answer.",
+    "Address limit: 2³² × 2 KB = 8 TB, which is larger, so it does not matter here.",
+    "(b) Block number = 1500000 div 2048 = 732.",
+    "Direct covers blocks 0 to 9. Single covers 10 to 521. Double covers 522 to 262665. So 732 is under double indirect.",
+    "Read the double indirect block, then one second-level block, then the data: 3 accesses."
+   ],
+   "answer": "(a) about 256.5 GB, (b) 3 accesses"
+  },
+  {
+   "t": "note",
+   "title": "Access count rule",
+   "text": "Direct: 1. Single: 2. Double: 3. Triple: 4. Add 1 if the inode itself must be read from disk."
+  },
+  {
+   "t": "h",
+   "text": "Finding free blocks"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Bitmap**: one bit per disk block says free or used. Size = number of blocks / 8 bytes. It is easy to find many free blocks side by side.",
+    "**Linked list**: each free block points to the next free block. No extra space, but slow to walk through.",
+    "**Grouping**: a free block stores many free block numbers and one pointer to the next such block.",
+    "**Counting**: store (first free block, how many follow). Good when free blocks lie together."
+   ]
+  },
+  {
+   "t": "example",
+   "title": "bitmap against a grouped free list",
+   "problem": "A 64 GB disk has 4 KB blocks and 4-byte block numbers. All blocks are taken as free. Find the space for a bitmap and for a grouped free list.",
+   "steps": [
+    "Blocks = 2³⁶ / 2¹² = 2²⁴.",
+    "Bitmap = 2²⁴ / 8 = 2²¹ bytes = 2 MB = 512 blocks.",
+    "A list block has 4096/4 = 1024 places. One is for the next pointer, so 1023 free numbers fit.",
+    "List blocks = ceil(2²⁴ / 1023) = 16401."
+   ],
+   "answer": "Bitmap 512 blocks, free list 16401 blocks"
+  },
+  {
+   "t": "p",
+   "text": "The list looks much bigger, but it lives inside free blocks. It shrinks when the disk fills. The bitmap always has the same size."
+  },
+  {
+   "t": "h",
+   "text": "Links"
+  },
+  {
+   "t": "p",
+   "text": "A **hard link** is one more directory entry with the **same inode number**. Both names are equal; there is no original. The inode counts its names in the **link count**. Deleting a name lowers the count. The data is freed when the count is 0 and no process has the file open. Inode numbers have meaning only inside one file system, so hard links cannot cross to another. Hard links to directories are usually forbidden, because they could create cycles."
+  },
+  {
+   "t": "p",
+   "text": "A **soft link** (symbolic link) is a separate small file with its own inode. It contains a **path name**. It can cross file systems and point to directories. If the target is deleted, the link stays but leads nowhere. It is then a dangling link."
+  },
+  {
+   "t": "graph",
+   "gapX": 170,
+   "gapY": 85,
+   "nodes": [
+    {
+     "id": "a",
+     "label": "name a.txt",
+     "x": 0,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "b",
+     "label": "name b.txt\n(hard link)",
+     "x": 0,
+     "y": 1,
+     "shape": "box"
+    },
+    {
+     "id": "c",
+     "label": "name c.txt\n(soft link)",
+     "x": 0,
+     "y": 2,
+     "shape": "box"
+    },
+    {
+     "id": "i",
+     "label": "inode 50\nlink count 2",
+     "x": 1.3,
+     "y": 0.5,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "j",
+     "label": "inode 71\ntext: a.txt",
+     "x": 1.3,
+     "y": 2,
+     "shape": "box"
+    },
+    {
+     "id": "d",
+     "label": "data",
+     "x": 2.5,
+     "y": 0.5,
+     "shape": "box"
+    }
+   ],
+   "edges": [
+    {
+     "from": "a",
+     "to": "i"
+    },
+    {
+     "from": "b",
+     "to": "i"
+    },
+    {
+     "from": "c",
+     "to": "j"
+    },
+    {
+     "from": "i",
+     "to": "d"
+    }
+   ],
+   "caption": "The hard link shares inode 50, so its link count is 2. The soft link has its own inode 71 and only stores the path a.txt. It does not change the count."
+  },
+  {
+   "t": "h",
+   "text": "Safety after a crash"
+  },
+  {
+   "t": "p",
+   "text": "Adding a block to a file changes the inode, the free map and the data. If power fails in the middle, these do not agree. **Journaling** first writes the planned changes to a log. After a crash, the system reads only the log. It repeats the complete changes and ignores the incomplete ones. This is much faster than checking the whole disk."
+  },
+  {
+   "t": "check",
+   "q": "A file has names p (original), q (hard link to p) and r (soft link to p). You delete p. What happens with q and r?",
+   "a": "The link count goes from 2 to 1, so the data stays. q works normally. r holds the path p, which no longer exists, so r is a dangling link."
+  },
+  {
+   "t": "check",
+   "q": "Blocks are 1 KB, addresses are 4 bytes. An inode has 8 direct, 1 single and 1 double indirect pointer. Find the exact maximum file size, and the level used for byte 300000.",
+   "a": "k = 256. Blocks = 8 + 256 + 65536 = 65800, so the size is 65800 KB = 67379200 bytes. 300000 div 1024 = 292. Direct and single cover blocks 0 to 263, so block 292 is under double indirect."
+  },
+  {
+   "t": "check",
+   "q": "An 8 GB disk uses 4 KB blocks and 4-byte FAT entries. How large is the FAT?",
+   "a": "Blocks = 2³³ / 2¹² = 2²¹. FAT size = 2²¹ × 4 bytes = 8 MB."
+  },
+  {
+   "t": "check",
+   "q": "Which allocation methods have external fragmentation, and which are bad for direct access?",
+   "a": "Only contiguous allocation has external fragmentation. Plain linked allocation is bad for direct access, because it must read all earlier blocks. FAT is better if the table is in memory. Contiguous and indexed are good."
+  }
+ ]
+}

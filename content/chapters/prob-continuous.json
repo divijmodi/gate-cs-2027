@@ -1,0 +1,482 @@
+{
+ "id": "prob-continuous",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "A one-minute reminder about density"
+  },
+  {
+   "t": "p",
+   "text": "A continuous variable can take any value in a range, such as a time or a length. A single exact value has probability 0. We describe the variable by a **density** f(x), a curve that is never negative and has total area 1. The probability of an interval is the area under the curve over it. The **CDF** (cumulative distribution function) F(x) = P(X ≤ x) is the area to the left of x."
+  },
+  {
+   "t": "p",
+   "text": "Symbols: X ~ Name(…) is read \"X has this distribution\". e ≈ 2.718 is a constant, and ln is the logarithm with base e, so ln(eˣ) = x. The **median** is the point with half of the probability on each side. The **mode** is the point where the density is highest."
+  },
+  {
+   "t": "p",
+   "text": "The syllabus names three densities. **Uniform**: no value is preferred. **Normal**: many small effects added together, giving a bell shape. **Exponential**: waiting for the next random event."
+  },
+  {
+   "t": "h",
+   "text": "Uniform distribution"
+  },
+  {
+   "t": "p",
+   "text": "A job arrives at a moment X that is equally likely to be anywhere between minute 10 and minute 30. The density is flat. A rectangle of width 20 has area 1 only if its height is 1/20."
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox='0 0 600 220' width='600' height='220'><path d='M120 63.9L120.7 63.9L121.5 63.9L122.3 63.9L123 63.9L123.8 63.9L124.5 63.9L125.2 63.9L126 63.9L126.8 63.9L127.5 63.9L128.3 63.9L129 63.9L129.8 63.9L130.5 63.9L131.3 63.9L132 63.9L132.8 63.9L133.5 63.9L134.3 63.9L135 63.9L135.8 63.9L136.5 63.9L137.3 63.9L138 63.9L138.8 63.9L139.5 63.9L140.3 63.9L141 63.9L141.8 63.9L142.5 63.9L143.3 63.9L144 63.9L144.8 63.9L145.5 63.9L146.3 63.9L147 63.9L147.8 63.9L148.5 63.9L149.3 63.9L150 63.9L150.8 63.9L151.5 63.9L152.3 63.9L153 63.9L153.8 63.9L154.5 63.9L155.3 63.9L156 63.9L156.8 63.9L157.5 63.9L158.3 63.9L159 63.9L159.8 63.9L160.5 63.9L161.2 63.9L162 63.9L162.8 63.9L163.5 63.9L164.3 63.9L165 63.9L165.8 63.9L166.5 63.9L167.3 63.9L168 63.9L168.8 63.9L169.5 63.9L170.2 63.9L171 63.9L171.8 63.9L172.5 63.9L173.3 63.9L174 63.9L174.8 63.9L175.5 63.9L176.3 63.9L177 63.9L177.8 63.9L178.5 63.9L179.2 63.9L180 63.9L180.8 63.9L181.5 63.9L182.3 63.9L183 63.9L183.8 63.9L184.5 63.9L185.3 63.9L186 63.9L186.8 63.9L187.5 63.9L188.2 63.9L189 63.9L189.8 63.9L190.5 63.9L191.3 63.9L192 63.9L192.8 63.9L193.5 63.9L194.3 63.9L195 63.9L195.7 63.9L196.5 63.9L197.3 63.9L198 63.9L198.8 63.9L199.5 63.9L200.2 63.9L201 63.9L201.8 63.9L202.5 63.9L203.3 63.9L204 63.9L204.7 63.9L205.5 63.9L206.3 63.9L207 63.9L207.8 63.9L208.5 63.9L209.3 63.9L210 63.9L210 178L120 178z' class='hl'/><path d='M120 178L120 63.9' class='ed da'/><path d='M480 178L480 63.9' class='ed da'/><path d='M120 63.9L123 63.9L126 63.9L129 63.9L132 63.9L135 63.9L138 63.9L141 63.9L144 63.9L147 63.9L150 63.9L153 63.9L156 63.9L159 63.9L162 63.9L165 63.9L168 63.9L171 63.9L174 63.9L177 63.9L180 63.9L183 63.9L186 63.9L189 63.9L192 63.9L195 63.9L198 63.9L201 63.9L204 63.9L207 63.9L210 63.9L213 63.9L216 63.9L219 63.9L222 63.9L225 63.9L228 63.9L231 63.9L234 63.9L237 63.9L240 63.9L243 63.9L246 63.9L249 63.9L252 63.9L255 63.9L258 63.9L261 63.9L264 63.9L267 63.9L270 63.9L273 63.9L276 63.9L279 63.9L282 63.9L285 63.9L288 63.9L291 63.9L294 63.9L297 63.9L300 63.9L303 63.9L306 63.9L309 63.9L312 63.9L315 63.9L318 63.9L321 63.9L324 63.9L327 63.9L330 63.9L333 63.9L336 63.9L339 63.9L342 63.9L345 63.9L348 63.9L351 63.9L354 63.9L357 63.9L360 63.9L363 63.9L366 63.9L369 63.9L372 63.9L375 63.9L378 63.9L381 63.9L384 63.9L387 63.9L390 63.9L393 63.9L396 63.9L399 63.9L402 63.9L405 63.9L408 63.9L411 63.9L414 63.9L417 63.9L420 63.9L423 63.9L426 63.9L429 63.9L432 63.9L435 63.9L438 63.9L441 63.9L444 63.9L447 63.9L450 63.9L453 63.9L456 63.9L459 63.9L462 63.9L465 63.9L468 63.9L471 63.9L474 63.9L477 63.9L480 63.9' class='ed '/><path d='M20 178L582 178' class='ed'/><path d='M120 178v6' class='ed'/><text x='120' y='200' text-anchor='middle' class='el'>10</text><path d='M210 178v6' class='ed'/><text x='210' y='200' text-anchor='middle' class='el'>15</text><path d='M300 178v6' class='ed'/><text x='300' y='200' text-anchor='middle' class='el'>mean 20</text><path d='M480 178v6' class='ed'/><text x='480' y='200' text-anchor='middle' class='el'>30</text><text x='300' y='50.2' text-anchor='middle' class='el'>height 1/20</text><text x='165' y='126.7' text-anchor='middle' class='th'>5/20</text></svg>",
+   "caption": "Uniform on (10, 30). The highlighted area is P(X < 15) = 5 × 1/20 = 0.25."
+  },
+  {
+   "t": "formula",
+   "text": "f(x) = 1/(b−a)     P(c < X < d) = (d−c)/(b−a)",
+   "where": "a ≤ c < d ≤ b. Probability = asked length / total length."
+  },
+  {
+   "t": "formula",
+   "text": "mean = (a+b)/2     variance = (b−a)²/12",
+   "where": "The mean is the middle, by symmetry. For (0,1): E[X²] = 1/3, so the variance is 1/3 − 1/4 = 1/12. Stretching by b−a multiplies the variance by (b−a)²."
+  },
+  {
+   "t": "p",
+   "text": "Here the mean is 20 and the variance is 400/12 ≈ 33.33. Given that the job has not arrived by minute 15, X is uniform on the rest, (15, 30). So P(X > 25 | X > 15) = 5/15 = 1/3."
+  },
+  {
+   "t": "p",
+   "text": "The CDF grows in a straight line: F(x) = (x−a)/(b−a) for a ≤ x ≤ b, with 0 before a and 1 after b. The median equals the mean. Every point of the interval has the same density, so there is no single mode."
+  },
+  {
+   "t": "example",
+   "title": "A random coefficient",
+   "problem": "K is uniform on (0, 8). What is the probability that x² + Kx + 9 = 0 has real roots?",
+   "steps": [
+    "Real roots need discriminant ≥ 0: K² − 4·9 ≥ 0, so K² ≥ 36.",
+    "That means K ≥ 6 or K ≤ −6. Only K ≥ 6 is possible here.",
+    "Length asked / total length = (8 − 6)/8."
+   ],
+   "answer": "1/4. If the interval also contained values below −6, you would add that part too."
+  },
+  {
+   "t": "h",
+   "text": "Two uniform variables: draw the square"
+  },
+  {
+   "t": "p",
+   "text": "If X and Y are independent and uniform, the point (X, Y) is equally likely to be anywhere in a rectangle. Probability becomes area ÷ total area. No integration is needed when the region has straight edges."
+  },
+  {
+   "t": "example",
+   "title": "Two processes that start too close together",
+   "problem": "Two processes start at independent uniform times within the same 60 ms. They conflict if their start times differ by at most 15 ms. Find the probability of a conflict.",
+   "steps": [
+    "The point (X, Y) lies in a 60 × 60 square. A conflict means |X − Y| ≤ 15, a band around the diagonal.",
+    "It is easier to measure what is outside the band: two right triangles, each with legs 60 − 15 = 45.",
+    "Together they make a 45 × 45 square, so P(no conflict) = 45²/60² = (3/4)² = 9/16.",
+    "P(conflict) = 1 − 9/16."
+   ],
+   "answer": "7/16 = 0.4375"
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox='0 0 400 320' width='400' height='320'><rect x='60' y='30' width='240' height='240' class='nd'/><path d='M60 270L120 270L300 90L300 30L240 30L60 210z' class='hl'/><text x='180' y='155' text-anchor='middle' class='th'>conflict</text><text x='110' y='80' text-anchor='middle' class='el'>Y much later</text><text x='248' y='235' text-anchor='middle' class='el'>X much later</text><text x='60' y='290' text-anchor='middle' class='el'>0</text><text x='120' y='290' text-anchor='middle' class='el'>15</text><text x='300' y='290' text-anchor='middle' class='el'>60</text><text x='210' y='310' text-anchor='middle' class='el'>X (ms)</text><text x='50' y='214' text-anchor='end' class='el'>15</text><text x='50' y='36' text-anchor='end' class='el'>60</text><text x='30' y='120' text-anchor='middle' class='el'>Y</text></svg>",
+   "caption": "The highlighted band is |X − Y| ≤ 15. The two corner triangles are the cases without conflict."
+  },
+  {
+   "t": "p",
+   "text": "**Largest and smallest of n.** Take n independent uniform points on (0,1). The largest is at most x only if all n are at most x, so P(max ≤ x) = xⁿ. Its density is n·xⁿ⁻¹, and the mean is ∫ n·xⁿ dx = n/(n+1). By symmetry the smallest has mean 1/(n+1). To remember it: on average, n points cut (0,1) into n+1 equal gaps."
+  },
+  {
+   "t": "formula",
+   "text": "E[max] = n/(n+1)     E[min] = 1/(n+1)",
+   "where": "n independent uniforms on (0,1). For 3 points: 0.75 and 0.25."
+  },
+  {
+   "t": "p",
+   "text": "For another interval (a,b), stretch and shift: E[max] = a + (b−a)·n/(n+1). Three jobs that arrive at independent uniform times within 60 ms have the last arrival at 45 ms on average."
+  },
+  {
+   "t": "h",
+   "text": "Normal distribution"
+  },
+  {
+   "t": "p",
+   "text": "Exam marks, measurement errors and sums of many small independent effects tend to pile up around a centre and fall off evenly on both sides. The **normal** (Gaussian) curve describes this. It has two parameters. The mean μ says where the centre is. The standard deviation σ says how wide the bell is. We write N(μ, σ²), with the **variance** in the second place."
+  },
+  {
+   "t": "formula",
+   "text": "f(x) = (1/(σ√(2π))) · e^(−(x−μ)²/(2σ²))",
+   "where": "All real x, σ > 0. The exponent makes the shape. The front factor only makes the total area 1."
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox='0 0 680 280' width='680' height='280'><path d='M256.2 117.6L257.6 115.6L259 113.6L260.4 111.6L261.8 109.6L263.2 107.6L264.6 105.6L266 103.6L267.4 101.6L268.8 99.7L270.2 97.7L271.6 95.8L273 93.8L274.4 91.9L275.8 90L277.2 88.1L278.6 86.3L280 84.4L281.4 82.6L282.7 80.8L284.1 79L285.5 77.3L286.9 75.5L288.3 73.8L289.7 72.2L291.1 70.5L292.5 68.9L293.9 67.3L295.3 65.8L296.7 64.3L298.1 62.8L299.5 61.3L300.9 59.9L302.3 58.6L303.7 57.2L305.1 56L306.5 54.7L307.9 53.5L309.3 52.4L310.7 51.3L312.1 50.2L313.5 49.2L314.9 48.2L316.3 47.3L317.7 46.4L319.1 45.6L320.5 44.8L321.8 44.1L323.2 43.4L324.6 42.8L326 42.2L327.4 41.7L328.8 41.2L330.2 40.8L331.6 40.4L333 40.1L334.4 39.9L335.8 39.7L337.2 39.6L338.6 39.5L340 39.5L341.4 39.5L342.8 39.6L344.2 39.7L345.6 39.9L347 40.1L348.4 40.4L349.8 40.8L351.2 41.2L352.6 41.7L354 42.2L355.4 42.8L356.8 43.4L358.2 44.1L359.5 44.8L360.9 45.6L362.3 46.4L363.7 47.3L365.1 48.2L366.5 49.2L367.9 50.2L369.3 51.3L370.7 52.4L372.1 53.5L373.5 54.7L374.9 56L376.3 57.2L377.7 58.6L379.1 59.9L380.5 61.3L381.9 62.8L383.3 64.3L384.7 65.8L386.1 67.3L387.5 68.9L388.9 70.5L390.3 72.2L391.7 73.8L393.1 75.5L394.5 77.3L395.9 79L397.3 80.8L398.6 82.6L400 84.4L401.4 86.3L402.8 88.1L404.2 90L405.6 91.9L407 93.8L408.4 95.8L409.8 97.7L411.2 99.7L412.6 101.6L414 103.6L415.4 105.6L416.8 107.6L418.2 109.6L419.6 111.6L421 113.6L422.4 115.6L423.8 117.6L423.8 238L256.2 238z' class='hl'/><path d='M340 238L340 39.4' class='ed da'/><path d='M172.4 238L172.4 211.1' class='ed da'/><path d='M507.6 238L507.6 211.1' class='ed da'/><path d='M88.6 238L88.6 223.1' class='ed da'/><path d='M591.4 238L591.4 223.1' class='ed da'/><path d='M38.4 237.7L43.4 237.6L48.4 237.5L53.5 237.4L58.5 237.3L63.5 237.1L68.5 237L73.6 236.7L78.6 236.5L83.6 236.2L88.6 235.8L93.7 235.4L98.7 234.9L103.7 234.3L108.8 233.6L113.8 232.8L118.8 231.9L123.8 230.9L128.9 229.7L133.9 228.4L138.9 226.9L143.9 225.2L149 223.2L154 221.1L159 218.7L164.1 216.1L169.1 213.2L174.1 210L179.1 206.6L184.2 202.8L189.2 198.7L194.2 194.3L199.2 189.6L204.3 184.5L209.3 179.2L214.3 173.5L219.4 167.6L224.4 161.4L229.4 154.9L234.4 148.2L239.5 141.4L244.5 134.3L249.5 127.2L254.5 120L259.6 112.8L264.6 105.6L269.6 98.5L274.6 91.5L279.7 84.8L284.7 78.3L289.7 72.2L294.8 66.4L299.8 61.1L304.8 56.2L309.8 51.9L314.9 48.2L319.9 45.1L324.9 42.6L329.9 40.9L335 39.8L340 39.5L345 39.8L350.1 40.9L355.1 42.6L360.1 45.1L365.1 48.2L370.2 51.9L375.2 56.2L380.2 61.1L385.2 66.4L390.3 72.2L395.3 78.3L400.3 84.8L405.4 91.5L410.4 98.5L415.4 105.6L420.4 112.8L425.5 120L430.5 127.2L435.5 134.3L440.5 141.4L445.6 148.2L450.6 154.9L455.6 161.4L460.6 167.6L465.7 173.5L470.7 179.2L475.7 184.5L480.8 189.6L485.8 194.3L490.8 198.7L495.8 202.8L500.9 206.6L505.9 210L510.9 213.2L515.9 216.1L521 218.7L526 221.1L531 223.2L536.1 225.2L541.1 226.9L546.1 228.4L551.1 229.7L556.2 230.9L561.2 231.9L566.2 232.8L571.2 233.6L576.3 234.3L581.3 234.9L586.3 235.4L591.4 235.8L596.4 236.2L601.4 236.5L606.4 236.7L611.5 237L616.5 237.1L621.5 237.3L626.5 237.4L631.6 237.5L636.6 237.6L641.6 237.7' class='ed '/><path d='M20 238L662 238' class='ed'/><path d='M88.6 238v6' class='ed'/><text x='88.6' y='260' text-anchor='middle' class='el'>μ−3σ</text><path d='M172.4 238v6' class='ed'/><text x='172.4' y='260' text-anchor='middle' class='el'>μ−2σ</text><path d='M256.2 238v6' class='ed'/><text x='256.2' y='260' text-anchor='middle' class='el'>μ−σ</text><path d='M340 238v6' class='ed'/><text x='340' y='260' text-anchor='middle' class='el'>μ</text><path d='M423.8 238v6' class='ed'/><text x='423.8' y='260' text-anchor='middle' class='el'>μ+σ</text><path d='M507.6 238v6' class='ed'/><text x='507.6' y='260' text-anchor='middle' class='el'>μ+2σ</text><path d='M591.4 238v6' class='ed'/><text x='591.4' y='260' text-anchor='middle' class='el'>μ+3σ</text><text x='298.1' y='163.3' text-anchor='middle' class='th'>34.1%</text><text x='381.9' y='163.3' text-anchor='middle' class='th'>34.1%</text><text x='221' y='223.1' text-anchor='middle' class='el'>13.6%</text><text x='459' y='223.1' text-anchor='middle' class='el'>13.6%</text><text x='126.4' y='213.1' text-anchor='middle' class='el'>2.1%</text><text x='553.6' y='213.1' text-anchor='middle' class='el'>2.1%</text></svg>",
+   "caption": "Areas under any normal curve. The highlighted middle part, μ ± σ, holds about 68.3%."
+  },
+  {
+   "t": "p",
+   "text": "The curve is symmetric about μ, so mean = median = mode = μ. Learn three areas: about 68.3% of the probability lies within μ ± σ, 95.4% within μ ± 2σ, and 99.7% within μ ± 3σ."
+  },
+  {
+   "t": "p",
+   "text": "Why these shapes? A larger σ makes the bell wider and lower, because the area must stay 1. The peak height is 1/(σ√(2π)), about 0.4/σ. If you scale and shift a normal variable, aX + b with a ≠ 0, it is again normal, with mean aμ + b and standard deviation |a|σ. That is why every normal curve is the same bell on a different scale."
+  },
+  {
+   "t": "p",
+   "text": "**Standardising.** The integral of the bell has no simple closed form, so people use a table. One table is enough for all normals: measure the distance from the mean in units of σ. The result Z has mean 0 and standard deviation 1 and is called **standard normal**. Its CDF is written Φ(z)."
+  },
+  {
+   "t": "formula",
+   "text": "Z = (X − μ)/σ     P(X ≤ x) = Φ((x − μ)/σ)     Φ(−z) = 1 − Φ(z)",
+   "where": "X ~ N(μ, σ²). The last rule is symmetry: the left tail equals the right tail."
+  },
+  {
+   "t": "formula",
+   "text": "P(a < X < b) = Φ((b−μ)/σ) − Φ((a−μ)/σ)     P(X > x) = 1 − Φ((x−μ)/σ)     P(|X−μ| ≤ kσ) = 2Φ(k) − 1",
+   "where": "The last one: the two tails outside ±k are equal, each 1 − Φ(k). For k = 1: 2 × 0.8413 − 1 = 0.6826, the \"68%\" area."
+  },
+  {
+   "t": "table",
+   "head": [
+    "z",
+    "0",
+    "1",
+    "1.5",
+    "2",
+    "3"
+   ],
+   "rows": [
+    [
+     "Φ(z)",
+     "0.5",
+     "0.8413",
+     "0.9332",
+     "0.9772",
+     "0.9987"
+    ]
+   ]
+  },
+  {
+   "t": "example",
+   "title": "Using Φ",
+   "problem": "Marks are normal with mean 60 and standard deviation 8. Given Φ(1) = 0.8413 and Φ(2) = 0.9772, find P(52 < X < 76).",
+   "steps": [
+    "z for 52: (52 − 60)/8 = −1. z for 76: (76 − 60)/8 = 2.",
+    "P = Φ(2) − Φ(−1).",
+    "Φ(−1) = 1 − 0.8413 = 0.1587.",
+    "0.9772 − 0.1587."
+   ],
+   "answer": "0.8185. Check with the picture: 34.1 + 34.1 + 13.6 = 81.8%."
+  },
+  {
+   "t": "p",
+   "text": "**Going backwards.** Sometimes the probability is given and the value is asked. Find z first, then undo the standardising: x = μ + zσ. Example: the top 10% of the marks above get a prize. You need Φ(z) = 0.90, and the table value is z ≈ 1.28. The cut-off is 60 + 1.28 × 8 ≈ 70.2. The question must give you the Φ value or z."
+  },
+  {
+   "t": "p",
+   "text": "**Reading a density.** You may be given a formula and asked for its type, mean or variance. Compare exponents. In e^(−(x−4)²/50), the centre is 4, and 2σ² = 50 gives σ² = 25, σ = 5. The front factor must then be 1/(5√(2π)). In e^(−x²), 2σ² = 1, so σ² = 1/2."
+  },
+  {
+   "t": "formula",
+   "text": "∫ e^(−x²/(2σ²)) dx = σ√(2π)     ∫ e^(−x²) dx = √π",
+   "where": "Both over all real x. They follow because the normal area is 1. By symmetry, the integral from 0 to ∞ is half of each."
+  },
+  {
+   "t": "p",
+   "text": "**Adding normals.** If X and Y are independent normals, then X + Y and X − Y are normal as well. The means add (or subtract). The **variances add in both cases**. Never add standard deviations."
+  },
+  {
+   "t": "example",
+   "title": "Which one is larger?",
+   "problem": "X ~ N(50, 9) and Y ~ N(40, 16) are independent. Find P(X < Y), given Φ(2) = 0.9772.",
+   "steps": [
+    "Let D = X − Y. Then X < Y means D < 0.",
+    "Mean of D = 50 − 40 = 10. Variance = 9 + 16 = 25, so σ = 5 (not 3 + 4 = 7).",
+    "z = (0 − 10)/5 = −2.",
+    "P(D < 0) = Φ(−2) = 1 − 0.9772."
+   ],
+   "answer": "0.0228"
+  },
+  {
+   "t": "p",
+   "text": "The same rule for the average of n independent values from N(μ, σ²): the mean stays μ, but the variance is σ²/n. For the marks above, the average of 16 students has standard deviation 8/√16 = 2. So P(average > 62) = 1 − Φ(1) = 0.1587, while a single student passes 62 with probability 1 − Φ(0.25) ≈ 0.401. Also note that 2X has variance 4σ², but X₁ + X₂ with two independent copies has variance 2σ²."
+  },
+  {
+   "t": "p",
+   "text": "**Squares and folding.** For X ~ N(μ, σ²), E[X²] = σ² + μ². For N(5, 4) it is 4 + 25 = 29. Now let X ~ N(0, σ²) and Y = max(X, 0), so negative values become 0. Half of the probability sits at 0, so the median of Y is 0. Its mean is not 0: ∫₀^∞ x·f(x) dx = σ/√(2π). For σ = 3 this is about 1.197. A function that never goes down keeps the order, so it takes the median to the median. It does not take the mean to the mean."
+  },
+  {
+   "t": "note",
+   "title": "Background: why the bell is so common",
+   "text": "The **central limit theorem** says: take n independent variables with the same distribution, with mean μ and a finite variance σ² > 0. For large n their sum is approximately normal, with mean nμ and variance nσ². The variables themselves need not be normal. So a binomial with large n is close to N(np, np(1−p)). Example: 100 fair tosses have mean 50 and σ = √25 = 5. About 95% of the time you get 40 to 60 heads (the exact value is 0.965). The syllabus does not name this theorem."
+  },
+  {
+   "t": "h",
+   "text": "Exponential distribution: waiting for the next event"
+  },
+  {
+   "t": "p",
+   "text": "Events come at random at a constant average rate λ, for example λ = 0.2 requests per second. Let X be the waiting time until the next one. When is X > x? Exactly when no event falls in a window of length x. The number of events in that window is Poisson with mean λx, so the probability of none is e^(−λx)."
+  },
+  {
+   "t": "formula",
+   "text": "P(X > x) = e^(−λx)     F(x) = 1 − e^(−λx)     f(x) = λe^(−λx)",
+   "where": "x ≥ 0. λ is the RATE (events per unit time). The density is the derivative of F. Remember the first form: most questions need only that."
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox='0 0 600 150' width='600' height='150'><path d='M30 80L570 80' class='ed'/><circle cx='70' cy='80' r='6' class='hl'/><circle cx='150' cy='80' r='6' class='hl'/><circle cx='185' cy='80' r='6' class='hl'/><circle cx='330' cy='80' r='6' class='hl'/><circle cx='390' cy='80' r='6' class='hl'/><circle cx='520' cy='80' r='6' class='hl'/><path d='M74 105v8L146 113v-8' class='ed'/><path d='M154 105v8L181 113v-8' class='ed'/><path d='M189 105v8L326 113v-8' class='ed'/><path d='M334 105v8L386 113v-8' class='ed'/><path d='M394 105v8L516 113v-8' class='ed'/><text x='300' y='38' text-anchor='middle' class='el'>number of dots in a fixed time: Poisson</text><text x='300' y='137' text-anchor='middle' class='el'>length of each gap: exponential</text></svg>",
+   "caption": "One random stream of events, seen in two ways. Same rate λ for both."
+  },
+  {
+   "t": "formula",
+   "text": "mean = 1/λ     standard deviation = 1/λ     variance = 1/λ²     median = (ln 2)/λ",
+   "where": "Mean: add up the tail, ∫₀^∞ e^(−λx) dx = 1/λ. Variance: E[X²] = ∫₀^∞ 2x·e^(−λx) dx = 2/λ², and 2/λ² − (1/λ)² = 1/λ². Median: solve e^(−λm) = 1/2. Since ln 2 ≈ 0.693, the median is smaller than the mean."
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox='0 0 600 260' width='600' height='260'><path d='M155.6 151.9L158.9 153.7L162.3 155.3L165.6 157L169 158.6L172.3 160.2L175.7 161.7L179 163.2L182.4 164.6L185.7 166L189.1 167.4L192.4 168.7L195.8 170L199.1 171.3L202.5 172.5L205.8 173.7L209.2 174.9L212.5 176L215.9 177.1L219.2 178.2L222.6 179.2L225.9 180.3L229.3 181.2L232.6 182.2L236 183.2L239.3 184.1L242.7 185L246 185.8L249.3 186.7L252.7 187.5L256 188.3L259.4 189.1L262.7 189.8L266.1 190.6L269.4 191.3L272.8 192L276.1 192.7L279.5 193.4L282.8 194L286.2 194.6L289.5 195.3L292.9 195.9L296.2 196.4L299.6 197L302.9 197.6L306.3 198.1L309.6 198.6L313 199.1L316.3 199.6L319.7 200.1L323 200.6L326.4 201L329.7 201.5L333.1 201.9L336.4 202.3L339.8 202.8L343.1 203.2L346.5 203.5L349.8 203.9L353.2 204.3L356.5 204.7L359.9 205L363.2 205.4L366.6 205.7L369.9 206L373.3 206.3L376.6 206.6L380 206.9L383.3 207.2L386.7 207.5L390 207.8L393.3 208.1L396.7 208.3L400 208.6L403.4 208.8L406.7 209.1L410.1 209.3L413.4 209.5L416.8 209.7L420.1 210L423.5 210.2L426.8 210.4L430.2 210.6L433.5 210.8L436.9 211L440.2 211.2L443.6 211.3L446.9 211.5L450.3 211.7L453.6 211.8L457 212L460.3 212.2L463.7 212.3L467 212.5L470.4 212.6L473.7 212.8L477.1 212.9L480.4 213L483.8 213.2L487.1 213.3L490.5 213.4L493.8 213.5L497.2 213.6L500.5 213.8L503.9 213.9L507.2 214L510.6 214.1L513.9 214.2L517.3 214.3L520.6 214.4L524 214.5L527.3 214.6L530.7 214.7L534 214.8L537.3 214.8L540.7 214.9L544 215L547.4 215.1L550.7 215.2L554.1 215.2L557.4 215.3L557.4 218L155.6 218z' class='hl'/><path d='M117 218L117 128.2' class='ed da'/><path d='M30 38.4L34.4 44.5L38.8 50.5L43.2 56.3L47.6 61.8L52 67.2L56.4 72.4L60.8 77.4L65.2 82.2L69.6 86.9L74 91.4L78.3 95.8L82.7 100L87.1 104L91.5 108L95.9 111.7L100.3 115.4L104.7 118.9L109.1 122.3L113.5 125.6L117.9 128.8L122.3 131.9L126.7 134.8L131.1 137.7L135.5 140.5L139.9 143.1L144.3 145.7L148.7 148.2L153.1 150.6L157.5 152.9L161.9 155.1L166.3 157.3L170.7 159.4L175 161.4L179.4 163.4L183.8 165.2L188.2 167L192.6 168.8L197 170.5L201.4 172.1L205.8 173.7L210.2 175.2L214.6 176.7L219 178.1L223.4 179.5L227.8 180.8L232.2 182.1L236.6 183.3L241 184.5L245.4 185.7L249.8 186.8L254.2 187.9L258.6 188.9L263 189.9L267.3 190.9L271.7 191.8L276.1 192.7L280.5 193.6L284.9 194.4L289.3 195.2L293.7 196L298.1 196.8L302.5 197.5L306.9 198.2L311.3 198.9L315.7 199.5L320.1 200.2L324.5 200.8L328.9 201.4L333.3 201.9L337.7 202.5L342.1 203L346.5 203.5L350.9 204L355.3 204.5L359.7 205L364 205.4L368.4 205.9L372.8 206.3L377.2 206.7L381.6 207.1L386 207.5L390.4 207.8L394.8 208.2L399.2 208.5L403.6 208.8L408 209.1L412.4 209.5L416.8 209.7L421.2 210L425.6 210.3L430 210.6L434.4 210.8L438.8 211.1L443.2 211.3L447.6 211.5L452 211.8L456.3 212L460.7 212.2L465.1 212.4L469.5 212.6L473.9 212.8L478.3 212.9L482.7 213.1L487.1 213.3L491.5 213.4L495.9 213.6L500.3 213.8L504.7 213.9L509.1 214L513.5 214.2L517.9 214.3L522.3 214.4L526.7 214.6L531.1 214.7L535.5 214.8L539.9 214.9L544.3 215L548.7 215.1L553 215.2L557.4 215.3' class='ed '/><path d='M20 218L582 218' class='ed'/><path d='M30 218v6' class='ed'/><text x='30' y='240' text-anchor='middle' class='el'>0</text><path d='M117 218v6' class='ed'/><text x='117' y='240' text-anchor='middle' class='el'>median</text><path d='M281.2 218v6' class='ed'/><text x='281.2' y='240' text-anchor='middle' class='el'>2</text><path d='M406.7 218v6' class='ed'/><text x='406.7' y='240' text-anchor='middle' class='el'>3</text><path d='M532.3 218v6' class='ed'/><text x='532.3' y='240' text-anchor='middle' class='el'>4</text><path d='M155.6 218v6' class='ed'/><text x='155.6' y='240' text-anchor='middle' class='el'>1</text><text x='212.1' y='201.8' text-anchor='middle' class='th'>36.8%</text><text x='165.6' y='137.2' text-anchor='start' class='el'>mean = 1</text><text x='99.1' y='88.7' text-anchor='start' class='el'>f(x) = e^(−x)</text></svg>",
+   "caption": "Exponential with λ = 1. The highlighted area starts at the mean: P(X > mean) = e⁻¹ ≈ 0.368, for every λ."
+  },
+  {
+   "t": "p",
+   "text": "Long waits are rare but very long. They pull the mean to the right. That is why only 36.8% of waits are longer than the mean and about 63.2% are shorter."
+  },
+  {
+   "t": "p",
+   "text": "For an interval, subtract two tails: P(a < X < b) = e^(−λa) − e^(−λb). With mean 5 minutes, P(5 < X < 10) = e⁻¹ − e⁻² ≈ 0.233. The density is highest at 0, so the mode is 0, even though the mean is 1/λ. For squares use E[X²] = 2/λ²."
+  },
+  {
+   "t": "note",
+   "title": "Rate or mean?",
+   "text": "\"Mean 5 minutes\" gives λ = 1/5 per minute. \"Rate 5 per minute\" gives λ = 5. Many wrong answers come only from this. Also keep the units of λ and x the same."
+  },
+  {
+   "t": "p",
+   "text": "**No memory.** You have waited s already. What is the chance of waiting t more?"
+  },
+  {
+   "t": "formula",
+   "text": "P(X > s+t | X > s) = e^(−λ(s+t)) / e^(−λs) = e^(−λt) = P(X > t)",
+   "where": "Exponential only, among continuous distributions. The past wait does not help: the clock starts fresh."
+  },
+  {
+   "t": "p",
+   "text": "So after a wait of s, the expected **extra** wait is still 1/λ, and the expected total is s + 1/λ. This fits random events. It does not fit parts that wear out."
+  },
+  {
+   "t": "example",
+   "title": "Waiting at a server",
+   "problem": "The time between requests is exponential with mean 5 seconds. Find P(X > 10), and P(X > 10 | X > 4).",
+   "steps": [
+    "λ = 1/5 per second.",
+    "P(X > 10) = e^(−10/5) = e⁻² ≈ 0.135.",
+    "Given that 4 seconds have passed, 6 more are needed. By the memoryless rule, P = e^(−6/5) = e^(−1.2)."
+   ],
+   "answer": "0.135 and 0.301"
+  },
+  {
+   "t": "p",
+   "text": "**Several clocks at once.** Two independent exponentials X and Y have rates λ₁ and λ₂. Both are longer than x with probability e^(−λ₁x)·e^(−λ₂x) = e^(−(λ₁+λ₂)x). So the minimum is exponential with the rates added. The chance that X comes first is its share of the total rate."
+  },
+  {
+   "t": "formula",
+   "text": "min(X,Y) ~ Exponential(λ₁+λ₂)     P(X < Y) = λ₁/(λ₁+λ₂)",
+   "where": "X and Y independent. Rates add, means do not. Why the share: X comes first at time x with density λ₁e^(−λ₁x) while Y is still waiting, e^(−λ₂x). ∫₀^∞ λ₁e^(−(λ₁+λ₂)x) dx = λ₁/(λ₁+λ₂)."
+  },
+  {
+   "t": "example",
+   "title": "Two disks",
+   "problem": "Disk A has an exponential lifetime with mean 10 months, disk B with mean 15 months, independent. Find the expected time to the first failure, the probability that A fails first, and the expected time until both have failed.",
+   "steps": [
+    "Rates: 1/10 and 1/15 per month. Sum = 3/30 + 2/30 = 1/6.",
+    "First failure: mean = 1/(1/6) = 6 months.",
+    "P(A first) = (1/10)/(1/6) = 0.6.",
+    "max + min = X + Y always. So E[max] = 10 + 15 − 6 = 19."
+   ],
+   "answer": "6 months, 0.6, and 19 months"
+  },
+  {
+   "t": "p",
+   "text": "**n equal clocks.** If n independent parts each have mean life M, the first failure comes after M/n on average. Then n − 1 parts are left, and by the memoryless rule they start fresh, so the next failure takes M/(n−1) more, and so on. The last one fails after M(1 + 1/2 + … + 1/n) on average. For 3 parts with M = 6 months: first failure after 2 months, last after 6 × (1 + 1/2 + 1/3) = 11 months."
+  },
+  {
+   "t": "p",
+   "text": "**Waiting for the second event.** It is easier to count events. The second event comes after time t exactly when at most one event falls in the window of length t. So the probability is e^(−λt)(1 + λt), from the Poisson formula. For λ = 1 and t = 2 this is 3e⁻² ≈ 0.406."
+  },
+  {
+   "t": "h",
+   "text": "When the density is none of the three"
+  },
+  {
+   "t": "p",
+   "text": "A question can also give its own formula with an unknown constant. You need only two facts: the total area is 1, and probabilities are areas."
+  },
+  {
+   "t": "example",
+   "title": "A straight-line density",
+   "problem": "f(x) = C(1 + x) for 0 ≤ x ≤ 3, and 0 elsewhere. Find P(1 < X < 2) and E[X].",
+   "steps": [
+    "Full area of the shape: ∫₀³ (1+x) dx = 3 + 9/2 = 7.5. So C = 1/7.5.",
+    "Asked area of the shape: ∫₁² (1+x) dx = 1 + 1.5 = 2.5.",
+    "P = 2.5/7.5 = 1/3. The constant cancels.",
+    "E[X] = ∫₀³ x(1+x) dx / 7.5 = (4.5 + 9)/7.5 = 13.5/7.5."
+   ],
+   "answer": "1/3 and 1.8"
+  },
+  {
+   "t": "h",
+   "text": "Side by side"
+  },
+  {
+   "t": "table",
+   "head": [
+    "",
+    "Uniform(a,b)",
+    "Normal(μ,σ²)",
+    "Exponential(λ)"
+   ],
+   "rows": [
+    [
+     "Shape",
+     "flat",
+     "bell, symmetric",
+     "falls from the left end"
+    ],
+    [
+     "Range",
+     "a to b",
+     "all real x",
+     "x ≥ 0"
+    ],
+    [
+     "Mean",
+     "(a+b)/2",
+     "μ",
+     "1/λ"
+    ],
+    [
+     "Variance",
+     "(b−a)²/12",
+     "σ²",
+     "1/λ²"
+    ],
+    [
+     "Median",
+     "(a+b)/2",
+     "μ",
+     "ln 2/λ"
+    ],
+    [
+     "Clue",
+     "\"at random between\"",
+     "\"bell\", x² in the exponent",
+     "\"time until\", x in the exponent"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Question",
+    "Steps",
+    "When it goes wrong"
+   ],
+   "rows": [
+    [
+     "A density is given: which type?",
+     "x² in the exponent: normal. x in the exponent, x ≥ 0: exponential. No x: uniform. Whole numbers with k!: Poisson",
+     "a normal density must hold on all real x; an extra x in front, as in x·e^(−x), is none of these"
+    ],
+    [
+     "Mean or variance from a normal density",
+     "write the exponent as −(x−μ)²/N; then centre = μ and N = 2σ²",
+     "reading N as σ²; a number in front, as in −2x² (there N = 1/2)"
+    ],
+    [
+     "C × shape on an interval",
+     "ratio of areas",
+     "integrating outside the interval, where f = 0"
+    ],
+    [
+     "Normal probability",
+     "z = (x−μ)/σ, draw the bell, use symmetry",
+     "dividing by the variance"
+    ],
+    [
+     "Exponential, compared with its mean",
+     "P(X > c × mean) = e^(−c)",
+     "mean and rate exchanged"
+    ],
+    [
+     "\"Already waited s\"",
+     "forget s and use the extra time only",
+     "any distribution that is not exponential"
+    ],
+    [
+     "Two uniform points",
+     "draw the square; area / total area",
+     "not independent"
+    ],
+    [
+     "Which exponential comes first",
+     "own rate / sum of the rates",
+     "using means in place of rates"
+    ]
+   ]
+  },
+  {
+   "t": "note",
+   "title": "Common mistakes",
+   "text": "Using λ as the mean of an exponential. Adding standard deviations of normals. Reading N(50, 9) as σ = 9 (here σ = 3). Giving a positive probability to one exact value. Using area ratios when the variables are not uniform or not independent."
+  },
+  {
+   "t": "summary",
+   "items": [
+    "Continuous variable: probability = area under the density, total area 1, and P(X = a) = 0.",
+    "Uniform(a,b): density 1/(b−a), probability = asked length / total length, mean (a+b)/2, variance (b−a)²/12.",
+    "Two independent uniforms: draw the rectangle and divide areas. For n points on (0,1): E[max] = n/(n+1), E[min] = 1/(n+1).",
+    "Normal N(μ, σ²): density (1/(σ√(2π)))·e^(−(x−μ)²/(2σ²)), symmetric, mean = median = mode = μ. The second number is the variance.",
+    "Standardise with Z = (X−μ)/σ. Then P(X ≤ x) = Φ(z) and Φ(−z) = 1 − Φ(z).",
+    "Within σ, 2σ and 3σ of the mean lie about 68.3%, 95.4% and 99.7% of a normal distribution.",
+    "Independent normals: X ± Y is normal, the means add or subtract, and the variances always add.",
+    "Exponential(λ): P(X > x) = e^(−λx), density λe^(−λx), mean = standard deviation = 1/λ, median (ln 2)/λ, mode 0.",
+    "Exponential has no memory: P(X > s+t | X > s) = P(X > t). And P(X > mean) = e⁻¹ ≈ 0.368 for every λ.",
+    "For independent exponentials the minimum has the sum of the rates, and P(X < Y) = λ₁/(λ₁+λ₂).",
+    "Counts of a random stream in a fixed time are Poisson. The gaps between its events are exponential with the same rate.",
+    "Main trap: λ is the rate. \"Mean 5\" gives λ = 1/5."
+   ]
+  },
+  {
+   "t": "check",
+   "q": "X is uniform on (3, 9). Find the mean, the variance and P(X > 7).",
+   "a": "Mean 6. Variance = 6²/12 = 3. P(X > 7) = 2/6 = 1/3."
+  },
+  {
+   "t": "check",
+   "q": "X ~ N(20, 4). Find P(X > 23), given Φ(1.5) = 0.9332.",
+   "a": "σ = √4 = 2. z = 3/2 = 1.5. P = 1 − 0.9332 = 0.0668."
+  },
+  {
+   "t": "check",
+   "q": "An exponential waiting time has median 3 minutes. What is the probability that the wait is less than 6 minutes?",
+   "a": "Every 3 minutes halves the chance of still waiting. P(X > 6) = 1/2 × 1/2 = 1/4, so P(X < 6) = 0.75. You do not need λ."
+  },
+  {
+   "t": "check",
+   "q": "Find ∫ e^(−x²/18) dx over all real x.",
+   "a": "2σ² = 18, so σ = 3. The integral is 3√(2π) ≈ 7.52."
+  },
+  {
+   "t": "check",
+   "q": "X and Y are independent and uniform on (0,1). Find P(X + Y < 1/2) and E[max(X,Y)].",
+   "a": "The region is a triangle with legs 1/2: area 1/8. The square has area 1, so P = 1/8. With n = 2, E[max] = 2/3."
+  }
+ ]
+}

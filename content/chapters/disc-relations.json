@@ -1,0 +1,1129 @@
+{
+ "id": "disc-relations",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "1. What a relation is"
+  },
+  {
+   "t": "p",
+   "text": "\"Is a friend of\", \"divides\", \"has the same birthday as\": each of these links some pairs of things and not others. A **relation** R on a set A is simply the set of linked ordered pairs. So R is any subset of A × A. We write a R b or (a, b) ∈ R. A relation from A to B is a subset of A × B."
+  },
+  {
+   "t": "p",
+   "text": "Because a relation is just a subset, counting is easy. A × A has n² pairs and each pair is in or out, so there are 2^(n²) relations on n elements. From a set of size m to a set of size n there are 2^(m·n)."
+  },
+  {
+   "t": "p",
+   "text": "You can draw a relation in two ways. As a **directed graph**: an arrow from a to b for each pair, and a loop for (a, a). As a **0/1 matrix**: the cell in row a, column b is 1 when (a, b) ∈ R. Take R = {(1,1), (2,2), (3,3), (4,4), (1,2), (2,1), (3,4)} on {1, 2, 3, 4}."
+  },
+  {
+   "t": "graph",
+   "nodes": [
+    {
+     "id": "1",
+     "label": "1",
+     "x": 0,
+     "y": 0
+    },
+    {
+     "id": "2",
+     "label": "2",
+     "x": 1.3,
+     "y": 0
+    },
+    {
+     "id": "3",
+     "label": "3",
+     "x": 2.6,
+     "y": 0
+    },
+    {
+     "id": "4",
+     "label": "4",
+     "x": 3.9,
+     "y": 0
+    }
+   ],
+   "edges": [
+    {
+     "from": "1",
+     "to": "1"
+    },
+    {
+     "from": "2",
+     "to": "2"
+    },
+    {
+     "from": "3",
+     "to": "3"
+    },
+    {
+     "from": "4",
+     "to": "4"
+    },
+    {
+     "from": "1",
+     "to": "2",
+     "curve": 0.3
+    },
+    {
+     "from": "2",
+     "to": "1",
+     "curve": 0.3
+    },
+    {
+     "from": "3",
+     "to": "4"
+    }
+   ],
+   "caption": "R as a graph. A loop at every vertex, arrows both ways between 1 and 2, and a one-way arrow from 3 to 4."
+  },
+  {
+   "t": "cells",
+   "tight": true,
+   "rows": [
+    {
+     "label": "",
+     "cells": [
+      {
+       "v": "1"
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "3"
+      },
+      {
+       "v": "4"
+      }
+     ]
+    },
+    {
+     "label": "1",
+     "cells": [
+      {
+       "v": "1",
+       "hl": true
+      },
+      {
+       "v": "1",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "2",
+     "cells": [
+      {
+       "v": "1",
+       "hl": false
+      },
+      {
+       "v": "1",
+       "hl": true
+      },
+      {
+       "v": "0",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "3",
+     "cells": [
+      {
+       "v": "0",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "hl": false
+      },
+      {
+       "v": "1",
+       "hl": true
+      },
+      {
+       "v": "1",
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "4",
+     "cells": [
+      {
+       "v": "0",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "hl": false
+      },
+      {
+       "v": "1",
+       "hl": true
+      }
+     ]
+    }
+   ],
+   "caption": "The same R as a matrix. The highlighted main diagonal holds the pairs (a, a). Cells (1,2) and (2,1) are mirror images across the diagonal. So are (3,4) and (4,3), but here only one of them is 1."
+  },
+  {
+   "t": "h",
+   "text": "2. The properties"
+  },
+  {
+   "t": "p",
+   "text": "Each property is a rule about pairs. Learn it together with its picture."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Property",
+    "Rule",
+    "In the graph and matrix"
+   ],
+   "rows": [
+    [
+     "Reflexive",
+     "(a,a) ∈ R for **every** a",
+     "loop at every vertex; diagonal all 1"
+    ],
+    [
+     "Irreflexive",
+     "(a,a) ∈ R for **no** a",
+     "no loops; diagonal all 0"
+    ],
+    [
+     "Symmetric",
+     "(a,b) ∈ R gives (b,a) ∈ R",
+     "every arrow has its return arrow; matrix equals its mirror image"
+    ],
+    [
+     "Antisymmetric",
+     "(a,b) and (b,a) both in R only if a = b",
+     "never arrows both ways between two different vertices; loops are fine"
+    ],
+    [
+     "Asymmetric",
+     "(a,b) ∈ R gives (b,a) ∉ R",
+     "no two-way arrows and no loops"
+    ],
+    [
+     "Transitive",
+     "(a,b), (b,c) ∈ R give (a,c) ∈ R",
+     "every two-step walk has a direct shortcut arrow"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Test our R. Reflexive: yes, four loops. Symmetric: no, because (3,4) is there without (4,3). Antisymmetric: no, because (1,2) and (2,1) are both there. Transitive: yes. For example 1 → 2 → 1 needs (1,1), which is present, and 3 → 4 → 4 needs (3,4), present."
+  },
+  {
+   "t": "note",
+   "title": "Antisymmetric is not \"not symmetric\"",
+   "text": "Our R is neither symmetric nor antisymmetric. A relation can also be both: if it has only loops, there are no pairs of different elements to break either rule. So \"both\" means exactly a subset of the diagonal."
+  },
+  {
+   "t": "p",
+   "text": "**Vacuous truth.** A rule of the form \"if ... then ...\" is satisfied when the \"if\" never happens. So the empty relation on a non-empty set is symmetric, antisymmetric, asymmetric, transitive and irreflexive. It is not reflexive, because reflexive **demands** pairs. In the same way {(1,2)} is transitive: there is no two-step walk to check."
+  },
+  {
+   "t": "p",
+   "text": "Asymmetric forbids loops too: put b = a in its rule, and (a,a) ∈ R would give (a,a) ∉ R. So asymmetric = antisymmetric + irreflexive."
+  },
+  {
+   "t": "note",
+   "title": "Symmetric + transitive does not give reflexive",
+   "text": "The tempting proof says: from (a,b) get (b,a), then (a,a). It needs some pair (a,b) to start with. An element with no pairs at all never gets its loop. Example on {1, 2}: R = {(1,1)}."
+  },
+  {
+   "t": "p",
+   "text": "Some relations come up again and again. Practise the four tests on them. Take all integers as the set (for \"divides\", the positive ones):"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Relation",
+    "Reflexive",
+    "Symmetric",
+    "Antisymm.",
+    "Transitive"
+   ],
+   "rows": [
+    [
+     "a = b",
+     "yes",
+     "yes",
+     "yes",
+     "yes"
+    ],
+    [
+     "a ≤ b",
+     "yes",
+     "no",
+     "yes",
+     "yes"
+    ],
+    [
+     "a < b",
+     "no",
+     "no",
+     "yes",
+     "yes"
+    ],
+    [
+     "a divides b (positive integers)",
+     "yes",
+     "no",
+     "yes",
+     "yes"
+    ],
+    [
+     "a − b is even",
+     "yes",
+     "yes",
+     "no",
+     "yes"
+    ],
+    [
+     "a ≠ b",
+     "no",
+     "yes",
+     "no",
+     "no"
+    ],
+    [
+     "|a − b| ≤ 1",
+     "yes",
+     "yes",
+     "no",
+     "no"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Two surprises. \"<\" is antisymmetric: a < b and b < a never happen together, so the rule is never broken. And \"≠\" is not transitive: 1 ≠ 2 and 2 ≠ 1, but 1 ≠ 1 is false."
+  },
+  {
+   "t": "h",
+   "text": "3. Counting relations with the matrix"
+  },
+  {
+   "t": "p",
+   "text": "Fill the matrix cell by cell. The n diagonal cells are independent. The other n² − n cells form n(n−1)/2 **mirror pairs** {(a,b), (b,a)}. Each property limits the choices for one diagonal cell or for one mirror pair, so the answer is"
+  },
+  {
+   "t": "formula",
+   "text": "(choices per diagonal cell)ⁿ × (choices per mirror pair)^(n(n−1)/2)",
+   "where": "Works for reflexive, irreflexive, symmetric, antisymmetric, asymmetric and their combinations. It does not work for transitive, because that rule links three elements."
+  },
+  {
+   "t": "p",
+   "text": "A mirror pair has four fillings: 00, 01, 10, 11. Symmetric allows 00 and 11 (2 choices). Antisymmetric and asymmetric forbid only 11 (3 choices)."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Property",
+    "Diagonal",
+    "Pair",
+    "Count",
+    "n = 3"
+   ],
+   "rows": [
+    [
+     "Any",
+     "2",
+     "4",
+     "2^(n²)",
+     "512"
+    ],
+    [
+     "Reflexive",
+     "1",
+     "4",
+     "2^(n²−n)",
+     "64"
+    ],
+    [
+     "Irreflexive",
+     "1",
+     "4",
+     "2^(n²−n)",
+     "64"
+    ],
+    [
+     "Symmetric",
+     "2",
+     "2",
+     "2^(n(n+1)/2)",
+     "64"
+    ],
+    [
+     "Reflexive + symmetric",
+     "1",
+     "2",
+     "2^(n(n−1)/2)",
+     "8"
+    ],
+    [
+     "Antisymmetric",
+     "2",
+     "3",
+     "2ⁿ·3^(n(n−1)/2)",
+     "216"
+    ],
+    [
+     "Asymmetric",
+     "1",
+     "3",
+     "3^(n(n−1)/2)",
+     "27"
+    ],
+    [
+     "Symmetric + antisymmetric",
+     "2",
+     "1",
+     "2ⁿ",
+     "8"
+    ]
+   ]
+  },
+  {
+   "t": "example",
+   "title": "Symmetric but not reflexive",
+   "problem": "How many relations on a set of 4 elements are symmetric but not reflexive?",
+   "steps": [
+    "Not reflexive means at least one loop is missing. It is easier to subtract.",
+    "Symmetric: diagonal 2⁴, mirror pairs 4·3/2 = 6 with 2 choices each. Total 2^(4+6) = 2¹⁰ = 1024.",
+    "Symmetric and reflexive: diagonal fixed, so 2⁶ = 64.",
+    "Subtract: 1024 − 64 = 960."
+   ],
+   "answer": "960"
+  },
+  {
+   "t": "note",
+   "title": "Not reflexive ≠ irreflexive",
+   "text": "\"Not reflexive\" means some loop is missing. \"Irreflexive\" means all loops are missing. Irreflexive and symmetric would be only 64 here."
+  },
+  {
+   "t": "p",
+   "text": "For **transitive** relations you must list them. On 1, 2, 3, 4 elements there are 2, 13, 171 and 3994. The value 13 is easy to see: of the 16 relations on {1, 2}, only 3 fail. They contain (1,2) and (2,1) but miss at least one of the loops (1,1), (2,2)."
+  },
+  {
+   "t": "h",
+   "text": "4. Equivalence relations and partitions"
+  },
+  {
+   "t": "p",
+   "text": "Often we want to treat different things as \"the same for our purpose\": times that show the same hour on a clock, programs with the same output. A relation of sameness must be reflexive (a is the same as itself), symmetric and transitive. Such a relation is an **equivalence relation**."
+  },
+  {
+   "t": "p",
+   "text": "The **equivalence class** of a is [a] = all elements related to a. The main fact: two classes are either equal or have nothing in common. Why? Suppose some x lies in both [a] and [b]. Then a R x and b R x. By symmetry x R b, so a R b by transitivity. Now anything related to a is related to b through a, and by symmetry the same holds the other way round. The classes are the same."
+  },
+  {
+   "t": "p",
+   "text": "So the classes cut A into separate blocks that cover everything. That is a **partition**. In reverse, any partition gives an equivalence relation: \"in the same block\". They are two views of one thing."
+  },
+  {
+   "t": "p",
+   "text": "Example: on {1, ..., 10}, let a R b when a and b leave the same remainder on division by 4."
+  },
+  {
+   "t": "cells",
+   "rows": [
+    {
+     "label": "remainder 1",
+     "cells": [
+      {
+       "v": "1",
+       "hl": true
+      },
+      {
+       "v": "5",
+       "hl": true
+      },
+      {
+       "v": "9",
+       "hl": true
+      }
+     ]
+    },
+    {
+     "label": "remainder 2",
+     "cells": [
+      {
+       "v": "2"
+      },
+      {
+       "v": "6"
+      },
+      {
+       "v": "10"
+      }
+     ]
+    },
+    {
+     "label": "remainder 3",
+     "cells": [
+      {
+       "v": "3",
+       "hl": true
+      },
+      {
+       "v": "7",
+       "hl": true
+      }
+     ]
+    },
+    {
+     "label": "remainder 0",
+     "cells": [
+      {
+       "v": "4"
+      },
+      {
+       "v": "8"
+      }
+     ]
+    }
+   ],
+   "caption": "Four classes of sizes 3, 3, 2, 2. Inside a class every element is related to every element, itself included. Between classes there is nothing."
+  },
+  {
+   "t": "p",
+   "text": "In a class of size s, all s² ordered pairs are present. So the number of pairs in R is the **sum of the squares of the class sizes**. Here it is 9 + 9 + 4 + 4 = 26."
+  },
+  {
+   "t": "note",
+   "title": "Fast recognition",
+   "text": "If the rule can be said as \"f(a) = f(b)\" for some function f, it is always an equivalence relation, and each class is a set where f is constant. Here f is the remainder. Rules of nearness or overlap, like |a − b| ≤ 1, usually fail transitivity: 1 and 2 are near, 2 and 3 are near, but 1 and 3 are not."
+  },
+  {
+   "t": "p",
+   "text": "The relation \"same remainder on division by n\" has its own notation: **a ≡ b (mod n)**, read \"a is congruent to b modulo n\". It means that n divides a − b. Here n is a positive integer, and the relation has n classes on ℤ."
+  },
+  {
+   "t": "example",
+   "title": "Find the hidden \"same as\"",
+   "problem": "On the integers, a R b when 3a + 4b is divisible by 7. Is R an equivalence relation? How many classes?",
+   "steps": [
+    "Reflexive: 3a + 4a = 7a, divisible by 7. Good.",
+    "Symmetric is not obvious from the form, so rewrite it. 4 and −3 leave the same remainder on division by 7.",
+    "So 3a + 4b is divisible by 7 exactly when 3a − 3b = 3(a − b) is.",
+    "7 is prime and does not divide 3, so this happens exactly when 7 divides a − b.",
+    "That says: a and b have the same remainder mod 7. This is the form f(a) = f(b)."
+   ],
+   "answer": "Yes, with 7 classes (one for each remainder 0 to 6)"
+  },
+  {
+   "t": "example",
+   "title": "A relation on pairs",
+   "problem": "On the 16 pairs (a, b) with a, b in {1, 2, 3, 4}, let (a, b) R (c, d) when a + d = b + c. Show that R is an equivalence relation, and find the number of classes and of related pairs.",
+   "steps": [
+    "Move the letters so that each side speaks about one pair: a + d = b + c is the same as a − b = c − d.",
+    "So the rule is f(a, b) = f(c, d) with f(a, b) = a − b. It is an equivalence relation.",
+    "a − b can be −3, −2, −1, 0, 1, 2, 3. That is 7 classes.",
+    "Their sizes are 1, 2, 3, 4, 3, 2, 1 (sum 16).",
+    "Related pairs = 1 + 4 + 9 + 16 + 9 + 4 + 1 = 44."
+   ],
+   "answer": "7 classes, 44 related pairs"
+  },
+  {
+   "t": "h",
+   "text": "4a. The set of classes"
+  },
+  {
+   "t": "p",
+   "text": "The set of all classes is written A/R and called the **quotient set**. In the example it has 7 elements. Now take any function f: A → B and call a₁, a₂ equivalent when f(a₁) = f(a₂). Define F on the classes by F([x]) = f(x). Three questions come up:"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Is F well defined?** The value must not depend on which member x we use to name the class. All members have the same f value, so yes.",
+    "**Is F one-one?** Different classes have different f values, so yes, always.",
+    "**Is F onto B?** Exactly when f is onto B. Then F is a bijection between classes and elements of B."
+   ]
+  },
+  {
+   "t": "graph",
+   "gapX": 150,
+   "gapY": 62,
+   "nodes": [
+    {
+     "id": "1",
+     "label": "1",
+     "x": 0,
+     "y": 0
+    },
+    {
+     "id": "2",
+     "label": "2",
+     "x": 0,
+     "y": 1
+    },
+    {
+     "id": "3",
+     "label": "3",
+     "x": 0,
+     "y": 2
+    },
+    {
+     "id": "4",
+     "label": "4",
+     "x": 0,
+     "y": 3
+    },
+    {
+     "id": "c1",
+     "label": "{1, 2}",
+     "x": 1.2,
+     "y": 0.5,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "c2",
+     "label": "{3}",
+     "x": 1.2,
+     "y": 2,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "c3",
+     "label": "{4}",
+     "x": 1.2,
+     "y": 3,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "u",
+     "label": "u",
+     "x": 2.4,
+     "y": 0.5
+    },
+    {
+     "id": "v",
+     "label": "v",
+     "x": 2.4,
+     "y": 2
+    },
+    {
+     "id": "w",
+     "label": "w",
+     "x": 2.4,
+     "y": 3
+    }
+   ],
+   "edges": [
+    {
+     "from": "1",
+     "to": "c1"
+    },
+    {
+     "from": "2",
+     "to": "c1"
+    },
+    {
+     "from": "3",
+     "to": "c2"
+    },
+    {
+     "from": "4",
+     "to": "c3"
+    },
+    {
+     "from": "c1",
+     "to": "u",
+     "label": "F"
+    },
+    {
+     "from": "c2",
+     "to": "v",
+     "label": "F"
+    },
+    {
+     "from": "c3",
+     "to": "w",
+     "label": "F"
+    }
+   ],
+   "caption": "f sends 1 and 2 to u, 3 to v, 4 to w. Merging 1 and 2 into one class removes the only collision, so F from classes to {u, v, w} is a bijection."
+  },
+  {
+   "t": "h",
+   "text": "4b. Counting equivalence relations"
+  },
+  {
+   "t": "p",
+   "text": "Counting equivalence relations means counting partitions. The results are the **Bell numbers**."
+  },
+  {
+   "t": "table",
+   "head": [
+    "n",
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "rows": [
+    [
+     "B(n)",
+     "1",
+     "1",
+     "2",
+     "5",
+     "15",
+     "52",
+     "203"
+    ]
+   ]
+  },
+  {
+   "t": "formula",
+   "text": "B(n+1) = Σ (k = 0 to n) C(n,k)·B(k),   B(0) = 1",
+   "where": "Reason: look at the block of the new element. Choose the k old elements that are NOT in its block, C(n,k) ways, and partition those k in B(k) ways."
+  },
+  {
+   "t": "p",
+   "text": "For example B(4) = 1·1 + 3·1 + 3·2 + 1·5 = 15."
+  },
+  {
+   "t": "example",
+   "title": "Count by number of pairs",
+   "problem": "How many equivalence relations on a 5-element set contain exactly 11 ordered pairs?",
+   "steps": [
+    "The class sizes add to 5 and their squares add to 11.",
+    "Try the ways to split 5: 5 → 25; 4+1 → 17; 3+2 → 13; 3+1+1 → 11; 2+2+1 → 9; 2+1+1+1 → 7; 1+1+1+1+1 → 5.",
+    "Only 3+1+1 gives 11.",
+    "Choose which 3 elements are together: C(5,3) = 10. The other two are alone."
+   ],
+   "answer": "10"
+  },
+  {
+   "t": "h",
+   "text": "5. Combining relations"
+  },
+  {
+   "t": "p",
+   "text": "The **inverse** R⁻¹ reverses every arrow. The **composition** S∘R does R first, then S: (a, c) is in it when some b has (a,b) ∈ R and (b,c) ∈ S. R² = R∘R is all two-step walks. So transitivity can be written in one line: **R is transitive exactly when R² ⊆ R**."
+  },
+  {
+   "t": "example",
+   "title": "Compose two relations",
+   "problem": "On {1, 2, 3}, R = {(1,2), (2,3)} and S = {(2,1), (3,3)}. Find S∘R and R∘S.",
+   "steps": [
+    "S∘R: first R, then S. 1 → 2 by R, 2 → 1 by S: (1,1). 2 → 3 by R, 3 → 3 by S: (2,3).",
+    "R∘S: first S, then R. 2 → 1 by S, 1 → 2 by R: (2,2). 3 → 3 by S, but R has no arrow from 3.",
+    "So the order matters."
+   ],
+   "answer": "S∘R = {(1,1), (2,3)}, R∘S = {(2,2)}"
+  },
+  {
+   "t": "p",
+   "text": "With matrices, S∘R is the product M_R · M_S, where you use OR for + and AND for ×: the entry (a, c) is 1 when some middle b has a 1 in both. Undoing a composition turns the order around: (S∘R)⁻¹ = R⁻¹∘S⁻¹."
+  },
+  {
+   "t": "p",
+   "text": "**Intersection** keeps reflexive, symmetric and transitive: if both relations contain (a,b) and (b,c), both contain (a,c). So the intersection of two equivalence relations is an equivalence relation. **Union** can break transitivity. Take the partitions {1,2 | 3} and {1 | 2,3}. The union links 1 with 2 and 2 with 3, but not 1 with 3."
+  },
+  {
+   "t": "p",
+   "text": "Which properties survive when you combine two relations that both have them?"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Property of both",
+    "R ∩ S",
+    "R ∪ S",
+    "R⁻¹"
+   ],
+   "rows": [
+    [
+     "Reflexive",
+     "kept",
+     "kept",
+     "kept"
+    ],
+    [
+     "Symmetric",
+     "kept",
+     "kept",
+     "kept"
+    ],
+    [
+     "Antisymmetric",
+     "kept",
+     "can fail",
+     "kept"
+    ],
+    [
+     "Transitive",
+     "kept",
+     "can fail",
+     "kept"
+    ],
+    [
+     "Equivalence relation",
+     "kept",
+     "can fail",
+     "kept"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "For the union, antisymmetry fails with R = {(1,2)} and S = {(2,1)}. Every property in this table survives intersection and inverse."
+  },
+  {
+   "t": "h",
+   "text": "6. Closures"
+  },
+  {
+   "t": "p",
+   "text": "The **closure** of R for a property is the smallest relation that contains R and has the property. You add only what is forced."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "Reflexive closure: add all missing loops.",
+    "Symmetric closure: add all return arrows, R ∪ R⁻¹.",
+    "Transitive closure: add (a, b) whenever there is a walk from a to b. On n elements, R ∪ R² ∪ ... ∪ Rⁿ is enough, because a longer walk repeats a vertex and can be shortened."
+   ]
+  },
+  {
+   "t": "graph",
+   "nodes": [
+    {
+     "id": "1",
+     "label": "1",
+     "x": 0,
+     "y": 1
+    },
+    {
+     "id": "2",
+     "label": "2",
+     "x": 1.3,
+     "y": 1
+    },
+    {
+     "id": "3",
+     "label": "3",
+     "x": 2.6,
+     "y": 0.3
+    },
+    {
+     "id": "4",
+     "label": "4",
+     "x": 2.6,
+     "y": 1.7
+    }
+   ],
+   "edges": [
+    {
+     "from": "1",
+     "to": "2"
+    },
+    {
+     "from": "2",
+     "to": "3"
+    },
+    {
+     "from": "3",
+     "to": "4"
+    },
+    {
+     "from": "4",
+     "to": "2"
+    }
+   ],
+   "caption": "R = {(1,2), (2,3), (3,4), (4,2)}. From 1 you can walk to 2, 3, 4. The vertices 2, 3, 4 lie on a cycle, so each of them can reach all three, itself included."
+  },
+  {
+   "t": "p",
+   "text": "**Warshall's algorithm** computes the transitive closure. For k = 1, 2, ..., n in turn: if i reaches k and k reaches j, then add (i, j). After step k, all walks whose middle vertices are among 1..k are covered. It takes n³ basic steps, so O(n³) time."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Step k",
+    "New pairs added",
+    "Pairs so far"
+   ],
+   "rows": [
+    [
+     "start",
+     "(1,2), (2,3), (3,4), (4,2)",
+     "4"
+    ],
+    [
+     "1",
+     "none, nothing enters 1",
+     "4"
+    ],
+    [
+     "2",
+     "(1,3) and (4,3)",
+     "6"
+    ],
+    [
+     "3",
+     "(1,4), (2,4), (4,4)",
+     "9"
+    ],
+    [
+     "4",
+     "(2,2), (3,2), (3,3)",
+     "12"
+    ]
+   ]
+  },
+  {
+   "t": "cells",
+   "tight": true,
+   "rows": [
+    {
+     "label": "",
+     "cells": [
+      {
+       "v": "1"
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "3"
+      },
+      {
+       "v": "4"
+      }
+     ]
+    },
+    {
+     "label": "1",
+     "cells": [
+      {
+       "v": "0",
+       "hl": 0
+      },
+      {
+       "v": "1",
+       "hl": false
+      },
+      {
+       "v": "1",
+       "hl": true
+      },
+      {
+       "v": "1",
+       "hl": true
+      }
+     ]
+    },
+    {
+     "label": "2",
+     "cells": [
+      {
+       "v": "0",
+       "hl": 0
+      },
+      {
+       "v": "1",
+       "hl": true
+      },
+      {
+       "v": "1",
+       "hl": false
+      },
+      {
+       "v": "1",
+       "hl": true
+      }
+     ]
+    },
+    {
+     "label": "3",
+     "cells": [
+      {
+       "v": "0",
+       "hl": 0
+      },
+      {
+       "v": "1",
+       "hl": true
+      },
+      {
+       "v": "1",
+       "hl": true
+      },
+      {
+       "v": "1",
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "4",
+     "cells": [
+      {
+       "v": "0",
+       "hl": 0
+      },
+      {
+       "v": "1",
+       "hl": false
+      },
+      {
+       "v": "1",
+       "hl": true
+      },
+      {
+       "v": "1",
+       "hl": true
+      }
+     ]
+    }
+   ],
+   "caption": "The closure as a matrix, 12 pairs. Column 1 is empty because no arrow ever enters 1."
+  },
+  {
+   "t": "p",
+   "text": "Highlighted cells were added by the closure. To get the smallest **equivalence** relation containing R, add return arrows and loops and then close transitively. The classes are the connected components of the graph when you ignore arrow directions. Here everything is connected, so there is one class and 16 pairs."
+  },
+  {
+   "t": "note",
+   "title": "Close transitively last",
+   "text": "Take R = {(1,2), (3,2)}. It is already transitive (no two-step walk). If you add return arrows **after** that, you get (1,2), (2,1), (3,2), (2,3), and this is not transitive: 1 → 2 → 3 needs (1,3). So the order is: loops, return arrows, then the transitive closure."
+  },
+  {
+   "t": "h",
+   "text": "Mistakes to avoid"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "Antisymmetric is not the opposite of symmetric. A relation can be both or neither.",
+    "One missing loop is enough to lose \"reflexive\", even for an element with no other pairs.",
+    "Symmetric + transitive does not give reflexive.",
+    "Counting pairs of an equivalence relation: use s² for each class, not C(s,2)."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Question type",
+    "Shortest safe steps",
+    "When it fails"
+   ],
+   "rows": [
+    [
+     "Which properties hold?",
+     "Test loops, then return arrows, then two-step walks. One counterexample ends a test",
+     "A rule with \"if\" holds when the \"if\" never happens"
+    ],
+    [
+     "How many relations with a property?",
+     "Choices for a diagonal cell to the power n, times choices for a mirror pair to the power n(n−1)/2",
+     "Transitive relations and equivalence relations: this way fails"
+    ],
+    [
+     "Is it an equivalence relation?",
+     "Try to write the rule as f(a) = f(b)",
+     "If you cannot, test all three properties; transitivity fails most often, so try it with 3 small elements"
+    ],
+    [
+     "Classes and number of pairs",
+     "Find the class sizes; pairs = sum of squares",
+     "Check that the sizes add up to n"
+    ],
+    [
+     "How many equivalence relations?",
+     "List the block sizes, count the ways to choose blocks. Total: Bell number",
+     "If j blocks have the same size, divide by j!, once for each such size"
+    ],
+    [
+     "Find a closure",
+     "Draw arrows and add every reachable pair, or run Warshall",
+     "For the equivalence closure use connected components"
+    ]
+   ]
+  },
+  {
+   "t": "summary",
+   "items": [
+    "A relation on A is any subset of A × A, so there are 2^(n²) relations on n elements.",
+    "Reflexive: every loop is there. Irreflexive: no loop. Symmetric: each arrow has its return arrow. Antisymmetric: no return arrow between different elements. Transitive: every two-step walk has a direct arrow.",
+    "A relation with only loops is both symmetric and antisymmetric. The empty relation on a non-empty set has every property here except reflexive.",
+    "Counts on n elements: reflexive 2^(n²−n), symmetric 2^(n(n+1)/2), antisymmetric 2ⁿ·3^(n(n−1)/2), asymmetric 3^(n(n−1)/2).",
+    "An equivalence relation is reflexive, symmetric and transitive. It is the same thing as a partition into classes.",
+    "If the rule can be written f(a) = f(b), it is an equivalence relation, and there is one class for each value that f really takes.",
+    "The number of pairs in an equivalence relation is the sum of the squares of the class sizes.",
+    "Equivalence relations on n = 1, 2, 3, 4, 5 elements: 1, 2, 5, 15, 52 (Bell numbers).",
+    "R is transitive exactly when R² ⊆ R. S∘R means R first, then S.",
+    "The intersection of two equivalence relations is one too. The union may lose transitivity.",
+    "The transitive closure contains (a, b) when there is a walk from a to b. Warshall finds it in O(n³)."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Check yourself"
+  },
+  {
+   "t": "check",
+   "q": "On {1, 2, 3}, is R = {(1,1), (2,2), (1,2)} reflexive, antisymmetric, transitive?",
+   "a": "Not reflexive: (3,3) is missing. Antisymmetric: yes, the only pair of different elements is (1,2) and (2,1) is absent. Transitive: yes; the walks 1→1→2, 1→2→2 need only (1,2)."
+  },
+  {
+   "t": "check",
+   "q": "How many relations on 3 elements are both reflexive and antisymmetric?",
+   "a": "Diagonal fixed, each of the 3 mirror pairs has 3 choices: 3³ = 27."
+  },
+  {
+   "t": "check",
+   "q": "An equivalence relation on 5 elements has 9 ordered pairs. What are the class sizes, and how many such relations exist?",
+   "a": "Squares adding to 9 with sum 5: 2+2+1 (4+4+1 = 9). Choose the single element in 5 ways and split the other four into two pairs in 3 ways: 15 relations."
+  },
+  {
+   "t": "check",
+   "q": "Is the relation \"shares at least one common factor greater than 1\" on {2, ..., 12} an equivalence relation?",
+   "a": "No. 2 and 6 share 2, and 6 and 3 share 3, but 2 and 3 share nothing. Transitivity fails."
+  }
+ ]
+}

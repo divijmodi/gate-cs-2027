@@ -1,0 +1,979 @@
+{
+ "id": "dbms-relational-algebra",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "The idea: small operations on whole tables"
+  },
+  {
+   "t": "p",
+   "text": "You have tables and a question, such as \"Who scored above 70 in DBMS?\". **Relational algebra** gives you a few simple operations. Each one takes one or two relations and gives back **a relation**. So you can feed the result into the next operation, like steps of a recipe. It is **procedural**: you say the steps. A database turns your SQL into such steps before running it."
+  },
+  {
+   "t": "p",
+   "text": "We use the college database: Dept(did, dname), Student(sid, name, city, did, mentor), Course(cid, title, did, credits), Enrol(sid, cid, marks). Its rows are in the chapter \"Relational model\". Books write the condition as a small subscript. Here it is in square brackets."
+  },
+  {
+   "t": "h",
+   "text": "Selection σ and projection π"
+  },
+  {
+   "t": "p",
+   "text": "**Selection** σ (sigma) keeps the **rows** that pass a condition. **Projection** π (pi) keeps some **columns**."
+  },
+  {
+   "t": "cells",
+   "tight": true,
+   "rows": [
+    {
+     "label": "",
+     "cells": [
+      {
+       "v": "sid",
+       "w": 1
+      },
+      {
+       "v": "name",
+       "w": 1
+      },
+      {
+       "v": "city",
+       "w": 1
+      },
+      {
+       "v": "did",
+       "w": 1
+      }
+     ]
+    },
+    {
+     "label": "keep",
+     "cells": [
+      {
+       "v": "1",
+       "w": 1,
+       "hl": false
+      },
+      {
+       "v": "Asha",
+       "w": 1,
+       "hl": true
+      },
+      {
+       "v": "Pune",
+       "w": 1,
+       "hl": false
+      },
+      {
+       "v": "D1",
+       "w": 1,
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "drop",
+     "cells": [
+      {
+       "v": "2",
+       "w": 1,
+       "hl": false
+      },
+      {
+       "v": "Ravi",
+       "w": 1,
+       "hl": false
+      },
+      {
+       "v": "Delhi",
+       "w": 1,
+       "hl": false
+      },
+      {
+       "v": "D1",
+       "w": 1,
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "keep",
+     "cells": [
+      {
+       "v": "3",
+       "w": 1,
+       "hl": false
+      },
+      {
+       "v": "Meena",
+       "w": 1,
+       "hl": true
+      },
+      {
+       "v": "Pune",
+       "w": 1,
+       "hl": false
+      },
+      {
+       "v": "D2",
+       "w": 1,
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "drop",
+     "cells": [
+      {
+       "v": "4",
+       "w": 1,
+       "hl": false
+      },
+      {
+       "v": "Kabir",
+       "w": 1,
+       "hl": false
+      },
+      {
+       "v": "Delhi",
+       "w": 1,
+       "hl": false
+      },
+      {
+       "v": "NULL",
+       "w": 1,
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "keep",
+     "cells": [
+      {
+       "v": "5",
+       "w": 1,
+       "hl": false
+      },
+      {
+       "v": "Zoya",
+       "w": 1,
+       "hl": true
+      },
+      {
+       "v": "Pune",
+       "w": 1,
+       "hl": false
+      },
+      {
+       "v": "D2",
+       "w": 1,
+       "hl": false
+      }
+     ]
+    }
+   ],
+   "caption": "π[name](σ[city = 'Pune'](Student)). Selection keeps three rows. Projection then keeps one column. The highlighted cells are the answer. (Column mentor is not drawn.)"
+  },
+  {
+   "t": "p",
+   "text": "A relation is a set, so **projection removes duplicates**. Student has five rows, but π[city](Student) has only two:"
+  },
+  {
+   "t": "table",
+   "head": [
+    "city"
+   ],
+   "rows": [
+    [
+     "Pune"
+    ],
+    [
+     "Delhi"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Selection never needs duplicate removal: its rows were already different. Several selections can be joined and reordered, because a row must pass all the tests in any order:"
+  },
+  {
+   "t": "formula",
+   "text": "σ[p](σ[q](R)) = σ[q](σ[p](R)) = σ[p ∧ q](R)",
+   "where": "p and q are conditions, ∧ means \"and\"."
+  },
+  {
+   "t": "h",
+   "text": "Union, intersection, difference"
+  },
+  {
+   "t": "p",
+   "text": "These work on two relations with the **same number of attributes and matching domains** (union-compatible)."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "R ∪ S: tuples in R or S or both, each once.",
+    "R ∩ S: tuples in both.",
+    "R − S: tuples in R but not in S."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Example: departments with no student. Take all departments and remove those that some student has."
+  },
+  {
+   "t": "p",
+   "text": "π[did](Dept) − π[did](Student) gives:"
+  },
+  {
+   "t": "table",
+   "head": [
+    "did"
+   ],
+   "rows": [
+    [
+     "D3"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Intersection is not a basic operation, because difference can build it. Remove from R the part that is only in R, and what stays is common:"
+  },
+  {
+   "t": "formula",
+   "text": "R ∩ S = R − (R − S)",
+   "where": "R and S are union-compatible."
+  },
+  {
+   "t": "h",
+   "text": "Product, rename and joins"
+  },
+  {
+   "t": "p",
+   "text": "The **Cartesian product** R × S pairs **every** tuple of R with **every** tuple of S. With m and n tuples you get m × n tuples, and the degrees add up. Student × Dept has 5 × 3 = 15 tuples. Most are nonsense, such as Asha beside Physics. So you usually keep only the matching pairs. This is a **join**."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Theta join** R ⋈[θ] S = σ[θ](R × S), for any condition θ (theta).",
+    "**Equi-join**: a theta join that uses only `=`.",
+    "**Natural join** R ⋈ S: equality on **all attributes with the same name**. Each common column appears once. If there is no common name, it is the full product.",
+    "**Rename** ρ (rho) gives a new name. You need it to use the same table twice. ρ[E1](Enrol) is a copy called E1."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "So a natural join is short for three basic steps: product, selection of the pairs that agree on every common name, projection that keeps each common column once. For R(A, B) and S(B, C):"
+  },
+  {
+   "t": "formula",
+   "text": "R ⋈ S = π[A, R.B, C]( σ[R.B = S.B](R × S) )",
+   "where": "R(A, B) and S(B, C). R.B means column B of R. With two common names, both must be equal."
+  },
+  {
+   "t": "graph",
+   "gapX": 210,
+   "gapY": 62,
+   "nodes": [
+    {
+     "id": "s0",
+     "label": "Asha, D1",
+     "x": 0,
+     "y": 0,
+     "shape": "box",
+     "hl": false
+    },
+    {
+     "id": "s1",
+     "label": "Ravi, D1",
+     "x": 0,
+     "y": 1,
+     "shape": "box",
+     "hl": false
+    },
+    {
+     "id": "s2",
+     "label": "Meena, D2",
+     "x": 0,
+     "y": 2,
+     "shape": "box",
+     "hl": false
+    },
+    {
+     "id": "s3",
+     "label": "Kabir, NULL",
+     "x": 0,
+     "y": 3,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "s4",
+     "label": "Zoya, D2",
+     "x": 0,
+     "y": 4,
+     "shape": "box",
+     "hl": false
+    },
+    {
+     "id": "d0",
+     "label": "D1, CS",
+     "x": 1,
+     "y": 0.5,
+     "shape": "box",
+     "hl": false
+    },
+    {
+     "id": "d1",
+     "label": "D2, Maths",
+     "x": 1,
+     "y": 2,
+     "shape": "box",
+     "hl": false
+    },
+    {
+     "id": "d2",
+     "label": "D3, Physics",
+     "x": 1,
+     "y": 3.5,
+     "shape": "box",
+     "hl": true
+    }
+   ],
+   "edges": [
+    {
+     "from": "s0",
+     "to": "d0",
+     "dir": false
+    },
+    {
+     "from": "s1",
+     "to": "d0",
+     "dir": false
+    },
+    {
+     "from": "s2",
+     "to": "d1",
+     "dir": false
+    },
+    {
+     "from": "s4",
+     "to": "d1",
+     "dir": false
+    }
+   ],
+   "caption": "Student ⋈ Dept. Each line is one result tuple, so there are 4. The highlighted tuples have no partner and vanish. NULL matches nothing."
+  },
+  {
+   "t": "p",
+   "text": "Projected on name and dname, the result is:"
+  },
+  {
+   "t": "table",
+   "head": [
+    "name",
+    "dname"
+   ],
+   "rows": [
+    [
+     "Asha",
+     "CS"
+    ],
+    [
+     "Ravi",
+     "CS"
+    ],
+    [
+     "Meena",
+     "Maths"
+    ],
+    [
+     "Zoya",
+     "Maths"
+    ]
+   ]
+  },
+  {
+   "t": "note",
+   "title": "Natural join uses every common name",
+   "text": "Student ⋈ Enrol ⋈ Course looks harmless. But Student and Course share `did` as well. So the join also demands that the course belongs to the student's own department. Student ⋈ Enrol has 8 tuples. After ⋈ Course only 6 stay: Asha's Algebra and Meena's DBMS are lost."
+  },
+  {
+   "t": "h",
+   "text": "Outer joins, semijoin, antijoin"
+  },
+  {
+   "t": "p",
+   "text": "A normal (inner) join loses tuples without a partner. An **outer join** keeps them and fills the empty side with NULL. **Left** ⟕ keeps all of R, **right** ⟖ keeps all of S, **full** ⟗ keeps both."
+  },
+  {
+   "t": "p",
+   "text": "Student ⟗ Dept (name and dname only):"
+  },
+  {
+   "t": "table",
+   "head": [
+    "name",
+    "dname"
+   ],
+   "rows": [
+    [
+     "Asha",
+     "CS"
+    ],
+    [
+     "Ravi",
+     "CS"
+    ],
+    [
+     "Meena",
+     "Maths"
+    ],
+    [
+     "Zoya",
+     "Maths"
+    ],
+    [
+     "Kabir",
+     "NULL"
+    ],
+    [
+     "NULL",
+     "Physics"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The left join has the first five rows, without the Physics row."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Semijoin** R ⋉ S: tuples of R that have a partner in S. Only columns of R, each tuple once.",
+    "**Antijoin** R ▷ S: tuples of R that have **no** partner. Student ▷ Enrol gives only Kabir, who takes no course."
+   ]
+  },
+  {
+   "t": "formula",
+   "text": "R ⋉ S = π[all columns of R](R ⋈ S)      R ▷ S = R − (R ⋉ S)",
+   "where": "The semijoin and the antijoin together give back R, and they share no tuple."
+  },
+  {
+   "t": "h",
+   "text": "How many tuples can a result have?"
+  },
+  {
+   "t": "p",
+   "text": "Let |R| = m and |S| = n. Think of the best and worst case for each operation."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Result",
+    "Size",
+    "Reason"
+   ],
+   "rows": [
+    [
+     "R × S",
+     "m × n",
+     "every pair"
+    ],
+    [
+     "R ⋈ S",
+     "0 to m × n",
+     "no match, or all match"
+    ],
+    [
+     "R ⋈ S, common attributes are a key of S",
+     "at most m",
+     "each R tuple finds at most one partner"
+    ],
+    [
+     "R ⋈ S, the only common attribute is a non-NULL foreign key of R to S",
+     "exactly m",
+     "each R tuple finds exactly one"
+    ],
+    [
+     "R ∪ S",
+     "max(m, n) to m + n",
+     "one inside the other, or nothing shared"
+    ],
+    [
+     "R ∩ S",
+     "0 to min(m, n)",
+     "at most the smaller one"
+    ],
+    [
+     "R − S",
+     "max(0, m − n) to m",
+     "S removes at most n"
+    ],
+    [
+     "R ⟕ S",
+     "m to max(m, m × n)",
+     "each R tuple appears at least once"
+    ]
+   ]
+  },
+  {
+   "t": "example",
+   "title": "Join size by grouping",
+   "problem": "R(A, B) has B values 1, 1, 1, 2, 2, 3 (six tuples). S(B, C) has B values 1, 1, 2, 2, 2, 4 (six tuples). Find the sizes of R ⋈ S, R ⟕ S and R ⟗ S.",
+   "steps": [
+    "B = 1: 3 tuples in R, 2 in S. Pairs: 3 × 2 = 6.",
+    "B = 2: 2 × 3 = 6. B = 3 and B = 4 have no partner.",
+    "Natural join: 6 + 6 = 12.",
+    "Left outer: add the R tuple with B = 3: 13.",
+    "Full outer: add also the S tuple with B = 4: 14."
+   ],
+   "answer": "12, 13 and 14"
+  },
+  {
+   "t": "h",
+   "text": "Reading an expression as a tree"
+  },
+  {
+   "t": "p",
+   "text": "Question: names of students with more than 70 marks in course C1. You need `name` from Student and `marks` from Enrol, so join, filter, project."
+  },
+  {
+   "t": "graph",
+   "gapX": 200,
+   "gapY": 75,
+   "nodes": [
+    {
+     "id": "p",
+     "label": "π name",
+     "x": 0.5,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "j",
+     "label": "⋈ on sid",
+     "x": 0.5,
+     "y": 1,
+     "shape": "box"
+    },
+    {
+     "id": "s",
+     "label": "Student",
+     "x": 0,
+     "y": 2,
+     "shape": "box"
+    },
+    {
+     "id": "f",
+     "label": "σ cid = C1\nand marks > 70",
+     "x": 1,
+     "y": 2,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "e",
+     "label": "Enrol",
+     "x": 1,
+     "y": 3,
+     "shape": "box"
+    }
+   ],
+   "edges": [
+    {
+     "from": "p",
+     "to": "j",
+     "dir": false
+    },
+    {
+     "from": "j",
+     "to": "s",
+     "dir": false
+    },
+    {
+     "from": "j",
+     "to": "f",
+     "dir": false
+    },
+    {
+     "from": "f",
+     "to": "e",
+     "dir": false
+    }
+   ],
+   "caption": "Read from the leaves up. The selection is done before the join. Only two Enrol tuples reach the join instead of eight."
+  },
+  {
+   "t": "p",
+   "text": "You may also select after the join. The answer is the same, but the join is bigger. Pushing the selection down is valid here because the condition uses only Enrol's columns."
+  },
+  {
+   "t": "table",
+   "head": [
+    "name"
+   ],
+   "rows": [
+    [
+     "Asha"
+    ],
+    [
+     "Meena"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Selection also passes through ∪, ∩ and −. Projection passes through ∪ but **not** through − or ∩ in general. Take R = {(1, a)} and S = {(1, b)} with columns A and B. R − S = {(1, a)}, so π[A](R − S) = {1}. But π[A](R) − π[A](S) = {1} − {1} = ∅ (empty). Projection throws away the column that made them different."
+  },
+  {
+   "t": "p",
+   "text": "**Which rewritings are safe?** Questions ask if two expressions always give the same result. Learn this table (∨ means \"or\"):"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Rewriting",
+    "Always equal?"
+   ],
+   "rows": [
+    [
+     "σ[p ∨ q](R) = σ[p](R) ∪ σ[q](R)",
+     "yes"
+    ],
+    [
+     "σ[p](R − S) = σ[p](R) − σ[p](S) = σ[p](R) − S",
+     "yes"
+    ],
+    [
+     "σ[p](R ⋈ S) = σ[p](R) ⋈ S",
+     "yes, if p uses only columns of R"
+    ],
+    [
+     "π[A](σ[p](R)) = σ[p](π[A](R))",
+     "yes, if p uses only column A"
+    ],
+    [
+     "π[A](R ∪ S) = π[A](R) ∪ π[A](S)",
+     "yes"
+    ],
+    [
+     "π[A](R ∩ S) = π[A](R) ∩ π[A](S)",
+     "**no**"
+    ],
+    [
+     "π[A](R − S) = π[A](R) − π[A](S)",
+     "**no**"
+    ],
+    [
+     "σ[p](R ⟕ S) = σ[p](R) ⟕ S",
+     "yes, if p uses only columns of R"
+    ],
+    [
+     "σ[p](R ⟕ S) = R ⟕ σ[p](S), p on a column that only S has",
+     "**no**"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "In the two **no** rows for π, one direction always holds: π[A](R ∩ S) lies inside π[A](R) ∩ π[A](S), and π[A](R) − π[A](S) lies inside π[A](R − S). In the last row, the left side drops the R tuples without a partner, because the condition is not true for NULL. The right side keeps every R tuple. So a condition on S that stands **outside** the outer join makes it an inner join: σ[p](R ⟕ S) = R ⋈ σ[p](S), if p is a comparison on a column that only S has."
+  },
+  {
+   "t": "h",
+   "text": "Division: the \"for all\" operation"
+  },
+  {
+   "t": "p",
+   "text": "Question: which students take **every** course of the CS department? **Division** answers this. R(A, B) ÷ S(B) gives the A values that are paired in R with **every** B value of S."
+  },
+  {
+   "t": "p",
+   "text": "Here R = π[sid, cid](Enrol), and S = π[cid](σ[did = 'D1'](Course)) = {C1, C2}."
+  },
+  {
+   "t": "cells",
+   "tight": true,
+   "rows": [
+    {
+     "label": "student",
+     "cells": [
+      {
+       "v": "C1 needed",
+       "w": 1
+      },
+      {
+       "v": "C2 needed",
+       "w": 1
+      },
+      {
+       "v": "result",
+       "w": 1
+      }
+     ]
+    },
+    {
+     "label": "1",
+     "cells": [
+      {
+       "v": "yes",
+       "w": 1
+      },
+      {
+       "v": "yes",
+       "w": 1
+      },
+      {
+       "v": "in answer",
+       "w": 1,
+       "hl": true
+      }
+     ]
+    },
+    {
+     "label": "2",
+     "cells": [
+      {
+       "v": "yes",
+       "w": 1
+      },
+      {
+       "v": "yes",
+       "w": 1
+      },
+      {
+       "v": "in answer",
+       "w": 1,
+       "hl": true
+      }
+     ]
+    },
+    {
+     "label": "3",
+     "cells": [
+      {
+       "v": "yes",
+       "w": 1
+      },
+      {
+       "v": "missing",
+       "w": 1
+      },
+      {
+       "v": "out",
+       "w": 1,
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "5",
+     "cells": [
+      {
+       "v": "missing",
+       "w": 1
+      },
+      {
+       "v": "missing",
+       "w": 1
+      },
+      {
+       "v": "out",
+       "w": 1,
+       "hl": false
+      }
+     ]
+    }
+   ],
+   "caption": "Division as a checklist. A student is in the answer only if no needed course is missing. Courses that are not needed (C3) do not matter."
+  },
+  {
+   "t": "p",
+   "text": "Division can be built from basic operations. Do not look for the good ones. Find those who **miss** something, then remove them."
+  },
+  {
+   "t": "formula",
+   "text": "R ÷ S = π[A](R) − π[A]( (π[A](R) × S) − R )",
+   "where": "R has attributes A and B, S has attribute B. The inner difference is the list of missing pairs."
+  },
+  {
+   "t": "example",
+   "title": "Division step by step",
+   "problem": "Work out the CS question with the formula.",
+   "steps": [
+    "π[sid](Enrol) = {1, 2, 3, 5}. These are the candidates.",
+    "Candidates × {C1, C2} = 8 pairs that should exist.",
+    "Subtract the real pairs. Missing: (3, C2), (5, C1), (5, C2).",
+    "Students who miss something: {3, 5}.",
+    "{1, 2, 3, 5} − {3, 5} = {1, 2}."
+   ],
+   "answer": "{1, 2}: Asha and Ravi"
+  },
+  {
+   "t": "note",
+   "title": "Take the required set from the right table",
+   "text": "\"All courses\" must come from **Course**. If you take it from Enrol, a course that nobody takes is forgotten. Also, if the required set is empty, nobody misses anything, so every candidate is in the answer."
+  },
+  {
+   "t": "h",
+   "text": "Counting without COUNT"
+  },
+  {
+   "t": "p",
+   "text": "Basic algebra cannot count. But \"at least 2\" only needs two **different** witnesses. Use two copies of the table."
+  },
+  {
+   "t": "example",
+   "title": "Students with at least two courses",
+   "problem": "Use only σ, π, × and ρ on Enrol.",
+   "steps": [
+    "Take two copies, E1 and E2, and form E1 × E2: 8 × 8 = 64 pairs.",
+    "Keep pairs with E1.sid = E2.sid and E1.cid ≠ E2.cid: same student, two different courses.",
+    "Project E1.sid. Student 5 has only C3, so there is no pair for 5."
+   ],
+   "answer": "π[E1.sid](σ[E1.sid = E2.sid ∧ E1.cid ≠ E2.cid](E1 × E2)) = {1, 2, 3}"
+  },
+  {
+   "t": "formula",
+   "text": "\"At least k different\" needs k copies = k − 1 products",
+   "where": "Valid when only σ, π, × and ρ are allowed."
+  },
+  {
+   "t": "p",
+   "text": "For k = 3, all three copies must differ from each other: 1 ≠ 2, 2 ≠ 3 and 1 ≠ 3. \"Exactly 2\" is \"at least 2\" minus \"at least 3\"."
+  },
+  {
+   "t": "p",
+   "text": "**Maximum** uses the same trick with a difference. Marks that are smaller than some other marks are not the maximum. Remove them, and the maximum is left. First drop the NULL mark with σ[marks IS NOT NULL]. A comparison with NULL is never true, so NULL would never be removed as \"smaller\". In our data this leaves 90."
+  },
+  {
+   "t": "h",
+   "text": "The same query in SQL"
+  },
+  {
+   "t": "p",
+   "text": "Many questions mix algebra and SQL. Translate piece by piece:"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Algebra",
+    "SQL"
+   ],
+   "rows": [
+    [
+     "σ[p](R)",
+     "SELECT DISTINCT * FROM R WHERE p"
+    ],
+    [
+     "π[A](R)",
+     "SELECT DISTINCT A FROM R"
+    ],
+    [
+     "R × S",
+     "SELECT DISTINCT * FROM R, S"
+    ],
+    [
+     "R ⋈ S",
+     "SELECT DISTINCT * FROM R NATURAL JOIN S"
+    ],
+    [
+     "R ∪ S, R ∩ S, R − S",
+     "UNION, INTERSECT, EXCEPT"
+    ],
+    [
+     "R ▷ S",
+     "NOT EXISTS (matching row in S)"
+    ],
+    [
+     "R ÷ S",
+     "NOT EXISTS (S EXCEPT what this row has)"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The word DISTINCT is needed because algebra works with sets, but SELECT keeps duplicates. If the SQL query has no DISTINCT, the two may differ in the number of rows."
+  },
+  {
+   "t": "h",
+   "text": "What basic algebra can and cannot do"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "Basic operations: σ, π, ∪, −, ×, ρ. All joins, ∩ and ÷ are built from them (outer joins also need a NULL constant).",
+    "σ, π, ∪, ∩, × and inner joins are **monotonic**: more input tuples can never remove an output tuple. Difference is not: a bigger S can make R − S smaller. Outer joins are not: when a partner arrives, the tuple filled with NULL disappears. Division is also not monotonic in its divisor.",
+    "It cannot sort, count or sum. Extended algebra adds a grouping operator for sums and counts.",
+    "It cannot follow a chain of any length, such as \"mentor of mentor of ...\". Each join goes only one step further."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**How many tuples come out?** Work from the inside to the outside and write each intermediate result as a small table. For a join, group both sides by the join value and multiply the counts. Grouping works only for `=`. For < or > check the pairs. After every π remove duplicates.",
+    "**What does this expression find?** Say each step in words. \"All minus those that ...\" means \"none\" or \"for all\". A table that appears twice with ≠ means \"at least two\".",
+    "**Which expressions are the same?** Use the table of safe rewritings. If you are not sure, try two relations with one tuple each. One counterexample is enough to reject an option.",
+    "**\"All\" questions.** Use R ÷ S, or candidates minus those who miss something. Check that the required set comes from the right table.",
+    "**Fewest products or joins.** \"At least k different\" needs k copies, so k − 1 products. This holds only if you may not count.",
+    "**Smallest or largest size.** Use the size table. First check if the join attribute is a key or a foreign key, because this lowers the maximum."
+   ]
+  },
+  {
+   "t": "summary",
+   "items": [
+    "σ keeps rows, π keeps columns and removes duplicates. The result of every operation is a relation, that is a set.",
+    "Basic operations: σ, π, ∪, −, ×, ρ. The others are built from them, for example R ∩ S = R − (R − S).",
+    "R × S has m × n tuples, and the degrees add up. A theta join is a selection on the product.",
+    "A natural join demands equality on all common names. Without a common name it is the full product.",
+    "An outer join (⟕, ⟖, ⟗) keeps tuples without a partner and fills with NULL. A semijoin ⋉ keeps R tuples with a partner, an antijoin ▷ those without.",
+    "Join size: 0 to m × n. At most m if the common attributes are a key of S. Exactly m if the only common attribute is a non-NULL foreign key of R to S.",
+    "R ÷ S gives the A values that are paired with every B value of S. It equals all candidates minus those with a missing pair.",
+    "Selections can be reordered, and they can be pushed down to the table whose columns they use.",
+    "Projection passes through ∪, but not through − or ∩.",
+    "\"At least k different\" needs k copies of the table, so k − 1 products.",
+    "Basic algebra cannot count, sum, sort or follow a chain of any length.",
+    "Main trap: a natural join silently uses every common name, also one you did not think of."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Check yourself"
+  },
+  {
+   "t": "check",
+   "q": "How many tuples has π[city, did](Student)?",
+   "a": "4. The pairs are (Pune, D1), (Delhi, D1), (Pune, D2), (Delhi, NULL). Meena and Zoya give the same pair, so it appears once."
+  },
+  {
+   "t": "check",
+   "q": "`Enrol.sid` is a non-NULL foreign key to Student. Enrol has 8 tuples and Student has 5. Size of Student ⋈ Enrol?",
+   "a": "Exactly 8. Each Enrol tuple finds exactly one student."
+  },
+  {
+   "t": "check",
+   "q": "Write an expression for the names of students who take no course.",
+   "a": "π[name](Student ⋈ (π[sid](Student) − π[sid](Enrol))). The difference gives {4}, and the join brings the name Kabir. Subtracting names directly would be wrong if two students had the same name."
+  },
+  {
+   "t": "check",
+   "q": "R(A, B) has 10 tuples and S(A, B) has 4 tuples. Give the smallest and largest size of R − S and of R ∪ S.",
+   "a": "R − S: from 6 (all of S is inside R) to 10 (nothing shared). R ∪ S: from 10 to 14."
+  },
+  {
+   "t": "check",
+   "q": "Which students take all courses in Course?",
+   "a": "π[sid, cid](Enrol) ÷ π[cid](Course) = {1}. Only Asha has C1, C2 and C3."
+  }
+ ]
+}

@@ -1,0 +1,528 @@
+{
+ "id": "dbms-file-organization",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "The problem: the disk is slow"
+  },
+  {
+   "t": "p",
+   "text": "A table lives on the disk. The disk is read and written in fixed pieces called **blocks**. To read even one record, the system must bring its whole block into memory. This is far slower than any work in memory. So in this topic we measure cost in one way: **how many blocks are read or written**."
+  },
+  {
+   "t": "p",
+   "text": "Two questions follow. In which order do we put the records in the blocks (**file organization**)? And can a small extra structure lead us to the right block (**index**)?"
+  },
+  {
+   "t": "h",
+   "text": "Packing records into blocks"
+  },
+  {
+   "t": "p",
+   "text": "The **blocking factor** is the number of records in one block. In the **unspanned** layout, a record may not cross from one block to the next. So the space left at the end is wasted. In the **spanned** layout, a record may start in one block and end in the next."
+  },
+  {
+   "t": "cells",
+   "rows": [
+    {
+     "label": "one block",
+     "cells": [
+      {
+       "v": "rec 1",
+       "w": 2,
+       "top": "100 B"
+      },
+      {
+       "v": "rec 2",
+       "w": 2,
+       "top": "100 B"
+      },
+      {
+       "v": "rec 3",
+       "w": 2,
+       "top": "100 B"
+      },
+      {
+       "v": "rec 4",
+       "w": 2,
+       "top": "100 B"
+      },
+      {
+       "v": "rec 5",
+       "w": 2,
+       "top": "100 B"
+      },
+      {
+       "v": "free",
+       "w": 1,
+       "top": "12 B",
+       "hl": true
+      }
+     ]
+    }
+   ],
+   "caption": "A 512-byte block with 100-byte records. Five records fit. The last 12 bytes cannot hold a whole record."
+  },
+  {
+   "t": "formula",
+   "text": "blocking factor = ⌊block size / record size⌋      data blocks = ⌈records / blocking factor⌉",
+   "where": "For records of fixed length, unspanned. Floor for the first (a part of a record does not count), ceiling for the second (the last block may be partly full)."
+  },
+  {
+   "t": "formula",
+   "text": "spanned: data blocks = ⌈records × record size / block size⌉",
+   "where": "Records may cross block borders, and there is no block header. Nothing is wasted, except in the last block."
+  },
+  {
+   "t": "p",
+   "text": "Compare 1000 records of 100 bytes in 512-byte blocks. Unspanned: 5 per block, so 200 blocks. Spanned: ⌈100000 / 512⌉ = 196 blocks. You save space, but a record that crosses a border costs two block reads. Use the unspanned formulas when the question says “unspanned” or “a record does not cross blocks”."
+  },
+  {
+   "t": "h",
+   "text": "Three ways to arrange a file"
+  },
+  {
+   "t": "p",
+   "text": "Let the file have b blocks."
+  },
+  {
+   "t": "table",
+   "head": [
+    "File",
+    "Find one key",
+    "Range search",
+    "Insert"
+   ],
+   "rows": [
+    [
+     "**Heap**: any order",
+     "Scan. About b/2 blocks if the key exists, b if not",
+     "Scan all b",
+     "Cheap: add at the end"
+    ],
+    [
+     "**Sorted** on the key",
+     "Binary search, about ⌈log₂ b⌉ (for b > 1)",
+     "Good: find the start, then read on",
+     "Costly: records must move"
+    ],
+    [
+     "**Hash** on the key",
+     "About 1 block, if there is no overflow",
+     "Useless: must scan all",
+     "Cheap: go to the bucket"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Why b/2 for a heap? The record is equally likely to be in any block, so on average you stop halfway. If the key is not there, you see it only after the last block."
+  },
+  {
+   "t": "p",
+   "text": "In a **hash file**, a function h(key) gives a bucket number, and a bucket is one or more blocks. It is good for “key = 25”. It is useless for “key between 20 and 30”, because near keys go to far buckets. When a bucket is full, extra blocks are chained to it (**overflow**). Then a search may have to read the bucket and also its overflow blocks, so it costs more than 1. A fixed number of buckets (**static hashing**) becomes slow when the file grows."
+  },
+  {
+   "t": "note",
+   "title": "Background: hashing that grows",
+   "text": "You may meet two names. In **extendable hashing** (also written extendible), a directory of pointers is indexed by some bits of the hash value. If a bucket is full, only this bucket is split. If the bits are no longer enough to tell the two halves apart, the directory doubles. **Linear hashing** has no directory. It splits the buckets one after another in a fixed order, and uses overflow blocks until a bucket has its turn. The syllabus does not name these methods, and we found no question on them in the 2022 to 2026 papers. Knowing these few lines is enough."
+  },
+  {
+   "t": "h",
+   "text": "What an index is"
+  },
+  {
+   "t": "p",
+   "text": "An **index** is a small file of entries (search key, pointer). It is like the index at the end of a book. An entry is much shorter than a record, so an index has fewer blocks. The **search key** is just the attribute you search by. It need not be a key of the table."
+  },
+  {
+   "t": "p",
+   "text": "A **block pointer** is the address of a block. A **record pointer** is the address of one record (its block and its place inside). A sparse index needs only block pointers. A question gives you the size of the pointer that is used."
+  },
+  {
+   "t": "p",
+   "text": "**Sparse index:** it has entries for only some values, usually the first key of each block. **Dense index:** it has an entry for every search-key value."
+  },
+  {
+   "t": "graph",
+   "gapX": 230,
+   "gapY": 54,
+   "nodes": [
+    {
+     "id": "a",
+     "label": "10",
+     "x": 0,
+     "y": 0,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "b",
+     "label": "40",
+     "x": 0,
+     "y": 1,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "c",
+     "label": "70",
+     "x": 0,
+     "y": 2,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "1",
+     "label": "block 1:  10 20 30",
+     "x": 1,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "2",
+     "label": "block 2:  40 50 60",
+     "x": 1,
+     "y": 1,
+     "shape": "box"
+    },
+    {
+     "id": "3",
+     "label": "block 3:  70 80 90",
+     "x": 1,
+     "y": 2,
+     "shape": "box"
+    }
+   ],
+   "edges": [
+    {
+     "from": "a",
+     "to": "1"
+    },
+    {
+     "from": "b",
+     "to": "2"
+    },
+    {
+     "from": "c",
+     "to": "3"
+    }
+   ],
+   "caption": "A sparse index on a sorted file. To find 50, take the largest entry that is not above 50. This is 40, so look in block 2."
+  },
+  {
+   "t": "p",
+   "text": "The sparse index works only because the file is **sorted** on this attribute: 50 must be between 40 and 70. If the file is not sorted on it, an entry says nothing about the other records. Then you need a dense index:"
+  },
+  {
+   "t": "graph",
+   "gapX": 230,
+   "gapY": 56,
+   "nodes": [
+    {
+     "id": "a",
+     "label": "10",
+     "x": 0,
+     "y": 0,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "b",
+     "label": "20",
+     "x": 0,
+     "y": 1,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "c",
+     "label": "30",
+     "x": 0,
+     "y": 2,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "d",
+     "label": "40",
+     "x": 0,
+     "y": 3,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "1",
+     "label": "block 1:  40 10",
+     "x": 1,
+     "y": 0.5,
+     "shape": "box"
+    },
+    {
+     "id": "2",
+     "label": "block 2:  30 20",
+     "x": 1,
+     "y": 2.5,
+     "shape": "box"
+    }
+   ],
+   "edges": [
+    {
+     "from": "a",
+     "to": "1"
+    },
+    {
+     "from": "b",
+     "to": "2"
+    },
+    {
+     "from": "c",
+     "to": "2"
+    },
+    {
+     "from": "d",
+     "to": "1"
+    }
+   ],
+   "caption": "A dense index on a file that is not sorted on this attribute. Every record needs its own entry. The index itself is sorted."
+  },
+  {
+   "t": "h",
+   "text": "Primary, clustering and secondary index"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Index",
+    "File is ordered on this field?",
+    "Field is",
+    "Entries"
+   ],
+   "rows": [
+    [
+     "**Primary**",
+     "Yes",
+     "a key",
+     "One per **block** (sparse)"
+    ],
+    [
+     "**Clustering**",
+     "Yes",
+     "not a key",
+     "One per **different value**"
+    ],
+    [
+     "**Secondary**",
+     "No",
+     "key or not",
+     "Dense. For a key: one per **record**"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "A file can be in only one physical order. So it has at most one primary or clustering index, but it can have many secondary indexes. Take care with names: the book of Silberschatz says “clustering index” also for what is called the primary index here."
+  },
+  {
+   "t": "p",
+   "text": "A secondary index on a field that is **not** a key has several records for one value. One way is to store one entry for each record, so the value repeats. Another way is one entry for each different value, which points to a list (a bucket) of record pointers. Read in the question which one is used, because the number of entries is different."
+  },
+  {
+   "t": "p",
+   "text": "A **hash index** is always dense: hashing keeps no order, so no entry can stand for its neighbours. A **B+ tree index** can be sparse, if the file is sorted on that key."
+  },
+  {
+   "t": "h",
+   "text": "Counting index blocks and accesses"
+  },
+  {
+   "t": "formula",
+   "text": "fan-out = ⌊block size / (key size + pointer size)⌋",
+   "where": "The number of index entries in one block, when an entry may not cross blocks."
+  },
+  {
+   "t": "formula",
+   "text": "primary index blocks = ⌈data blocks / fan-out⌉      secondary (on a key) = ⌈records / fan-out⌉",
+   "where": "One entry per data block for the primary index. One entry per record for the secondary index."
+  },
+  {
+   "t": "formula",
+   "text": "2 or more index blocks: search = ⌈log₂(index blocks)⌉ + 1      exactly 1 index block: search = 1 + 1 = 2",
+   "where": "Binary search in the index, then 1 block for the data. Leave out the last +1 if the question asks only for the block address. The case of 1 index block is separate because log₂ 1 = 0, but you must still read that block."
+  },
+  {
+   "t": "p",
+   "text": "Why log₂? Each block you read halves the part of the index that is left."
+  },
+  {
+   "t": "note",
+   "title": "Exact worst case of binary search",
+   "text": "⌈log₂ b⌉ is the usual exam formula. The exact worst case is ⌊log₂ b⌋ + 1 block reads. Both are equal, unless b is a power of 2. Then the exact number is **one more**. Example: with 50 blocks both give 6. With 8 blocks, ⌈log₂ 8⌉ = 3, but in the worst case you read 4 blocks. If the question gives a formula, use that one. If not, use ⌈log₂ b⌉, but check the options when b is a power of 2."
+  },
+  {
+   "t": "example",
+   "title": "A clustering index",
+   "problem": "A file of 60,000 records is sorted on a department number that is not a key. There are 1200 different departments with 50 records each. An index entry has 16 bytes, a block 2048 bytes. 17 records fit in a block. Find the number of index blocks and the cost to read all records of one department.",
+   "steps": [
+    "One entry for each different value: 1200 entries. Fan-out = 2048 / 16 = 128.",
+    "Index blocks = ⌈1200 / 128⌉ = 10. Binary search: ⌈log₂ 10⌉ = 4 reads.",
+    "The 50 records are side by side. If they start at the beginning of a block, they need ⌈50 / 17⌉ = 3 blocks. If they start in the middle of one, they can touch 4 blocks."
+   ],
+   "answer": "10 index blocks. 4 + 3 = 7 reads, or 4 + 4 = 8 in the worst case"
+  },
+  {
+   "t": "h",
+   "text": "Multilevel index"
+  },
+  {
+   "t": "p",
+   "text": "Binary search uses only one comparison result per block. But a block holds many entries, for example 128. So build an index on the index. The first level is a sorted file, so the second level can be **sparse**: one entry per block below. Repeat until the top level is one block. Now you read exactly one block per level, and each step cuts the search by the fan-out, not by 2."
+  },
+  {
+   "t": "tree",
+   "root": {
+    "label": "level 3: 1 block",
+    "shape": "box",
+    "hl": true,
+    "children": [
+     {
+      "label": "level 2: 4 blocks",
+      "shape": "box",
+      "children": [
+       {
+        "label": "level 1: 469 blocks",
+        "shape": "box",
+        "children": [
+         {
+          "label": "data file: 60000 records",
+          "shape": "box"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "caption": "The levels of the secondary index in the next example. A search reads one block of each level, then one data block."
+  },
+  {
+   "t": "formula",
+   "text": "levels: b₁ = first-level blocks, b₂ = ⌈b₁ / fan-out⌉, … until 1      accesses = levels + 1",
+   "where": "All levels have entries of the same size. The +1 is the data block."
+  },
+  {
+   "t": "example",
+   "title": "Primary, secondary and multilevel",
+   "problem": "A file has 60,000 records of 120 bytes. Blocks are 2048 bytes, unspanned. The file is sorted on a key of 10 bytes. A block pointer or record pointer is 6 bytes. Find the cost to read one record (a) by binary search on the file, (b) with a one-level primary index, (c) with a one-level secondary index on another 10-byte key, (d) with a multilevel index on that other key.",
+   "steps": [
+    "Blocking factor = ⌊2048 / 120⌋ = 17. Data blocks = ⌈60000 / 17⌉ = 3530.",
+    "(a) ⌈log₂ 3530⌉ = 12 block accesses.",
+    "Fan-out = ⌊2048 / (10 + 6)⌋ = 128.",
+    "(b) One entry per data block: ⌈3530 / 128⌉ = 28 index blocks. ⌈log₂ 28⌉ + 1 = 5 + 1 = 6.",
+    "(c) One entry per record: ⌈60000 / 128⌉ = 469 index blocks. ⌈log₂ 469⌉ + 1 = 9 + 1 = 10.",
+    "(d) Level 1: 469. Level 2: ⌈469 / 128⌉ = 4. Level 3: ⌈4 / 128⌉ = 1. Three levels, so 3 + 1 = 4."
+   ],
+   "answer": "(a) 12, (b) 6, (c) 10, (d) 4"
+  },
+  {
+   "t": "h",
+   "text": "Clustered or not: the cost of reading many records"
+  },
+  {
+   "t": "p",
+   "text": "For one record, a secondary index is fine. For many records it can be bad. If the file is ordered on the search key, the records you want are **side by side**. If not, each record may be in a different block, so in the worst case you pay one block per record."
+  },
+  {
+   "t": "example",
+   "title": "A range query",
+   "problem": "In the file above (17 records per block), a query needs 1700 records that are next to each other in search-key order. How many data blocks are read, (a) with an index on the ordering key, (b) in the worst case with a secondary index? Suppose in (a) that the first record is at the start of a block.",
+   "steps": [
+    "(a) The records are packed together: ⌈1700 / 17⌉ = 100 blocks.",
+    "(b) Each record can be in another block, or a block may have to be read again: up to 1700 block reads.",
+    "The index blocks come on top in both cases."
+   ],
+   "answer": "(a) 100, (b) up to 1700"
+  },
+  {
+   "t": "p",
+   "text": "For the same reason, a **full scan** is efficient on a heap file and on a sorted file (b blocks), but not through an unclustered index. There you may jump to a data block for each record."
+  },
+  {
+   "t": "h",
+   "text": "Common mistakes"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "One entry per record for a primary index. It is one per **block**.",
+    "One entry per block for a secondary index. It must be dense.",
+    "Ceiling for the blocking factor. Use the floor.",
+    "Adding or forgetting the data block. Read what is asked: “find the address” or “read the record”.",
+    "Mixing up the record size and the index entry size when you compute the fan-out."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "Write down what is given: number of records, record size, block size, key size, pointer size.",
+    "Is the file sorted on the search field? Yes and it is a key: primary index, one entry per **block**. Yes but not a key: clustering, one entry per **different value**. No: secondary, dense, one entry per **record** (for a key field).",
+    "If you need data blocks: blocking factor with floor, then blocks with ceiling.",
+    "Fan-out with floor, from the **index entry** size, not from the record size.",
+    "Index blocks = ⌈entries / fan-out⌉. For a multilevel index, divide by the fan-out again and again until you get 1, and count the levels.",
+    "Reads in the index: one level: ⌈log₂(index blocks)⌉, but 1 if there is only one index block. Multilevel: one read per level.",
+    "Read the last sentence again. \"Which block?\" means index reads only. \"Read the record\" means + 1."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "This order fails if entries may cross blocks (spanned), if the block has a header (subtract it first), or if the levels have different entry sizes. For **theory questions**, ask one thing: does the structure keep the order of the keys? Sorted files and B+ trees do, so they help with ranges and can have a sparse index. Hashing does not, so it is only for equality, and its index is dense. For a **full scan**, read the file itself (heap or sorted), not an unclustered index."
+  },
+  {
+   "t": "summary",
+   "items": [
+    "The cost is the number of blocks read or written, because the disk is far slower than memory.",
+    "Blocking factor = ⌊block size / record size⌋ for unspanned records. Data blocks = ⌈records / blocking factor⌉.",
+    "Heap file: cheap insert, search by scan. Sorted file: binary search and good ranges, costly insert. Hash file: about 1 read for equality, useless for ranges.",
+    "A dense index has an entry for every search-key value. A sparse index has entries for only some values and needs a file that is sorted on that field.",
+    "Primary index: sorted on a key, one entry per block. Clustering index: sorted on a non-key, one entry per different value. Secondary index: not sorted on the field, dense.",
+    "A file has at most one primary or clustering index, but it can have many secondary indexes.",
+    "Fan-out = ⌊block size / (key size + pointer size)⌋. Index blocks = ⌈entries / fan-out⌉.",
+    "One-level index with 2 or more blocks: ⌈log₂(index blocks)⌉ reads, plus 1 for the data block. If the number of blocks is a power of 2, the exact worst case is one more.",
+    "Multilevel index: one read per level, plus 1 for the data block.",
+    "A hash index is always dense. A B+ tree index can be sparse if the file is sorted on that key.",
+    "Reading many records through an unclustered index can cost one block per record.",
+    "Main trap: one entry per record for a primary index, or one entry per block for a secondary index. Both are wrong."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Check yourself"
+  },
+  {
+   "t": "check",
+   "q": "20,000 records of 60 bytes, blocks of 1024 bytes, sorted on an 8-byte key, 4-byte block pointer. How many blocks has the one-level primary index, and what does it cost to read a record?",
+   "a": "Blocking factor ⌊1024/60⌋ = 17. Data blocks ⌈20000/17⌉ = 1177. Fan-out ⌊1024/12⌋ = 85. Index blocks ⌈1177/85⌉ = **14**. Cost ⌈log₂ 14⌉ + 1 = 4 + 1 = **5**."
+  },
+  {
+   "t": "check",
+   "q": "Why can a secondary index not be sparse at its first level?",
+   "a": "The file is not ordered on that field. If a value had no entry, nothing would tell you in which block to look for it."
+  },
+  {
+   "t": "check",
+   "q": "A dense index has 1,000,000 entries, and 200 entries fit in a block. How many levels does a multilevel index have?",
+   "a": "1000000/200 = 5000, then 5000/200 = 25, then ⌈25/200⌉ = 1. **3 levels.** Reading a record costs 3 + 1 = 4 blocks."
+  },
+  {
+   "t": "check",
+   "q": "You often ask “salary between 40,000 and 50,000”. Hash index or B+ tree?",
+   "a": "B+ tree. A hash function spreads near salaries over different buckets, so it cannot help with a range."
+  }
+ ]
+}

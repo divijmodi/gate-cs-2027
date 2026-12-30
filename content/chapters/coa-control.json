@@ -1,0 +1,843 @@
+{
+ "id": "coa-control",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "The problem: who moves the switches?"
+  },
+  {
+   "t": "p",
+   "text": "Inside a CPU there are registers, an ALU and wires between them. All these parts have small switches: \"let the PC put its value on the wires\", \"let this register store what is on the wires\", \"ALU, add now\". Each switch is one **control signal**, a wire that is 1 or 0. The parts do nothing useful until somebody turns the right switches on, in the right order. That somebody is the **control unit**."
+  },
+  {
+   "t": "p",
+   "text": "Compare it with an orchestra. The players (registers, ALU, memory) can play, but the conductor (control unit) tells each one when. There are two ways to be a conductor. You can know the music by heart: a fixed circuit, called **hardwired** control. Or you can read it line by line from a sheet: a small memory, called **microprogrammed** control."
+  },
+  {
+   "t": "h",
+   "text": "First, a small machine to control"
+  },
+  {
+   "t": "p",
+   "text": "We use one small CPU for the whole chapter. One set of wires, the **bus**, joins the parts, and only one value can be on it at a time. **MAR** (memory address register) holds the address for memory. **MDR** (memory data register) holds the data. **IR** (instruction register) holds the present instruction. **Y** holds the first ALU input. **Z** holds the ALU result. A name ending in `out` puts a register on the bus. A name ending in `in` loads a register from the bus. (`Zin` is the exception: it loads Z from the ALU output.)"
+  },
+  {
+   "t": "p",
+   "text": "One basic transfer such as MAR ← PC is called a **micro-operation**. Our CPU has four instructions. Ra and Rb are the two registers named in the instruction. We assume that memory answers within one step."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Step",
+    "ADD Ra,Rb",
+    "LOAD Ra,(Rb)",
+    "STORE Ra,(Rb)",
+    "BRZ (Rb)"
+   ],
+   "rows": [
+    [
+     "T1",
+     "PCout, MARin",
+     "same",
+     "same",
+     "same"
+    ],
+    [
+     "T2",
+     "Read, PCinc",
+     "same",
+     "same",
+     "same"
+    ],
+    [
+     "T3",
+     "MDRout, IRin",
+     "same",
+     "same",
+     "same"
+    ],
+    [
+     "T4",
+     "Raout, Yin",
+     "Rbout, MARin",
+     "Rbout, MARin",
+     "if flag Z=1: Rbout, PCin"
+    ],
+    [
+     "T5",
+     "Rbout, Add, Zin",
+     "Read",
+     "Raout, MDRin",
+     ""
+    ],
+    [
+     "T6",
+     "Zout, Rain",
+     "MDRout, Rain",
+     "Write",
+     ""
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "T1 to T3 are the **fetch**. They are the same for every instruction, because the CPU does not yet know which instruction it is reading. From T4 the steps differ. `Read` brings M[MAR] into MDR. `PCinc` moves the PC forward. BRZ means \"branch if the zero flag is 1\". (The zero flag and the register Z are two different things.)"
+  },
+  {
+   "t": "h",
+   "text": "Hardwired control"
+  },
+  {
+   "t": "p",
+   "text": "To know which signals to turn on, you need to know three things: **which instruction** it is, **which step** we are in, and sometimes **a flag**. So the hardware has an instruction decoder (one output wire for each instruction), a step counter with a decoder (one output wire for each step T1, T2, ...), and the flags. If memory can be slow, there is also a \"memory ready\" input, and the counter waits for it. Logic gates combine these and make the signals."
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox='0 0 690 280' width='690' height='280'><defs><marker id='arC2' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' class='ah'/></marker></defs><rect x='20' y='20' width='110' height='40' rx='4' class='nd'/><text x='75' y='45' text-anchor='middle' class=''>IR (opcode)</text><path d='M130 40H209' class='ed' marker-end='url(#arC2)'/><rect x='210' y='14' width='130' height='52' rx='4' class='nd'/><text x='275' y='36.5' text-anchor='middle' class=''>Instruction</text><text x='275' y='53.5' text-anchor='middle' class=''>decoder</text><path d='M340 40H480V99' class='ed' marker-end='url(#arC2)'/><text x='410' y='31' text-anchor='middle' class='el'>ADD, LOAD ...</text><rect x='20' y='106' width='110' height='40' rx='4' class='nd'/><text x='75' y='131' text-anchor='middle' class=''>Clock</text><path d='M130 126H209' class='ed' marker-end='url(#arC2)'/><rect x='210' y='100' width='130' height='52' rx='4' class='nd'/><text x='275' y='122.5' text-anchor='middle' class=''>Step counter</text><text x='275' y='139.5' text-anchor='middle' class=''>and decoder</text><path d='M340 126H419' class='ed' marker-end='url(#arC2)'/><text x='380' y='117' text-anchor='middle' class='el'>T1 .. T6</text><rect x='420' y='100' width='120' height='52' rx='4' class='hl'/><text x='480' y='122.5' text-anchor='middle' class='th'>Logic gates</text><text x='480' y='139.5' text-anchor='middle' class='th'>(encoder)</text><path d='M540 126H589' class='ed eh' marker-end='url(#arC2)'/><rect x='590' y='100' width='90' height='52' rx='4' class='nd'/><text x='635' y='122.5' text-anchor='middle' class=''>Control</text><text x='635' y='139.5' text-anchor='middle' class=''>signals</text><rect x='20' y='222' width='110' height='44' rx='4' class='nd'/><text x='75' y='240.5' text-anchor='middle' class=''>Flags,</text><text x='75' y='257.5' text-anchor='middle' class=''>memory ready</text><path d='M130 244H500V153' class='ed' marker-end='url(#arC2)'/><path d='M450 152V196H275V153' class='ed da' marker-end='url(#arC2)'/><text x='362' y='217' text-anchor='middle' class='el'>End: reset to T1</text></svg>",
+   "caption": "Hardwired control unit. The gates see the instruction, the step and the flags. The End signal (dashed) sets the counter back to T1."
+  },
+  {
+   "t": "p",
+   "text": "How do we find the logic? **Go through the table and write down every place where the signal is 1. Then OR these places.** Take MARin. It is on in T1 for every instruction. It is on in T4 for LOAD and for STORE. Nothing else. So MARin = T1 + T4·LOAD + T4·STORE. Here + means OR and · means AND."
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox='0 0 560 190' width='560' height='190'><defs><marker id='arC1' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' class='ah'/></marker></defs><text x='48' y='45' text-anchor='end' class=''>T1</text><text x='48' y='87' text-anchor='end' class=''>T4</text><text x='48' y='127' text-anchor='end' class=''>LOAD</text><text x='48' y='151' text-anchor='end' class=''>STORE</text><path d='M56 122H105' class='ed'/><path d='M56 146H105' class='ed'/><path d='M98 116q35.1 0 54 18q-18.9 18 -54 18q12 -18 0 -36z' class='nd'/><path d='M152 134H190V102H220' class='ed'/><path d='M56 82H220' class='ed'/><path d='M220 74h28a18 18 0 0 1 0 36h-28z' class='nd'/><path d='M266 92H330' class='ed'/><path d='M56 40H300V74H330' class='ed'/><path d='M322 65q35.1 0 54 18q-18.9 18 -54 18q12 -18 0 -36z' class='nd'/><path d='M376 83H430' class='ed' marker-end='url(#arC1)'/><text x='470' y='88' text-anchor='middle' class=''>MARin</text><text x='160' y='157' text-anchor='start' class='el'>LOAD + STORE</text><text x='300' y='125' text-anchor='start' class='el'>T4·(LOAD + STORE)</text></svg>",
+   "caption": "Hardwired logic for one signal: MARin = T1 + T4·(LOAD + STORE). The full control unit has one small circuit like this for each signal."
+  },
+  {
+   "t": "example",
+   "title": "Write the hardwired equations",
+   "problem": "From the table of our machine, find the logic for Read, MDRout, Rain, PCin and End. End is 1 in the last step of each instruction.",
+   "steps": [
+    "Read: T2 for all, and T5 for LOAD. Read = T2 + T5·LOAD.",
+    "MDRout: T3 for all, and T6 for LOAD. MDRout = T3 + T6·LOAD.",
+    "Rain: T6 for ADD and LOAD. Rain = T6·(ADD + LOAD).",
+    "PCin: only in T4 of BRZ, and only if the flag is 1. PCin = T4·BRZ·Z.",
+    "End: T6 for the three long instructions, T4 for BRZ, whether it branches or not. End = T6·(ADD + LOAD + STORE) + T4·BRZ."
+   ],
+   "answer": "Read = T2 + T5·LOAD; MDRout = T3 + T6·LOAD; Rain = T6·(ADD + LOAD); PCin = T4·BRZ·Z; End = T6·(ADD + LOAD + STORE) + T4·BRZ"
+  },
+  {
+   "t": "p",
+   "text": "This is **fast**: a signal needs only a few gate delays. But it is **hard to change**. If you add an instruction or find a bug, many equations change, and so does the chip. For a machine with hundreds of complex instructions the logic becomes very large. That is why hardwired control fits RISC well: few, simple, regular instructions."
+  },
+  {
+   "t": "p",
+   "text": "Books name three ways to build the timing part of a hardwired unit. They give the same signals; only the way of remembering the present step differs."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Method",
+    "How the step is remembered",
+    "Remark"
+   ],
+   "rows": [
+    [
+     "Sequence counter",
+     "A counter and a decoder, as in our figure. k steps need ⌈log₂ k⌉ flip-flops: 3 for our 6 steps",
+     "Practical and common"
+    ],
+    [
+     "Delay element",
+     "One D flip-flop per step. A single 1 travels from flip-flop to flip-flop",
+     "Simple to follow, but more flip-flops"
+    ],
+    [
+     "State table",
+     "Treat it as a finite state machine and design it with the usual table and minimisation",
+     "Few parts, but hard for big machines"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Microprogrammed control: store the table in a memory"
+  },
+  {
+   "t": "p",
+   "text": "Look at the step table again. It is only a table of 0s and 1s. So why build gates? Put the table in a small fast memory inside the CPU, called the **control memory** (or control store). Read one row per step, and let its bits drive the switches directly."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Microinstruction** (control word): one row of the control memory. It holds the signals for one step.",
+    "**Microprogram** (or microroutine): the rows for one machine instruction.",
+    "**CAR** (control address register): the address of the next row to read. Some books call it the micro-PC.",
+    "**CDR** (control data register): holds the row that was read."
+   ]
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox='0 0 700 290' width='700' height='290'><defs><marker id='arC3' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' class='ah'/></marker></defs><rect x='20' y='16' width='110' height='40' rx='4' class='nd'/><text x='75' y='41' text-anchor='middle' class=''>IR (opcode)</text><path d='M130 36H189' class='ed' marker-end='url(#arC3)'/><rect x='190' y='16' width='120' height='40' rx='4' class='nd'/><text x='250' y='41' text-anchor='middle' class=''>Mapping</text><path d='M250 56V99' class='ed' marker-end='url(#arC3)'/><rect x='20' y='106' width='110' height='40' rx='4' class='nd'/><text x='75' y='131' text-anchor='middle' class=''>Flags</text><path d='M130 126H189' class='ed' marker-end='url(#arC3)'/><rect x='190' y='100' width='120' height='52' rx='4' class='nd'/><text x='250' y='122.5' text-anchor='middle' class=''>Next address</text><text x='250' y='139.5' text-anchor='middle' class=''>logic</text><path d='M310 126H369' class='ed' marker-end='url(#arC3)'/><rect x='370' y='106' width='80' height='40' rx='4' class='nd'/><text x='410' y='131' text-anchor='middle' class=''>CAR</text><path d='M450 126H549' class='ed' marker-end='url(#arC3)'/><text x='500' y='117' text-anchor='middle' class='el'>address</text><rect x='550' y='100' width='130' height='52' rx='4' class='hl'/><text x='615' y='122.5' text-anchor='middle' class='th'>Control</text><text x='615' y='139.5' text-anchor='middle' class='th'>memory</text><path d='M615 152V199' class='ed' marker-end='url(#arC3)'/><text x='628' y='181' text-anchor='start' class='el'>word</text><rect x='550' y='200' width='130' height='40' rx='4' class='nd'/><text x='615' y='225' text-anchor='middle' class=''>CDR</text><path d='M550 212H451' class='ed eh' marker-end='url(#arC3)'/><rect x='340' y='190' width='110' height='44' rx='4' class='nd'/><text x='395' y='208.5' text-anchor='middle' class=''>Control</text><text x='395' y='225.5' text-anchor='middle' class=''>signals</text><path d='M550 230H500V260H250V153' class='ed da' marker-end='url(#arC3)'/><text x='375' y='282' text-anchor='middle' class='el'>next address, condition</text></svg>",
+   "caption": "Microprogrammed control unit. Each word gives the signals for this step. It also says how to find the next word (dashed line)."
+  },
+  {
+   "t": "h",
+   "text": "Where does the next microinstruction come from?"
+  },
+  {
+   "t": "p",
+   "text": "There are four sources for the next value of CAR:"
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "**CAR + 1**: go to the next row.",
+    "**A branch address** written in the microinstruction. It may depend on a condition such as a flag.",
+    "**Mapping**: after the fetch, the opcode in IR is turned into the start address of the right microprogram.",
+    "**Return address**: when a micro-subroutine ends, go back to the saved place."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Here is the complete microprogram for our machine. It has 14 words."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Address",
+    "Signals that are 1",
+    "Next"
+   ],
+   "rows": [
+    [
+     "0",
+     "PCout, MARin",
+     "CAR + 1"
+    ],
+    [
+     "1",
+     "Read, PCinc",
+     "CAR + 1"
+    ],
+    [
+     "2",
+     "MDRout, IRin",
+     "map from opcode"
+    ],
+    [
+     "3 (ADD)",
+     "Raout, Yin",
+     "CAR + 1"
+    ],
+    [
+     "4",
+     "Rbout, Add, Zin",
+     "CAR + 1"
+    ],
+    [
+     "5",
+     "Zout, Rain",
+     "go to 0"
+    ],
+    [
+     "6 (LOAD)",
+     "Rbout, MARin",
+     "CAR + 1"
+    ],
+    [
+     "7",
+     "Read",
+     "CAR + 1"
+    ],
+    [
+     "8",
+     "MDRout, Rain",
+     "go to 0"
+    ],
+    [
+     "9 (STORE)",
+     "Rbout, MARin",
+     "CAR + 1"
+    ],
+    [
+     "10",
+     "Raout, MDRin",
+     "CAR + 1"
+    ],
+    [
+     "11",
+     "Write",
+     "go to 0"
+    ],
+    [
+     "12 (BRZ)",
+     "none",
+     "if flag Z = 0 go to 0, else CAR + 1"
+    ],
+    [
+     "13",
+     "Rbout, PCin",
+     "go to 0"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Follow a LOAD: words 0, 1, 2, then the mapping gives 6, then 7, 8, and back to 0. To add a new instruction you write new rows. No gates change. That is the big advantage: **flexibility**. The cost is **speed**: each step must first read the control memory."
+  },
+  {
+   "t": "p",
+   "text": "Words you may meet: microprograms are also called **microcode**, and code stored in this way is one kind of **firmware**. The part that finds the next address is the **microprogram sequencer**. The control memory is often a ROM (read-only memory). If it can be written, it is a **writable control store**, and the maker can repair or extend the instruction set later by loading new microcode."
+  },
+  {
+   "t": "h",
+   "text": "What is inside a microinstruction"
+  },
+  {
+   "t": "p",
+   "text": "A word has a **control field** (the signals), a **condition select field** (which status bit to test, or how to choose the next address) and a **next address field**. Only the control field differs between the two styles below."
+  },
+  {
+   "t": "formula",
+   "text": "condition bits = ⌈log₂(status inputs of the MUX)⌉",
+   "where": "One MUX picks the status bit to test."
+  },
+  {
+   "t": "formula",
+   "text": "next address bits = ⌈log₂(words in control memory)⌉",
+   "where": "The address field must be able to reach every word. The other way round: a full address field of a bits means the control memory has 2^a words."
+  },
+  {
+   "t": "formula",
+   "text": "control memory size = words × (control + condition + address bits)",
+   "where": "All words use the same format."
+  },
+  {
+   "t": "p",
+   "text": "**Is an address in every word needed?** Most steps simply go to CAR + 1, so the address field is often unused. Designs differ. With **two address fields**, a word holds both possible next addresses and the condition picks one: flexible but wide. With **one address field**, the choice is between CAR + 1 and that address: this is what we use here. In a question, count exactly the fields that are named."
+  },
+  {
+   "t": "h",
+   "text": "Horizontal: one bit per signal"
+  },
+  {
+   "t": "p",
+   "text": "The simplest control field has one bit for each signal. Our machine has 16 signals, so 16 bits. Word 4 (Rbout, Add, Zin) looks like this:"
+  },
+  {
+   "t": "cells",
+   "rows": [
+    {
+     "label": "Bits 1-8",
+     "cells": [
+      {
+       "v": "0",
+       "top": "PCout"
+      },
+      {
+       "v": "0",
+       "top": "MDRout"
+      },
+      {
+       "v": "0",
+       "top": "Raout"
+      },
+      {
+       "v": "1",
+       "top": "Rbout",
+       "hl": true
+      },
+      {
+       "v": "0",
+       "top": "Zout"
+      },
+      {
+       "v": "0",
+       "top": "PCin"
+      },
+      {
+       "v": "0",
+       "top": "MARin"
+      },
+      {
+       "v": "0",
+       "top": "MDRin"
+      }
+     ]
+    },
+    {
+     "label": "Bits 9-16",
+     "cells": [
+      {
+       "v": "0",
+       "top": "IRin"
+      },
+      {
+       "v": "0",
+       "top": "Rain"
+      },
+      {
+       "v": "0",
+       "top": "Yin"
+      },
+      {
+       "v": "1",
+       "top": "Zin",
+       "hl": true
+      },
+      {
+       "v": "0",
+       "top": "Read"
+      },
+      {
+       "v": "0",
+       "top": "Write"
+      },
+      {
+       "v": "0",
+       "top": "PCinc"
+      },
+      {
+       "v": "1",
+       "top": "Add",
+       "hl": true
+      }
+     ]
+    }
+   ],
+   "caption": "Horizontal control field of word 4. Three signals are on, 13 are off. Each bit goes straight to its switch."
+  },
+  {
+   "t": "p",
+   "text": "Good: no decoder is needed, and any mix of signals can be on together, so it allows the most **parallel** work. Bad: the word is long, and most bits are 0. Real machines can have a hundred or more signals."
+  },
+  {
+   "t": "h",
+   "text": "Vertical: encode the signals"
+  },
+  {
+   "t": "p",
+   "text": "Look at the five `out` signals. Only one register may drive the bus at a time. So these five are **mutually exclusive**: never two together. Why spend 5 bits? Give each a number and store the number. A decoder turns the number back into one wire."
+  },
+  {
+   "t": "p",
+   "text": "How many bits? There are 5 signals, but some steps use none of them (words 1, 7, 11, 12). So we need a sixth code: **no operation**. Then ⌈log₂ 6⌉ = 3 bits."
+  },
+  {
+   "t": "formula",
+   "text": "vertical control bits = Σ ⌈log₂(nᵢ + 1)⌉",
+   "where": "Group i has nᵢ mutually exclusive signals. The +1 is the \"none\" code. If exactly one signal of the group is always on, or if the question gives only the sizes of the exclusive groups and never mentions an idle group, use ⌈log₂ nᵢ⌉ (see the note below)."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Group",
+    "Signals",
+    "Codes",
+    "Bits"
+   ],
+   "rows": [
+    [
+     "Bus source",
+     "PCout, MDRout, Raout, Rbout, Zout",
+     "5 + 1",
+     "3"
+    ],
+    [
+     "Bus destination",
+     "PCin, MARin, MDRin, IRin, Rain, Yin, Zin",
+     "7 + 1",
+     "3"
+    ],
+    [
+     "Memory",
+     "Read, Write",
+     "2 + 1",
+     "2"
+    ],
+    [
+     "PC step",
+     "PCinc",
+     "1 + 1",
+     "1"
+    ],
+    [
+     "ALU",
+     "Add",
+     "1 + 1",
+     "1"
+    ]
+   ]
+  },
+  {
+   "t": "graph",
+   "gapX": 190,
+   "gapY": 75,
+   "nodes": [
+    {
+     "id": "a",
+     "label": "Source: 100",
+     "x": 0,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "b",
+     "label": "Destination: 111",
+     "x": 0,
+     "y": 1,
+     "shape": "box"
+    },
+    {
+     "id": "c",
+     "label": "Memory: 00",
+     "x": 0,
+     "y": 2,
+     "shape": "box"
+    },
+    {
+     "id": "d",
+     "label": "ALU: 1",
+     "x": 0,
+     "y": 3,
+     "shape": "box"
+    },
+    {
+     "id": "da",
+     "label": "3×8 decoder",
+     "x": 1,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "db",
+     "label": "3×8 decoder",
+     "x": 1,
+     "y": 1,
+     "shape": "box"
+    },
+    {
+     "id": "dc",
+     "label": "2×4 decoder",
+     "x": 1,
+     "y": 2,
+     "shape": "box"
+    },
+    {
+     "id": "oa",
+     "label": "Rbout = 1",
+     "x": 2,
+     "y": 0,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "ob",
+     "label": "Zin = 1",
+     "x": 2,
+     "y": 1,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "oc",
+     "label": "none",
+     "x": 2,
+     "y": 2,
+     "shape": "box"
+    },
+    {
+     "id": "od",
+     "label": "Add = 1",
+     "x": 2,
+     "y": 3,
+     "shape": "box",
+     "hl": true
+    }
+   ],
+   "edges": [
+    {
+     "from": "a",
+     "to": "da"
+    },
+    {
+     "from": "da",
+     "to": "oa"
+    },
+    {
+     "from": "b",
+     "to": "db"
+    },
+    {
+     "from": "db",
+     "to": "ob"
+    },
+    {
+     "from": "c",
+     "to": "dc"
+    },
+    {
+     "from": "dc",
+     "to": "oc"
+    },
+    {
+     "from": "d",
+     "to": "od",
+     "label": "direct"
+    }
+   ],
+   "caption": "The same word 4 in vertical form. Code 100 means \"4th source\" (Rbout) and 111 means \"7th destination\" (Zin). The fifth field, PC step, is 0 here and is not drawn. The decoders add delay."
+  },
+  {
+   "t": "p",
+   "text": "Total: 3 + 3 + 2 + 1 + 1 = 10 bits in place of 16. Note that Read and PCinc are on together in word 1. So they may **not** share a group. A bad grouping would force you to split one step into two."
+  },
+  {
+   "t": "note",
+   "title": "What exactly does \"vertical\" mean?",
+   "text": "Two uses exist. In exam questions, vertical normally means **encoded groups**, one field per group, as above. Some books call this middle way \"encoded fields\" and keep the word vertical for the extreme case: one short operation code for the whole word, so each microinstruction does very little and more of them are needed. The direction is the same in both: more encoding gives shorter words, less parallel work and more decoding."
+  },
+  {
+   "t": "example",
+   "title": "Size of our own control memory",
+   "problem": "Our machine has 14 microinstructions. The next address can be chosen in 4 ways (CAR + 1, go to, map, conditional). Find the control memory size with a horizontal and with a vertical control field.",
+   "steps": [
+    "Next address field: ⌈log₂ 14⌉ = 4 bits.",
+    "Field that says how to choose the next address: ⌈log₂ 4⌉ = 2 bits.",
+    "Horizontal word: 16 + 2 + 4 = 22 bits. Size: 14 × 22 = 308 bits.",
+    "Vertical word: 10 + 2 + 4 = 16 bits. Size: 14 × 16 = 224 bits."
+   ],
+   "answer": "Horizontal 308 bits, vertical 224 bits"
+  },
+  {
+   "t": "example",
+   "title": "GATE-level size question",
+   "problem": "A CPU has 60 instructions. Each needs 6 microinstructions on average, and 8 more are shared by all for the fetch. There are 45 control signals, in mutually exclusive groups of 5, 9, 20, 3 and 8. In any step a group may also be idle. One of 12 status conditions can be tested. Each word has control, condition and next address fields. Compare the horizontal and vertical sizes.",
+   "steps": [
+    "Words: 60 × 6 + 8 = 368. The fetch is counted once, because it is shared.",
+    "Address: 2⁸ = 256 < 368 ≤ 512 = 2⁹, so 9 bits. Condition: ⌈log₂ 12⌉ = 4 bits.",
+    "Horizontal word: 45 + 4 + 9 = 58 bits. Size = 368 × 58 = 21344 bits.",
+    "Vertical control bits, with the idle code: ⌈log₂ 6⌉ + ⌈log₂ 10⌉ + ⌈log₂ 21⌉ + ⌈log₂ 4⌉ + ⌈log₂ 9⌉ = 3 + 4 + 5 + 2 + 4 = 18.",
+    "Vertical word: 18 + 4 + 9 = 31 bits. Size = 368 × 31 = 11408 bits.",
+    "Look at the group of 8: without the idle code it would be 3 bits, but it needs 4."
+   ],
+   "answer": "Horizontal 21344 bits, vertical 11408 bits"
+  },
+  {
+   "t": "note",
+   "title": "Three phrases, three formulas",
+   "text": "**At most one of n** signals: ⌈log₂(n + 1)⌉ bits. **Exactly one of n**: ⌈log₂ n⌉ bits. **Any subset of n** (none, some or all): n bits. Find the phrase in the question first. If the question says only \"groups of mutually exclusive signals\" and never mentions \"none\", the usual exam answer is ⌈log₂ n⌉ for each group. GATE IT 2005 did this: groups of 20, 70, 2, 10 and 23 signals need 5 + 7 + 1 + 4 + 5 = 22 bits in place of 125, so 103 bits are saved. With the \"none\" code it would be 102, which was not an option. When you are unsure, compute both and look at the options."
+  },
+  {
+   "t": "h",
+   "text": "Nanoprogramming: two levels"
+  },
+  {
+   "t": "p",
+   "text": "In a long microprogram, the same control word often appears many times. Storing a wide word again and again is waste. So store each **different** wide word once, in a **nano memory**. The micro memory then stores only a short pointer to it. The micro memory is narrow like vertical code, and the nano memory is wide like horizontal code."
+  },
+  {
+   "t": "graph",
+   "gapX": 240,
+   "gapY": 80,
+   "nodes": [
+    {
+     "id": "c",
+     "label": "CAR",
+     "x": 0,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "m",
+     "label": "Micro memory\nm short words",
+     "x": 1,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "n",
+     "label": "Nano memory\nu wide words",
+     "x": 2,
+     "y": 0,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "s",
+     "label": "Control\nsignals",
+     "x": 2,
+     "y": 1,
+     "shape": "box"
+    }
+   ],
+   "edges": [
+    {
+     "from": "c",
+     "to": "m",
+     "label": "read 1"
+    },
+    {
+     "from": "m",
+     "to": "n",
+     "label": "read 2"
+    },
+    {
+     "from": "n",
+     "to": "s"
+    }
+   ],
+   "caption": "Two-level control. The control part of a micro word is only the address of a wide word in the nano memory. (The part that chooses the next micro word is not drawn.) The nano word drives the switches directly."
+  },
+  {
+   "t": "formula",
+   "text": "two-level size = m × ⌈log₂ u⌉ + u × w     (one level: m × w)",
+   "where": "m = number of microinstructions, u = number of different control words, w = width of a control word. Only the control part is counted. If each micro word also holds a next address of a bits, add m × a to both sizes. The saving in bits stays the same."
+  },
+  {
+   "t": "p",
+   "text": "With m = 1024, u = 100 and w = 80: one level needs 1024 × 80 = 81920 bits. Two levels need 1024 × 7 + 100 × 80 = 7168 + 8000 = 15168 bits. That saves about 81.5%. The price is a second memory read in each step."
+  },
+  {
+   "t": "p",
+   "text": "**It does not always pay.** Our small machine has 14 words of 16 signal bits, and 13 of them are different (only words 6 and 9 are equal). Two levels need 14 × ⌈log₂ 13⌉ + 13 × 16 = 56 + 208 = 264 bits, more than the 224 bits of one level. Nanoprogramming helps only when many words repeat, so that u is much smaller than m, and the words are wide."
+  },
+  {
+   "t": "h",
+   "text": "Compare them all"
+  },
+  {
+   "t": "table",
+   "head": [
+    "",
+    "Hardwired",
+    "Horizontal",
+    "Vertical"
+   ],
+   "rows": [
+    [
+     "Signals come from",
+     "Gates",
+     "Control memory, directly",
+     "Control memory, then decoders"
+    ],
+    [
+     "Speed",
+     "Fastest",
+     "Middle",
+     "Slowest"
+    ],
+    [
+     "Word length",
+     "No word",
+     "Long",
+     "Short"
+    ],
+    [
+     "Parallel signals",
+     "Any",
+     "Any",
+     "One per group"
+    ],
+    [
+     "Easy to change",
+     "No",
+     "Yes",
+     "Yes"
+    ],
+    [
+     "Common in",
+     "RISC",
+     "Microcoded CPUs",
+     "Microcoded CPUs, often CISC"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The speed order follows from the path of a signal. Hardwired: gates only. Horizontal: one memory read. Vertical: one memory read **plus** a decoder."
+  },
+  {
+   "t": "example",
+   "title": "Time of one step in each style",
+   "problem": "Gates of the hardwired unit take 4 ns. Reading the control memory takes 12 ns, a decoder 3 ns and the nano memory 10 ns. The registers and the ALU then need 20 ns. Each step starts when the one before is finished. Find the shortest step time.",
+   "steps": [
+    "Hardwired: 4 + 20 = 24 ns.",
+    "Horizontal: 12 + 20 = 32 ns.",
+    "Vertical: 12 + 3 + 20 = 35 ns.",
+    "Two levels with a horizontal nano word: 12 + 10 + 20 = 42 ns."
+   ],
+   "answer": "24 ns < 32 ns < 35 ns < 42 ns"
+  },
+  {
+   "t": "p",
+   "text": "Real machines hide a part of this time: while the word in CDR is working, the next word is already being read. The order stays the usual exam answer."
+  },
+  {
+   "t": "h",
+   "text": "Mistakes to avoid"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "Forgetting the \"none\" code in a vertical field when a group may be idle.",
+    "Saying horizontal is slower because the word is long. All bits are read together, and there is no decoder, so it is faster.",
+    "Mixing up the two sizes: word length is in bits per microinstruction. Control memory size is word length × number of words.",
+    "Putting two signals that are needed in the same step into one encoded group."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "**Logic for a signal.** Go down the step table, write step·instruction for each place where the signal is 1, and OR them. If it is on in one step for **all** instructions, write only the step.",
+    "**Length of a word or a field.** List the fields: control, condition, address. Address = ⌈log₂(words)⌉, condition = ⌈log₂(status inputs)⌉. If one field is unknown, subtract the others from the word length.",
+    "**Bits of the control field.** Horizontal: one bit per signal. Vertical: add one term per group. Use ⌈log₂(nᵢ + 1)⌉ if a group may be idle (\"none or one\", \"at most one\"). Use ⌈log₂ nᵢ⌉ if exactly one is always on, or if idle groups are not mentioned at all. In the last case compute both and check the options.",
+    "**Bits saved.** Saved bits per word = horizontal bits − vertical bits. Multiply by the number of words if the whole memory is asked.",
+    "**Size of the control memory.** Words = microinstructions of all instructions together, with shared ones counted once. Then multiply by the word length.",
+    "**Compare styles.** Speed: hardwired, horizontal, vertical. Easy to change: the microprogrammed ones. Short word: vertical."
+   ]
+  },
+  {
+   "t": "summary",
+   "items": [
+    "The **control unit** turns on the right control signals in the right step. One basic transfer is a **micro-operation**.",
+    "**Hardwired:** gates combine the decoded opcode, the step and the flags. A signal is the OR of all its (step AND instruction) terms. It is fast but hard to change. Common in RISC.",
+    "**Microprogrammed:** the signals of each step are stored as a **microinstruction** in the **control memory**. It is slower but easy to change.",
+    "CAR holds the address of the next microinstruction and CDR holds the word read. The next address is CAR + 1, a branch address, a mapping of the opcode, or a return address.",
+    "A microinstruction has a control field, a condition field of ⌈log₂(status inputs)⌉ bits and a next address field of ⌈log₂(words)⌉ bits.",
+    "**Horizontal:** 1 bit per signal, long word, no decoder, most parallel work.",
+    "**Vertical:** groups of mutually exclusive signals are encoded, Σ ⌈log₂(nᵢ + 1)⌉ bits if a group may be idle. Short word, but decoders add delay and only one signal per group can be on.",
+    "At most one of n: ⌈log₂(n + 1)⌉ bits. Exactly one of n: ⌈log₂ n⌉ bits. Any subset of n: n bits. If a question gives only the group sizes and no idle case, ⌈log₂ n⌉ is the usual answer.",
+    "Speed order: hardwired, then horizontal, then vertical.",
+    "Control memory size = number of microinstructions × word length. One machine instruction needs several microinstructions.",
+    "**Nanoprogramming** keeps each different wide word once. For m microinstructions with u different control words of w bits: m × ⌈log₂ u⌉ + u × w bits in place of m × w. It saves space when words repeat, but needs two memory reads per step."
+   ]
+  },
+  {
+   "t": "check",
+   "q": "A microinstruction is 40 bits long. The control memory has 2048 words and each word holds a full next address. One of 16 status bits can be selected. How many bits remain for the control field?",
+   "a": "Address: log₂ 2048 = 11. Select: log₂ 16 = 4. Control: 40 − 11 − 4 = 25 bits."
+  },
+  {
+   "t": "check",
+   "q": "A control field must give: at most one of 3 signals, any subset of 4 other signals. How many bits?",
+   "a": "⌈log₂ 4⌉ = 2 bits for the first part and 4 bits for the second: 6 bits."
+  },
+  {
+   "t": "check",
+   "q": "In our machine, write the logic for Zin and for Rbout.",
+   "a": "Zin = T5·ADD. Rbout = T4·(LOAD + STORE) + T5·ADD + T4·BRZ·Z, where Z is the zero flag."
+  },
+  {
+   "t": "check",
+   "q": "You must add a new complex instruction to a CPU after the design is finished. Which control style makes this easier, and why?",
+   "a": "Microprogrammed. You write new words in the control memory and one new mapping entry. In hardwired control the logic equations of many signals change."
+  },
+  {
+   "t": "check",
+   "q": "Can MARin and IRin be placed in the same encoded group in our machine?",
+   "a": "Yes. No step turns both on. In fact all seven `in` signals of the \"Bus destination\" group are never on together, so they share one field."
+  }
+ ]
+}

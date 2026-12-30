@@ -1,0 +1,509 @@
+{
+ "id": "ga-stats",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "Part 1: describing data with one number"
+  },
+  {
+   "t": "p",
+   "text": "A list of numbers is hard to talk about. So we describe it by a typical value (mean, median or mode) and by its spread (range or standard deviation)."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Mean** = total / count. It is the value each one would have if everything were shared equally.",
+    "**Median** = the middle value **after sorting**. With an even count, take the mean of the two middle values.",
+    "**Mode** = the value that appears most often.",
+    "**Range** = largest − smallest."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Median of 12, 5, 9, 14: sort first: 5, 9, 12, 14. The count is even, so take the mean of the two middle values: (9 + 12)/2 = 10.5. For n sorted values the middle one has position (n + 1)/2; here 2.5 means “between the 2nd and the 3rd”. A list can have more than one mode, or none if every value appears once."
+  },
+  {
+   "t": "example",
+   "title": "Data in a frequency table",
+   "problem": "In a class, 3 students got 2 points, 5 got 3 points, 8 got 4 points and 4 got 5 points. Find mean, median and mode.",
+   "steps": [
+    "Count: 3 + 5 + 8 + 4 = 20 students. Do not divide by 4, the number of rows.",
+    "Total points: 3·2 + 5·3 + 8·4 + 4·5 = 6 + 15 + 32 + 20 = 73. Mean = 73/20 = 3.65.",
+    "Median: 20 values, so the 10th and the 11th. The first 3 are 2s, up to number 8 they are 3s, up to number 16 they are 4s. Both are 4.",
+    "Mode: the value with the largest count, 8 students: 4. (The mode is 4 points, not 8.)"
+   ],
+   "answer": "mean 3.65, median 4, mode 4"
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox=\"0 0 560 240\" width=\"560\" height=\"240\" role=\"img\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"ah\"/></marker></defs><path d=\"M30 90L520 90\" class=\"ed\"/><path d=\"M40 90L40 95\" class=\"ed\"/><text x=\"40\" y=\"112\" text-anchor=\"middle\" class=\"el\">0</text><path d=\"M125 90L125 95\" class=\"ed\"/><text x=\"125\" y=\"112\" text-anchor=\"middle\" class=\"el\">5</text><path d=\"M210 90L210 95\" class=\"ed\"/><text x=\"210\" y=\"112\" text-anchor=\"middle\" class=\"el\">10</text><path d=\"M295 90L295 95\" class=\"ed\"/><text x=\"295\" y=\"112\" text-anchor=\"middle\" class=\"el\">15</text><path d=\"M380 90L380 95\" class=\"ed\"/><text x=\"380\" y=\"112\" text-anchor=\"middle\" class=\"el\">20</text><path d=\"M465 90L465 95\" class=\"ed\"/><text x=\"465\" y=\"112\" text-anchor=\"middle\" class=\"el\">25</text><circle cx=\"74\" cy=\"81\" r=\"6\" class=\"nd\"/><circle cx=\"91\" cy=\"81\" r=\"6\" class=\"nd\"/><circle cx=\"91\" cy=\"67\" r=\"6\" class=\"nd\"/><circle cx=\"125\" cy=\"81\" r=\"6\" class=\"nd\"/><circle cx=\"159\" cy=\"81\" r=\"6\" class=\"nd\"/><path d=\"M91 28L91 54\" class=\"ed\" marker-end=\"url(#ar)\"/><text x=\"87\" y=\"23\" text-anchor=\"end\" class=\"el\">median 3</text><path d=\"M108 28L108 86\" class=\"ed\" marker-end=\"url(#ar)\"/><text x=\"110\" y=\"23\" text-anchor=\"start\" class=\"el\">mean 4</text><text x=\"525\" y=\"45\" text-anchor=\"end\" class=\"el\">last value 7</text><path d=\"M30 205L520 205\" class=\"ed\"/><path d=\"M40 205L40 210\" class=\"ed\"/><text x=\"40\" y=\"227\" text-anchor=\"middle\" class=\"el\">0</text><path d=\"M125 205L125 210\" class=\"ed\"/><text x=\"125\" y=\"227\" text-anchor=\"middle\" class=\"el\">5</text><path d=\"M210 205L210 210\" class=\"ed\"/><text x=\"210\" y=\"227\" text-anchor=\"middle\" class=\"el\">10</text><path d=\"M295 205L295 210\" class=\"ed\"/><text x=\"295\" y=\"227\" text-anchor=\"middle\" class=\"el\">15</text><path d=\"M380 205L380 210\" class=\"ed\"/><text x=\"380\" y=\"227\" text-anchor=\"middle\" class=\"el\">20</text><path d=\"M465 205L465 210\" class=\"ed\"/><text x=\"465\" y=\"227\" text-anchor=\"middle\" class=\"el\">25</text><circle cx=\"74\" cy=\"196\" r=\"6\" class=\"nd\"/><circle cx=\"91\" cy=\"196\" r=\"6\" class=\"nd\"/><circle cx=\"91\" cy=\"182\" r=\"6\" class=\"nd\"/><circle cx=\"125\" cy=\"196\" r=\"6\" class=\"nd\"/><circle cx=\"499\" cy=\"196\" r=\"6\" class=\"hl\"/><path d=\"M91 143L91 169\" class=\"ed\" marker-end=\"url(#ar)\"/><text x=\"87\" y=\"138\" text-anchor=\"end\" class=\"el\">median 3</text><path d=\"M176 143L176 201\" class=\"ed\" marker-end=\"url(#ar)\"/><text x=\"178\" y=\"138\" text-anchor=\"start\" class=\"el\">mean 8</text><text x=\"525\" y=\"160\" text-anchor=\"end\" class=\"el\">last value 27</text></svg>",
+   "caption": "Dots for 2, 3, 3, 5, 7 (top) and 2, 3, 3, 5, 27 (bottom). Only the largest value was changed. The mean moves from 4 to 8, the median stays at 3."
+  },
+  {
+   "t": "p",
+   "text": "A value far away from the others is called an **outlier**. It pulls the mean, because the mean uses the size of every value. The median uses only the order, so it hardly moves."
+  },
+  {
+   "t": "h",
+   "text": "The mean is really about totals"
+  },
+  {
+   "t": "p",
+   "text": "Most average questions become easy if you change every average into a **total**: total = mean × count. Totals can be added and subtracted. Averages cannot."
+  },
+  {
+   "t": "example",
+   "title": "A wrong entry",
+   "problem": "The mean of 10 numbers was found as 24. Later it was seen that 36 had been typed as 63. What is the correct mean?",
+   "steps": [
+    "Wrong total = 10 × 24 = 240.",
+    "Take out 63 and put in 36: 240 − 63 + 36 = 213.",
+    "Correct mean = 213/10.",
+    "Fast way: the total falls by 27, so the mean falls by 27/10 = 2.7."
+   ],
+   "answer": "21.3"
+  },
+  {
+   "t": "formula",
+   "text": "change in mean = change in total / count",
+   "where": "the count stays the same"
+  },
+  {
+   "t": "formula",
+   "text": "mean of two groups = (n₁m₁ + n₂m₂)/(n₁ + n₂)",
+   "where": "n = group sizes, m = group means. Example: 30 students with mean 60 and 20 with mean 70 give 3200/50 = 64."
+  },
+  {
+   "t": "p",
+   "text": "The mean of the groups is 64 and not 65, because the larger group pulls it towards 60. It is the simple average only when the groups have equal size."
+  },
+  {
+   "t": "example",
+   "title": "Two groups that overlap",
+   "problem": "The mean of 11 numbers is 50. The first 6 have mean 49 and the last 6 have mean 52. Find the 6th number.",
+   "steps": [
+    "Totals: all 11 × 50 = 550, first six 6 × 49 = 294, last six 6 × 52 = 312.",
+    "The two groups of six together contain 12 numbers: the 6th number is counted twice.",
+    "294 + 312 = 606. The extra part is the 6th number: 606 − 550."
+   ],
+   "answer": "56"
+  },
+  {
+   "t": "h",
+   "text": "Spread"
+  },
+  {
+   "t": "p",
+   "text": "Two classes can have the same mean while the marks in one are much more spread out. The **variance** is the mean of the squared distances from the mean. The **standard deviation** (SD) is its square root, so it has the same unit as the data."
+  },
+  {
+   "t": "p",
+   "text": "For 4, 6, 8, 10, 12 the mean is 8. The distances are −4, −2, 0, 2, 4. The squares are 16, 4, 0, 4, 16, with total 40. Variance = 40/5 = 8 and SD = √8 ≈ 2.83. We square because the plain distances always add to 0. A faster way to the same number: variance = (mean of the squares) − (mean)². Here the squares 16, 36, 64, 100, 144 have mean 360/5 = 72, and 72 − 8² = 8."
+  },
+  {
+   "t": "p",
+   "text": "If you add the same number to every value, the mean moves by that number but the spread does not change. If you multiply every value by c, the mean is multiplied by c, the SD by |c| and the variance by c²."
+  },
+  {
+   "t": "p",
+   "text": "Look at the spread before you calculate. The SD is 0 only if all values are equal, and it is never negative. In this chapter we divide by n, because the list is the whole data set. If a question says that the list is a **sample** from a larger group and asks for the sample variance, divide by n − 1 instead."
+  },
+  {
+   "t": "h",
+   "text": "Part 2: probability"
+  },
+  {
+   "t": "p",
+   "text": "Probability is a number from 0 (impossible) to 1 (certain). When all results are **equally likely**, you only need to count."
+  },
+  {
+   "t": "formula",
+   "text": "P(event) = favourable results / all results",
+   "where": "all results must be equally likely"
+  },
+  {
+   "t": "p",
+   "text": "The words “equally likely” matter. Two dice can show a sum from 2 to 12, but these 11 sums are not equally likely. The 36 ordered pairs are."
+  },
+  {
+   "t": "p",
+   "text": "Some words. The list of all possible results is the **sample space**. An **event** is a part of it, for example “the sum is 4”. A coin or die is **fair** if all sides are equally likely. **Odds** of 3 : 2 for an event mean 3 good parts and 2 bad parts, so the probability is 3/5, not 3/2."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Experiment",
+    "Equally likely results",
+    "Remember"
+   ],
+   "rows": [
+    [
+     "n coins",
+     "2ⁿ",
+     "HT and TH are different results"
+    ],
+    [
+     "n dice",
+     "6ⁿ",
+     "(1, 3) and (3, 1) are different results"
+    ],
+    [
+     "one card",
+     "52",
+     "4 suits of 13; hearts and diamonds are red; 12 picture cards (J, Q, K); 4 aces"
+    ],
+    [
+     "r cards or balls at once",
+     "ⁿCᵣ",
+     "count the good ones with ⁿCᵣ too"
+    ]
+   ]
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox=\"0 0 420 320\" width=\"420\" height=\"320\" role=\"img\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"ah\"/></marker></defs><text x=\"54\" y=\"74\" text-anchor=\"middle\" class=\"el\">1</text><text x=\"89\" y=\"41\" text-anchor=\"middle\" class=\"el\">1</text><rect x=\"70\" y=\"50\" width=\"38\" height=\"38\" class=\"nd\"/><text x=\"89\" y=\"74\" text-anchor=\"middle\" class=\"el\">2</text><rect x=\"108\" y=\"50\" width=\"38\" height=\"38\" class=\"nd\"/><text x=\"127\" y=\"74\" text-anchor=\"middle\" class=\"el\">3</text><rect x=\"146\" y=\"50\" width=\"38\" height=\"38\" class=\"hl\"/><text x=\"165\" y=\"74\" text-anchor=\"middle\" class=\"th\">4</text><rect x=\"184\" y=\"50\" width=\"38\" height=\"38\" class=\"nd\"/><text x=\"203\" y=\"74\" text-anchor=\"middle\" class=\"el\">5</text><rect x=\"222\" y=\"50\" width=\"38\" height=\"38\" class=\"nd\"/><text x=\"241\" y=\"74\" text-anchor=\"middle\" class=\"el\">6</text><rect x=\"260\" y=\"50\" width=\"38\" height=\"38\" class=\"nd\"/><text x=\"279\" y=\"74\" text-anchor=\"middle\" class=\"el\">7</text><text x=\"54\" y=\"112\" text-anchor=\"middle\" class=\"el\">2</text><text x=\"127\" y=\"41\" text-anchor=\"middle\" class=\"el\">2</text><rect x=\"70\" y=\"88\" width=\"38\" height=\"38\" class=\"nd\"/><text x=\"89\" y=\"112\" text-anchor=\"middle\" class=\"el\">3</text><rect x=\"108\" y=\"88\" width=\"38\" height=\"38\" class=\"hl\"/><text x=\"127\" y=\"112\" text-anchor=\"middle\" class=\"th\">4</text><rect x=\"146\" y=\"88\" width=\"38\" height=\"38\" class=\"nd\"/><text x=\"165\" y=\"112\" text-anchor=\"middle\" class=\"el\">5</text><rect x=\"184\" y=\"88\" width=\"38\" height=\"38\" class=\"nd\"/><text x=\"203\" y=\"112\" text-anchor=\"middle\" class=\"el\">6</text><rect x=\"222\" y=\"88\" width=\"38\" height=\"38\" class=\"nd\"/><text x=\"241\" y=\"112\" text-anchor=\"middle\" class=\"el\">7</text><rect x=\"260\" y=\"88\" width=\"38\" height=\"38\" class=\"hl\"/><text x=\"279\" y=\"112\" text-anchor=\"middle\" class=\"th\">8</text><text x=\"54\" y=\"150\" text-anchor=\"middle\" class=\"el\">3</text><text x=\"165\" y=\"41\" text-anchor=\"middle\" class=\"el\">3</text><rect x=\"70\" y=\"126\" width=\"38\" height=\"38\" class=\"hl\"/><text x=\"89\" y=\"150\" text-anchor=\"middle\" class=\"th\">4</text><rect x=\"108\" y=\"126\" width=\"38\" height=\"38\" class=\"nd\"/><text x=\"127\" y=\"150\" text-anchor=\"middle\" class=\"el\">5</text><rect x=\"146\" y=\"126\" width=\"38\" height=\"38\" class=\"nd\"/><text x=\"165\" y=\"150\" text-anchor=\"middle\" class=\"el\">6</text><rect x=\"184\" y=\"126\" width=\"38\" height=\"38\" class=\"nd\"/><text x=\"203\" y=\"150\" text-anchor=\"middle\" class=\"el\">7</text><rect x=\"222\" y=\"126\" width=\"38\" height=\"38\" class=\"hl\"/><text x=\"241\" y=\"150\" text-anchor=\"middle\" class=\"th\">8</text><rect x=\"260\" y=\"126\" width=\"38\" height=\"38\" class=\"nd\"/><text x=\"279\" y=\"150\" text-anchor=\"middle\" class=\"el\">9</text><text x=\"54\" y=\"188\" text-anchor=\"middle\" class=\"el\">4</text><text x=\"203\" y=\"41\" text-anchor=\"middle\" class=\"el\">4</text><rect x=\"70\" y=\"164\" width=\"38\" height=\"38\" class=\"nd\"/><text x=\"89\" y=\"188\" text-anchor=\"middle\" class=\"el\">5</text><rect x=\"108\" y=\"164\" width=\"38\" height=\"38\" class=\"nd\"/><text x=\"127\" y=\"188\" text-anchor=\"middle\" class=\"el\">6</text><rect x=\"146\" y=\"164\" width=\"38\" height=\"38\" class=\"nd\"/><text x=\"165\" y=\"188\" text-anchor=\"middle\" class=\"el\">7</text><rect x=\"184\" y=\"164\" width=\"38\" height=\"38\" class=\"hl\"/><text x=\"203\" y=\"188\" text-anchor=\"middle\" class=\"th\">8</text><rect x=\"222\" y=\"164\" width=\"38\" height=\"38\" class=\"nd\"/><text x=\"241\" y=\"188\" text-anchor=\"middle\" class=\"el\">9</text><rect x=\"260\" y=\"164\" width=\"38\" height=\"38\" class=\"nd\"/><text x=\"279\" y=\"188\" text-anchor=\"middle\" class=\"el\">10</text><text x=\"54\" y=\"226\" text-anchor=\"middle\" class=\"el\">5</text><text x=\"241\" y=\"41\" text-anchor=\"middle\" class=\"el\">5</text><rect x=\"70\" y=\"202\" width=\"38\" height=\"38\" class=\"nd\"/><text x=\"89\" y=\"226\" text-anchor=\"middle\" class=\"el\">6</text><rect x=\"108\" y=\"202\" width=\"38\" height=\"38\" class=\"nd\"/><text x=\"127\" y=\"226\" text-anchor=\"middle\" class=\"el\">7</text><rect x=\"146\" y=\"202\" width=\"38\" height=\"38\" class=\"hl\"/><text x=\"165\" y=\"226\" text-anchor=\"middle\" class=\"th\">8</text><rect x=\"184\" y=\"202\" width=\"38\" height=\"38\" class=\"nd\"/><text x=\"203\" y=\"226\" text-anchor=\"middle\" class=\"el\">9</text><rect x=\"222\" y=\"202\" width=\"38\" height=\"38\" class=\"nd\"/><text x=\"241\" y=\"226\" text-anchor=\"middle\" class=\"el\">10</text><rect x=\"260\" y=\"202\" width=\"38\" height=\"38\" class=\"nd\"/><text x=\"279\" y=\"226\" text-anchor=\"middle\" class=\"el\">11</text><text x=\"54\" y=\"264\" text-anchor=\"middle\" class=\"el\">6</text><text x=\"279\" y=\"41\" text-anchor=\"middle\" class=\"el\">6</text><rect x=\"70\" y=\"240\" width=\"38\" height=\"38\" class=\"nd\"/><text x=\"89\" y=\"264\" text-anchor=\"middle\" class=\"el\">7</text><rect x=\"108\" y=\"240\" width=\"38\" height=\"38\" class=\"hl\"/><text x=\"127\" y=\"264\" text-anchor=\"middle\" class=\"th\">8</text><rect x=\"146\" y=\"240\" width=\"38\" height=\"38\" class=\"nd\"/><text x=\"165\" y=\"264\" text-anchor=\"middle\" class=\"el\">9</text><rect x=\"184\" y=\"240\" width=\"38\" height=\"38\" class=\"nd\"/><text x=\"203\" y=\"264\" text-anchor=\"middle\" class=\"el\">10</text><rect x=\"222\" y=\"240\" width=\"38\" height=\"38\" class=\"nd\"/><text x=\"241\" y=\"264\" text-anchor=\"middle\" class=\"el\">11</text><rect x=\"260\" y=\"240\" width=\"38\" height=\"38\" class=\"hl\"/><text x=\"279\" y=\"264\" text-anchor=\"middle\" class=\"th\">12</text><text x=\"184\" y=\"19\" text-anchor=\"middle\" class=\"el\">second die</text><text x=\"50\" y=\"303\" text-anchor=\"start\" class=\"el\">rows: first die</text><text x=\"315\" y=\"105\" text-anchor=\"start\" class=\"el\">sum 4: 3 ways</text><text x=\"315\" y=\"135\" text-anchor=\"start\" class=\"el\">sum 8: 5 ways</text><text x=\"315\" y=\"165\" text-anchor=\"start\" class=\"el\">sum 12: 1 way</text></svg>",
+   "caption": "All 36 results of two dice. The highlighted cells have a sum divisible by 4. The cells of one sum always lie on a slanting line."
+  },
+  {
+   "t": "example",
+   "title": "Two dice",
+   "problem": "Two fair dice are rolled. What is the probability that the sum is divisible by 4?",
+   "steps": [
+    "The possible sums are 4, 8 and 12.",
+    "Sum 4: 1+3, 2+2, 3+1: 3 ways. Sum 8: 5 ways. Sum 12: 1 way.",
+    "Favourable: 3 + 5 + 1 = 9 of 36."
+   ],
+   "answer": "9/36 = 1/4"
+  },
+  {
+   "t": "formula",
+   "text": "ways to get sum s = 6 − |s − 7|",
+   "where": "two dice, 2 ≤ s ≤ 12. The counts are 1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1, with the peak at 7."
+  },
+  {
+   "t": "p",
+   "text": "For other conditions, go through the first die from 1 to 6, count the good second dice each time, and add. This takes under a minute and is safe. If a question asks about primes, remember that 1 is **not** a prime."
+  },
+  {
+   "t": "example",
+   "title": "Second number larger",
+   "problem": "A die is rolled twice. What is the probability that the second number is larger than the first?",
+   "steps": [
+    "First 1: second can be 2 to 6, 5 ways. First 2: 4 ways. Then 3, 2, 1 and 0 ways.",
+    "5 + 4 + 3 + 2 + 1 + 0 = 15 of 36.",
+    "Faster: 6 of the 36 pairs are equal. The other 30 split evenly between “larger” and “smaller”, so 15."
+   ],
+   "answer": "15/36 = 5/12"
+  },
+  {
+   "t": "h",
+   "text": "OR, AND, NOT"
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox=\"0 0 400 215\" width=\"400\" height=\"215\" role=\"img\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"ah\"/></marker></defs><rect x=\"10\" y=\"10\" width=\"380\" height=\"195\" class=\"rg\"/><circle cx=\"155\" cy=\"110\" r=\"70\" class=\"nd\"/><circle cx=\"245\" cy=\"110\" r=\"70\" class=\"rg\"/><text x=\"125\" y=\"115\" text-anchor=\"middle\" class=\"\">25</text><text x=\"200\" y=\"115\" text-anchor=\"middle\" class=\"\">15</text><text x=\"275\" y=\"115\" text-anchor=\"middle\" class=\"\">15</text><text x=\"140\" y=\"31\" text-anchor=\"middle\" class=\"el\">Tea 40</text><text x=\"262\" y=\"31\" text-anchor=\"middle\" class=\"el\">Coffee 30</text><text x=\"350\" y=\"190\" text-anchor=\"middle\" class=\"el\">45 none</text></svg>",
+   "caption": "100 students: 40 like tea, 30 like coffee, 15 like both. The middle part belongs to both circles, so 40 + 30 counts it twice."
+  },
+  {
+   "t": "p",
+   "text": "To count tea **or** coffee, add the circles and subtract the middle part once: 40 + 30 − 15 = 55. So 45 of 100 like neither."
+  },
+  {
+   "t": "formula",
+   "text": "P(A or B) = P(A) + P(B) − P(A and B)",
+   "where": "always true. If A and B cannot happen together, the last term is 0."
+  },
+  {
+   "t": "formula",
+   "text": "P(A and B) = P(A) × P(B)",
+   "where": "only if A and B are independent: knowing one does not change the chance of the other"
+  },
+  {
+   "t": "formula",
+   "text": "P(not A) = 1 − P(A)        P(at least one) = 1 − P(none)",
+   "where": "always true"
+  },
+  {
+   "t": "p",
+   "text": "When you see “at least one”, use the last rule. Counting “none” is one case. Counting “one or two or three ...” is many cases."
+  },
+  {
+   "t": "p",
+   "text": "Do not mix up two words. **Mutually exclusive** events cannot happen together: P(A and B) = 0. **Independent** events do not influence each other: P(A and B) = P(A)·P(B). If both have a chance above 0, they cannot be exclusive and independent at the same time. If A happens, an exclusive B is impossible, and that is a very strong influence."
+  },
+  {
+   "t": "p",
+   "text": "Example: Asha solves a problem with probability 1/2, Ravi with probability 1/3, independently. The problem is solved if at least one of them solves it: 1 − (1/2)·(2/3) = 1 − 1/3 = 2/3. Adding 1/2 + 1/3 = 5/6 is wrong, because the case “both” is counted twice."
+  },
+  {
+   "t": "h",
+   "text": "Exactly k successes"
+  },
+  {
+   "t": "p",
+   "text": "You guess the answers of 4 questions. Each has 4 options, so the chance to be right is 1/4 and to be wrong 3/4. What is the chance of exactly 2 right?"
+  },
+  {
+   "t": "p",
+   "text": "One special order, right-right-wrong-wrong, has probability (1/4)²(3/4)² = 9/256. But the two right answers can be at any 2 of the 4 places. There are ⁴C₂ = 6 such orders, all with the same probability. So multiply by 6."
+  },
+  {
+   "t": "cells",
+   "rows": [
+    {
+     "cells": [
+      {
+       "v": "RRWW",
+       "top": "9/256"
+      },
+      {
+       "v": "RWRW",
+       "top": "9/256"
+      },
+      {
+       "v": "RWWR",
+       "top": "9/256"
+      },
+      {
+       "v": "WRRW",
+       "top": "9/256"
+      },
+      {
+       "v": "WRWR",
+       "top": "9/256"
+      },
+      {
+       "v": "WWRR",
+       "top": "9/256"
+      }
+     ]
+    }
+   ],
+   "caption": "The 6 orders with exactly two right answers (R) and two wrong answers (W). Total: 6 × 9/256 = 54/256 = 27/128."
+  },
+  {
+   "t": "formula",
+   "text": "P(exactly k) = C(n, k)·pᵏ·(1 − p)ⁿ⁻ᵏ",
+   "where": "n independent tries, each with the same success chance p"
+  },
+  {
+   "t": "p",
+   "text": "Forgetting the factor C(n, k) is the most common mistake here. Use it whenever the order is not fixed by the question. For “at least one right” in the same test: 1 − (3/4)⁴ = 175/256 ≈ 0.684."
+  },
+  {
+   "t": "h",
+   "text": "Two stages: draw a tree"
+  },
+  {
+   "t": "p",
+   "text": "If the first step changes the situation for the second step, split by the first result. Multiply **along** a branch and add **between** branches."
+  },
+  {
+   "t": "example",
+   "title": "The box changes",
+   "problem": "A box has 5 red and 3 blue balls. One ball is drawn. If it is red, a blue ball is put in its place. If it is blue, it is put back. Then a second ball is drawn. What is the probability that the second ball is blue?",
+   "steps": [
+    "First red: probability 5/8. The box is now 4 red and 4 blue. Second blue: 4/8. Branch: 20/64.",
+    "First blue: probability 3/8. The box is still 5 red and 3 blue. Second blue: 3/8. Branch: 9/64.",
+    "Add the branches: 20/64 + 9/64."
+   ],
+   "answer": "29/64"
+  },
+  {
+   "t": "tree",
+   "gap": 26,
+   "root": {
+    "label": "5R 3B",
+    "shape": "box",
+    "children": [
+     {
+      "label": "4R 4B",
+      "shape": "box",
+      "edge": "red 5/8",
+      "children": [
+       {
+        "label": "red: 20/64",
+        "shape": "box",
+        "edge": "4/8"
+       },
+       {
+        "label": "blue: 20/64",
+        "shape": "box",
+        "edge": "4/8",
+        "hl": true
+       }
+      ]
+     },
+     {
+      "label": "5R 3B",
+      "shape": "box",
+      "edge": "blue 3/8",
+      "children": [
+       {
+        "label": "red: 15/64",
+        "shape": "box",
+        "edge": "5/8"
+       },
+       {
+        "label": "blue: 9/64",
+        "shape": "box",
+        "edge": "3/8",
+        "hl": true
+       }
+      ]
+     }
+    ]
+   },
+   "caption": "The tree for the example. Boxes in the middle show the contents before the second draw. The four end values add to 64/64 = 1, which is a good check."
+  },
+  {
+   "t": "p",
+   "text": "The tree also answers the reversed question: **given** that the second ball is blue, what is the chance that the first was red? Look only at the two blue ends. They have 20 + 9 = 29 parts, and 20 of them came through red. So the answer is 20/29. This is conditional probability: the known fact becomes the new total."
+  },
+  {
+   "t": "formula",
+   "text": "P(A given B) = P(A and B) / P(B)",
+   "where": "P(B) > 0"
+  },
+  {
+   "t": "p",
+   "text": "Reversed questions become easy if you imagine a large round number of cases and count."
+  },
+  {
+   "t": "example",
+   "title": "Which machine made it?",
+   "problem": "Machine A makes 60% of all screws and 2% of its screws are bad. Machine B makes 40% and 5% of its screws are bad. A screw is bad. What is the probability that B made it?",
+   "steps": [
+    "Imagine 1000 screws: 600 from A and 400 from B.",
+    "Bad ones: 2% of 600 = 12 from A, 5% of 400 = 20 from B.",
+    "We know the screw is bad, so only these 32 count.",
+    "20 of them come from B: 20/32."
+   ],
+   "answer": "5/8"
+  },
+  {
+   "t": "note",
+   "title": "Bayes’ theorem",
+   "text": "This way of turning a condition around is called Bayes’ theorem. Written with letters: P(B | bad) = P(B)·P(bad | B) / P(bad). The sign | is read “given”. Note that P(B | bad) = 5/8 and P(bad | B) = 5% are very different numbers."
+  },
+  {
+   "t": "h",
+   "text": "Drawing without putting back"
+  },
+  {
+   "t": "p",
+   "text": "If a drawn ball is **not** put back, both the total and one colour count go down by one. So the draws are not independent. With 5 white and 4 black balls, P(both white) = 5/9 × 4/8 = 20/72 = 5/18. If the ball **is** put back, the draws are independent and the result is 5/9 × 5/9 = 25/81. Read the question for the words “replaced” or “without replacement”."
+  },
+  {
+   "t": "p",
+   "text": "For one ball of each colour, the order is open: white-black or black-white. So P = 5/9 × 4/8 + 4/9 × 5/8 = 40/72 = 5/9. Forgetting the second order gives half of the right answer."
+  },
+  {
+   "t": "h",
+   "text": "Expected value"
+  },
+  {
+   "t": "p",
+   "text": "The **expected value** is the average result if you repeat the experiment very many times. Multiply each value by its probability and add. For one fair die: (1 + 2 + 3 + 4 + 5 + 6)/6 = 3.5. It need not be a possible result. Expected values can always be added, so two dice give 7."
+  },
+  {
+   "t": "formula",
+   "text": "E = x₁p₁ + x₂p₂ + ...",
+   "where": "the probabilities p₁, p₂, ... of the values x₁, x₂, ... add to 1"
+  },
+  {
+   "t": "p",
+   "text": "Example: a game costs ₹10. You roll a die and get ₹40 for a 6 and nothing otherwise. The expected payment is 40 × 1/6 ≈ 6.67, so on average you lose about ₹3.33 per game."
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Question type",
+    "Shortest safe way",
+    "When it fails"
+   ],
+   "rows": [
+    [
+     "Two dice with a condition (sum is prime, multiple, larger ...)",
+     "go through the first die 1 to 6, count, add, divide by 36",
+     "the dice are not fair"
+    ],
+    [
+     "Exactly k out of n",
+     "C(n, k)·pᵏ(1 − p)ⁿ⁻ᵏ",
+     "draws without putting back: use ⁿCᵣ or a tree"
+    ],
+    [
+     "A box whose contents change",
+     "tree: multiply along, add between",
+     "never"
+    ],
+    [
+     "Average changed, joined or left",
+     "change every average to a total",
+     "the median: it needs the sorted list"
+    ],
+    [
+     "“Given that”",
+     "new total = the known fact",
+     "the fact gives no information: then the probability stays the same"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Check at the end: a probability must lie between 0 and 1, and the ends of a full tree add to 1. If your fraction is not in the options, reduce it: 14/36 = 7/18."
+  },
+  {
+   "t": "summary",
+   "items": [
+    "Mean = total/count, median = middle of the SORTED list (even count: mean of the two middle values), mode = most frequent, range = largest − smallest.",
+    "Change averages into totals: total = mean × count. Two groups: (n₁m₁ + n₂m₂)/(n₁ + n₂).",
+    "Variance = mean of squares − (mean)², SD = its square root. Adding a constant does not change the SD; multiplying by c makes it |c| times.",
+    "P = favourable/total, only if all results are equally likely.",
+    "Two dice: 36 ordered pairs; sum s appears 6 − |s − 7| times.",
+    "P(A or B) = P(A) + P(B) − P(A and B). P(A and B) = P(A)·P(B) only for independent events.",
+    "At least one = 1 − none.",
+    "Exactly k of n independent tries: C(n, k)pᵏ(1 − p)ⁿ⁻ᵏ. Do not forget C(n, k).",
+    "Changing contents: draw a tree, multiply along a branch, add between branches. Without replacement the total falls by one.",
+    "P(A | B) = P(A and B)/P(B): the known fact becomes the new total.",
+    "Expected value = sum of value × probability."
+   ]
+  },
+  {
+   "t": "check",
+   "q": "The mean age of 15 people is 40. One more person joins and the mean becomes 41. How old is the new person?",
+   "a": "New total 16 × 41 = 656, old total 15 × 40 = 600. The person is 56."
+  },
+  {
+   "t": "check",
+   "q": "Two dice are rolled. What is the probability that at least one shows a 6?",
+   "a": "None shows 6: 5/6 × 5/6 = 25/36. So 1 − 25/36 = 11/36. Note that it is not 12/36: the pair (6, 6) must not be counted twice."
+  },
+  {
+   "t": "check",
+   "q": "One card is drawn from 52. What is the probability of a heart or a king?",
+   "a": "13 hearts + 4 kings − 1 king of hearts = 16. 16/52 = 4/13."
+  },
+  {
+   "t": "check",
+   "q": "A fair coin is tossed 5 times. Find the probability of exactly 3 heads.",
+   "a": "⁵C₃/2⁵ = 10/32 = 5/16."
+  },
+  {
+   "t": "check",
+   "q": "A bag has 5 white and 4 black balls. Two are drawn together. What is the probability that both are black?",
+   "a": "⁴C₂/⁹C₂ = 6/36 = 1/6. Drawing one after the other without putting back gives the same: 4/9 × 3/8 = 1/6."
+  },
+  {
+   "t": "check",
+   "q": "A fair die is rolled three times. What is the probability of at least one 6?",
+   "a": "None: (5/6)³ = 125/216. So 1 − 125/216 = 91/216. It is not 3 × 1/6 = 1/2."
+  }
+ ]
+}

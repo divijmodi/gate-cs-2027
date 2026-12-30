@@ -1,0 +1,734 @@
+{
+ "id": "pds-bst",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "The problem: fast search and fast change"
+  },
+  {
+   "t": "p",
+   "text": "A sorted array gives fast search (binary search, O(log n)), but an insert must shift items, O(n). A linked list is easy to change, but search takes O(n). A **binary search tree** (BST) tries to give both. It is a binary tree with an order rule:"
+  },
+  {
+   "t": "note",
+   "title": "BST rule",
+   "text": "For every node x: **all** keys in the left subtree are smaller than x, and **all** keys in the right subtree are larger than x."
+  },
+  {
+   "t": "tree",
+   "root": {
+    "label": "50",
+    "hl": true,
+    "children": [
+     {
+      "label": "30",
+      "hl": true,
+      "children": [
+       {
+        "label": "20"
+       },
+       {
+        "label": "40",
+        "hl": true,
+        "children": [
+         {
+          "label": "35"
+         },
+         {
+          "label": "45",
+          "hl": true
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "70",
+      "children": [
+       {
+        "label": "60",
+        "children": [
+         null,
+         {
+          "label": "65"
+         }
+        ]
+       },
+       {
+        "label": "80"
+       }
+      ]
+     }
+    ]
+   },
+   "caption": "A BST with 10 keys. The highlighted path is the search for 45."
+  },
+  {
+   "t": "p",
+   "text": "The rule is about whole subtrees, not only about children. Look at the next tree. Every child is on the correct side of its parent. But 60 is in the left subtree of 50, and 60 > 50. So it is not a BST."
+  },
+  {
+   "t": "tree",
+   "root": {
+    "label": "50",
+    "children": [
+     {
+      "label": "30",
+      "children": [
+       {
+        "label": "20"
+       },
+       {
+        "label": "60",
+        "hl": true
+       }
+      ]
+     },
+     {
+      "label": "70"
+     }
+    ]
+   },
+   "caption": "Not a BST: 60 is right of 30, but it is also in the left part of 50."
+  },
+  {
+   "t": "h",
+   "text": "Search"
+  },
+  {
+   "t": "p",
+   "text": "Compare x with the root. If x is smaller, everything on the right is too large, so go left. If x is larger, go right. Each step goes one level down. To find 45: 50 → 30 → 40 → 45."
+  },
+  {
+   "t": "code",
+   "code": "struct node { int key; struct node *left, *right; };\n\nstruct node *search(struct node *t, int x) {\n    while (t != NULL && t->key != x)\n        t = (x < t->key) ? t->left : t->right;\n    return t;                        /* NULL means not found */\n}"
+  },
+  {
+   "t": "p",
+   "text": "The cost is O(h), where h is the height. **Smallest key**: go left until there is no left child (20 here). **Largest key**: go right until there is no right child (80)."
+  },
+  {
+   "t": "p",
+   "text": "**Counting comparisons.** A key at depth d is found after d + 1 comparisons with nodes. In the first tree one key needs 1 comparison, two keys need 2, four need 3 and three need 4. If every key is searched equally often, the average is (1 + 4 + 12 + 12)/10 = 2.9 comparisons."
+  },
+  {
+   "t": "h",
+   "text": "Insert"
+  },
+  {
+   "t": "p",
+   "text": "Search for the new key. The search ends at an empty place, and the new key goes there. So a new key **always becomes a leaf**, and no other node moves."
+  },
+  {
+   "t": "code",
+   "code": "struct node *insert(struct node *t, int x) {\n    if (t == NULL) {                 /* the empty place: put it here */\n        t = malloc(sizeof *t);\n        t->key = x;\n        t->left = t->right = NULL;\n    }\n    else if (x < t->key) t->left  = insert(t->left,  x);\n    else if (x > t->key) t->right = insert(t->right, x);\n    return t;                        /* an equal key is ignored */\n}"
+  },
+  {
+   "t": "p",
+   "text": "The shape depends on the insertion order. If the keys come in sorted order, each new key goes to the far right and the tree becomes a chain. Key number i is compared with all i - 1 keys before it. The total is 0 + 1 + ... + (n - 1) = n(n - 1)/2 comparisons, which is O(n²)."
+  },
+  {
+   "t": "formula",
+   "text": "floor(log₂ n) ≤ h ≤ n - 1",
+   "where": "n keys, height in edges. So search, insert and delete are O(h): O(log n) only if the tree is balanced, O(n) in the worst case."
+  },
+  {
+   "t": "p",
+   "text": "If the keys arrive in random order, the expected height is O(log n). The typical bad case is sorted or almost sorted input. Other orders can be bad too: 1, 5, 2, 4, 3 also gives a chain."
+  },
+  {
+   "t": "p",
+   "text": "**A balanced BST from sorted keys** can be built in O(n) without comparisons: take the middle key as the root, build the left half and the right half in the same way. To **join two BSTs** with m and n keys: write both inorder lists, merge them, and build a balanced tree from the result, O(m + n)."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Structure",
+    "Search",
+    "Insert",
+    "Sorted listing"
+   ],
+   "rows": [
+    [
+     "sorted array",
+     "O(log n)",
+     "O(n)",
+     "O(n)"
+    ],
+    [
+     "linked list (unsorted)",
+     "O(n)",
+     "O(1) at the head",
+     "sort first"
+    ],
+    [
+     "BST, worst case",
+     "O(n)",
+     "O(n)",
+     "O(n) by inorder"
+    ],
+    [
+     "AVL tree",
+     "O(log n)",
+     "O(log n)",
+     "O(n) by inorder"
+    ],
+    [
+     "binary heap",
+     "O(n)",
+     "O(log n)",
+     "O(n log n)"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Inorder is sorted order"
+  },
+  {
+   "t": "p",
+   "text": "Inorder visits left, root, right. In a BST the left part is smaller and the right part is larger, at every node. So **inorder prints the keys in increasing order**. This has two results:"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "Inorder alone cannot give you the tree: every BST on the same keys has the same inorder.",
+    "Preorder alone **can**. You get the inorder free by sorting, and preorder + inorder fixes a tree. The same is true for postorder alone."
+   ]
+  },
+  {
+   "t": "example",
+   "title": "postorder from preorder",
+   "problem": "The preorder of a BST is 40, 20, 10, 30, 25, 35, 60, 50, 55, 70. Find the postorder.",
+   "steps": [
+    "The root is 40. Keys smaller than 40: 20, 10, 30, 25, 35. Larger: 60, 50, 55, 70.",
+    "Left part: root 20, left 10, right part 30, 25, 35 with root 30. Postorder: 10, 25, 35, 30, 20.",
+    "Right part: root 60, left part 50, 55 (55 is the right child of 50), right 70. Postorder: 55, 50, 70, 60.",
+    "Write left, right, root."
+   ],
+   "answer": "10, 25, 35, 30, 20, 55, 50, 70, 60, 40"
+  },
+  {
+   "t": "h",
+   "text": "Successor and predecessor"
+  },
+  {
+   "t": "p",
+   "text": "The **inorder successor** of a node is the next larger key. There are two cases:"
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "**The node has a right subtree.** The successor is the smallest key there: go right once, then left to the end. In the first tree the successor of 50 is 60.",
+    "**No right subtree.** Go up. The successor is the lowest ancestor whose **left** subtree contains the node. For 45: the ancestors are 40, 30, 50. 45 is on the right of 40 and 30, but on the left of 50. So the successor is 50."
+   ]
+  },
+  {
+   "t": "code",
+   "code": "struct node *successor(struct node *root, struct node *p) {\n    if (p->right != NULL) {                 /* case 1 */\n        p = p->right;\n        while (p->left != NULL) p = p->left;\n        return p;\n    }\n    struct node *s = NULL;                  /* case 2 */\n    while (root != p) {\n        if (p->key < root->key) { s = root; root = root->left; }\n        else                    root = root->right;\n    }\n    return s;            /* the last node where we turned left */\n}"
+  },
+  {
+   "t": "p",
+   "text": "If a node has two children, its successor is found in case 1. The walk to the left ends only at a node with no left child. So **that successor has no left child**. This fact makes deletion easy. The predecessor (next smaller key) is the mirror image."
+  },
+  {
+   "t": "h",
+   "text": "More tasks that use the order"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Is this tree a BST?** Do an inorder traversal and check that the keys increase. Or pass down a range (low, high) to every node, as in the code below. Both take O(n).",
+    "**k-th smallest key**: stop the inorder traversal at the k-th key, O(h + k).",
+    "**All keys between a and b**: skip a left subtree if the node is ≤ a, skip a right subtree if the node is ≥ b. O(h + number of keys found).",
+    "**Lowest common ancestor (LCA)** of a and b (the deepest node that has both in its subtree): start at the root; while both keys are smaller go left, while both are larger go right. The first node between them (or equal to one of them) is the answer, O(h)."
+   ]
+  },
+  {
+   "t": "code",
+   "code": "/* first call: isBST(root, LLONG_MIN, LLONG_MAX), from limits.h */\nint isBST(struct node *t, long long low, long long high) {\n    if (t == NULL) return 1;\n    if (t->key <= low || t->key >= high) return 0;\n    return isBST(t->left, low, t->key) && isBST(t->right, t->key, high);\n}"
+  },
+  {
+   "t": "h",
+   "text": "Delete"
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "**Leaf**: remove it.",
+    "**One child**: connect the child to the parent of the deleted node. The order stays correct, because the whole subtree was already on that side of the parent.",
+    "**Two children**: copy the inorder successor into the node, then delete the successor from the right subtree. The successor has no left child, so deleting it is one of the two easy cases above (leaf or one child). The predecessor also works."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Why the successor? The new key must be larger than the whole left part and smaller than the rest of the right part. Only the largest key on the left or the smallest key on the right can do this."
+  },
+  {
+   "t": "code",
+   "code": "struct node *removeKey(struct node *t, int x) {\n    if (t == NULL) return NULL;\n    if (x < t->key)      t->left  = removeKey(t->left,  x);\n    else if (x > t->key) t->right = removeKey(t->right, x);\n    else if (t->left != NULL && t->right != NULL) {\n        struct node *s = t->right;          /* inorder successor */\n        while (s->left != NULL) s = s->left;\n        t->key = s->key;\n        t->right = removeKey(t->right, s->key);\n    } else {                                /* 0 or 1 child */\n        struct node *c = (t->left != NULL) ? t->left : t->right;\n        free(t);\n        return c;\n    }\n    return t;\n}"
+  },
+  {
+   "t": "p",
+   "text": "In the first tree, delete 20 (a leaf), then 60 (one child, 65), and then 50 (two children). After the second step 65 stands in the place of 60. The successor of 50 is now 65. It moves to the root:"
+  },
+  {
+   "t": "tree",
+   "root": {
+    "label": "65",
+    "hl": true,
+    "children": [
+     {
+      "label": "30",
+      "children": [
+       null,
+       {
+        "label": "40",
+        "children": [
+         {
+          "label": "35"
+         },
+         {
+          "label": "45"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "70",
+      "children": [
+       null,
+       {
+        "label": "80"
+       }
+      ]
+     }
+    ]
+   },
+   "caption": "After deleting 20, 60 and 50 from the first tree, using the successor."
+  },
+  {
+   "t": "h",
+   "text": "Can this search path happen?"
+  },
+  {
+   "t": "p",
+   "text": "Each step of a search shrinks the range of possible keys. Start with (-∞, +∞). If you visit v and go right, the lower limit becomes v. If you go left, the upper limit becomes v. Every later key must be inside the range."
+  },
+  {
+   "t": "example",
+   "title": "find the impossible sequence",
+   "problem": "Searching for 45 in some BST. Which sequence is impossible?  P: 90, 20, 70, 30, 50, 45.  Q: 15, 80, 25, 60, 40, 45.  R: 60, 30, 50, 35, 55, 45.  S: 10, 75, 65, 20, 35, 45.",
+   "steps": [
+    "P: the range shrinks to (-∞,90), (20,90), (20,70), (30,70), (30,50). Each next key is inside.",
+    "Q: (15,∞), (15,80), (25,80), (25,60), (40,60). Fine.",
+    "R: (-∞,60), (30,60), (30,50), (35,50). The next key 55 is outside. Impossible.",
+    "S: (10,∞), (10,75), (10,65), (20,65), (35,65). Fine."
+   ],
+   "answer": "R"
+  },
+  {
+   "t": "h",
+   "text": "Counting BSTs and insertion orders"
+  },
+  {
+   "t": "p",
+   "text": "**How many BSTs have n given keys?** Once the shape is fixed, the keys have only one possible place each, because inorder must be sorted. So the count equals the number of binary tree shapes:"
+  },
+  {
+   "t": "formula",
+   "text": "C(2n, n)/(n + 1) = 1, 2, 5, 14, 42, 132 for n = 1 to 6",
+   "where": "n distinct keys."
+  },
+  {
+   "t": "p",
+   "text": "**How many insertion orders give one given BST?** The tree is formed exactly when, in every subtree, the root is inserted before the other keys of that subtree. In a random order, the root of a subtree with s keys comes first among them with probability 1/s. These events are independent, so the probabilities multiply:"
+  },
+  {
+   "t": "formula",
+   "text": "orders = n! / (product of the sizes of all subtrees)",
+   "where": "Distinct keys, plain insertion without rotations. A leaf is a subtree of size 1."
+  },
+  {
+   "t": "p",
+   "text": "**When can a key be inserted?** All its ancestors must come before it, and all its descendants after it. If it has a ancestors and its subtree has s keys, its position k in the order satisfies a + 1 ≤ k ≤ n - s + 1."
+  },
+  {
+   "t": "example",
+   "title": "orders and positions",
+   "problem": "A BST is built from the order 4, 2, 6, 1, 3, 5. How many insertion orders give the same tree? At which positions can key 2 be inserted?",
+   "steps": [
+    "The root is 4. Its left child 2 has children 1 and 3. Its right child 6 has the left child 5.",
+    "Subtree sizes: 4 → 6, 2 → 3, 6 → 2, and 1, 3, 5 → 1 each.",
+    "Orders = 6! / (6·3·2) = 720 / 36 = 20.",
+    "Key 2 has 1 ancestor and subtree size 3. So 2 ≤ k ≤ 6 - 3 + 1 = 4."
+   ],
+   "answer": "20 orders; key 2 can be 2nd, 3rd or 4th"
+  },
+  {
+   "t": "example",
+   "title": "A BST that is also complete (GATE level)",
+   "problem": "30 distinct keys are in a BST that is also a complete binary tree. It is stored like a heap in an array with indices from 0 (children of i at 2i + 1 and 2i + 2). At which indices are the largest and the second largest key? Which rank does the root have?",
+   "steps": [
+    "The largest key: go right as long as possible: 0 → 2 → 6 → 14. The right child of 14 would be 30, but the last index is 29. So the largest key is at 14.",
+    "The second largest is the predecessor of the largest. Index 14 has a left child 29 (2·14 + 1), so the second largest is there. (Without a left child it would be the parent, 6.)",
+    "Rank of the root = size of its left subtree + 1. The levels 0 to 3 hold 15 nodes, so 15 nodes are on level 4, which has room for 16.",
+    "The left half of level 4 is full (8 nodes), so the left subtree has 7 + 8 = 15 keys. The root is the 16th smallest."
+   ],
+   "answer": "Index 14, index 29; the root is the 16th smallest key"
+  },
+  {
+   "t": "h",
+   "text": "AVL trees: keep the height small"
+  },
+  {
+   "t": "p",
+   "text": "A plain BST can become a chain. An **AVL tree** is a BST that repairs itself. For every node, the heights of the left and right subtrees may differ by at most 1. (An empty subtree has height -1.) The **balance factor** is height(left) - height(right), so it must be -1, 0 or 1."
+  },
+  {
+   "t": "p",
+   "text": "**Why is the height O(log n)?** Let N(h) be the smallest number of nodes with height h. One subtree must have height h - 1. The other may be one lower, h - 2. Add the root:"
+  },
+  {
+   "t": "formula",
+   "text": "N(h) = N(h-1) + N(h-2) + 1,  N(0) = 1,  N(1) = 2",
+   "where": "Height in edges. Values for h = 0, 1, 2, ...: 1, 2, 4, 7, 12, 20, 33, 54, 88. They grow like the Fibonacci numbers, so exponentially. That makes h = O(log n)."
+  },
+  {
+   "t": "p",
+   "text": "**Repair by rotation.** After an insert, walk up from the new leaf to the first node z whose balance is broken. Name the case by the two steps from z towards the new key."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Case",
+    "New key is in",
+    "Repair"
+   ],
+   "rows": [
+    [
+     "LL",
+     "left subtree of the left child",
+     "one right rotation at z"
+    ],
+    [
+     "RR",
+     "right subtree of the right child",
+     "one left rotation at z"
+    ],
+    [
+     "LR",
+     "right subtree of the left child",
+     "left rotation at the child, then right at z"
+    ],
+    [
+     "RL",
+     "left subtree of the right child",
+     "right rotation at the child, then left at z"
+    ]
+   ]
+  },
+  {
+   "t": "tree",
+   "root": {
+    "label": "right rotation",
+    "shape": "box",
+    "children": [
+     {
+      "label": "before",
+      "shape": "box",
+      "children": [
+       {
+        "label": "z",
+        "children": [
+         {
+          "label": "y",
+          "hl": true,
+          "children": [
+           {
+            "label": "x",
+            "children": [
+             {
+              "label": "T0",
+              "shape": "box"
+             },
+             {
+              "label": "T1",
+              "shape": "box"
+             }
+            ]
+           },
+           {
+            "label": "T2",
+            "shape": "box"
+           }
+          ]
+         },
+         {
+          "label": "T3",
+          "shape": "box"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "after",
+      "shape": "box",
+      "children": [
+       {
+        "label": "y",
+        "hl": true,
+        "children": [
+         {
+          "label": "x",
+          "children": [
+           {
+            "label": "T0",
+            "shape": "box"
+           },
+           {
+            "label": "T1",
+            "shape": "box"
+           }
+          ]
+         },
+         {
+          "label": "z",
+          "children": [
+           {
+            "label": "T2",
+            "shape": "box"
+           },
+           {
+            "label": "T3",
+            "shape": "box"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "caption": "LL case: right rotation at z. The subtree T2 has keys between y and z, so it can move from y to z. The boxes before and after are only labels."
+  },
+  {
+   "t": "code",
+   "code": "struct node *rotateRight(struct node *z) {\n    struct node *y = z->left;\n    z->left  = y->right;      /* the middle subtree changes parent */\n    y->right = z;\n    return y;                 /* new root of this part */\n}"
+  },
+  {
+   "t": "p",
+   "text": "The inorder is x, y, z before and after (with the T parts between them). So the BST rule still holds, and only a few pointers change: O(1)."
+  },
+  {
+   "t": "tree",
+   "root": {
+    "label": "LR: 30, 10, 20",
+    "shape": "box",
+    "children": [
+     {
+      "label": "step 1",
+      "shape": "box",
+      "children": [
+       {
+        "label": "30",
+        "children": [
+         {
+          "label": "10",
+          "children": [
+           null,
+           {
+            "label": "20",
+            "hl": true
+           }
+          ]
+         },
+         null
+        ]
+       }
+      ]
+     },
+     {
+      "label": "step 2",
+      "shape": "box",
+      "children": [
+       {
+        "label": "30",
+        "children": [
+         {
+          "label": "20",
+          "hl": true,
+          "children": [
+           {
+            "label": "10"
+           },
+           null
+          ]
+         },
+         null
+        ]
+       }
+      ]
+     },
+     {
+      "label": "step 3",
+      "shape": "box",
+      "children": [
+       {
+        "label": "20",
+        "hl": true,
+        "children": [
+         {
+          "label": "10"
+         },
+         {
+          "label": "30"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "caption": "LR case. Step 1: 30, 10, 20 are inserted. Step 2: left rotation at 10. Step 3: right rotation at 30. The middle key 20 becomes the root of this part."
+  },
+  {
+   "t": "p",
+   "text": "After an insert, one single or one double rotation is enough, because it gives this part its old height back. After a delete the part can become shorter, and the problem can move up. So a delete may need rotations on O(log n) levels."
+  },
+  {
+   "t": "example",
+   "title": "AVL insertion",
+   "problem": "Insert 10, 20, 30, 5, 7, 25 into an empty AVL tree. Give the final tree and the rotations.",
+   "steps": [
+    "10, 20, 30: the chain breaks the balance at 10. Case RR, left rotation. Root 20 with children 10 and 30.",
+    "5 goes to the left of 10. All balances are fine.",
+    "7: 7 < 20, 7 < 10, 7 > 5. It becomes the right child of 5. Node 10 has left height 1 and right height -1, a difference of 2.",
+    "From 10 the path is left, then right: case LR. Rotate left at 5, then right at 10. Now 7 has the children 5 and 10.",
+    "25 goes to the left of 30. The balance is fine."
+   ],
+   "answer": "Preorder 20, 7, 5, 10, 30, 25; one RR and one LR repair"
+  },
+  {
+   "t": "tree",
+   "root": {
+    "label": "20",
+    "children": [
+     {
+      "label": "7",
+      "children": [
+       {
+        "label": "5"
+       },
+       {
+        "label": "10"
+       }
+      ]
+     },
+     {
+      "label": "30",
+      "children": [
+       {
+        "label": "25"
+       },
+       null
+      ]
+     }
+    ]
+   },
+   "caption": "The final AVL tree of the insertion example. Both subtrees of the root have height 1."
+  },
+  {
+   "t": "example",
+   "title": "AVL deletion (GATE level)",
+   "problem": "The AVL tree with preorder 40, 20, 10, 30, 25, 60, 50 is given. Delete 50 and repair it.",
+   "steps": [
+    "The tree: 40 has the children 20 and 60. 20 has 10 and 30, and 30 has the left child 25. 60 has the left child 50.",
+    "50 is a leaf, so remove it. Go up and check the balances. 60 is now a leaf, fine.",
+    "40: left height 2 (20, 30, 25), right height 0. The difference is 2, so repair here.",
+    "The taller side is left. In 20, the right subtree (30) is taller than the left one (10). This is case LR.",
+    "Rotate left at 20: 30 comes up, 25 becomes the right child of 20. Then rotate right at 40: 30 becomes the root and 40 its right child."
+   ],
+   "answer": "Preorder 30, 20, 10, 25, 40, 60"
+  },
+  {
+   "t": "p",
+   "text": "After a **deletion** you do not have a new key to follow. So use the taller child of z, and then its taller child, to name the case. If both grandchildren are equally tall, choose the single rotation (LL or RR). The case RL is the mirror image of LR: inserting 10, 30, 20 gives root 20 with the children 10 and 30."
+  },
+  {
+   "t": "note",
+   "title": "Common mistakes",
+   "text": "Checking only parent and child instead of the whole subtree. Saying that BST search is always O(log n): it is O(n) in the worst case. Using the insertion-order formula for an AVL tree, where rotations change the shape."
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Preorder or postorder given**: split into smaller and larger keys around the root and repeat. For a position in the postorder, you need only the sizes of the parts before it.",
+    "**A list of inserts**: draw the tree key by key. For the depth of one key, follow only its own path; ignore keys that go elsewhere.",
+    "**\"Possible search sequence?\"**: keep the range (low, high) and stop at the first key outside it.",
+    "**\"Which key can be inserted k-th?\"**: ancestors + 1 ≤ k ≤ n - descendants. Not valid if rotations happen.",
+    "**Largest, second largest, ...**: go right to the end, then use the predecessor rule: maximum of the left subtree if there is one, else the parent.",
+    "**\"Find some element that is not the maximum\"**: do not search. With at least 2 distinct keys, compare any two of them; the smaller one is not the maximum. That is Θ(1), in any structure where two elements can be read directly.",
+    "**Time in a BST**: write O(h) first. Change it to O(log n) only if the question says balanced, AVL or complete."
+   ]
+  },
+  {
+   "t": "summary",
+   "items": [
+    "In a BST all keys in the left subtree of a node are smaller and all keys in the right subtree are larger, for the whole subtrees.",
+    "Inorder gives the keys in sorted order, so preorder alone or postorder alone fixes a BST, but inorder alone does not.",
+    "Search, insert and delete cost O(h), with floor(log₂ n) ≤ h ≤ n - 1; the worst case is O(n).",
+    "A new key always becomes a leaf; sorted input gives a chain and O(n²) total time.",
+    "Delete: a leaf is removed, one child moves up, and with two children the inorder successor (or predecessor) replaces the key.",
+    "The successor is the leftmost node of the right subtree, or else the lowest ancestor whose left subtree contains the node.",
+    "A search sequence is possible exactly when every key lies in the range left by the keys before it.",
+    "There are C(2n, n)/(n + 1) BSTs with n keys, and one BST comes from n!/(product of all subtree sizes) insertion orders.",
+    "In an insertion order all ancestors of a key come before it (plain insertion, no rotations).",
+    "In an AVL tree the two subtree heights differ by at most 1 at every node, so h = O(log n).",
+    "AVL repair: LL one right rotation, RR one left, LR left then right, RL right then left.",
+    "Fewest nodes of an AVL tree: N(h) = N(h-1) + N(h-2) + 1 = 1, 2, 4, 7, 12, 20, 33 for h = 0 to 6."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Check yourself"
+  },
+  {
+   "t": "check",
+   "q": "In the first tree, what is the successor of 65, and which case is it?",
+   "a": "65 has no right subtree, so go up. 65 is on the right of 60, but in the left subtree of 70. The successor is 70 (case 2)."
+  },
+  {
+   "t": "check",
+   "q": "Can 50, 30, 60, 40, 70 be the preorder of a BST?",
+   "a": "No. After the root 50, the smaller keys must come first, all together. 40 comes after 60, which is in the right part."
+  },
+  {
+   "t": "check",
+   "q": "How many of the 14 BSTs with 4 keys have height 3?",
+   "a": "They are chains. Each of the 3 lower nodes goes left or right, so 2³ = 8."
+  },
+  {
+   "t": "check",
+   "q": "What is the largest possible height of an AVL tree with 50 nodes?",
+   "a": "N(6) = 33 and N(7) = 54. 50 nodes are enough for height 6 but not for 7. The answer is 6 edges."
+  },
+  {
+   "t": "check",
+   "q": "Why is the inorder successor of a node with two children easy to delete?",
+   "a": "It is the leftmost node of the right subtree, so it has no left child. Deleting it is the simple case with 0 or 1 child."
+  }
+ ]
+}

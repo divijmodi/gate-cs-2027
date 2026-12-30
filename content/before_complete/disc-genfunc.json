@@ -1,0 +1,476 @@
+{
+ "id": "disc-genfunc",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "The idea: store a sequence inside a polynomial"
+  },
+  {
+   "t": "p",
+   "text": "You have 2 red sweets and 3 green sweets. Sweets of the same colour are identical. In how many ways can you take exactly 4 sweets? Write \"take 0, 1 or 2 red\" as 1 + x + x², and \"take 0 to 3 green\" as 1 + x + x² + x³. The **power** of x says how many you take. Now multiply. Multiplying adds powers, so every way to take 4 sweets gives one x⁴:"
+  },
+  {
+   "t": "formula",
+   "text": "(1 + x + x²)(1 + x + x² + x³) = 1 + 2x + 3x² + 3x³ + 2x⁴ + x⁵",
+   "where": "the coefficient of x⁴ is 2: (1 red, 3 green) and (2 red, 2 green)"
+  },
+  {
+   "t": "p",
+   "text": "That is the whole idea. The counting is done by ordinary algebra."
+  },
+  {
+   "t": "p",
+   "text": "For a sequence a₀, a₁, a₂, ... the **generating function** is A(x) = a₀ + a₁x + a₂x² + ... = Σ aₙxⁿ. You do not put numbers in for x. The powers are only labels for positions. This is called a formal series."
+  },
+  {
+   "t": "h",
+   "text": "The basic series"
+  },
+  {
+   "t": "p",
+   "text": "Start with S = 1 + x + x² + x³ + ... Then xS = x + x² + x³ + ... Subtract: S − xS = 1, so S = 1/(1−x). Replace x by ax and you get the powers of a:"
+  },
+  {
+   "t": "formula",
+   "text": "1/(1−x) = Σ xⁿ        1/(1−ax) = Σ aⁿxⁿ",
+   "where": "sequences 1, 1, 1, ... and 1, a, a², ..."
+  },
+  {
+   "t": "p",
+   "text": "If the sum stops at xᵐ, the same subtraction leaves one extra term:"
+  },
+  {
+   "t": "formula",
+   "text": "1 + x + ... + xᵐ = (1 − x^(m+1)) / (1 − x)",
+   "where": "a finite list of m + 1 ones"
+  },
+  {
+   "t": "p",
+   "text": "Now square 1/(1−x). The coefficient of xⁿ in a product is a₀bₙ + a₁bₙ₋₁ + ... + aₙb₀. If all are 1, this adds n + 1 ones:"
+  },
+  {
+   "t": "cells",
+   "rows": [
+    {
+     "label": "first series",
+     "cells": [
+      {
+       "v": "1",
+       "hl": false
+      },
+      {
+       "v": "x",
+       "hl": false
+      },
+      {
+       "v": "x²",
+       "hl": false
+      },
+      {
+       "v": "x³",
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "second series",
+     "cells": [
+      {
+       "v": "x³",
+       "hl": false
+      },
+      {
+       "v": "x²",
+       "hl": false
+      },
+      {
+       "v": "x",
+       "hl": false
+      },
+      {
+       "v": "1",
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "product",
+     "cells": [
+      {
+       "v": "x³",
+       "hl": true
+      },
+      {
+       "v": "x³",
+       "hl": true
+      },
+      {
+       "v": "x³",
+       "hl": true
+      },
+      {
+       "v": "x³",
+       "hl": true
+      }
+     ]
+    }
+   ],
+   "caption": "Coefficient of x³ in 1/(1−x)²: pair the powers that add to 3. Four pairs, so the coefficient is 4 = n + 1."
+  },
+  {
+   "t": "p",
+   "text": "In general, 1/(1−x)ᵏ is a product of k such series. Its xⁿ coefficient counts the solutions of x₁ + ... + xₖ = n with xᵢ ≥ 0. That is stars and bars:"
+  },
+  {
+   "t": "formula",
+   "text": "1/(1−x)ᵏ = Σ C(n+k−1, k−1) xⁿ",
+   "where": "k ≥ 1. For k = 2: Σ (n+1)xⁿ. For k = 3: 1, 3, 6, 10, 15, ..."
+  },
+  {
+   "t": "h",
+   "text": "What each operation does"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Operation on A(x)",
+    "Effect on the sequence"
+   ],
+   "rows": [
+    [
+     "A(x) + B(x)",
+     "add term by term"
+    ],
+    [
+     "x·A(x)",
+     "shift right one place, a 0 comes in front"
+    ],
+    [
+     "A(x)·B(x)",
+     "choose i from the first and n − i from the second, add over i"
+    ],
+    [
+     "x·A′(x)",
+     "multiply aₙ by n"
+    ],
+    [
+     "A(x)/(1−x)",
+     "partial sums a₀ + a₁ + ... + aₙ"
+    ],
+    [
+     "A(x²)",
+     "spread out: a₀, 0, a₁, 0, a₂, ..."
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The fourth line: the derivative of aₙxⁿ is n·aₙxⁿ⁻¹, and multiplying by x puts the power back. The fifth line: 1/(1−x) is all ones, so the product adds a₀ up to aₙ."
+  },
+  {
+   "t": "p",
+   "text": "**Shift left**: (A(x) − a₀)/x gives a₁, a₂, a₃, ... You must subtract a₀ first, because a₀/x is not allowed in the series."
+  },
+  {
+   "t": "cells",
+   "rows": [
+    {
+     "label": "1/(1−x)",
+     "cells": [
+      {
+       "v": "1",
+       "top": "x⁰"
+      },
+      {
+       "v": "1",
+       "top": "x¹"
+      },
+      {
+       "v": "1",
+       "top": "x²"
+      },
+      {
+       "v": "1",
+       "top": "x³"
+      },
+      {
+       "v": "1",
+       "top": "x⁴"
+      }
+     ]
+    },
+    {
+     "label": "shift: x/(1−x)",
+     "cells": [
+      {
+       "v": "0",
+       "hl": true
+      },
+      {
+       "v": "1",
+       "hl": false
+      },
+      {
+       "v": "1",
+       "hl": false
+      },
+      {
+       "v": "1",
+       "hl": false
+      },
+      {
+       "v": "1",
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "partial sums: 1/(1−x)²",
+     "cells": [
+      {
+       "v": "1",
+       "hl": false
+      },
+      {
+       "v": "2",
+       "hl": false
+      },
+      {
+       "v": "3",
+       "hl": false
+      },
+      {
+       "v": "4",
+       "hl": false
+      },
+      {
+       "v": "5",
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "spread: 1/(1−x²)",
+     "cells": [
+      {
+       "v": "1",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "hl": true
+      },
+      {
+       "v": "1",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "hl": true
+      },
+      {
+       "v": "1",
+       "hl": false
+      }
+     ]
+    }
+   ],
+   "caption": "Three operations applied to the sequence 1, 1, 1, 1, 1, ..."
+  },
+  {
+   "t": "p",
+   "text": "Use the table to build the others. Apply x·(derivative) to 1/(1−x): this gives n. Apply it once more: this gives n²."
+  },
+  {
+   "t": "formula",
+   "text": "x/(1−x)² = Σ n·xⁿ        x(1+x)/(1−x)³ = Σ n²·xⁿ",
+   "where": "first values 0, 1, 2, 3, ... and 0, 1, 4, 9, ..."
+  },
+  {
+   "t": "p",
+   "text": "**Only odd positions.** We want 0, 1, 0, 3, 0, 5, ... Write odd n as 2j + 1. The sum Σ(2j+1)x²ʲ⁺¹ = x·[2Σ j(x²)ʲ + Σ(x²)ʲ] = x·[2x²/(1−x²)² + 1/(1−x²)] = x(1+x²)/(1−x²)²."
+  },
+  {
+   "t": "p",
+   "text": "Two more to recognise: (1+x)ⁿ = Σ C(n,k)xᵏ is a finite series (each of n items is taken or not). And eˣ = Σ xⁿ/n!, the sequence 1, 1, 1/2, 1/6, ..."
+  },
+  {
+   "t": "p",
+   "text": "**Exponential generating function.** When **order matters**, use Σ aₙxⁿ/n! instead of Σ aₙxⁿ. The ordinary one counts selections, the exponential one counts arrangements. Example: strings of length 4 over {a, b, c} that use every letter. Each letter appears at least once, which gives eˣ − 1. The product is (eˣ − 1)³ = e³ˣ − 3e²ˣ + 3eˣ − 1. The coefficient of x⁴/4! is 3⁴ − 3·2⁴ + 3 = 36."
+  },
+  {
+   "t": "h",
+   "text": "Reading a coefficient"
+  },
+  {
+   "t": "p",
+   "text": "A question usually gives a fraction and asks for one coefficient. Split the numerator. Each power of x on top is just a shift."
+  },
+  {
+   "t": "example",
+   "title": "One coefficient",
+   "problem": "Find the coefficient of x⁴ in (1 + x)/(1 − 2x)².",
+   "steps": [
+    "1/(1−y)² = Σ (n+1)yⁿ. With y = 2x: 1/(1−2x)² = Σ (n+1)2ⁿxⁿ.",
+    "From \"1 ×\": the x⁴ term, 5 × 16 = 80.",
+    "From \"x ×\": the x³ term, 4 × 8 = 32.",
+    "80 + 32 = 112."
+   ],
+   "answer": "112"
+  },
+  {
+   "t": "h",
+   "text": "Limits on the variables"
+  },
+  {
+   "t": "p",
+   "text": "Every variable gets its own bracket. No limit: 1/(1−x). At most m: (1 − x^(m+1))/(1−x). At least 2: x²/(1−x). Only even values, or a coin of value 2: 1/(1−x²). Multiply the brackets and read the coefficient."
+  },
+  {
+   "t": "example",
+   "title": "Upper limits",
+   "problem": "How many integer solutions has x₁ + x₂ + x₃ = 9 with 0 ≤ x₁ ≤ 3, 0 ≤ x₂ ≤ 4, 0 ≤ x₃ ≤ 5?",
+   "steps": [
+    "Generating function: (1−x⁴)(1−x⁵)(1−x⁶)/(1−x)³.",
+    "Numerator up to x⁹: 1 − x⁴ − x⁵ − x⁶ + x⁹. (The next one, x⁴·x⁶ = x¹⁰, is too high.)",
+    "1/(1−x)³ has coefficients C(n+2, 2). We need n = 9, 5, 4, 3, 0.",
+    "C(11,2) − C(7,2) − C(6,2) − C(5,2) + C(2,2) = 55 − 21 − 15 − 10 + 1 = 10.",
+    "Check: the limits add up to 12. So we leave out 3 in total, and C(5,2) = 10 ways."
+   ],
+   "answer": "10"
+  },
+  {
+   "t": "p",
+   "text": "The minus terms are exactly inclusion-exclusion: −x⁴ removes the solutions with x₁ ≥ 4, and +x⁹ puts back those with x₁ ≥ 4 and x₂ ≥ 5."
+  },
+  {
+   "t": "p",
+   "text": "**Variables with coefficients.** For x + 2y = n, use 1/((1−x)(1−x²)). Stars and bars does not work here. The coefficients are 1, 1, 2, 2, 3, 3, ..., that is ⌊n/2⌋ + 1: choose y from 0 to ⌊n/2⌋, then x is fixed."
+  },
+  {
+   "t": "h",
+   "text": "Solving a recurrence"
+  },
+  {
+   "t": "p",
+   "text": "Turn the recurrence into an equation for A(x), solve for A(x), then expand with partial fractions."
+  },
+  {
+   "t": "graph",
+   "nodes": [
+    {
+     "id": "a",
+     "label": "recurrence",
+     "x": 0,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "b",
+     "label": "equation\nfor A(x)",
+     "x": 1.3,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "c",
+     "label": "A(x) as\na fraction",
+     "x": 2.6,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "d",
+     "label": "partial\nfractions",
+     "x": 3.9,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "e",
+     "label": "formula\nfor aₙ",
+     "x": 5.2,
+     "y": 0,
+     "shape": "box",
+     "hl": true
+    }
+   ],
+   "edges": [
+    {
+     "from": "a",
+     "to": "b",
+     "dir": true
+    },
+    {
+     "from": "b",
+     "to": "c",
+     "dir": true
+    },
+    {
+     "from": "c",
+     "to": "d",
+     "dir": true
+    },
+    {
+     "from": "d",
+     "to": "e",
+     "dir": true
+    }
+   ],
+   "caption": "From recurrence to closed form using a generating function"
+  },
+  {
+   "t": "example",
+   "title": "Recurrence by generating function",
+   "problem": "aₙ = 2aₙ₋₁ + 1 for n ≥ 1, a₀ = 0. Find A(x) and aₙ.",
+   "steps": [
+    "Multiply by xⁿ and add over n ≥ 1: A(x) − a₀ = 2x·A(x) + (x + x² + ...) = 2x·A(x) + x/(1−x).",
+    "a₀ = 0, so A(x)(1 − 2x) = x/(1−x), and A(x) = x/((1−x)(1−2x)).",
+    "Partial fractions: x/((1−x)(1−2x)) = 1/(1−2x) − 1/(1−x). Check: the top is (1−x) − (1−2x) = x.",
+    "So aₙ = 2ⁿ − 1."
+   ],
+   "answer": "A(x) = x/((1−x)(1−2x)), aₙ = 2ⁿ − 1"
+  },
+  {
+   "t": "p",
+   "text": "In the same way Fibonacci (F₀ = 0, F₁ = 1) has F(x) = x/(1 − x − x²). The bottom shows the recurrence: 1 − x − x² means aₙ − aₙ₋₁ − aₙ₋₂ = 0."
+  },
+  {
+   "t": "h",
+   "text": "Fast way with options"
+  },
+  {
+   "t": "p",
+   "text": "If the question asks \"which is the generating function of ...\", do not derive it. Write down a₀, a₁, a₂, a₃. Expand each option up to x³ and compare. If two options still agree, go one term further. A quick first test is x = 0: it must give a₀."
+  },
+  {
+   "t": "note",
+   "title": "Common traps",
+   "text": "1/(1−x)² is Σ (n+1)xⁿ, not Σ n·xⁿ. Do not lose the constant term a₀ when you build an equation. A(2x) multiplies aₙ by 2ⁿ, while 2A(x) multiplies every term by 2."
+  },
+  {
+   "t": "h",
+   "text": "Check yourself"
+  },
+  {
+   "t": "check",
+   "q": "Which sequence has the generating function 1/(1−x) + 1/(1−3x)?",
+   "a": "aₙ = 1 + 3ⁿ: 2, 4, 10, 28, ..."
+  },
+  {
+   "t": "check",
+   "q": "Find the coefficient of x⁵ in x²/(1−x)³.",
+   "a": "x² shifts by 2, so take the x³ coefficient of 1/(1−x)³: C(5,2) = 10."
+  },
+  {
+   "t": "check",
+   "q": "What is the generating function of 0, 1, 5, 14, 30, ... (sums of squares)?",
+   "a": "Partial sums of n², so divide by 1−x: x(1+x)/(1−x)⁴."
+  },
+  {
+   "t": "check",
+   "q": "In how many ways can you pay 10 rupees with coins of 1, 2 and 5? (Order does not matter.)",
+   "a": "Coefficient of x¹⁰ in 1/((1−x)(1−x²)(1−x⁵)). Split by the number of 5s: the rest is 10, 5 or 0, with ⌊n/2⌋+1 ways each: 6 + 3 + 1 = 10."
+  }
+ ]
+}

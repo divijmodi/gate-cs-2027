@@ -1,0 +1,283 @@
+{
+ "id": "cn-nat",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "The problem: not enough public addresses"
+  },
+  {
+   "t": "p",
+   "text": "IPv4 has only about 4.29 billion addresses. Your home may have a phone, a laptop and a TV, but the Internet service provider gives you just one public address. How can all three devices use the Internet at the same time?"
+  },
+  {
+   "t": "p",
+   "text": "Think of an office with one public phone number and many inside extensions. Outside people see only the public number. The operator remembers which inside person each call belongs to. **Network Address Translation (NAT)** is that operator. It runs on the router at the edge of the private network."
+  },
+  {
+   "t": "p",
+   "text": "Inside, devices use **private addresses**: 10.0.0.0/8, 172.16.0.0/12 or 192.168.0.0/16. Every home may use the same ones, because routers on the public Internet do not carry packets for them. That is also why translation is needed. If a packet left with source 10.0.0.5, the server could not send a reply: millions of machines have that address."
+  },
+  {
+   "t": "h",
+   "text": "Two kinds of translation"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Basic NAT** changes only the IP address. Each inside host that is active needs its own public address. The pairing can be fixed by hand (static) or taken from a pool (dynamic).",
+    "**NAPT** (Network Address and Port Translation), also called PAT, changes the IP address **and** the port. A **port** is a 16 bit number that tells which program on a host the data is for. With ports, one public address can serve many hosts. This is what your home router does, and what most people mean by NAT."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Why is the port needed? Suppose 10.0.0.5 and 10.0.0.6 both open a connection to the same web server, and both happen to pick source port 4000. If the router changed only the address, both would look like 203.0.113.5 port 4000. Replies could not be told apart. So the router also gives each one a different public port."
+  },
+  {
+   "t": "h",
+   "text": "One connection, step by step"
+  },
+  {
+   "t": "seq",
+   "caption": "NAPT for one request and its reply. Only the changing address is shown on each arrow. The server is 198.51.100.80 port 80.",
+   "actors": [
+    "Host 10.0.0.5",
+    "NAT router",
+    "Server"
+   ],
+   "msgs": [
+    {
+     "from": "Host 10.0.0.5",
+     "to": "NAT router",
+     "label": "src 10.0.0.5:4000"
+    },
+    {
+     "from": "NAT router",
+     "to": "NAT router",
+     "label": "write table row"
+    },
+    {
+     "from": "NAT router",
+     "to": "Server",
+     "label": "src 203.0.113.5:20001",
+     "hl": true
+    },
+    {
+     "from": "Server",
+     "to": "NAT router",
+     "label": "dst 203.0.113.5:20001"
+    },
+    {
+     "from": "NAT router",
+     "to": "NAT router",
+     "label": "look up port 20001"
+    },
+    {
+     "from": "NAT router",
+     "to": "Host 10.0.0.5",
+     "label": "dst 10.0.0.5:4000",
+     "hl": true
+    }
+   ]
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "The host sends a packet with its private address and port as the source.",
+    "The router picks a free public port, here 20001, and writes a row in its **NAT table**: (10.0.0.5, 4000) ↔ (203.0.113.5, 20001).",
+    "It replaces the **source** address and port and sends the packet out. The destination is not touched.",
+    "The server replies to what it saw: 203.0.113.5 port 20001. It never learns the private address.",
+    "The router looks up port 20001, and replaces the **destination** address and port with the private pair."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Remember it like this: the inside end of the connection is always the one that is translated. Going out, the inside end is the source. Coming in, it is the destination."
+  },
+  {
+   "t": "example",
+   "title": "Use a NAT table",
+   "problem": "The table of a NAPT router with public address 203.0.113.5 has these rows: (10.0.0.5, 4000) ↔ port 20001, (10.0.0.6, 4000) ↔ port 20002, (10.0.0.5, 4001) ↔ port 20003. (a) A reply arrives with destination port 20002. Which host gets it, and on which port? (b) 10.0.0.5 sends a new packet of its connection with source port 4001. What source does the server see? (c) A packet arrives for port 25000. What happens?",
+   "steps": [
+    "(a) Port 20002 belongs to (10.0.0.6, 4000). The destination becomes 10.0.0.6, port 4000.",
+    "(b) The row for (10.0.0.5, 4001) exists already, so the router uses it again: source 203.0.113.5, port 20003.",
+    "(c) No row has port 25000. The router does not know any inside host for it, so the packet is not delivered inside."
+   ],
+   "answer": "(a) 10.0.0.6 port 4000, (b) 203.0.113.5 port 20003, (c) not delivered"
+  },
+  {
+   "t": "h",
+   "text": "Which header fields change?"
+  },
+  {
+   "t": "p",
+   "text": "This is the part that exams like. Go field by field and ask why."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Device",
+    "IPv4 fields that change",
+    "Why"
+   ],
+   "rows": [
+    [
+     "Any router",
+     "TTL, header checksum",
+     "TTL (time to live) drops by 1, and the checksum covers TTL"
+    ],
+    [
+     "Router that fragments",
+     "also Total Length, Flags, Fragment Offset",
+     "the packet is cut into pieces"
+    ],
+    [
+     "NAT, packet going out",
+     "also source IP (NAPT: source port too)",
+     "hide the private source"
+    ],
+    [
+     "NAT, packet coming in",
+     "also destination IP (NAPT: destination port too)",
+     "find the inside host"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "A normal router without NAT never changes the source or destination IP address. NAT does not change Total Length either: it replaces 32 bits with 32 other bits, so the size stays the same. (All this is for packets without special IP options.)"
+  },
+  {
+   "t": "p",
+   "text": "Two different checksums are involved. The **IP header checksum** covers the IP header, so a new address means a new checksum. The **TCP or UDP checksum** covers the segment and also a **pseudo header**. The pseudo header is not sent. It is put in front only for the calculation:"
+  },
+  {
+   "t": "cells",
+   "caption": "The pseudo header used in the TCP checksum. It contains both IP addresses, so changing an address makes the old TCP checksum wrong.",
+   "rows": [
+    {
+     "label": "4 bytes",
+     "cells": [
+      {
+       "v": "Source IP address",
+       "w": 32,
+       "hl": true
+      }
+     ]
+    },
+    {
+     "label": "4 bytes",
+     "cells": [
+      {
+       "v": "Destination IP address",
+       "w": 32,
+       "hl": true
+      }
+     ]
+    },
+    {
+     "label": "4 bytes",
+     "cells": [
+      {
+       "v": "Zero",
+       "w": 8
+      },
+      {
+       "v": "Protocol",
+       "w": 8
+      },
+      {
+       "v": "TCP length",
+       "w": 16
+      }
+     ]
+    }
+   ],
+   "tight": true
+  },
+  {
+   "t": "p",
+   "text": "So the NAT router must update the TCP or UDP checksum too, even though it is a network layer device. With NAPT there is a second reason: the port is inside the TCP or UDP header itself. One small exception: in IPv4 a UDP checksum of 0 means that no checksum is used, and then the router leaves it as 0 (RFC 3022)."
+  },
+  {
+   "t": "example",
+   "title": "See the header checksum change",
+   "problem": "A 40 byte packet leaves host 10.0.0.5 for 198.51.100.80 with TTL 64. In hexadecimal the header words are 4500 0028 1C46 4000 4006 (checksum) 0A00 0005 C633 6450. The NAT router lowers TTL to 63 and changes the source to 203.0.113.5. Find the checksum before and after.",
+   "steps": [
+    "Rule: add all 16 bit words with the checksum field as 0. Add any carry above 16 bits back in. Then flip all bits.",
+    "Before: the plain sum is 215FC. Fold the carry: 15FC + 2 = 15FE. Flip the bits: EA01.",
+    "After: TTL and protocol word 4006 becomes 3F06. The source words 0A00 0005 become CB00 7105, because 203 = CB, 0 = 00, 113 = 71 and 5 = 05 in hexadecimal.",
+    "The plain sum is 346FC. Fold: 46FC + 3 = 46FF. Flip: B900.",
+    "Total Length (0028 = 40 bytes) and the destination (C633 6450) are the same before and after."
+   ],
+   "answer": "before EA01, after B900"
+  },
+  {
+   "t": "h",
+   "text": "What about messages without ports?"
+  },
+  {
+   "t": "p",
+   "text": "`ping` uses ICMP (Internet Control Message Protocol), which has no ports. NAPT uses the **query ID** field in the ICMP echo message in place of a port. The reply carries the same ID, so the router can find the inside host."
+  },
+  {
+   "t": "h",
+   "text": "How many connections can one public address serve?"
+  },
+  {
+   "t": "formula",
+   "text": "Port values per public address = 2¹⁶ = 65536 for TCP, and another 65536 for UDP",
+   "where": "The port field has 16 bits. This is the upper limit if every connection gets its own public port, as exam questions assume. Port 0 is reserved, and real devices keep some ports free."
+  },
+  {
+   "t": "example",
+   "title": "Capacity",
+   "problem": "A NAPT router has 3 public addresses and uses ports 1024 to 65535. Every host may have up to 200 TCP connections at a time. Each connection gets its own (public address, port) pair. How many hosts can be fully served?",
+   "steps": [
+    "Ports per address = 65535 - 1024 + 1 = 64512.",
+    "Pairs in total = 3 × 64512 = 193536.",
+    "Hosts = 193536 / 200 = 967.68. Take the whole part."
+   ],
+   "answer": "967 hosts"
+  },
+  {
+   "t": "h",
+   "text": "What NAT breaks"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Connections that start outside.** A row is made when an inside host sends first. If you run a server at home, you must add a fixed row by hand. This is **port forwarding**, for example public port 8080 → 10.0.0.7 port 80.",
+    "**The end-to-end idea.** In the original design, the two ends talk directly and routers do not look into ports. With NAT, a router keeps state for each connection. If it loses its table, the connections break.",
+    "**Protocols that write an IP address inside the data.** NAT changes headers, not the data. FTP does this in its commands, so the NAT router needs special help for it."
+   ]
+  },
+  {
+   "t": "note",
+   "title": "Two traps",
+   "text": "NAT changes the **source** of outgoing packets, not the destination. And it updates **both** the IP header checksum and the TCP or UDP checksum, not only the first."
+  },
+  {
+   "t": "check",
+   "q": "A packet goes out through a basic NAT router, with no fragmentation. For each field say changed or not: source IP, destination IP, TTL, Total Length, Protocol, header checksum.",
+   "a": "Changed: source IP, TTL, header checksum. Not changed: destination IP, Total Length, Protocol."
+  },
+  {
+   "t": "check",
+   "q": "Two inside hosts use the same source port to the same server. Can one public address serve both?",
+   "a": "Yes, with NAPT. The router gives each a different public port, so the replies can be told apart. Basic NAT with a single public address could not do this."
+  },
+  {
+   "t": "check",
+   "q": "Why must a NAT router change the TCP checksum when only the IP address is different?",
+   "a": "The TCP checksum is computed over a pseudo header that contains the source and destination IP addresses. A new address makes the old checksum wrong, and the receiver would throw the segment away."
+  },
+  {
+   "t": "check",
+   "q": "A friend outside tries to open your web server at 10.0.0.7 behind NAT, and fails. Give two reasons.",
+   "a": "First, 10.0.0.7 is private, so the Internet does not route to it. Second, even with your public address, the NAT table has no row for a connection that starts outside. You need a port forwarding row."
+  }
+ ]
+}

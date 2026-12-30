@@ -1,0 +1,1016 @@
+{
+ "id": "algo-traversal",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "What a traversal is"
+  },
+  {
+   "t": "p",
+   "text": "A **graph** is a set of points called **vertices**, joined by **edges**. It can stand for cities and roads, or web pages and links. In a **directed** graph each edge has one direction. In an **undirected** graph you can use it both ways. V is the number of vertices and E is the number of edges."
+  },
+  {
+   "t": "p",
+   "text": "More words you need. Two vertices joined by an edge are **neighbours**. The **degree** of a vertex is its number of edges. A **path** goes from vertex to vertex along edges, and a **cycle** is a path that comes back to its start without using an edge twice. An undirected graph is **connected** if there is a path between every two vertices. Its separate connected pieces are its **components**. A **tree** is a connected undirected graph without a cycle; it has exactly V − 1 edges. A **spanning tree** of a graph is a tree that uses only edges of the graph and contains all its vertices."
+  },
+  {
+   "t": "p",
+   "text": "A **traversal** visits every vertex you can reach, exactly once, in an orderly way. You must mark visited vertices, or a cycle would send you around forever. The two methods differ in one thing: which vertex to handle next."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Breadth-first search (BFS)** handles the vertex that was found **earliest**. It spreads out in rings, like water. It uses a **queue** (first in, first out).",
+    "**Depth-first search (DFS)** goes on from the vertex found **latest**. It walks forward until it is stuck, then steps back. It uses recursion or a **stack** (last in, first out)."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Graphs are stored in two ways. An **adjacency list** keeps, for each vertex, a list of its neighbours. An **adjacency matrix** is a V × V table with 1 where an edge exists."
+  },
+  {
+   "t": "h",
+   "text": "BFS step by step"
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "Mark the start vertex s, set its distance to 0 and put it in the queue.",
+    "Take the front vertex u out of the queue.",
+    "For each neighbour v of u that is not marked: mark it, set dist[v] = dist[u] + 1, and put it in the queue.",
+    "Repeat steps 2 and 3 until the queue is empty."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Mark a vertex when it **enters** the queue, not when it leaves. Otherwise it could enter twice."
+  },
+  {
+   "t": "graph",
+   "caption": "An undirected graph. Highlighted edges form the BFS tree from A, with neighbours taken in alphabetical order.",
+   "nodes": [
+    {
+     "id": "A",
+     "label": "A",
+     "x": 0,
+     "y": 1
+    },
+    {
+     "id": "B",
+     "label": "B",
+     "x": 1,
+     "y": 0
+    },
+    {
+     "id": "C",
+     "label": "C",
+     "x": 1,
+     "y": 2
+    },
+    {
+     "id": "D",
+     "label": "D",
+     "x": 2,
+     "y": 0
+    },
+    {
+     "id": "E",
+     "label": "E",
+     "x": 2,
+     "y": 2
+    },
+    {
+     "id": "F",
+     "label": "F",
+     "x": 3,
+     "y": 1
+    },
+    {
+     "id": "G",
+     "label": "G",
+     "x": 4,
+     "y": 1
+    }
+   ],
+   "edges": [
+    {
+     "from": "A",
+     "to": "B",
+     "label": "",
+     "dir": false,
+     "hl": true
+    },
+    {
+     "from": "A",
+     "to": "C",
+     "label": "",
+     "dir": false,
+     "hl": true
+    },
+    {
+     "from": "B",
+     "to": "D",
+     "label": "",
+     "dir": false,
+     "hl": true
+    },
+    {
+     "from": "C",
+     "to": "D",
+     "label": "",
+     "dir": false,
+     "hl": false
+    },
+    {
+     "from": "C",
+     "to": "E",
+     "label": "",
+     "dir": false,
+     "hl": true
+    },
+    {
+     "from": "D",
+     "to": "F",
+     "label": "",
+     "dir": false,
+     "hl": true
+    },
+    {
+     "from": "E",
+     "to": "F",
+     "label": "",
+     "dir": false,
+     "hl": false
+    },
+    {
+     "from": "F",
+     "to": "G",
+     "label": "",
+     "dir": false,
+     "hl": true
+    }
+   ]
+  },
+  {
+   "t": "table",
+   "head": [
+    "Taken out",
+    "Newly marked",
+    "Queue after"
+   ],
+   "rows": [
+    [
+     "A",
+     "B, C",
+     "B, C"
+    ],
+    [
+     "B",
+     "D",
+     "C, D"
+    ],
+    [
+     "C",
+     "E",
+     "D, E"
+    ],
+    [
+     "D",
+     "F",
+     "E, F"
+    ],
+    [
+     "E",
+     "–",
+     "F"
+    ],
+    [
+     "F",
+     "G",
+     "G"
+    ],
+    [
+     "G",
+     "–",
+     "–"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The visiting order is A, B, C, D, E, F, G. The distances are A 0; B and C 1; D and E 2; F 3; G 4. D was found from B, so the edge C–D is not in the tree. In the same way E–F is not in the tree."
+  },
+  {
+   "t": "p",
+   "text": "**Why BFS gives shortest paths:** the queue always holds vertices of one level, perhaps followed by vertices of the next level. So all vertices at distance 1 are handled before any at distance 2, and so on. A vertex is therefore first found from the nearest possible level. This counts **edges**. With weights, BFS gives the shortest paths for sure only if all weights are **equal and positive**. With different weights it can give a wrong distance. With equal negative weights, fewest edges is not the smallest total."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "In an undirected graph, the levels of the two ends of any edge differ by **at most 1**. If u is at level 3, its neighbour is found at level 4 at the latest.",
+    "In a directed graph, an edge can go from a far level (say 5) back to a near one (say 1), but it can never go more than 1 level **farther** from the start. So BFS has no forward edges, which would skip levels."
+   ]
+  },
+  {
+   "t": "formula",
+   "text": "⌈D/2⌉ ≤ height of a BFS tree ≤ D",
+   "where": "Connected undirected graph. D is the diameter: the largest shortest-path distance between any two vertices."
+  },
+  {
+   "t": "p",
+   "text": "**Why:** the height h is the distance from the root to the farthest vertex, so h ≤ D. Also, any two vertices can meet through the root, so D ≤ 2h. In our graph D = 4 (A to G) and BFS from A has height 4. BFS from D has height 2."
+  },
+  {
+   "t": "p",
+   "text": "**How many BFS orders are there?** If neighbours may come in any order, count level by level. When a vertex is taken out, its **new** neighbours can be arranged in any order, so multiply the factorials. Take the tree with root A, children B, C, D; B has children E, F; and C has child G. The children of A give 3! = 6 orders, the children of B give 2! = 2, and G gives 1. Total 6 × 2 × 1 = 12. In a general graph this simple product can fail: a vertex may be a neighbour of two others, and then the number of new neighbours depends on who comes first. If the start vertex is joined to **all** other n − 1 vertices, there are (n − 1)! orders."
+  },
+  {
+   "t": "p",
+   "text": "In a **tree** you can find the diameter with two BFS runs. Go from any vertex to the farthest vertex u, then from u to the farthest vertex z. The diameter is dist(u, z). In a general graph this may give too small a value."
+  },
+  {
+   "t": "h",
+   "text": "DFS and its times"
+  },
+  {
+   "t": "p",
+   "text": "DFS visits u, then calls itself on the first unmarked neighbour. Only when that whole call ends does it try the next neighbour. Keep a clock that ticks at each event and write two times for each vertex: **d**, the discovery time (when you enter it), and **f**, the finish time (when you leave it)."
+  },
+  {
+   "t": "code",
+   "code": "DFS(u):\n  mark u;  d[u] = ++time\n  for each neighbour v of u:\n    if v is not marked: DFS(v)\n  f[u] = ++time\n\nfor each vertex u: if u is not marked: DFS(u)"
+  },
+  {
+   "t": "graph",
+   "caption": "A directed graph after DFS in alphabetical order. T tree, B back, F forward, C cross. Tree edges are highlighted.",
+   "nodes": [
+    {
+     "id": "A",
+     "label": "A",
+     "x": 2,
+     "y": 0
+    },
+    {
+     "id": "B",
+     "label": "B",
+     "x": 1,
+     "y": 1
+    },
+    {
+     "id": "C",
+     "label": "C",
+     "x": 3,
+     "y": 1
+    },
+    {
+     "id": "D",
+     "label": "D",
+     "x": 0,
+     "y": 1
+    },
+    {
+     "id": "E",
+     "label": "E",
+     "x": 2.4,
+     "y": 2.2
+    },
+    {
+     "id": "F",
+     "label": "F",
+     "x": 0.6,
+     "y": 3.1
+    },
+    {
+     "id": "G",
+     "label": "G",
+     "x": 4.1,
+     "y": 1
+    },
+    {
+     "id": "H",
+     "label": "H",
+     "x": 4.1,
+     "y": 3.1
+    }
+   ],
+   "edges": [
+    {
+     "from": "A",
+     "to": "B",
+     "label": "T",
+     "hl": true
+    },
+    {
+     "from": "B",
+     "to": "D",
+     "label": "T",
+     "hl": true
+    },
+    {
+     "from": "D",
+     "to": "A",
+     "label": "B",
+     "hl": false
+    },
+    {
+     "from": "B",
+     "to": "E",
+     "label": "T",
+     "hl": true
+    },
+    {
+     "from": "E",
+     "to": "F",
+     "label": "T",
+     "hl": true
+    },
+    {
+     "from": "A",
+     "to": "C",
+     "label": "T",
+     "hl": true
+    },
+    {
+     "from": "C",
+     "to": "E",
+     "label": "C",
+     "hl": false
+    },
+    {
+     "from": "A",
+     "to": "F",
+     "label": "F",
+     "hl": false
+    },
+    {
+     "from": "G",
+     "to": "C",
+     "label": "C",
+     "hl": false
+    },
+    {
+     "from": "G",
+     "to": "H",
+     "label": "T",
+     "hl": true
+    },
+    {
+     "from": "H",
+     "to": "F",
+     "label": "C",
+     "hl": false
+    }
+   ],
+   "gapX": 130
+  },
+  {
+   "t": "example",
+   "title": "Trace the DFS",
+   "problem": "Run DFS on the graph above, taking vertices and neighbours in alphabetical order. Give d and f for each vertex.",
+   "steps": [
+    "Enter A (1), then B (2), then D (3).",
+    "D has only the edge to A, which is marked. Leave D (4).",
+    "Back in B: enter E (5), then F (6). F has no outgoing edge. Leave F (7), E (8), B (9).",
+    "Back in A: enter C (10). E is marked. Leave C (11). The edge A → F leads to a marked vertex. Leave A (12).",
+    "G was never reached, so start again there: enter G (13). C is marked. Enter H (14). F is marked. Leave H (15) and G (16)."
+   ],
+   "answer": "A 1/12, B 2/9, D 3/4, E 5/8, F 6/7, C 10/11, G 13/16, H 14/15"
+  },
+  {
+   "t": "gantt",
+   "caption": "Each bar runs from d to f. A child bar always lies inside its parent bar.",
+   "unit": "DFS clock ticks",
+   "bars": [
+    {
+     "row": "depth 0",
+     "label": "A",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "row": "depth 0",
+     "label": "G",
+     "from": 13,
+     "to": 16
+    },
+    {
+     "row": "depth 1",
+     "label": "B",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "row": "depth 1",
+     "label": "C",
+     "from": 10,
+     "to": 11
+    },
+    {
+     "row": "depth 1",
+     "label": "H",
+     "from": 14,
+     "to": 15
+    },
+    {
+     "row": "depth 2",
+     "label": "D",
+     "from": 3,
+     "to": 4
+    },
+    {
+     "row": "depth 2",
+     "label": "E",
+     "from": 5,
+     "to": 8
+    },
+    {
+     "row": "depth 3",
+     "label": "F",
+     "from": 6,
+     "to": 7
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Two bars are either completely separate or one is inside the other. They **never partly overlap**, because a call that starts while another one is open must end before that one ends. This is like correctly matched brackets."
+  },
+  {
+   "t": "h",
+   "text": "Four kinds of edges"
+  },
+  {
+   "t": "p",
+   "text": "Every edge u → v of a directed graph falls into one class, decided by the state of v when DFS looks at the edge."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Edge u → v",
+    "Meaning",
+    "Times"
+   ],
+   "rows": [
+    [
+     "Tree",
+     "v is new; DFS enters it through this edge",
+     "d[u] < d[v] < f[v] < f[u]"
+    ],
+    [
+     "Forward",
+     "v is a deeper descendant, already finished",
+     "same as tree"
+    ],
+    [
+     "Back",
+     "v is an ancestor, still open (or u itself)",
+     "d[v] < d[u] < f[u] < f[v]"
+    ],
+    [
+     "Cross",
+     "v is finished and not a descendant",
+     "d[v] < f[v] < d[u] < f[u]"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "In the example D → A is back: 3/4 lies inside 1/12. A → F is forward: 6/7 lies inside 1/12, but A did not enter F directly. C → E is cross: 5/8 ended before 10/11 began. The order d[u] < f[u] < d[v] < f[v] never happens for an edge u → v, because DFS would enter v before leaving u."
+  },
+  {
+   "t": "p",
+   "text": "**A directed graph has a cycle if and only if DFS finds a back edge.** A back edge goes to an ancestor, and tree edges lead down again, which closes a cycle. In the other direction, take the first vertex v that DFS enters on a cycle. Everything on the cycle is reached before v finishes, so the last edge of the cycle returns to an open ancestor. Cross and forward edges alone do not prove a cycle."
+  },
+  {
+   "t": "p",
+   "text": "**In an undirected graph there are only tree and back edges.** Suppose u is entered first and u–v is an edge. DFS cannot leave u until v is visited, so v becomes a descendant of u. Two separate branches therefore have no edge between them. So an undirected graph has a cycle if and only if DFS meets a marked vertex that is not the parent of the current one (in a graph without parallel edges)."
+  },
+  {
+   "t": "p",
+   "text": "DFS depth is not distance. In our undirected graph, DFS from A in alphabetical order goes A, B, D, C, E, F, G, so C has depth 3 although it is next to A."
+  },
+  {
+   "t": "p",
+   "text": "**Can one tree be both a DFS tree and a BFS tree from the same root?** In a connected undirected graph this happens only if the graph has no other edges, so it is a tree itself. The reason: a non-tree edge of DFS joins a vertex to an ancestor at least 2 levels higher, but in a BFS tree the ends of an edge differ by at most 1 level. In a **directed** graph the condition is weaker. A forward edge is impossible, because it would jump down 2 or more levels and BFS would use it. Back edges are always fine, because they lead up. A cross edge is fine only if it goes at most 1 level down. Example: with A → B → C → D, A → E and E → D, a DFS that starts with B reaches D on level 3, but BFS reaches D on level 2 through E."
+  },
+  {
+   "t": "h",
+   "text": "Time and space"
+  },
+  {
+   "t": "p",
+   "text": "Take a search that covers the whole graph. Each vertex is handled once. With lists, you read each vertex’s list once. The lists hold 2E entries in total (E if directed), so the time is **Θ(V + E)**. With a matrix, you must scan a full row of V cells for each vertex, so the time is **Θ(V²)** however few edges there are. The marks and the queue or stack need Θ(V) extra space."
+  },
+  {
+   "t": "h",
+   "text": "Is this order possible?"
+  },
+  {
+   "t": "p",
+   "text": "Exams often give several orders and ask which can be a BFS or DFS. Neighbours may come in any order unless the question fixes it."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**BFS check:** the new neighbours of an earlier vertex must all come before the new neighbours of a later vertex.",
+    "**DFS check:** the next vertex must be an unvisited neighbour of the **most recent** vertex that still has one."
+   ]
+  },
+  {
+   "t": "example",
+   "title": "Check four orders",
+   "problem": "Use the undirected graph from the BFS section, starting at A. Which are possible? (i) BFS: A C B E D F G. (ii) BFS: A B C E D F G. (iii) DFS: A B D F E C G. (iv) DFS: A B D F C E G.",
+   "steps": [
+    "(i) A gives C, B. Then C gives E, D in either order. Then F, G. Possible.",
+    "(ii) B comes before C, so B’s new neighbour D must come before C’s new neighbour E. Not possible.",
+    "(iii) A, B, D, F, E, C. C has no new neighbour. Go back to F, which still has G. Possible.",
+    "(iv) After F, the next vertex must be E or G. C is not a neighbour of F. Not possible."
+   ],
+   "answer": "(i) and (iii)"
+  },
+  {
+   "t": "p",
+   "text": "One warning: some programs use a stack but mark vertices when they are **pushed**. This may not give a true DFS order. Take edges A–B, A–C, A–D and B–D. A pushes B, C, D. Then D is popped, but B is already marked. The order can be A, D, C, B. A true DFS must go from D to B at once."
+  },
+  {
+   "t": "h",
+   "text": "Topological order"
+  },
+  {
+   "t": "p",
+   "text": "Some tasks must be done before others. Draw u → v if u must come first. A **topological order** lists all vertices so that every edge goes from left to right. It exists only for a **DAG** (directed acyclic graph, one with no directed cycle), because on a cycle no vertex could be first."
+  },
+  {
+   "t": "graph",
+   "caption": "A DAG of tasks. An arrow means \"must be done before\".",
+   "nodes": [
+    {
+     "id": "P",
+     "label": "P",
+     "x": 0,
+     "y": 0.5
+    },
+    {
+     "id": "Q",
+     "label": "Q",
+     "x": 1,
+     "y": 0
+    },
+    {
+     "id": "R",
+     "label": "R",
+     "x": 1,
+     "y": 1
+    },
+    {
+     "id": "S",
+     "label": "S",
+     "x": 2,
+     "y": 0
+    },
+    {
+     "id": "T",
+     "label": "T",
+     "x": 2,
+     "y": 1
+    },
+    {
+     "id": "U",
+     "label": "U",
+     "x": 3,
+     "y": 0.5
+    }
+   ],
+   "edges": [
+    {
+     "from": "P",
+     "to": "Q",
+     "label": ""
+    },
+    {
+     "from": "P",
+     "to": "R",
+     "label": ""
+    },
+    {
+     "from": "Q",
+     "to": "S",
+     "label": ""
+    },
+    {
+     "from": "R",
+     "to": "S",
+     "label": ""
+    },
+    {
+     "from": "R",
+     "to": "T",
+     "label": ""
+    },
+    {
+     "from": "S",
+     "to": "U",
+     "label": ""
+    },
+    {
+     "from": "T",
+     "to": "U",
+     "label": ""
+    }
+   ]
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**By DFS:** list the vertices in **decreasing finish time**. In a DAG every edge u → v has f[u] > f[v]: v is either a descendant of u or was finished earlier.",
+    "**By in-degree (Kahn’s method):** the in-degree is the number of incoming edges. Remove a vertex with in-degree 0, reduce the in-degree of its neighbours, and repeat. If vertices remain but none has in-degree 0, there is a cycle."
+   ]
+  },
+  {
+   "t": "example",
+   "title": "Count the topological orders",
+   "problem": "How many topological orders does the DAG above have?",
+   "steps": [
+    "P must be first and U must be last. Arrange Q, R, S, T in the middle.",
+    "The rules left are: Q before S, R before S, R before T.",
+    "If Q is first, R must be next, then S and T in either order: 2 orders.",
+    "If R is first, then Q, S, T remain with Q before S: 3 orders (QST, QTS, TQS).",
+    "Total 2 + 3 = 5."
+   ],
+   "answer": "5"
+  },
+  {
+   "t": "p",
+   "text": "The in-degree method on the same DAG. When several vertices have in-degree 0, this table takes the first in the alphabet:"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Removed",
+    "In-degrees that change",
+    "Now ready"
+   ],
+   "rows": [
+    [
+     "P",
+     "Q 1 → 0, R 1 → 0",
+     "Q, R"
+    ],
+    [
+     "Q",
+     "S 2 → 1",
+     "R"
+    ],
+    [
+     "R",
+     "S 1 → 0, T 1 → 0",
+     "S, T"
+    ],
+    [
+     "S",
+     "U 2 → 1",
+     "T"
+    ],
+    [
+     "T",
+     "U 1 → 0",
+     "U"
+    ],
+    [
+     "U",
+     "–",
+     "–"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The order is P, Q, R, S, T, U. \"Ready\" vertices can be kept in a queue or in a stack; both give a correct topological order."
+  },
+  {
+   "t": "p",
+   "text": "Both methods take Θ(V + E). The order is unique only when some path visits all vertices, because then each next vertex is forced."
+  },
+  {
+   "t": "h",
+   "text": "Other jobs for BFS and DFS"
+  },
+  {
+   "t": "p",
+   "text": "**Connected components.** Start a new search from each unmarked vertex of an undirected graph. Each start finds one component. Each tree with k vertices has k - 1 edges, so:"
+  },
+  {
+   "t": "formula",
+   "text": "number of components = V - (number of tree edges)",
+   "where": "Undirected graph, BFS or DFS forest."
+  },
+  {
+   "t": "p",
+   "text": "**Bipartite test.** A graph is **bipartite** if you can give each vertex one of 2 colours so that every edge joins different colours. Colour BFS levels in turn. If an edge joins two vertices of the same level, there is an odd cycle and the graph is not bipartite. So bipartite means exactly \"no odd cycle\". DFS can do this test too."
+  },
+  {
+   "t": "p",
+   "text": "**Strongly connected components (SCCs).** In a directed graph, two vertices are in the same SCC if each can reach the other. **Kosaraju’s** method: run DFS and note finish times, reverse all edges, then run DFS again starting vertices in decreasing finish time. Each tree of the second run is one SCC. **Tarjan’s** method needs only one DFS. Both take Θ(V + E)."
+  },
+  {
+   "t": "graph",
+   "caption": "SCCs: {1, 2, 3}, {4, 5, 6} and {7}. The dashed edges join different SCCs.",
+   "nodes": [
+    {
+     "id": "1",
+     "label": "1",
+     "x": 0,
+     "y": 0
+    },
+    {
+     "id": "2",
+     "label": "2",
+     "x": 1,
+     "y": 0
+    },
+    {
+     "id": "3",
+     "label": "3",
+     "x": 0.5,
+     "y": 1
+    },
+    {
+     "id": "4",
+     "label": "4",
+     "x": 2.2,
+     "y": 1
+    },
+    {
+     "id": "5",
+     "label": "5",
+     "x": 3.2,
+     "y": 1
+    },
+    {
+     "id": "6",
+     "label": "6",
+     "x": 2.7,
+     "y": 0
+    },
+    {
+     "id": "7",
+     "label": "7",
+     "x": 4.2,
+     "y": 0
+    }
+   ],
+   "edges": [
+    {
+     "from": "1",
+     "to": "2",
+     "label": ""
+    },
+    {
+     "from": "2",
+     "to": "3",
+     "label": ""
+    },
+    {
+     "from": "3",
+     "to": "1",
+     "label": ""
+    },
+    {
+     "from": "4",
+     "to": "5",
+     "label": ""
+    },
+    {
+     "from": "5",
+     "to": "6",
+     "label": ""
+    },
+    {
+     "from": "6",
+     "to": "4",
+     "label": ""
+    },
+    {
+     "from": "3",
+     "to": "4",
+     "label": "",
+     "dash": true
+    },
+    {
+     "from": "7",
+     "to": "6",
+     "label": "",
+     "dash": true
+    }
+   ]
+  },
+  {
+   "t": "example",
+   "title": "Kosaraju on this graph",
+   "problem": "Edges: 1→2, 2→3, 3→1, 3→4, 4→5, 5→6, 6→4, 7→6. Find the SCCs. Take vertices in number order in the first run.",
+   "steps": [
+    "First DFS from 1: enter 1, 2, 3, 4, 5, 6. They finish in the order 6, 5, 4, 3, 2, 1. Then 7 starts and finishes last.",
+    "Decreasing finish time: 7, 1, 2, 3, 4, 5, 6.",
+    "Reverse all edges: 2→1, 3→2, 1→3, 4→3, 5→4, 6→5, 4→6, 6→7.",
+    "Second DFS from 7: no edge leaves 7 now. SCC {7}.",
+    "From 1: 1→3→2. SCC {1, 2, 3}.",
+    "From 4: 3 is already marked, then 4→6→5; 7 is marked. SCC {4, 5, 6}."
+   ],
+   "answer": "{7}, {1, 2, 3}, {4, 5, 6}"
+  },
+  {
+   "t": "p",
+   "text": "**Why it works:** reversing all edges does not change the SCCs. The vertex that finishes last lies in an SCC that no other SCC points to. In the reversed graph, nothing leaves this SCC, so the second search is trapped inside it and finds exactly one SCC. Then the same holds for the next one."
+  },
+  {
+   "t": "p",
+   "text": "If you shrink each SCC to one vertex, the result is always a DAG. A cycle between two SCCs would make them one. Here it has 3 vertices and 2 edges."
+  },
+  {
+   "t": "p",
+   "text": "**Bridges and cut vertices.** In a connected undirected graph, a **bridge** is an edge, and a **cut vertex** is a vertex, whose removal disconnects the graph. One DFS finds them all in Θ(V + E). This method is only for undirected graphs. Let low[v] be the smallest discovery time that can be reached from the subtree of v by using at most one back edge."
+  },
+  {
+   "t": "graph",
+   "caption": "Bridges are highlighted: C–D and F–G. Labels show vertex, then d / low for a DFS from A.",
+   "nodes": [
+    {
+     "id": "A",
+     "label": "A\n1/1",
+     "x": 0,
+     "y": 0
+    },
+    {
+     "id": "B",
+     "label": "B\n2/1",
+     "x": 0,
+     "y": 1.2
+    },
+    {
+     "id": "C",
+     "label": "C\n3/1",
+     "x": 1.1,
+     "y": 0.6
+    },
+    {
+     "id": "D",
+     "label": "D\n4/4",
+     "x": 2.3,
+     "y": 0.6
+    },
+    {
+     "id": "E",
+     "label": "E\n5/4",
+     "x": 3.3,
+     "y": 1.2
+    },
+    {
+     "id": "F",
+     "label": "F\n6/4",
+     "x": 3.3,
+     "y": 0
+    },
+    {
+     "id": "G",
+     "label": "G\n7/7",
+     "x": 4.5,
+     "y": 0
+    }
+   ],
+   "edges": [
+    {
+     "from": "A",
+     "to": "B",
+     "label": "",
+     "dir": false,
+     "hl": false
+    },
+    {
+     "from": "B",
+     "to": "C",
+     "label": "",
+     "dir": false,
+     "hl": false
+    },
+    {
+     "from": "A",
+     "to": "C",
+     "label": "",
+     "dir": false,
+     "hl": false
+    },
+    {
+     "from": "C",
+     "to": "D",
+     "label": "",
+     "dir": false,
+     "hl": true
+    },
+    {
+     "from": "D",
+     "to": "E",
+     "label": "",
+     "dir": false,
+     "hl": false
+    },
+    {
+     "from": "E",
+     "to": "F",
+     "label": "",
+     "dir": false,
+     "hl": false
+    },
+    {
+     "from": "D",
+     "to": "F",
+     "label": "",
+     "dir": false,
+     "hl": false
+    },
+    {
+     "from": "F",
+     "to": "G",
+     "label": "",
+     "dir": false,
+     "hl": true
+    }
+   ]
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "A tree edge u–v (v is the child) is a bridge if low[v] > d[u]: nothing below v can get back to u or above. For C–D, 4 > 3.",
+    "A vertex u that is not the root is a cut vertex if some child v has low[v] ≥ d[u]. Here C, D and F are cut vertices.",
+    "The root is a cut vertex if and only if it has 2 or more children in the DFS tree. A has one child, so it is not."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**\"Is this a possible BFS or DFS order?\"** For BFS write the queue. For DFS go back to the most recent vertex that still has an unvisited neighbour. Reject an option at its first wrong step.",
+    "**\"Which d and f orders are possible for an edge u → v?\"** Remove partial overlaps first. Then v inside u is tree or forward, u inside v is back, and v completely before u is cross. u completely before v is impossible for an edge u → v. In a DAG also remove back.",
+    "**\"Which statement about BFS and DFS trees is always true?\"** Undirected DFS: only tree and back edges. Undirected BFS: levels differ by at most 1. Directed BFS: no forward edges. Try to break each statement with a triangle.",
+    "**\"Height of a BFS tree?\"** Use ⌈D/2⌉ ≤ height ≤ D. A root at one end of a longest shortest path gives D; a middle vertex may give ⌈D/2⌉.",
+    "**\"How many orders?\"** BFS: multiply the factorials of the new neighbours, but only if no vertex can be found from two places on the same level. For a tree with a fixed root, the number of DFS orders is the same product. Topological: fix the forced vertices, then split into cases.",
+    "**\"What is the time?\"** Lists: Θ(V + E). Matrix: Θ(V²). If the graph is described in words (for example \"all subsets\"), count V and E first."
+   ]
+  },
+  {
+   "t": "summary",
+   "items": [
+    "BFS uses a queue and visits vertices level by level; DFS uses recursion or a stack and goes as deep as it can.",
+    "Both take Θ(V + E) with adjacency lists and Θ(V²) with a matrix, and Θ(V) extra space.",
+    "BFS gives shortest paths by number of edges; it is safe with weights only if they are all equal and positive.",
+    "In an undirected graph, the two ends of any edge differ by at most 1 BFS level, and DFS gives only tree and back edges.",
+    "For a connected undirected graph with diameter D, the height of a BFS tree is between ⌈D/2⌉ and D.",
+    "DFS intervals [d, f] are nested or separate, never partly overlapping.",
+    "Edge u → v: v inside u is tree or forward, u inside v is back, v finished before u started is cross.",
+    "A directed graph has a cycle if and only if DFS finds a back edge; cross and forward edges prove nothing.",
+    "A topological order exists only for a DAG: use decreasing finish time, or remove vertices of in-degree 0 again and again.",
+    "Number of components = V − tree edges; a graph is bipartite if and only if it has no odd cycle.",
+    "SCCs are found by Kosaraju (two DFS runs, the second on the reversed graph) or Tarjan (one run) in Θ(V + E); the graph of SCCs is a DAG.",
+    "A tree edge u–v (v is the child) is a bridge if low[v] > d[u]. A vertex u that is not the root is a cut vertex if some child v has low[v] ≥ d[u]; the root is one if and only if it has 2 or more children."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Check yourself"
+  },
+  {
+   "t": "check",
+   "q": "An undirected graph has 20 vertices. Its DFS forest has 16 tree edges. How many components does it have?",
+   "a": "20 - 16 = 4."
+  },
+  {
+   "t": "check",
+   "q": "In a DFS of a directed graph, u has times 4/9 and v has times 6/7. What can the edge v → u be?",
+   "a": "The interval of v is inside the interval of u, so u is an ancestor of v. The edge v → u is a back edge, and the graph has a cycle."
+  },
+  {
+   "t": "check",
+   "q": "BFS on an undirected graph gives u level 2 and v level 5. Can u–v be an edge?",
+   "a": "No. The levels of neighbours differ by at most 1."
+  },
+  {
+   "t": "check",
+   "q": "A connected undirected graph has 1000 vertices and 3000 edges and is stored as a matrix. What does BFS cost?",
+   "a": "About V² = 1,000,000 steps, because every row must be scanned. With lists it would be about V + 2E = 7000 steps."
+  },
+  {
+   "t": "check",
+   "q": "DFS on a directed graph finds cross and forward edges but no back edge. Is there a cycle?",
+   "a": "No. A directed cycle always creates a back edge. The graph is a DAG."
+  }
+ ]
+}

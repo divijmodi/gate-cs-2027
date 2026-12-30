@@ -1,0 +1,691 @@
+{
+ "id": "prob-rv",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "From outcomes to numbers"
+  },
+  {
+   "t": "p",
+   "text": "The result of an experiment is often not a number: \"HTH\" for three coin tosses, or \"packet lost\". But we want to ask about numbers: how many heads, how long, how much. A **random variable** is a rule that gives a number to every outcome. We use capital letters like X for the variable and small letters like x for a value it takes."
+  },
+  {
+   "t": "p",
+   "text": "Toss a fair coin 3 times and let X = number of heads. The 8 outcomes are equally likely. Group them by the value of X:"
+  },
+  {
+   "t": "cells",
+   "rows": [
+    {
+     "label": "outcomes",
+     "cells": [
+      {
+       "v": "TTT",
+       "w": 1
+      },
+      {
+       "v": "HTT THT TTH",
+       "w": 3
+      },
+      {
+       "v": "HHT HTH THH",
+       "w": 3
+      },
+      {
+       "v": "HHH",
+       "w": 1
+      }
+     ]
+    },
+    {
+     "label": "X",
+     "cells": [
+      {
+       "v": "0",
+       "w": 1
+      },
+      {
+       "v": "1",
+       "w": 3
+      },
+      {
+       "v": "2",
+       "w": 3
+      },
+      {
+       "v": "3",
+       "w": 1
+      }
+     ]
+    },
+    {
+     "label": "P(X=x)",
+     "cells": [
+      {
+       "v": "1/8",
+       "w": 1
+      },
+      {
+       "v": "3/8",
+       "w": 3
+      },
+      {
+       "v": "3/8",
+       "w": 3
+      },
+      {
+       "v": "1/8",
+       "w": 1
+      }
+     ]
+    }
+   ],
+   "caption": "X turns 8 outcomes into 4 values. The probability of a value is the total of its outcomes."
+  },
+  {
+   "t": "p",
+   "text": "X is **discrete**: its values can be listed one by one. The list of values with their probabilities is the **probability mass function** (PMF). All its probabilities add to 1. Here 1/8 + 3/8 + 3/8 + 1/8 = 1."
+  },
+  {
+   "t": "p",
+   "text": "How to read the symbols: P(X = 2), also written Pr(X = 2), is the probability that X takes the value 2. Σ means \"add over all values\". ∫ means \"area under the curve\". X ~ Name means \"X has this distribution\", where a **distribution** is the full description of which values occur and how likely they are."
+  },
+  {
+   "t": "h",
+   "text": "The running total: CDF"
+  },
+  {
+   "t": "p",
+   "text": "The **cumulative distribution function** (CDF) is F(x) = P(X ≤ x). It adds up all the probability from the left end up to x. So it starts at 0, never goes down, and ends at 1. For a discrete variable it is a staircase. It jumps at each value, and the height of the jump is P(X = that value)."
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox='0 0 560 250' width='560' height='250'><path d='M50 205L530 205M50 205L50 20' class='ed'/><path d='M50 205L90 205' class='ed eh'/><path d='M90 205L90 183.75' class='ed da'/><text x='90' y='227' text-anchor='middle' class='el'>0</text><path d='M90 183.75L190 183.75' class='ed eh'/><path d='M190 183.75L190 120' class='ed da'/><text x='190' y='227' text-anchor='middle' class='el'>1</text><text x='140' y='174.8' text-anchor='middle' class='el'>1/8</text><path d='M190 120L290 120' class='ed eh'/><path d='M290 120L290 56.25' class='ed da'/><text x='290' y='227' text-anchor='middle' class='el'>2</text><text x='240' y='111' text-anchor='middle' class='el'>4/8</text><path d='M290 56.25L390 56.25' class='ed eh'/><path d='M390 56.25L390 35' class='ed da'/><text x='390' y='227' text-anchor='middle' class='el'>3</text><text x='340' y='47.3' text-anchor='middle' class='el'>7/8</text><path d='M390 35L530 35' class='ed eh'/><text x='460' y='26' text-anchor='middle' class='el'>1</text><text x='512' y='227' text-anchor='middle' class='el'>x</text><text x='28' y='24' text-anchor='middle' class='el'>F(x)</text></svg>",
+   "caption": "CDF of the number of heads in 3 tosses. The jumps are 1/8, 3/8, 3/8, 1/8."
+  },
+  {
+   "t": "formula",
+   "text": "P(a < X ≤ b) = F(b) − F(a)",
+   "where": "True for every random variable, with a < b. For a discrete X watch the ends: a itself is not included, b is included."
+  },
+  {
+   "t": "p",
+   "text": "Example from the picture: P(1 < X ≤ 3) = F(3) − F(1) = 1 − 4/8 = 1/2. That is P(X = 2) + P(X = 3)."
+  },
+  {
+   "t": "p",
+   "text": "Two safe habits for whole-number variables. \"At least 2\" is the opposite of \"at most 1\", so P(X ≥ 2) = 1 − F(1), not 1 − F(2). One exact value is a jump: P(X = 2) = F(2) − F(1) = 7/8 − 4/8 = 3/8."
+  },
+  {
+   "t": "h",
+   "text": "Continuous variables: probability is an area"
+  },
+  {
+   "t": "p",
+   "text": "A waiting time can be 2.7 or 2.71 or 2.713…. There are too many values to list, and each exact value has probability 0. (This does not mean the value is impossible: some value will occur, but no single one gets a positive share.) We use a **probability density function** (PDF) f(x) instead. Density tells how thickly the probability is spread near x. A probability is the **area** under f."
+  },
+  {
+   "t": "formula",
+   "text": "P(a ≤ X ≤ b) = ∫ₐᵇ f(x) dx = F(b) − F(a)",
+   "where": "f(x) ≥ 0 and the total area is 1. Also f = F′ wherever the derivative exists. Since P(X = a) = 0, using < or ≤ makes no difference here."
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox='0 0 600 260' width='600' height='260'><path d='M264.8 127.8L266.7 127L268.7 126.3L270.7 125.5L272.6 124.8L274.6 124L276.5 123.3L278.5 122.5L280.4 121.8L282.4 121L284.3 120.2L286.3 119.5L288.3 118.7L290.2 118L292.2 117.2L294.1 116.5L296.1 115.7L298 115L300 114.2L302 113.5L303.9 112.7L305.9 112L307.8 111.2L309.8 110.5L311.7 109.7L313.7 109L315.7 108.2L317.6 107.5L319.6 106.7L321.5 106L323.5 105.2L325.4 104.5L327.4 103.7L329.3 103L331.3 102.2L333.3 101.4L335.2 100.7L337.2 99.9L339.1 99.2L341.1 98.4L343 97.7L345 96.9L347 96.2L348.9 95.4L350.9 94.7L352.8 93.9L354.8 93.2L356.7 92.4L358.7 91.7L360.7 90.9L362.6 90.2L364.6 89.4L366.5 88.7L368.5 87.9L370.4 87.2L372.4 86.4L374.3 85.7L376.3 84.9L378.3 84.2L380.2 83.4L382.2 82.7L384.1 81.9L386.1 81.1L388 80.4L390 79.6L392 78.9L393.9 78.1L395.9 77.4L397.8 76.6L399.8 75.9L401.7 75.1L403.7 74.4L405.7 73.6L407.6 72.9L409.6 72.1L411.5 71.4L413.5 70.6L415.4 69.9L417.4 69.1L419.3 68.4L421.3 67.6L423.3 66.9L425.2 66.1L427.2 65.4L429.1 64.6L431.1 63.9L433 63.1L435 62.3L437 61.6L438.9 60.8L440.9 60.1L442.8 59.3L444.8 58.6L446.7 57.8L448.7 57.1L450.7 56.3L452.6 55.6L454.6 54.8L456.5 54.1L458.5 53.3L460.4 52.6L462.4 51.8L464.3 51.1L466.3 50.3L468.3 49.6L470.2 48.8L472.2 48.1L474.1 47.3L476.1 46.6L478 45.8L480 45.1L482 44.3L483.9 43.6L485.9 42.8L487.8 42L489.8 41.3L491.7 40.5L493.7 39.8L495.7 39L497.6 38.3L499.6 37.5L499.6 218L264.8 218z' class='hl'/><path d='M30 218L33.9 216.5L37.8 215L41.7 213.5L45.7 212L49.6 210.5L53.5 209L57.4 207.5L61.3 206L65.2 204.5L69.1 203L73 201.5L77 200L80.9 198.4L84.8 196.9L88.7 195.4L92.6 193.9L96.5 192.4L100.4 190.9L104.3 189.4L108.3 187.9L112.2 186.4L116.1 184.9L120 183.4L123.9 181.9L127.8 180.4L131.7 178.9L135.7 177.4L139.6 175.9L143.5 174.4L147.4 172.9L151.3 171.4L155.2 169.9L159.1 168.4L163 166.9L167 165.4L170.9 163.9L174.8 162.4L178.7 160.9L182.6 159.3L186.5 157.8L190.4 156.3L194.3 154.8L198.3 153.3L202.2 151.8L206.1 150.3L210 148.8L213.9 147.3L217.8 145.8L221.7 144.3L225.7 142.8L229.6 141.3L233.5 139.8L237.4 138.3L241.3 136.8L245.2 135.3L249.1 133.8L253 132.3L257 130.8L260.9 129.3L264.8 127.8L268.7 126.3L272.6 124.8L276.5 123.3L280.4 121.8L284.3 120.2L288.3 118.7L292.2 117.2L296.1 115.7L300 114.2L303.9 112.7L307.8 111.2L311.7 109.7L315.7 108.2L319.6 106.7L323.5 105.2L327.4 103.7L331.3 102.2L335.2 100.7L339.1 99.2L343 97.7L347 96.2L350.9 94.7L354.8 93.2L358.7 91.7L362.6 90.2L366.5 88.7L370.4 87.2L374.3 85.7L378.3 84.2L382.2 82.7L386.1 81.1L390 79.6L393.9 78.1L397.8 76.6L401.7 75.1L405.7 73.6L409.6 72.1L413.5 70.6L417.4 69.1L421.3 67.6L425.2 66.1L429.1 64.6L433 63.1L437 61.6L440.9 60.1L444.8 58.6L448.7 57.1L452.6 55.6L456.5 54.1L460.4 52.6L464.3 51.1L468.3 49.6L472.2 48.1L476.1 46.6L480 45.1L483.9 43.6L487.8 42L491.7 40.5L495.7 39L499.6 37.5' class='ed '/><path d='M20 218L582 218' class='ed'/><path d='M30 218v6' class='ed'/><text x='30' y='240' text-anchor='middle' class='el'>0</text><path d='M264.8 218v6' class='ed'/><text x='264.8' y='240' text-anchor='middle' class='el'>0.5</text><path d='M499.6 218v6' class='ed'/><text x='499.6' y='240' text-anchor='middle' class='el'>1</text><text x='401' y='168.4' text-anchor='middle' class='th'>area 0.75</text><text x='199' y='114.2' text-anchor='middle' class='el'>f(x) = 2x</text><text x='513.7' y='42' text-anchor='start' class='el'>height 2</text></svg>",
+   "caption": "Density f(x) = 2x on (0,1). The whole triangle has area ½·1·2 = 1. The highlighted part is P(X > 0.5) = 0.75."
+  },
+  {
+   "t": "p",
+   "text": "Notice the height 2 at the right end. A density can be larger than 1. It is not a probability. Only areas are probabilities, and the total area here is exactly 1."
+  },
+  {
+   "t": "p",
+   "text": "**Missing constant.** Questions often give f(x) = C × (some shape). The total area must be 1, and this fixes C. If you only need a probability you can skip C, because it cancels:"
+  },
+  {
+   "t": "formula",
+   "text": "P(X in range) = ∫(asked range) shape / ∫(full range) shape",
+   "where": "Valid when the density is one constant times a known shape."
+  },
+  {
+   "t": "example",
+   "title": "Finding a probability without C",
+   "problem": "f(x) = C·x(2 − x) for 0 ≤ x ≤ 2, and 0 elsewhere. Find C and P(X ≤ 1/2).",
+   "steps": [
+    "Integrate the shape 2x − x². You get G(x) = x² − x³/3.",
+    "Full range: G(2) − G(0) = 4 − 8/3 = 4/3. So C = 3/4.",
+    "Asked range: G(1/2) = 1/4 − 1/24 = 5/24.",
+    "Ratio: (5/24)/(4/3) = 15/96 = 5/32."
+   ],
+   "answer": "C = 3/4 and P(X ≤ 1/2) = 5/32 ≈ 0.156"
+  },
+  {
+   "t": "example",
+   "title": "Starting from the CDF",
+   "problem": "F(x) = 0 for x < 0, x³/8 for 0 ≤ x ≤ 2, and 1 for x > 2. Find the density, P(X > 1), the median and the mean.",
+   "steps": [
+    "Density = derivative of F: f(x) = 3x²/8 on (0,2) and 0 elsewhere.",
+    "P(X > 1) = 1 − F(1) = 1 − 1/8 = 7/8.",
+    "The **median** m has half of the probability on each side: m³/8 = 1/2, so m³ = 4 and m ≈ 1.587.",
+    "The mean (explained in the next section) is ∫₀² x·3x²/8 dx = 3·2⁴/(4·8) = 1.5."
+   ],
+   "answer": "f(x) = 3x²/8, 7/8, about 1.587, and 1.5"
+  },
+  {
+   "t": "h",
+   "text": "Expectation: the long-run average"
+  },
+  {
+   "t": "p",
+   "text": "Repeat the 3-toss experiment 8000 times. You expect about 1000 zeros, 3000 ones, 3000 twos and 1000 threes. The average is (0·1000 + 1·3000 + 2·3000 + 3·1000)/8000 = 1.5. The 8000 cancels: each value is weighted by its probability. That is the **expected value** or mean."
+  },
+  {
+   "t": "formula",
+   "text": "E[X] = Σ x·P(X=x)   or   E[X] = ∫ x·f(x) dx",
+   "where": "Valid when the sum or integral converges. E[X] is the balance point of the picture. It need not be a possible value: nobody gets 1.5 heads."
+  },
+  {
+   "t": "p",
+   "text": "For f(x) = 2x on (0,1): E[X] = ∫₀¹ x·2x dx = 2/3. It is right of the middle because more probability sits on the right."
+  },
+  {
+   "t": "p",
+   "text": "To average a function of X, such as X², weight the function values with the same probabilities. You do not need the distribution of X² itself:"
+  },
+  {
+   "t": "formula",
+   "text": "E[g(X)] = Σ g(x)·P(X=x)   or   ∫ g(x)·f(x) dx",
+   "where": "For heads in 3 tosses: E[X²] = (0·1 + 1·3 + 4·3 + 9·1)/8 = 3."
+  },
+  {
+   "t": "p",
+   "text": "In general E[g(X)] is not g(E[X]). Here E[X²] = 3 but (E[X])² = 2.25. Another case: if X is 1 or 2 with equal chance, E[1/X] = (1 + 0.5)/2 = 0.75, but 1/E[X] = 1/1.5 ≈ 0.667."
+  },
+  {
+   "t": "p",
+   "text": "**When you do need the distribution of Y = g(X)**, go through the CDF. Turn \"Y ≤ y\" into a statement about X. Take a point U that is uniform on (0,1), which means P(U ≤ u) = u for 0 ≤ u ≤ 1. Let Y = U². Then P(Y ≤ y) = P(U ≤ √y) = √y for 0 ≤ y ≤ 1. For example P(Y ≤ 1/4) = 1/2. The derivative 1/(2√y) is the density of Y. Its mean is 1/3, the same as ∫₀¹ u² du."
+  },
+  {
+   "t": "p",
+   "text": "Cutting is also a function. If Y = max(X, 0), every negative X gives Y = 0. So the single value 0 gets the whole probability P(X ≤ 0), and above 0 nothing changes."
+  },
+  {
+   "t": "formula",
+   "text": "If X ≤ Y in every outcome, then E[X] ≤ E[Y]",
+   "where": "Averages keep the order. For example, if X always lies in [0,1] then X² ≤ X, so E[X²] ≤ E[X]."
+  },
+  {
+   "t": "h",
+   "text": "Variance: how spread out"
+  },
+  {
+   "t": "p",
+   "text": "Two variables can have the same mean but a very different spread. Let μ = E[X]. The average of X − μ is always 0, because the plus and minus parts cancel. So we square first. **Variance** is the average squared distance from the mean. **Standard deviation** σ is its square root, which has the same unit as X."
+  },
+  {
+   "t": "formula",
+   "text": "Var(X) = E[(X − μ)²] = E[X²] − (E[X])²",
+   "where": "Why: E[X² − 2μX + μ²] = E[X²] − 2μ·μ + μ² = E[X²] − μ². Read it as \"mean of the square minus square of the mean\". It is never negative."
+  },
+  {
+   "t": "p",
+   "text": "Three tosses: Var = 3 − 1.5² = 0.75, so σ ≈ 0.866. For f(x) = 2x: E[X²] = ∫₀¹ 2x³ dx = 1/2, so Var = 1/2 − 4/9 = 1/18."
+  },
+  {
+   "t": "formula",
+   "text": "E[aX + b] = aE[X] + b     Var(aX + b) = a²·Var(X)",
+   "where": "a, b constants. Adding b moves everything, so the spread does not change. Multiplying by a stretches every distance by a, and the square gives a²."
+  },
+  {
+   "t": "h",
+   "text": "Adding variables: linearity"
+  },
+  {
+   "t": "formula",
+   "text": "E[X + Y] = E[X] + E[Y]",
+   "where": "True even if X and Y depend on each other. (Both means must exist. In exam questions they normally do.)"
+  },
+  {
+   "t": "p",
+   "text": "Why is independence not needed? For every single outcome, the value of X + Y is the value of X plus the value of Y. Averaging over all outcomes keeps this sum. Independence was never used."
+  },
+  {
+   "t": "p",
+   "text": "Use both rules together for squares of a shifted variable: E[(X+1)²] = E[X²] + 2E[X] + 1. For three tosses this is 3 + 3 + 1 = 7. Quicker: for any Y, E[Y²] = Var(Y) + (E[Y])². With Y = X + 1 you get 0.75 + 2.5² = 7."
+  },
+  {
+   "t": "p",
+   "text": "This gives the most useful trick of the chapter. An **indicator** is a variable that is 1 if an event happens and 0 if not. Its mean is 1·p + 0·(1−p) = p, the probability of the event. A count is a sum of indicators. So:"
+  },
+  {
+   "t": "formula",
+   "text": "E[number of events that happen] = sum of their probabilities",
+   "where": "No independence needed. It works for the mean only, not for the variance."
+  },
+  {
+   "t": "example",
+   "title": "Indicators at work",
+   "problem": "(a) 4 letters are put at random into 4 addressed envelopes, one each. Expected number of letters in the correct envelope? (b) 10 keys are hashed uniformly and independently into 10 slots. Expected number of empty slots?",
+   "steps": [
+    "(a) Let Xᵢ = 1 if letter i is correct. Each letter is equally likely to be in any envelope, so P = 1/4.",
+    "E = 4 × 1/4 = 1. The letters are dependent (3 correct forces the 4th), but we did not need independence.",
+    "(b) Let Yⱼ = 1 if slot j is empty. Each key misses slot j with probability 9/10, so P = (9/10)¹⁰ ≈ 0.3487.",
+    "E = 10 × 0.3487."
+   ],
+   "answer": "(a) exactly 1; (b) about 3.487 empty slots"
+  },
+  {
+   "t": "p",
+   "text": "The same trick gives the expected number of inversions in a random permutation of n items. There are n(n−1)/2 pairs, and each is in the wrong order with probability 1/2. The answer is n(n−1)/4, which is 3 for n = 4."
+  },
+  {
+   "t": "p",
+   "text": "In hashing, the number of keys in one slot is also a count. If n keys go to m slots and each key lands in the slot with probability 1/m, the expected number is n × 1/m = n/m. It does not matter whether all keys use the same hash function, as long as each function is uniform. For 20 keys and 4 slots it is 5."
+  },
+  {
+   "t": "h",
+   "text": "Two variables together: joint distribution"
+  },
+  {
+   "t": "p",
+   "text": "If X and Y belong to the same experiment, one list for each is not enough. You need P(X = x and Y = y) for every pair. This table is the **joint distribution**. The sums of its rows and columns give X alone and Y alone. They are called **marginal** distributions."
+  },
+  {
+   "t": "cells",
+   "tight": true,
+   "unit": 76,
+   "rows": [
+    {
+     "label": "X = 0",
+     "cells": [
+      {
+       "v": "0.3",
+       "top": "Y = 0"
+      },
+      {
+       "v": "0.2",
+       "top": "Y = 1"
+      },
+      {
+       "v": "0.5",
+       "top": "row sum",
+       "hl": true
+      }
+     ]
+    },
+    {
+     "label": "X = 1",
+     "cells": [
+      {
+       "v": "0.1"
+      },
+      {
+       "v": "0.4"
+      },
+      {
+       "v": "0.5",
+       "hl": true
+      }
+     ]
+    },
+    {
+     "label": "column sum",
+     "cells": [
+      {
+       "v": "0.4",
+       "hl": true
+      },
+      {
+       "v": "0.6",
+       "hl": true
+      },
+      {
+       "v": "1",
+       "hl": true
+      }
+     ]
+    }
+   ],
+   "caption": "A joint distribution. The highlighted sums are the marginals: P(X = 0) = 0.5 and P(Y = 0) = 0.4."
+  },
+  {
+   "t": "formula",
+   "text": "X and Y are independent ⇔ P(X = x and Y = y) = P(X = x)·P(Y = y) for EVERY pair (x, y)",
+   "where": "Discrete case. For continuous variables the joint density is the product of the two densities. One failing pair is enough to show dependence."
+  },
+  {
+   "t": "p",
+   "text": "Here P(0,0) = 0.3, but 0.5 × 0.4 = 0.2. So X and Y are dependent. A joint table gives the marginals, but the marginals do not give the table, unless you know that the variables are independent."
+  },
+  {
+   "t": "h",
+   "text": "Products, covariance and variance of a sum"
+  },
+  {
+   "t": "p",
+   "text": "If X and Y are independent, E[XY] = E[X]·E[Y]. Reason: E[XY] adds x·y·P(X=x)·P(Y=y) over all pairs, and this sum splits into (Σ x·P(X=x))·(Σ y·P(Y=y)). If X and Y are not independent, the two sides can differ. The difference is the **covariance**. It is positive when X and Y tend to be large together, and negative when one is large while the other is small."
+  },
+  {
+   "t": "formula",
+   "text": "Cov(X,Y) = E[XY] − E[X]·E[Y]",
+   "where": "0 if X and Y are independent."
+  },
+  {
+   "t": "formula",
+   "text": "Var(X ± Y) = Var(X) + Var(Y) ± 2·Cov(X,Y)",
+   "where": "True whenever the variances are finite. Why: expand ((X−μ₁) ± (Y−μ₂))² and average. The two squares give the variances and the cross term gives ±2·Cov. For independent X, Y both Var(X+Y) and Var(X−Y) equal Var(X) + Var(Y)."
+  },
+  {
+   "t": "p",
+   "text": "It may surprise you that variances add even for X − Y. Subtracting an uncertain number adds uncertainty. In the formula, Var(−Y) = (−1)²Var(Y) = Var(Y)."
+  },
+  {
+   "t": "example",
+   "title": "From a joint table",
+   "problem": "X and Y take values 0 and 1. P(0,0) = 0.3, P(0,1) = 0.2, P(1,0) = 0.1, P(1,1) = 0.4, where the pair is (X,Y). Find Var(X+Y).",
+   "steps": [
+    "E[X] = P(X=1) = 0.1 + 0.4 = 0.5. E[Y] = 0.2 + 0.4 = 0.6.",
+    "X² = X for values 0 and 1. So Var(X) = 0.5 − 0.25 = 0.25 and Var(Y) = 0.6 − 0.36 = 0.24.",
+    "XY = 1 only at (1,1), so E[XY] = 0.4. Cov = 0.4 − 0.5·0.6 = 0.1. They are not independent.",
+    "Var(X+Y) = 0.25 + 0.24 + 2(0.1) = 0.69.",
+    "Check directly: X+Y is 0, 1, 2 with probabilities 0.3, 0.3, 0.4. Mean 1.1, mean square 1.9, and 1.9 − 1.21 = 0.69."
+   ],
+   "answer": "0.69"
+  },
+  {
+   "t": "note",
+   "title": "Covariance 0 does not prove independence",
+   "text": "Let X be −1, 0 or 1 with probability 1/3 each, and Y = X². Then E[X] = 0 and E[XY] = E[X³] = 0, so the covariance is 0. But Y is completely decided by X. Independence gives covariance 0, not the other way round."
+  },
+  {
+   "t": "formula",
+   "text": "X₁, …, Xₙ independent, each with mean μ and variance σ²:   Var(sum) = nσ²     Var(average) = σ²/n",
+   "where": "The mean of the sum is nμ and the mean of the average is μ. The average is the sum times 1/n, so its variance is nσ²/n². Such variables are often called i.i.d. (independent and identically distributed) when they also share one distribution."
+  },
+  {
+   "t": "p",
+   "text": "So X₁ + X₂ is not the same as 2X. The first has variance 2σ², because high and low values partly cancel. The second has variance 4σ²."
+  },
+  {
+   "t": "p",
+   "text": "**Which product statement is always true?** Let X and Y lie in [0,1], and nothing else is known. If X = Y is 0 or 1 with probability 1/2 each, E[XY] = 1/2, more than E[X]·E[Y] = 1/4. If Y = 1 − X instead, then XY = 0 always, and E[XY] = 0 is less than 1/4. So the product of the means tells you nothing certain. But Y ≤ 1 gives XY ≤ X in every outcome, so E[XY] ≤ E[X] always holds. In such questions test the extreme pairs Y = X and Y = 1 − X first."
+  },
+  {
+   "t": "h",
+   "text": "Expectation by cases"
+  },
+  {
+   "t": "p",
+   "text": "The mean of X inside the smaller world where H happened is written **E[X|H]**, the conditional expectation. If the cases H₁, H₂, … cover everything and do not overlap, weight each case mean by the probability of its case."
+  },
+  {
+   "t": "formula",
+   "text": "E[X] = Σ P(Hᵢ)·E[X|Hᵢ]",
+   "where": "The mean version of total probability (law of total expectation). H₁, H₂, … cover everything and do not overlap."
+  },
+  {
+   "t": "p",
+   "text": "You use this in computer organisation: a memory access takes 2 ns with probability 0.9 and 102 ns otherwise, so the mean is 0.9 × 2 + 0.1 × 102 = 12 ns. Another use: roll a die and then toss that many fair coins. Given the roll N, the mean number of heads is N/2. So the mean is E[N]/2 = 3.5/2 = 1.75."
+  },
+  {
+   "t": "p",
+   "text": "Do not average variances in the same way. The case means differ from each other, and that adds spread. Find E[X²] by cases and then subtract the square of the mean."
+  },
+  {
+   "t": "h",
+   "text": "Two ways to find a waiting time"
+  },
+  {
+   "t": "p",
+   "text": "**Tail sum.** If X takes only the values 0, 1, 2, …, you can add tail probabilities instead of value × probability."
+  },
+  {
+   "t": "formula",
+   "text": "E[X] = P(X≥1) + P(X≥2) + P(X≥3) + …",
+   "where": "X takes values 0, 1, 2, … only. Why: an outcome with X = 3 is counted in the first three terms, so it contributes 3."
+  },
+  {
+   "t": "p",
+   "text": "Three tosses again: 7/8 + 4/8 + 1/8 = 12/8 = 1.5. The same answer."
+  },
+  {
+   "t": "example",
+   "title": "Larger of two dice",
+   "problem": "Two fair dice are rolled and M is the larger number. Find E[M].",
+   "steps": [
+    "M ≥ k is the opposite of \"both dice are at most k−1\", so P(M ≥ k) = 1 − ((k−1)/6)².",
+    "Add for k = 1 to 6: 6 − (0 + 1 + 4 + 9 + 16 + 25)/36.",
+    "= 6 − 55/36 = 161/36."
+   ],
+   "answer": "161/36 ≈ 4.47. The tail sum saves you from finding P(M = k) for each k."
+  },
+  {
+   "t": "p",
+   "text": "**First success.** Repeat independent trials, each with success probability p, and stop at the first success. The number of trials N is called **geometric**: P(N = k) = (1−p)ᵏ⁻¹·p. To find E = E[N], look at the first trial. It always costs 1. With probability 1−p it fails, and you are back at the start. So E = 1 + (1−p)E, which gives:"
+  },
+  {
+   "t": "formula",
+   "text": "E[trials until first success] = 1/p     Var = (1−p)/p²",
+   "where": "Independent trials with the same p. The successful trial is counted. The variance comes from the same restart idea: E[N²] = 1 + (1−p)(2E + E[N²]) gives E[N²] = (2−p)/p², and then subtract 1/p². For p = 1/4: mean 4, variance 12."
+  },
+  {
+   "t": "p",
+   "text": "\"More than k trials needed\" means that the first k all failed, so P(N > k) = (1−p)ᵏ. For p = 1/4: P(N = 3) = (3/4)² × 1/4 = 9/64 and P(N > 3) = (3/4)³ = 27/64. Failures in the past do not help: given that s trials have failed, the number still needed has the same geometric distribution."
+  },
+  {
+   "t": "p",
+   "text": "This \"one step, then restart\" method is stronger than the formula. Draw the states, write one equation per state, and solve."
+  },
+  {
+   "t": "graph",
+   "gapX": 170,
+   "nodes": [
+    {
+     "id": "a",
+     "label": "no H yet",
+     "shape": "box",
+     "x": 0,
+     "y": 0,
+     "start": true
+    },
+    {
+     "id": "b",
+     "label": "last was H",
+     "shape": "box",
+     "x": 1,
+     "y": 0
+    },
+    {
+     "id": "c",
+     "label": "HH: stop",
+     "shape": "box",
+     "x": 2,
+     "y": 0,
+     "hl": true
+    }
+   ],
+   "edges": [
+    {
+     "from": "a",
+     "to": "a",
+     "label": "T ½"
+    },
+    {
+     "from": "a",
+     "to": "b",
+     "label": "H ½"
+    },
+    {
+     "from": "b",
+     "to": "c",
+     "label": "H ½"
+    },
+    {
+     "from": "b",
+     "to": "a",
+     "label": "T ½",
+     "curve": -0.6
+    }
+   ],
+   "caption": "Waiting for two heads in a row. A tail always sends you back to the start."
+  },
+  {
+   "t": "example",
+   "title": "Two heads in a row",
+   "problem": "A fair coin is tossed until two heads appear in a row. Find the expected number of tosses.",
+   "steps": [
+    "Let E₀ = expected tosses still needed from \"no H yet\" and E₁ = from \"last was H\".",
+    "From the start: E₀ = 1 + ½E₁ + ½E₀, so E₀ = 2 + E₁.",
+    "After one H: E₁ = 1 + ½·0 + ½E₀.",
+    "Substitute: E₀ = 2 + 1 + ½E₀, so ½E₀ = 3."
+   ],
+   "answer": "E₀ = 6 tosses (and E₁ = 4)"
+  },
+  {
+   "t": "p",
+   "text": "**Collecting all types.** To see all 6 faces of a die, add waiting times. When i faces are still missing, a new one comes with probability i/6 and takes 6/i rolls on average. Total: 6(1 + 1/2 + 1/3 + 1/4 + 1/5 + 1/6) = 14.7 rolls."
+  },
+  {
+   "t": "h",
+   "text": "A function of a uniform point"
+  },
+  {
+   "t": "p",
+   "text": "Cut (0,1) at a uniformly random point U. How long is the piece that contains a fixed point p? There are two cases."
+  },
+  {
+   "t": "cells",
+   "rows": [
+    {
+     "label": "U left of p",
+     "cells": [
+      {
+       "v": "0 … U",
+       "w": 2
+      },
+      {
+       "v": "U … p … 1",
+       "w": 5,
+       "hl": true
+      }
+     ]
+    },
+    {
+     "label": "U right of p",
+     "cells": [
+      {
+       "v": "0 … p … U",
+       "w": 5,
+       "hl": true
+      },
+      {
+       "v": "U … 1",
+       "w": 2
+      }
+     ]
+    }
+   ],
+   "caption": "The highlighted piece contains p. Its length is 1 − U in the first case and U in the second case."
+  },
+  {
+   "t": "p",
+   "text": "So the mean is ∫₀ᵖ (1−u) du + ∫ₚ¹ u du = (p − p²/2) + (1/2 − p²/2) = 1/2 + p(1−p). For p = 0.25 this is 0.6875. For every p strictly between 0 and 1 it is more than 1/2, because a longer piece has a better chance of containing p."
+  },
+  {
+   "t": "formula",
+   "text": "E[length of the piece containing p] = 1/2 + p(1−p)",
+   "where": "(0,1) cut at one uniform point, p fixed."
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Type",
+    "Safe steps",
+    "When it goes wrong"
+   ],
+   "rows": [
+    [
+     "Table of values and probabilities, find E[X]",
+     "check that the sum is 1; group equal probabilities; add value × probability",
+     "dividing by the number of values"
+    ],
+    [
+     "Density with a constant C",
+     "ratio of two areas; for the mean use ∫ x·shape / ∫ shape",
+     "C appears in two places: use total area = 1"
+    ],
+    [
+     "Length, cost or gain that depends on a random point",
+     "write it as a function g; split where g changes its form; integrate g × density",
+     "using g(mean) instead of the mean of g"
+    ],
+    [
+     "\"Which statement is always true?\"",
+     "compare the variables in every outcome; test Y = X and Y = 1 − X",
+     "assuming independence"
+    ],
+    [
+     "Expected number of …",
+     "one indicator per item; add the probabilities",
+     "using it for a variance"
+    ],
+    [
+     "E[(X+c)²], Var(aX+b)",
+     "E[Y²] = Var(Y) + (mean of Y)² with Y = X+c; Var(aX+b) = a²·Var(X)",
+     "squaring the mean only; letting b change the variance"
+    ],
+    [
+     "Repeat until something happens",
+     "one equation per state",
+     "forgetting the 1 for the step itself"
+    ]
+   ]
+  },
+  {
+   "t": "note",
+   "title": "Common mistakes",
+   "text": "E[X²] = (E[X])² holds only for a constant X. Var(X−Y) is not Var(X) − Var(Y). A density value is not a probability. Do not multiply means, E[X]E[Y], unless you know X and Y are independent (or have covariance 0)."
+  },
+  {
+   "t": "summary",
+   "items": [
+    "A random variable gives a number to every outcome. Discrete: a list of probabilities that add to 1. Continuous: a density f ≥ 0 with total area 1.",
+    "The CDF is F(x) = P(X ≤ x). P(a < X ≤ b) = F(b) − F(a), and f = F′ where the derivative exists.",
+    "For a continuous variable P(X = a) = 0. A density may be larger than 1, because only areas are probabilities.",
+    "E[X] = Σ x·P(X=x) or ∫ x·f(x) dx, and E[g(X)] = Σ g(x)·P(X=x) or ∫ g(x)·f(x) dx. In general E[g(X)] is not g(E[X]).",
+    "Var(X) = E[X²] − (E[X])². E[aX+b] = aE[X] + b and Var(aX+b) = a²·Var(X).",
+    "E[X+Y] = E[X] + E[Y] even for dependent variables. So the expected number of events that happen is the sum of their probabilities.",
+    "Var(X±Y) = Var(X) + Var(Y) ± 2Cov(X,Y), with Cov(X,Y) = E[XY] − E[X]E[Y]. For independent variables the variances add, also for a difference.",
+    "Independent gives covariance 0. Covariance 0 does not give independence.",
+    "Expectation by cases: E[X] = Σ P(Hᵢ)·E[X|Hᵢ].",
+    "For values 0, 1, 2, …: E[X] = P(X≥1) + P(X≥2) + …",
+    "Trials until the first success (geometric): P(N=k) = (1−p)ᵏ⁻¹p, mean 1/p. For other waiting problems write one equation per state.",
+    "If X ≤ Y in every outcome, then E[X] ≤ E[Y]."
+   ]
+  },
+  {
+   "t": "check",
+   "q": "X takes 1, 2, 3, 4 with probabilities a, 3a, 4a, 2a. Find a, E[X] and Var(X).",
+   "a": "The sum is 10a = 1, so a = 0.1. E[X] = 0.1 + 0.6 + 1.2 + 0.8 = 2.7. E[X²] = 0.1 + 1.2 + 3.6 + 3.2 = 8.1. Var = 8.1 − 7.29 = 0.81."
+  },
+  {
+   "t": "check",
+   "q": "f(x) = 3x² on (0,1). Find the mean and variance.",
+   "a": "E[X] = ∫3x³ = 3/4. E[X²] = ∫3x⁴ = 3/5. Var = 0.6 − 0.5625 = 0.0375 = 3/80."
+  },
+  {
+   "t": "check",
+   "q": "X and Y are independent, each with variance 4. Find Var(2X − 3Y).",
+   "a": "4·Var(X) + 9·Var(Y) = 16 + 36 = 52. The minus sign is squared, so it adds."
+  },
+  {
+   "t": "check",
+   "q": "A random array of 10 different numbers is given. What is the expected number of adjacent pairs with A[i] > A[i+1]?",
+   "a": "There are 9 adjacent pairs. Each is in decreasing order with probability 1/2. By linearity the answer is 4.5. Neighbouring pairs share an element, but that does not matter for the mean."
+  }
+ ]
+}

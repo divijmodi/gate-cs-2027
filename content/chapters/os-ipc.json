@@ -1,0 +1,353 @@
+{
+ "id": "os-ipc",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "Why processes need help to talk"
+  },
+  {
+   "t": "p",
+   "text": "The OS gives each process its own private memory, so one process cannot read another's variables. That is good for safety. But sometimes processes must work together. For example, one process compresses data that another process downloads. **Inter-process communication (IPC)** is the set of ways the OS offers for this. There are two basic models."
+  },
+  {
+   "t": "graph",
+   "caption": "Left: shared memory. After setup, A and B use the common region directly. Right: message passing. Every message goes through the kernel.",
+   "gapX": 112,
+   "nodes": [
+    {
+     "id": "a",
+     "label": "Process A",
+     "x": 0,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "s",
+     "label": "Shared\nregion",
+     "x": 1.2,
+     "y": 0,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "b",
+     "label": "Process B",
+     "x": 2.4,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "k",
+     "label": "Kernel: sets it up once",
+     "x": 1.2,
+     "y": 1.2,
+     "shape": "box"
+    },
+    {
+     "id": "c",
+     "label": "Process A",
+     "x": 3.5,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "d",
+     "label": "Process B",
+     "x": 4.8,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "q",
+     "label": "Kernel: queue",
+     "x": 4.15,
+     "y": 1.2,
+     "shape": "box",
+     "hl": true
+    }
+   ],
+   "edges": [
+    {
+     "from": "a",
+     "to": "s",
+     "label": "",
+     "curve": 0
+    },
+    {
+     "from": "b",
+     "to": "s",
+     "label": "",
+     "curve": 0
+    },
+    {
+     "from": "k",
+     "to": "s",
+     "label": "",
+     "curve": 0,
+     "dash": true
+    },
+    {
+     "from": "c",
+     "to": "q",
+     "label": "send",
+     "curve": 0
+    },
+    {
+     "from": "q",
+     "to": "d",
+     "label": "receive",
+     "curve": 0
+    }
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Shared memory"
+  },
+  {
+   "t": "p",
+   "text": "One process asks the kernel to create a region of memory, and the others attach it to their address spaces. System calls are needed only for this **setup**. After that, reading and writing are ordinary memory accesses, with no kernel involved. So it is fast, and good for large data on one machine."
+  },
+  {
+   "t": "p",
+   "text": "The price is safety. The kernel does not control who reads or writes at what moment. The processes must **synchronise** themselves, for example with semaphores (next chapter)."
+  },
+  {
+   "t": "p",
+   "text": "The usual pattern is a **circular buffer**. A producer puts items at index `in`, and a consumer takes them from index `out`. After the last slot, the index returns to 0. That is why we use mod N."
+  },
+  {
+   "t": "cells",
+   "caption": "Circular buffer with N = 5. Items A, B, C, D are stored. in = 1 is the next free slot and out = 2 is the oldest item. By the rule below, this buffer is already full.",
+   "rows": [
+    {
+     "label": "slot",
+     "cells": [
+      {
+       "v": "D",
+       "top": "0"
+      },
+      {
+       "v": "free",
+       "top": "1 (in)",
+       "hl": true
+      },
+      {
+       "v": "A",
+       "top": "2 (out)"
+      },
+      {
+       "v": "B",
+       "top": "3"
+      },
+      {
+       "v": "C",
+       "top": "4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "formula",
+   "text": "empty: in == out      full: (in + 1) mod N == out      at most N − 1 items",
+   "where": "Valid when only the indices in and out are kept, without a counter of items."
+  },
+  {
+   "t": "code",
+   "code": "shared: item buffer[N];  int in = 0, out = 0;\n\nProducer:                          Consumer:\n while ((in + 1) % N == out) ;      while (in == out) ;\n    // full: wait                      // empty: wait\n buffer[in] = x;                    y = buffer[out];\n in = (in + 1) % N;                 out = (out + 1) % N;"
+  },
+  {
+   "t": "p",
+   "text": "Only the producer changes `in`, and only the consumer changes `out`. So with **one** producer and **one** consumer no variable is written by both sides, and no lock is needed (if the hardware keeps the order of the writes). With two producers, both could read the same `in` and fill the same slot. Then you need a lock or semaphores."
+  },
+  {
+   "t": "p",
+   "text": "Why is one slot wasted? In the picture, suppose we also fill slot 1. Then `in` moves to 2 and equals `out`. But in == out already means empty. We could not tell full from empty. So we stop one item earlier. If you keep a separate count, you can use all N slots, but then the count itself needs protection."
+  },
+  {
+   "t": "h",
+   "text": "Message passing"
+  },
+  {
+   "t": "p",
+   "text": "Here the processes share nothing. They call `send(message)` and `receive(message)`, and the kernel carries the message. Each call is a system call, so it is slower for big data. But there are no shared variables to protect, and it can work between different machines. Three design choices matter:"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Naming.** In direct communication you name the process. In indirect communication you send to a **mailbox** (port), and several processes may use it.",
+    "**Blocking or not.** A blocking (synchronous) call waits until the message is received or available. A non-blocking (asynchronous) call returns at once. If both send and receive block, the two processes meet at that moment. This is called a **rendezvous**.",
+    "**Buffer size.** Zero capacity: the sender must wait for the receiver. Bounded: the sender waits only when the buffer is full. Unbounded: the sender never waits."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Blocking calls can also deadlock. Suppose A does `receive` from B first and `send` to B later, and B does `receive` from A first and `send` to A later. Both receives block, and nobody ever sends. With zero capacity the opposite order fails too: if both send first, each sender waits for a receiver that is itself stuck in `send`. The repair is to let one side send first while the other side receives first."
+  },
+  {
+   "t": "h",
+   "text": "Pipes, signals and sockets"
+  },
+  {
+   "t": "p",
+   "text": "An ordinary **pipe** is a one-way stream of bytes with a write end and a read end. It is used between related processes: the parent creates the pipe, then forks, and the child inherits both ends. A **named pipe** (FIFO) has a name in the file system, so unrelated processes can open it. For talk in both directions, you normally use two ordinary pipes."
+  },
+  {
+   "t": "seq",
+   "caption": "Parent sends data to the child through a pipe. The reader gets end-of-file only when the pipe is empty and all write ends are closed.",
+   "actors": [
+    "Parent",
+    "Pipe",
+    "Child"
+   ],
+   "msgs": [
+    {
+     "from": "Parent",
+     "to": "Parent",
+     "label": "close read end"
+    },
+    {
+     "from": "Child",
+     "to": "Child",
+     "label": "close write end"
+    },
+    {
+     "from": "Child",
+     "to": "Pipe",
+     "label": "read: empty, so block"
+    },
+    {
+     "from": "Parent",
+     "to": "Pipe",
+     "label": "write data"
+    },
+    {
+     "from": "Pipe",
+     "to": "Child",
+     "label": "data"
+    },
+    {
+     "from": "Parent",
+     "to": "Pipe",
+     "label": "close write end"
+    },
+    {
+     "from": "Pipe",
+     "to": "Child",
+     "label": "end-of-file"
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "In the diagram the child closes its own copy of the write end. If it forgets, one write end stays open for ever. Then the child waits for data that will never come, instead of seeing end-of-file."
+  },
+  {
+   "t": "p",
+   "text": "Four rules describe every pipe question. **Read from an empty pipe**: the reader blocks while a write end is open. **Write to a full pipe**: the writer blocks until the reader has taken some data. **Read when all write ends are closed**: you get the remaining data, then end-of-file. **Write when all read ends are closed**: nobody could ever read the data, so the kernel sends the signal SIGPIPE to the writer, which normally ends it."
+  },
+  {
+   "t": "p",
+   "text": "A pipe is a stream of **bytes**. It does not keep the borders between messages. If you write 10 bytes and then 20 bytes, one read may return all 30."
+  },
+  {
+   "t": "p",
+   "text": "A **signal** is a small notification with almost no data, for example “stop now”. A **socket** is an end point for communication, often over a network."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Method",
+    "Kernel used for each transfer?",
+    "Who can use it?"
+   ],
+   "rows": [
+    [
+     "Shared memory",
+     "No, only for setup",
+     "Processes on one machine"
+    ],
+    [
+     "Message queue (mailbox)",
+     "Yes",
+     "Any process that knows the queue"
+    ],
+    [
+     "Ordinary pipe",
+     "Yes",
+     "Related processes (after `fork`)"
+    ],
+    [
+     "Named pipe (FIFO)",
+     "Yes",
+     "Any process that may open the name"
+    ],
+    [
+     "Socket",
+     "Yes",
+     "Same or different machines"
+    ]
+   ]
+  },
+  {
+   "t": "example",
+   "title": "Circular buffer state",
+   "problem": "A circular buffer has N = 8 and uses only in and out. Now in = 2 and out = 6. How many items are stored, and how many more can be added?",
+   "steps": [
+    "Items stored = (in − out + N) mod N = (2 − 6 + 8) mod 8 = 4. They are in slots 6, 7, 0, 1.",
+    "At most N − 1 = 7 items may be stored.",
+    "So 7 − 4 = 3 more can be added.",
+    "Check: after 3 more, in = 5, and (5 + 1) mod 8 = 6 = out. That is the full condition."
+   ],
+   "answer": "4 items stored, 3 more can be added"
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "p",
+   "text": "In the 2021 to 2026 papers checked for this guide, no question asked only about IPC. The idea appears inside semaphore questions. If it is asked, expect one of these:"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Compare the two models.** Look for “for every access”. Shared memory needs the kernel only for setup. Message passing needs it for each send and receive. Protection against races is your own job in shared memory.",
+    "**Circular buffer.** Items = (in − out + N) mod N. Full means N − 1 items when only `in` and `out` are kept. With a separate counter it is N items. Check which version the question describes.",
+    "**Will it block?** Check the capacity (zero, bounded, unbounded) and whether the call is blocking. For a pipe, use the four rules above and count the open write ends."
+   ]
+  },
+  {
+   "t": "summary",
+   "items": [
+    "Processes have separate memories, so they need inter-process communication (IPC): shared memory or message passing.",
+    "Shared memory uses system calls only for setup. After that it is the fastest way, but the processes must synchronise themselves.",
+    "Message passing uses `send` and `receive` through the kernel. It is slower for big data, needs no shared variables and can work between machines.",
+    "In a circular buffer of N slots with only `in` and `out`: empty when in == out, full when (in + 1) mod N == out, so at most N − 1 items.",
+    "The number of items is (in − out + N) mod N.",
+    "A blocking send together with a blocking receive is a rendezvous. With zero capacity the sender must wait for the receiver.",
+    "An ordinary pipe is a one-way byte stream between related processes. A named pipe (FIFO) also works between unrelated processes.",
+    "A pipe reader gets end-of-file only when the pipe is empty and every write end is closed. So close the ends you do not use.",
+    "Main trap: the kernel does not synchronise shared memory for you, and an access to it is not a system call."
+   ]
+  },
+  {
+   "t": "check",
+   "q": "True or false: each read or write of shared memory is a system call.",
+   "a": "False. Only creating and attaching the region needs system calls. Later accesses are normal memory instructions."
+  },
+  {
+   "t": "check",
+   "q": "The buffer in a message system has zero capacity. What must the sender do?",
+   "a": "It must wait until the receiver takes the message, because there is nowhere to keep it."
+  },
+  {
+   "t": "check",
+   "q": "A child reads from a pipe, and the parent has written everything and closed its write end. The child still blocks. What is the likely bug?",
+   "a": "The child did not close its own copy of the write end. A write end is still open, so the kernel does not report end-of-file."
+  }
+ ]
+}

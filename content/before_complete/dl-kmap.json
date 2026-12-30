@@ -1,0 +1,282 @@
+{
+ "id": "dl-kmap",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "The problem a K-map solves"
+  },
+  {
+   "t": "p",
+   "text": "Algebra can simplify an expression, but you must see the right step. You may stop too early and not know it. A **Karnaugh map** (K-map) turns the job into a picture. You draw the truth table as a grid, circle neighbouring 1s, and read off the shortest expression."
+  },
+  {
+   "t": "p",
+   "text": "Everything rests on one identity: `XY' + XY = X`. If two rows of the truth table give 1 and differ in only one variable, that variable does not matter, so it drops out. For example `A'BC'D' + A'BC'D = A'BC'`. The map is arranged so that such pairs sit next to each other."
+  },
+  {
+   "t": "h",
+   "text": "How the map is laid out"
+  },
+  {
+   "t": "p",
+   "text": "For four variables A, B, C, D we use 4 rows (values of AB) and 4 columns (values of CD). The labels go **00, 01, 11, 10**. This order is called **Gray code**: each label differs from the next one in just one bit. With the normal order 00, 01, 10, 11 the step from 01 to 10 would change two bits, and neighbouring cells would no longer combine."
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox='0 0 392 338' width='392' height='338'><text x='26' y='33' text-anchor='middle' class='el'>AB\\CD</text><text x='98' y='33' text-anchor='middle' class='el'>00</text><text x='178' y='33' text-anchor='middle' class='el'>01</text><text x='258' y='33' text-anchor='middle' class='el'>11</text><text x='338' y='33' text-anchor='middle' class='el'>10</text><text x='30' y='84' text-anchor='middle' class='el'>00</text><rect x='58' y='44' width='80' height='70' class='nd'/><text x='98' y='84' text-anchor='middle' class=''>0</text><rect x='138' y='44' width='80' height='70' class='nd'/><text x='178' y='84' text-anchor='middle' class=''>1</text><rect x='218' y='44' width='80' height='70' class='nd'/><text x='258' y='84' text-anchor='middle' class=''>3</text><rect x='298' y='44' width='80' height='70' class='nd'/><text x='338' y='84' text-anchor='middle' class=''>2</text><text x='30' y='154' text-anchor='middle' class='el'>01</text><rect x='58' y='114' width='80' height='70' class='nd'/><text x='98' y='154' text-anchor='middle' class=''>4</text><rect x='138' y='114' width='80' height='70' class='nd'/><text x='178' y='154' text-anchor='middle' class=''>5</text><rect x='218' y='114' width='80' height='70' class='nd'/><text x='258' y='154' text-anchor='middle' class=''>7</text><rect x='298' y='114' width='80' height='70' class='nd'/><text x='338' y='154' text-anchor='middle' class=''>6</text><text x='30' y='224' text-anchor='middle' class='el'>11</text><rect x='58' y='184' width='80' height='70' class='nd'/><text x='98' y='224' text-anchor='middle' class=''>12</text><rect x='138' y='184' width='80' height='70' class='nd'/><text x='178' y='224' text-anchor='middle' class=''>13</text><rect x='218' y='184' width='80' height='70' class='nd'/><text x='258' y='224' text-anchor='middle' class=''>15</text><rect x='298' y='184' width='80' height='70' class='nd'/><text x='338' y='224' text-anchor='middle' class=''>14</text><text x='30' y='294' text-anchor='middle' class='el'>10</text><rect x='58' y='254' width='80' height='70' class='nd'/><text x='98' y='294' text-anchor='middle' class=''>8</text><rect x='138' y='254' width='80' height='70' class='nd'/><text x='178' y='294' text-anchor='middle' class=''>9</text><rect x='218' y='254' width='80' height='70' class='nd'/><text x='258' y='294' text-anchor='middle' class=''>11</text><rect x='298' y='254' width='80' height='70' class='nd'/><text x='338' y='294' text-anchor='middle' class=''>10</text></svg>",
+   "caption": "The minterm number of each cell. A is the most significant bit. Row 11 comes before row 10, so 12-15 sit above 8-11."
+  },
+  {
+   "t": "p",
+   "text": "Learn this picture. Each row reads 0, 1, 3, 2 in its own block. The third and fourth columns are swapped, and so are the third and fourth rows."
+  },
+  {
+   "t": "p",
+   "text": "The last label 10 and the first label 00 also differ in one bit. So the **left and right edges are neighbours**, and so are the top and bottom edges. Think of the map as wrapped around. As a result the four corners 0, 2, 8, 10 are all neighbours and form one group."
+  },
+  {
+   "t": "h",
+   "text": "Grouping rules"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "A group is a rectangle of 1s whose size is a power of 2: 1, 2, 4, 8 or 16. It may wrap around an edge.",
+    "Make each group as large as possible.",
+    "Groups may overlap, because `X+X = X`.",
+    "Every 1 must be inside at least one group. No 0 may be inside a group.",
+    "Use as few groups as possible."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Why powers of 2? Each time you double a group, one more variable takes both values inside it and drops out. A group of 2ᵏ cells has lost k variables."
+  },
+  {
+   "t": "formula",
+   "text": "literals left = n − k",
+   "where": "For a group of 2ᵏ cells on an n-variable map. The other way: a product term with L literals covers 2ⁿ⁻ᴸ cells."
+  },
+  {
+   "t": "p",
+   "text": "To read a group, look at each variable. If it is 1 in all cells of the group, write it plain. If it is 0 in all cells, write it with `'`. If it changes, leave it out."
+  },
+  {
+   "t": "example",
+   "title": "three variables",
+   "problem": "Minimise F(A,B,C) = Σ(1,3,4,5,7).",
+   "steps": [
+    "Draw 2 rows (A) and 4 columns (BC). The 1s are at 1, 3, 5, 7 and 4.",
+    "Cells 1, 3, 5, 7 form a block of four in the two middle columns. A changes, B changes, C is always 1. The term is C.",
+    "Cell 4 is left. Its biggest group is the pair 4, 5: A = 1, B = 0, C changes. The term is AB'.",
+    "5 is used twice. That is allowed and makes the second group bigger."
+   ],
+   "answer": "F = C + AB'"
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox='0 0 490 198' width='490' height='198'><text x='26' y='33' text-anchor='middle' class='el'>A\\BC</text><text x='98' y='33' text-anchor='middle' class='el'>00</text><text x='178' y='33' text-anchor='middle' class='el'>01</text><text x='258' y='33' text-anchor='middle' class='el'>11</text><text x='338' y='33' text-anchor='middle' class='el'>10</text><text x='30' y='84' text-anchor='middle' class='el'>0</text><rect x='58' y='44' width='80' height='70' class='nd'/><text x='98' y='76' text-anchor='middle' class=''>0</text><text x='98' y='94' text-anchor='middle' class='el'>0</text><rect x='138' y='44' width='80' height='70' class='nd'/><text x='178' y='76' text-anchor='middle' class=''>1</text><text x='178' y='94' text-anchor='middle' class='el'>1</text><rect x='218' y='44' width='80' height='70' class='nd'/><text x='258' y='76' text-anchor='middle' class=''>1</text><text x='258' y='94' text-anchor='middle' class='el'>3</text><rect x='298' y='44' width='80' height='70' class='nd'/><text x='338' y='76' text-anchor='middle' class=''>0</text><text x='338' y='94' text-anchor='middle' class='el'>2</text><text x='30' y='154' text-anchor='middle' class='el'>1</text><rect x='58' y='114' width='80' height='70' class='nd'/><text x='98' y='146' text-anchor='middle' class=''>1</text><text x='98' y='164' text-anchor='middle' class='el'>4</text><rect x='138' y='114' width='80' height='70' class='nd'/><text x='178' y='146' text-anchor='middle' class=''>1</text><text x='178' y='164' text-anchor='middle' class='el'>5</text><rect x='218' y='114' width='80' height='70' class='nd'/><text x='258' y='146' text-anchor='middle' class=''>1</text><text x='258' y='164' text-anchor='middle' class='el'>7</text><rect x='298' y='114' width='80' height='70' class='nd'/><text x='338' y='146' text-anchor='middle' class=''>0</text><text x='338' y='164' text-anchor='middle' class='el'>6</text><rect x='143' y='49' width='150' height='130' rx='12' class='ed eh'/><rect x='70' y='126' width='136' height='46' rx='12' class='ed'/><path d='M400 64h34' class='ed eh'/><text x='446' y='69' text-anchor='start' class=''>C</text><path d='M400 92h34' class='ed'/><text x='446' y='97' text-anchor='start' class=''>AB'</text></svg>",
+   "caption": "Map for the example. The block of four gives C. The pair 4, 5 gives AB'."
+  },
+  {
+   "t": "h",
+   "text": "Implicants, prime implicants, essential prime implicants"
+  },
+  {
+   "t": "p",
+   "text": "These words look heavy, but they only name kinds of groups. GATE questions use them directly."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Implicant**: any legal group of 1s, big or small.",
+    "**Prime implicant (PI)**: a group that cannot grow into a bigger legal group.",
+    "**Essential prime implicant (EPI)**: a PI that covers at least one 1 that no other PI covers."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Every minimal SOP is made only of PIs, because a group that can still grow has an extra literal. Every minimal SOP must contain **all** EPIs, because some 1 has no other PI to cover it. Other PIs may or may not be needed. This gives a safe order of work:"
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "For each 1, find **every** PI that contains it: every group that cannot grow, big or small.",
+    "If a 1 lies in only one PI, that PI is essential. Take it.",
+    "Mark all the 1s now covered.",
+    "Cover the remaining 1s with the fewest PIs. If two choices tie, prefer fewer literals."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Do not look only at the biggest group around a 1. In Σ(0,1,2,3,5,6,7,8) the biggest group with cell 0 is the block 0, 1, 2, 3 (`A'B'`). But cell 0 is also in the pair 0, 8, which cannot grow. So cell 0 does not make `A'B'` essential, and in fact `A'B'` is not needed at all. The next map shows the same danger more strongly: there the biggest group is useless."
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox='0 0 593 338' width='593' height='338'><text x='26' y='33' text-anchor='middle' class='el'>AB\\CD</text><text x='98' y='33' text-anchor='middle' class='el'>00</text><text x='178' y='33' text-anchor='middle' class='el'>01</text><text x='258' y='33' text-anchor='middle' class='el'>11</text><text x='338' y='33' text-anchor='middle' class='el'>10</text><text x='30' y='84' text-anchor='middle' class='el'>00</text><rect x='58' y='44' width='80' height='70' class='nd'/><text x='98' y='76' text-anchor='middle' class=''>0</text><text x='98' y='94' text-anchor='middle' class='el'>0</text><rect x='138' y='44' width='80' height='70' class='nd'/><text x='178' y='76' text-anchor='middle' class=''>1</text><text x='178' y='94' text-anchor='middle' class='el'>1</text><rect x='218' y='44' width='80' height='70' class='nd'/><text x='258' y='76' text-anchor='middle' class=''>0</text><text x='258' y='94' text-anchor='middle' class='el'>3</text><rect x='298' y='44' width='80' height='70' class='nd'/><text x='338' y='76' text-anchor='middle' class=''>0</text><text x='338' y='94' text-anchor='middle' class='el'>2</text><text x='30' y='154' text-anchor='middle' class='el'>01</text><rect x='58' y='114' width='80' height='70' class='nd'/><text x='98' y='146' text-anchor='middle' class=''>0</text><text x='98' y='164' text-anchor='middle' class='el'>4</text><rect x='138' y='114' width='80' height='70' class='nd'/><text x='178' y='146' text-anchor='middle' class=''>1</text><text x='178' y='164' text-anchor='middle' class='el'>5</text><rect x='218' y='114' width='80' height='70' class='nd'/><text x='258' y='146' text-anchor='middle' class=''>1</text><text x='258' y='164' text-anchor='middle' class='el'>7</text><rect x='298' y='114' width='80' height='70' class='nd'/><text x='338' y='146' text-anchor='middle' class=''>1</text><text x='338' y='164' text-anchor='middle' class='el'>6</text><text x='30' y='224' text-anchor='middle' class='el'>11</text><rect x='58' y='184' width='80' height='70' class='nd'/><text x='98' y='216' text-anchor='middle' class=''>1</text><text x='98' y='234' text-anchor='middle' class='el'>12</text><rect x='138' y='184' width='80' height='70' class='nd'/><text x='178' y='216' text-anchor='middle' class=''>1</text><text x='178' y='234' text-anchor='middle' class='el'>13</text><rect x='218' y='184' width='80' height='70' class='nd'/><text x='258' y='216' text-anchor='middle' class=''>1</text><text x='258' y='234' text-anchor='middle' class='el'>15</text><rect x='298' y='184' width='80' height='70' class='nd'/><text x='338' y='216' text-anchor='middle' class=''>0</text><text x='338' y='234' text-anchor='middle' class='el'>14</text><text x='30' y='294' text-anchor='middle' class='el'>10</text><rect x='58' y='254' width='80' height='70' class='nd'/><text x='98' y='286' text-anchor='middle' class=''>0</text><text x='98' y='304' text-anchor='middle' class='el'>8</text><rect x='138' y='254' width='80' height='70' class='nd'/><text x='178' y='286' text-anchor='middle' class=''>0</text><text x='178' y='304' text-anchor='middle' class='el'>9</text><rect x='218' y='254' width='80' height='70' class='nd'/><text x='258' y='286' text-anchor='middle' class=''>1</text><text x='258' y='304' text-anchor='middle' class='el'>11</text><rect x='298' y='254' width='80' height='70' class='nd'/><text x='338' y='286' text-anchor='middle' class=''>0</text><text x='338' y='304' text-anchor='middle' class='el'>10</text><rect x='143' y='119' width='150' height='130' rx='12' class='ed eh da'/><rect x='150' y='56' width='56' height='116' rx='12' class='ed eh'/><rect x='227' y='123' width='142' height='52' rx='12' class='ed'/><rect x='67' y='193' width='142' height='52' rx='12' class='ed'/><rect x='230' y='196' width='56' height='116' rx='12' class='ed eh'/><path d='M400 64h34' class='ed eh da'/><text x='446' y='69' text-anchor='start' class=''>BD (not needed)</text><path d='M400 92h34' class='ed eh'/><text x='446' y='97' text-anchor='start' class=''>A'C'D</text><path d='M400 120h34' class='ed'/><text x='446' y='125' text-anchor='start' class=''>A'BC</text><path d='M400 148h34' class='ed'/><text x='446' y='153' text-anchor='start' class=''>ABC'</text><path d='M400 176h34' class='ed eh'/><text x='446' y='181' text-anchor='start' class=''>ACD</text></svg>",
+   "caption": "Σ(1,5,6,7,11,12,13,15). The centre block BD (dashed) is the biggest group, yet it is useless."
+  },
+  {
+   "t": "p",
+   "text": "Look at cells 1, 6, 12 and 11. Each can only join one neighbour, so the pairs `A'C'D`, `A'BC`, `ABC'` and `ACD` are all essential. Together they already cover the centre. So the map has 5 PIs, 4 EPIs, and the minimal form has 4 terms. BD is a PI but not part of the answer."
+  },
+  {
+   "t": "example",
+   "title": "count PIs and EPIs",
+   "problem": "For F(A,B,C,D) = Σ(0,2,4,5,7,8,10,15), find the number of PIs, the number of EPIs, and the minimal SOP.",
+   "steps": [
+    "Corners 0, 2, 8, 10 form a block of four: B'D'. It cannot grow.",
+    "Now list pairs that are not inside a block of four: (0,4) = A'C'D', (4,5) = A'BC', (5,7) = A'BD, (7,15) = BCD.",
+    "So there are 1 + 4 = 5 PIs.",
+    "Cells 2, 8, 10 lie only in B'D': essential. Cell 15 lies only in BCD: essential. Cell 4 has two PIs and cell 5 has two PIs, so neither forces a choice. EPIs = 2.",
+    "After the EPIs, cells 4 and 5 are left. One PI covers both: A'BC'."
+   ],
+   "answer": "5 PIs, 2 EPIs, F = B'D' + BCD + A'BC'"
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox='0 0 507 338' width='507' height='338'><text x='26' y='33' text-anchor='middle' class='el'>AB\\CD</text><text x='98' y='33' text-anchor='middle' class='el'>00</text><text x='178' y='33' text-anchor='middle' class='el'>01</text><text x='258' y='33' text-anchor='middle' class='el'>11</text><text x='338' y='33' text-anchor='middle' class='el'>10</text><text x='30' y='84' text-anchor='middle' class='el'>00</text><rect x='58' y='44' width='80' height='70' class='nd'/><text x='98' y='76' text-anchor='middle' class=''>1</text><text x='98' y='94' text-anchor='middle' class='el'>0</text><rect x='138' y='44' width='80' height='70' class='nd'/><text x='178' y='76' text-anchor='middle' class=''>0</text><text x='178' y='94' text-anchor='middle' class='el'>1</text><rect x='218' y='44' width='80' height='70' class='nd'/><text x='258' y='76' text-anchor='middle' class=''>0</text><text x='258' y='94' text-anchor='middle' class='el'>3</text><rect x='298' y='44' width='80' height='70' class='nd'/><text x='338' y='76' text-anchor='middle' class=''>1</text><text x='338' y='94' text-anchor='middle' class='el'>2</text><text x='30' y='154' text-anchor='middle' class='el'>01</text><rect x='58' y='114' width='80' height='70' class='nd'/><text x='98' y='146' text-anchor='middle' class=''>1</text><text x='98' y='164' text-anchor='middle' class='el'>4</text><rect x='138' y='114' width='80' height='70' class='nd'/><text x='178' y='146' text-anchor='middle' class=''>1</text><text x='178' y='164' text-anchor='middle' class='el'>5</text><rect x='218' y='114' width='80' height='70' class='nd'/><text x='258' y='146' text-anchor='middle' class=''>1</text><text x='258' y='164' text-anchor='middle' class='el'>7</text><rect x='298' y='114' width='80' height='70' class='nd'/><text x='338' y='146' text-anchor='middle' class=''>0</text><text x='338' y='164' text-anchor='middle' class='el'>6</text><text x='30' y='224' text-anchor='middle' class='el'>11</text><rect x='58' y='184' width='80' height='70' class='nd'/><text x='98' y='216' text-anchor='middle' class=''>0</text><text x='98' y='234' text-anchor='middle' class='el'>12</text><rect x='138' y='184' width='80' height='70' class='nd'/><text x='178' y='216' text-anchor='middle' class=''>0</text><text x='178' y='234' text-anchor='middle' class='el'>13</text><rect x='218' y='184' width='80' height='70' class='nd'/><text x='258' y='216' text-anchor='middle' class=''>1</text><text x='258' y='234' text-anchor='middle' class='el'>15</text><rect x='298' y='184' width='80' height='70' class='nd'/><text x='338' y='216' text-anchor='middle' class=''>0</text><text x='338' y='234' text-anchor='middle' class='el'>14</text><text x='30' y='294' text-anchor='middle' class='el'>10</text><rect x='58' y='254' width='80' height='70' class='nd'/><text x='98' y='286' text-anchor='middle' class=''>1</text><text x='98' y='304' text-anchor='middle' class='el'>8</text><rect x='138' y='254' width='80' height='70' class='nd'/><text x='178' y='286' text-anchor='middle' class=''>0</text><text x='178' y='304' text-anchor='middle' class='el'>9</text><rect x='218' y='254' width='80' height='70' class='nd'/><text x='258' y='286' text-anchor='middle' class=''>0</text><text x='258' y='304' text-anchor='middle' class='el'>11</text><rect x='298' y='254' width='80' height='70' class='nd'/><text x='338' y='286' text-anchor='middle' class=''>1</text><text x='338' y='304' text-anchor='middle' class='el'>10</text><path d='M133 37L133 109M133 109L51 109' class='ed eh'/><path d='M385 109L303 109M303 109L303 37' class='ed eh'/><path d='M51 259L133 259M133 259L133 331' class='ed eh'/><path d='M303 259L385 259M303 331L303 259' class='ed eh'/><rect x='230' y='126' width='56' height='116' rx='12' class='ed eh'/><rect x='70' y='126' width='136' height='46' rx='12' class='ed'/><path d='M400 64h34' class='ed eh'/><text x='446' y='69' text-anchor='start' class=''>B'D'</text><path d='M400 92h34' class='ed eh'/><text x='446' y='97' text-anchor='start' class=''>BCD</text><path d='M400 120h34' class='ed'/><text x='446' y='125' text-anchor='start' class=''>A'BC'</text></svg>",
+   "caption": "The minimal cover. B'D' is the group of four corners, drawn as open shapes at the edges."
+  },
+  {
+   "t": "h",
+   "text": "Don't care cells"
+  },
+  {
+   "t": "p",
+   "text": "Sometimes an input can never happen, or you do not mind what the output is. For example, a decimal digit in 4 bits never takes the values 10 to 15. Such a cell is a **don't care**, written X. You may treat each X as 0 or as 1, whichever helps you."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "Use an X as 1 only if it makes a needed group bigger.",
+    "Never make a group of X cells only. It adds a term and covers no real 1.",
+    "X cells do not have to be covered."
+   ]
+  },
+  {
+   "t": "example",
+   "title": "don't cares and two answers",
+   "problem": "Minimise F(A,B,C,D) = Σ(2,3,7,10,11) + d(0,6,15), where d lists the don't cares.",
+   "steps": [
+    "Cells 2, 3, 10, 11 are all 1: rows 00 and 10, columns 11 and 10. B = 0 and C = 1, so the term is B'C. Cell 10 has no other PI, so B'C is essential.",
+    "Only cell 7 is left. With X at 6: the block 2, 3, 6, 7 gives A'C. With X at 15: the block 3, 7, 11, 15 gives CD.",
+    "Both have two literals, so both answers are minimal.",
+    "X at 0 is not used, since 0 and 2 would only make a needless term.",
+    "Without the X cells, 7 could only pair with 3, and you would need A'CD, one literal more."
+   ],
+   "answer": "F = B'C + A'C or F = B'C + CD"
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox='0 0 490 338' width='490' height='338'><text x='26' y='33' text-anchor='middle' class='el'>AB\\CD</text><text x='98' y='33' text-anchor='middle' class='el'>00</text><text x='178' y='33' text-anchor='middle' class='el'>01</text><text x='258' y='33' text-anchor='middle' class='el'>11</text><text x='338' y='33' text-anchor='middle' class='el'>10</text><text x='30' y='84' text-anchor='middle' class='el'>00</text><rect x='58' y='44' width='80' height='70' class='nd'/><text x='98' y='76' text-anchor='middle' class=''>X</text><text x='98' y='94' text-anchor='middle' class='el'>0</text><rect x='138' y='44' width='80' height='70' class='nd'/><text x='178' y='76' text-anchor='middle' class=''>0</text><text x='178' y='94' text-anchor='middle' class='el'>1</text><rect x='218' y='44' width='80' height='70' class='nd'/><text x='258' y='76' text-anchor='middle' class=''>1</text><text x='258' y='94' text-anchor='middle' class='el'>3</text><rect x='298' y='44' width='80' height='70' class='nd'/><text x='338' y='76' text-anchor='middle' class=''>1</text><text x='338' y='94' text-anchor='middle' class='el'>2</text><text x='30' y='154' text-anchor='middle' class='el'>01</text><rect x='58' y='114' width='80' height='70' class='nd'/><text x='98' y='146' text-anchor='middle' class=''>0</text><text x='98' y='164' text-anchor='middle' class='el'>4</text><rect x='138' y='114' width='80' height='70' class='nd'/><text x='178' y='146' text-anchor='middle' class=''>0</text><text x='178' y='164' text-anchor='middle' class='el'>5</text><rect x='218' y='114' width='80' height='70' class='nd'/><text x='258' y='146' text-anchor='middle' class=''>1</text><text x='258' y='164' text-anchor='middle' class='el'>7</text><rect x='298' y='114' width='80' height='70' class='nd'/><text x='338' y='146' text-anchor='middle' class=''>X</text><text x='338' y='164' text-anchor='middle' class='el'>6</text><text x='30' y='224' text-anchor='middle' class='el'>11</text><rect x='58' y='184' width='80' height='70' class='nd'/><text x='98' y='216' text-anchor='middle' class=''>0</text><text x='98' y='234' text-anchor='middle' class='el'>12</text><rect x='138' y='184' width='80' height='70' class='nd'/><text x='178' y='216' text-anchor='middle' class=''>0</text><text x='178' y='234' text-anchor='middle' class='el'>13</text><rect x='218' y='184' width='80' height='70' class='nd'/><text x='258' y='216' text-anchor='middle' class=''>X</text><text x='258' y='234' text-anchor='middle' class='el'>15</text><rect x='298' y='184' width='80' height='70' class='nd'/><text x='338' y='216' text-anchor='middle' class=''>0</text><text x='338' y='234' text-anchor='middle' class='el'>14</text><text x='30' y='294' text-anchor='middle' class='el'>10</text><rect x='58' y='254' width='80' height='70' class='nd'/><text x='98' y='286' text-anchor='middle' class=''>0</text><text x='98' y='304' text-anchor='middle' class='el'>8</text><rect x='138' y='254' width='80' height='70' class='nd'/><text x='178' y='286' text-anchor='middle' class=''>0</text><text x='178' y='304' text-anchor='middle' class='el'>9</text><rect x='218' y='254' width='80' height='70' class='nd'/><text x='258' y='286' text-anchor='middle' class=''>1</text><text x='258' y='304' text-anchor='middle' class='el'>11</text><rect x='298' y='254' width='80' height='70' class='nd'/><text x='338' y='286' text-anchor='middle' class=''>1</text><text x='338' y='304' text-anchor='middle' class='el'>10</text><path d='M373 37L373 109M373 109L223 109M223 109L223 37' class='ed eh'/><path d='M223 259L373 259M373 259L373 331M223 331L223 259' class='ed eh'/><rect x='229' y='55' width='138' height='118' rx='12' class='ed'/><rect x='233' y='59' width='50' height='250' rx='12' class='ed eh da'/><path d='M400 64h34' class='ed eh'/><text x='446' y='69' text-anchor='start' class=''>B'C</text><path d='M400 92h34' class='ed'/><text x='446' y='97' text-anchor='start' class=''>A'C</text><path d='M400 120h34' class='ed eh da'/><text x='446' y='125' text-anchor='start' class=''>CD</text></svg>",
+   "caption": "Red solid is essential. Then choose either the solid block A'C (uses X at 6) or the dashed block CD (uses X at 15)."
+  },
+  {
+   "t": "p",
+   "text": "The two answers differ as functions on the X cells. They agree on all cells that matter. In an MSQ (multiple select question), check every option, since more than one can be minimal."
+  },
+  {
+   "t": "h",
+   "text": "Minimal POS: group the zeros"
+  },
+  {
+   "t": "p",
+   "text": "If you circle the 0s instead of the 1s, you get the minimal SOP of `F'`. Complement it with De Morgan and you have the minimal **POS** (product of sums) of F. This is worth doing when the zeros form neat blocks."
+  },
+  {
+   "t": "example",
+   "title": "SOP against POS",
+   "problem": "F(A,B,C,D) has zeros at 3, 7, 11, 12, 13, 14, 15. Find the minimal POS and the minimal SOP. Which uses fewer literals?",
+   "steps": [
+    "Zeros 3, 7, 11, 15 are the whole column 11: CD.",
+    "Zeros 12, 13, 14, 15 are the whole row 11: AB.",
+    "So F' = AB + CD. Complement it: F = (A'+B')(C'+D'). That is 4 literals.",
+    "For SOP group the ones: 0, 1, 2, 4, 5, 6, 8, 9, 10. You get A'C' + A'D' + B'C' + B'D', all essential. That is 8 literals."
+   ],
+   "answer": "POS (A'+B')(C'+D') with 4 literals; the SOP needs 8"
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox='0 0 550 338' width='550' height='338'><text x='26' y='33' text-anchor='middle' class='el'>AB\\CD</text><text x='98' y='33' text-anchor='middle' class='el'>00</text><text x='178' y='33' text-anchor='middle' class='el'>01</text><text x='258' y='33' text-anchor='middle' class='el'>11</text><text x='338' y='33' text-anchor='middle' class='el'>10</text><text x='30' y='84' text-anchor='middle' class='el'>00</text><rect x='58' y='44' width='80' height='70' class='nd'/><text x='98' y='76' text-anchor='middle' class=''>1</text><text x='98' y='94' text-anchor='middle' class='el'>0</text><rect x='138' y='44' width='80' height='70' class='nd'/><text x='178' y='76' text-anchor='middle' class=''>1</text><text x='178' y='94' text-anchor='middle' class='el'>1</text><rect x='218' y='44' width='80' height='70' class='nd'/><text x='258' y='76' text-anchor='middle' class=''>0</text><text x='258' y='94' text-anchor='middle' class='el'>3</text><rect x='298' y='44' width='80' height='70' class='nd'/><text x='338' y='76' text-anchor='middle' class=''>1</text><text x='338' y='94' text-anchor='middle' class='el'>2</text><text x='30' y='154' text-anchor='middle' class='el'>01</text><rect x='58' y='114' width='80' height='70' class='nd'/><text x='98' y='146' text-anchor='middle' class=''>1</text><text x='98' y='164' text-anchor='middle' class='el'>4</text><rect x='138' y='114' width='80' height='70' class='nd'/><text x='178' y='146' text-anchor='middle' class=''>1</text><text x='178' y='164' text-anchor='middle' class='el'>5</text><rect x='218' y='114' width='80' height='70' class='nd'/><text x='258' y='146' text-anchor='middle' class=''>0</text><text x='258' y='164' text-anchor='middle' class='el'>7</text><rect x='298' y='114' width='80' height='70' class='nd'/><text x='338' y='146' text-anchor='middle' class=''>1</text><text x='338' y='164' text-anchor='middle' class='el'>6</text><text x='30' y='224' text-anchor='middle' class='el'>11</text><rect x='58' y='184' width='80' height='70' class='nd'/><text x='98' y='216' text-anchor='middle' class=''>0</text><text x='98' y='234' text-anchor='middle' class='el'>12</text><rect x='138' y='184' width='80' height='70' class='nd'/><text x='178' y='216' text-anchor='middle' class=''>0</text><text x='178' y='234' text-anchor='middle' class='el'>13</text><rect x='218' y='184' width='80' height='70' class='nd'/><text x='258' y='216' text-anchor='middle' class=''>0</text><text x='258' y='234' text-anchor='middle' class='el'>15</text><rect x='298' y='184' width='80' height='70' class='nd'/><text x='338' y='216' text-anchor='middle' class=''>0</text><text x='338' y='234' text-anchor='middle' class='el'>14</text><text x='30' y='294' text-anchor='middle' class='el'>10</text><rect x='58' y='254' width='80' height='70' class='nd'/><text x='98' y='286' text-anchor='middle' class=''>1</text><text x='98' y='304' text-anchor='middle' class='el'>8</text><rect x='138' y='254' width='80' height='70' class='nd'/><text x='178' y='286' text-anchor='middle' class=''>1</text><text x='178' y='304' text-anchor='middle' class='el'>9</text><rect x='218' y='254' width='80' height='70' class='nd'/><text x='258' y='286' text-anchor='middle' class=''>0</text><text x='258' y='304' text-anchor='middle' class='el'>11</text><rect x='298' y='254' width='80' height='70' class='nd'/><text x='338' y='286' text-anchor='middle' class=''>1</text><text x='338' y='304' text-anchor='middle' class='el'>10</text><rect x='63' y='189' width='310' height='60' rx='12' class='ed eh'/><rect x='230' y='56' width='56' height='256' rx='12' class='ed'/><path d='M400 64h34' class='ed eh'/><text x='446' y='69' text-anchor='start' class=''>AB (of F')</text><path d='M400 92h34' class='ed'/><text x='446' y='97' text-anchor='start' class=''>CD (of F')</text></svg>",
+   "caption": "Here the circles are around zeros, so they give the complement of F."
+  },
+  {
+   "t": "h",
+   "text": "Special maps to recognise"
+  },
+  {
+   "t": "p",
+   "text": "**Cyclic map.** In Σ(0,1,2,5,6,7) of three variables, each 1 has exactly two neighbours, like people standing in a ring. There are 6 PIs (all pairs) and **no** EPI. You take every second pair, and there are two ways to do it."
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox='0 0 499 198' width='499' height='198'><text x='26' y='33' text-anchor='middle' class='el'>A\\BC</text><text x='98' y='33' text-anchor='middle' class='el'>00</text><text x='178' y='33' text-anchor='middle' class='el'>01</text><text x='258' y='33' text-anchor='middle' class='el'>11</text><text x='338' y='33' text-anchor='middle' class='el'>10</text><text x='30' y='84' text-anchor='middle' class='el'>0</text><rect x='58' y='44' width='80' height='70' class='nd'/><text x='98' y='76' text-anchor='middle' class=''>1</text><text x='98' y='94' text-anchor='middle' class='el'>0</text><rect x='138' y='44' width='80' height='70' class='nd'/><text x='178' y='76' text-anchor='middle' class=''>1</text><text x='178' y='94' text-anchor='middle' class='el'>1</text><rect x='218' y='44' width='80' height='70' class='nd'/><text x='258' y='76' text-anchor='middle' class=''>0</text><text x='258' y='94' text-anchor='middle' class='el'>3</text><rect x='298' y='44' width='80' height='70' class='nd'/><text x='338' y='76' text-anchor='middle' class=''>1</text><text x='338' y='94' text-anchor='middle' class='el'>2</text><text x='30' y='154' text-anchor='middle' class='el'>1</text><rect x='58' y='114' width='80' height='70' class='nd'/><text x='98' y='146' text-anchor='middle' class=''>0</text><text x='98' y='164' text-anchor='middle' class='el'>4</text><rect x='138' y='114' width='80' height='70' class='nd'/><text x='178' y='146' text-anchor='middle' class=''>1</text><text x='178' y='164' text-anchor='middle' class='el'>5</text><rect x='218' y='114' width='80' height='70' class='nd'/><text x='258' y='146' text-anchor='middle' class=''>1</text><text x='258' y='164' text-anchor='middle' class='el'>7</text><rect x='298' y='114' width='80' height='70' class='nd'/><text x='338' y='146' text-anchor='middle' class=''>1</text><text x='338' y='164' text-anchor='middle' class='el'>6</text><rect x='63' y='49' width='150' height='60' rx='12' class='ed eh'/><rect x='147' y='123' width='142' height='52' rx='12' class='ed eh'/><rect x='310' y='56' width='56' height='116' rx='12' class='ed eh'/><path d='M400 64h34' class='ed eh'/><text x='446' y='69' text-anchor='start' class=''>A'B'</text><path d='M400 92h34' class='ed eh'/><text x='446' y='97' text-anchor='start' class=''>AC</text><path d='M400 120h34' class='ed eh'/><text x='446' y='125' text-anchor='start' class=''>BC'</text></svg>",
+   "caption": "One cover: A'B' + AC + BC'. The other uses the remaining three pairs: A'C' + AB + B'C."
+  },
+  {
+   "t": "p",
+   "text": "**Checkerboard.** Here 1s and 0s alternate everywhere, so half the cells are 1 and no two 1s touch. Nothing can be grouped in SOP. `A⊕B⊕C⊕D` looks like this. It has 8 separate minterms, so it needs 8 terms with 4 literals each. When you see a checkerboard, think XOR or XNOR of all the variables. A few separate 1s alone are not a checkerboard."
+  },
+  {
+   "t": "p",
+   "text": "**Five variables.** Use two 4-variable maps, one for A = 0 and one for A = 1. Imagine one lying on top of the other. Cells in the same position are neighbours. A group that appears in both maps loses A. A group in only one map keeps `A` or `A'`."
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox='0 0 690 330' width='690' height='330'><text x='182' y='15' text-anchor='middle' class=''>A = 0</text><text x='26' y='53' text-anchor='middle' class='el'>BC\\DE</text><text x='89' y='53' text-anchor='middle' class='el'>00</text><text x='151' y='53' text-anchor='middle' class='el'>01</text><text x='213' y='53' text-anchor='middle' class='el'>11</text><text x='275' y='53' text-anchor='middle' class='el'>10</text><text x='30' y='100' text-anchor='middle' class='el'>00</text><rect x='58' y='64' width='62' height='62' class='nd'/><text x='89' y='92' text-anchor='middle' class=''>1</text><text x='89' y='110' text-anchor='middle' class='el'>0</text><rect x='120' y='64' width='62' height='62' class='nd'/><text x='151' y='92' text-anchor='middle' class=''>0</text><text x='151' y='110' text-anchor='middle' class='el'>1</text><rect x='182' y='64' width='62' height='62' class='nd'/><text x='213' y='92' text-anchor='middle' class=''>0</text><text x='213' y='110' text-anchor='middle' class='el'>3</text><rect x='244' y='64' width='62' height='62' class='nd'/><text x='275' y='92' text-anchor='middle' class=''>1</text><text x='275' y='110' text-anchor='middle' class='el'>2</text><text x='30' y='162' text-anchor='middle' class='el'>01</text><rect x='58' y='126' width='62' height='62' class='nd'/><text x='89' y='154' text-anchor='middle' class=''>0</text><text x='89' y='172' text-anchor='middle' class='el'>4</text><rect x='120' y='126' width='62' height='62' class='nd'/><text x='151' y='154' text-anchor='middle' class=''>1</text><text x='151' y='172' text-anchor='middle' class='el'>5</text><rect x='182' y='126' width='62' height='62' class='nd'/><text x='213' y='154' text-anchor='middle' class=''>1</text><text x='213' y='172' text-anchor='middle' class='el'>7</text><rect x='244' y='126' width='62' height='62' class='nd'/><text x='275' y='154' text-anchor='middle' class=''>0</text><text x='275' y='172' text-anchor='middle' class='el'>6</text><text x='30' y='224' text-anchor='middle' class='el'>11</text><rect x='58' y='188' width='62' height='62' class='nd'/><text x='89' y='216' text-anchor='middle' class=''>0</text><text x='89' y='234' text-anchor='middle' class='el'>12</text><rect x='120' y='188' width='62' height='62' class='nd'/><text x='151' y='216' text-anchor='middle' class=''>1</text><text x='151' y='234' text-anchor='middle' class='el'>13</text><rect x='182' y='188' width='62' height='62' class='nd'/><text x='213' y='216' text-anchor='middle' class=''>1</text><text x='213' y='234' text-anchor='middle' class='el'>15</text><rect x='244' y='188' width='62' height='62' class='nd'/><text x='275' y='216' text-anchor='middle' class=''>0</text><text x='275' y='234' text-anchor='middle' class='el'>14</text><text x='30' y='286' text-anchor='middle' class='el'>10</text><rect x='58' y='250' width='62' height='62' class='nd'/><text x='89' y='278' text-anchor='middle' class=''>1</text><text x='89' y='296' text-anchor='middle' class='el'>8</text><rect x='120' y='250' width='62' height='62' class='nd'/><text x='151' y='278' text-anchor='middle' class=''>0</text><text x='151' y='296' text-anchor='middle' class='el'>9</text><rect x='182' y='250' width='62' height='62' class='nd'/><text x='213' y='278' text-anchor='middle' class=''>0</text><text x='213' y='296' text-anchor='middle' class='el'>11</text><rect x='244' y='250' width='62' height='62' class='nd'/><text x='275' y='278' text-anchor='middle' class=''>1</text><text x='275' y='296' text-anchor='middle' class='el'>10</text><path d='M115 57L115 121M115 121L51 121' class='ed eh'/><path d='M313 121L249 121M249 121L249 57' class='ed eh'/><path d='M51 255L115 255M115 255L115 319' class='ed eh'/><path d='M249 255L313 255M249 319L249 255' class='ed eh'/><rect x='129' y='135' width='106' height='106' rx='12' class='ed'/><text x='532' y='15' text-anchor='middle' class=''>A = 1</text><text x='376' y='53' text-anchor='middle' class='el'>BC\\DE</text><text x='439' y='53' text-anchor='middle' class='el'>00</text><text x='501' y='53' text-anchor='middle' class='el'>01</text><text x='563' y='53' text-anchor='middle' class='el'>11</text><text x='625' y='53' text-anchor='middle' class='el'>10</text><text x='380' y='100' text-anchor='middle' class='el'>00</text><rect x='408' y='64' width='62' height='62' class='nd'/><text x='439' y='92' text-anchor='middle' class=''>1</text><text x='439' y='110' text-anchor='middle' class='el'>16</text><rect x='470' y='64' width='62' height='62' class='nd'/><text x='501' y='92' text-anchor='middle' class=''>0</text><text x='501' y='110' text-anchor='middle' class='el'>17</text><rect x='532' y='64' width='62' height='62' class='nd'/><text x='563' y='92' text-anchor='middle' class=''>0</text><text x='563' y='110' text-anchor='middle' class='el'>19</text><rect x='594' y='64' width='62' height='62' class='nd'/><text x='625' y='92' text-anchor='middle' class=''>1</text><text x='625' y='110' text-anchor='middle' class='el'>18</text><text x='380' y='162' text-anchor='middle' class='el'>01</text><rect x='408' y='126' width='62' height='62' class='nd'/><text x='439' y='154' text-anchor='middle' class=''>0</text><text x='439' y='172' text-anchor='middle' class='el'>20</text><rect x='470' y='126' width='62' height='62' class='nd'/><text x='501' y='154' text-anchor='middle' class=''>0</text><text x='501' y='172' text-anchor='middle' class='el'>21</text><rect x='532' y='126' width='62' height='62' class='nd'/><text x='563' y='154' text-anchor='middle' class=''>0</text><text x='563' y='172' text-anchor='middle' class='el'>23</text><rect x='594' y='126' width='62' height='62' class='nd'/><text x='625' y='154' text-anchor='middle' class=''>0</text><text x='625' y='172' text-anchor='middle' class='el'>22</text><text x='380' y='224' text-anchor='middle' class='el'>11</text><rect x='408' y='188' width='62' height='62' class='nd'/><text x='439' y='216' text-anchor='middle' class=''>0</text><text x='439' y='234' text-anchor='middle' class='el'>28</text><rect x='470' y='188' width='62' height='62' class='nd'/><text x='501' y='216' text-anchor='middle' class=''>0</text><text x='501' y='234' text-anchor='middle' class='el'>29</text><rect x='532' y='188' width='62' height='62' class='nd'/><text x='563' y='216' text-anchor='middle' class=''>0</text><text x='563' y='234' text-anchor='middle' class='el'>31</text><rect x='594' y='188' width='62' height='62' class='nd'/><text x='625' y='216' text-anchor='middle' class=''>0</text><text x='625' y='234' text-anchor='middle' class='el'>30</text><text x='380' y='286' text-anchor='middle' class='el'>10</text><rect x='408' y='250' width='62' height='62' class='nd'/><text x='439' y='278' text-anchor='middle' class=''>1</text><text x='439' y='296' text-anchor='middle' class='el'>24</text><rect x='470' y='250' width='62' height='62' class='nd'/><text x='501' y='278' text-anchor='middle' class=''>0</text><text x='501' y='296' text-anchor='middle' class='el'>25</text><rect x='532' y='250' width='62' height='62' class='nd'/><text x='563' y='278' text-anchor='middle' class=''>0</text><text x='563' y='296' text-anchor='middle' class='el'>27</text><rect x='594' y='250' width='62' height='62' class='nd'/><text x='625' y='278' text-anchor='middle' class=''>1</text><text x='625' y='296' text-anchor='middle' class='el'>26</text><path d='M465 57L465 121M465 121L401 121' class='ed eh'/><path d='M663 121L599 121M599 121L599 57' class='ed eh'/><path d='M401 255L465 255M465 255L465 319' class='ed eh'/><path d='M599 255L663 255M599 319L599 255' class='ed eh'/></svg>",
+   "caption": "F(A,B,C,D,E) = Σ(0,2,5,7,8,10,13,15,16,18,24,26). The corners are in both maps, so A drops out: C'E'. The centre is only in the A = 0 map: A'CE. So F = C'E' + A'CE."
+  },
+  {
+   "t": "h",
+   "text": "Shortcuts for the exam"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Test options without a map.** Write each term as a pattern: `AC'` is `1-0-`, so it covers 8, 9, 12, 13. Reject an option if it covers a 0 cell or misses a 1. Among the correct ones, pick the one with fewest terms, then fewest literals.",
+    "**See a variable vanish.** If for every m the minterms m and m+2ᵏ are both present or both absent, the function does not depend on that bit. For example Σ(4,5,6,7,12,13,14,15) does not change when bit A, C or D flips, so it is just B.",
+    "**Count PIs with care.** Do not stop when all 1s are covered. Redundant PIs count too."
+   ]
+  },
+  {
+   "t": "note",
+   "title": "Common mistakes",
+   "text": "Column order 00, 01, 10, 11. Forgetting that edges and corners wrap. Groups of 3 or 6 cells. Putting all PIs in the answer. Forgetting to complement at the end when you grouped zeros."
+  },
+  {
+   "t": "h",
+   "text": "Check yourself"
+  },
+  {
+   "t": "check",
+   "q": "On a 5-variable map a group has 8 cells. How many literals does its term have?",
+   "a": "8 = 2³, so three variables drop out. 5 − 3 = 2 literals."
+  },
+  {
+   "t": "check",
+   "q": "Minimise F(A,B,C,D) = Σ(1,3,5,7,8,9).",
+   "a": "1, 3, 5, 7 give A'D. Cell 8 can only pair with 9: AB'C'. Both are essential and cover everything. F = A'D + AB'C'. The pair (1,9) = B'C'D is a third PI, but it is not needed."
+  },
+  {
+   "t": "check",
+   "q": "Minimise F(A,B,C) = Σ(1,3,4) + d(7). Should you use the X at 7?",
+   "a": "1 and 3 pair up: A'C. Cell 4 stands alone, because its neighbours 0, 5 and 6 are all 0: AB'C'. So F = A'C + AB'C'. The X at 7 could pair with 3 to form BC, but 3 is already covered. Leave 7 as 0."
+  },
+  {
+   "t": "check",
+   "q": "Can a function have prime implicants but no essential ones?",
+   "a": "Yes. The cyclic map Σ(0,1,2,5,6,7) has 6 PIs and 0 EPIs. It has two different minimal SOP forms."
+  },
+  {
+   "t": "check",
+   "q": "Why must F's zeros be complemented after grouping?",
+   "a": "Circling cells gives an expression that is 1 on those cells. If the cells are the zeros of F, the expression is 1 where F is 0. So it is F', and F is its complement."
+  }
+ ]
+}

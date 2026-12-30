@@ -1,0 +1,392 @@
+{
+ "id": "calc-maxmin",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "The problem: best and worst values"
+  },
+  {
+   "t": "p",
+   "text": "You want the smallest running time, the largest profit, the highest point of a curve. In each case a function f(x) is given and you want the x where it is largest or smallest. The idea is simple: at the top of a smooth hill the ground is flat."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Local maximum** at c: f(c) is at least as big as all values nearby.",
+    "**Local minimum** at c: f(c) is at most as big as all values nearby.",
+    "**Absolute (global) maximum or minimum**: the biggest or smallest value on the whole set you are asked about."
+   ]
+  },
+  {
+   "t": "svg",
+   "caption": "f(x) = x³ − 6x² + 9x + 2 on [0, 5]. It has a local maximum at x = 1 and a local minimum at x = 3. But the absolute maximum is at the endpoint x = 5. The absolute minimum value 2 is reached twice, at x = 0 and x = 3.",
+   "svg": "<svg viewBox='0 0 570 325' width='570' height='325' role='img'><path d=\"M20 272.8L540 272.8\" class=\"ed\"/><path d=\"M72 305L72 15\" class=\"ed\"/><path d=\"M72 251.3L75.6 247.4L79.2 243.7L82.8 240.2L86.4 236.9L90.1 233.9L93.7 231L97.3 228.3L100.9 225.8L104.5 223.5L108.1 221.4L111.7 219.5L115.3 217.7L118.9 216.1L122.6 214.7L126.2 213.4L129.8 212.3L133.4 211.3L137 210.5L140.6 209.8L144.2 209.3L147.8 208.9L151.4 208.6L155.1 208.4L158.7 208.3L162.3 208.4L165.9 208.6L169.5 208.8L173.1 209.2L176.7 209.6L180.3 210.2L183.9 210.8L187.6 211.5L191.2 212.3L194.8 213.2L198.4 214.1L202 215L205.6 216.1L209.2 217.2L212.8 218.3L216.4 219.5L220.1 220.7L223.7 221.9L227.3 223.2L230.9 224.5L234.5 225.8L238.1 227.1L241.7 228.5L245.3 229.8L248.9 231.2L252.6 232.5L256.2 233.8L259.8 235.1L263.4 236.4L267 237.7L270.6 238.9L274.2 240.2L277.8 241.3L281.4 242.5L285.1 243.5L288.7 244.6L292.3 245.6L295.9 246.5L299.5 247.3L303.1 248.1L306.7 248.8L310.3 249.5L313.9 250L317.6 250.5L321.2 250.8L324.8 251.1L328.4 251.2L332 251.3L335.6 251.2L339.2 251.1L342.8 250.8L346.4 250.4L350.1 249.8L353.7 249.1L357.3 248.3L360.9 247.3L364.5 246.2L368.1 244.9L371.7 243.5L375.3 241.9L378.9 240.1L382.6 238.2L386.2 236.1L389.8 233.8L393.4 231.3L397 228.6L400.6 225.8L404.2 222.7L407.8 219.4L411.4 215.9L415.1 212.3L418.7 208.3L422.3 204.2L425.9 199.8L429.5 195.2L433.1 190.4L436.7 185.3L440.3 180L443.9 174.4L447.6 168.6L451.2 162.5L454.8 156.1L458.4 149.5L462 142.5L465.6 135.4L469.2 127.9L472.8 120.1L476.4 112.1L480.1 103.7L483.7 95.1L487.3 86.1L490.9 76.8L494.5 67.2L498.1 57.3L501.7 47.1L505.3 36.5\" class=\"ed eh\"/><circle cx=\"72\" cy=\"251.3\" r=\"5\" class=\"ah\"/><circle cx=\"158.7\" cy=\"208.3\" r=\"5\" class=\"ah\"/><circle cx=\"332\" cy=\"251.3\" r=\"5\" class=\"ah\"/><circle cx=\"505.3\" cy=\"36.5\" r=\"5\" class=\"ah\"/><text x=\"158.7\" y=\"194.3\" text-anchor=\"middle\" class=\"el\">local max 6</text><text x=\"336\" y=\"239.3\" text-anchor=\"middle\" class=\"el\">local min 2</text><text x=\"491.3\" y=\"40.5\" text-anchor=\"end\" class=\"el\">absolute max 22</text><text x=\"60\" y=\"256.3\" text-anchor=\"end\" class=\"el\">2</text><text x=\"158.7\" y=\"292.8\" text-anchor=\"middle\" class=\"el\">x = 1</text><text x=\"332\" y=\"292.8\" text-anchor=\"middle\" class=\"el\">x = 3</text><text x=\"505.3\" y=\"292.8\" text-anchor=\"middle\" class=\"el\">x = 5</text></svg>"
+  },
+  {
+   "t": "h",
+   "text": "Step 1: find the candidates"
+  },
+  {
+   "t": "p",
+   "text": "If f′(c) > 0, the function is still rising, so a point a bit to the right is higher. If f′(c) < 0, a point a bit to the left is higher. So at a local maximum inside the interval, f′ can only be 0 or not exist. The same holds for a minimum. These points are the **critical points: f′(c) = 0, or f′(c) does not exist**."
+  },
+  {
+   "t": "p",
+   "text": "A critical point is only a **candidate**. It may turn out to be neither, as x³ shows at 0."
+  },
+  {
+   "t": "p",
+   "text": "A small language point that costs marks: the maximum **value** is f(c), and the **point** where it is reached is c. Read which one is asked. The words \"extremum\" or \"extreme value\" mean a maximum or a minimum."
+  },
+  {
+   "t": "h",
+   "text": "Step 2: test the candidates"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Test",
+    "Maximum",
+    "Minimum",
+    "Neither / no answer"
+   ],
+   "rows": [
+    [
+     "First derivative, when f is continuous at c: sign of f′ from left to right",
+     "+ to −",
+     "− to +",
+     "same sign on both sides: neither"
+    ],
+    [
+     "Second derivative, when f′(c) = 0",
+     "f″(c) < 0",
+     "f″(c) > 0",
+     "f″(c) = 0: no conclusion"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Why the second test works: f″ tells how the slope changes. If f″(c) < 0, the slope is falling through 0, from plus to minus. That is a hilltop. The first test also works where f′(c) does not exist, for example at a corner. But f must be continuous at c. Take f(x) = −x² for x ≠ 0 with f(0) = −5: f′ changes from + to −, yet 0 is not a maximum."
+  },
+  {
+   "t": "svg",
+   "caption": "All three have a critical point at 0. x³ has slope 0 but keeps rising: neither. x⁴ has a minimum although f″(0) = 0. |x| has a minimum where f′ does not exist.",
+   "svg": "<svg viewBox='0 0 690 195' width='690' height='195' role='img'><text x=\"115\" y=\"20\" text-anchor=\"middle\" class=\"el\">x³</text><path d=\"M20 109L210 109\" class=\"ed\"/><path d=\"M115 184L115 34\" class=\"ed\"/><path d=\"M38.3 175.8L39.5 172.5L40.8 169.3L42.1 166.3L43.4 163.3L44.7 160.4L45.9 157.7L47.2 155L48.5 152.5L49.8 150L51.1 147.6L52.3 145.4L53.6 143.2L54.9 141.1L56.2 139.1L57.5 137.2L58.7 135.3L60 133.6L61.3 131.9L62.6 130.3L63.8 128.8L65.1 127.3L66.4 126L67.7 124.7L69 123.4L70.2 122.3L71.5 121.2L72.8 120.1L74.1 119.1L75.4 118.2L76.6 117.3L77.9 116.5L79.2 115.8L80.5 115.1L81.8 114.4L83 113.8L84.3 113.3L85.6 112.8L86.9 112.3L88.1 111.9L89.4 111.5L90.7 111.1L92 110.8L93.3 110.5L94.5 110.3L95.8 110L97.1 109.8L98.4 109.7L99.7 109.5L100.9 109.4L102.2 109.3L103.5 109.2L104.8 109.2L106 109.1L107.3 109.1L108.6 109L109.9 109L111.2 109L112.4 109L113.7 109L115 109L116.3 109L117.6 109L118.8 109L120.1 109L121.4 109L122.7 108.9L124 108.9L125.2 108.8L126.5 108.8L127.8 108.7L129.1 108.6L130.3 108.5L131.6 108.3L132.9 108.2L134.2 108L135.5 107.7L136.7 107.5L138 107.2L139.3 106.9L140.6 106.5L141.9 106.1L143.1 105.7L144.4 105.2L145.7 104.7L147 104.2L148.3 103.6L149.5 102.9L150.8 102.2L152.1 101.5L153.4 100.7L154.6 99.8L155.9 98.9L157.2 97.9L158.5 96.8L159.8 95.7L161 94.6L162.3 93.3L163.6 92L164.9 90.7L166.2 89.2L167.4 87.7L168.7 86.1L170 84.4L171.3 82.7L172.5 80.8L173.8 78.9L175.1 76.9L176.4 74.8L177.7 72.6L178.9 70.4L180.2 68L181.5 65.5L182.8 63L184.1 60.3L185.3 57.6L186.6 54.7L187.9 51.7L189.2 48.7L190.5 45.5L191.7 42.2\" class=\"ed eh\"/><circle cx=\"115\" cy=\"109\" r=\"5\" class=\"ah\"/><text x=\"345\" y=\"20\" text-anchor=\"middle\" class=\"el\">x⁴</text><path d=\"M250 109L440 109\" class=\"ed\"/><path d=\"M345 184L345 34\" class=\"ed\"/><path d=\"M268.3 38.9L269.5 43.4L270.8 47.8L272.1 51.9L273.4 55.8L274.7 59.5L275.9 63L277.2 66.3L278.5 69.4L279.8 72.4L281.1 75.2L282.3 77.8L283.6 80.3L284.9 82.6L286.2 84.8L287.5 86.8L288.7 88.7L290 90.5L291.3 92.2L292.6 93.7L293.8 95.1L295.1 96.5L296.4 97.7L297.7 98.9L299 99.9L300.2 100.9L301.5 101.8L302.8 102.6L304.1 103.3L305.4 104L306.6 104.6L307.9 105.2L309.2 105.7L310.5 106.1L311.8 106.5L313 106.9L314.3 107.2L315.6 107.5L316.9 107.7L318.1 107.9L319.4 108.1L320.7 108.3L322 108.4L323.3 108.5L324.5 108.6L325.8 108.7L327.1 108.8L328.4 108.8L329.7 108.9L330.9 108.9L332.2 108.9L333.5 109L334.8 109L336 109L337.3 109L338.6 109L339.9 109L341.2 109L342.4 109L343.7 109L345 109L346.3 109L347.6 109L348.8 109L350.1 109L351.4 109L352.7 109L354 109L355.2 109L356.5 109L357.8 108.9L359.1 108.9L360.3 108.9L361.6 108.8L362.9 108.8L364.2 108.7L365.5 108.6L366.7 108.5L368 108.4L369.3 108.3L370.6 108.1L371.9 107.9L373.1 107.7L374.4 107.5L375.7 107.2L377 106.9L378.3 106.5L379.5 106.1L380.8 105.7L382.1 105.2L383.4 104.6L384.6 104L385.9 103.3L387.2 102.6L388.5 101.8L389.8 100.9L391 99.9L392.3 98.9L393.6 97.7L394.9 96.5L396.2 95.1L397.4 93.7L398.7 92.2L400 90.5L401.3 88.7L402.5 86.8L403.8 84.8L405.1 82.6L406.4 80.3L407.7 77.8L408.9 75.2L410.2 72.4L411.5 69.4L412.8 66.3L414.1 63L415.3 59.5L416.6 55.8L417.9 51.9L419.2 47.8L420.5 43.4L421.7 38.9\" class=\"ed eh\"/><circle cx=\"345\" cy=\"109\" r=\"5\" class=\"ah\"/><text x=\"575\" y=\"20\" text-anchor=\"middle\" class=\"el\">|x|</text><path d=\"M480 109L670 109\" class=\"ed\"/><path d=\"M575 184L575 34\" class=\"ed\"/><path d=\"M498.3 48.4L499.5 49.4L500.8 50.4L502.1 51.5L503.4 52.5L504.7 53.5L505.9 54.5L507.2 55.5L508.5 56.5L509.8 57.5L511.1 58.5L512.3 59.5L513.6 60.5L514.9 61.5L516.2 62.6L517.5 63.6L518.7 64.6L520 65.6L521.3 66.6L522.6 67.6L523.8 68.6L525.1 69.6L526.4 70.6L527.7 71.6L529 72.7L530.2 73.7L531.5 74.7L532.8 75.7L534.1 76.7L535.4 77.7L536.6 78.7L537.9 79.7L539.2 80.7L540.5 81.7L541.8 82.8L543 83.8L544.3 84.8L545.6 85.8L546.9 86.8L548.1 87.8L549.4 88.8L550.7 89.8L552 90.8L553.3 91.8L554.5 92.8L555.8 93.9L557.1 94.9L558.4 95.9L559.7 96.9L560.9 97.9L562.2 98.9L563.5 99.9L564.8 100.9L566 101.9L567.3 102.9L568.6 104L569.9 105L571.2 106L572.4 107L573.7 108L575 109L576.3 108L577.6 107L578.8 106L580.1 105L581.4 104L582.7 102.9L584 101.9L585.2 100.9L586.5 99.9L587.8 98.9L589.1 97.9L590.3 96.9L591.6 95.9L592.9 94.9L594.2 93.9L595.5 92.8L596.7 91.8L598 90.8L599.3 89.8L600.6 88.8L601.9 87.8L603.1 86.8L604.4 85.8L605.7 84.8L607 83.8L608.3 82.8L609.5 81.7L610.8 80.7L612.1 79.7L613.4 78.7L614.6 77.7L615.9 76.7L617.2 75.7L618.5 74.7L619.8 73.7L621 72.7L622.3 71.6L623.6 70.6L624.9 69.6L626.2 68.6L627.4 67.6L628.7 66.6L630 65.6L631.3 64.6L632.5 63.6L633.8 62.6L635.1 61.5L636.4 60.5L637.7 59.5L638.9 58.5L640.2 57.5L641.5 56.5L642.8 55.5L644.1 54.5L645.3 53.5L646.6 52.5L647.9 51.5L649.2 50.4L650.5 49.4L651.7 48.4\" class=\"ed eh\"/><circle cx=\"575\" cy=\"109\" r=\"5\" class=\"ah\"/></svg>"
+  },
+  {
+   "t": "p",
+   "text": "**Sign chart.** The safest way to use the first test is to mark the critical points on a line and find the sign of f′ in each part. You only need one test value per part. For f(x) = x³ − 6x² + 9x + 2, f′ = 3(x − 1)(x − 3). Take x = 0: 3·(−1)·(−3) = 9, plus. Take x = 2: 3·1·(−1) = −3, minus. Take x = 4: 3·3·1 = 9, plus."
+  },
+  {
+   "t": "cells",
+   "tight": true,
+   "caption": "Sign chart for f′ = 3(x − 1)(x − 3). The sign goes + to − at x = 1 (local maximum) and − to + at x = 3 (local minimum). f rises where f′ is positive and falls where it is negative.",
+   "rows": [
+    {
+     "label": "part",
+     "cells": [
+      {
+       "v": "x < 1",
+       "w": 2
+      },
+      {
+       "v": "1",
+       "hl": true
+      },
+      {
+       "v": "1 < x < 3",
+       "w": 2
+      },
+      {
+       "v": "3",
+       "hl": true
+      },
+      {
+       "v": "x > 3",
+       "w": 2
+      }
+     ]
+    },
+    {
+     "label": "f′",
+     "cells": [
+      {
+       "v": "+",
+       "w": 2
+      },
+      {
+       "v": "0",
+       "hl": true
+      },
+      {
+       "v": "−",
+       "w": 2
+      },
+      {
+       "v": "0",
+       "hl": true
+      },
+      {
+       "v": "+",
+       "w": 2
+      }
+     ]
+    },
+    {
+     "label": "f",
+     "cells": [
+      {
+       "v": "rises",
+       "w": 2
+      },
+      {
+       "v": "max 6",
+       "hl": true
+      },
+      {
+       "v": "falls",
+       "w": 2
+      },
+      {
+       "v": "min 2",
+       "hl": true
+      },
+      {
+       "v": "rises",
+       "w": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "formula",
+   "text": "Let the first non-zero derivative at c be of order n (n ≥ 2). n even: minimum if it is positive, maximum if negative. n odd: neither.",
+   "where": "f′(c) = 0 and all derivatives below order n are 0 at c. Near c the function behaves like f(c) + (constant)·(x − c)ⁿ, and an even power keeps one sign."
+  },
+  {
+   "t": "p",
+   "text": "For x⁴ the first non-zero derivative at 0 is the fourth, 24 > 0: a minimum. For x³ it is the third: neither."
+  },
+  {
+   "t": "p",
+   "text": "A function is **convex** on an interval where f″ ≥ 0 (it bends upward like a cup). On such an interval any local minimum is also the global one. A point where the bending direction changes sign is an **inflection point**. For x³ − 6x² + 9x + 2, f″ = 6x − 12 changes sign at x = 2, so (2, 4) is an inflection point. f″ = 0 alone is not enough: x⁴ has f″(0) = 0 but no change of sign."
+  },
+  {
+   "t": "svg",
+   "caption": "Left: between any two of its points, a convex curve lies on or below the straight line that joins them (dashed), and a flat point is the lowest point. Right: a concave curve lies on or above such lines, and a flat point is the highest point.",
+   "svg": "<svg viewBox='0 0 540 225' width='540' height='225' role='img'><text x=\"130\" y=\"20\" text-anchor=\"middle\" class=\"el\">Convex: f″ ≥ 0</text><path d=\"M20 175.7L240 175.7\" class=\"ed\"/><path d=\"M26.9 39.1L29.5 45.9L32 52.4L34.6 58.8L37.2 65.1L39.8 71.1L42.3 77L44.9 82.7L47.5 88.3L50.1 93.7L52.7 98.9L55.2 103.9L57.8 108.8L60.4 113.5L63 118L65.5 122.4L68.1 126.5L70.7 130.5L73.3 134.4L75.9 138.1L78.4 141.6L81 144.9L83.6 148.1L86.2 151L88.8 153.9L91.3 156.5L93.9 159L96.5 161.3L99.1 163.4L101.6 165.4L104.2 167.2L106.8 168.8L109.4 170.3L112 171.5L114.5 172.6L117.1 173.6L119.7 174.3L122.3 174.9L124.8 175.4L127.4 175.6L130 175.7L132.6 175.6L135.2 175.4L137.7 174.9L140.3 174.3L142.9 173.6L145.5 172.6L148 171.5L150.6 170.3L153.2 168.8L155.8 167.2L158.4 165.4L160.9 163.4L163.5 161.3L166.1 159L168.7 156.5L171.3 153.9L173.8 151L176.4 148.1L179 144.9L181.6 141.6L184.1 138.1L186.7 134.4L189.3 130.5L191.9 126.5L194.5 122.4L197 118L199.6 113.5L202.2 108.8L204.8 103.9L207.3 98.9L209.9 93.7L212.5 88.3L215.1 82.7L217.7 77L220.2 71.1L222.8 65.1L225.4 58.8L228 52.4L230.5 45.9L233.1 39.1\" class=\"ed eh\"/><path d=\"M61.3 115L226.3 56.7\" class=\"ed da\"/><circle cx=\"61.3\" cy=\"115\" r=\"5\" class=\"ah\"/><circle cx=\"226.3\" cy=\"56.7\" r=\"5\" class=\"ah\"/><circle cx=\"130\" cy=\"175.7\" r=\"5\" class=\"ah\"/><text x=\"130\" y=\"197.7\" text-anchor=\"middle\" class=\"el\">min</text><text x=\"410\" y=\"20\" text-anchor=\"middle\" class=\"el\">Concave: f″ ≤ 0</text><path d=\"M300 54.3L520 54.3\" class=\"ed\"/><path d=\"M306.9 190.9L309.5 184.1L312 177.6L314.6 171.2L317.2 164.9L319.8 158.9L322.3 153L324.9 147.3L327.5 141.7L330.1 136.3L332.7 131.1L335.2 126.1L337.8 121.2L340.4 116.5L343 112L345.5 107.6L348.1 103.5L350.7 99.5L353.3 95.6L355.9 91.9L358.4 88.4L361 85.1L363.6 81.9L366.2 79L368.8 76.1L371.3 73.5L373.9 71L376.5 68.7L379.1 66.6L381.6 64.6L384.2 62.8L386.8 61.2L389.4 59.8L392 58.5L394.5 57.4L397.1 56.4L399.7 55.7L402.3 55.1L404.8 54.6L407.4 54.4L410 54.3L412.6 54.4L415.2 54.6L417.7 55.1L420.3 55.7L422.9 56.4L425.5 57.4L428 58.5L430.6 59.8L433.2 61.2L435.8 62.8L438.4 64.6L440.9 66.6L443.5 68.7L446.1 71L448.7 73.5L451.3 76.1L453.8 79L456.4 81.9L459 85.1L461.6 88.4L464.1 91.9L466.7 95.6L469.3 99.5L471.9 103.5L474.5 107.6L477 112L479.6 116.5L482.2 121.2L484.8 126.1L487.3 131.1L489.9 136.3L492.5 141.7L495.1 147.3L497.7 153L500.2 158.9L502.8 164.9L505.4 171.2L508 177.6L510.5 184.1L513.1 190.9\" class=\"ed eh\"/><path d=\"M341.3 115L506.3 173.3\" class=\"ed da\"/><circle cx=\"341.3\" cy=\"115\" r=\"5\" class=\"ah\"/><circle cx=\"506.3\" cy=\"173.3\" r=\"5\" class=\"ah\"/><circle cx=\"410\" cy=\"54.3\" r=\"5\" class=\"ah\"/><text x=\"410\" y=\"42.3\" text-anchor=\"middle\" class=\"el\">max</text></svg>"
+  },
+  {
+   "t": "h",
+   "text": "Absolute maximum and minimum on [a, b]"
+  },
+  {
+   "t": "p",
+   "text": "A continuous function on a **closed** interval [a, b] always reaches a largest and a smallest value. They can only be at critical points or at the ends. So no test is needed: make a list of values and compare."
+  },
+  {
+   "t": "example",
+   "title": "Closed interval",
+   "problem": "Find the absolute maximum and minimum of f(x) = x³ − 6x² + 9x + 2 on [0, 5].",
+   "steps": [
+    "f′ = 3x² − 12x + 9 = 3(x − 1)(x − 3). Critical points: 1 and 3, both inside.",
+    "Values: f(0) = 2, f(1) = 6, f(3) = 27 − 54 + 27 + 2 = 2, f(5) = 125 − 150 + 45 + 2 = 22.",
+    "Largest 22, smallest 2."
+   ],
+   "answer": "max 22 at x = 5; min 2 at x = 0 and x = 3"
+  },
+  {
+   "t": "example",
+   "title": "A point where the slope does not exist",
+   "problem": "Find the absolute maximum and minimum of f(x) = |x² − 4x| on [−1, 5].",
+   "steps": [
+    "Inside the bars: x² − 4x = x(x − 4), which is negative on (0, 4). There f = 4x − x²; elsewhere f = x² − 4x.",
+    "On (0, 4): f′ = 4 − 2x = 0 at x = 2. Outside, 2x − 4 = 0 has no solution in that part.",
+    "At x = 0 and x = 4 there are corners, so f′ does not exist: two more critical points.",
+    "Values: f(−1) = 5, f(0) = 0, f(2) = 4, f(4) = 0, f(5) = 5."
+   ],
+   "answer": "max 5 at x = −1 and x = 5; min 0 at x = 0 and x = 4"
+  },
+  {
+   "t": "example",
+   "title": "Removing |x| first",
+   "problem": "f(x) = x² − 3|x|. Find all local maxima and minima on the real line.",
+   "steps": [
+    "Split at 0, because |x| = x for x ≥ 0 and |x| = −x for x < 0.",
+    "x ≥ 0: f = x² − 3x with slope 2x − 3. It is 0 at x = 1.5, value 2.25 − 4.5 = −2.25.",
+    "x < 0: f = x² + 3x with slope 2x + 3. It is 0 at x = −1.5, value −2.25.",
+    "At 0 the left slope is +3 and the right slope is −3. The slope goes from + to −, so x = 0 is a local maximum with value 0, although f′(0) does not exist.",
+    "For large |x| the function grows without bound, so there is no global maximum."
+   ],
+   "answer": "local (and global) minima −2.25 at x = ±1.5; local maximum 0 at x = 0"
+  },
+  {
+   "t": "p",
+   "text": "On an open interval a maximum may not exist. For example, x on (0, 1) comes close to 1 but never reaches it."
+  },
+  {
+   "t": "h",
+   "text": "Fast results"
+  },
+  {
+   "t": "p",
+   "text": "**Quadratic.** Complete the square: ax² + bx + c = a(x + b/(2a))² + c − b²/(4a). The square is never negative, so:"
+  },
+  {
+   "t": "formula",
+   "text": "ax² + bx + c turns at x = −b/(2a), with value c − b²/(4a)",
+   "where": "a > 0: minimum. a < 0: maximum."
+  },
+  {
+   "t": "p",
+   "text": "**Cubic.** f′ is a quadratic. If f′ has two different real roots (discriminant > 0), the cubic has one local maximum and one local minimum. With a positive leading coefficient, the maximum is at the smaller root and the minimum at the larger one. If the discriminant is ≤ 0, there is neither."
+  },
+  {
+   "t": "p",
+   "text": "**AM ≥ GM** (arithmetic mean ≥ geometric mean). Since (√a − √b)² ≥ 0, we get a + b ≥ 2√(ab)."
+  },
+  {
+   "t": "formula",
+   "text": "(a + b)/2 ≥ √(ab) ;  x + k/x has minimum 2√k, at x = √k",
+   "where": "a, b ≥ 0, with equality when a = b. Second part: x > 0 and k > 0."
+  },
+  {
+   "t": "p",
+   "text": "Read the second result as a balance. When x is tiny, k/x is huge. When x is huge, x itself is huge. The best point is in between, where the two parts are equal. Many cost formulas in computer science have this form: a part that grows with a block size plus a part that shrinks with it."
+  },
+  {
+   "t": "p",
+   "text": "So when the **sum** of two non-negative numbers is fixed, their **product** is largest when they are equal. For example p(1 − p) for a probability p is at most 1/4, at p = 1/2."
+  },
+  {
+   "t": "example",
+   "title": "Minimum of a cost",
+   "problem": "A program costs 4B + 9/B time units for block size B > 0. Find the smallest cost.",
+   "steps": [
+    "The product of the two terms is 4B × 9/B = 36, a constant.",
+    "AM ≥ GM: 4B + 9/B ≥ 2√36 = 12.",
+    "Equality when 4B = 9/B, so B² = 9/4 and B = 1.5.",
+    "Check with calculus: 4 − 9/B² = 0 gives the same B."
+   ],
+   "answer": "12, at B = 1.5"
+  },
+  {
+   "t": "example",
+   "title": "Only whole numbers allowed",
+   "problem": "n is a positive whole number. Find the smallest value of 2n + 35/n.",
+   "steps": [
+    "For real x the minimum is where 2x = 35/x, so x = √17.5 ≈ 4.18.",
+    "The function falls before 4.18 and rises after it. So the best whole number is 4 or 5.",
+    "n = 4: 8 + 8.75 = 16.75. n = 5: 10 + 7 = 17.",
+    "Never just round the real answer: always compute both neighbours."
+   ],
+   "answer": "16.75, at n = 4"
+  },
+  {
+   "t": "example",
+   "title": "From words to a function",
+   "problem": "A box without a lid is made from a square sheet of side 12 cm. Equal squares of side x are cut from the four corners, and the sides are folded up. Which x gives the largest volume?",
+   "steps": [
+    "The bottom is a square of side 12 − 2x and the height is x. So V(x) = x(12 − 2x)², for 0 ≤ x ≤ 6.",
+    "V′ = (12 − 2x)² − 4x(12 − 2x) = (12 − 2x)(12 − 6x). It is 0 at x = 6 and x = 2.",
+    "Values: V(0) = 0, V(2) = 2 × 64 = 128, V(6) = 0."
+   ],
+   "answer": "x = 2 cm, with volume 128 cm³"
+  },
+  {
+   "t": "example",
+   "title": "A function with an exponential",
+   "problem": "Find the local maximum and minimum of f(x) = x²·e^(−x).",
+   "steps": [
+    "f′ = 2x·e^(−x) − x²·e^(−x) = x(2 − x)·e^(−x).",
+    "e^(−x) is always positive, so the sign of f′ is the sign of x(2 − x): − for x < 0, + for 0 < x < 2, − for x > 2.",
+    "At 0 the sign goes − to +: minimum, f(0) = 0. At 2 it goes + to −: maximum, f(2) = 4/e² ≈ 0.541.",
+    "For x → −∞ the function grows without bound, so 4/e² is only a local maximum."
+   ],
+   "answer": "local min 0 at x = 0, local max 4/e² at x = 2"
+  },
+  {
+   "t": "note",
+   "title": "Common mistakes",
+   "text": "Taking f′(c) = 0 as proof of a maximum or minimum. Forgetting the endpoints. Forgetting points where f′ does not exist."
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Question type",
+    "Safe steps",
+    "When the short way fails"
+   ],
+   "rows": [
+    [
+     "Does this cubic have a local max or min?",
+     "Discriminant of f′. Positive: one of each. Zero or negative: none.",
+     "The function is not a cubic."
+    ],
+    [
+     "Formula with |x|",
+     "Split at the point where the inside is 0. Treat each part alone. Compare slopes at the split point.",
+     "Using f′ = 0 only: the split point is often the maximum or minimum."
+    ],
+    [
+     "Largest or smallest value on [a, b]",
+     "Values at critical points inside and at both ends. Compare.",
+     "Open interval or ℝ: check what happens near the ends or for x → ±∞. The same at a point where f has a break."
+    ],
+    [
+     "Statements about f′ (continuous? differentiable?)",
+     "First check that f itself is continuous at the joint. Then write f′ for each part. Compare the values of f′ at the joint, then its slopes.",
+     "Comparing slopes only. A step from 0 to 1 has slope 0 on both sides, but no derivative at the step."
+    ],
+    [
+     "Smallest cost A·x + B/x",
+     "For A, B and x all positive: minimum 2√(AB) at x = √(B/A).",
+     "x must be whole, or √(B/A) is outside the allowed range. Then test the neighbours or the ends."
+    ]
+   ]
+  },
+  {
+   "t": "summary",
+   "items": [
+    "Critical points are the points where f′ = 0 or f′ does not exist. Every local maximum or minimum inside an interval is a critical point.",
+    "A critical point is only a candidate: x³ at 0 is flat but neither.",
+    "First derivative test (f continuous at c): f′ from + to − means local maximum, − to + means local minimum, same sign on both sides means neither.",
+    "Second derivative test when f′(c) = 0: f″(c) < 0 maximum, f″(c) > 0 minimum, f″(c) = 0 no conclusion.",
+    "If the first non-zero derivative at c has even order n, there is a minimum (positive) or maximum (negative). If n is odd: neither.",
+    "A continuous function on [a, b] has an absolute maximum and minimum. Compare its values at the critical points and at both ends.",
+    "ax² + bx + c turns at x = −b/(2a), with value c − b²/(4a).",
+    "A cubic has one local maximum and one local minimum if f′ has two different real roots, otherwise none.",
+    "For x > 0 and k > 0, x + k/x is smallest at x = √k with value 2√k. With a fixed sum, a product of two non-negative numbers is largest when they are equal.",
+    "Convex (f″ ≥ 0): every local minimum is global. An inflection point is where f″ changes sign.",
+    "Main traps: forgetting the endpoints, forgetting points without a derivative, and giving the place c when the value f(c) is asked."
+   ]
+  },
+  {
+   "t": "check",
+   "q": "Find the minimum of 2x² − 8x + 11.",
+   "a": "x = 8/4 = 2, value 8 − 16 + 11 = 3."
+  },
+  {
+   "t": "check",
+   "q": "Does f(x) = x³ + 3x² + 5x have a local maximum?",
+   "a": "f′ = 3x² + 6x + 5 has discriminant 36 − 60 = −24 < 0, so f′ is never 0 (it is always positive). No local maximum or minimum."
+  },
+  {
+   "t": "check",
+   "q": "Find the minimum of |x − 2| + |x + 1|.",
+   "a": "For −1 ≤ x ≤ 2 the sum is the distance between −1 and 2, which is 3. Outside it is larger. The minimum is 3, reached at every x in [−1, 2]."
+  },
+  {
+   "t": "check",
+   "q": "f′(x) = (x − 1)²(x − 4). Where are the local extremes?",
+   "a": "At x = 1 the sign of f′ does not change (the square is never negative): neither. At x = 4 it changes from − to +: local minimum."
+  }
+ ]
+}

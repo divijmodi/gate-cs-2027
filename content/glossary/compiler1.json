@@ -1,0 +1,514 @@
+[
+  {
+    "term": "Compiler",
+    "meaning": "A program that translates a whole source program into another language, usually machine code, and reports errors.",
+    "topic": "compiler-lexical"
+  },
+  {
+    "term": "Interpreter",
+    "meaning": "A program that carries out the source program directly and does not produce a target program.",
+    "topic": "compiler-lexical"
+  },
+  {
+    "term": "Preprocessor",
+    "meaning": "Handles lines such as #include and #define before the compiler reads the text.",
+    "topic": "compiler-lexical"
+  },
+  {
+    "term": "Assembler",
+    "meaning": "Turns assembly code into machine code.",
+    "topic": "compiler-lexical"
+  },
+  {
+    "term": "Linker",
+    "meaning": "Joins object files and libraries into one program.",
+    "topic": "compiler-lexical"
+  },
+  {
+    "term": "Loader",
+    "meaning": "Puts a program into memory and starts it.",
+    "topic": "compiler-lexical"
+  },
+  {
+    "term": "Phase (compiler)",
+    "meaning": "One step of a compiler, such as lexical analysis. It takes one form of the program and gives another.",
+    "topic": "compiler-lexical"
+  },
+  {
+    "term": "Pass",
+    "meaning": "One reading of the whole program or of its intermediate form. Several phases can share one pass.",
+    "topic": "compiler-lexical"
+  },
+  {
+    "term": "Front end",
+    "meaning": "The compiler part that depends on the source language: analysis and making intermediate code.",
+    "topic": "compiler-lexical"
+  },
+  {
+    "term": "Back end",
+    "meaning": "The compiler part that depends on the target machine: machine-dependent optimisation and code generation.",
+    "topic": "compiler-lexical"
+  },
+  {
+    "term": "Lexer",
+    "meaning": "The first phase, also called scanner or lexical analyser. It groups characters into tokens.",
+    "topic": "compiler-lexical"
+  },
+  {
+    "term": "Lexeme",
+    "meaning": "The actual characters in the program that form one token, such as height.",
+    "topic": "compiler-lexical"
+  },
+  {
+    "term": "Token",
+    "meaning": "The class of a lexeme, such as id or number, often with an attribute value.",
+    "topic": "compiler-lexical"
+  },
+  {
+    "term": "Pattern (token)",
+    "meaning": "The rule that says which strings belong to a token class, usually a regular expression.",
+    "topic": "compiler-lexical"
+  },
+  {
+    "term": "Symbol table",
+    "meaning": "A table with the name, type, scope and address of every identifier. All phases can use it.",
+    "topic": "compiler-lexical"
+  },
+  {
+    "term": "Longest match",
+    "meaning": "The lexer takes the longest piece of input that fits some pattern. Also called maximal munch.",
+    "topic": "compiler-lexical"
+  },
+  {
+    "term": "Lexical error",
+    "meaning": "Text that cannot be made into any token, such as a string that is never closed.",
+    "topic": "compiler-lexical"
+  },
+  {
+    "term": "Syntax error",
+    "meaning": "The tokens are fine but their order breaks the grammar, such as a missing semicolon.",
+    "topic": "compiler-lexical"
+  },
+  {
+    "term": "Semantic error",
+    "meaning": "The structure is fine but the meaning or type is wrong, such as an undeclared variable.",
+    "topic": "compiler-lexical"
+  },
+  {
+    "term": "Lex",
+    "meaning": "A tool that builds a lexer from regular expressions. Flex is a newer version.",
+    "topic": "compiler-lexical"
+  },
+  {
+    "term": "Panic mode",
+    "meaning": "Simple error recovery: skip input until a safe point, then go on.",
+    "topic": "compiler-lexical"
+  },
+  {
+    "term": "Parser",
+    "meaning": "The phase that checks the order of the tokens against the grammar and builds a tree.",
+    "topic": "compiler-ll"
+  },
+  {
+    "term": "CFG",
+    "meaning": "Rules with one variable on the left side and any row of variables and terminals on the right side.",
+    "topic": "compiler-ll",
+    "full": "Context-free grammar"
+  },
+  {
+    "term": "Terminal",
+    "meaning": "A symbol of a grammar that is not replaced any more; for a parser, a token.",
+    "topic": "compiler-ll"
+  },
+  {
+    "term": "Nonterminal",
+    "meaning": "A symbol that is replaced by the right side of a rule. Also called variable.",
+    "topic": "compiler-ll"
+  },
+  {
+    "term": "Leftmost derivation",
+    "meaning": "A derivation that always replaces the leftmost variable.",
+    "topic": "compiler-ll"
+  },
+  {
+    "term": "Sentential form",
+    "meaning": "Any row of symbols that can be derived from the start symbol.",
+    "topic": "compiler-ll"
+  },
+  {
+    "term": "Parse tree",
+    "meaning": "A tree that shows which rules were used. Its leaves, read left to right, are the input.",
+    "topic": "compiler-ll"
+  },
+  {
+    "term": "Ambiguous grammar",
+    "meaning": "A grammar in which some string has two different parse trees.",
+    "topic": "compiler-ll"
+  },
+  {
+    "term": "Top-down parsing",
+    "meaning": "Growing the parse tree from the start symbol down to the tokens.",
+    "topic": "compiler-ll"
+  },
+  {
+    "term": "Recursive descent",
+    "meaning": "Top-down parsing with one procedure for each variable.",
+    "topic": "compiler-ll"
+  },
+  {
+    "term": "Predictive parser",
+    "meaning": "A top-down parser that never goes back, because the next token tells it the rule.",
+    "topic": "compiler-ll"
+  },
+  {
+    "term": "Backtracking (parsing)",
+    "meaning": "Trying a rule, failing, going back and trying another one.",
+    "topic": "compiler-ll"
+  },
+  {
+    "term": "Left recursion",
+    "meaning": "A variable can derive a string that begins with itself, as in A → Aα.",
+    "topic": "compiler-ll"
+  },
+  {
+    "term": "Left factoring",
+    "meaning": "Taking out the common beginning of two rules, so that the choice is made later.",
+    "topic": "compiler-ll"
+  },
+  {
+    "term": "Nullable",
+    "meaning": "A variable that can derive the empty string ε.",
+    "topic": "compiler-ll"
+  },
+  {
+    "term": "ε",
+    "meaning": "The empty string. It has length 0.",
+    "topic": "compiler-ll"
+  },
+  {
+    "term": "FIRST",
+    "meaning": "The terminals that can begin a string derived from α, and ε if α can derive ε.",
+    "topic": "compiler-ll"
+  },
+  {
+    "term": "FOLLOW",
+    "meaning": "The terminals that can come directly after a variable. $ means end of input; ε is never in it.",
+    "topic": "compiler-ll"
+  },
+  {
+    "term": "$",
+    "meaning": "The sign for the end of the input.",
+    "topic": "compiler-ll"
+  },
+  {
+    "term": "LL(1)",
+    "meaning": "A top-down method in which one next token is enough to choose the rule. Every table cell has at most one rule.",
+    "topic": "compiler-ll",
+    "full": "Left to right, leftmost derivation, 1 token of lookahead"
+  },
+  {
+    "term": "Lookahead",
+    "meaning": "The next token or tokens that the parser looks at before it decides.",
+    "topic": "compiler-ll"
+  },
+  {
+    "term": "Bottom-up parsing",
+    "meaning": "Building the parse tree from the tokens up to the start symbol.",
+    "topic": "compiler-lr"
+  },
+  {
+    "term": "Shift",
+    "meaning": "Move the next token onto the stack.",
+    "topic": "compiler-lr"
+  },
+  {
+    "term": "Reduce",
+    "meaning": "Replace the right side of a rule on top of the stack by its left side.",
+    "topic": "compiler-lr"
+  },
+  {
+    "term": "Handle",
+    "meaning": "The right side that must be reduced next, at its exact place.",
+    "topic": "compiler-lr"
+  },
+  {
+    "term": "Viable prefix",
+    "meaning": "A row of symbols that can be on the stack of a correct bottom-up run.",
+    "topic": "compiler-lr"
+  },
+  {
+    "term": "LR(0) item",
+    "meaning": "A rule with a dot that shows how much of the right side has been seen.",
+    "topic": "compiler-lr"
+  },
+  {
+    "term": "Completed item",
+    "meaning": "An item with the dot at the end. The rule can be reduced.",
+    "topic": "compiler-lr"
+  },
+  {
+    "term": "Closure (LR)",
+    "meaning": "Adding the rules of every variable that stands after a dot, with the dot at their beginning.",
+    "topic": "compiler-lr"
+  },
+  {
+    "term": "GOTO",
+    "meaning": "The state reached when a symbol has been put on the stack. Also the variable part of the LR table.",
+    "topic": "compiler-lr"
+  },
+  {
+    "term": "Kernel item",
+    "meaning": "An item of a state that came from moving the dot, not from closure. The start item is one too.",
+    "topic": "compiler-lr"
+  },
+  {
+    "term": "Augmented grammar",
+    "meaning": "The grammar with an extra start rule S' → S, which marks acceptance.",
+    "topic": "compiler-lr"
+  },
+  {
+    "term": "LR",
+    "meaning": "The family of bottom-up table parsers.",
+    "topic": "compiler-lr",
+    "full": "Left to right, rightmost derivation in reverse"
+  },
+  {
+    "term": "SLR(1)",
+    "meaning": "Reduces A → α only when the next token is in FOLLOW(A).",
+    "topic": "compiler-lr",
+    "full": "Simple LR"
+  },
+  {
+    "term": "CLR(1)",
+    "meaning": "Keeps the exact lookahead in every item. Also written LR(1). Strongest and largest.",
+    "topic": "compiler-lr",
+    "full": "Canonical LR"
+  },
+  {
+    "term": "LALR(1)",
+    "meaning": "Merges CLR states with the same core. It has as many states as SLR.",
+    "topic": "compiler-lr",
+    "full": "Lookahead LR"
+  },
+  {
+    "term": "Core",
+    "meaning": "The items of an LR(1) state without their lookaheads.",
+    "topic": "compiler-lr"
+  },
+  {
+    "term": "Shift-reduce conflict",
+    "meaning": "One table cell holds a shift and a reduction.",
+    "topic": "compiler-lr",
+    "full": "SR conflict"
+  },
+  {
+    "term": "Reduce-reduce conflict",
+    "meaning": "One table cell holds two different reductions.",
+    "topic": "compiler-lr",
+    "full": "RR conflict"
+  },
+  {
+    "term": "Dangling else",
+    "meaning": "The question of which if an else belongs to. The usual answer is the nearest one.",
+    "topic": "compiler-lr"
+  },
+  {
+    "term": "Yacc",
+    "meaning": "A tool that builds an LALR(1) parser from a grammar. Bison is a newer version.",
+    "topic": "compiler-lr"
+  },
+  {
+    "term": "Operator grammar",
+    "meaning": "A grammar with no ε-rules and no two variables side by side in a right side.",
+    "topic": "compiler-lr"
+  },
+  {
+    "term": "DCFL",
+    "meaning": "A language that a deterministic pushdown automaton accepts. Exactly these have an LR(1) grammar.",
+    "topic": "compiler-lr",
+    "full": "Deterministic context-free language"
+  },
+  {
+    "term": "Syntax-directed translation",
+    "meaning": "Doing the translation by attaching calculations or actions to grammar rules.",
+    "topic": "compiler-sdt"
+  },
+  {
+    "term": "SDD",
+    "meaning": "A grammar with attributes and semantic rules.",
+    "topic": "compiler-sdt",
+    "full": "Syntax-directed definition"
+  },
+  {
+    "term": "SDT scheme",
+    "meaning": "A grammar with program pieces placed inside the right sides.",
+    "topic": "compiler-sdt",
+    "full": "Syntax-directed translation scheme"
+  },
+  {
+    "term": "Attribute (grammar)",
+    "meaning": "Information stored at a parse tree node, such as a value or a type.",
+    "topic": "compiler-sdt"
+  },
+  {
+    "term": "Semantic rule",
+    "meaning": "A rule that says how an attribute is computed.",
+    "topic": "compiler-sdt"
+  },
+  {
+    "term": "Annotated parse tree",
+    "meaning": "A parse tree with the attribute values written at its nodes.",
+    "topic": "compiler-sdt"
+  },
+  {
+    "term": "Synthesized attribute",
+    "meaning": "An attribute computed from the children of the node. It moves information up.",
+    "topic": "compiler-sdt"
+  },
+  {
+    "term": "Inherited attribute",
+    "meaning": "An attribute computed from the parent, the siblings or the node itself. It moves information down or sideways.",
+    "topic": "compiler-sdt"
+  },
+  {
+    "term": "Dependency graph (SDD)",
+    "meaning": "A graph with an arrow from each attribute to the attributes that need it.",
+    "topic": "compiler-sdt"
+  },
+  {
+    "term": "S-attributed",
+    "meaning": "An SDD with only synthesized attributes.",
+    "topic": "compiler-sdt"
+  },
+  {
+    "term": "L-attributed",
+    "meaning": "An SDD in which inherited attributes use only the head's inherited attributes and symbols to the left.",
+    "topic": "compiler-sdt"
+  },
+  {
+    "term": "Attribute grammar",
+    "meaning": "An SDD whose rules have no side effects.",
+    "topic": "compiler-sdt"
+  },
+  {
+    "term": "AST",
+    "meaning": "A small tree with operators as inner nodes and operands as leaves, without helper variables and brackets.",
+    "topic": "compiler-sdt",
+    "full": "Abstract syntax tree"
+  },
+  {
+    "term": "Postfix notation",
+    "meaning": "Each operator comes after its operands: 2 3 + means 2 + 3.",
+    "topic": "compiler-sdt"
+  },
+  {
+    "term": "Marker",
+    "meaning": "An extra variable with the rule M → ε, used to run an action in the middle of a rule.",
+    "topic": "compiler-sdt"
+  },
+  {
+    "term": "Associativity",
+    "meaning": "The side from which equal operators are grouped.",
+    "topic": "compiler-sdt"
+  },
+  {
+    "term": "Precedence",
+    "meaning": "Which operator is done first when there are no brackets.",
+    "topic": "compiler-sdt"
+  },
+  {
+    "term": "Runtime environment",
+    "meaning": "The memory layout and rules that a compiled program uses while it runs.",
+    "topic": "compiler-runtime"
+  },
+  {
+    "term": "Activation",
+    "meaning": "One execution of a function body.",
+    "topic": "compiler-runtime"
+  },
+  {
+    "term": "Activation tree",
+    "meaning": "A tree of all calls of a run. The children of a node are the calls it makes itself.",
+    "topic": "compiler-runtime"
+  },
+  {
+    "term": "Activation record",
+    "meaning": "Also called stack frame. The memory block for one activation: parameters, links, saved registers, locals and temporaries.",
+    "topic": "compiler-runtime"
+  },
+  {
+    "term": "Control link",
+    "meaning": "A pointer to the activation record of the caller. Also called dynamic link.",
+    "topic": "compiler-runtime"
+  },
+  {
+    "term": "Access link",
+    "meaning": "A pointer to the record of the enclosing function. Also called static link.",
+    "topic": "compiler-runtime"
+  },
+  {
+    "term": "Display",
+    "meaning": "An array with one pointer for each nesting depth, so outer variables are reached in one step.",
+    "topic": "compiler-runtime"
+  },
+  {
+    "term": "Calling sequence",
+    "meaning": "The steps at a function call: store arguments and return address, make a record, jump.",
+    "topic": "compiler-runtime"
+  },
+  {
+    "term": "Static allocation",
+    "meaning": "Addresses are fixed at compile time. Recursion is not possible with it.",
+    "topic": "compiler-runtime"
+  },
+  {
+    "term": "Heap (memory)",
+    "meaning": "The memory area for data that is requested during the run and can outlive the call.",
+    "topic": "compiler-runtime"
+  },
+  {
+    "term": "Dangling pointer",
+    "meaning": "A pointer to memory that has already been freed or removed.",
+    "topic": "compiler-runtime"
+  },
+  {
+    "term": "Memory leak",
+    "meaning": "Memory that is no longer used but was never freed.",
+    "topic": "compiler-runtime"
+  },
+  {
+    "term": "Garbage collection",
+    "meaning": "Automatic freeing of heap memory that the program can no longer reach.",
+    "topic": "compiler-runtime"
+  },
+  {
+    "term": "Static scoping",
+    "meaning": "A name refers to the nearest enclosing declaration in the program text. Also called lexical scoping.",
+    "topic": "compiler-runtime"
+  },
+  {
+    "term": "Dynamic scoping",
+    "meaning": "A name refers to the declaration in the most recent call that is still running.",
+    "topic": "compiler-runtime"
+  },
+  {
+    "term": "Call by value",
+    "meaning": "The function gets a copy of the argument.",
+    "topic": "compiler-runtime"
+  },
+  {
+    "term": "Call by reference",
+    "meaning": "The function gets the address of the argument.",
+    "topic": "compiler-runtime"
+  },
+  {
+    "term": "Copy-restore",
+    "meaning": "The value is copied in at the call and copied back at the return. Also called value-result.",
+    "topic": "compiler-runtime"
+  },
+  {
+    "term": "Call by name",
+    "meaning": "The argument is computed again each time the parameter is used.",
+    "topic": "compiler-runtime"
+  }
+]

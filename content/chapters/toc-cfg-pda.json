@@ -1,0 +1,668 @@
+{
+ "id": "toc-cfg-pda",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "Why a finite automaton is not enough"
+  },
+  {
+   "t": "p",
+   "text": "A compiler must check that every opening bracket has its closing bracket. The nesting can be as deep as the programmer likes. A finite automaton has a fixed number of states, so it cannot count without limit. We need two new tools: a **context-free grammar (CFG)**, which generates nested structures, and a **pushdown automaton (PDA)**, which recognises them by using a stack. Both describe the same class: the **context-free languages (CFL)**."
+  },
+  {
+   "t": "h",
+   "text": "Context-free grammars"
+  },
+  {
+   "t": "p",
+   "text": "A grammar has **terminals** (the real symbols, written a, b, c), **variables** or non-terminals (helper names, written S, A, B), one **start variable** (usually S) and **rules**. In a context-free grammar the left side of every rule is **exactly one variable**. So a variable may be replaced wherever it stands, whatever is around it. That is the meaning of \"context-free\". S → x | y is short for two rules."
+  },
+  {
+   "t": "p",
+   "text": "Take S → aSb | ε. Each use of the first rule adds one a on the left and one b on the right. So the language is {aⁿbⁿ : n ≥ 0}. A **derivation** is the list of replacement steps: S ⇒ aSb ⇒ aaSbb ⇒ aabb."
+  },
+  {
+   "t": "p",
+   "text": "A **parse tree** shows the same thing without the order of steps. The root is S, the children of a variable are the symbols of the rule used, and the leaves read from left to right give the string (called the yield)."
+  },
+  {
+   "t": "tree",
+   "root": {
+    "label": "S",
+    "children": [
+     {
+      "label": "a",
+      "shape": "box"
+     },
+     {
+      "label": "S",
+      "children": [
+       {
+        "label": "a",
+        "shape": "box"
+       },
+       {
+        "label": "S",
+        "children": [
+         {
+          "label": "ε",
+          "shape": "box"
+         }
+        ]
+       },
+       {
+        "label": "b",
+        "shape": "box"
+       }
+      ]
+     },
+     {
+      "label": "b",
+      "shape": "box"
+     }
+    ]
+   },
+   "caption": "Parse tree of aabb. Circles are variables and boxes are leaves. Read the leaves from left to right: a a ε b b."
+  },
+  {
+   "t": "p",
+   "text": "When a string of symbols holds several variables, you may choose which to replace. A **leftmost derivation** always replaces the leftmost variable, a **rightmost derivation** the rightmost one. Each parse tree has exactly one leftmost and exactly one rightmost derivation, because the tree fixes the rule and the direction fixes the order."
+  },
+  {
+   "t": "h",
+   "text": "Grammar patterns worth knowing"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Language",
+    "Grammar"
+   ],
+   "rows": [
+    [
+     "aⁿb²ⁿ, n ≥ 0",
+     "S → aSbb | ε"
+    ],
+    [
+     "palindromes over {a, b}",
+     "S → aSa | bSb | a | b | ε"
+    ],
+    [
+     "equal number of a and b, any order",
+     "S → aSbS | bSaS | ε"
+    ],
+    [
+     "aⁿbᵐcⁿ",
+     "S → aSc | B,  B → bB | ε"
+    ],
+    [
+     "aⁿbⁿcᵐ",
+     "S → AB,  A → aAb | ε,  B → cB | ε"
+    ],
+    [
+     "balanced brackets",
+     "S → (S)S | ε"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The rule of thumb: matched symbols must be made **by the same rule, from outside to inside**. Things standing side by side get their own variables. A right-linear grammar (rules A → aB or A → a or A → ε) is a special CFG, so every regular language is a CFL."
+  },
+  {
+   "t": "h",
+   "text": "Finding the language of a given grammar"
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "Solve the variables that depend on no other variable. For example B → b | bB gives one or more b.",
+    "Put the result into the rules above, up to S.",
+    "Write the 3 or 4 shortest strings and test your answer, and the options, with them."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "For claims about counts, use induction over the rules: work out the lowest and the highest that each rule can add. If every rule respects the claim, the claim holds for all strings. To disprove a claim, one short string is enough. Testing a few strings never proves \"for every string\"."
+  },
+  {
+   "t": "example",
+   "title": "Example 1: a claim about counts",
+   "problem": "S → aSBa | b,  B → bb | b. Is it true for every generated string that the number of b is at most the number of a plus 1?",
+   "steps": [
+    "Suppose the first rule is used k times. Each use adds exactly 2 symbols a, so the number of a is 2k.",
+    "Each use also makes one B, which gives 1 or 2 symbols b. The last S gives one b.",
+    "So the number of b lies between k + 1 and 2k + 1.",
+    "The largest value 2k + 1 equals (number of a) + 1.",
+    "Test: b (0 and 1), abba (2 and 2), abbba (2 and 3). All fit."
+   ],
+   "answer": "Yes. It is true for every string."
+  },
+  {
+   "t": "h",
+   "text": "Ambiguous grammars"
+  },
+  {
+   "t": "p",
+   "text": "A grammar is **ambiguous** if **some** string has two different parse trees. Equivalently, some string has two different leftmost derivations. This matters in practice, because the tree gives the meaning."
+  },
+  {
+   "t": "tree",
+   "root": {
+    "label": "E",
+    "children": [
+     {
+      "label": "E",
+      "children": [
+       {
+        "label": "E",
+        "children": [
+         {
+          "label": "9",
+          "shape": "box"
+         }
+        ]
+       },
+       {
+        "label": "−",
+        "shape": "box"
+       },
+       {
+        "label": "E",
+        "children": [
+         {
+          "label": "4",
+          "shape": "box"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "−",
+      "shape": "box"
+     },
+     {
+      "label": "E",
+      "children": [
+       {
+        "label": "2",
+        "shape": "box"
+       }
+      ]
+     }
+    ]
+   },
+   "caption": "Grammar E → E − E | number, string 9 − 4 − 2, first tree: (9 − 4) − 2 = 3."
+  },
+  {
+   "t": "tree",
+   "root": {
+    "label": "E",
+    "children": [
+     {
+      "label": "E",
+      "children": [
+       {
+        "label": "9",
+        "shape": "box"
+       }
+      ]
+     },
+     {
+      "label": "−",
+      "shape": "box"
+     },
+     {
+      "label": "E",
+      "children": [
+       {
+        "label": "E",
+        "children": [
+         {
+          "label": "4",
+          "shape": "box"
+         }
+        ]
+       },
+       {
+        "label": "−",
+        "shape": "box"
+       },
+       {
+        "label": "E",
+        "children": [
+         {
+          "label": "2",
+          "shape": "box"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "caption": "The second tree of the same string: 9 − (4 − 2) = 7. Two trees, so the grammar is ambiguous."
+  },
+  {
+   "t": "p",
+   "text": "The cure is to write a grammar that allows only the tree you want: E → E − T | T, T → number. Now the recursion is only on the left, so 9 − 4 − 2 can only mean (9 − 4) − 2. For operators of different strength, use one variable per level: E → E + T | T, T → T * F | F, F → (E) | id. The operator deepest in the grammar (nearest to id) binds most tightly."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "Two derivations in a mixed order do **not** prove ambiguity. They may belong to the same tree. You need two trees, two leftmost or two rightmost derivations.",
+    "Warning signs: A → A…A as in E → E − E, a rule such as S → SS, or two rules that can add the same symbol in a different order.",
+    "If you find no string with two trees, that proves nothing. Whether a given CFG is ambiguous is **undecidable** in general: no algorithm answers it for every grammar.",
+    "A **language** is **inherently ambiguous** if every grammar for it is ambiguous. The standard example is {aⁱbʲcᵏ : i = j or j = k}. Strings aⁿbⁿcⁿ fit both conditions."
+   ]
+  },
+  {
+   "t": "formula",
+   "text": "number of parse trees of E → E + E | id  =  C(2n, n)/(n + 1)",
+   "where": "n = number of + signs. Values for n = 1 to 5: 1, 2, 5, 14, 42. These are the Catalan numbers: choose which + is the root, then multiply the choices for its left and right parts."
+  },
+  {
+   "t": "h",
+   "text": "Cleaning a grammar"
+  },
+  {
+   "t": "p",
+   "text": "Do the steps in this order: **ε-rules**, then **unit rules** (A → B), then variables that generate no terminal string, then symbols that cannot be reached from S. Symbols of the last two kinds are called **useless**, because they never help to make a string. After ε-removal, the language is the same except that ε itself is lost, and it is added back with S → ε for the start variable if needed."
+  },
+  {
+   "t": "example",
+   "title": "Example 2: remove ε-rules and unit rules",
+   "problem": "S → aSb | A,  A → cA | ε. Clean it (ignore the string ε).",
+   "steps": [
+    "A can become ε. S can become A, so S can become ε too. Both are called nullable.",
+    "For each rule with a nullable variable, add a copy without it. S → aSb gives also S → ab. A → cA gives also A → c. Drop A → ε.",
+    "Now: S → aSb | ab | A,  A → cA | c.",
+    "Unit rule S → A: copy the rules of A to S.",
+    "Result: S → aSb | ab | cA | c,  A → cA | c."
+   ],
+   "answer": "S → aSb | ab | cA | c,  A → cA | c. It generates aⁿcᵐbⁿ except ε."
+  },
+  {
+   "t": "p",
+   "text": "The order of the last two steps matters. Take S → AB | a, A → a, B → bB. B never ends, so remove it with every rule that uses it: S → a, A → a. Only now A is unreachable and goes too. If you test reachability first, A stays by mistake."
+  },
+  {
+   "t": "h",
+   "text": "Normal forms and derivation length"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Chomsky normal form (CNF)**: every rule is A → BC (two variables) or A → a (one terminal). S → ε is allowed for the start variable only, which then never appears on a right side.",
+    "**Greibach normal form (GNF)**: every rule is A → aα, where a is one terminal and α is a string of variables, possibly empty. Again S → ε is allowed for the start variable only."
+   ]
+  },
+  {
+   "t": "formula",
+   "text": "CNF: 2n − 1 steps.   GNF: n steps.",
+   "where": "for deriving a string of length n ≥ 1"
+  },
+  {
+   "t": "p",
+   "text": "Why 2n − 1: a rule A → BC makes the string one symbol longer, and you start with one symbol, so you need n − 1 of them. Then each of the n variables becomes a terminal: n more steps. In GNF each step produces exactly one terminal, so n steps."
+  },
+  {
+   "t": "example",
+   "title": "Example 3: convert to CNF and count steps",
+   "problem": "Convert S → aSb | ab to CNF. How many steps derive a³b³?",
+   "steps": [
+    "Replace terminals inside longer rules by variables: A → a, B → b. Now S → ASB | AB.",
+    "S → ASB has three variables. Split it: S → AX, X → SB.",
+    "CNF: S → AX | AB,  X → SB,  A → a,  B → b.",
+    "The string a³b³ has length n = 6. Steps = 2·6 − 1."
+   ],
+   "answer": "11 steps, for this or any other CNF grammar of the language."
+  },
+  {
+   "t": "p",
+   "text": "In CNF every inner node of the parse tree has two children, except just above the leaves. So a tree whose longest path has h arrows has at most 2^(h−1) leaves. This fact is used in the pumping lemma for CFLs."
+  },
+  {
+   "t": "h",
+   "text": "CYK: is this string in the language?"
+  },
+  {
+   "t": "p",
+   "text": "The **CYK algorithm** (Cocke, Younger, Kasami) decides membership for a CNF grammar. For every substring it lists the variables that can generate it. Short substrings come first. A longer substring is cut in two in every possible way, and A is added if A → BC, with B able to make the left part and C the right part. The string is accepted if S is listed for the whole string. There are about n²/2 substrings and up to n cuts for each, so the time is O(n³) for a fixed grammar."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Length",
+    "start 1",
+    "start 2",
+    "start 3",
+    "start 4"
+   ],
+   "rows": [
+    [
+     "1",
+     "A",
+     "A",
+     "B",
+     "B"
+    ],
+    [
+     "2",
+     "–",
+     "S",
+     "–",
+     ""
+    ],
+    [
+     "3",
+     "–",
+     "X",
+     "",
+     ""
+    ],
+    [
+     "4",
+     "S",
+     "",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "This is the table for `aabb` with the grammar of Example 3. The substring at start 2 with length 2 is ab, made by S → AB. The substring abb (start 2, length 3) is S followed by B, so X. The whole string is A followed by X, so S. Accepted."
+  },
+  {
+   "t": "h",
+   "text": "Pushdown automata"
+  },
+  {
+   "t": "p",
+   "text": "A **pushdown automaton (PDA)** is a finite automaton plus a **stack**, a pile where you can only see, remove (pop) or add (push) at the top. A move looks at the state, the next input symbol (or ε for no reading) and the top of the stack. It changes the state and replaces the top symbol by a string. We write `a, X / YX`: read a, the top is X, put Y on top of X. `b, Y / ε` pops Y. Z is the bottom marker that is on the stack at the start. Other notations, such as `a/X/YX`, mean the same move."
+  },
+  {
+   "t": "graph",
+   "nodes": [
+    {
+     "id": "q",
+     "label": "q",
+     "x": 0,
+     "y": 0,
+     "shape": "circle",
+     "double": false,
+     "start": true,
+     "hl": false
+    },
+    {
+     "id": "r",
+     "label": "r",
+     "x": 2.3,
+     "y": 0,
+     "shape": "circle",
+     "double": false,
+     "start": false,
+     "hl": false
+    },
+    {
+     "id": "f",
+     "label": "f",
+     "x": 4,
+     "y": 0,
+     "shape": "circle",
+     "double": true,
+     "start": false,
+     "hl": false
+    }
+   ],
+   "edges": [
+    {
+     "from": "q",
+     "to": "q",
+     "label": "a, Z / AZ\na, A / AA",
+     "dir": true,
+     "curve": 0,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "q",
+     "to": "r",
+     "label": "b, A / ε",
+     "dir": true,
+     "curve": 0,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "r",
+     "to": "r",
+     "label": "b, A / ε",
+     "dir": true,
+     "curve": 0,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "r",
+     "to": "f",
+     "label": "ε, Z / Z",
+     "dir": true,
+     "curve": 0,
+     "dash": false,
+     "hl": false
+    }
+   ],
+   "caption": "PDA for aⁿbⁿ with n ≥ 1. The loop at q has two moves: push an A for each a. The loop at r pops one A for each b. Accept when only Z is left."
+  },
+  {
+   "t": "cells",
+   "tight": true,
+   "rows": [
+    {
+     "label": "top",
+     "cells": [
+      {
+       "v": "",
+       "w": 1
+      },
+      {
+       "v": "",
+       "w": 1
+      },
+      {
+       "v": "A",
+       "w": 1,
+       "hl": true
+      },
+      {
+       "v": "",
+       "w": 1
+      },
+      {
+       "v": "",
+       "w": 1
+      }
+     ]
+    },
+    {
+     "label": "",
+     "cells": [
+      {
+       "v": ""
+      },
+      {
+       "v": "A",
+       "hl": true
+      },
+      {
+       "v": "A"
+      },
+      {
+       "v": "A",
+       "hl": true
+      },
+      {
+       "v": ""
+      }
+     ]
+    },
+    {
+     "label": "bottom",
+     "cells": [
+      {
+       "v": "Z",
+       "hl": true
+      },
+      {
+       "v": "Z"
+      },
+      {
+       "v": "Z"
+      },
+      {
+       "v": "Z"
+      },
+      {
+       "v": "Z",
+       "hl": true
+      }
+     ]
+    },
+    {
+     "label": "after",
+     "cells": [
+      {
+       "v": "start"
+      },
+      {
+       "v": "a"
+      },
+      {
+       "v": "aa"
+      },
+      {
+       "v": "aab"
+      },
+      {
+       "v": "aabb"
+      }
+     ]
+    }
+   ],
+   "caption": "The stack while reading aabb. The top symbol is highlighted. After aabb only Z is left, so the PDA moves to f and accepts."
+  },
+  {
+   "t": "p",
+   "text": "A PDA may accept in two ways: by **final state** (input finished in a final state, whatever is on the stack) or by **empty stack** (input finished and the stack completely empty). For nondeterministic PDAs both ways accept the same class of languages. Always check which one the question uses."
+  },
+  {
+   "t": "p",
+   "text": "**From CFG to PDA**: put S on the stack. If the top is a variable, replace it by the right side of one of its rules (an ε-move). If the top is a terminal, it must match the next input symbol; pop it. Accept by empty stack. This PDA imitates a leftmost derivation. The other direction also works, so CFG and PDA have equal power."
+  },
+  {
+   "t": "example",
+   "title": "Example 4: read a PDA",
+   "problem": "A PDA starts in q with Z on the stack. In q: `a, Z / AAZ` and `a, A / AAA`, staying in q. `b, A / ε` goes from q to r. In r: `b, A / ε` stays in r, and `ε, Z / Z` goes to the final state f. Which language does it accept?",
+   "steps": [
+    "Each a pushes two A symbols (AAA in place of A is two more).",
+    "The first b moves to r, where no a can be read. So the string has the form a…ab…b.",
+    "Each b pops one A.",
+    "f is reached only when all A symbols are gone, so number of b = 2 · number of a. At least one a is needed, because `b, A / ε` needs an A."
+   ],
+   "answer": "{aⁿb²ⁿ : n ≥ 1}. Check: abb is accepted; ab and abbb are not."
+  },
+  {
+   "t": "h",
+   "text": "Deterministic PDAs"
+  },
+  {
+   "t": "p",
+   "text": "A **deterministic PDA (DPDA)** never has a choice: for each state, input symbol and top symbol there is at most one move, and if an ε-move is possible, no reading move is possible in that same state with that same top. Its languages are the **deterministic CFLs (DCFL)**."
+  },
+  {
+   "t": "p",
+   "text": "For finite automata, nondeterminism adds no power. For PDAs it does. {wcwᴿ} is a DCFL: push until c, then pop and compare. {wwᴿ}, the even-length palindromes, is a CFL but not a DCFL: nothing marks the middle, so the machine must guess it."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "Every regular language is a DCFL, and every DCFL is a CFL. Both steps are strict.",
+    "Every DCFL has an unambiguous grammar. The reverse is false: S → aSa | bSb | ε is unambiguous, but its language {wwᴿ} is not a DCFL.",
+    "For DPDAs, empty stack is weaker than final state. It can accept only **prefix-free** languages, where no string is a proper prefix of another. The stack is empty after the shorter string, so the machine cannot go on.",
+    "A PDA with **two stacks** is as strong as a Turing machine: the two stacks act as the tape left and right of the head."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "What can be decided about a CFG"
+  },
+  {
+   "t": "p",
+   "text": "For a given CFG you can always decide **membership** (CYK), **emptiness** and **finiteness**. Emptiness: mark every variable that has a rule with only terminals (or ε), then every variable with a rule of terminals and marked variables, and repeat. The language is empty exactly when S is never marked. Finiteness: clean the grammar (including unit and ε-rules), then draw an arrow A → B when B appears in a rule of A. The language is infinite exactly when there is a cycle. Equality of two CFGs and ambiguity are undecidable."
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**\"Which language does G generate?\"** Solve the inner variables, substitute upward, then kill options with the shortest strings.",
+    "**\"Which count statement is true for all strings?\"** Write what each rule adds. Use the lowest and highest case per rule. One short string disproves a claim.",
+    "**\"Which grammar is ambiguous?\"** Look for the warning signs and draw two trees for a short string. Grammars with one possible choice at every step, such as S → aSb | ε, are unambiguous.",
+    "**\"How many derivation steps in CNF?\"** 2n − 1. The number of variables does not matter. This fails if the grammar is not in CNF.",
+    "**\"Which language does this PDA accept?\"** Note the acceptance mode. Say in words what each move pushes and pops. Then ask which states can finish and what the stack must hold there. Test ε, one symbol, and equal counts, because the borders (n < m or n ≤ m) decide between options.",
+    "**\"What can a DPDA accept?\"** By final state: all DCFLs, which includes all regular languages, but not every CFL. By empty stack: only prefix-free DCFLs, so not even the regular language a*."
+   ]
+  },
+  {
+   "t": "summary",
+   "items": [
+    "In a CFG every left side is one variable. CFGs and nondeterministic PDAs describe exactly the context-free languages.",
+    "Each parse tree has exactly one leftmost and one rightmost derivation.",
+    "A grammar is ambiguous if some string has two parse trees. Checking this for any given CFG is undecidable.",
+    "A language is inherently ambiguous if every grammar for it is ambiguous, for example {aⁱbʲcᵏ : i = j or j = k}.",
+    "CNF uses A → BC or A → a and needs 2n − 1 steps for a string of length n. GNF uses A → aα and needs n steps.",
+    "Clean a grammar in this order: ε-rules, unit rules, variables that generate nothing, unreachable symbols.",
+    "CYK decides membership in O(n³) time for a grammar in CNF.",
+    "A PDA is a finite automaton with a stack. It accepts by final state or by empty stack, with equal power when it is nondeterministic.",
+    "A DPDA has no choice and is strictly weaker than a PDA: {wcwᴿ} is a DCFL, {wwᴿ} is not.",
+    "Every DCFL has an unambiguous grammar, but an unambiguous grammar does not make the language a DCFL.",
+    "With empty stack, a DPDA accepts only prefix-free languages. A PDA with two stacks equals a Turing machine."
+   ]
+  },
+  {
+   "t": "check",
+   "q": "Is S → SS | a ambiguous? Give the shortest string that proves it.",
+   "a": "Yes. aaa has two trees: (aa)a and a(aa). The strings a and aa have only one tree each."
+  },
+  {
+   "t": "check",
+   "q": "What does S → aSbb | aSb | ε generate? Is it ambiguous?",
+   "a": "Every a brings 1 or 2 symbols b, so {aⁿbᵐ : n ≤ m ≤ 2n}. It is ambiguous: aabbb can use the two rules in either order, which gives two trees."
+  },
+  {
+   "t": "check",
+   "q": "A CNF grammar derives a string in 25 steps. How long is the string? How many steps would a GNF grammar need?",
+   "a": "2n − 1 = 25 gives n = 13. In GNF: 13 steps."
+  },
+  {
+   "t": "check",
+   "q": "Can a DPDA accept {a, ab} by empty stack?",
+   "a": "No. a is a proper prefix of ab. After reading a the stack must be empty, and then no more moves are possible. By final state it can, since {a, ab} is finite and so regular."
+  },
+  {
+   "t": "check",
+   "q": "Grammar: S → AC | b, A → aA, C → c. Which symbols are useless?",
+   "a": "A never produces a terminal string, so remove A and the rule S → AC. Then C cannot be reached and goes too. What is left is S → b."
+  }
+ ]
+}

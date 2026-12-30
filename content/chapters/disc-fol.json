@@ -1,0 +1,899 @@
+{
+ "id": "disc-fol",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "1. Why propositional logic is not enough"
+  },
+  {
+   "t": "p",
+   "text": "Take this argument: \"Every student has an ID. Ravi is a student. So Ravi has an ID.\" It is clearly correct. But in propositional logic the three sentences are just p, q, r, and nothing connects them. The correctness hides **inside** the sentences: in the word \"every\" and in the person \"Ravi\". First order logic opens the sentences up and gives symbols to those inner parts."
+  },
+  {
+   "t": "p",
+   "text": "Its pieces are simple:"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "The **domain**: the collection of things we talk about (students, integers, processes).",
+    "A **variable** x, y, z: stands for any thing of the domain.",
+    "A **constant**: the name of one thing, like Ravi or 0.",
+    "A **predicate**: a property or relation that becomes true or false once you fill in the blanks. S(x) = \"x is a student\". L(x, y) = \"x likes y\".",
+    "A **quantifier**: says how many things make the predicate true."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "S(x) on its own has no truth value, because x is open. It is like an unfilled form. You can finish it in two ways: put a constant, S(Ravi), or put a quantifier in front."
+  },
+  {
+   "t": "p",
+   "text": "Two more words. A **term** names a thing: a constant, a variable, or a function applied to a term, like father(x) or x + 1. An **interpretation** (a \"world\") fixes the domain and the meaning of every predicate, function and constant. Only then does a formula without open variables become true or false. The short form ∀x ∈ A P(x) means ∀x (x ∈ A → P(x)), and ∃x ∈ A P(x) means ∃x (x ∈ A ∧ P(x)). So the \"→ with ∀, ∧ with ∃\" rule you will see in Section 3 is already hidden in it."
+  },
+  {
+   "t": "h",
+   "text": "2. The two quantifiers"
+  },
+  {
+   "t": "p",
+   "text": "**∀x P(x)** (\"for all x\") is true when P holds for every thing in the domain. **∃x P(x)** (\"there exists x\") is true when P holds for at least one thing. On a finite domain they are only long forms of AND and OR. This view explains almost every rule in the chapter."
+  },
+  {
+   "t": "formula",
+   "text": "domain {a, b, c}:   ∀x P(x) ≡ P(a) ∧ P(b) ∧ P(c)      ∃x P(x) ≡ P(a) ∨ P(b) ∨ P(c)",
+   "where": "For infinite domains the idea is the same, only the AND / OR never ends."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Claim",
+    "To show it true",
+    "To show it false"
+   ],
+   "rows": [
+    [
+     "∀x P(x)",
+     "check every x (or a general proof)",
+     "one x where P fails (a counterexample)"
+    ],
+    [
+     "∃x P(x)",
+     "one x where P holds (a witness)",
+     "show P fails for every x"
+    ]
+   ]
+  },
+  {
+   "t": "note",
+   "title": "Empty domain",
+   "text": "If the domain is empty, ∀x P(x) is true (there is nothing to break it) and ∃x P(x) is false. Exam questions assume a non-empty domain unless they say otherwise."
+  },
+  {
+   "t": "h",
+   "text": "3. Translating English"
+  },
+  {
+   "t": "p",
+   "text": "Two sentence shapes cover most questions, and each has its own connective."
+  },
+  {
+   "t": "p",
+   "text": "**\"All A are B\"** is ∀x (A(x) → B(x)). Why →? The sentence only speaks about things that are A. For a thing that is not A, the implication is automatically true, so it is ignored. That is exactly what we want. If you write ∀x (A(x) ∧ B(x)), you say every thing in the domain is both A and B, which is far too strong."
+  },
+  {
+   "t": "p",
+   "text": "**\"Some A is B\"** is ∃x (A(x) ∧ B(x)). Why ∧? You need one thing that really is A and really is B. If you write ∃x (A(x) → B(x)), any thing that is not A makes it true, so \"some unicorn is blue\" would be true because a chair exists."
+  },
+  {
+   "t": "table",
+   "head": [
+    "English",
+    "Logic"
+   ],
+   "rows": [
+    [
+     "All A are B",
+     "∀x (A(x) → B(x))"
+    ],
+    [
+     "Some A is B",
+     "∃x (A(x) ∧ B(x))"
+    ],
+    [
+     "No A is B",
+     "∀x (A(x) → ¬B(x)), same as ¬∃x (A(x) ∧ B(x))"
+    ],
+    [
+     "Not all A are B",
+     "∃x (A(x) ∧ ¬B(x))"
+    ],
+    [
+     "Only A are B",
+     "∀x (B(x) → A(x))"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Here is a tiny world with three things. It lets you test each formula by hand."
+  },
+  {
+   "t": "cells",
+   "tight": true,
+   "rows": [
+    {
+     "label": "thing",
+     "cells": [
+      {
+       "v": "chair"
+      },
+      {
+       "v": "pen"
+      },
+      {
+       "v": "cup"
+      }
+     ]
+    },
+    {
+     "label": "A(x): is a unicorn",
+     "cells": [
+      {
+       "v": "F"
+      },
+      {
+       "v": "F"
+      },
+      {
+       "v": "F"
+      }
+     ]
+    },
+    {
+     "label": "B(x): is blue",
+     "cells": [
+      {
+       "v": "F"
+      },
+      {
+       "v": "T"
+      },
+      {
+       "v": "F"
+      }
+     ]
+    },
+    {
+     "label": "A(x) ∧ B(x)",
+     "cells": [
+      {
+       "v": "F"
+      },
+      {
+       "v": "F"
+      },
+      {
+       "v": "F"
+      }
+     ]
+    },
+    {
+     "label": "A(x) → B(x)",
+     "cells": [
+      {
+       "v": "T",
+       "hl": true
+      },
+      {
+       "v": "T",
+       "hl": true
+      },
+      {
+       "v": "T",
+       "hl": true
+      }
+     ]
+    }
+   ],
+   "caption": "No unicorns exist here. ∃x (A ∧ B) is false, as it should be. ∃x (A → B) is true, which shows why → is the wrong connective for \"some\". Also ∀x (A → B) is true: \"all unicorns are blue\" holds because there is none to break it."
+  },
+  {
+   "t": "example",
+   "title": "Translate step by step",
+   "problem": "Domain: people. S(x) = x is a student, T(x, y) = x teaches y. Write \"Every student is taught by some person who is not a student.\"",
+   "steps": [
+    "Start with the outside: \"every student\" gives ∀x (S(x) → ...).",
+    "Fill the dots with \"some person who is not a student teaches x\". This is a \"some A is B\" shape.",
+    "So it is ∃y (¬S(y) ∧ T(y, x)). Note the order: y teaches x.",
+    "Put it together. Because y is chosen after x, each student may have a different teacher."
+   ],
+   "answer": "∀x (S(x) → ∃y (¬S(y) ∧ T(y, x)))"
+  },
+  {
+   "t": "p",
+   "text": "Longer sentences are built from the same two shapes, one inside the other:"
+  },
+  {
+   "t": "table",
+   "head": [
+    "English",
+    "Logic"
+   ],
+   "rows": [
+    [
+     "Every A likes some B",
+     "∀x (A(x) → ∃y (B(y) ∧ L(x, y)))"
+    ],
+    [
+     "Some A likes every B",
+     "∃x (A(x) ∧ ∀y (B(y) → L(x, y)))"
+    ],
+    [
+     "No A likes any B",
+     "∀x∀y ((A(x) ∧ B(y)) → ¬L(x, y))"
+    ],
+    [
+     "Everyone except c has P, and c does not",
+     "∀x (P(x) ↔ x ≠ c)"
+    ],
+    [
+     "There is no largest number",
+     "∀x∃y (y > x)"
+    ],
+    [
+     "n is prime (positive integers)",
+     "n > 1 ∧ ∀a∀b (n = a·b → (a = 1 ∨ b = 1))"
+    ]
+   ]
+  },
+  {
+   "t": "note",
+   "title": "\"Any\" has two meanings",
+   "text": "\"Any student can do it\" means **every** student: ∀. \"If any student fails, the class repeats\" means \"if **some** student fails\": (∃x F(x)) → R. When \"any\" stands inside the \"if\" part, use ∃ there, or put ∀ around the whole: ∀x (F(x) → R) says the same (Section 6). But if the second part speaks about the **same** student, as in \"if any student fails, that student repeats\", only the outer ∀ works: ∀x (F(x) → R(x))."
+  },
+  {
+   "t": "h",
+   "text": "4. Negation: push ¬ inside and flip"
+  },
+  {
+   "t": "p",
+   "text": "To deny \"everyone passed\", you need just one person who failed. To deny \"someone passed\", everyone must have failed. So negation flips the quantifier. With the AND / OR view this is only De Morgan: ¬(P(a) ∧ P(b) ∧ P(c)) ≡ ¬P(a) ∨ ¬P(b) ∨ ¬P(c)."
+  },
+  {
+   "t": "formula",
+   "text": "¬∀x P(x) ≡ ∃x ¬P(x)\n¬∃x P(x) ≡ ∀x ¬P(x)",
+   "where": "Always valid."
+  },
+  {
+   "t": "p",
+   "text": "Combine this with ¬(p → q) ≡ p ∧ ¬q and you get the negation of \"all A are B\":"
+  },
+  {
+   "t": "formula",
+   "text": "¬∀x (A(x) → B(x)) ≡ ∃x (A(x) ∧ ¬B(x))",
+   "where": "Always valid. In words: some A is not a B."
+  },
+  {
+   "t": "example",
+   "title": "Negate a nested formula",
+   "problem": "Negate ∀x (P(x) → ∃y (Q(y) ∧ R(x, y))) so that ¬ stands only in front of predicates.",
+   "steps": [
+    "Move ¬ past ∀x: ∃x ¬(P(x) → ∃y (Q(y) ∧ R(x, y))).",
+    "Negate the implication: ∃x (P(x) ∧ ¬∃y (Q(y) ∧ R(x, y))).",
+    "Move ¬ past ∃y: ∃x (P(x) ∧ ∀y ¬(Q(y) ∧ R(x, y))).",
+    "De Morgan: ¬(Q(y) ∧ R(x, y)) is ¬Q(y) ∨ ¬R(x, y), which is Q(y) → ¬R(x, y).",
+    "Read it with P = \"is a student\", Q = \"is a course\", R = \"has passed\": some student has passed no course."
+   ],
+   "answer": "∃x (P(x) ∧ ∀y (Q(y) → ¬R(x, y)))"
+  },
+  {
+   "t": "h",
+   "text": "5. Two quantifiers: order matters"
+  },
+  {
+   "t": "p",
+   "text": "Read quantifiers from left to right, as a game. For ∀x∃y L(x, y), an opponent picks x first, and then you answer with a y. Your y may **depend on x**. For ∃y∀x L(x, y), you must fix one y first, and it must work against **every** x."
+  },
+  {
+   "t": "p",
+   "text": "Use L(x, y) = \"x likes y\" in a world of three people. In each grid a tick means \"x likes y\"."
+  },
+  {
+   "t": "cells",
+   "rows": [
+    {
+     "label": "",
+     "cells": [
+      {
+       "v": "x \\ y"
+      },
+      {
+       "v": "y=1"
+      },
+      {
+       "v": "y=2"
+      },
+      {
+       "v": "y=3"
+      }
+     ]
+    },
+    {
+     "label": "",
+     "cells": [
+      {
+       "v": "x=1"
+      },
+      {
+       "v": "✓",
+       "hl": true
+      },
+      {
+       "v": "·",
+       "hl": false
+      },
+      {
+       "v": "·",
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "",
+     "cells": [
+      {
+       "v": "x=2"
+      },
+      {
+       "v": "·",
+       "hl": false
+      },
+      {
+       "v": "✓",
+       "hl": true
+      },
+      {
+       "v": "·",
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "",
+     "cells": [
+      {
+       "v": "x=3"
+      },
+      {
+       "v": "·",
+       "hl": false
+      },
+      {
+       "v": "·",
+       "hl": false
+      },
+      {
+       "v": "✓",
+       "hl": true
+      }
+     ]
+    }
+   ],
+   "tight": true,
+   "caption": "World 1. Every row has a tick, so ∀x∃y L(x, y) is true: each person likes somebody. No column is full, so ∃y∀x L(x, y) is false: nobody is liked by all."
+  },
+  {
+   "t": "cells",
+   "rows": [
+    {
+     "label": "",
+     "cells": [
+      {
+       "v": "x \\ y"
+      },
+      {
+       "v": "y=1"
+      },
+      {
+       "v": "y=2"
+      },
+      {
+       "v": "y=3"
+      }
+     ]
+    },
+    {
+     "label": "",
+     "cells": [
+      {
+       "v": "x=1"
+      },
+      {
+       "v": "·",
+       "hl": false
+      },
+      {
+       "v": "✓",
+       "hl": true
+      },
+      {
+       "v": "·",
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "",
+     "cells": [
+      {
+       "v": "x=2"
+      },
+      {
+       "v": "·",
+       "hl": false
+      },
+      {
+       "v": "✓",
+       "hl": true
+      },
+      {
+       "v": "·",
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "",
+     "cells": [
+      {
+       "v": "x=3"
+      },
+      {
+       "v": "·",
+       "hl": false
+      },
+      {
+       "v": "✓",
+       "hl": true
+      },
+      {
+       "v": "✓",
+       "hl": true
+      }
+     ]
+    }
+   ],
+   "tight": true,
+   "caption": "World 2. The column y=2 is full, so ∃y∀x L(x, y) is true: person 2 is liked by everyone. Every row then has a tick as well, so ∀x∃y L(x, y) is also true."
+  },
+  {
+   "t": "p",
+   "text": "The grid gives a rule you can see. **∀x∃y** = every row has a tick. **∃y∀x** = some column is full. A full column puts a tick in every row, so ∃y∀x implies ∀x∃y. World 1 shows that the reverse can fail."
+  },
+  {
+   "t": "p",
+   "text": "Two quantifiers of the **same** kind can be swapped freely: ∀x∀y is ∀y∀x (all cells ticked), and ∃x∃y is ∃y∃x (some cell ticked)."
+  },
+  {
+   "t": "graph",
+   "gapX": 190,
+   "gapY": 85,
+   "nodes": [
+    {
+     "id": "a",
+     "label": "∀x∀y = ∀y∀x",
+     "x": 1,
+     "y": 0,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "b",
+     "label": "∃y∀x\nfull column",
+     "x": 0.3,
+     "y": 1,
+     "shape": "box"
+    },
+    {
+     "id": "c",
+     "label": "∃x∀y\nfull row",
+     "x": 1.7,
+     "y": 1,
+     "shape": "box"
+    },
+    {
+     "id": "d",
+     "label": "∀x∃y\ntick in every row",
+     "x": 0.3,
+     "y": 2,
+     "shape": "box"
+    },
+    {
+     "id": "e",
+     "label": "∀y∃x\ntick in every column",
+     "x": 1.7,
+     "y": 2,
+     "shape": "box"
+    },
+    {
+     "id": "g",
+     "label": "∃x∃y = ∃y∃x",
+     "x": 1,
+     "y": 3,
+     "shape": "box",
+     "hl": true
+    }
+   ],
+   "edges": [
+    {
+     "from": "a",
+     "to": "b"
+    },
+    {
+     "from": "a",
+     "to": "c"
+    },
+    {
+     "from": "b",
+     "to": "d"
+    },
+    {
+     "from": "c",
+     "to": "e"
+    },
+    {
+     "from": "d",
+     "to": "g"
+    },
+    {
+     "from": "e",
+     "to": "g"
+    }
+   ],
+   "caption": "Each arrow means \"implies\" (non-empty domain). No arrow can be reversed, and nothing on the left side implies the other side in the two middle rows, or the reverse."
+  },
+  {
+   "t": "example",
+   "title": "True or false over the integers",
+   "problem": "Domain: all integers. Decide: (a) ∀x∃y (x + y = 0), (b) ∃y∀x (x + y = 0), (c) ∃y∀x (x·y = 0), (d) ∀x∃y (x·y = 1).",
+   "steps": [
+    "(a) For each x choose y = −x. It depends on x, and that is allowed. True.",
+    "(b) One fixed y would need x + y = 0 for every x. With x = 0 you need y = 0, and then x = 1 fails. False.",
+    "(c) Fix y = 0. Then x·0 = 0 for every x. True.",
+    "(d) For x = 2 you would need y = 1/2, which is not an integer. One counterexample is enough. False."
+   ],
+   "answer": "(a) true, (b) false, (c) true, (d) false"
+  },
+  {
+   "t": "p",
+   "text": "Always check the domain. Over the non-zero real numbers, statement (d) becomes true."
+  },
+  {
+   "t": "h",
+   "text": "6. Splitting quantifiers over ∧, ∨ and →"
+  },
+  {
+   "t": "p",
+   "text": "Can you split ∀x (P ∧ Q) into two parts? With the AND view, a big AND of small ANDs can be regrouped freely. So **∀ splits over ∧**. In the same way **∃ splits over ∨**. The mixed cases work in one direction only."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Left",
+    "Relation",
+    "Right"
+   ],
+   "rows": [
+    [
+     "∀x (P(x) ∧ Q(x))",
+     "≡",
+     "∀x P(x) ∧ ∀x Q(x)"
+    ],
+    [
+     "∃x (P(x) ∨ Q(x))",
+     "≡",
+     "∃x P(x) ∨ ∃x Q(x)"
+    ],
+    [
+     "∃x (P(x) → Q(x))",
+     "≡",
+     "∀x P(x) → ∃x Q(x)"
+    ],
+    [
+     "∀x P(x) ∨ ∀x Q(x)",
+     "implies, not back",
+     "∀x (P(x) ∨ Q(x))"
+    ],
+    [
+     "∃x (P(x) ∧ Q(x))",
+     "implies, not back",
+     "∃x P(x) ∧ ∃x Q(x)"
+    ],
+    [
+     "∀x (P(x) → Q(x))",
+     "implies, not back",
+     "∀x P(x) → ∀x Q(x)"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The third row follows from the second. P(x) → Q(x) is ¬P(x) ∨ Q(x), so ∃ splits: ∃x ¬P(x) ∨ ∃x Q(x). The first part is ¬∀x P(x), and \"not this, or that\" is an implication again: ∀x P(x) → ∃x Q(x)."
+  },
+  {
+   "t": "p",
+   "text": "One small world breaks all three reverse directions. Take the domain {1, 2} with P(x) = \"x is 1\" and Q(x) = \"x is 2\". Every x is 1 or 2, so ∀x (P ∨ Q) is true, but neither ∀x P nor ∀x Q is. Also ∃x P and ∃x Q are both true, but no single x is both. For the last row the same world works: ∀x P is false, so the right side is true, yet P(1) → Q(1) is T → F."
+  },
+  {
+   "t": "p",
+   "text": "**When a part does not contain x**, call it R, you can pull it out. On the right of an arrow there is no surprise: ∀x (R → P(x)) ≡ R → ∀x P(x). But when the quantified part is on the **left** of the arrow, the quantifier flips:"
+  },
+  {
+   "t": "formula",
+   "text": "∀x (P(x) → R) ≡ (∃x P(x)) → R\n∃x (P(x) → R) ≡ (∀x P(x)) → R",
+   "where": "R must not contain x. The first line holds always. The second needs a non-empty domain."
+  },
+  {
+   "t": "p",
+   "text": "The reason: P(x) → R is ¬P(x) ∨ R. So the first line is ∀x ¬P(x) ∨ R, which is ¬∃x P(x) ∨ R. In words, \"for each person, if that person rings the bell, the dog barks\" is the same as \"if someone rings the bell, the dog barks\"."
+  },
+  {
+   "t": "h",
+   "text": "7. Counting with quantifiers"
+  },
+  {
+   "t": "p",
+   "text": "The sign = lets you count. Remember that two different variable names may point to the same thing, so you must say x ≠ y if you want two things."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Meaning",
+    "Formula"
+   ],
+   "rows": [
+    [
+     "At least two have P",
+     "∃x∃y (x ≠ y ∧ P(x) ∧ P(y))"
+    ],
+    [
+     "At most one has P",
+     "∀x∀y ((P(x) ∧ P(y)) → x = y)"
+    ],
+    [
+     "Exactly one has P",
+     "∃x (P(x) ∧ ∀z (P(z) → z = x))"
+    ],
+    [
+     "Exactly one, short form",
+     "∃x∀z (P(z) ↔ z = x)"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "\"Exactly one\" is written ∃!x P(x). It has two halves: someone has P (**existence**), and nobody else has it (**uniqueness**). By the contrapositive, ∀z (P(z) → z = x) is the same as ∀z (z ≠ x → ¬P(z)). Options in the exam often drop one half or hide it in the other form."
+  },
+  {
+   "t": "p",
+   "text": "The same idea gives **exactly two**: ∃x∃y (x ≠ y ∧ P(x) ∧ P(y) ∧ ∀z (P(z) → (z = x ∨ z = y))). And \"**not** exactly one\" means nobody **or** at least two: ∀x ¬P(x) ∨ ∃x∃y (x ≠ y ∧ P(x) ∧ P(y)). The first half is easy to forget."
+  },
+  {
+   "t": "h",
+   "text": "8. Scope, bound and free variables"
+  },
+  {
+   "t": "p",
+   "text": "The **scope** of a quantifier is the part of the formula it controls, normally the bracket right after it. A variable inside the scope of its own quantifier is **bound**. Otherwise it is **free**. In the tree below, look upward from each variable to find its quantifier."
+  },
+  {
+   "t": "tree",
+   "root": {
+    "label": "∧",
+    "children": [
+     {
+      "label": "∀x",
+      "hl": true,
+      "children": [
+       {
+        "label": "→",
+        "children": [
+         {
+          "label": "P(x)",
+          "shape": "box",
+          "hl": true
+         },
+         {
+          "label": "Q(x, y)",
+          "shape": "box"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "R(x)",
+      "shape": "box"
+     }
+    ]
+   },
+   "caption": "Tree of (∀x (P(x) → Q(x, y))) ∧ R(x). The x in P and Q is bound by ∀x. The y in Q is free. The x in R(x) is outside the scope, so it is free too: it is a different x with the same name."
+  },
+  {
+   "t": "p",
+   "text": "A formula with a free variable has no fixed truth value. A formula with no free variable is a **sentence**, and it is true or false in a given world. You may rename a bound variable: ∀x P(x) and ∀z P(z) are the same."
+  },
+  {
+   "t": "p",
+   "text": "Renaming matters when you move quantifiers to the front. A formula with all quantifiers in front is in **prenex form**. In ∀x P(x) ∨ ∃x Q(x) the two x are different variables with one name. Rename one first: ∀x P(x) ∨ ∃z Q(z), then pull both out: ∀x∃z (P(x) ∨ Q(z)). If you forget to rename, you get ∀x∃x (P(x) ∨ Q(x)). The inner ∃x then controls both parts, so this only says ∃x (P(x) ∨ Q(x)), which is weaker. Also remember the flip from Section 6: a quantifier that leaves the **left** side of an arrow changes from ∀ to ∃ or from ∃ to ∀."
+  },
+  {
+   "t": "h",
+   "text": "9. Valid or not?"
+  },
+  {
+   "t": "p",
+   "text": "A first order formula is **valid** if it is true in every non-empty domain, for every meaning of its predicates. You cannot list all worlds, so work like this: to show \"not valid\", build one small world where it fails (2 or 3 things are usually enough). To show \"valid\", argue with a general x."
+  },
+  {
+   "t": "p",
+   "text": "As in propositional logic, a formula is **satisfiable** if at least one world makes it true. \"A **logically implies** B\" means: every world where A is true also makes B true. If B does not imply A back, A is the **stronger** statement and B the weaker one. So to answer \"which of these is enough to prove B?\", take each option and look for a world where the option is true but B is false."
+  },
+  {
+   "t": "example",
+   "title": "Which statements are strong enough?",
+   "problem": "Target B = ∀x∃y Q(x, y). Which of these imply it on every non-empty domain? (a) ∀x Q(x, x)  (b) ∃x∀y Q(x, y)  (c) ∃y∀x Q(x, y)  (d) ∀y∃x Q(x, y)",
+   "steps": [
+    "Use the grid. B says: every row has a tick.",
+    "(a) The whole diagonal is ticked, so every row has a tick. Implies B.",
+    "(c) One column is full, so every row has a tick. Implies B.",
+    "(b) One row is full. Domain {1, 2}: tick (1,1) and (1,2) only. Row 2 is empty, so B is false. Does not imply B.",
+    "(d) Every column has a tick. The same grid works: both columns have a tick, but row 2 is empty. Does not imply B."
+   ],
+   "answer": "(a) and (c)"
+  },
+  {
+   "t": "example",
+   "title": "Two similar arguments",
+   "problem": "(1) All interns are trainees. Some intern is tired. So some trainee is tired. (2) All interns are trainees. Some trainee is tired. So some intern is tired. Which is valid?",
+   "steps": [
+    "Let I, N, D be intern, trainee, tired.",
+    "(1) From ∃x (I(x) ∧ D(x)) take one such person and call them c. So I(c) and D(c) are true.",
+    "∀x (I(x) → N(x)) applied to c gives N(c). So N(c) ∧ D(c), which proves ∃x (N(x) ∧ D(x)). Valid.",
+    "(2) Build a world with persons 1 and 2. Person 1 is an intern and a trainee, not tired. Person 2 is a trainee and tired, not an intern.",
+    "Both premises are true, but no intern is tired. Not valid."
+   ],
+   "answer": "(1) is valid, (2) is not"
+  },
+  {
+   "t": "note",
+   "title": "Order of steps in a proof",
+   "text": "When you have both an ∃ and a ∀ premise, open the ∃ first to get a named thing c. Then apply the ∀ to that c. You may not assume that the witnesses of two different ∃ statements are the same thing."
+  },
+  {
+   "t": "p",
+   "text": "The four moves in such proofs have names:"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Rule",
+    "From",
+    "You may write"
+   ],
+   "rows": [
+    [
+     "Universal instantiation",
+     "∀x P(x)",
+     "P(c) for any c you like"
+    ],
+    [
+     "Existential instantiation",
+     "∃x P(x)",
+     "P(c) for a **new** name c"
+    ],
+    [
+     "Universal generalisation",
+     "P(c), where c was completely arbitrary",
+     "∀x P(x)"
+    ],
+    [
+     "Existential generalisation",
+     "P(c) for some c",
+     "∃x P(x)"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Question type",
+    "Shortest safe steps",
+    "When it fails"
+   ],
+   "rows": [
+    [
+     "Pick the translation of a sentence",
+     "Fix the outer quantifier, use → with ∀ and ∧ with ∃, then the inner part. Read the option back aloud",
+     "If two options look alike, test both in worlds with 2 or 3 things"
+    ],
+    [
+     "Pick the negation",
+     "Flip each quantifier in turn; A → B becomes A ∧ ¬B",
+     "Do not negate A too"
+    ],
+    [
+     "\"Exactly one\"",
+     "Look for both halves: one exists, and no other one",
+     "An option with only one half is wrong; ∀z (z ≠ x → ¬P(z)) is the same as ∀z (P(z) → z = x)"
+    ],
+    [
+     "Same meaning or not?",
+     "Move ¬ inside and rename variables; else find a small world (2 or 3 things) where they differ",
+     "Agreement in small worlds does not prove equivalence"
+    ],
+    [
+     "Which option implies the target?",
+     "Look for a world where the option is true and the target false",
+     "∃x P(x) alone does not prove ∀x P(x). But look for a ∀ inside: ∃y∀x Q(x, y) does imply ∀x∃y Q(x, y)"
+    ],
+    [
+     "True in ℤ, ℕ or ℝ?",
+     "For ∀x∃y let y depend on x. For ∃y∀x fix y first",
+     "The answer changes with the domain, so read it first"
+    ]
+   ]
+  },
+  {
+   "t": "summary",
+   "items": [
+    "∀x P(x) is a big AND over the domain. ∃x P(x) is a big OR.",
+    "\"All A are B\" is ∀x (A(x) → B(x)). \"Some A is B\" is ∃x (A(x) ∧ B(x)). Mixing up → and ∧ is the most common error.",
+    "Negation flips quantifiers: ¬∀x P ≡ ∃x ¬P and ¬∃x P ≡ ∀x ¬P. So ¬∀x (A → B) ≡ ∃x (A ∧ ¬B).",
+    "∃y∀x L(x, y) (one y for all) implies ∀x∃y L(x, y) (each x has its own y). The reverse is false in general.",
+    "Two quantifiers of the same kind can be swapped freely.",
+    "∀ splits over ∧, and ∃ splits over ∨. ∀xP ∨ ∀xQ implies ∀x(P ∨ Q), and ∃x(P ∧ Q) implies ∃xP ∧ ∃xQ, but not the other way.",
+    "If R has no x: ∀x (P(x) → R) ≡ (∃x P(x)) → R. The quantifier flips when it leaves the left side of an arrow.",
+    "Exactly one: ∃x (P(x) ∧ ∀z (P(z) → z = x)). It needs existence and uniqueness.",
+    "A variable is bound inside the scope of its quantifier, else free. A formula with a free variable has no fixed truth value.",
+    "To show \"not valid\" or \"does not imply\", build one small world that breaks it. Checking the formula in a few worlds never proves it valid.",
+    "An empty domain makes ∀ true and ∃ false; exams assume a non-empty domain."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Check yourself"
+  },
+  {
+   "t": "check",
+   "q": "Write \"There is a process that waits for every other process\" using W(x, y) = x waits for y. Then negate it.",
+   "a": "∃x∀y (y ≠ x → W(x, y)). Negation: ∀x∃y (y ≠ x ∧ ¬W(x, y)). In words, for every process there is some other process it does not wait for."
+  },
+  {
+   "t": "check",
+   "q": "On a domain of 2 elements there are 16 possible relations L(x, y). In how many is ∀x∃y L(x, y) true? In how many is ∃y∀x L(x, y) true?",
+   "a": "Use the 2×2 grid. \"Every row has a tick\": each row has 4 − 1 = 3 good fillings, so 3·3 = 9. \"Some column is full\": total 16 minus \"no column is full\" = 16 − 3·3 = 7. And 7 < 9 fits, because ∃y∀x is the stronger statement."
+  },
+  {
+   "t": "check",
+   "q": "Is ∀x (P(x) ∨ Q(x)) → (∀x P(x) ∨ ∃x Q(x)) valid?",
+   "a": "Yes. Suppose the left side holds. If ∀x P(x) is true, we are done. If not, some c has P(c) false. The left side gives P(c) ∨ Q(c), so Q(c) is true, and ∃x Q(x) holds."
+  },
+  {
+   "t": "check",
+   "q": "What is wrong with ∃x (Student(x) → Lazy(x)) for \"Some student is lazy\"?",
+   "a": "It is true as soon as one thing is not a student, because F → anything is T. The correct form is ∃x (Student(x) ∧ Lazy(x))."
+  },
+  {
+   "t": "check",
+   "q": "Negate \"exactly one process is running\" in words and in logic, with R(x) = x is running.",
+   "a": "In words: no process is running, or at least two are. ∀x ¬R(x) ∨ ∃x∃y (x ≠ y ∧ R(x) ∧ R(y))."
+  }
+ ]
+}

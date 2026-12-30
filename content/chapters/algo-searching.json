@@ -1,0 +1,561 @@
+{
+ "id": "algo-searching",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "The problem"
+  },
+  {
+   "t": "p",
+   "text": "You have n items and a **key** x. You want to know if x is there and at which position. How many items must you look at? That depends on what you already know about the order of the items."
+  },
+  {
+   "t": "h",
+   "text": "Linear search"
+  },
+  {
+   "t": "p",
+   "text": "If the items are in no special order, you can only check them one by one. The worst case is n comparisons (x is last, or missing): Θ(n). The best case is 1. If x is present and every position is equally likely, the average is (1 + 2 + ... + n)/n = (n + 1)/2."
+  },
+  {
+   "t": "p",
+   "text": "Can a cleverer method do better on unsorted data? No. Suppose you skipped one item and answered \"x is missing\". An opponent could say that the skipped item was x. This way of thinking is called an **adversary argument**: if one untouched item can change the answer, you must touch it."
+  },
+  {
+   "t": "h",
+   "text": "Binary search"
+  },
+  {
+   "t": "p",
+   "text": "If the array is **sorted**, one look at the middle item removes half of the array. If x is bigger than the middle, x cannot be on the left side, because everything there is smaller still."
+  },
+  {
+   "t": "code",
+   "code": "low = 0; high = n - 1;\nwhile (low <= high) {\n  mid = low + (high - low) / 2;\n  if (A[mid] == x) return mid;\n  if (A[mid] < x)  low = mid + 1;\n  else             high = mid - 1;\n}\nreturn -1;   // not found"
+  },
+  {
+   "t": "cells",
+   "rows": [
+    {
+     "label": "step 1",
+     "cells": [
+      {
+       "v": "4",
+       "top": "0"
+      },
+      {
+       "v": "9",
+       "top": "1"
+      },
+      {
+       "v": "13",
+       "top": "2"
+      },
+      {
+       "v": "18",
+       "top": "3"
+      },
+      {
+       "v": "22",
+       "top": "4",
+       "hl": true
+      },
+      {
+       "v": "27",
+       "top": "5"
+      },
+      {
+       "v": "31",
+       "top": "6"
+      },
+      {
+       "v": "40",
+       "top": "7"
+      },
+      {
+       "v": "46",
+       "top": "8"
+      },
+      {
+       "v": "55",
+       "top": "9"
+      }
+     ]
+    },
+    {
+     "label": "step 2",
+     "cells": [
+      {
+       "v": "·"
+      },
+      {
+       "v": "·"
+      },
+      {
+       "v": "·"
+      },
+      {
+       "v": "·"
+      },
+      {
+       "v": "·"
+      },
+      {
+       "v": "27"
+      },
+      {
+       "v": "31"
+      },
+      {
+       "v": "40",
+       "hl": true
+      },
+      {
+       "v": "46"
+      },
+      {
+       "v": "55"
+      }
+     ]
+    },
+    {
+     "label": "step 3",
+     "cells": [
+      {
+       "v": "·"
+      },
+      {
+       "v": "·"
+      },
+      {
+       "v": "·"
+      },
+      {
+       "v": "·"
+      },
+      {
+       "v": "·"
+      },
+      {
+       "v": "27",
+       "hl": true
+      },
+      {
+       "v": "31"
+      },
+      {
+       "v": "·"
+      },
+      {
+       "v": "·"
+      },
+      {
+       "v": "·"
+      }
+     ]
+    },
+    {
+     "label": "step 4",
+     "cells": [
+      {
+       "v": "·"
+      },
+      {
+       "v": "·"
+      },
+      {
+       "v": "·"
+      },
+      {
+       "v": "·"
+      },
+      {
+       "v": "·"
+      },
+      {
+       "v": "·"
+      },
+      {
+       "v": "31",
+       "hl": true
+      },
+      {
+       "v": "·"
+      },
+      {
+       "v": "·"
+      },
+      {
+       "v": "·"
+      }
+     ]
+    }
+   ],
+   "caption": "Binary search for 31. The highlighted cell is the middle item of each step. Dots are items already thrown away."
+  },
+  {
+   "t": "p",
+   "text": "Follow the picture. Step 1: low = 0, high = 9, mid = 4, and 22 < 31, so keep the right side. Step 2: mid = 7, and 40 > 31, so keep the left side of it. Step 3: low = 5, high = 6, mid = 5, and 27 < 31. Step 4: only index 6 is left, and it is 31. Found."
+  },
+  {
+   "t": "p",
+   "text": "The same method can be written with recursion. Each call makes at most one new call on half the range:"
+  },
+  {
+   "t": "code",
+   "code": "search(A, low, high, x):\n  if (low > high) return -1;          // empty range\n  mid = low + (high - low) / 2;\n  if (A[mid] == x) return mid;\n  if (A[mid] < x)  return search(A, mid+1, high, x);\n  return search(A, low, mid-1, x);"
+  },
+  {
+   "t": "p",
+   "text": "All possible searches together form a tree. The root is the first middle item; go left if x is smaller and right if x is larger."
+  },
+  {
+   "t": "tree",
+   "root": {
+    "label": "22",
+    "hl": true,
+    "children": [
+     {
+      "label": "9",
+      "children": [
+       {
+        "label": "4"
+       },
+       {
+        "label": "13",
+        "children": [
+         null,
+         {
+          "label": "18"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "40",
+      "hl": true,
+      "children": [
+       {
+        "label": "27",
+        "hl": true,
+        "children": [
+         null,
+         {
+          "label": "31",
+          "hl": true
+         }
+        ]
+       },
+       {
+        "label": "46",
+        "children": [
+         null,
+         {
+          "label": "55"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "caption": "The search tree for the same 10 items. The path to 31 is highlighted. The number of items checked equals the depth of the item, counting the root as 1."
+  },
+  {
+   "t": "p",
+   "text": "The deepest level is 4, so no search in this array checks more than 4 items. Each check cuts the size from n to at most n/2, so T(n) = T(n/2) + c = Θ(log n)."
+  },
+  {
+   "t": "formula",
+   "text": "worst case = ⌊log₂ n⌋ + 1 middle items checked",
+   "where": "Sorted array with n ≥ 1 items. One check means one three-way comparison (equal, smaller or larger). It is the same for successful and unsuccessful searches."
+  },
+  {
+   "t": "p",
+   "text": "The **average** is not much better than the worst case. In a full tree about half of all items are on the deepest level and a quarter on the level above it. So the average successful search needs only about 1 check less than the worst case. For other sizes the gap is a little different, but always less than 2 checks. It is Θ(log n) too. The best case is 1 check, when x is the first middle item."
+  },
+  {
+   "t": "p",
+   "text": "**Why can no comparison method beat this?** With k three-way comparisons, a search tree has at most 2^k − 1 nodes. All n positions must appear in it, so 2^k − 1 ≥ n. This gives k ≥ log₂(n + 1). So Ω(log n) is a lower bound for comparison search in a sorted array."
+  },
+  {
+   "t": "example",
+   "title": "Counting checks",
+   "problem": "A sorted array has 1000 items. How many middle items are checked in the worst case? What if it has 1024 items?",
+   "steps": [
+    "2⁹ = 512 ≤ 1000 < 1024 = 2¹⁰, so ⌊log₂ 1000⌋ = 9. Worst case = 10.",
+    "⌊log₂ 1024⌋ = 10. Worst case = 11.",
+    "In the 10-item array above, the total for finding each item once is 1·1 + 2·2 + 4·3 + 3·4 = 29, so the average is 2.9 checks."
+   ],
+   "answer": "10 and 11"
+  },
+  {
+   "t": "h",
+   "text": "Conditions and small details"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "Binary search needs **sorted data** and **O(1) access by index**. In a linked list you must walk to the middle, which costs about n/2 steps the first time. The total is then Θ(n), not O(log n).",
+    "Extra space: the loop version uses O(1). The recursive version uses O(log n) stack.",
+    "`(low + high) / 2` can overflow the integer type when both are large. `low + (high - low) / 2` is safe.",
+    "After a failed check, use mid + 1 or mid − 1. If you write `low = mid`, the loop may never end when two items are left."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Look at that last mistake in detail. Search 20 in [10, 20] with `low = mid`. low = 0 and high = 1, so mid = 0. A[0] = 10 < 20, so the code sets low = 0. Nothing has changed, and the loop runs forever. In \"what is wrong with this code\" questions, always test a range of **two** items and a key that is **missing**."
+  },
+  {
+   "t": "h",
+   "text": "First copy of a repeated key"
+  },
+  {
+   "t": "p",
+   "text": "If x appears several times, the simple code returns any one of them. To get the **first** copy, do not stop at a match. Save the position and continue in the left half."
+  },
+  {
+   "t": "p",
+   "text": "Example: find the first 5 in [2, 5, 5, 5, 8, 9]. mid = 2 is a 5: save 2, go left. mid = 0 is a 2: go right. mid = 1 is a 5: save 1, go left. The range is empty, so the answer is index 1. Time is still Θ(log n). Do the same to the right for the last copy; then the number of copies is last − first + 1."
+  },
+  {
+   "t": "example",
+   "title": "Is x a majority item?",
+   "problem": "A sorted array has n items. Does x fill more than half of it? Use [2, 2, 3, 5, 5, 5, 5, 5, 9] and x = 5, n = 9.",
+   "steps": [
+    "In a sorted array, all copies of x stand together.",
+    "Find the first copy by binary search: index 3.",
+    "More than half means at least ⌊9/2⌋ + 1 = 5 copies. If so, the item 4 places after the first copy must also be x. (If x is not found, or if that place is past the end of the array, the answer is no.)",
+    "A[3 + 4] = A[7] = 5. Yes.",
+    "One binary search and one extra look: Θ(log n). No counting is needed."
+   ],
+   "answer": "Yes, found in Θ(log n) time"
+  },
+  {
+   "t": "h",
+   "text": "Binary search on a yes/no condition"
+  },
+  {
+   "t": "p",
+   "text": "The real idea does not need an array. It needs a condition that is false, false, ..., false, true, true, ... and changes only **once**. Binary search finds the first true. Example: the integer square root of 200. The condition is k² > 200. 14² = 196 is not, 15² = 225 is. The first true is 15, so the answer is 14."
+  },
+  {
+   "t": "p",
+   "text": "**Peak of an array.** A peak is an item that is not smaller than its neighbours. Compare A[mid] with A[mid+1]. If A[mid] < A[mid+1], you are walking uphill, so a peak must exist on the right side. Otherwise one exists at mid or to its left. Half is removed each time: O(log n), even though the array is not sorted."
+  },
+  {
+   "t": "p",
+   "text": "Try [3, 8, 12, 9, 7, 10, 6]. mid = 3: 9 > 7, keep indices 0 to 3. mid = 1: 8 < 12, keep 2 to 3. mid = 2: 12 > 9, keep index 2. The peak is 12. (10 is also a peak. The method finds one of them.)"
+  },
+  {
+   "t": "h",
+   "text": "Two pointers and doubling"
+  },
+  {
+   "t": "p",
+   "text": "**A pair with a given sum.** In a sorted array, find two items that add up to t. Put one pointer at each end. If the sum is too large, move the right pointer left. If it is too small, move the left pointer right. Example: [2, 5, 8, 11, 14, 20], t = 19. 2 + 20 = 22 is too large. 2 + 14 = 16 is too small. 5 + 14 = 19: found."
+  },
+  {
+   "t": "p",
+   "text": "Why may you drop an item? If the smallest item left plus the largest is already too large, then the largest is too large with **every** partner. Each step drops one item, so the time is Θ(n). Trying all pairs would be Θ(n²). If the array is not sorted, sort it first: Θ(n log n) in total."
+  },
+  {
+   "t": "p",
+   "text": "**A sorted array of unknown length.** You cannot compute a middle without knowing the end. Look at positions 1, 2, 4, 8, ... until the item there is at least x (or you are past the end). Then do a binary search between the last two positions. If x is at position p, both parts take Θ(log p)."
+  },
+  {
+   "t": "h",
+   "text": "Maximum, minimum and second largest"
+  },
+  {
+   "t": "p",
+   "text": "**Maximum of n distinct unsorted items: n − 1 comparisons.** Every item except the maximum must lose at least once, and one comparison creates only one loser."
+  },
+  {
+   "t": "p",
+   "text": "**Minimum and maximum together.** Doing both separately costs about 2n. Better: take the items in pairs. Compare the two items of a pair (1), then the smaller with the current minimum (1) and the larger with the current maximum (1). That is 3 comparisons for 2 items instead of 4."
+  },
+  {
+   "t": "formula",
+   "text": "min and max together: ⌈3n/2⌉ − 2 comparisons",
+   "where": "n ≥ 1, pair method, worst case. For n = 100 it is 148."
+  },
+  {
+   "t": "p",
+   "text": "**Largest and second largest.** Play a knockout tournament."
+  },
+  {
+   "t": "tree",
+   "root": {
+    "label": "25",
+    "children": [
+     {
+      "label": "21",
+      "children": [
+       {
+        "label": "14",
+        "children": [
+         {
+          "label": "14",
+          "hl": false
+         },
+         {
+          "label": "9",
+          "hl": false
+         }
+        ],
+        "hl": false
+       },
+       {
+        "label": "21",
+        "children": [
+         {
+          "label": "21",
+          "hl": false
+         },
+         {
+          "label": "17",
+          "hl": false
+         }
+        ],
+        "hl": false
+       }
+      ],
+      "hl": true
+     },
+     {
+      "label": "25",
+      "children": [
+       {
+        "label": "25",
+        "children": [
+         {
+          "label": "6",
+          "hl": true
+         },
+         {
+          "label": "25",
+          "hl": true
+         }
+        ],
+        "hl": true
+       },
+       {
+        "label": "19",
+        "children": [
+         {
+          "label": "11",
+          "hl": false
+         },
+         {
+          "label": "19",
+          "hl": false
+         }
+        ],
+        "hl": true
+       }
+      ],
+      "hl": true
+     }
+    ],
+    "hl": true
+   },
+   "caption": "Tournament on 14, 9, 21, 17, 6, 25, 11, 19. The winner is 25. Only the items that lost directly to 25 (6, 19 and 21) can be second. They are highlighted together with the path of 25."
+  },
+  {
+   "t": "p",
+   "text": "The tournament needs n − 1 comparisons. The second largest item must have lost to the winner, because nobody else is bigger than it. The winner played only ⌈log₂ n⌉ matches at most. Finding the best of those losers takes ⌈log₂ n⌉ − 1 more."
+  },
+  {
+   "t": "formula",
+   "text": "largest and second largest: n + ⌈log₂ n⌉ − 2 comparisons",
+   "where": "n ≥ 2, distinct items, tournament method, worst case. For n = 8 it is 7 + 2 = 9."
+  },
+  {
+   "t": "example",
+   "title": "Choosing the right count",
+   "problem": "For 100 distinct unsorted numbers, find the worst-case number of comparisons for (a) the maximum, (b) minimum and maximum, (c) largest and second largest, using the methods above.",
+   "steps": [
+    "(a) n − 1 = 99.",
+    "(b) ⌈300/2⌉ − 2 = 148.",
+    "(c) ⌈log₂ 100⌉ = 7 because 64 < 100 ≤ 128. So 100 + 7 − 2 = 105."
+   ],
+   "answer": "99, 148, 105"
+  },
+  {
+   "t": "note",
+   "title": "Read what is asked",
+   "text": "Some questions need less than the full answer. To find an item that is only **not the maximum**, compare any two items and take the smaller: 1 comparison. Ask what must really be known before you count."
+  },
+  {
+   "t": "h",
+   "text": "Checking a property of the whole array"
+  },
+  {
+   "t": "p",
+   "text": "Some questions ask for the fastest way to **check** something, for example \"is this array in increasing order?\". Think in two steps. **Lower bound:** if one item you did not read could change the answer, you must read all n items, so the time is Ω(n). **Upper bound:** find a one-pass method. For \"increasing\", you do not need all pairs. If each item is larger than its left neighbour, then every item is larger than all items before it, because \"less than\" is **transitive** (a < b and b < c give a < c). So n − 1 neighbour checks are enough, and the time is Θ(n)."
+  },
+  {
+   "t": "p",
+   "text": "This is not always enough. To check whether all items of an **unsorted** array are different, neighbours do not help. Sort first and then compare neighbours: Θ(n log n). With hashing it takes Θ(n) on average."
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**\"Worst-case number of comparisons for n items?\"** Binary search: ⌊log₂ n⌋ + 1 middle items. Find the powers of 2 around n; do not use a calculator log and round. For other tasks use n − 1 (maximum), ⌈3n/2⌉ − 2 (min and max) or n + ⌈log₂ n⌉ − 2 (largest two).",
+    "**\"What is the least work needed?\"** Ask what must be known, then use the adversary argument. Read exactly what is asked: \"some item that is not the largest\" needs only one comparison.",
+    "**\"Fastest algorithm to check a property?\"** Ω(n) if all items must be read. Then look for a one-pass method, usually with neighbours.",
+    "**\"Which data structure or condition allows binary search?\"** You need sorted order (or a condition that changes once) **and** O(1) access by index. A sorted linked list fails the second.",
+    "**\"Is this binary search code correct?\"** Trace it with 1 item, 2 items, and a missing key. Check that the range really gets smaller in every round.",
+    "**Special arrays (rotated, or first rising and then falling).** Compare A[mid] with a neighbour or with the last item to drop half. The chapter on divide and conquer has traces of both."
+   ]
+  },
+  {
+   "t": "summary",
+   "items": [
+    "Linear search checks items one by one: Θ(n) in the worst case, and it works on unsorted data.",
+    "Binary search compares x with the middle item and drops half: Θ(log n), but it needs sorted data and O(1) access by index.",
+    "Worst case of binary search: ⌊log₂ n⌋ + 1 middle items, for example 10 for n = 1000.",
+    "The loop version needs O(1) extra space and the recursive version O(log n) stack.",
+    "No comparison method can search a sorted array faster than Ω(log n) in the worst case.",
+    "To find the first copy of a repeated key, save the position and continue on the left; the number of copies is last − first + 1.",
+    "Binary search works for any condition that changes only once from false to true, and it can find one peak of an unsorted array.",
+    "Comparisons needed: maximum n − 1; min and max together ⌈3n/2⌉ − 2; largest and second largest n + ⌈log₂ n⌉ − 2.",
+    "Adversary argument: if one unread item can change the answer, you must read it, so checking a property of unsorted data is usually Ω(n).",
+    "In a sorted array, two pointers find a pair with a given sum in Θ(n).",
+    "Main traps: binary search on a linked list is Θ(n), and writing low = mid can make the loop run forever."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Check yourself"
+  },
+  {
+   "t": "check",
+   "q": "You search a sorted linked list of n nodes using the binary search idea. What is the worst-case time?",
+   "a": "Θ(n). Moving to the middle costs about n/2 steps, then n/4, and so on. The total n/2 + n/4 + ... is about n. The number of key comparisons is still O(log n), but the pointer steps dominate."
+  },
+  {
+   "t": "check",
+   "q": "Why does binary search for 30 in the 10-item array above also need 4 checks?",
+   "a": "It goes 22, 40, 27, 31 and then the range is empty. An unsuccessful search ends when it falls out of the tree, here below the deepest level."
+  },
+  {
+   "t": "check",
+   "q": "How many comparisons does the pair method need for n = 101?",
+   "a": "⌈303/2⌉ − 2 = 152 − 2 = 150. Check: the first item starts as both min and max (0 comparisons), then 50 pairs × 3 = 150."
+  },
+  {
+   "t": "check",
+   "q": "An array is 0, 0, ..., 0, 1, 1, ..., 1. How fast can you count the ones?",
+   "a": "The condition \"item is 1\" changes only once. Binary search for the first 1 at index i. The count is n − i. Time Θ(log n)."
+  }
+ ]
+}

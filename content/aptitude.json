@@ -1,0 +1,2075 @@
+{
+ "id": "aptitude",
+ "name": "General Aptitude",
+ "sources": [
+  {
+   "title": "GATE CS 2021 (Sets 1 and 2) official answer key",
+   "url": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2021/cs_merged_2021.pdf"
+  },
+  {
+   "title": "GATE CS 2022 official question paper",
+   "url": "https://gate2027.iitm.ac.in/static/doc/download/2022/cs_2022.pdf"
+  },
+  {
+   "title": "GATE CS 2022 official answer key",
+   "url": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2022/cs_2022.pdf"
+  },
+  {
+   "title": "GATE CS 2023 official question paper",
+   "url": "https://gate2027.iitm.ac.in/static/doc/download/2023/cs_2023.pdf"
+  },
+  {
+   "title": "GATE CS 2023 official answer key",
+   "url": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2023/CS_ANS_GATE2023.pdf"
+  },
+  {
+   "title": "GATE CS 2024 Set 1 official question paper",
+   "url": "https://gate2027.iitm.ac.in/static/doc/download/2024/CS124S5.pdf"
+  },
+  {
+   "title": "GATE CS 2024 Set 1 official answer key",
+   "url": "https://gate2027.iitm.ac.in/static/doc/download/2024/CS1FinalAnswerKey.pdf"
+  },
+  {
+   "title": "GATE CS 2024 Set 2 official question paper",
+   "url": "https://gate2027.iitm.ac.in/static/doc/download/2024/CS224S6.pdf"
+  },
+  {
+   "title": "GATE CS 2024 Set 2 official answer key",
+   "url": "https://gate2027.iitm.ac.in/static/doc/download/2024/CS2FinalAnswerKey.pdf"
+  },
+  {
+   "title": "GATE CS 2025 Set 1 official question paper",
+   "url": "https://gate2027.iitm.ac.in/static/doc/download/2025/CS12025.pdf"
+  },
+  {
+   "title": "GATE CS 2025 Set 1 official answer key",
+   "url": "https://gate2027.iitm.ac.in/static/doc/download/2025_Key/CS1_Keys.pdf"
+  },
+  {
+   "title": "GATE CS 2025 Set 2 official question paper",
+   "url": "https://gate2027.iitm.ac.in/static/doc/download/2025/CS22025.pdf"
+  },
+  {
+   "title": "GATE CS 2025 Set 2 official answer key",
+   "url": "https://gate2027.iitm.ac.in/static/doc/download/2025_Key/CS2_Keys.pdf"
+  },
+  {
+   "title": "GATE CS 2026 Set 1 official question paper",
+   "url": "https://gate2027.iitm.ac.in/static/doc/download/2026/QPs/CS1.pdf"
+  },
+  {
+   "title": "GATE CS 2026 Set 1 official answer key",
+   "url": "https://gate2027.iitm.ac.in/static/doc/download/2026/Keys/CS1_Keys.pdf"
+  },
+  {
+   "title": "GATE CS 2026 Set 2 official question paper",
+   "url": "https://gate2027.iitm.ac.in/static/doc/download/2026/QPs/CS2.pdf"
+  },
+  {
+   "title": "GATE CS 2026 Set 2 official answer key",
+   "url": "https://gate2027.iitm.ac.in/static/doc/download/2026/Keys/CS2_Keys.pdf"
+  },
+  {
+   "title": "Official GATE 2027 General Aptitude syllabus",
+   "url": "https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/GA_GATE2027_Syllabus.pdf"
+  },
+  {
+   "title": "GATE Overflow: GATE CSE 2021 Set 1 questions",
+   "url": "https://gateoverflow.in/tag/gate2021-cse-set1?start=30"
+  },
+  {
+   "title": "GATE Overflow: GATE CSE 2021 Set 2 questions",
+   "url": "https://gateoverflow.in/tag/gate2021-cse-set2?start=30"
+  }
+ ],
+ "topics": [
+  {
+   "id": "ga-grammar",
+   "title": "Basic English grammar",
+   "syllabus": [
+    "Basic English grammar: tenses, articles, adjectives, prepositions, conjunctions, verb-noun agreement, and other parts of speech"
+   ],
+   "priority": "high",
+   "priorityWhy": "Counted in the official papers of 2022-2026 (8 papers, 10 aptitude questions each): 3 direct grammar fill-in questions (adverb 2023, prepositions 2024 Set 1, articles 2025 Set 1). Easy 1 or 2 marks.",
+   "mustKnow": [
+    "ARTICLES: choose a/an by SOUND, not spelling: a university, a European, a one-rupee coin; an hour, an honest man, an MBA.",
+    "\"the\" is for something already known, unique things (the sun), superlatives (the best) and usually ordinals that point to one known item (the first page). \"a\" + ordinal means one more: \"a second chance\". No article for general plurals and uncountables: Water is essential.",
+    "\"a/an\" is for one of many, mentioned for the first time.",
+    "TENSES: simple present for habits and facts; present continuous for now; present perfect for a past action with a result now, or with since/for/just/already.",
+    "Do not use present perfect with a finished time: \"I saw him yesterday\", not \"I have seen him yesterday\".",
+    "Past perfect (had + V3) marks the EARLIER of two past actions: The train had left before we arrived.",
+    "In a CONDITION or TIME clause about the future (if, unless, when, until, after, as soon as) use the present: \"If it rains, we will stay.\" When \"if\" means \"whether\", will is correct: \"I don't know if it will rain.\"",
+    "Conditionals: If + present → will. If + past → would. If + had V3 → would have V3.",
+    "\"since\" + starting point (since 2020). \"for\" + length of time (for five years).",
+    "AGREEMENT: the verb agrees with the real subject, not the nearest noun: \"The list of items IS long.\"",
+    "each, every, either, neither, everyone, nobody take a singular verb.",
+    "\"Either A or B\" and \"neither A nor B\": the verb agrees with the nearer one.",
+    "\"A along with B\", \"A as well as B\": the verb agrees with A only.",
+    "\"The number of students IS rising\", but \"A number of students ARE absent\".",
+    "news, mathematics, information, furniture, advice, equipment take a singular verb. Do not write informations, furnitures, advices or equipments.",
+    "ADJECTIVES: comparative + than for two (taller than), \"the\" + superlative for three or more. Never \"more better\".",
+    "Say \"senior to\", \"junior to\", \"superior to\", \"prefer tea to coffee\": use \"to\", not \"than\".",
+    "few/fewer/many with countable nouns; little/less/much with uncountable nouns. \"a few\" = some, \"few\" = almost none.",
+    "ADVERBS describe verbs, adjectives or other adverbs: \"nearly missed\", not \"near missed\". hard (with effort) and hardly (almost not) are different.",
+    "PREPOSITIONS of time: at 5 pm, on Monday, in June, in 2027. Place: at a point, on a surface, in an enclosed space.",
+    "Fixed pairs: good at, afraid of, interested in, depend on, consist of, comply with, capable of, married to, different from, accused of, congratulate on.",
+    "\"between\" for two, or for separate, named items even if there are more than two (\"a treaty between India, Nepal and Bhutan\"). \"among\" for a group taken as a whole (\"popular among students\"). \"beside\" = next to, \"besides\" = in addition to.",
+    "CONJUNCTIONS in pairs: although...yet (or nothing), either...or, neither...nor, not only...but also, no sooner...than, hardly/scarcely...when, both...and.",
+    "Do not use \"although\" and \"but\" together in one sentence.",
+    "PRONOUNS: I/he/she/they as subject; me/him/her/them as object and after a preposition: \"between you and me\". who = subject, whom = object. its = belonging to it, it's = it is.",
+    "Parallel form: \"She likes reading, writing and swimming\", not \"reading, writing and to swim\"."
+   ],
+   "formulas": [],
+   "shortcuts": [
+    {
+     "title": "Find the subject, then the verb",
+     "steps": [
+      "Cross out everything between the subject and the verb: \"of...\" phrases, commas, \"along with...\".",
+      "Read only subject + verb."
+     ],
+     "validWhen": "agreement questions",
+     "failsWhen": "\"either...or\" and \"there is/are\" sentences: look at the noun nearest or after the verb"
+    },
+    {
+     "title": "Three blanks, one option",
+     "steps": [
+      "Solve the easiest blank first and remove options.",
+      "Usually two blanks are enough."
+     ],
+     "validWhen": "multi-blank questions",
+     "failsWhen": "always read the complete sentence once at the end"
+    }
+   ],
+   "traps": [
+    "\"an university\" -> a university (sound \"yu\").",
+    "\"One of my friend are\" -> One of my friends is.",
+    "\"Despite of\" -> despite, or in spite of.",
+    "\"He is elder than me\" -> older than me; elder is used within a family without \"than\".",
+    "\"Discuss about the plan\" -> discuss the plan."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2025 Set 1, Q.1",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "Pick the right three articles: Ravi had __ younger brother who taught at __ university; people saw him as __ honourable man.",
+     "solution": [
+      "\"younger\" starts with a consonant sound: a.",
+      "\"university\" starts with the sound \"yu\": a.",
+      "\"honourable\" has a silent h: an."
+     ],
+     "answer": "A: a, a, an",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2025/CS12025.pdf"
+    },
+    {
+     "ref": "GATE CS 2024 Set 1, Q.6",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "A cricket text with four blanks: he is told to keep his head (i) before heading (ii) to bat; he had a head (iii) batting, but only with a cool head (iv) his shoulders. Options: (A) down, down, on, for; (B) on, down, for, on; (C) down, out, for, on; (D) on, out, on, for.",
+     "solution": [
+      "\"keep your head down\" = avoid trouble, or put all your effort into the task (the sense here). \"head out\" = go out.",
+      "\"have a head for something\" = be good at it.",
+      "A head is ON the shoulders."
+     ],
+     "answer": "C: down, out, for, on",
+     "officialKey": "C",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2024/CS124S5.pdf"
+    },
+    {
+     "ref": "GATE CS 2023, Q.1",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "We reached the station late and __ missed the train. Options: near, nearly, utterly, mostly.",
+     "solution": [
+      "The blank describes the verb \"missed\", so an adverb is needed: near is out.",
+      "\"nearly missed\" = almost missed, the only natural phrase."
+     ],
+     "answer": "B: nearly",
+     "officialKey": "B",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2023/cs_2023.pdf"
+    }
+   ]
+  },
+  {
+   "id": "ga-vocab",
+   "title": "Vocabulary: words, idioms and phrases in context",
+   "syllabus": [
+    "Basic vocabulary: words, idioms, and phrases in context"
+   ],
+   "priority": "high",
+   "priorityWhy": "Counted in the official papers of 2022-2026 (8 papers, 10 aptitude questions each): 7 vocabulary questions, almost one in each paper, mostly Q.1 or Q.2 for 1 mark.",
+   "mustKnow": [
+    "Three common types: synonym or antonym, fill the blank, and order of intensity (weak → strong).",
+    "Intensity examples: walk → jog → sprint; dry → arid → parched; warm → hot → scorching; annoyed → angry → furious; cool → cold → freezing; happy → delighted → ecstatic; hungry → famished.",
+    "Similar-looking words: fare (ticket price) / fair (just); affect (usually a verb: to influence) / effect (usually a noun: a result; as a verb, \"to effect a change\" = to bring it about); principal (head, main) / principle (rule); compliment (praise) / complement (complete); stationary (not moving) / stationery (paper); faze (disturb) / phase (stage); lose / loose; advice (noun) / advise (verb); eminent (famous) / imminent (about to happen).",
+    "Useful words: myopic = short-sighted; ambivalence = mixed feelings; resolve = firm decision; expedite = speed up; daunted = discouraged; pragmatic = practical; mitigate = make less severe; ubiquitous = found everywhere; ephemeral = short-lived; candid = frank; meticulous = very careful; frugal = careful with money; benevolent = kind; lucid = clear; redundant = not needed.",
+    "Antonym pairs: protagonist / antagonist; optimist / pessimist; ascend / descend; explicit / implicit; transparent / opaque; scarce / abundant; novice / expert; lethargic / energetic.",
+    "Prefixes: mal- bad, bene- good, anti- against, inter- between, intra- within, omni- all, mis- wrongly, pre- before, post- after, sub- under, hyper- too much.",
+    "Idioms: once in a blue moon = very rarely; bite the bullet = face something hard; burn the midnight oil = work late; hit the nail on the head = be exactly right; cut corners = do a job badly to save time or money; a blessing in disguise = good thing that looked bad; let the cat out of the bag = reveal a secret, usually by mistake; spill the beans = reveal a secret; beat around the bush = avoid the main point; at the eleventh hour = at the last moment; break the ice = remove the first awkwardness so that people start talking; turn a blind eye = ignore on purpose; pull someone's leg = joke with someone; the last straw = final problem that ends patience.",
+    "Phrasal verbs: call off = cancel; put off = postpone; put up with = tolerate; look into = investigate; look down on = think of as lower; give up = stop trying; bring up = raise a topic or a child; carry out = do; turn down = refuse; break down = stop working; run out of = have none left; come across = find by chance."
+   ],
+   "formulas": [],
+   "shortcuts": [
+    {
+     "title": "Predict before you look",
+     "steps": [
+      "Cover the options. Put your own simple word in the blank.",
+      "Now choose the option closest to your word."
+     ],
+     "validWhen": "fill-in and replacement questions",
+     "failsWhen": "two options fit; then compare tone (positive or negative) and strength"
+    },
+    {
+     "title": "Use signal words",
+     "steps": [
+      "although, despite, but, however → opposite idea.",
+      "because, so, therefore, and → same direction."
+     ],
+     "validWhen": "a blank in a two-part sentence",
+     "failsWhen": "no signal word is present"
+    }
+   ],
+   "traps": [
+    "Choosing a word of the right meaning but wrong strength -> in order questions the strength must keep rising.",
+    "Choosing the word that merely looks or sounds similar (phased/fazed, resolve/revolve).",
+    "Choosing the synonym when the antonym is asked."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2024 Set 1, Q.1",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "dry → arid → parched rises in intensity. Complete the same pattern: diet → fast → __ (starve, reject, feast, deny).",
+     "solution": [
+      "diet = eat less, fast = eat nothing for a time.",
+      "Stronger still: starve."
+     ],
+     "answer": "A: starve",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2024/CS124S5.pdf"
+    },
+    {
+     "ref": "GATE CS 2024 Set 2, Q.1",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "walk → jog → sprint rises in intensity. Complete: bothered → __ → daunted (phased, phrased, fazed, fused).",
+     "solution": [
+      "Need a word meaning disturbed: fazed.",
+      "\"phased\" sounds the same but means \"in stages\"."
+     ],
+     "answer": "C: fazed",
+     "officialKey": "C",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2024/CS224S6.pdf"
+    },
+    {
+     "ref": "GATE CS 2025 Set 1, Q.2",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "A boss cuts staff; the plan is called \"myopic\" because it gives up long-term stability for short-term gain. Which word can replace myopic: visionary, shortsighted, progressive, innovative?",
+     "solution": [
+      "The clue is \"long-term given up for short-term\".",
+      "myopic = shortsighted."
+     ],
+     "answer": "B: shortsighted",
+     "officialKey": "B",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2025/CS12025.pdf"
+    },
+    {
+     "ref": "GATE CS 2026 Set 1, Q.1",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "Antonym of protagonist: agnostic, antagonist, arsonist, anarchist?",
+     "solution": [
+      "Protagonist = main character. The opponent is the antagonist."
+     ],
+     "answer": "B: antagonist",
+     "officialKey": "B",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2026/QPs/CS1.pdf"
+    }
+   ]
+  },
+  {
+   "id": "ga-reading",
+   "title": "Reading and comprehension",
+   "syllabus": [
+    "Reading and comprehension"
+   ],
+   "priority": "high",
+   "priorityWhy": "Counted in the official papers of 2022-2026 (8 papers, 10 aptitude questions each): 4 passage questions (2022, 2023, 2025 Set 1, 2026 Set 1), each worth 2 marks.",
+   "mustKnow": [
+    "Answer only from the passage. Your own knowledge does not count.",
+    "\"Inferred\" means it MUST follow from the text, not that it may be true.",
+    "Extreme words (always, never, all, only, must) are usually wrong unless the passage says exactly that.",
+    "\"Some\", \"often\" and \"can\" in the passage do not support \"all\", \"always\", \"will\".",
+    "The main idea covers the whole passage. An option about one detail is too narrow; one that adds a new topic is too wide.",
+    "A cause-and-effect option needs the passage to state the cause, not only that two things happened together.",
+    "What a person or government believes or decided is not the same as what is true or will happen."
+   ],
+   "formulas": [],
+   "shortcuts": [
+    {
+     "title": "Question first",
+     "steps": [
+      "Read the question and options (20 seconds).",
+      "Read the passage once and mark the line for each option.",
+      "Remove options with: no line, opposite meaning, or stronger words than the passage."
+     ],
+     "validWhen": "short passages of one paragraph",
+     "failsWhen": "longer passages with several questions: read the passage first"
+    },
+    {
+     "title": "The denial test",
+     "steps": [
+      "Suppose the option is false. Does the passage now break?",
+      "If yes, the option truly follows."
+     ],
+     "validWhen": "inference questions with \"certainty\"",
+     "failsWhen": "main idea or tone questions"
+    }
+   ],
+   "traps": [
+    "Choosing a statement that is true in real life but not in the passage.",
+    "Turning \"one of the reasons\" into \"the only reason\".",
+    "Reading a decision to give incentives as \"everyone will do it\"."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2026 Set 1, Q.6",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "A passage says counting methods are \"sometimes\" used to model physical phenomena, and that probabilities are given to the possibilities to compute averages. P: counting is ALWAYS used in such models. Q: some models give probabilities to possibilities to find averages. Judge P and Q.",
+     "solution": [
+      "\"sometimes\" does not allow \"always\": P is false.",
+      "Q repeats the passage with \"some\": true."
+     ],
+     "answer": "B: P false, Q true",
+     "officialKey": "B",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2026/QPs/CS1.pdf"
+    },
+    {
+     "ref": "GATE CS 2022, Q.6",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "The passage: in organisations with a good work culture metrics help; in those with a poor culture the same metrics do harm. Which conclusion is right: (A) metrics are useful with a poor culture; (B) metrics are useful with a good culture; (C) they always do harm with a good culture; (D) they are never useful with a good culture?",
+     "solution": [
+      "The text directly says metrics help where work culture is good.",
+      "Options with \"always counterproductive\" or \"never useful\" in good cultures reverse the text."
+     ],
+     "answer": "B: metrics are useful with good work culture",
+     "officialKey": "B",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2022/cs_2022.pdf"
+    },
+    {
+     "ref": "GATE CS 2023, Q.6",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "Over 75% of the workers of a country have serious health problems; experts say lack of physical exercise is one of the main causes. As one measure, the government pays people who cycle to work. What follows with certainty: (A) all workers will now cycle to work; (B) cycling will make every worker free of health problems; (C) the experts asked the government to make cycling compulsory; (D) the government believes cycling is a form of physical exercise?",
+     "solution": [
+      "The government pays for cycling as a measure against lack of exercise.",
+      "So it must believe that cycling is a form of physical exercise.",
+      "\"Everyone will cycle\", \"everyone will be healthy\" and \"experts wanted it compulsory\" are not stated."
+     ],
+     "answer": "D: the government believes cycling is a form of physical exercise",
+     "officialKey": "D",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2023/cs_2023.pdf"
+    }
+   ]
+  },
+  {
+   "id": "ga-sequencing",
+   "title": "Narrative sequencing",
+   "syllabus": [
+    "Narrative sequencing"
+   ],
+   "priority": "medium",
+   "priorityWhy": "Counted in the official papers of 2022-2026 (8 papers, 10 aptitude questions each): 2 questions (2023 and 2024 Set 2), each worth 2 marks.",
+   "mustKnow": [
+    "The first sentence introduces the person, place or topic by name. It usually does not start with he, she, it, this, thus or however.",
+    "A pronoun (he, it, they) comes after the noun it stands for.",
+    "\"a man\" comes before \"the man\". The first mention uses a/an, the later ones use the.",
+    "\"This event\", \"such a problem\" must directly follow the sentence that describes the event or problem.",
+    "Time order words: first, then, later, finally, once.",
+    "\"Thus\", \"therefore\", \"hence\" usually mark the conclusion at the end.",
+    "\"However\", \"but\" need an earlier statement to oppose."
+   ],
+   "formulas": [],
+   "shortcuts": [
+    {
+     "title": "Pair first, then eliminate",
+     "steps": [
+      "Find one sure pair (noun → pronoun, event → \"this event\", cause → result).",
+      "Remove every option that breaks this pair.",
+      "Find a second pair if two options remain."
+     ],
+     "validWhen": "sentence ordering with options",
+     "failsWhen": "always read the final order once from start to end"
+    },
+    {
+     "title": "Check the ends",
+     "steps": [
+      "Which sentence can open? Which one concludes?",
+      "Often this alone leaves one option."
+     ],
+     "validWhen": "options differ in the first or last sentence",
+     "failsWhen": "all options share the same first and last sentence"
+    }
+   ],
+   "traps": [
+    "Starting with a sentence containing \"the man\" or \"this\" when nobody has been introduced.",
+    "Choosing by topic feeling without checking the pronouns."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2024 Set 2, Q.6",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "Order: P \"this lucky geological event gave huge energy, rocks rose 4 km\"; Q \"thus experts see the Himalayas as an active event\"; R \"the cooling of this massive structure absorbed carbon dioxide\"; S \"long ago a piece of the Antarctic plate hit the Eurasian plate\".",
+     "solution": [
+      "S introduces the event, so it is first. P says \"this event\": right after S.",
+      "R says \"this massive structure\" = the risen rocks of P. Q starts with \"thus\": last."
+     ],
+     "answer": "C: S P R Q",
+     "officialKey": "C",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2024/CS224S6.pdf"
+    },
+    {
+     "ref": "GATE CS 2023, Q.8",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "Order: (i) on the terrace, on the way to her room, she notices the man; (ii) she pants after climbing the stairs; (iii) Mina has bought vegetables and rice, her bags are heavy; (iv) he was leaning on the wall watching traffic.",
+     "solution": [
+      "(iii) names Mina: first.",
+      "Heavy bags → panting on the stairs (ii) → on the terrace (i).",
+      "\"He\" in (iv) needs \"the man\" from (i)."
+     ],
+     "answer": "D: iii, ii, i, iv",
+     "officialKey": "D",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2023/cs_2023.pdf"
+    }
+   ]
+  },
+  {
+   "id": "ga-data",
+   "title": "Data interpretation: graphs, plots, maps and tables",
+   "syllabus": [
+    "Data interpretation: data graphs (bar graphs, pie charts, and other graphs representing data), 2-and 3-dimensional plots, maps, and tables"
+   ],
+   "priority": "high",
+   "priorityWhy": "Counted in the official papers of 2022-2026 (8 papers, 10 aptitude questions each): 5 questions (pie charts in both 2024 sets, map and table in the two 2025 sets, a line plot in 2026 Set 1).",
+   "mustKnow": [
+    "First read: title, axis labels, units, scale and any note. Only then the question.",
+    "Pie chart: 100% = 360°, so 1% = 3.6°. Value = percentage × total.",
+    "Two pies with different totals: compare values, not only the percentages.",
+    "Bar graph: check that the axis starts at 0 before comparing heights. Stacked bar: one part = top − bottom.",
+    "Line graph: steep = fast change; the slope is the rate. A flat line = no change.",
+    "Histogram: area gives frequency. With equal widths, height is enough.",
+    "Scatter plot: points rising together = positive relation. Relation does not prove cause.",
+    "2-D plot y versus x: find where it crosses the axes, where it is flat, and where it bends.",
+    "3-D plot: each point has (x, y, z). Fix one variable to get an ordinary 2-D curve (a slice).",
+    "Contour map: each line joins points of equal value. Close lines = steep, far lines = gentle. Closed rings = a peak or a pit; the numbers tell which.",
+    "Maps: north is up unless an arrow says otherwise. Clockwise: N, E, S, W. Southeast = down and to the right.",
+    "Percentage point change and percentage change are different: 40% to 65% is 25 points but a 62.5% increase.",
+    "Tables: write the rule for each row and test it on ALL columns."
+   ],
+   "formulas": [
+    {
+     "name": "Pie angle",
+     "formula": "angle = (part/total) × 360°",
+     "when": "the pie shows the full total"
+    },
+    {
+     "name": "Percentage change",
+     "formula": "(new − old)/old × 100",
+     "when": "old ≠ 0"
+    },
+    {
+     "name": "Average rate",
+     "formula": "(change in y)/(change in x)",
+     "when": "between two points of a plot"
+    },
+    {
+     "name": "Distance on a map",
+     "formula": "real distance = map distance × scale factor",
+     "when": "plain scale such as 1 : 50,000"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Same energy or cost per unit: group first",
+     "steps": [
+      "Add the percentages that share the same unit value.",
+      "Multiply by the total once, divide once."
+     ],
+     "validWhen": "the grouped items share the same per-unit value",
+     "failsWhen": "per-unit values differ"
+    },
+    {
+     "title": "Plot made of max(S − K, 0) pieces",
+     "steps": [
+      "Write H_K for max(S − K, 0). It is 0 up to S = K, then rises with slope 1.",
+      "Read the slope change at each bend: +1 at S = 10 and −1 at S = 20 means the plot is H₁₀ − H₂₀. A slope change of c means c times that H."
+     ],
+     "validWhen": "continuous plots made of straight pieces that start flat at height 0",
+     "failsWhen": "curved plots"
+    },
+    {
+     "title": "Estimate",
+     "steps": [
+      "Round to 10%, 5% and 1% blocks.",
+      "If the options are far apart, stop there."
+     ],
+     "validWhen": "options are well separated",
+     "failsWhen": "options differ by less than your rounding"
+    }
+   ],
+   "traps": [
+    "Dividing by the new value in place of the old value.",
+    "Comparing pie slices of two years without checking the totals.",
+    "Mixing left/right on maps when the north arrow is not upwards."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2024 Set 2, Q.8",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "Share of electricity in 2007: coal 35, gas 25, hydro 30, solar 5, wind 5 (%). In 2023: coal 20, gas 15, hydro 35, solar 20, wind 10. The total is the same. Percentage increase in renewables (hydro + solar + wind)?",
+     "solution": [
+      "2007: 30+5+5 = 40. 2023: 35+20+10 = 65.",
+      "(65−40)/40 = 62.5%."
+     ],
+     "answer": "D: 62.5%",
+     "officialKey": "D",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2024/CS224S6.pdf"
+    },
+    {
+     "ref": "GATE CS 2024 Set 1, Q.8",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "A 2000 kcal diet: carbohydrates 35%, proteins 20%, unsaturated fat 20%, saturated fat 20%, trans fat 5%. Every fat gives 9 kcal per gram. Total grams of fat?",
+     "solution": [
+      "Fat share = 20+20+5 = 45% → 900 kcal.",
+      "900/9 = 100 g."
+     ],
+     "answer": "C: 100",
+     "officialKey": "C",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2024/CS124S5.pdf"
+    },
+    {
+     "ref": "GATE CS 2025 Set 2, Q.8",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "Input I = 20, −4, 10, 15 for i = 0..3. X = 20, 16, 26, 41. Y = 20, −80, −800, −12000. Which rules give X and Y for i > 0?",
+     "solution": [
+      "X: 20−4 = 16, +10 = 26, +15 = 41: X(i) = X(i−1) + I(i).",
+      "Y: 20×(−4) = −80, ×10 = −800, ×15 = −12000: Y(i) = Y(i−1)·I(i)."
+     ],
+     "answer": "A: X(i) = X(i−1) + I(i) and Y(i) = Y(i−1)·I(i)",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2025/CS22025.pdf"
+    },
+    {
+     "ref": "GATE CS 2025 Set 1, Q.5",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "Map, north up. West of a north-south road, from north to south: library, physics lab, (cross road), hostels, classrooms. East of it: canteen, hospital, (cross road), chemistry lab. True: library northwest of canteen; hospital east of chemistry lab; chemistry lab southeast of physics lab; classrooms next to canteen?",
+     "solution": [
+      "Library is directly west of the canteen. Hospital is north of the chemistry lab.",
+      "The chemistry lab is east and south of the physics lab: southeast.",
+      "Classrooms and canteen are at opposite corners."
+     ],
+     "answer": "C: the chemistry lab is southeast of the physics lab",
+     "officialKey": "C",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2025/CS12025.pdf"
+    }
+   ]
+  },
+  {
+   "id": "ga-percent",
+   "title": "Ratios, percentages, profit, averages of rates",
+   "syllabus": [
+    "Numerical computation and estimation: ratios, percentages"
+   ],
+   "priority": "high",
+   "priorityWhy": "Counted in the official papers of 2022-2026 (8 papers, 10 aptitude questions each): 3 direct questions (2024 both sets, 2026 Set 2), and percentages also appear inside other questions (the 2024 pie charts, 2022 Q.7 and 2023 Q.4).",
+   "mustKnow": [
+    "x% of y = y% of x.",
+    "If a : b = 3 : 5, write a = 3k and b = 5k. The total is 8k, a multiple of 8 when a and b count whole things.",
+    "To join a : b and b : c, make b the same in both.",
+    "Profit and loss percentages are on COST price unless stated. Discount is on MARKED price.",
+    "Up by x% then down by x% always ends lower, by x²/100 %.",
+    "Two items sold at the SAME selling price, one at x% gain and the other at x% loss: overall loss of x²/100 %.",
+    "Speed ratio and time ratio are opposite for the same distance.",
+    "Work: a job done in n days means 1/n per day. Rates add.",
+    "Fraction-percent pairs: 1/8 = 12.5%, 1/6 = 16.67%, 1/7 = 14.29%, 1/9 = 11.11%, 1/11 = 9.09%, 3/8 = 37.5%."
+   ],
+   "formulas": [
+    {
+     "name": "Two successive changes",
+     "formula": "net % = a + b + ab/100",
+     "when": "use a minus sign for a decrease"
+    },
+    {
+     "name": "Reverse a change",
+     "formula": "if A is r% more than B, then B is 100r/(100+r)% less than A",
+     "when": "r > 0"
+    },
+    {
+     "name": "Profit %",
+     "formula": "(SP − CP)/CP × 100 ;  SP = CP(1 + p/100)",
+     "when": "CP > 0"
+    },
+    {
+     "name": "Average speed",
+     "formula": "equal distances: 2ab/(a+b) ;  equal times: (a+b)/2",
+     "when": "two speeds a and b"
+    },
+    {
+     "name": "Mixing (alligation)",
+     "formula": "(cheap quantity) : (dear quantity) = (dear − mean) : (mean − cheap)",
+     "when": "mean price lies between the two"
+    },
+    {
+     "name": "Interest",
+     "formula": "simple: PRT/100 ;  compound amount: P(1 + R/100)ᵀ",
+     "when": "R% per period, T periods"
+    },
+    {
+     "name": "Two workers",
+     "formula": "time together = ab/(a+b)",
+     "when": "alone they need a and b days"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Take 100 (or the LCM)",
+     "steps": [
+      "Put the starting value as 100, or the work as the LCM of the days.",
+      "Follow the changes with simple numbers."
+     ],
+     "validWhen": "only percentages, ratios or days are asked",
+     "failsWhen": "an actual amount is given; scale at the end"
+    },
+    {
+     "title": "Ratio totals as a filter",
+     "steps": [
+      "Total must be divisible by the sum of the ratio parts.",
+      "Remove the options that are not."
+     ],
+     "validWhen": "the counts are whole numbers in lowest ratio",
+     "failsWhen": "quantities can be fractions, like litres"
+    }
+   ],
+   "traps": [
+    "\"Same selling price ±10% cancels out\" -> it is a 1% loss.",
+    "Using coin COUNT ratio as MONEY ratio -> multiply by the coin value first.",
+    "Averaging two speeds directly for equal distances."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2024 Set 2, Q.7",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "Two items are sold at the same price, one at 10% profit and one at 10% loss. What is the overall result?",
+     "solution": [
+      "Let SP = 99 each. CP = 90 and 110: total 200.",
+      "Total SP = 198: loss of 2 on 200 = 1%."
+     ],
+     "answer": "C: 1% loss",
+     "officialKey": "C",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2024/CS224S6.pdf"
+    },
+    {
+     "ref": "GATE CS 2024 Set 1, Q.4",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "Coins of ₹1, ₹5, ₹10 are in the ratio 5 : 3 : 13 by number. What percentage of the money is in ₹5 coins?",
+     "solution": [
+      "Money: 5, 15, 130. Total 150.",
+      "15/150 = 10%."
+     ],
+     "answer": "C: 10%",
+     "officialKey": "C",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2024/CS124S5.pdf"
+    },
+    {
+     "ref": "GATE CS 2026 Set 2, Q.4",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "Stock A costs ₹50 and B ₹80. ₹100 is put in A and ₹80 in B. Next day A is ₹55 and B is ₹70, all sold. Profit?",
+     "solution": [
+      "A: 2 shares × 5 = +10. B: 1 share × (−10) = −10.",
+      "Total 0."
+     ],
+     "answer": "A: 0",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2026/QPs/CS2.pdf"
+    },
+    {
+     "ref": "GATE CS 2021 Set 1, Q.1 (aptitude part)",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "Boys : girls = 7 : 3. Which can be the total number of students: 21, 37, 50, 73?",
+     "solution": [
+      "The total must be a multiple of 7 + 3 = 10.",
+      "Only 50."
+     ],
+     "answer": "C: 50",
+     "officialKey": "C",
+     "keyVerified": true,
+     "source": "https://gateoverflow.in/tag/gate2021-cse-set1?start=30"
+    }
+   ]
+  },
+  {
+   "id": "ga-powers",
+   "title": "Powers, exponents, logarithms and algebra",
+   "syllabus": [
+    "Numerical computation and estimation: powers, exponents and logarithms"
+   ],
+   "priority": "high",
+   "priorityWhy": "Counted in the official papers of 2022-2026 (8 papers, 10 aptitude questions each): 5 questions using powers, logs or short algebra (2022, 2024 both sets, 2025 Set 2).",
+   "mustKnow": [
+    "Same base: aᵐ·aⁿ = aᵐ⁺ⁿ, aᵐ/aⁿ = aᵐ⁻ⁿ, (aᵐ)ⁿ = aᵐⁿ.",
+    "a⁰ = 1 and a^(−n) = 1/aⁿ for a ≠ 0. a^(1/n) is the n-th root (a > 0).",
+    "2^(3²) means 2⁹ = 512: go from the top down. (2³)² = 64.",
+    "log is defined only for a positive number, with a positive base ≠ 1.",
+    "log turns × into +, ÷ into −, and power into a multiplier. There is no rule for log(a + b).",
+    "Last digits of powers repeat every 4 steps (2: 2,4,8,6; 3: 3,9,7,1; 7: 7,9,3,1; 8: 8,4,2,6). 0, 1, 5, 6 stay the same. 4 and 9 repeat every 2 steps.",
+    "Digits in N = ⌊log₁₀N⌋ + 1.",
+    "Useful: log₁₀2 ≈ 0.3010, log₁₀3 ≈ 0.4771, 2¹⁰ = 1024 ≈ 10³.",
+    "If an equation holds for ALL x, put in two easy values of x. For polynomials you can also compare the coefficients."
+   ],
+   "formulas": [
+    {
+     "name": "Log rules",
+     "formula": "log(xy) = log x + log y ;  log(x/y) = log x − log y ;  log(xⁿ) = n·log x",
+     "when": "x, y > 0"
+    },
+    {
+     "name": "Change of base",
+     "formula": "log_a b = log b/log a ;  log_a b = 1/log_b a ;  a^(log_a x) = x",
+     "when": "a, b, x > 0 and a, b ≠ 1"
+    },
+    {
+     "name": "Squares",
+     "formula": "(a±b)² = a² ± 2ab + b² ;  a² − b² = (a−b)(a+b)",
+     "when": "always"
+    },
+    {
+     "name": "From squares to fourth powers",
+     "formula": "a⁴ + b⁴ = (a²+b²)² − 2a²b²",
+     "when": "always"
+    },
+    {
+     "name": "Cubes",
+     "formula": "a³ + b³ = (a+b)(a² − ab + b²) ;  a³ − b³ = (a−b)(a² + ab + b²)",
+     "when": "always"
+    },
+    {
+     "name": "Reciprocal",
+     "formula": "if x + 1/x = k, then x² + 1/x² = k² − 2 and x³ + 1/x³ = k³ − 3k",
+     "when": "x ≠ 0"
+    },
+    {
+     "name": "Quadratic roots",
+     "formula": "x = (−b ± √(b²−4ac))/(2a) ;  sum −b/a, product c/a",
+     "when": "a ≠ 0"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Compare big powers",
+     "steps": [
+      "Bring them to the same exponent: 2³⁰⁰ = 8¹⁰⁰ and 3²⁰⁰ = 9¹⁰⁰.",
+      "Now compare the bases."
+     ],
+     "validWhen": "positive bases > 1",
+     "failsWhen": "exponents have no useful common factor: compare logs"
+    },
+    {
+     "title": "Reduce with the given equation",
+     "steps": [
+      "From r² + 2r + 6 = 0 write r² = −2r − 6.",
+      "Replace every r² until only a number is left. Pair the brackets first."
+     ],
+     "validWhen": "r is a root of a given quadratic",
+     "failsWhen": "never"
+    },
+    {
+     "title": "Last digit",
+     "steps": [
+      "Divide the exponent by 4. Remainder 1, 2, 3 → use that power. Remainder 0 → use the 4th power."
+     ],
+     "validWhen": "last digit of aⁿ, n ≥ 1",
+     "failsWhen": "last two digits"
+    }
+   ],
+   "traps": [
+    "log(a+b) = log a + log b -> wrong; that is log(ab).",
+    "2 log 3 = log 6 -> it is log 9.",
+    "√(x²) = x -> it is |x|.",
+    "Cancelling x from both sides without checking x = 0."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2024 Set 1, Q.5",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "p, q > 0 and log(p²+q²) = log p + log q + 2 log 3. Find (p⁴+q⁴)/(p²q²).",
+     "solution": [
+      "Right side = log(9pq), so p² + q² = 9pq.",
+      "Square: p⁴ + q⁴ + 2p²q² = 81p²q².",
+      "Ratio = 79."
+     ],
+     "answer": "A: 79",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2024/CS124S5.pdf"
+    },
+    {
+     "ref": "GATE CS 2024 Set 2, Q.4",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "x, y > 0 and ln((x+y)/2) = ½(ln x + ln y). Find x/y + y/x.",
+     "solution": [
+      "So (x+y)/2 = √(xy): AM = GM.",
+      "This needs x = y, so the value is 1 + 1 = 2."
+     ],
+     "answer": "C: 2",
+     "officialKey": "C",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2024/CS224S6.pdf"
+    },
+    {
+     "ref": "GATE CS 2022, Q.3",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "r is a root of x² + 2x + 6 = 0. Find (r+2)(r+3)(r+4)(r+5).",
+     "solution": [
+      "Pair (r+2)(r+5) = r²+7r+10 = 5r+4, and (r+3)(r+4) = r²+7r+12 = 5r+6.",
+      "Product = 25r² + 50r + 24 = 25(r²+2r) + 24 = 25(−6) + 24 = −126."
+     ],
+     "answer": "D: −126",
+     "officialKey": "D",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2022/cs_2022.pdf"
+    },
+    {
+     "ref": "GATE CS 2025 Set 2, Q.3",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "P·eˣ = Q·e^(−x) for ALL real x. What are P and Q?",
+     "solution": [
+      "x = 0 gives P = Q. x = 1 gives P·e = Q/e, so P(e − 1/e) = 0.",
+      "P = Q = 0."
+     ],
+     "answer": "A: P = Q = 0",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2025/CS22025.pdf"
+    }
+   ]
+  },
+  {
+   "id": "ga-pnc",
+   "title": "Permutations and combinations",
+   "syllabus": [
+    "Numerical computation and estimation: permutations and combinations"
+   ],
+   "priority": "medium",
+   "priorityWhy": "Counted in the official papers of 2022-2026 (8 papers, 10 aptitude questions each): 2 questions (2024 Set 2 and 2025 Set 1); the same skill is needed for the probability questions.",
+   "mustKnow": [
+    "Order matters: permutation. Order does not matter: combination.",
+    "Stages joined by AND multiply. Separate cases joined by OR add.",
+    "n different things in a row: n!. In a circle: (n−1)! (turning the circle gives the same arrangement; a necklace that can also be flipped gives (n−1)!/2 for n ≥ 3).",
+    "Handshakes or matches between n people, each pair once: n(n−1)/2.",
+    "Knock-out tournament: n players need n − 1 games, because each game removes one player.",
+    "Repetition allowed and order not important: stars and bars."
+   ],
+   "formulas": [
+    {
+     "name": "Permutation and combination",
+     "formula": "ⁿPᵣ = n!/(n−r)! ;  ⁿCᵣ = n!/(r!(n−r)!)",
+     "when": "0 ≤ r ≤ n"
+    },
+    {
+     "name": "Repeated letters",
+     "formula": "n!/(a!b!...)",
+     "when": "a, b,... are the repeat counts"
+    },
+    {
+     "name": "Choose r scoops from n flavours, repeats allowed",
+     "formula": "C(n+r−1, r)",
+     "when": "order does not matter"
+    },
+    {
+     "name": "Diagonals of a polygon",
+     "formula": "n(n−3)/2",
+     "when": "n ≥ 3 sides"
+    },
+    {
+     "name": "Shapes in a grid of m by n cells",
+     "formula": "rectangles = C(m+1,2)·C(n+1,2) ;  squares in n×n = n(n+1)(2n+1)/6",
+     "when": "rows m, columns n"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Total minus bad",
+     "steps": [
+      "For \"at least one\" or \"not together\", count everything and subtract the unwanted."
+     ],
+     "validWhen": "the unwanted case is simpler",
+     "failsWhen": "\"at least two\": subtract both the zero and the one case"
+    }
+   ],
+   "traps": [
+    "Using nʳ for ice-cream type questions -> that counts orders as different.",
+    "Doubling when the two people work separately -> read who is asked (\"each\")."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2025 Set 1, Q.10",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "4 flavours of ice-cream, any number of scoops of each. In how many ways can 3 scoops be bought if order does not matter?",
+     "solution": [
+      "Stars and bars: C(4+3−1, 3) = C(6,3) = 20."
+     ],
+     "answer": "B: 20",
+     "officialKey": "B",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2025/CS12025.pdf"
+    },
+    {
+     "ref": "GATE CS 2024 Set 2, Q.2",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "Each of two wizards, working separately, tries all orders of mixing 4 elements. How many attempts does each one make?",
+     "solution": [
+      "4! = 24. \"Each\" means do not double it."
+     ],
+     "answer": "A: 24",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2024/CS224S6.pdf"
+    }
+   ]
+  },
+  {
+   "id": "ga-series",
+   "title": "Series",
+   "syllabus": [
+    "Numerical computation and estimation: series"
+   ],
+   "priority": "medium",
+   "priorityWhy": "Counted in the official papers of 2022-2026 (8 papers, 10 aptitude questions each): 2 questions (2023 and 2024 Set 2), 1 mark each.",
+   "mustKnow": [
+    "Check in order: differences, differences of differences, ratios, squares or cubes ± a number, sum of the previous two terms, two mixed series, primes.",
+    "Squares to know: 1 to 30. Cubes to know: 1 to 12.",
+    "Primes: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47.",
+    "Letter series: use A=1 ... Z=26. Reverse position = 27 − position.",
+    "Recurrence going backwards: from Fₙ₊₁ = Fₙ + Fₙ₋₁ get Fₙ₋₁ = Fₙ₊₁ − Fₙ."
+   ],
+   "formulas": [
+    {
+     "name": "Arithmetic series",
+     "formula": "aₙ = a + (n−1)d ;  Sₙ = n(first + last)/2",
+     "when": "constant difference d"
+    },
+    {
+     "name": "Geometric series",
+     "formula": "aₙ = a·rⁿ⁻¹ ;  Sₙ = a(rⁿ − 1)/(r − 1) ;  infinite sum a/(1−r)",
+     "when": "r ≠ 1; the infinite sum needs |r| < 1"
+    },
+    {
+     "name": "Sums of powers",
+     "formula": "Σn = n(n+1)/2 ;  Σn² = n(n+1)(2n+1)/6 ;  Σn³ = (n(n+1)/2)²",
+     "when": "1 to n"
+    },
+    {
+     "name": "First n odd numbers",
+     "formula": "1 + 3 + ... + (2n−1) = n²",
+     "when": "n ≥ 1"
+    },
+    {
+     "name": "Telescoping",
+     "formula": "Σ 1/(k(k+1)) for k = 1..n = n/(n+1)",
+     "when": "n ≥ 1"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Write the differences",
+     "steps": [
+      "Write the differences under the terms.",
+      "Known patterns to test: constant, doubling, odd numbers, primes, squares.",
+      "Fill the gap so that both neighbours fit."
+     ],
+     "validWhen": "number series with one missing term",
+     "failsWhen": "two mixed series: take alternate terms first"
+    }
+   ],
+   "traps": [
+    "Stopping when a rule fits the first three terms only -> check every given term.",
+    "A series can have more than one rule -> \"a possible value\" means match an option."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2024 Set 2, Q.5",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "6, 9, 14, x, 30, 41. Possible x: 25, 21, 18, 20?",
+     "solution": [
+      "Differences: 3, 5, ?, ?, 11.",
+      "30 − 14 = 16 = 7 + 9, so the differences are odd numbers 3, 5, 7, 9, 11.",
+      "x = 14 + 7 = 21."
+     ],
+     "answer": "B: 21",
+     "officialKey": "B",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2024/CS224S6.pdf"
+    },
+    {
+     "ref": "GATE CS 2023, Q.3",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "Fₙ₊₁ = Fₙ + Fₙ₋₁ for n ≥ 2, F₆ = 37, F₇ = 60. Find F₁.",
+     "solution": [
+      "Go back by subtracting: F₅ = 60−37 = 23, F₄ = 14, F₃ = 9, F₂ = 5, F₁ = 4."
+     ],
+     "answer": "A: 4",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2023/cs_2023.pdf"
+    }
+   ]
+  },
+  {
+   "id": "ga-geometry",
+   "title": "Mensuration and geometry",
+   "syllabus": [
+    "Mensuration and geometry"
+   ],
+   "priority": "high",
+   "priorityWhy": "Counted in the official papers of 2022-2026 (8 papers, 10 aptitude questions each): 4 questions (2022, 2024 Set 1, 2025 both sets), mostly 2 marks.",
+   "mustKnow": [
+    "Similar shapes with length ratio k: areas are in ratio k², volumes in ratio k³.",
+    "Triangles with the same height: areas are in the ratio of their bases. A line parallel to the base cuts a similar triangle.",
+    "Triangle and rectangle (or parallelogram) on the same base between the same parallels: the triangle has half the area.",
+    "Right triangle sets: 3-4-5, 5-12-13, 8-15-17, 7-24-25. Sides 30-60-90 → 1 : √3 : 2. Sides 45-45-90 → 1 : 1 : √2.",
+    "Angle in a semicircle = 90°. Angle at the centre = 2 × angle at the circle on the same arc.",
+    "A tangent is perpendicular to the radius at the point of contact.",
+    "Interior angles of an n-gon add to (n−2)·180°. Exterior angles of a convex polygon add to 360°.",
+    "Triangle inequality: the sum of any two sides is greater than the third.",
+    "Rolling a sheet: the joined edges become the height, the other side becomes the circumference."
+   ],
+   "formulas": [
+    {
+     "name": "Triangle",
+     "formula": "½·base·height ;  √(s(s−a)(s−b)(s−c)), s = (a+b+c)/2 ;  equilateral (√3/4)a²",
+     "when": "any triangle; the last one only for equilateral"
+    },
+    {
+     "name": "Circle",
+     "formula": "area πr², circumference 2πr ;  sector (θ/360)·πr²",
+     "when": "θ in degrees"
+    },
+    {
+     "name": "Trapezium, rhombus",
+     "formula": "½(a+b)h ;  ½·d₁·d₂",
+     "when": "a, b parallel sides; d₁, d₂ diagonals"
+    },
+    {
+     "name": "Regular hexagon",
+     "formula": "(3√3/2)a²",
+     "when": "side a"
+    },
+    {
+     "name": "Cube and cuboid",
+     "formula": "volume a³, surface 6a², diagonal a√3 ;  lbh, 2(lb+bh+hl), √(l²+b²+h²)",
+     "when": "side a; sides l, b, h"
+    },
+    {
+     "name": "Cylinder",
+     "formula": "volume πr²h, curved surface 2πrh, total 2πr(r+h)",
+     "when": "closed cylinder for the total"
+    },
+    {
+     "name": "Cone",
+     "formula": "volume ⅓πr²h, curved surface πrl, l = √(r²+h²)",
+     "when": "right circular cone"
+    },
+    {
+     "name": "Sphere",
+     "formula": "volume (4/3)πr³, surface 4πr² ;  hemisphere total surface 3πr²",
+     "when": "solid hemisphere"
+    },
+    {
+     "name": "Sheet p×q rolled into a tube",
+     "formula": "joining the sides of length p: height p, circumference q, volume = p·q²/(4π)",
+     "when": "open tube, no overlap"
+    },
+    {
+     "name": "Coordinates",
+     "formula": "distance √((x₂−x₁)²+(y₂−y₁)²) ;  triangle area ½|x₁(y₂−y₃)+x₂(y₃−y₁)+x₃(y₁−y₂)|",
+     "when": "plane points"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Parallel line inside a triangle",
+     "steps": [
+      "Let the small triangle have height h₁ and the big one H.",
+      "Areas are h₁² : H². The strip is H² − h₁²."
+     ],
+     "validWhen": "the cutting line is parallel to the base",
+     "failsWhen": "the line is not parallel"
+    },
+    {
+     "title": "Put in numbers",
+     "steps": [
+      "If only ratios are asked, choose easy lengths that satisfy the conditions."
+     ],
+     "validWhen": "the answer is a ratio or does not depend on size",
+     "failsWhen": "an actual size is asked"
+    }
+   ],
+   "traps": [
+    "Joining the LONG edges makes a short wide tube -> no: joined edges become the height, so the tube is long and thin.",
+    "Doubling the radius doubles the area -> it becomes 4 times.",
+    "Using the slant height as the height of a cone in the volume."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2024 Set 1, Q.7",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "A 54 cm × 4 cm sheet is rolled so that the two longer edges join. A cube has surface area equal to the sheet area. Ratio of tube volume to cube volume?",
+     "solution": [
+      "Height 54, circumference 4 → r = 2/π. Volume = π(4/π²)·54 = 216/π.",
+      "Cube: 6a² = 216 → a = 6, volume 216.",
+      "Ratio 1/π."
+     ],
+     "answer": "A: 1/π",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2024/CS124S5.pdf"
+    },
+    {
+     "ref": "GATE CS 2025 Set 1, Q.7",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "In triangle PQR, S is on PQ and T is on PR with ST parallel to QR. The distance between ST and QR is half the distance from P to QR. Ratio of area PST to area of trapezium SQRT?",
+     "solution": [
+      "Height of PST = half of the full height, so area = 1/4 of the whole.",
+      "Trapezium = 3/4. Ratio 1 : 3."
+     ],
+     "answer": "A: 1/3",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2025/CS12025.pdf"
+    },
+    {
+     "ref": "GATE CS 2025 Set 2, Q.9",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "PQRS is a square of side 2 cm. PLMN is a rectangle with L on side QR, and its side MN passes through S. Area of the rectangle?",
+     "solution": [
+      "Triangle PLS has base PS = 2 and height 2: half the square = 2.",
+      "The same triangle has base PL, and S lies on the opposite side MN: half the rectangle.",
+      "So rectangle = square = 4 cm²."
+     ],
+     "answer": "D: 4",
+     "officialKey": "D",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2025/CS22025.pdf"
+    }
+   ]
+  },
+  {
+   "id": "ga-stats",
+   "title": "Elementary statistics and probability",
+   "syllabus": [
+    "Elementary statistics and probability"
+   ],
+   "priority": "high",
+   "priorityWhy": "Counted in the official papers of 2022-2026 (8 papers, 10 aptitude questions each): 7 questions, present in 2022, 2024 Set 1, 2025 Set 1 and both 2026 sets.",
+   "mustKnow": [
+    "Mean = total/count. Median = middle value after sorting; with an even count it is the average of the two middle values. Mode = most frequent. Range = largest − smallest.",
+    "An outlier moves the mean, hardly the median.",
+    "Probability = favourable/total when all outcomes are equally likely.",
+    "Two dice: 36 outcomes. Number of ways for sum 2..12: 1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1.",
+    "Exactly k successes in n independent tries: C(n,k)pᵏ(1−p)ⁿ⁻ᵏ.",
+    "\"At least one\" = 1 − none.",
+    "With changing contents of a box, split by the first draw."
+   ],
+   "formulas": [
+    {
+     "name": "Changed average",
+     "formula": "change in total = change in average × count",
+     "when": "count is unchanged"
+    },
+    {
+     "name": "Weighted mean",
+     "formula": "(n₁m₁ + n₂m₂)/(n₁+n₂)",
+     "when": "two groups"
+    },
+    {
+     "name": "Either event",
+     "formula": "P(A or B) = P(A) + P(B) − P(A and B)",
+     "when": "always"
+    },
+    {
+     "name": "Both events",
+     "formula": "P(A and B) = P(A)·P(B)",
+     "when": "independent events only"
+    },
+    {
+     "name": "Sum of two dice = s",
+     "formula": "(6 − |s − 7|)/36",
+     "when": "2 ≤ s ≤ 12, two fair dice"
+    },
+    {
+     "name": "Variance and standard deviation",
+     "formula": "variance = Σ(x − mean)²/n = (mean of x²) − (mean)² ;  SD = √variance",
+     "when": "whole data set of n values; adding a constant to every value does not change the SD, multiplying by k makes it |k| times"
+    },
+    {
+     "name": "Conditional probability",
+     "formula": "P(A | B) = P(A and B)/P(B)",
+     "when": "P(B) > 0"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Two dice conditions",
+     "steps": [
+      "Go through the first roll 1 to 6 and count the good second rolls.",
+      "Add and divide by 36."
+     ],
+     "validWhen": "two fair dice",
+     "failsWhen": "biased dice"
+    },
+    {
+     "title": "Two-stage draws",
+     "steps": [
+      "P = Σ P(first case) × P(target | first case)."
+     ],
+     "validWhen": "the cases cover everything and do not overlap",
+     "failsWhen": "never"
+    }
+   ],
+   "traps": [
+    "Forgetting C(n,k) when the order is not fixed.",
+    "Counting 1 as a prime number -> it is not.",
+    "Taking the middle of an unsorted list as the median."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2026 Set 1, Q.10",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "A fair die is rolled twice. Probability that the second number is a multiple of the first?",
+     "solution": [
+      "First 1: 6 ways. 2: 3 (2,4,6). 3: 2 (3,6). 4, 5, 6: 1 each.",
+      "6+3+2+1+1+1 = 14. 14/36 = 7/18."
+     ],
+     "answer": "C: 7/18",
+     "officialKey": "C",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2026/QPs/CS1.pdf"
+    },
+    {
+     "ref": "GATE CS 2026 Set 2, Q.10",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "A fair die is rolled twice. Probability that the sum is prime?",
+     "solution": [
+      "Prime sums 2, 3, 5, 7, 11 have 1+2+4+6+2 = 15 ways.",
+      "15/36."
+     ],
+     "answer": "C: 15/36",
+     "officialKey": "C",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2026/QPs/CS2.pdf"
+    },
+    {
+     "ref": "GATE CS 2025 Set 1, Q.8",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "A fair die is rolled three times. Probability of exactly one 6?",
+     "solution": [
+      "C(3,1)·(1/6)·(5/6)² = 3·25/216 = 75/216."
+     ],
+     "answer": "A: 75/216",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2025/CS12025.pdf"
+    },
+    {
+     "ref": "GATE CS 2022, Q.8",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "A box has 3 green and 2 orange balls. A drawn green ball is not put back; a drawn orange ball is replaced by another orange ball. Probability that the second draw is orange?",
+     "solution": [
+      "First green (3/5): 2 orange of 4 → 1/2. First orange (2/5): still 2 of 5.",
+      "3/10 + 4/25 = 23/50."
+     ],
+     "answer": "D: 23/50",
+     "officialKey": "D",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2022/cs_2022.pdf"
+    }
+   ]
+  },
+  {
+   "id": "ga-logic",
+   "title": "Logic: deduction and induction",
+   "syllabus": [
+    "Logic: deduction and induction"
+   ],
+   "priority": "high",
+   "priorityWhy": "Counted in the official papers of 2022-2026 (8 papers, 10 aptitude questions each): 6 questions on \"what must follow\" (2022 has two, then 2023, 2025 Set 2 and both 2026 sets).",
+   "mustKnow": [
+    "Deduction: from general rules to a sure conclusion. If the premises are true, the conclusion must be true.",
+    "Induction: from examples to a likely general rule. It can fail with one counterexample. In a pattern question, choose the simplest rule that fits all the examples.",
+    "\"If P then Q\" gives: P → Q, and not Q → not P. It does NOT give Q → P or not P → not Q.",
+    "All A are B: A lies inside B. No A is B: separate circles. Some A are B: the circles overlap by at least one item.",
+    "\"All A are B\" gives \"Some B are A\" only when at least one A exists.",
+    "Opposites: \"All are\" ↔ \"Some are not\". \"None is\" ↔ \"Some are\". Exactly one of each pair is true.",
+    "\"All A are B\" and \"No A is B\" cannot both be true (if A is not empty), but both can be false.",
+    "Two \"some\" statements never give a sure link: some A are B, some B are C → nothing about A and C.",
+    "\"Even if I had known\" says the speaker did NOT know.",
+    "\"Only if\", \"unless\": \"A only if B\" means A → B. \"A unless B\" means not A → B."
+   ],
+   "formulas": [
+    {
+     "name": "Contrapositive",
+     "formula": "(If P then Q) = (If not Q then not P)",
+     "when": "always"
+    },
+    {
+     "name": "Chain",
+     "formula": "If P then Q, if Q then R ⇒ if P then R",
+     "when": "always"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Try to break each option",
+     "steps": [
+      "Draw circles or invent a small situation where the premises hold and the option fails.",
+      "If you can, the option does not follow."
+     ],
+     "validWhen": "\"necessarily true\" questions",
+     "failsWhen": "questions that ask \"possible\" or \"may be true\": then one good example is enough"
+    },
+    {
+     "title": "Percentages of a group: do the multiplication",
+     "steps": [
+      "60% of 90% = 54% of all. Compare with one half."
+     ],
+     "validWhen": "\"more/less than half\" conclusions",
+     "failsWhen": "the second percentage is of a different group"
+    }
+   ],
+   "traps": [
+    "Affirming the result: \"peacocks dance, so it is raining\" -> not valid.",
+    "Using real-world knowledge in place of the given statements.",
+    "\"Some\" excludes \"all\" -> in logic \"some\" means at least one, possibly all."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2026 Set 2, Q.5",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "\"When it rains, peacocks dance.\" What must be true: they dance only in rain; if they dance it is raining; if they are not dancing it is not raining; no rain means no dance?",
+     "solution": [
+      "Rain → dance. The contrapositive: no dance → no rain.",
+      "The others are converse or inverse forms."
+     ],
+     "answer": "C: if they are not dancing, it is not raining",
+     "officialKey": "C",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2026/QPs/CS2.pdf"
+    },
+    {
+     "ref": "GATE CS 2026 Set 1, Q.5",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "\"When the teacher is in the room, all students stand silently.\" Which is NOT necessarily true: a non-silent-standing student means no teacher; teacher in means all silent; all standing means teacher in; teacher in means all standing?",
+     "solution": [
+      "Teacher → standing and silent.",
+      "\"All standing → teacher in\" is the converse: not guaranteed."
+     ],
+     "answer": "C: all standing means the teacher is in (not guaranteed)",
+     "officialKey": "C",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2026/QPs/CS1.pdf"
+    },
+    {
+     "ref": "GATE CS 2022, Q.4",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "There is at least one student. 1: all are inquisitive. 2: some are. 3: none is. 4: some are not. Which two cannot both be true: 1 and 3; 1 and 2; 2 and 4; 3 and 4?",
+     "solution": [
+      "1 and 3 clash, since at least one student exists.",
+      "1 and 2 agree, 2 and 4 can both hold, 3 and 4 agree."
+     ],
+     "answer": "A: 1 and 3",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2022/cs_2022.pdf"
+    },
+    {
+     "ref": "GATE CS 2023, Q.4",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "90% of pregnant women got medical care at least once before birth. Of these, 60% got it from doctors and 40% from others. What is certain: (A) more than half, or (B) less than half, of all pregnant women were treated by a doctor at least once; (C) more than half, or (D) less than half, were treated by a doctor at most once?",
+     "solution": [
+      "0.9 × 0.6 = 54% of all pregnant women.",
+      "54% is more than half."
+     ],
+     "answer": "A: more than half",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2023/cs_2023.pdf"
+    },
+    {
+     "ref": "GATE CS 2025 Set 2, Q.6",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "Ramya tells Josephine that even if she had known Josephine was in hospital, she would not have visited. What follows: (A) Ramya knew; (B) Ramya did not know; (C) they were once close friends but are not now; (D) Josephine had a leg injury?",
+     "solution": [
+      "\"Even if I had known\" describes something that did not happen.",
+      "So Ramya did not know. Nothing is said about friendship or the cause."
+     ],
+     "answer": "B: Ramya did not know",
+     "officialKey": "B",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2025/CS22025.pdf"
+    }
+   ]
+  },
+  {
+   "id": "ga-analogy",
+   "title": "Analogy",
+   "syllabus": [
+    "Analogy"
+   ],
+   "priority": "medium",
+   "priorityWhy": "Counted in the official papers of 2022-2026 (8 papers, 10 aptitude questions each): 3 direct analogy questions (2023, 2025 Set 2, 2026 Set 2); intensity analogies in 2024 are listed under vocabulary.",
+   "mustKnow": [
+    "Say the relation as a full sentence, then use the same sentence for the second pair.",
+    "Common relations: animal : home (bee : hive, bird : nest, dog : kennel, lion : den, spider : web); tool : action (pen : write, knife : cut); worker : tool (surgeon : scalpel); worker : place; part : whole; cause : effect; synonym; antonym; degree (warm : hot); young one (cow : calf, horse : foal); item : group (fish : school, lion : pride, wolf : pack).",
+    "Keep the ORDER: tool : action is not action : tool.",
+    "Matching words have the same part of speech: if the first pair is noun : verb (pen : write), the second is noun : verb (knife : cut).",
+    "Number analogy: test +, ×, square, cube, digit sum. Letter analogy: test position shift, reversal, both together."
+   ],
+   "formulas": [],
+   "shortcuts": [
+    {
+     "title": "Make the sentence tighter",
+     "steps": [
+      "If two options fit \"X is related to Y\", add detail: \"X is what you feel when you lack Y\".",
+      "Repeat until one option is left."
+     ],
+     "validWhen": "word analogies",
+     "failsWhen": "options differ in meaning only slightly: check the part of speech"
+    }
+   ],
+   "traps": [
+    "Choosing a word linked to the topic but with another relation (knife : vegetables).",
+    "Reversing the order of the pair."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2026 Set 2, Q.6",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "Water : P :: Food : Q. Choose P and Q from: thirst, hunger; drink, hunger; thirst, satiated; wet, critic.",
+     "solution": [
+      "Water removes thirst. Food removes hunger. Same relation, both are nouns.",
+      "The other pairs mix two different relations."
+     ],
+     "answer": "A: thirst, hunger",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2026/QPs/CS2.pdf"
+    },
+    {
+     "ref": "GATE CS 2025 Set 2, Q.2",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "Bird : Nest :: Bee : ? (kennel, hammock, hive, lair)",
+     "solution": [
+      "Animal : home. A bee lives in a hive."
+     ],
+     "answer": "C: hive",
+     "officialKey": "C",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2025/CS22025.pdf"
+    },
+    {
+     "ref": "GATE CS 2021 Set 2, Q.5 (aptitude part)",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "Pen : Write :: Knife : ? (vegetables, sharp, cut, blunt)",
+     "solution": [
+      "Tool : what it does. A knife cuts."
+     ],
+     "answer": "C: cut",
+     "officialKey": "C",
+     "keyVerified": true,
+     "source": "https://gateoverflow.in/tag/gate2021-cse-set2?start=30"
+    }
+   ]
+  },
+  {
+   "id": "ga-reasoning",
+   "title": "Numerical relations and reasoning",
+   "syllabus": [
+    "Numerical relations and reasoning"
+   ],
+   "priority": "high",
+   "priorityWhy": "Counted in the official papers of 2022-2026 (8 papers, 10 aptitude questions each): the largest group: at least 8 puzzles on codes, family relations, sets, limits and grids.",
+   "mustKnow": [
+    "Coding: check letter shift, reversal of the word, or both. Write A=1..Z=26 (E=5, J=10, O=15, T=20, Y=25).",
+    "Family: draw generations on levels, + for male and − for female. A name alone does not tell the gender.",
+    "\"R has only one son\" needs a sentence saying so. Missing information is not proof.",
+    "Two-set counts: only A, only B, both, neither add to the total.",
+    "Directions: draw north up. Right turn = clockwise. Straight-line distance by Pythagoras.",
+    "Ordering and seating: fix the most limited person first. In a circle facing the centre, your right-hand neighbour is anticlockwise when seen from above.",
+    "Clock: the hour hand moves 0.5° per minute, the minute hand 6° per minute.",
+    "Calendar: a normal year moves a date by 1 weekday, a leap year by 2 if 29 February is passed. A leap year is divisible by 4, but century years must be divisible by 400.",
+    "Primes: 2 is the only even prime. Test \"always\" claims with 2 first.",
+    "Divisibility: 3 and 9 by digit sum; 4 by the last two digits; 8 by the last three; 11 when the alternating digit sum is 0 or a multiple of 11."
+   ],
+   "formulas": [
+    {
+     "name": "Angle between clock hands",
+     "formula": "|30H − 5.5M|°, and if it is over 180 use 360 − it",
+     "when": "H hours, M minutes, 12-hour clock"
+    },
+    {
+     "name": "Two sets",
+     "formula": "total = A + B − both + neither",
+     "when": "counts of people"
+    },
+    {
+     "name": "Knock-out games",
+     "formula": "n − 1",
+     "when": "n players, one winner, no draws"
+    },
+    {
+     "name": "HCF and LCM",
+     "formula": "HCF × LCM = a × b",
+     "when": "exactly two positive integers"
+    },
+    {
+     "name": "Remainders",
+     "formula": "(a·b) mod m = ((a mod m)(b mod m)) mod m",
+     "when": "integers, m ≥ 1"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Decode by both ends",
+     "steps": [
+      "Compare the first letter of the code with the first AND the last letter of the word.",
+      "If it matches the last letter + 1, the word is reversed and shifted.",
+      "Check the rule on the second example."
+     ],
+     "validWhen": "letter codes with examples",
+     "failsWhen": "codes that use a key or numbers"
+    },
+    {
+     "title": "Largest or smallest under limits",
+     "steps": [
+      "To make one quantity largest, make all the others as small as allowed and use the full limit."
+     ],
+     "validWhen": "sum with minimum/maximum limits",
+     "failsWhen": "extra rules link the quantities"
+    },
+    {
+     "title": "Test \"always\" with small numbers",
+     "steps": [
+      "Try 2, 3, 1, 0, a fraction and a negative number, if allowed."
+     ],
+     "validWhen": "to remove options",
+     "failsWhen": "it does not prove the surviving option"
+    }
+   ],
+   "traps": [
+    "Assuming that a named person is male or female.",
+    "p₁ + p₂ is never prime -> 2 + 3 = 5 is prime.",
+    "Counting tournament games by rounds and making an addition error -> use n − 1."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2025 Set 2, Q.7",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "IMAGE → FHBNJ and FIELD → EMFJG. Code for BEACH?",
+     "solution": [
+      "Reverse IMAGE: EGAMI. Shift each by +1: FHBNJ. FIELD: DLEIF → EMFJG. Rule confirmed.",
+      "BEACH → HCAEB → IDBFC."
+     ],
+     "answer": "B: IDBFC",
+     "officialKey": "B",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2025/CS22025.pdf"
+    },
+    {
+     "ref": "GATE CS 2025 Set 1, Q.4",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "P is the brother of Q. S is the daughter of Q. T is the sister of S. R is the mother of Q. Judge: (1) R is the grandmother of S; (2) P is the uncle of S and T; (3) R has only one son; (4) Q has only one daughter.",
+     "solution": [
+      "R → Q → S: grandmother. P is a brother of the parent Q: uncle. So 1 and 2 are true.",
+      "Q may be a man, so R may have two sons: 3 is not sure.",
+      "S and T are both daughters of Q: 4 is false."
+     ],
+     "answer": "A: both (1) and (2)",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2025/CS12025.pdf"
+    },
+    {
+     "ref": "GATE CS 2026 Set 1, Q.4",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "Credits: total 60 to 70. Core exactly 15, project exactly 20, specialisation at least 10, the rest electives. Maximum elective credits?",
+     "solution": [
+      "Use the top limit 70 and the least of the others: 70 − 15 − 20 − 10 = 25."
+     ],
+     "answer": "D: 25",
+     "officialKey": "D",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2026/QPs/CS1.pdf"
+    },
+    {
+     "ref": "GATE CS 2026 Set 1, Q.3",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "64 players in a knock-out singles tournament with no ties. How many games to get the winner?",
+     "solution": [
+      "Each game removes one player, and 63 must go out."
+     ],
+     "answer": "C: 63",
+     "officialKey": "C",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2026/QPs/CS1.pdf"
+    },
+    {
+     "ref": "GATE CS 2024 Set 2, Q.10",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "4×4 grid. Row 1: 1, X, 4, 3. Row 2: X, 5, 5, 4. Row 3: 3, X, 6, X. Each number counts the neighbouring cells (8 directions) without X. The last row has no X. Sum of its four numbers?",
+     "solution": [
+      "Cell 1: neighbours 3 above and one on the right → 2.",
+      "Cell 2: 3 and 6 above, left, right → 4. Cell 3: 6 above, left, right → 3.",
+      "Cell 4: 6 above-left, left → 2. Sum = 11."
+     ],
+     "answer": "A: 11",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2024/CS224S6.pdf"
+    }
+   ]
+  },
+  {
+   "id": "ga-transform",
+   "title": "Spatial: translation, rotation, scaling, mirroring",
+   "syllabus": [
+    "Transformation of shapes: translation, rotation, scaling, mirroring"
+   ],
+   "priority": "high",
+   "priorityWhy": "Counted in the official papers of 2022-2026 (8 papers, 10 aptitude questions each): every paper had at least one spatial question; rotation and mirror questions in 2023 and 2024 Set 1.",
+   "mustKnow": [
+    "Translation: slides, no turn. Every point moves by the same arrow.",
+    "Rotation: turns about a point. Shape, size and handedness stay the same.",
+    "Mirroring (reflection): flips. Size stays, but left and right are exchanged, so clockwise order becomes anticlockwise.",
+    "Scaling by k: angles stay, lengths × k, areas × k², volumes × k³.",
+    "A flipped shape can never be matched by rotation alone, unless the shape has a mirror line itself.",
+    "Mirror in a vertical line exchanges left and right. Mirror in a horizontal line exchanges top and bottom.",
+    "Two reflections in parallel lines = a translation. Two reflections in crossing lines = a rotation by twice the angle between them.",
+    "Letters that look the same in a vertical mirror: A H I M O T U V W X Y. In a horizontal mirror (water image): B C D E H I K O X. After a 180° turn: H I N O S X Z.",
+    "A regular n-gon has n lines of symmetry and looks the same after each turn of 360°/n. A parallelogram (not a rectangle or rhombus) has no line of symmetry but has 180° rotation symmetry."
+   ],
+   "formulas": [
+    {
+     "name": "Rotate 90° clockwise about the origin",
+     "formula": "(x, y) → (y, −x)",
+     "when": "x right, y up"
+    },
+    {
+     "name": "Rotate 90° anticlockwise",
+     "formula": "(x, y) → (−y, x)",
+     "when": "x right, y up"
+    },
+    {
+     "name": "Rotate 180°",
+     "formula": "(x, y) → (−x, −y)",
+     "when": "about the origin"
+    },
+    {
+     "name": "Mirrors",
+     "formula": "x-axis: (x, −y) ;  y-axis: (−x, y) ;  line y = x: (y, x)",
+     "when": "lines through the origin"
+    },
+    {
+     "name": "Mirror image of a clock",
+     "formula": "mirror time = 11:60 − h:m for 1:00 to 11:59 ;  for 12:01 to 12:59 use 23:60 − h:m (read 0:xx as 12:xx)",
+     "when": "plain dial, vertical mirror"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Follow one special point",
+     "steps": [
+      "Choose the longest arm or the only odd corner.",
+      "Apply the movement to it and remove the options where it points wrongly.",
+      "If two options remain, follow a second point; this also catches flips."
+     ],
+     "validWhen": "any rotation or mirror question",
+     "failsWhen": "shapes with full symmetry: every option may look alike"
+    },
+    {
+     "title": "Rotation or reflection?",
+     "steps": [
+      "Read three marks in clockwise order in both pictures.",
+      "Same order: rotation. Opposite order: a mirror is involved."
+     ],
+     "validWhen": "three different marks can be seen",
+     "failsWhen": "the shape has its own mirror line"
+    },
+    {
+     "title": "Fewest squares for symmetry",
+     "steps": [
+      "For each square, look for its mirror partner.",
+      "Count the squares with no partner. That is the answer."
+     ],
+     "validWhen": "the mirror line is fixed",
+     "failsWhen": "the line itself may be chosen"
+    }
+   ],
+   "traps": [
+    "Turning the wrong way -> clockwise: up goes to right, right goes to down.",
+    "\"Reflection along a horizontal line\" -> top and bottom are exchanged, not left and right.",
+    "Area doubles when lengths double -> it becomes 4 times."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2023, Q.10",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "A five-pointed star has one long arm. In P it points up-right, in Q it points down-right, in R it points up-right again but the star is flipped compared with P. Which two operations: turn 90° clockwise or anticlockwise, then mirror in a horizontal or vertical line?",
+     "solution": [
+      "Up-right turned 90° clockwise becomes down-right: operation 1 is clockwise 90°.",
+      "Down-right to up-right exchanges top and bottom: mirror in a horizontal line."
+     ],
+     "answer": "A: turn 90° clockwise, then mirror in a horizontal line",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2023/cs_2023.pdf"
+    },
+    {
+     "ref": "GATE CS 2024 Set 1, Q.10",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "AB is a horizontal line on a square grid. Above it there is one square, in column 2, touching the line. Below it, first row: columns 1, 4, 5; second row: columns 2, 5. Fewest squares to add so that AB becomes a mirror line?",
+     "solution": [
+      "None of the squares has its partner on the other side.",
+      "5 squares below need partners above, and 1 above needs a partner below: 6."
+     ],
+     "answer": "A: 6",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2024/CS124S5.pdf"
+    }
+   ]
+  },
+  {
+   "id": "ga-folding",
+   "title": "Spatial: paper folding and cutting",
+   "syllabus": [
+    "Transformation of shapes: paper folding, cutting"
+   ],
+   "priority": "high",
+   "priorityWhy": "Counted in the official papers of 2022-2026 (8 papers, 10 aptitude questions each): 4 questions (2024 both sets, 2025 both sets).",
+   "mustKnow": [
+    "Each fold is a mirror. Unfolding reflects every hole across the fold line.",
+    "Unfold in the REVERSE order of folding.",
+    "After n folds that each double all the layers, there are 2ⁿ layers. A hole through all layers, away from the folds, gives 2ⁿ holes.",
+    "A cut on a folded edge opens into a shape that is symmetric about that fold line. With more than one fold, copies of it appear on the other layers too.",
+    "If the folds cross at the centre of the sheet (in half and in half again, or along both diagonals), a cut at that closed corner gives one hole in the middle.",
+    "Cut shapes keep their size but are mirrored on alternate layers.",
+    "Cube net: 6 squares, 11 different nets. In a straight strip, squares with exactly one square between them are opposite faces.",
+    "Opposite faces of a cube are never seen together.",
+    "Cutting a solid: pieces can be re-stacked only if the question allows it."
+   ],
+   "formulas": [
+    {
+     "name": "Layers after n half-folds",
+     "formula": "2ⁿ",
+     "when": "every fold doubles all the layers"
+    },
+    {
+     "name": "Fold in half",
+     "formula": "the side that is folded becomes half, the other side stays",
+     "when": "fold on the middle line"
+    },
+    {
+     "name": "Cube cut by planes parallel to the faces",
+     "formula": "pieces = (a+1)(b+1)(c+1) with a, b, c cuts in the three directions",
+     "when": "no re-stacking"
+    },
+    {
+     "name": "Painted cube cut into n×n×n",
+     "formula": "3 faces painted: 8 ;  2 faces: 12(n−2) ;  1 face: 6(n−2)² ;  none: (n−2)³",
+     "when": "n ≥ 2, all outer faces painted"
+    },
+    {
+     "name": "Pieces of a flat disc by n straight cuts",
+     "formula": "at most n(n+1)/2 + 1",
+     "when": "no moving of pieces between cuts"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Unfold with marks",
+     "steps": [
+      "Draw the last folded shape with its cuts.",
+      "Mirror everything across the last fold line. Then across the fold before it.",
+      "Count the holes: compare with 2ⁿ before you check positions."
+     ],
+     "validWhen": "2 or 3 folds",
+     "failsWhen": "folds that cover only a part of the sheet: the number of layers is not the same everywhere"
+    },
+    {
+     "title": "Cube net elimination",
+     "steps": [
+      "Mark opposite pairs on the net.",
+      "Remove every option that shows two opposite faces together.",
+      "Then check the direction of the symbols and the order around one corner."
+     ],
+     "validWhen": "cube nets",
+     "failsWhen": "two options remain with the same faces: check clockwise order of three faces at a corner"
+    },
+    {
+     "title": "Fewest cuts for equal cubes",
+     "steps": [
+      "Split the number as a product of three close factors a·b·c.",
+      "Cuts = (a−1)+(b−1)+(c−1)."
+     ],
+     "validWhen": "straight cuts through the block, no re-stacking",
+     "failsWhen": "re-stacking is allowed"
+    }
+   ],
+   "traps": [
+    "Folding always across the same side -> after two folds the long side may have changed (see 2024 Set 1).",
+    "Forgetting that a fold also mirrors slanted cuts.",
+    "Counting a hole on the fold line twice -> it opens into one hole."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2024 Set 1, Q.9",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "A 20 cm × 8 cm sheet is folded 3 times, each time along the middle line that is perpendicular to its longer side. Perimeter of the final sheet?",
+     "solution": [
+      "20×8 → 10×8 → 5×8. Now the longer side is 8.",
+      "Third fold halves the 8: 5×4. Perimeter = 18."
+     ],
+     "answer": "A: 18",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2024/CS124S5.pdf"
+    },
+    {
+     "ref": "GATE CS 2024 Set 2, Q.9",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "Fewest straight cuts, each going fully through, to cut a cube into 8 equal pieces of the same shape?",
+     "solution": [
+      "8 = 2·2·2: one cut in each of the three directions.",
+      "2 cuts give at most 4 pieces, so 3 is the least."
+     ],
+     "answer": "A: 3",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2024/CS224S6.pdf"
+    },
+    {
+     "ref": "GATE CS 2025 Set 2, Q.4",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "Net: a row of four squares: blank, white triangle, blank, black triangle. Above the white triangle is a black dot, below it a white dot. Which cube is possible: (A) front white triangle, top black dot, right blank; (B) front white triangle, right black triangle; (C) front white triangle, top and right blank; (D) front white triangle, top black triangle, right black dot?",
+     "solution": [
+      "White and black triangle have one square between them: opposite, never seen together. B and D are out.",
+      "With the white triangle upright in front, the top must be the black dot. C is out."
+     ],
+     "answer": "A: front white triangle, top black dot, right blank",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2025/CS22025.pdf"
+    },
+    {
+     "ref": "GATE CS 2025 Set 1, Q.9",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "A square is folded along one diagonal, then in half again, so that a small right triangle is left. Its long edge is the edge of the paper. Cuts: a triangle at the middle of the long edge with its tip touching the edge; a half-square on one folded short edge with sides parallel and perpendicular to the long edge; a small slot near the other short edge. Unfolded picture? All options have 4 edge triangles and 2 pairs of slots. (A) 2 upright squares near opposite corners; (B) the same but tilted like diamonds; (C) like A, but the top and bottom triangles point inward; (D) only one square, at the centre.",
+     "solution": [
+      "The small triangle has 4 layers, so the inside slot appears 4 times, in 2 mirrored pairs.",
+      "The long open edge is a side of the square: one triangular cut at the middle of each side, 4 in total, each with its tip on the edge.",
+      "The notch on the folded edge opens across a diagonal into a full square with sides parallel to the paper: 2 such squares near opposite corners."
+     ],
+     "answer": "A (two squares at opposite corners, a triangle at the middle of each side with its tip touching the edge)",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2025/CS12025.pdf"
+    }
+   ]
+  },
+  {
+   "id": "ga-patterns",
+   "title": "Spatial: assembling, grouping and patterns in 2-D and 3-D",
+   "syllabus": [
+    "Transformation of shapes: assembling, and grouping",
+    "patterns in 2 and 3 dimensions"
+   ],
+   "priority": "high",
+   "priorityWhy": "Counted in the official papers of 2022-2026 (8 papers, 10 aptitude questions each): asked in 2022, 2023 and twice in each 2026 set (missing part, tiles, views).",
+   "mustKnow": [
+    "Assembling: the areas must add up exactly. Check area before shape.",
+    "Jigsaw: every bump on one piece must meet a gap of the same size on the other.",
+    "Grouping: find the property shared by all except one: number of sides, symmetry, open/closed, number of regions, direction.",
+    "Tile patterns: count the dots or sides in each tile, then look along rows, columns and diagonals. The rule may be a constant sum.",
+    "3×3 magic square of 1 to 9: every row, column and diagonal adds to 15, centre 5.",
+    "Front, top and side views: the front view shows width and height, the top view shows width and depth, the side view shows depth and height.",
+    "Hidden cubes: count column by column using the top view heights.",
+    "Turning a flat shape about a line: rectangle → cylinder, right triangle about a short side → cone, semicircle about its diameter → sphere.",
+    "Slicing: a plane cuts a cube in a triangle, quadrilateral, pentagon or hexagon, never in 7 or more sides. A cylinder cut parallel to its base gives a circle, parallel to its axis a rectangle.",
+    "A smooth object can bend inward in some places and outward in others.",
+    "Regular tiles that fill a plane alone: triangle, square, hexagon."
+   ],
+   "formulas": [
+    {
+     "name": "Euler for solids without holes",
+     "formula": "V − E + F = 2",
+     "when": "convex polyhedra; cube: 8 − 12 + 6"
+    },
+    {
+     "name": "Squares in an n×n grid",
+     "formula": "n(n+1)(2n+1)/6",
+     "when": "all sizes"
+    },
+    {
+     "name": "Magic square sum",
+     "formula": "n(n²+1)/2 per row",
+     "when": "numbers 1 to n² used once"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Missing part of a square",
+     "steps": [
+      "Lay a unit grid on the picture. Write which cells are missing, row by row.",
+      "Count the missing cells: remove the options with another count.",
+      "Match row by row."
+     ],
+     "validWhen": "pieces with straight edges on a grid",
+     "failsWhen": "curved pieces: match edge shapes"
+    },
+    {
+     "title": "Figure tables",
+     "steps": [
+      "Turn each tile into a number (dots, sides, angle).",
+      "Look for equal sums or steady steps along rows and columns."
+     ],
+     "validWhen": "tiles with countable marks",
+     "failsWhen": "the rule is only a rotation or a mirror: follow one mark"
+    }
+   ],
+   "traps": [
+    "Choosing a piece that is a mirror image -> only turning is allowed unless flipping is stated.",
+    "Trusting the look and not counting cells.",
+    "Forgetting hidden cubes that support the visible ones."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2026 Set 2, Q.7",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "3×3 board of tiles, each with some black dots out of 9. Row 1: 8, 1, 6. Row 2: 3, 5, ?. Row 3: 4, 9, ?. Which pair (upper, lower) is missing: options have 7 and 2; 6 and 2; 7 and 3; 6 and 4 black dots?",
+     "solution": [
+      "Row 1 adds to 15: this is a magic square.",
+      "Row 2: 15 − 8 = 7. Row 3: 15 − 13 = 2. Column 3: 6+7+2 = 15. Good."
+     ],
+     "answer": "A: 7 and 2",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2026/QPs/CS2.pdf"
+    },
+    {
+     "ref": "GATE CS 2026 Set 2, Q.2",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "A 6×6 black square is cut into two parts. In the first part these cells are missing: row 2: columns 2, 5, 6; row 3: columns 2-5; row 4: column 4; row 5: columns 2-4. Which shape is the other part? All four options match rows 2 and 3. Rows 4 and 5 are: (i) column 4, columns 2-5; (ii) column 4, columns 3-5; (iii) column 4, columns 2-4; (iv) columns 4-5, columns 3-4.",
+     "solution": [
+      "The other part must have exactly these 11 cells.",
+      "Stem: one cell in column 4 (the third cell of the bar above it). Foot: 3 cells, columns 2-4.",
+      "Only shape (iii) has a 3-cell foot whose right end is under a one-cell stem."
+     ],
+     "answer": "C: shape (iii)",
+     "officialKey": "C",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2026/QPs/CS2.pdf"
+    },
+    {
+     "ref": "GATE CS 2023, Q.5",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "You look at the surface of a smooth 3-D object from outside. Which is true: (A) it must be concave everywhere; (B) it must be convex everywhere; (C) it may be concave in some places and convex in others; (D) it can have edges but no corners?",
+     "solution": [
+      "A smooth pear or vase shape bends outward in some places and inward in others.",
+      "Smooth also means no sharp edges."
+     ],
+     "answer": "C: it may be concave in some places and convex in others",
+     "officialKey": "C",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2023/cs_2023.pdf"
+    }
+   ]
+  }
+ ],
+ "unverified": [
+  "GATE CS 2023 aptitude Q.2 was given \"marks to all\" in the official key, so it is not used.",
+  "GATE CS 2026 Set 1 Q.2 and Q.7 and 2022 Q.5 and Q.10 depend on pictures and are not included. 2026 Set 1 Q.8 (a plot) is used only as a shortcut example. 2022 Q.9 is text only but was left out.",
+  "The two 2021 aptitude questions were read on GATE Overflow and matched to the official 2021 key; the 2021 papers themselves were not opened.",
+  "Word meanings, idioms and grammar rules were checked against Cambridge Dictionary and Merriam-Webster through search results, because both sites block direct page reading. \"capable of\", \"consist of\" and \"junior to\" were later confirmed on English-teaching sites."
+ ]
+}

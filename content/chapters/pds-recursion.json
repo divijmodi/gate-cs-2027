@@ -1,0 +1,712 @@
+{
+ "id": "pds-recursion",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "The idea"
+  },
+  {
+   "t": "p",
+   "text": "Some problems contain a smaller copy of themselves. To find 4! you need 3!, and then one multiplication. A **recursive** function uses this: it solves a small part itself and calls itself for the rest."
+  },
+  {
+   "t": "p",
+   "text": "Two parts are always needed. The **base case** is an input so small that the answer is known at once. The **recursive step** reduces the problem and calls the same function. Every call must move towards the base case. If it does not, the calls never end and the stack memory runs out (**stack overflow**)."
+  },
+  {
+   "t": "code",
+   "code": "#include <stdio.h>\nint fact(int n) {\n    if (n <= 1) return 1;        /* base case */\n    return n * fact(n - 1);      /* recursive step */\n}\nint main(void) {\n    printf(\"%d\\n\", fact(4));\n    return 0;\n}"
+  },
+  {
+   "t": "h",
+   "text": "What the machine does: the call stack"
+  },
+  {
+   "t": "p",
+   "text": "Recursion is not special for the machine. Each call gets its own **frame** on the stack with its own parameters, its own locals and a return address. When fact(4) calls fact(3), fact(4) is not finished. It waits, with n = 4 still in its frame. So there are four different variables called n at the deepest moment."
+  },
+  {
+   "t": "cells",
+   "caption": "The stack at the deepest moment of fact(4). The newest call is on top. Only the top call is running; the others wait.",
+   "tight": true,
+   "rows": [
+    {
+     "label": "top",
+     "cells": [
+      {
+       "hl": true,
+       "v": "fact(1): n = 1, returns 1"
+      }
+     ]
+    },
+    {
+     "label": "",
+     "cells": [
+      {
+       "v": "fact(2): n = 2, waits to do 2 × _"
+      }
+     ]
+    },
+    {
+     "label": "",
+     "cells": [
+      {
+       "v": "fact(3): n = 3, waits to do 3 × _"
+      }
+     ]
+    },
+    {
+     "label": "",
+     "cells": [
+      {
+       "v": "fact(4): n = 4, waits to do 4 × _"
+      }
+     ]
+    },
+    {
+     "label": "bottom",
+     "cells": [
+      {
+       "v": "main"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The program prints 24. The frames are removed from the top. fact(1) returns 1, fact(2) returns 2·1 = 2, fact(3) returns 3·2 = 6, fact(4) returns 4·6 = 24."
+  },
+  {
+   "t": "note",
+   "title": "The most useful picture",
+   "text": "A recursive call is like a pause button. Everything written **before** the call happens on the way down. Everything written **after** the call happens on the way back, in reverse order."
+  },
+  {
+   "t": "code",
+   "code": "#include <stdio.h>\nvoid f(int n) {\n    if (n == 0) return;\n    printf(\"%d \", n);\n    f(n - 1);\n    printf(\"%d \", n);\n}\nint main(void) {\n    f(3);\n    return 0;\n}"
+  },
+  {
+   "t": "seq",
+   "actors": [
+    "f(3)",
+    "f(2)",
+    "f(1)",
+    "f(0)"
+   ],
+   "caption": "The timeline of f(3), read from top to bottom. The first print of each call happens going right, the second print happens when control comes back. The output is 3 2 1 1 2 3.",
+   "msgs": [
+    {
+     "from": "f(3)",
+     "to": "f(3)",
+     "label": "prints 3"
+    },
+    {
+     "from": "f(3)",
+     "to": "f(2)",
+     "label": "call"
+    },
+    {
+     "from": "f(2)",
+     "to": "f(2)",
+     "label": "prints 2"
+    },
+    {
+     "from": "f(2)",
+     "to": "f(1)",
+     "label": "call"
+    },
+    {
+     "from": "f(1)",
+     "to": "f(1)",
+     "label": "prints 1"
+    },
+    {
+     "from": "f(1)",
+     "to": "f(0)",
+     "label": "call"
+    },
+    {
+     "from": "f(0)",
+     "to": "f(1)",
+     "label": "return"
+    },
+    {
+     "from": "f(1)",
+     "to": "f(1)",
+     "label": "prints 1"
+    },
+    {
+     "from": "f(1)",
+     "to": "f(2)",
+     "label": "return"
+    },
+    {
+     "from": "f(2)",
+     "to": "f(2)",
+     "label": "prints 2"
+    },
+    {
+     "from": "f(2)",
+     "to": "f(3)",
+     "label": "return"
+    },
+    {
+     "from": "f(3)",
+     "to": "f(3)",
+     "label": "prints 3"
+    }
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Two calls: draw the tree"
+  },
+  {
+   "t": "p",
+   "text": "If a function calls itself twice, a stack picture is not enough, because the shape branches. Draw a **recursion tree**: each node is one call, and its children are the calls it makes, from left to right. The program walks this tree: it goes fully into the left child, comes back, and only then goes into the right child."
+  },
+  {
+   "t": "example",
+   "title": "Print between two calls (easy)",
+   "problem": "`void g(int n) { if (n == 0) return; g(n-1); printf(\"%d \", n); g(n-1); }` What does g(3) print?",
+   "steps": [
+    "Work from small to large and use the earlier result as a block.",
+    "g(1) prints: 1.",
+    "g(2) prints: [g(1)] 2 [g(1)] = 1 2 1.",
+    "g(3) prints: [g(2)] 3 [g(2)] = 1 2 1 3 1 2 1.",
+    "Check the count: if P(n) is the number of prints, then P(n) = 2·P(n-1) + 1 with P(0) = 0, so P(3) = 7."
+   ],
+   "answer": "1 2 1 3 1 2 1"
+  },
+  {
+   "t": "h",
+   "text": "Kinds of recursion"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Kind",
+    "Meaning",
+    "Example"
+   ],
+   "rows": [
+    [
+     "linear",
+     "at most one recursive call per call",
+     "factorial"
+    ],
+    [
+     "tail",
+     "linear, and the call is the last action",
+     "fact(n - 1, acc · n)"
+    ],
+    [
+     "tree",
+     "two or more calls per call",
+     "Fibonacci, Hanoi"
+    ],
+    [
+     "mutual (indirect)",
+     "f calls g and g calls f",
+     "even and odd below"
+    ],
+    [
+     "nested",
+     "the argument is itself a recursive call",
+     "f(f(n + 3))"
+    ]
+   ]
+  },
+  {
+   "t": "code",
+   "code": "#include <stdio.h>\nint odd(int n);                        /* declared first */\nint even(int n) { return n == 0 ? 1 : odd(n - 1); }\nint odd(int n)  { return n == 0 ? 0 : even(n - 1); }\nint f(int n)    { return n > 10 ? n - 2 : f(f(n + 3)); }\nint main(void) {\n    printf(\"%d %d %d\\n\", even(6), odd(6), f(8));\n    return 0;\n}"
+  },
+  {
+   "t": "p",
+   "text": "The output is `1 0 9`. For mutual recursion, trace both functions in one common stack or table."
+  },
+  {
+   "t": "example",
+   "title": "Nested recursion (GATE level)",
+   "problem": "For the function f above (n - 2 if n > 10, else f(f(n + 3))), find f(8).",
+   "steps": [
+    "Start where the answer is direct: f(11) = 9, f(12) = 10, f(13) = 11.",
+    "f(10) = f(f(13)) = f(11) = 9.",
+    "f(9) = f(f(12)) = f(10) = 9.",
+    "f(8) = f(f(11)) = f(9) = 9.",
+    "Always finish the **inner** call first and use its result as the new argument."
+   ],
+   "answer": "9"
+  },
+  {
+   "t": "h",
+   "text": "Time is the whole tree, space is one path"
+  },
+  {
+   "t": "p",
+   "text": "The Fibonacci numbers are fib(0) = 0, fib(1) = 1 and fib(n) = fib(n-1) + fib(n-2). Written directly as recursion, this repeats the same work many times."
+  },
+  {
+   "t": "tree",
+   "caption": "Recursion tree of fib(4). There are 9 calls. fib(2) is calculated twice. The highlighted path is the longest chain of calls that are open at the same time: 4 frames.",
+   "root": {
+    "label": "fib(4)",
+    "shape": "box",
+    "hl": true,
+    "children": [
+     {
+      "label": "fib(3)",
+      "shape": "box",
+      "hl": true,
+      "children": [
+       {
+        "label": "fib(2)",
+        "shape": "box",
+        "hl": true,
+        "children": [
+         {
+          "label": "fib(1)",
+          "shape": "box",
+          "hl": true,
+          "_w": 89.6
+         },
+         {
+          "label": "fib(0)",
+          "shape": "box",
+          "_w": 89.6
+         }
+        ],
+        "_w": 179.2
+       },
+       {
+        "label": "fib(1)",
+        "shape": "box",
+        "_w": 89.6
+       }
+      ],
+      "_w": 268.79999999999995
+     },
+     {
+      "label": "fib(2)",
+      "shape": "box",
+      "children": [
+       {
+        "label": "fib(1)",
+        "shape": "box",
+        "_w": 89.6
+       },
+       {
+        "label": "fib(0)",
+        "shape": "box",
+        "_w": 89.6
+       }
+      ],
+      "_w": 179.2
+     }
+    ],
+    "_w": 447.99999999999994
+   }
+  },
+  {
+   "t": "p",
+   "text": "**Time** depends on all nodes, because every call must run. Let C(n) be the number of calls. The call itself counts 1, so C(n) = 1 + C(n-1) + C(n-2), with C(0) = C(1) = 1. Adding 1 to both sides gives C(n) + 1 = (C(n-1) + 1) + (C(n-2) + 1). So C(n) + 1 follows the Fibonacci rule and starts with 2, 2. Therefore it is twice a Fibonacci number."
+  },
+  {
+   "t": "formula",
+   "text": "calls for fib(n) = 2·F(n+1) - 1",
+   "where": "F(1) = F(2) = 1, and fib(0) and fib(1) make no further call. For n = 4: 2·5 - 1 = 9. This grows exponentially."
+  },
+  {
+   "t": "p",
+   "text": "**Space** is different. When fib(3) returns, its frame is removed, and the frame of the right child uses the same place. So at any moment the stack holds only one path from the root. The longest path has n calls for n ≥ 1. The stack space is O(n), although the time is exponential."
+  },
+  {
+   "t": "formula",
+   "text": "stack space = maximum number of calls open at the same time × size of one frame",
+   "where": "Do not use the total number of calls here."
+  },
+  {
+   "t": "p",
+   "text": "**Can the repeated work be avoided?** Yes: store each result in a table the first time, and look it up later. This is **memoisation**. Then fib(n) calculates each value only once, and the time falls from exponential to O(n). It is the first step towards dynamic programming, which is taught in the Algorithms subject."
+  },
+  {
+   "t": "h",
+   "text": "Tower of Hanoi"
+  },
+  {
+   "t": "p",
+   "text": "There are three pegs and n discs of different sizes on peg A. You move one disc at a time and never put a larger disc on a smaller one. Move all discs to peg C."
+  },
+  {
+   "t": "p",
+   "text": "Think only about the largest disc. It can move only when the other n-1 discs are out of the way, all on peg B. So: move n-1 discs from A to B, move the largest from A to C, then move the n-1 discs from B to C. The two smaller jobs are the same problem again."
+  },
+  {
+   "t": "tree",
+   "caption": "Hanoi with 3 discs, H(n, from, to). Each node makes exactly one move of its largest disc, between its left and right child. Count the nodes: 1 + 2 + 4 = 7 moves.",
+   "root": {
+    "label": "H(3, A, C)",
+    "shape": "box",
+    "hl": true,
+    "children": [
+     {
+      "label": "H(2, A, B)",
+      "shape": "box",
+      "children": [
+       {
+        "label": "H(1, A, C)",
+        "shape": "box",
+        "_w": 124
+       },
+       {
+        "label": "H(1, C, B)",
+        "shape": "box",
+        "_w": 124
+       }
+      ],
+      "_w": 248
+     },
+     {
+      "label": "H(2, B, C)",
+      "shape": "box",
+      "children": [
+       {
+        "label": "H(1, B, A)",
+        "shape": "box",
+        "_w": 124
+       },
+       {
+        "label": "H(1, A, C)",
+        "shape": "box",
+        "_w": 124
+       }
+      ],
+      "_w": 248
+     }
+    ],
+    "_w": 496
+   }
+  },
+  {
+   "t": "code",
+   "code": "#include <stdio.h>\nvoid hanoi(int n, char from, char to, char other) {\n    if (n == 0) return;\n    hanoi(n - 1, from, other, to);\n    printf(\"%c%c \", from, to);\n    hanoi(n - 1, other, to, from);\n}\nint main(void) {\n    hanoi(3, 'A', 'C', 'B');\n    return 0;\n}"
+  },
+  {
+   "t": "p",
+   "text": "The output is `AC AB CB AC BA BC AC`: 7 moves, and the middle one moves the largest disc. In general T(n) = 2T(n-1) + 1 with T(0) = 0. Add 1 to both sides: T(n) + 1 = 2(T(n-1) + 1). So T(n) + 1 doubles each time and starts at 1, which means it is 2ⁿ."
+  },
+  {
+   "t": "formula",
+   "text": "Hanoi moves T(n) = 2ⁿ - 1",
+   "where": "3 pegs, n discs; this is also the minimum possible. The recursion depth is only O(n)."
+  },
+  {
+   "t": "h",
+   "text": "Halving: where the logarithm comes from"
+  },
+  {
+   "t": "p",
+   "text": "Take b(1) = 0 and b(n) = 1 + b(n/2) with integer division. The function counts how many times you can halve n before you reach 1. In binary, halving removes the last bit. A number with k + 1 bits needs k halvings. Numbers from 2ᵏ to 2ᵏ⁺¹ - 1 have k + 1 bits, so b(n) = k for all of them."
+  },
+  {
+   "t": "formula",
+   "text": "b(n) = 1 + b(n/2), b(1) = 0   →   b(n) = ⌊log₂ n⌋",
+   "where": "n ≥ 1, integer division. ⌊ ⌋ means round down."
+  },
+  {
+   "t": "example",
+   "title": "Working backwards (medium)",
+   "problem": "t(n) = 0 if n < 3, else t(n) = 1 + t(n/3) with integer division. Find the smallest and the largest n > 0 with t(n) = 4.",
+   "steps": [
+    "t counts how often you can divide by 3 before the value is below 3.",
+    "Go backwards from the base case. t = 1 needs n/3 in 1..2, so n is in 3..8.",
+    "t = 2 needs n/3 in 3..8, so n is in 9..26. (n/3 = 8 allows 24, 25, 26.)",
+    "t = 3: n/3 in 9..26, so n is in 27..80.",
+    "t = 4: n/3 in 27..80, so n is in 81..242."
+   ],
+   "answer": "smallest 81 = 3⁴, largest 242 = 3⁵ - 1"
+  },
+  {
+   "t": "p",
+   "text": "Two famous functions also shrink their input fast. **Euclid's gcd** uses gcd(a, b) = gcd(b, a mod b), because a and a mod b differ by a multiple of b, so the common divisors stay the same. **Fast power** squares the result of half the exponent."
+  },
+  {
+   "t": "code",
+   "code": "#include <stdio.h>\nint gcd(int a, int b) { return b == 0 ? a : gcd(b, a % b); }\nint calls = 0;\nint power(int x, int n) {              /* n >= 0 */\n    int half;\n    calls++;\n    if (n == 0) return 1;\n    half = power(x, n / 2);            /* only ONE call */\n    return n % 2 ? half * half * x : half * half;\n}\nint main(void) {\n    int p = power(3, 13);\n    printf(\"%d %d %d\\n\", gcd(84, 60), p, calls);\n    return 0;\n}"
+  },
+  {
+   "t": "p",
+   "text": "The output is `12 1594323 5`. The gcd goes (84, 60), (60, 24), (24, 12), (12, 0). For the power, n goes 13, 6, 3, 1, 0: 5 calls, which is ⌊log₂ 13⌋ + 2. If you wrote `power(x, n/2) * power(x, n/2)` instead of storing `half`, both halves would be calculated twice and the time would grow to O(n)."
+  },
+  {
+   "t": "h",
+   "text": "From the code to the running time"
+  },
+  {
+   "t": "p",
+   "text": "Write T(n) for the time on input n: the cost of the smaller calls plus the own work of this call. c stands for a constant. These are the forms you meet most often:"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Recurrence",
+    "Typical code",
+    "Time"
+   ],
+   "rows": [
+    [
+     "T(n) = T(n-1) + c",
+     "factorial, list length",
+     "Θ(n)"
+    ],
+    [
+     "T(n) = T(n-1) + n",
+     "one call after a loop over n items",
+     "Θ(n²)"
+    ],
+    [
+     "T(n) = T(n/2) + c",
+     "halving, fast power, binary search",
+     "Θ(log n)"
+    ],
+    [
+     "T(n) = 2T(n/2) + c",
+     "two halves, constant work (sum of a perfect tree)",
+     "Θ(n)"
+    ],
+    [
+     "T(n) = 2T(n/2) + n",
+     "merge sort",
+     "Θ(n log n)"
+    ],
+    [
+     "T(n) = 2T(n-1) + c",
+     "Hanoi",
+     "Θ(2ⁿ)"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The reason in one line each: add the own work of all calls in the recursion tree. For T(n-1) + n that is n + (n-1) + ... + 1. For 2T(n/2) + n every level of the tree adds up to n, and there are about log₂ n levels. The chapter on recurrences in Algorithms gives the general methods."
+  },
+  {
+   "t": "h",
+   "text": "Recursion on arrays and strings"
+  },
+  {
+   "t": "p",
+   "text": "An array is \"first element + rest\". In C the rest is `a + 1` with size n - 1, because a pointer can simply be moved. So `f(a + 1, n - 1)` is the same function on the smaller array."
+  },
+  {
+   "t": "example",
+   "title": "An array function (medium)",
+   "problem": "`int f(int a[], int n) { if (n == 0) return 0; return a[0] - f(a + 1, n - 1); }` Find f for {9, 4, 7, 2} with n = 4.",
+   "steps": [
+    "No printing and no static variable, so fill the values from the end.",
+    "Empty rest: 0.",
+    "{2}: 2 - 0 = 2.",
+    "{7, 2}: 7 - 2 = 5.",
+    "{4, 7, 2}: 4 - 5 = -1.",
+    "{9, 4, 7, 2}: 9 - (-1) = 10.",
+    "Meaning: f is the alternating sum 9 - 4 + 7 - 2 = 10."
+   ],
+   "answer": "10"
+  },
+  {
+   "t": "h",
+   "text": "Static variables in recursion"
+  },
+  {
+   "t": "p",
+   "text": "Normal locals are new in each call, but a `static` variable is one box shared by **all** calls. When you use it after the recursive call, you see its **final** value, not the value it had on the way down. This is a favourite trap."
+  },
+  {
+   "t": "code",
+   "code": "#include <stdio.h>\nint f(int n) {\n    static int s = 0;\n    int r;\n    if (n == 0) return s;\n    s += n;\n    r = f(n - 1);\n    return r + s;\n}\nint main(void) {\n    printf(\"%d\\n\", f(3));\n    return 0;\n}"
+  },
+  {
+   "t": "example",
+   "title": "Shared static variable (GATE level)",
+   "problem": "Find the output of the program above.",
+   "steps": [
+    "Way down: f(3) makes s = 3, f(2) makes s = 5, f(1) makes s = 6.",
+    "f(0) returns s = 6. From now on nothing changes s.",
+    "Way back: f(1) returns 6 + 6 = 12. f(2) returns 12 + 6 = 18. f(3) returns 18 + 6 = 24.",
+    "The wrong way: using the values 6, 5, 3 that s had on the way down gives 6 + 6 + 5 + 3 = 20."
+   ],
+   "answer": "24"
+  },
+  {
+   "t": "p",
+   "text": "Note that the program stores the result in r first. If it said `return f(n-1) + s;`, C would not fix whether s is read before or after the call, so the output could differ between compilers."
+  },
+  {
+   "t": "h",
+   "text": "Tail recursion"
+  },
+  {
+   "t": "p",
+   "text": "A call is a **tail call** if nothing is left to do after it. `return n * fact(n-1);` is not a tail call: the multiplication still waits. You can pass the partial result down as an extra parameter instead:"
+  },
+  {
+   "t": "code",
+   "code": "#include <stdio.h>\nint fact(int n, int acc) {\n    if (n <= 1) return acc;\n    return fact(n - 1, acc * n);\n}\nint main(void) {\n    printf(\"%d\\n\", fact(5, 1));\n    return 0;\n}"
+  },
+  {
+   "t": "p",
+   "text": "It prints 120, the same as 5!. Now the old frame is useless after the call, because it only passes the answer up. So the function can be written as a loop: `while (n > 1) { acc = acc * n; n = n - 1; }`. The loop needs O(1) extra space. A C compiler may do this change for you, but the C standard does not promise it."
+  },
+  {
+   "t": "h",
+   "text": "When only the remainder matters"
+  },
+  {
+   "t": "example",
+   "title": "Largest possible result (GATE level)",
+   "problem": "r(L) = 0 if L < 1. Otherwise look at L % 4. Remainder 0: r(L - 2). Remainder 1: 3 + r(L - 3). Remainder 2: r(L - 2). Remainder 3: 1 + r(L - 2). What is the largest value r can return?",
+   "steps": [
+    "L can be huge, so do not trace. Ask only how the **remainder** changes.",
+    "0 → L - 2 has remainder 2. 2 → L - 2 has remainder 0. Both add 0, so once you are at 0 or 2 nothing is ever added again.",
+    "1 → L - 3 has remainder 2 (for example 5 → 2). It adds 3, and then nothing more.",
+    "3 → L - 2 has remainder 1. It adds 1, and then the 3 follows.",
+    "Best start: remainder 3, total 1 + 3 = 4. Check with L = 3: 1 + r(1) = 1 + 3 + r(-2) = 4."
+   ],
+   "answer": "4"
+  },
+  {
+   "t": "graph",
+   "caption": "The four remainders as states. The label is what is added. From 3 you can collect 1 and then 3; between 2 and 0 you collect nothing.",
+   "nodes": [
+    {
+     "id": "3",
+     "label": "3",
+     "x": 0,
+     "y": 0,
+     "hl": true
+    },
+    {
+     "id": "1",
+     "label": "1",
+     "x": 1.4,
+     "y": 0
+    },
+    {
+     "id": "2",
+     "label": "2",
+     "x": 2.8,
+     "y": 0
+    },
+    {
+     "id": "0",
+     "label": "0",
+     "x": 4.2,
+     "y": 0
+    }
+   ],
+   "edges": [
+    {
+     "from": "3",
+     "to": "1",
+     "label": "+1"
+    },
+    {
+     "from": "1",
+     "to": "2",
+     "label": "+3"
+    },
+    {
+     "from": "2",
+     "to": "0",
+     "label": "+0",
+     "curve": -0.3
+    },
+    {
+     "from": "0",
+     "to": "2",
+     "label": "+0",
+     "curve": -0.3
+    }
+   ]
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "**Is there a side effect** (printing, static or global variables)? If yes, draw the tree or the stack and keep the order.",
+    "**If there is none**, fill a table from the base case upwards. Each repeated call is then one lookup.",
+    "**If the numbers are large**, test 2 or 3 small inputs, guess the meaning in words, and prove the guess with the base case and the recursive step. Examples alone are not a proof."
+   ]
+  },
+  {
+   "t": "example",
+   "title": "Find the meaning (GATE level)",
+   "problem": "m(a, 0) = 0. For even b, m(a, b) = m(2a, b/2). For odd b, m(a, b) = m(2a, b/2) + a. Division is integer division. Find m(13, 11).",
+   "steps": [
+    "Small tests: m(5, 1) = m(10, 0) + 5 = 5, and m(5, 2) = m(10, 1) = 10. Guess: m(a, b) = a·b.",
+    "Base case: a·0 = 0. Correct.",
+    "Even b: 2a · b/2 = a·b. Correct.",
+    "Odd b: b/2 is (b-1)/2, so 2a·(b-1)/2 + a = a(b-1) + a = a·b. Correct. The guess is proved for b ≥ 0."
+   ],
+   "answer": "13 · 11 = 143"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**\"What is printed?\"**: mark each `printf` as before or after the call. Before = order of going down, after = reversed order. With two calls, build the output of n from the output of n - 1.",
+    "**\"Smallest n with f(n) = k\"**: go backwards from the base case and keep the smallest n for each value. Fails if f does not grow with n; then keep the full range.",
+    "**\"How many calls?\"**: write a second recurrence, calls(n) = 1 + the calls of the smaller inputs, and fill a table.",
+    "**\"How much stack?\"**: the longest path in the tree, not the number of nodes.",
+    "**\"Which expression completes the function?\"**: test the base case first, then one step above it. Most wrong options already fail for n = 1 or 2.",
+    "**A static or global variable, or a pointer to one shared variable**: all calls use the same box. After the inner call returns, use its new value."
+   ]
+  },
+  {
+   "t": "summary",
+   "items": [
+    "Every recursion needs a base case, and each call must move towards it; otherwise the stack overflows.",
+    "Each call has its own parameters and locals in its own stack frame, but static and global variables are shared by all calls.",
+    "Work before the recursive call happens on the way down; work after it happens on the way back, in reverse order.",
+    "Time is the whole recursion tree; stack space is only the longest path of open calls.",
+    "Naive fib(n) makes 2·F(n+1) - 1 calls with F(1) = F(2) = 1 (exponential) but uses only O(n) stack; storing results makes it O(n) time.",
+    "Hanoi with n discs: T(n) = 2T(n-1) + 1 = 2ⁿ - 1 moves, depth O(n).",
+    "b(1) = 0, b(n) = 1 + b(n/2) with integer division gives ⌊log₂ n⌋.",
+    "Times to know: T(n-1) + c is Θ(n), T(n-1) + n is Θ(n²), T(n/2) + c is Θ(log n), 2T(n/2) + n is Θ(n log n), 2T(n-1) + c is Θ(2ⁿ).",
+    "In tail recursion the recursive call is the last action, so it can be replaced by a loop with O(1) extra space.",
+    "Without side effects, fill a table from the base case; with printing or static data, draw the calls in order.",
+    "In a nested call such as f(f(n + 3)), finish the inner call first.",
+    "For \"smallest n\" questions work backwards from the base case; for \"largest result\" questions look at how the remainder or state changes."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Check yourself"
+  },
+  {
+   "t": "check",
+   "q": "j(0) = 0, j(1) = 1, j(n) = j(n-1) + 2·j(n-2). Find j(7).",
+   "a": "There is no side effect, so fill a table: 0, 1, 1, 3, 5, 11, 21, 43. For example j(5) = 5 + 2·3 = 11 and j(7) = 21 + 2·11 = 43."
+  },
+  {
+   "t": "check",
+   "q": "`void q(int n) { if (n > 1) q(n/2); printf(\"%d\", n % 2); }` What does q(10) print?",
+   "a": "The calls are q(10), q(5), q(2), q(1). Printing is after the call, so the order is reversed: 1%2, 2%2, 5%2, 10%2 = 1, 0, 1, 0. It prints 1010, which is 10 in binary."
+  },
+  {
+   "t": "check",
+   "q": "How many calls does naive fib(5) make in total (with the first call), and how many frames of fib are on the stack at most?",
+   "a": "Calls: 2·F(6) - 1 = 2·8 - 1 = 15. The deepest path is fib(5), fib(4), fib(3), fib(2), fib(1): 5 frames."
+  },
+  {
+   "t": "check",
+   "q": "How many moves does Hanoi need for 6 discs, and how many of them move the largest disc?",
+   "a": "2⁶ - 1 = 63 moves. The largest disc moves exactly once in this solution."
+  }
+ ]
+}

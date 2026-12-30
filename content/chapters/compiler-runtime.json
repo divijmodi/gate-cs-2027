@@ -1,0 +1,461 @@
+{
+ "id": "compiler-runtime",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "What the running program needs from the compiler"
+  },
+  {
+   "t": "p",
+   "text": "The compiler has finished and the program runs. Where are its variables? When a function is called, where are its local variables and the place to return to? What if it calls itself? The rules and the memory layout that answer these questions are the **runtime environment**. The compiler plans it and puts the needed instructions into the code."
+  },
+  {
+   "t": "h",
+   "text": "How memory is divided"
+  },
+  {
+   "t": "cells",
+   "tight": true,
+   "caption": "Memory of a running program (a common layout). Stack and heap grow towards each other, so neither needs a fixed limit in advance.",
+   "rows": [
+    {
+     "cells": [
+      {
+       "v": "Code (machine instructions)",
+       "w": 1
+      }
+     ]
+    },
+    {
+     "cells": [
+      {
+       "v": "Static data (globals, constants)",
+       "w": 1
+      }
+     ]
+    },
+    {
+     "cells": [
+      {
+       "v": "Heap (grows down in this picture)",
+       "w": 1,
+       "hl": true
+      }
+     ]
+    },
+    {
+     "cells": [
+      {
+       "v": "free space",
+       "w": 1
+      }
+     ]
+    },
+    {
+     "cells": [
+      {
+       "v": "Stack (grows up in this picture)",
+       "w": 1,
+       "hl": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Code**: the instructions. Size known at compile time.",
+    "**Static data**: global variables and constants. Size and address are known at compile time.",
+    "**Stack**: one record for each function call that is still running. It grows with a call and shrinks with a return.",
+    "**Heap**: data that the program asks for during the run (`malloc` in C, `new` in Java), and that can live after the function has returned."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Activations and the activation tree"
+  },
+  {
+   "t": "p",
+   "text": "Every execution of a function body is an **activation**. Calls are nested like brackets: a function called later returns earlier. So the calls of a run form a tree, the **activation tree**: each node is one activation, its children are the calls it makes itself, from left to right in time order. Example:"
+  },
+  {
+   "t": "code",
+   "code": "int fib(int n) {\n  if (n < 2) return n;\n  return fib(n-1) + fib(n-2);\n}\nint main() { fib(3); }"
+  },
+  {
+   "t": "p",
+   "text": "(C does not fix whether fib(n-1) or fib(n-2) is called first. We assume left to right.)"
+  },
+  {
+   "t": "tree",
+   "caption": "Activation tree of the program. Highlighted: the activations that are alive while fib(0) runs.",
+   "root": {
+    "label": "main",
+    "shape": "box",
+    "hl": true,
+    "children": [
+     {
+      "label": "fib(3)",
+      "shape": "box",
+      "hl": true,
+      "children": [
+       {
+        "label": "fib(2)",
+        "shape": "box",
+        "hl": true,
+        "children": [
+         {
+          "label": "fib(1)",
+          "shape": "box"
+         },
+         {
+          "label": "fib(0)",
+          "shape": "box",
+          "hl": true
+         }
+        ]
+       },
+       {
+        "label": "fib(1)",
+        "shape": "box"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Calls** happen in **preorder** (node first, then children): main, fib(3), fib(2), fib(1), fib(0), fib(1).",
+    "**Returns** happen in **postorder** (children first): fib(1), fib(0), fib(2), fib(1), fib(3), main.",
+    "**Alive** at one moment are the current node and all its ancestors. Exactly these have a record on the stack."
+   ]
+  },
+  {
+   "t": "formula",
+   "text": "greatest number of records on the stack = number of nodes on the longest path from the root to a leaf",
+   "where": "Count main as one record. In the example: main, fib(3), fib(2), fib(1) = 4 records, although 6 activations happen."
+  },
+  {
+   "t": "h",
+   "text": "The activation record"
+  },
+  {
+   "t": "p",
+   "text": "The block of memory for one activation is the **activation record** or **stack frame**. The usual parts:"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Part",
+    "Use"
+   ],
+   "rows": [
+    [
+     "Actual parameters",
+     "values given by the caller"
+    ],
+    [
+     "Returned value",
+     "place for the result (often a register is used)"
+    ],
+    [
+     "Control link",
+     "points to the record of the **caller**; also called dynamic link"
+    ],
+    [
+     "Access link",
+     "points to the record of the function that **encloses** this one in the text; also called static link"
+    ],
+    [
+     "Saved machine status",
+     "return address and saved registers"
+    ],
+    [
+     "Local data",
+     "local variables"
+    ],
+    [
+     "Temporaries",
+     "intermediate results, such as t1 and t2"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Not every language or machine needs all of them. A **frame pointer** register shows a fixed point in the top record, so each local variable has a fixed distance (**offset**) from it, known at compile time."
+  },
+  {
+   "t": "p",
+   "text": "What happens at a call is the **calling sequence**: the caller computes the arguments, stores them with the return address and the old frame pointer, and jumps. The called function saves registers and makes room for its locals. The **return sequence** does the reverse: store the result, restore registers and frame pointer, jump to the return address."
+  },
+  {
+   "t": "h",
+   "text": "Three ways to give memory"
+  },
+  {
+   "t": "table",
+   "head": [
+    "",
+    "Static",
+    "Stack",
+    "Heap"
+   ],
+   "rows": [
+    [
+     "Address fixed",
+     "at compile time",
+     "at the call",
+     "when requested"
+    ],
+    [
+     "Recursion",
+     "not possible",
+     "possible",
+     "possible"
+    ],
+    [
+     "Life of data",
+     "the whole run",
+     "until the return",
+     "until it is freed"
+    ],
+    [
+     "Used for",
+     "globals, constants",
+     "locals, parameters",
+     "lists, objects of unknown number"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Why does static allocation forbid recursion? It has one place for each local variable. But if fib(3) calls fib(2), two copies of n must exist at the same time. Static allocation also needs every size at compile time."
+  },
+  {
+   "t": "p",
+   "text": "Why is the stack not enough for everything? When a function returns, its record is removed. If it returns the address of a local variable, the caller has a **dangling pointer**: it points to memory that no longer belongs to that variable. Data that must live longer goes to the heap."
+  },
+  {
+   "t": "p",
+   "text": "The heap has its own problems. Memory that is never freed is a **memory leak**. After many requests and frees, the free memory can be cut into small pieces (**fragmentation**). Some languages free unused memory themselves: **garbage collection**."
+  },
+  {
+   "t": "h",
+   "text": "Names from outside: access link and display"
+  },
+  {
+   "t": "p",
+   "text": "Some languages (Pascal, not standard C) allow a function inside a function. The inner one can use the variables of the outer one. With **static scoping** (see below) the right variable is in the record of the enclosing function, and that record is not always the caller's. So the record keeps an **access link** to the most recent activation of the function that directly encloses it in the text."
+  },
+  {
+   "t": "p",
+   "text": "Example: main (depth 1) contains P and Q (depth 2), and P contains R (depth 3). The calls are main → P → R → Q."
+  },
+  {
+   "t": "graph",
+   "caption": "Four records on the stack. Solid arrows: control links (to the caller). Dashed arrows: access links (to the enclosing function).",
+   "nodes": [
+    {
+     "id": "m",
+     "label": "main, depth 1",
+     "x": 0,
+     "y": 3,
+     "shape": "box"
+    },
+    {
+     "id": "P",
+     "label": "P, depth 2",
+     "x": 0,
+     "y": 2,
+     "shape": "box"
+    },
+    {
+     "id": "R",
+     "label": "R, depth 3",
+     "x": 0,
+     "y": 1,
+     "shape": "box"
+    },
+    {
+     "id": "Q",
+     "label": "Q, depth 2",
+     "x": 0,
+     "y": 0,
+     "shape": "box",
+     "hl": true
+    }
+   ],
+   "edges": [
+    {
+     "from": "Q",
+     "to": "R",
+     "label": ""
+    },
+    {
+     "from": "R",
+     "to": "P",
+     "label": ""
+    },
+    {
+     "from": "P",
+     "to": "m",
+     "label": ""
+    },
+    {
+     "from": "R",
+     "to": "P",
+     "label": "",
+     "dash": true,
+     "curve": 0.9
+    },
+    {
+     "from": "P",
+     "to": "m",
+     "label": "",
+     "dash": true,
+     "curve": 0.9
+    },
+    {
+     "from": "Q",
+     "to": "m",
+     "label": "",
+     "dash": true,
+     "curve": -1
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Q was called by R, so its control link goes to R. But Q is written inside main, so its access link goes to main."
+  },
+  {
+   "t": "formula",
+   "text": "links to follow for a variable = n_p − n_a",
+   "where": "Function at nesting depth n_p uses a variable declared at depth n_a. R (3) uses a variable of main (1): 2 links."
+  },
+  {
+   "t": "formula",
+   "text": "links to follow to set the access link in a call = n_p − n_q + 1",
+   "where": "The caller p (depth n_p) calls q (depth n_q). Start at the record of the caller. R (3) calls Q (2): 3 − 2 + 1 = 2 links: R → P → main. If q is directly inside p, the result is 0: the link points to the caller itself. Not for functions passed as parameters; for them the link is passed too."
+  },
+  {
+   "t": "p",
+   "text": "Following many links is slow. A **display** is an array with one pointer for each nesting depth: d[k] points to the newest active record of depth k. When a function of depth k is called, the old d[k] is saved in its record and d[k] is set to the new record. At the return the old value is put back. Any outer variable is then reached with one step. Standard C has no nested functions: a name is local or global. So it needs no access links."
+  },
+  {
+   "t": "h",
+   "text": "Static and dynamic scoping"
+  },
+  {
+   "t": "p",
+   "text": "Which x is meant if a function uses x but does not declare it?"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Static (lexical) scoping**: look in the **text**: the nearest enclosing block that declares x. C, Java and most languages do this.",
+    "**Dynamic scoping**: look at the **calls**: the newest function that is still running and has declared x."
+   ]
+  },
+  {
+   "t": "example",
+   "title": "Same program, two results",
+   "problem": "int x = 10;  show() { print x; }  g() { int x = 20; show(); x = x + 1; show(); }  main() { show(); g(); }. What is printed?",
+   "steps": [
+    "Static: show is written at the outer level, so its x is always the global x. Prints 10, 10, 10.",
+    "Dynamic, first call from main: no local x is alive, so the global one: 10.",
+    "Dynamic, calls from g: g is running and has its own x. Prints 20, then 21."
+   ],
+   "answer": "Static: 10 10 10. Dynamic: 10 20 21."
+  },
+  {
+   "t": "h",
+   "text": "Passing parameters"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Call by value**: the function gets a copy. The caller's variable does not change. (C always does this; passing a pointer copies the address.)",
+    "**Call by reference**: the function gets the address. Every change is made at once in the caller's variable.",
+    "**Copy-restore** (value-result): copy in at the call, work on the copy, copy back at the return.",
+    "**Call by name**: as if the text of the argument were put into the body; it is computed again at **each** use."
+   ]
+  },
+  {
+   "t": "example",
+   "title": "Four methods, four answers",
+   "problem": "f(x, y) { x = x + 1; y = y + 10; } is called as f(i, a[i]) with i = 0 and a = [5, 6, 7]. Find i and a after the call.",
+   "steps": [
+    "Value: nothing changes. i = 0, a = [5, 6, 7].",
+    "Reference: the address of a[0] is fixed at the call. i = 1, a[0] = 15.",
+    "Copy-restore: x = 0 + 1 = 1 and y = 5 + 10 = 15 are copied back. We take the usual rule that the address of a[i] is fixed at the call, so 15 goes to a[0]: i = 1, a = [15, 6, 7].",
+    "Name: first i = i + 1 = 1. Then a[i] = a[i] + 10 now means a[1]: a = [5, 16, 7]."
+   ],
+   "answer": "Value: 0, [5,6,7]. Reference and copy-restore: 1, [15,6,7]. Name: 1, [5,16,7]."
+  },
+  {
+   "t": "p",
+   "text": "Reference and copy-restore differ when one variable is passed twice. With q(x, y) { x = x + 1; y = y * 2; }, k = 3 and the call q(k, k): by reference 3 → 4 → 8. By copy-restore x = 4 and y = 6, and copying back from left to right leaves k = 6. (Languages may leave this order open, so an exam question must state it.)"
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Draw or choose the activation tree.** Trace the code. Each time a call happens, ask \"which function made it?\" and add a child there. The common mistake is to attach it to main. Then compare the choices level by level.",
+    "**How many calls, how many records?** All nodes = number of activations. Longest path = greatest number of records.",
+    "**Order of calls or returns.** Preorder for calls, postorder for returns.",
+    "**What is printed?** First settle the scoping rule and the parameter method, then keep a small table of variables. In C use static scoping and call by value.",
+    "**Links.** Control link = caller. Access link = enclosing function. Count depths, then use the two formulas."
+   ]
+  },
+  {
+   "t": "summary",
+   "items": [
+    "Memory has code, static data, a stack for activation records and a heap for data that can outlive a call.",
+    "In the activation tree each node is a call and its children are the calls it makes itself. Calls are in preorder, returns in postorder.",
+    "The records on the stack are the current node and its ancestors; the greatest number is the longest root-to-leaf path.",
+    "An activation record holds parameters, returned value, control link, access link, saved status, locals and temporaries.",
+    "Control link = caller. Access link = most recent activation of the enclosing function, needed for non-local names.",
+    "Static allocation cannot support recursion; stack allocation can; heap data lives until it is freed.",
+    "A variable declared at depth n_a and used at depth n_p needs n_p − n_a access links. A display avoids the chain.",
+    "Static scoping looks at the program text, dynamic scoping at the running calls.",
+    "Value copies, reference passes the address, copy-restore copies back at the end, name computes the argument again at each use."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Check yourself"
+  },
+  {
+   "t": "check",
+   "q": "fib(5) is called from main with the code above. How many activations of fib happen, and how many records are on the stack at most?",
+   "a": "15 activations. The longest path is main, fib(5), fib(4), fib(3), fib(2), fib(1): 6 records."
+  },
+  {
+   "t": "check",
+   "q": "A function at depth 4 calls a function at depth 2. How many access links are followed to set the new access link?",
+   "a": "4 − 2 + 1 = 3."
+  },
+  {
+   "t": "check",
+   "q": "Why does standard C need no access links?",
+   "a": "It has no nested functions. A name is either in the current record or global with a fixed address."
+  },
+  {
+   "t": "check",
+   "q": "A function returns the address of its local array. What is wrong?",
+   "a": "The record is removed at the return, so the address is a dangling pointer. The array should be on the heap, or be given by the caller."
+  }
+ ]
+}

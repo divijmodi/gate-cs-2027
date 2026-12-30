@@ -1,0 +1,893 @@
+{
+ "id": "coa-isa",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "The problem: how do you tell a CPU what to do?"
+  },
+  {
+   "t": "p",
+   "text": "A CPU is a circuit. It cannot read `x = a + b`. It only sees 0s and 1s. So the people who build the CPU and the people who write programs must agree on a fixed code: which bit pattern means \"add\", which bits name the registers, and so on. This agreement is called the **instruction set architecture (ISA)**."
+  },
+  {
+   "t": "p",
+   "text": "Think of a restaurant menu. The menu tells you what you can order and how to name it. It does not tell you how many cooks are in the kitchen. The ISA is the menu. The inside of the kitchen is called the **organization** (or microarchitecture). Two CPUs can run the same programs because they share an ISA, even if one is much faster inside."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Part of the ISA (programmer sees it)",
+    "Not part of the ISA (inside the kitchen)"
+   ],
+   "rows": [
+    [
+     "The instructions and their bit formats",
+     "Cache size and number of cache levels"
+    ],
+    [
+     "Number and size of registers",
+     "Pipeline depth"
+    ],
+    [
+     "Addressing modes, data types",
+     "Clock speed"
+    ],
+    [
+     "Memory model, for example byte addressing",
+     "Hardwired or microprogrammed control"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "**Quick test:** if you change it, can an old program give a wrong result or fail to run? If yes, it is ISA. A bigger cache only changes the speed, so it is not ISA. Fewer registers would break old programs, so the number of registers is ISA."
+  },
+  {
+   "t": "h",
+   "text": "What is inside one instruction"
+  },
+  {
+   "t": "p",
+   "text": "An instruction must answer two questions: **what to do** and **on which data**. The bits that answer the first question are the **opcode** (operation code). The other bits describe the **operands**: register numbers, a memory address, or a constant. A constant written inside the instruction is called an **immediate**."
+  },
+  {
+   "t": "cells",
+   "rows": [
+    {
+     "label": "Register type",
+     "cells": [
+      {
+       "v": "opcode",
+       "w": 7,
+       "top": "7 bits",
+       "hl": true
+      },
+      {
+       "v": "dest",
+       "w": 5,
+       "top": "5 bits"
+      },
+      {
+       "v": "src 1",
+       "w": 5,
+       "top": "5 bits"
+      },
+      {
+       "v": "src 2",
+       "w": 5,
+       "top": "5 bits"
+      },
+      {
+       "v": "unused",
+       "w": 10,
+       "top": "10 bits"
+      }
+     ]
+    },
+    {
+     "label": "Immediate type",
+     "cells": [
+      {
+       "v": "opcode",
+       "w": 7,
+       "top": "7 bits",
+       "hl": true
+      },
+      {
+       "v": "dest",
+       "w": 5,
+       "top": "5 bits"
+      },
+      {
+       "v": "src 1",
+       "w": 5,
+       "top": "5 bits"
+      },
+      {
+       "v": "immediate",
+       "w": 15,
+       "top": "15 bits"
+      }
+     ]
+    }
+   ],
+   "caption": "Two formats of a made-up 32-bit machine with 32 registers. Both add up to 32 bits. The unused bits still take space."
+  },
+  {
+   "t": "h",
+   "text": "How many bits does a field need?"
+  },
+  {
+   "t": "p",
+   "text": "With k bits you can write 2^k different patterns. To name N different things you need 2^k ≥ N. The smallest such k is ⌈log₂ N⌉. The sign ⌈ ⌉ means \"round up\". Take 40 registers: 5 bits give only 32 names, which is not enough. 6 bits give 64 names, so you need 6 bits, and 24 names are simply wasted."
+  },
+  {
+   "t": "formula",
+   "text": "field bits = ⌈log₂ N⌉",
+   "where": "N = number of different things to name (opcodes, registers, ...). Always round up."
+  },
+  {
+   "t": "formula",
+   "text": "immediate bits = L − opcode bits − (registers named) × ⌈log₂ R⌉",
+   "where": "L = instruction length, R = number of registers. Valid for a fixed-length instruction with no other fields. If there is an unused field, subtract it too."
+  },
+  {
+   "t": "example",
+   "title": "Bits left for the immediate",
+   "problem": "A machine has 32-bit instructions, 120 different opcodes (fixed-length opcode) and 40 registers. An instruction names two registers and one immediate. How many bits can the immediate have, and what signed range is that?",
+   "steps": [
+    "Opcode: 2⁶ = 64 < 120 ≤ 128 = 2⁷, so 7 bits.",
+    "One register: 2⁵ = 32 < 40 ≤ 64 = 2⁶, so 6 bits. Two registers: 12 bits.",
+    "Immediate = 32 − 7 − 12 = 13 bits.",
+    "In 2's complement, n bits hold −2^(n−1) to 2^(n−1) − 1. For n = 13: −4096 to 4095."
+   ],
+   "answer": "13 bits, range −4096 to 4095"
+  },
+  {
+   "t": "h",
+   "text": "Three groups of instructions"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Data transfer:** copy a value from one place to another. LOAD (memory to register), STORE (register to memory), MOV.",
+    "**Arithmetic and logic:** compute a new value. ADD, SUB, MUL, AND, OR, shifts.",
+    "**Control transfer:** change which instruction runs next. A **jump** always goes to a new place. A **conditional branch** goes there only if a condition is true. CALL starts a function and RETURN comes back from it."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "CALL is a jump that also remembers the way back. It saves the **return address**, which is the address of the instruction after the CALL. Some machines save it on the stack, others in a register. RETURN puts that address back into the PC."
+  },
+  {
+   "t": "h",
+   "text": "How many operands does an instruction name?"
+  },
+  {
+   "t": "p",
+   "text": "An addition needs two inputs and one place for the output. That is three operands. Naming all three costs many bits. So designers found ways to leave some of them out. The left-out operands are fixed by a rule, so everybody knows where they are."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Type",
+    "Example",
+    "Rule for the operands left out"
+   ],
+   "rows": [
+    [
+     "3-address",
+     "`ADD R1,R2,R3`",
+     "Nothing left out: R1 ← R2 + R3"
+    ],
+    [
+     "2-address",
+     "`ADD R1,R2`",
+     "R1 is also a source: R1 ← R1 + R2"
+    ],
+    [
+     "1-address",
+     "`ADD B`",
+     "The other input and the result are in the accumulator (AC), one special register: AC ← AC + M[B]"
+    ],
+    [
+     "0-address",
+     "`ADD`",
+     "Both inputs are popped from a stack, and the result is pushed"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Here is X = (A + B) × (C − D) in each style. A, B, C, D and X are memory locations. In the first three columns, arithmetic instructions may use memory operands. T, T1, T2 are extra memory locations."
+  },
+  {
+   "t": "table",
+   "head": [
+    "3-address",
+    "2-address",
+    "1-address",
+    "0-address (stack)"
+   ],
+   "rows": [
+    [
+     "`ADD T1,A,B`",
+     "`MOV R1,A`",
+     "`LOAD A`",
+     "`PUSH A`"
+    ],
+    [
+     "`SUB T2,C,D`",
+     "`ADD R1,B`",
+     "`ADD B`",
+     "`PUSH B`"
+    ],
+    [
+     "`MUL X,T1,T2`",
+     "`MOV R2,C`",
+     "`STORE T`",
+     "`ADD`"
+    ],
+    [
+     "",
+     "`SUB R2,D`",
+     "`LOAD C`",
+     "`PUSH C`"
+    ],
+    [
+     "",
+     "`MUL R1,R2`",
+     "`SUB D`",
+     "`PUSH D`"
+    ],
+    [
+     "",
+     "`MOV X,R1`",
+     "`MUL T`",
+     "`SUB`"
+    ],
+    [
+     "",
+     "",
+     "`STORE X`",
+     "`MUL`"
+    ],
+    [
+     "",
+     "",
+     "",
+     "`POP X`"
+    ],
+    [
+     "**3 instructions**",
+     "**6 instructions**",
+     "**7 instructions**",
+     "**8 instructions**"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "See the trade: fewer addresses per instruction means **shorter instructions but more of them**. Only PUSH and POP in the stack style carry an address."
+  },
+  {
+   "t": "h",
+   "text": "How a stack machine evaluates"
+  },
+  {
+   "t": "p",
+   "text": "A **stack** is a pile: you add and remove only at the top. A stack machine follows the **postfix** form of the expression, where the operator comes after its operands. For our expression the postfix form is `A B + C D − ×`. Read it left to right: push each variable; for each operator, pop two values, compute, push the result."
+  },
+  {
+   "t": "cells",
+   "tight": false,
+   "rows": [
+    {
+     "label": "PUSH A",
+     "cells": [
+      {
+       "v": "7",
+       "w": 1,
+       "top": "1",
+       "hl": true
+      },
+      {
+       "v": "·",
+       "w": 1,
+       "top": "2"
+      },
+      {
+       "v": "·",
+       "w": 1,
+       "top": "3"
+      }
+     ]
+    },
+    {
+     "label": "PUSH B",
+     "cells": [
+      {
+       "v": "7",
+       "w": 1
+      },
+      {
+       "v": "5",
+       "w": 1,
+       "hl": true
+      },
+      {
+       "v": "·",
+       "w": 1
+      }
+     ]
+    },
+    {
+     "label": "ADD",
+     "cells": [
+      {
+       "v": "12",
+       "w": 1,
+       "hl": true
+      },
+      {
+       "v": "·",
+       "w": 1
+      },
+      {
+       "v": "·",
+       "w": 1
+      }
+     ]
+    },
+    {
+     "label": "PUSH C",
+     "cells": [
+      {
+       "v": "12",
+       "w": 1
+      },
+      {
+       "v": "9",
+       "w": 1,
+       "hl": true
+      },
+      {
+       "v": "·",
+       "w": 1
+      }
+     ]
+    },
+    {
+     "label": "PUSH D",
+     "cells": [
+      {
+       "v": "12",
+       "w": 1
+      },
+      {
+       "v": "9",
+       "w": 1
+      },
+      {
+       "v": "6",
+       "w": 1,
+       "hl": true
+      }
+     ]
+    },
+    {
+     "label": "SUB",
+     "cells": [
+      {
+       "v": "12",
+       "w": 1
+      },
+      {
+       "v": "3",
+       "w": 1,
+       "hl": true
+      },
+      {
+       "v": "·",
+       "w": 1
+      }
+     ]
+    },
+    {
+     "label": "MUL",
+     "cells": [
+      {
+       "v": "36",
+       "w": 1,
+       "hl": true
+      },
+      {
+       "v": "·",
+       "w": 1
+      },
+      {
+       "v": "·",
+       "w": 1
+      }
+     ]
+    }
+   ],
+   "caption": "Stack after each instruction, with A = 7, B = 5, C = 9, D = 6. The highlighted cell is the top of the stack. A dot means empty. Place 1 is the bottom."
+  },
+  {
+   "t": "p",
+   "text": "After PUSH D the stack holds 12, 9, 6. SUB pops 6 first and then 9. The value popped **second** is the left operand, so the result is 9 − 6 = 3, not 6 − 9. Finally 12 × 3 = 36. The stack needed at most 3 places. A question may ask you exactly this: the largest stack depth."
+  },
+  {
+   "t": "h",
+   "text": "Load-store machines, RISC and CISC"
+  },
+  {
+   "t": "p",
+   "text": "Memory is much slower than registers. A **load-store** (register-register) architecture makes a strict rule: only LOAD and STORE may touch memory. All arithmetic works on registers. So Z = X + Y needs four instructions: LOAD, LOAD, ADD, STORE. This looks longer, but every instruction is simple and does a similar amount of work, which makes pipelining easy."
+  },
+  {
+   "t": "table",
+   "head": [
+    "",
+    "RISC (reduced instruction set)",
+    "CISC (complex instruction set)"
+   ],
+   "rows": [
+    [
+     "Instruction length",
+     "Fixed",
+     "Variable"
+    ],
+    [
+     "Instructions and modes",
+     "Few and simple",
+     "Many, some complex"
+    ],
+    [
+     "Memory operands",
+     "Only LOAD and STORE",
+     "Also in arithmetic instructions"
+    ],
+    [
+     "Registers",
+     "Many",
+     "Usually fewer"
+    ],
+    [
+     "Control unit",
+     "Usually hardwired",
+     "Often microprogrammed"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Fixed length helps because the CPU can find the start of the next instruction without decoding the present one. Variable length saves program memory but makes fetching harder. The table shows the usual picture, not a law."
+  },
+  {
+   "t": "h",
+   "text": "Expanding opcodes"
+  },
+  {
+   "t": "p",
+   "text": "Suppose all instructions are 16 bits and a register field is 4 bits. An instruction with three registers has only 4 bits left for the opcode. But an instruction with one register would have 12 bits left. If every opcode were 4 bits, we could have only 16 instructions, and many bits would be wasted. An **expanding opcode** uses short opcodes for instructions with many operands and longer opcodes for instructions with few operands."
+  },
+  {
+   "t": "cells",
+   "rows": [
+    {
+     "label": "3 registers",
+     "cells": [
+      {
+       "v": "opcode",
+       "w": 4,
+       "top": "4",
+       "hl": true
+      },
+      {
+       "v": "R",
+       "w": 4,
+       "top": "4"
+      },
+      {
+       "v": "R",
+       "w": 4,
+       "top": "4"
+      },
+      {
+       "v": "R",
+       "w": 4,
+       "top": "4"
+      }
+     ]
+    },
+    {
+     "label": "2 registers",
+     "cells": [
+      {
+       "v": "opcode",
+       "w": 8,
+       "top": "8",
+       "hl": true
+      },
+      {
+       "v": "R",
+       "w": 4,
+       "top": "4"
+      },
+      {
+       "v": "R",
+       "w": 4,
+       "top": "4"
+      }
+     ]
+    },
+    {
+     "label": "1 register",
+     "cells": [
+      {
+       "v": "opcode",
+       "w": 12,
+       "top": "12",
+       "hl": true
+      },
+      {
+       "v": "R",
+       "w": 4,
+       "top": "4"
+      }
+     ]
+    },
+    {
+     "label": "No operand",
+     "cells": [
+      {
+       "v": "opcode",
+       "w": 16,
+       "top": "16",
+       "hl": true
+      }
+     ]
+    }
+   ],
+   "caption": "Same 16-bit length, four opcode lengths. Numbers above are bits."
+  },
+  {
+   "t": "p",
+   "text": "How does the CPU know how long the opcode is? Some short patterns must be kept free as \"escape\" codes. If `1110` is not a 3-register opcode, then seeing `1110` tells the decoder: \"look at more bits\". This gives a simple counting rule. A 16-bit word has 2¹⁶ patterns in total. One opcode with k operand bits uses up 2^k patterns, one for each choice of operands. No pattern may be used twice."
+  },
+  {
+   "t": "formula",
+   "text": "Σ Nᵢ × 2^(kᵢ) ≤ 2^L",
+   "where": "Nᵢ = number of opcodes of type i, kᵢ = operand bits of type i, L = instruction length. Valid when the opcode length may differ between types. With a fixed-length opcode, the limit is simply 2^(opcode bits) for all types together."
+  },
+  {
+   "t": "example",
+   "title": "Count the opcodes",
+   "problem": "Instructions are 16 bits and register fields are 4 bits. There are 14 three-register, 28 two-register and 32 zero-operand instructions. What is the largest number of one-register instructions?",
+   "steps": [
+    "Total patterns: 2¹⁶ = 65536.",
+    "Three-register: 12 operand bits, so 14 × 4096 = 57344.",
+    "Two-register: 8 operand bits, so 28 × 256 = 7168.",
+    "Left: 65536 − 57344 − 7168 = 1024.",
+    "Zero-operand instructions use 1 pattern each: 1024 − 32 = 992 left.",
+    "One-register: 4 operand bits, 16 patterns each. 992 / 16 = 62.",
+    "Check with real codes: `1110` and `1111` are free after the first type. They give 2 × 16 = 32 eight-bit codes. 28 are used, 4 are free. These give 4 × 16 = 64 twelve-bit codes. 62 are used, 2 are free. These give 2 × 16 = 32 full-length codes. It fits exactly."
+   ],
+   "answer": "62"
+  },
+  {
+   "t": "h",
+   "text": "The program counter and the instruction cycle"
+  },
+  {
+   "t": "p",
+   "text": "The **program counter (PC)** is a register that holds the address of the next instruction. When the CPU fetches an instruction, it adds the instruction length to the PC, so the PC points to the one after it. In **byte-addressable** memory each byte has its own address, so a 4-byte instruction moves the PC by 4. In word-addressable memory a one-word instruction moves it by 1."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Instruction",
+    "Starts at",
+    "Length (bytes)",
+    "PC after its fetch"
+   ],
+   "rows": [
+    [
+     "I1",
+     "1000",
+     "4",
+     "1004"
+    ],
+    [
+     "I2",
+     "1004",
+     "2",
+     "1006"
+    ],
+    [
+     "I3",
+     "1006",
+     "6",
+     "1012"
+    ],
+    [
+     "I4",
+     "1012",
+     "4",
+     "1016"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Now the full life of one instruction. This loop runs billions of times per second."
+  },
+  {
+   "t": "graph",
+   "gapX": 165,
+   "gapY": 100,
+   "nodes": [
+    {
+     "id": "f",
+     "label": "Fetch\nPC += length",
+     "x": 0,
+     "y": 0,
+     "shape": "box",
+     "start": true,
+     "hl": true
+    },
+    {
+     "id": "d",
+     "label": "Decode",
+     "x": 1,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "o",
+     "label": "Get\noperands",
+     "x": 2,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "e",
+     "label": "Execute",
+     "x": 2,
+     "y": 1,
+     "shape": "box"
+    },
+    {
+     "id": "w",
+     "label": "Write\nresult",
+     "x": 1,
+     "y": 1,
+     "shape": "box"
+    },
+    {
+     "id": "i",
+     "label": "Interrupt\nwaiting?",
+     "x": 0,
+     "y": 1,
+     "shape": "box"
+    },
+    {
+     "id": "s",
+     "label": "Save PC, go to\ninterrupt routine",
+     "x": 0,
+     "y": 2,
+     "shape": "box"
+    }
+   ],
+   "edges": [
+    {
+     "from": "f",
+     "to": "d"
+    },
+    {
+     "from": "d",
+     "to": "o"
+    },
+    {
+     "from": "o",
+     "to": "e"
+    },
+    {
+     "from": "e",
+     "to": "w"
+    },
+    {
+     "from": "w",
+     "to": "i"
+    },
+    {
+     "from": "i",
+     "to": "f",
+     "label": "no"
+    },
+    {
+     "from": "i",
+     "to": "s",
+     "label": "yes"
+    }
+   ],
+   "caption": "The instruction cycle. Interrupts are checked at the end, after the present instruction is complete. After the PC is saved, the cycle starts again at Fetch, now with the first instruction of the interrupt routine."
+  },
+  {
+   "t": "p",
+   "text": "Because the check comes at the end, the PC already points to the next instruction. That is the address saved as the return address. In the table above, an interrupt that arrives while I2 is running saves **1006**, the start of I3 (if I2 is not a jump)."
+  },
+  {
+   "t": "p",
+   "text": "One more ISA detail is **byte order**. A 4-byte number must be cut into bytes in memory. **Big-endian** stores the most significant byte at the lowest address. **Little-endian** stores the least significant byte there."
+  },
+  {
+   "t": "cells",
+   "rows": [
+    {
+     "label": "Big-endian",
+     "cells": [
+      {
+       "v": "12",
+       "w": 1,
+       "top": "100"
+      },
+      {
+       "v": "34",
+       "w": 1,
+       "top": "101"
+      },
+      {
+       "v": "56",
+       "w": 1,
+       "top": "102"
+      },
+      {
+       "v": "78",
+       "w": 1,
+       "top": "103"
+      }
+     ]
+    },
+    {
+     "label": "Little-endian",
+     "cells": [
+      {
+       "v": "78",
+       "w": 1,
+       "top": "100"
+      },
+      {
+       "v": "56",
+       "w": 1,
+       "top": "101"
+      },
+      {
+       "v": "34",
+       "w": 1,
+       "top": "102"
+      },
+      {
+       "v": "12",
+       "w": 1,
+       "top": "103"
+      }
+     ]
+    }
+   ],
+   "caption": "The hex number 12345678 stored at address 100 in both orders. Addresses are above the cells."
+  },
+  {
+   "t": "h",
+   "text": "How long does a program take?"
+  },
+  {
+   "t": "p",
+   "text": "Build the formula from units. A program runs some number of instructions: the **instruction count (IC)**. Each instruction takes some clock cycles. The average is the **CPI** (cycles per instruction). Each cycle takes T seconds. Multiply, and the units cancel: instructions × cycles/instruction × seconds/cycle = seconds."
+  },
+  {
+   "t": "formula",
+   "text": "CPU time = IC × CPI × T = IC × CPI / f",
+   "where": "T = clock period, f = clock frequency = 1/T. One program on one CPU. If the time is given and T is asked, turn it around: T = CPU time / total cycles, where total cycles = Σ (count × CPI) of all types."
+  },
+  {
+   "t": "formula",
+   "text": "average CPI = Σ (fractionᵢ × CPIᵢ)",
+   "where": "fractionᵢ = share of executed instructions of type i. The shares must add to 1."
+  },
+  {
+   "t": "p",
+   "text": "The average is weighted because a slow instruction that is rare does little harm. **MIPS** (million instructions per second) is f / (CPI × 10⁶). It only says how fast instructions finish, not how much work each one does."
+  },
+  {
+   "t": "note",
+   "title": "Why MIPS can mislead",
+   "text": "Two machines run at 1 GHz. For the same task, machine P needs 10 million simple instructions with CPI 1: time 10 ms, 1000 MIPS. Machine Q needs 4 million stronger instructions with CPI 2: time 8 ms, 500 MIPS. Q has half the MIPS but finishes first. Compare time, not MIPS, when the ISAs differ."
+  },
+  {
+   "t": "example",
+   "title": "CPI, time and MIPS",
+   "problem": "A program runs 5 × 10⁸ instructions on a 2 GHz CPU. Arithmetic: 40%, CPI 1. Load: 30%, CPI 4. Store: 10%, CPI 3. Branch: 20%, CPI 2. Find the average CPI, the time and the MIPS value.",
+   "steps": [
+    "CPI = 0.4×1 + 0.3×4 + 0.1×3 + 0.2×2 = 0.4 + 1.2 + 0.3 + 0.4 = 2.3.",
+    "Total cycles = 5 × 10⁸ × 2.3 = 11.5 × 10⁸.",
+    "Time = 11.5 × 10⁸ / (2 × 10⁹) = 0.575 s.",
+    "MIPS = 2 × 10⁹ / (2.3 × 10⁶) ≈ 869.57."
+   ],
+   "answer": "CPI 2.3, time 0.575 s, about 869.57 MIPS"
+  },
+  {
+   "t": "h",
+   "text": "Amdahl's law: making one part faster"
+  },
+  {
+   "t": "p",
+   "text": "Let the old time be 1. A part p of it becomes s times faster, so it now takes p/s. The rest, 1 − p, does not change. The new time is (1 − p) + p/s. Speedup is old time divided by new time."
+  },
+  {
+   "t": "formula",
+   "text": "speedup = 1 / ((1 − p) + p/s)",
+   "where": "p = fraction of the OLD TIME that is improved, s = how many times faster that part becomes."
+  },
+  {
+   "t": "p",
+   "text": "Even if s is infinite, speedup cannot be more than 1/(1 − p). The part you did not improve becomes the limit."
+  },
+  {
+   "t": "example",
+   "title": "Fraction of time, not of instructions",
+   "problem": "In the program of the last example, a new design cuts the load CPI from 4 to 2. Nothing else changes. Find the speedup in two ways.",
+   "steps": [
+    "Direct way: new CPI = 0.4 + 0.3×2 + 0.3 + 0.4 = 1.7.",
+    "IC and clock are the same, so speedup = 2.3 / 1.7 ≈ 1.353.",
+    "Amdahl way: loads take 1.2 of the 2.3 cycles, so p = 1.2/2.3 ≈ 0.5217, and s = 2.",
+    "Speedup = 1 / (0.4783 + 0.2609) ≈ 1.353. Same answer.",
+    "The wrong way is p = 0.3. That is the fraction of instructions, not of time."
+   ],
+   "answer": "About 1.353"
+  },
+  {
+   "t": "h",
+   "text": "Mistakes to avoid"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "⌈log₂ 50⌉ is 6, not 5. Always round up.",
+    "An unused field takes bits too. Subtract it.",
+    "First ask: is the opcode length fixed or expanding? The two cases use different counting.",
+    "If a question gives stall cycles separately, add them to the total cycles first.",
+    "Cache size is not part of the ISA. The number of registers is."
+   ]
+  },
+  {
+   "t": "check",
+   "q": "A 24-bit instruction has a fixed-length opcode for 100 operations and names three of 32 registers. How many bits are unused?",
+   "a": "Opcode: ⌈log₂ 100⌉ = 7 bits. Registers: 3 × 5 = 15 bits. Unused = 24 − 7 − 15 = 2 bits."
+  },
+  {
+   "t": "check",
+   "q": "Instructions are 8 bits and address fields are 3 bits. The opcode is expanding. You need 20 one-address instructions. What is the largest number of two-address instructions?",
+   "a": "Total patterns 256. One-address: 20 × 2³ = 160. Left: 96. Each two-address opcode uses 2⁶ = 64 patterns. 96/64 = 1.5, so only 1."
+  },
+  {
+   "t": "check",
+   "q": "40% of the running time is made 8 times faster. What is the speedup, and what is the best possible with this part alone?",
+   "a": "1 / (0.6 + 0.4/8) = 1/0.65 ≈ 1.538. The best possible is 1/0.6 ≈ 1.667."
+  },
+  {
+   "t": "check",
+   "q": "Which of these are part of the ISA: number of registers, size of L2 cache, byte order, clock frequency?",
+   "a": "Number of registers and byte order. A program depends on both. The cache size and the clock only change the speed."
+  },
+  {
+   "t": "check",
+   "q": "Why does a stack machine have very short arithmetic instructions?",
+   "a": "ADD does not name any operand. Both inputs and the result are always at the top of the stack, so only the opcode is needed."
+  }
+ ]
+}

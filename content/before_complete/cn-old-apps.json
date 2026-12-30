@@ -1,0 +1,203 @@
+{
+ "id": "cn-old-apps",
+ "blocks": [
+  {
+   "t": "p",
+   "text": "This topic comes from the older syllabus. The GATE 2027 syllabus does not name it, so read it once and do not spend much time here. The 2027 list names only DNS and HTTP at this layer."
+  },
+  {
+   "t": "h",
+   "text": "Email: one protocol to send, another to read"
+  },
+  {
+   "t": "p",
+   "text": "Your phone is often off, so mail cannot come directly to it. It waits on a mail server, like a letter in a post office box. So there are two different jobs: **push** the mail to the right server, and **pull** it out later."
+  },
+  {
+   "t": "graph",
+   "caption": "The way of an email from Asha to Ravi. SMTP pushes it along. Ravi pulls it with POP3 or IMAP.",
+   "nodes": [
+    {
+     "id": "a",
+     "label": "Asha",
+     "x": 0,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "s1",
+     "label": "mail server\nof Asha",
+     "x": 1.6,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "s2",
+     "label": "mail server\nof Ravi",
+     "x": 3.4,
+     "y": 0,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "r",
+     "label": "Ravi",
+     "x": 5.6,
+     "y": 0,
+     "shape": "box"
+    }
+   ],
+   "edges": [
+    {
+     "from": "a",
+     "to": "s1",
+     "label": "SMTP"
+    },
+    {
+     "from": "s1",
+     "to": "s2",
+     "label": "SMTP"
+    },
+    {
+     "from": "r",
+     "to": "s2",
+     "label": "POP3 / IMAP",
+     "dash": true
+    }
+   ]
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**SMTP** (Simple Mail Transfer Protocol), TCP port 25: from the sender to the sending server, and from server to server. (Today mail programs often use port 587 for the first step. For the exam, remember 25.)",
+    "**POP3** (Post Office Protocol), TCP port 110: simple. It usually downloads the mail to one device.",
+    "**IMAP** (Internet Message Access Protocol), TCP port 143: mail and folders stay on the server, so all your devices see the same.",
+    "**MIME** (Multipurpose Internet Mail Extensions) is a **format**, not a transfer protocol. SMTP was made for plain ASCII text. MIME describes how to put pictures and other languages into such text."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The sending server finds the server of the other side with a DNS query for the **MX** record. With webmail, the user talks to the server with HTTP, but between the servers it is still SMTP."
+  },
+  {
+   "t": "h",
+   "text": "FTP: two connections"
+  },
+  {
+   "t": "p",
+   "text": "**FTP** (File Transfer Protocol) copies files. Its special point: commands and data use **different TCP connections**. The control connection goes to server port 21 and stays open for the whole session. For each file, a new data connection is made. In the classic active mode, the server uses port 20 for it."
+  },
+  {
+   "t": "seq",
+   "caption": "An FTP session that gets one file (active mode).",
+   "actors": [
+    "FTP client",
+    "FTP server"
+   ],
+   "msgs": [
+    {
+     "from": "FTP client",
+     "to": "FTP server",
+     "label": "control, port 21: log in"
+    },
+    {
+     "from": "FTP client",
+     "to": "FTP server",
+     "label": "control: get file 1"
+    },
+    {
+     "from": "FTP server",
+     "to": "FTP client",
+     "label": "data, from port 20: file 1",
+     "hl": true
+    },
+    {
+     "from": "FTP server",
+     "to": "FTP client",
+     "label": "control: transfer complete"
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Because the commands use their own connection, FTP control is called **out of band**. The benefit is that you can send a command, such as abort, while a file is moving. The server must also remember who you are and which folder you are in, so FTP is **stateful**. HTTP sends headers and data in the same connection (**in band**) and is stateless."
+  },
+  {
+   "t": "example",
+   "title": "Count connections",
+   "problem": "A user logs in to an FTP server once and downloads 5 files one after the other, without listing any folder. How many TCP connections are used? How many would persistent HTTP need for 5 files from one server?",
+   "steps": [
+    "FTP: 1 control connection for the whole session.",
+    "FTP: 1 new data connection for each file: 5.",
+    "Total 1 + 5 = 6. (A folder listing would also need a data connection.)",
+    "Persistent HTTP: all 5 files over the same connection: 1."
+   ],
+   "answer": "FTP 6, persistent HTTP 1"
+  },
+  {
+   "t": "h",
+   "text": "Ports to remember"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Service",
+    "Port",
+    "Service",
+    "Port"
+   ],
+   "rows": [
+    [
+     "FTP data",
+     "20",
+     "DNS (UDP and TCP)",
+     "53"
+    ],
+    [
+     "FTP control",
+     "21",
+     "HTTP",
+     "80"
+    ],
+    [
+     "SSH",
+     "22",
+     "POP3",
+     "110"
+    ],
+    [
+     "Telnet",
+     "23",
+     "IMAP",
+     "143"
+    ],
+    [
+     "SMTP",
+     "25",
+     "HTTPS",
+     "443"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "SSH and Telnet both give you a command line on a far machine. SSH encrypts everything, Telnet sends even passwords as plain text. All services in the table use TCP. DNS also uses UDP, and mostly so."
+  },
+  {
+   "t": "check",
+   "q": "Ravi reads mail on his phone and wants the same folders on his laptop. POP3 or IMAP?",
+   "a": "IMAP. It keeps mail and folders on the server."
+  },
+  {
+   "t": "check",
+   "q": "Which protocol carries a mail between two mail servers?",
+   "a": "SMTP. It pushes the mail over TCP port 25."
+  },
+  {
+   "t": "check",
+   "q": "Why is FTP called out of band?",
+   "a": "Its commands use a separate TCP connection from the file data."
+  }
+ ]
+}

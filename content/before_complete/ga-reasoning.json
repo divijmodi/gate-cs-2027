@@ -1,0 +1,712 @@
+{
+ "id": "ga-reasoning",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "One habit for all puzzles"
+  },
+  {
+   "t": "p",
+   "text": "These questions look different each time, but the mathematics is small. Marks are lost by holding too much in the head. So the main habit is: **draw it**. Turn the words into a line, a circle, a table or a family tree. Then place the most limited clue first, because it leaves the fewest choices."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Puzzle",
+    "Draw"
+   ],
+   "rows": [
+    [
+     "Codes",
+     "letters with their positions"
+    ],
+    [
+     "Family relations",
+     "a tree with one level per generation"
+    ],
+    [
+     "Groups that overlap",
+     "two circles or a small table"
+    ],
+    [
+     "Walking and turning",
+     "a map with north on top"
+    ],
+    [
+     "Seating",
+     "a row of boxes or a circle"
+    ],
+    [
+     "Who does what",
+     "a table with ✓ and ✗"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Coding and decoding"
+  },
+  {
+   "t": "p",
+   "text": "Give each letter its position: A = 1 to Z = 26. To find any letter fast, remember E = 5, J = 10, O = 15, T = 20, Y = 25 and count from the nearest. Codes usually use a **shift**, a **reversal** of the word, or both. After Z, the count starts again at A."
+  },
+  {
+   "t": "p",
+   "text": "Compare the first letter of the code with the first **and** the last letter of the word. If it sits close to the last letter, the word was probably reversed."
+  },
+  {
+   "t": "example",
+   "title": "Find the rule, then use it",
+   "problem": "CABLE is coded as GNDCE, and TIGER as TGIKV. Find the code of MOUSE.",
+   "steps": [
+    "The code of CABLE starts with G. The word starts with C (+4) and ends with E (+2). Test the reversal: ELBAC.",
+    "E→G, L→N, B→D, A→C, C→E. Every letter moves by +2. So the rule is reverse, then +2.",
+    "Check the second word: TIGER reversed is REGIT. Adding 2 gives TGIKV. Correct.",
+    "MOUSE reversed is ESUOM. E→G, S→U, U→W, O→Q, M→O."
+   ],
+   "answer": "GUWQO"
+  },
+  {
+   "t": "h",
+   "text": "Family relations"
+  },
+  {
+   "t": "p",
+   "text": "Put grandparents, parents and children on separate levels. Mark a male with + and a female with −. If the sex is not stated, write \"?\". **A name or a letter does not tell you the sex**, and missing information is not a proof."
+  },
+  {
+   "t": "example",
+   "title": "Build the tree",
+   "problem": "B is the daughter of A. C is the husband of B. D is the son of B. E is the sister of D. How is C related to A, and E to A?",
+   "steps": [
+    "B is a child of A: put B one level below A.",
+    "C is married to B: put C on the same level as B.",
+    "D and E are brother and sister, one level below B. (In these puzzles brother and sister share both parents, unless the question says otherwise.)",
+    "C is the husband of A's daughter: son-in-law. E is a daughter of A's daughter: granddaughter.",
+    "Note that A may be a man or a woman. \"A is the grandfather of E\" would not be certain."
+   ],
+   "answer": "C is the son-in-law of A, and E is the granddaughter of A"
+  },
+  {
+   "t": "graph",
+   "caption": "The family tree. Each step down is one generation. The line between B and C is a marriage.",
+   "nodes": [
+    {
+     "id": "a",
+     "label": "A ?",
+     "x": 0.5,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "b",
+     "label": "B −",
+     "x": 0.5,
+     "y": 1,
+     "shape": "box"
+    },
+    {
+     "id": "c",
+     "label": "C +",
+     "x": 2,
+     "y": 1,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "d",
+     "label": "D +",
+     "x": 0,
+     "y": 2,
+     "shape": "box"
+    },
+    {
+     "id": "e",
+     "label": "E −",
+     "x": 1,
+     "y": 2,
+     "shape": "box",
+     "hl": true
+    }
+   ],
+   "edges": [
+    {
+     "from": "a",
+     "to": "b"
+    },
+    {
+     "from": "b",
+     "to": "c",
+     "label": "married",
+     "dir": false
+    },
+    {
+     "from": "b",
+     "to": "d"
+    },
+    {
+     "from": "b",
+     "to": "e"
+    }
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Two overlapping groups"
+  },
+  {
+   "t": "p",
+   "text": "If you add the two groups, people who are in **both** are counted twice. So subtract them once. Then add the people who are in neither."
+  },
+  {
+   "t": "formula",
+   "text": "total = A + B − both + neither",
+   "where": "Counts of people or things in two groups A and B. Always valid."
+  },
+  {
+   "t": "p",
+   "text": "Example: in a class of 60, 35 know Python, 28 know Java and 10 know neither. So 60 − 10 = 50 know at least one. Both = 35 + 28 − 50 = **13**. Only Python = 35 − 13 = **22**, and only Java = 28 − 13 = **15**. Check: 22 + 13 + 15 + 10 = 60."
+  },
+  {
+   "t": "h",
+   "text": "Directions"
+  },
+  {
+   "t": "p",
+   "text": "Draw north at the top, so east is on the right. A **right turn is clockwise**: north → east → south → west → north. A left turn goes the other way. The turn depends on where the person is **facing now**, not on the page."
+  },
+  {
+   "t": "example",
+   "title": "How far from the start?",
+   "problem": "Ravi walks 9 km north, turns right and walks 8 km, turns right and walks 4 km, then turns left and walks 4 km. How far is he from the start in a straight line?",
+   "steps": [
+    "North 9. Right turn: now east, 8.",
+    "Right turn: now south, 4. Left turn from south: east again, 4.",
+    "Total north: 9 − 4 = 5 km. Total east: 8 + 4 = 12 km.",
+    "North and east make a right angle, so use Pythagoras: √(5² + 12²) = √169 = 13."
+   ],
+   "answer": "13 km"
+  },
+  {
+   "t": "graph",
+   "caption": "The walk, with north at the top. The dashed line is the straight distance.",
+   "nodes": [
+    {
+     "id": "s",
+     "label": "start",
+     "x": 0,
+     "y": 2.25,
+     "shape": "circle",
+     "hl": true
+    },
+    {
+     "id": "p",
+     "label": "",
+     "x": 0,
+     "y": 0,
+     "shape": "circle"
+    },
+    {
+     "id": "q",
+     "label": "",
+     "x": 2,
+     "y": 0,
+     "shape": "circle"
+    },
+    {
+     "id": "r",
+     "label": "",
+     "x": 2,
+     "y": 1,
+     "shape": "circle"
+    },
+    {
+     "id": "t",
+     "label": "end",
+     "x": 3,
+     "y": 1,
+     "shape": "circle",
+     "hl": true
+    }
+   ],
+   "edges": [
+    {
+     "from": "s",
+     "to": "p",
+     "label": "9"
+    },
+    {
+     "from": "p",
+     "to": "q",
+     "label": "8"
+    },
+    {
+     "from": "q",
+     "to": "r",
+     "label": "4"
+    },
+    {
+     "from": "r",
+     "to": "t",
+     "label": "4"
+    },
+    {
+     "from": "s",
+     "to": "t",
+     "label": "13",
+     "dash": true,
+     "dir": false
+    }
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Seating and ordering"
+  },
+  {
+   "t": "p",
+   "text": "Draw empty places. First use clues that fix a place (\"in the middle\", \"at an end\"). Next use clues that tie two people together. Use \"not next to\" clues last, to remove what is left."
+  },
+  {
+   "t": "example",
+   "title": "A row of five",
+   "problem": "P, Q, R, S, T sit in a row facing north. S is at one end. R is in the middle. Q is immediately to the right of R. S is next to neither P nor Q. Find the order from left to right.",
+   "steps": [
+    "Facing north, a person's right is the right side of your page. Number the seats 1 to 5 from the left. R is in 3, so Q is in 4.",
+    "S is in 1 or 5. Seat 5 is next to Q, which is not allowed. So S is in 1.",
+    "Seats 2 and 5 are left for P and T. P may not sit next to S, so P is not in 2. P is in 5 and T in 2."
+   ],
+   "answer": "S T R Q P"
+  },
+  {
+   "t": "cells",
+   "caption": "The row fills in this order: R and Q first, then S, then P and T.",
+   "rows": [
+    {
+     "cells": [
+      {
+       "v": "S",
+       "top": "1"
+      },
+      {
+       "v": "T",
+       "top": "2"
+      },
+      {
+       "v": "R",
+       "top": "3",
+       "hl": true
+      },
+      {
+       "v": "Q",
+       "top": "4",
+       "hl": true
+      },
+      {
+       "v": "P",
+       "top": "5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "In a **circle**, only the places relative to each other matter, so put one person anywhere and start from there. Facing the centre, a person's right-hand neighbour is the next one **anticlockwise**, seen from above. To see why, imagine you sit at the bottom of the page and look up to the centre. Your right hand points to the right of the page, and moving that way from the bottom is anticlockwise."
+  },
+  {
+   "t": "p",
+   "text": "Example: A, B, C, D, E, F sit around a table facing the centre, evenly spaced. D is opposite A. B is immediately to the right of A. C is opposite B. F is not next to A. Put A at the bottom, so D is at the top. B goes to the lower right, and C opposite, to the upper left. Two seats are left: upper right and lower left. The lower left is next to A, so F takes the upper right and E the lower left. So F sits between B and D."
+  },
+  {
+   "t": "graph",
+   "caption": "The table seen from above. Everybody faces the centre.",
+   "nodes": [
+    {
+     "id": "d",
+     "label": "D",
+     "x": 1.2,
+     "y": 0,
+     "shape": "circle"
+    },
+    {
+     "id": "f",
+     "label": "F",
+     "x": 2.3,
+     "y": 0.6,
+     "shape": "circle",
+     "hl": true
+    },
+    {
+     "id": "b",
+     "label": "B",
+     "x": 2.3,
+     "y": 1.7,
+     "shape": "circle"
+    },
+    {
+     "id": "a",
+     "label": "A",
+     "x": 1.2,
+     "y": 2.3,
+     "shape": "circle",
+     "hl": true
+    },
+    {
+     "id": "e",
+     "label": "E",
+     "x": 0.1,
+     "y": 1.7,
+     "shape": "circle"
+    },
+    {
+     "id": "c",
+     "label": "C",
+     "x": 0.1,
+     "y": 0.6,
+     "shape": "circle"
+    }
+   ],
+   "edges": [
+    {
+     "from": "a",
+     "to": "b",
+     "dir": false
+    },
+    {
+     "from": "b",
+     "to": "f",
+     "dir": false
+    },
+    {
+     "from": "f",
+     "to": "d",
+     "dir": false
+    },
+    {
+     "from": "d",
+     "to": "c",
+     "dir": false
+    },
+    {
+     "from": "c",
+     "to": "e",
+     "dir": false
+    },
+    {
+     "from": "e",
+     "to": "a",
+     "dir": false
+    }
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Who does what: the ✓ and ✗ table"
+  },
+  {
+   "t": "example",
+   "title": "Four teachers, four subjects",
+   "problem": "Asha, Bina, Chetan and Dev each teach one different subject: OS, CN, DB, TOC. Asha teaches neither OS nor CN. Bina teaches neither OS nor DB. Dev teaches none of OS, TOC and DB. Who teaches what?",
+   "steps": [
+    "Dev: three subjects are crossed out, so Dev teaches CN.",
+    "OS: Asha, Bina and Dev are crossed out, so Chetan teaches OS.",
+    "Bina: not OS, not DB, and CN is taken. So Bina teaches TOC.",
+    "Asha gets what is left: DB."
+   ],
+   "answer": "Asha DB, Bina TOC, Chetan OS, Dev CN"
+  },
+  {
+   "t": "table",
+   "head": [
+    "",
+    "OS",
+    "CN",
+    "DB",
+    "TOC"
+   ],
+   "rows": [
+    [
+     "Asha",
+     "✗",
+     "✗",
+     "**✓**",
+     "✗"
+    ],
+    [
+     "Bina",
+     "✗",
+     "✗",
+     "✗",
+     "**✓**"
+    ],
+    [
+     "Chetan",
+     "**✓**",
+     "✗",
+     "✗",
+     "✗"
+    ],
+    [
+     "Dev",
+     "✗",
+     "**✓**",
+     "✗",
+     "✗"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Every row and every column has exactly one ✓. So look along **both**. We found Dev from his row, but we found OS from its column."
+  },
+  {
+   "t": "h",
+   "text": "Number grids"
+  },
+  {
+   "t": "p",
+   "text": "In this 4 × 4 grid, every row, every column and every 2 × 2 corner block holds 1, 2, 3 and 4 once each. Start where the most numbers meet."
+  },
+  {
+   "t": "cells",
+   "caption": "The puzzle: highlighted numbers are given.",
+   "rows": [
+    {
+     "cells": [
+      {
+       "v": " "
+      },
+      {
+       "v": "2",
+       "hl": true
+      },
+      {
+       "v": " "
+      },
+      {
+       "v": " "
+      }
+     ]
+    },
+    {
+     "cells": [
+      {
+       "v": "3",
+       "hl": true
+      },
+      {
+       "v": " "
+      },
+      {
+       "v": " "
+      },
+      {
+       "v": "2",
+       "hl": true
+      }
+     ]
+    },
+    {
+     "cells": [
+      {
+       "v": " "
+      },
+      {
+       "v": " "
+      },
+      {
+       "v": "4",
+       "hl": true
+      },
+      {
+       "v": " "
+      }
+     ]
+    },
+    {
+     "cells": [
+      {
+       "v": " "
+      },
+      {
+       "v": "3",
+       "hl": true
+      },
+      {
+       "v": " "
+      },
+      {
+       "v": " "
+      }
+     ]
+    }
+   ],
+   "tight": true
+  },
+  {
+   "t": "p",
+   "text": "Row 2 needs 1 and 4 in columns 2 and 3. Column 3 already has a 4, so row 2 is 3, 4, 1, 2. The top left block now has 2, 3, 4, so its corner is 1. Row 1 still needs 3 and 4. Column 3 has a 4, so row 1 is 1, 2, 3, 4. Column 2 now lacks only 1, and column 3 lacks only 2. The rest is forced."
+  },
+  {
+   "t": "cells",
+   "caption": "The only solution.",
+   "rows": [
+    {
+     "cells": [
+      {
+       "v": "1"
+      },
+      {
+       "v": "2",
+       "hl": true
+      },
+      {
+       "v": "3"
+      },
+      {
+       "v": "4"
+      }
+     ]
+    },
+    {
+     "cells": [
+      {
+       "v": "3",
+       "hl": true
+      },
+      {
+       "v": "4"
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "2",
+       "hl": true
+      }
+     ]
+    },
+    {
+     "cells": [
+      {
+       "v": "2"
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "4",
+       "hl": true
+      },
+      {
+       "v": "3"
+      }
+     ]
+    },
+    {
+     "cells": [
+      {
+       "v": "4"
+      },
+      {
+       "v": "3",
+       "hl": true
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "1"
+      }
+     ]
+    }
+   ],
+   "tight": true
+  },
+  {
+   "t": "h",
+   "text": "Clocks and calendars"
+  },
+  {
+   "t": "p",
+   "text": "The minute hand goes round 360° in 60 minutes, so 6° per minute. The hour hand moves 30° in 60 minutes, so 0.5° per minute. At H hours and M minutes, the hour hand is at 30H + 0.5M and the minute hand at 6M. Subtract them:"
+  },
+  {
+   "t": "formula",
+   "text": "angle = |30H − 5.5M|°, and if it is above 180 take 360 − it",
+   "where": "H = hours and M = minutes on a 12-hour clock. The second step gives the smaller angle."
+  },
+  {
+   "t": "p",
+   "text": "At 3:40: |90 − 220| = **130°**. At 10:10: |300 − 55| = 245, so the smaller angle is 360 − 245 = **115°**."
+  },
+  {
+   "t": "p",
+   "text": "For **calendars**, days repeat every 7. A normal year has 365 = 52 × 7 + 1 days, so the same date moves ahead by **1** weekday. It moves by **2** if a 29 February lies in between. A year is a leap year if it is divisible by 4, but a century year must be divisible by 400. So 2000 was a leap year, and 1900 was not."
+  },
+  {
+   "t": "p",
+   "text": "Example: 26 January 2027 is a Tuesday. What day is 15 August 2027? Count the days: 5 left in January, then 28 + 31 + 30 + 31 + 30 + 31 for February to July, then 15. The total is 201. Now 201 = 28 × 7 + 5, so go 5 days after Tuesday: **Sunday**."
+  },
+  {
+   "t": "h",
+   "text": "Number facts that puzzles use"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "A **prime** has exactly two factors, 1 and itself. 1 is not prime, and 2 is the only even prime. So test every claim about \"all primes\" with 2 first. \"The sum of two primes is never prime\" fails: 2 + 3 = 5.",
+    "**Divisibility**: by 3 or 9, use the digit sum. By 4, the last two digits. By 8, the last three. By 11, the alternating digit sum (add, subtract, add ...) must be 0 or a multiple of 11.",
+    "**HCF** is the highest common factor and **LCM** the lowest common multiple. For exactly two positive integers, HCF × LCM = a × b. For 84 and 120: HCF 12, LCM 840, and 12 × 840 = 84 × 120."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "**Remainders** can be taken early. In a product, only the remainder of each factor matters, since the rest is a multiple of the divisor. Example: the remainder when 7⁵⁰ is divided by 5. Since 7 leaves 2, work with 2⁵⁰. Now 2⁴ = 16 leaves 1, and 50 = 4 × 12 + 2. So 2⁵⁰ leaves the same remainder as 2² = **4**."
+  },
+  {
+   "t": "h",
+   "text": "Largest, smallest and \"how many games\""
+  },
+  {
+   "t": "p",
+   "text": "If a total is fixed, one part is largest when all the others are as **small** as allowed. Example: four friends have different whole numbers of books, each at least 4, and 40 in total. The most one can have is 40 − (4 + 5 + 6) = **25**. The word \"different\" matters: without it, the answer would be 40 − 12 = 28."
+  },
+  {
+   "t": "p",
+   "text": "In a **knock-out** tournament with no draws, each game sends out exactly one player. With n players and one winner, n − 1 players must go out. So there are **n − 1** games. You need not count the rounds."
+  },
+  {
+   "t": "note",
+   "title": "Common traps",
+   "text": "Guessing male or female from a name. Turning right on the page and not from the direction faced. Taking 1 as a prime. Checking an \"always\" claim only with nice numbers: try 0, 1, 2, a fraction and a negative number, if allowed. These tests can kill an option, but they do not prove the one that survives."
+  },
+  {
+   "t": "check",
+   "q": "What is the smaller angle between the hands at 7:20?",
+   "a": "|30 × 7 − 5.5 × 20| = |210 − 110| = 100°."
+  },
+  {
+   "t": "check",
+   "q": "1 January 2027 is a Friday. What day is 1 January 2029?",
+   "a": "Monday. 2027 is a normal year (+1) and 2028 is a leap year (+2). Friday + 3 = Monday."
+  },
+  {
+   "t": "check",
+   "q": "Find the smallest number above 4 that leaves remainder 4 when divided by 6, by 8 and by 9.",
+   "a": "76. The number minus 4 is divisible by 6, 8 and 9. Their LCM is 72, and 72 + 4 = 76."
+  },
+  {
+   "t": "check",
+   "q": "70 people were asked: 40 like cricket, 30 like football, 12 like both. How many like neither?",
+   "a": "40 + 30 − 12 = 58 like at least one. So 70 − 58 = 12 like neither."
+  },
+  {
+   "t": "check",
+   "q": "\"P is the parent of Q, and Q is the brother of R.\" Is P the father of R?",
+   "a": "Not certain. \"Parent\" may mean the mother. What is certain, if Q and R share both parents, is that P is a parent of R."
+  }
+ ]
+}

@@ -1,0 +1,177 @@
+{
+ "id": "cn-old-support",
+ "blocks": [
+  {
+   "t": "p",
+   "text": "This topic comes from the older syllabus. The GATE 2027 syllabus does not name it. But questions on it came in 2021, 2025 and 2026, so read it once with care."
+  },
+  {
+   "t": "h",
+   "text": "ARP: from IP address to MAC address"
+  },
+  {
+   "t": "p",
+   "text": "IP finds the way through the Internet, but on one LAN a frame needs a **MAC address** (the hardware address of a network card). A host knows the IP address of its neighbour, not the MAC address. **ARP** (Address Resolution Protocol) asks for it, like calling into a room: \"Who has 10.0.0.9?\" Everybody hears the call, but only one answers."
+  },
+  {
+   "t": "seq",
+   "caption": "ARP. The request goes to everybody. The reply goes only to the one who asked.",
+   "actors": [
+    "Host 10.0.0.5",
+    "Host 10.0.0.9"
+   ],
+   "msgs": [
+    {
+     "from": "Host 10.0.0.5",
+     "to": "Host 10.0.0.9",
+     "label": "broadcast: who has 10.0.0.9?"
+    },
+    {
+     "from": "Host 10.0.0.9",
+     "to": "Host 10.0.0.5",
+     "label": "unicast: me, my MAC is ...",
+     "hl": true
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The answer is kept in the ARP cache for some time. ARP works only on the same LAN. If the destination is in **another** network, the host asks for the MAC address of its **default router** instead."
+  },
+  {
+   "t": "example",
+   "title": "Addresses on each link",
+   "problem": "Host H sends an IP packet to server S. The path is H, router R, S. There is no NAT. Which source and destination addresses are on each of the two links?",
+   "steps": [
+    "The IP addresses name the two ends. They stay H → S on both links.",
+    "The MAC addresses name the two neighbours on one link. They change at each router.",
+    "Link 1: MAC from H to the near side of R. H found that address by ARP for its default router.",
+    "Link 2: MAC from the far side of R to S. R found that address by ARP for S."
+   ],
+   "answer": "IP: H → S on both links. MAC: H → R, then R → S"
+  },
+  {
+   "t": "h",
+   "text": "DHCP: getting an address automatically"
+  },
+  {
+   "t": "p",
+   "text": "A new laptop has no IP address. **DHCP** (Dynamic Host Configuration Protocol) gives it an address for a limited time, and also the mask, the default router and the DNS server. The laptop does not know who the server is, so it must **broadcast**. DHCP runs over UDP: server port 67, client port 68."
+  },
+  {
+   "t": "seq",
+   "caption": "The four DHCP messages. The first letters give DORA.",
+   "actors": [
+    "Client",
+    "DHCP server"
+   ],
+   "msgs": [
+    {
+     "from": "Client",
+     "to": "DHCP server",
+     "label": "Discover (broadcast)"
+    },
+    {
+     "from": "DHCP server",
+     "to": "Client",
+     "label": "Offer: use 10.0.0.23"
+    },
+    {
+     "from": "Client",
+     "to": "DHCP server",
+     "label": "Request (broadcast)"
+    },
+    {
+     "from": "DHCP server",
+     "to": "Client",
+     "label": "ACK: it is yours",
+     "hl": true
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Why is the first Request a broadcast too? Several servers may have made an offer. The broadcast tells all of them which offer was taken, so the others can take theirs back."
+  },
+  {
+   "t": "h",
+   "text": "ICMP: errors and tests"
+  },
+  {
+   "t": "p",
+   "text": "IP itself does not report problems. **ICMP** (Internet Control Message Protocol) does. Its messages travel inside IP packets (protocol number 1)."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Type",
+    "Meaning"
+   ],
+   "rows": [
+    [
+     "0",
+     "echo reply"
+    ],
+    [
+     "3",
+     "destination unreachable"
+    ],
+    [
+     "5",
+     "redirect: there is a better router"
+    ],
+    [
+     "8",
+     "echo request"
+    ],
+    [
+     "11",
+     "time exceeded (TTL became 0)"
+    ],
+    [
+     "12",
+     "parameter problem (bad header)"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "To stop endless chains, **no ICMP error is sent about an ICMP error**. Also, none is sent about a fragment other than the first, or about a broadcast or multicast packet."
+  },
+  {
+   "t": "p",
+   "text": "`ping` sends an echo request (8) and waits for an echo reply (0). `traceroute` finds the routers on a path with a clever trick: it sends packets with TTL 1, 2, 3 and so on. The router where the TTL becomes 0 drops the packet and sends \"time exceeded\", and so shows its address."
+  },
+  {
+   "t": "example",
+   "title": "Traceroute",
+   "problem": "There are 3 routers between you and the server. Which TTL values are needed, and who answers each?",
+   "steps": [
+    "TTL 1 becomes 0 at router 1, which sends time exceeded.",
+    "TTL 2 becomes 0 at router 2, and TTL 3 at router 3. They send the same message.",
+    "TTL 4 passes all three routers and reaches the server. The server answers itself, and the tool stops."
+   ],
+   "answer": "TTL 1 to 4: router 1, router 2, router 3, server"
+  },
+  {
+   "t": "note",
+   "title": "What runs where?",
+   "text": "ICMP, IGMP and OSPF run directly on IP and have their own protocol numbers. RIP and DHCP run on UDP. So the IP Protocol field can never say \"RIP\"."
+  },
+  {
+   "t": "check",
+   "q": "Is the ARP reply a broadcast?",
+   "a": "No, it is unicast. The request already contained the address of the asker."
+  },
+  {
+   "t": "check",
+   "q": "Your host wants to reach a server in another country. For which IP address does it send an ARP request?",
+   "a": "For the IP address of its default router, because the server is not on the same LAN."
+  },
+  {
+   "t": "check",
+   "q": "Why can DHCP not use TCP?",
+   "a": "TCP needs an IP address on both sides and connects exactly two hosts. A new client has no address and must broadcast."
+  }
+ ]
+}

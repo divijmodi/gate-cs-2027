@@ -1,0 +1,806 @@
+[
+ {
+  "term": "Layering",
+  "meaning": "Cutting the network job into a stack of parts. Each part uses the one below and serves the one above.",
+  "topic": "cn-layering"
+ },
+ {
+  "term": "Protocol",
+  "meaning": "The message format and the rules that two machines use when the same layer on both sides talks.",
+  "topic": "cn-layering"
+ },
+ {
+  "term": "Service interface",
+  "meaning": "The operations that a layer offers to the layer above it on the same machine.",
+  "topic": "cn-layering"
+ },
+ {
+  "term": "OSI model",
+  "full": "Open Systems Interconnection model",
+  "meaning": "A reference model with seven layers: physical, data link, network, transport, session, presentation, application.",
+  "topic": "cn-layering"
+ },
+ {
+  "term": "Encapsulation",
+  "meaning": "Each layer puts its own header (and sometimes a trailer) around the data from the layer above.",
+  "topic": "cn-layering"
+ },
+ {
+  "term": "Header",
+  "meaning": "Control information that a layer puts in front of the data, such as addresses.",
+  "topic": "cn-layering"
+ },
+ {
+  "term": "Trailer",
+  "meaning": "Control information at the end of a frame. In Ethernet it is the CRC.",
+  "topic": "cn-layering"
+ },
+ {
+  "term": "Segment",
+  "meaning": "The data unit of the transport layer. For TCP it is one piece of the byte stream with a TCP header.",
+  "topic": "cn-layering"
+ },
+ {
+  "term": "Frame",
+  "meaning": "The data unit of the link layer. It travels over one link.",
+  "topic": "cn-layering"
+ },
+ {
+  "term": "Multiplexing",
+  "meaning": "Putting data of many users into one lower layer or one link. Sorting it out again is demultiplexing.",
+  "topic": "cn-layering"
+ },
+ {
+  "term": "Port number",
+  "meaning": "A 16 bit number in the TCP or UDP header that says which program gets the data.",
+  "topic": "cn-layering"
+ },
+ {
+  "term": "IP address",
+  "full": "Internet Protocol address",
+  "meaning": "The network layer address of a machine on the Internet. It stays the same along the path if NAT is not used.",
+  "topic": "cn-layering"
+ },
+ {
+  "term": "Hub",
+  "meaning": "A layer 1 device that repeats every bit to all its ports. All its stations share one collision domain.",
+  "topic": "cn-layering"
+ },
+ {
+  "term": "Router",
+  "meaning": "A layer 3 device that reads the IP address and sends the packet towards the right network.",
+  "topic": "cn-layering"
+ },
+ {
+  "term": "Hop",
+  "meaning": "One step from a node to the next node on the path.",
+  "topic": "cn-layering"
+ },
+ {
+  "term": "Circuit switching",
+  "meaning": "A path is set up and a share of every link is reserved before data flows. There is no queueing.",
+  "topic": "cn-switching"
+ },
+ {
+  "term": "Packet switching",
+  "meaning": "Data is cut into packets that share the links on demand. Packets may have to wait.",
+  "topic": "cn-switching"
+ },
+ {
+  "term": "Store and forward",
+  "meaning": "A switch receives the whole packet first and only then sends it on the next link.",
+  "topic": "cn-switching"
+ },
+ {
+  "term": "Cut-through switching",
+  "meaning": "A switch starts to send a packet as soon as it has read the header.",
+  "topic": "cn-switching"
+ },
+ {
+  "term": "Message switching",
+  "meaning": "Store and forward of the whole message as one single unit.",
+  "topic": "cn-switching"
+ },
+ {
+  "term": "FDM",
+  "full": "Frequency division multiplexing",
+  "meaning": "Each user gets a part of the frequency range all the time.",
+  "topic": "cn-switching"
+ },
+ {
+  "term": "TDM",
+  "full": "Time division multiplexing",
+  "meaning": "Each user gets the whole link in a repeating time slot.",
+  "topic": "cn-switching"
+ },
+ {
+  "term": "Datagram",
+  "meaning": "A packet that carries the full destination address and travels independently of the others.",
+  "topic": "cn-switching"
+ },
+ {
+  "term": "VC",
+  "full": "Virtual circuit",
+  "meaning": "Packet switching with a set up phase. All packets follow the same path and carry a short number.",
+  "topic": "cn-switching"
+ },
+ {
+  "term": "VCI",
+  "full": "Virtual circuit identifier",
+  "meaning": "The short number in a packet of a virtual circuit. It has meaning on one link only and may change at each switch.",
+  "topic": "cn-switching"
+ },
+ {
+  "term": "Statistical multiplexing",
+  "meaning": "Many users share a link on demand, because they are rarely all active at the same time.",
+  "topic": "cn-switching"
+ },
+ {
+  "term": "Queue",
+  "meaning": "The place in a router or switch where packets wait for the output link. If it is full, packets are dropped.",
+  "topic": "cn-switching"
+ },
+ {
+  "term": "Bandwidth",
+  "meaning": "The highest rate of a link in bits per second.",
+  "topic": "cn-performance"
+ },
+ {
+  "term": "Throughput",
+  "meaning": "The rate that is really achieved.",
+  "topic": "cn-performance"
+ },
+ {
+  "term": "Goodput",
+  "meaning": "The rate of useful data only, without headers and repeated packets.",
+  "topic": "cn-performance"
+ },
+ {
+  "term": "Tt",
+  "full": "Transmission delay",
+  "meaning": "Time to push all bits of a packet onto the link: size / bandwidth.",
+  "topic": "cn-performance"
+ },
+ {
+  "term": "Tp",
+  "full": "Propagation delay",
+  "meaning": "Time for one bit to travel to the other end: distance / signal speed.",
+  "topic": "cn-performance"
+ },
+ {
+  "term": "Queueing delay",
+  "meaning": "Time that a packet waits in a router until the output link is free.",
+  "topic": "cn-performance"
+ },
+ {
+  "term": "RTT",
+  "full": "Round trip time",
+  "meaning": "Time for a small message to go to the other side and for the answer to come back. Often 2 × Tp.",
+  "topic": "cn-performance"
+ },
+ {
+  "term": "BDP",
+  "full": "Bandwidth-delay product",
+  "meaning": "Bandwidth × delay. The number of bits that fit in the link.",
+  "topic": "cn-performance"
+ },
+ {
+  "term": "Bottleneck",
+  "meaning": "The slowest link of a path. It limits the rate of a long transfer.",
+  "topic": "cn-performance"
+ },
+ {
+  "term": "Jitter",
+  "meaning": "The change in delay from packet to packet.",
+  "topic": "cn-performance"
+ },
+ {
+  "term": "a",
+  "meaning": "The ratio Tp/Tt. It says how many frames fit on the link in one direction.",
+  "topic": "cn-performance"
+ },
+ {
+  "term": "Utilisation",
+  "meaning": "The part of the time (or of the bandwidth) that is really used for data.",
+  "topic": "cn-performance"
+ },
+ {
+  "term": "Traffic intensity",
+  "meaning": "Arriving bits per second divided by the link rate. Above 1 the queue grows without end.",
+  "topic": "cn-performance"
+ },
+ {
+  "term": "Mbps",
+  "full": "Megabits per second",
+  "meaning": "10⁶ bits per second. One byte has 8 bits.",
+  "topic": "cn-performance"
+ },
+ {
+  "term": "Hamming distance",
+  "meaning": "The number of places in which two words of equal length differ.",
+  "topic": "cn-error"
+ },
+ {
+  "term": "Minimum distance",
+  "meaning": "The smallest Hamming distance between any two valid codewords. It decides how many errors can be detected or corrected.",
+  "topic": "cn-error"
+ },
+ {
+  "term": "Codeword",
+  "meaning": "Data bits together with their check bits.",
+  "topic": "cn-error"
+ },
+ {
+  "term": "Parity bit",
+  "meaning": "One extra bit that makes the number of 1s even (or odd).",
+  "topic": "cn-error"
+ },
+ {
+  "term": "Redundancy",
+  "meaning": "Extra bits that are sent only to find or repair errors.",
+  "topic": "cn-error"
+ },
+ {
+  "term": "CRC",
+  "full": "Cyclic redundancy check",
+  "meaning": "Check bits that make the codeword divisible by a generator, using XOR division.",
+  "topic": "cn-error"
+ },
+ {
+  "term": "Generator",
+  "meaning": "The bit pattern (or polynomial) by which sender and receiver divide in CRC.",
+  "topic": "cn-error"
+ },
+ {
+  "term": "Degree",
+  "meaning": "The highest power of the generator. It is equal to the number of CRC check bits.",
+  "topic": "cn-error"
+ },
+ {
+  "term": "XOR",
+  "full": "Exclusive or",
+  "meaning": "Bit operation: equal bits give 0, different bits give 1. Written ⊕.",
+  "topic": "cn-error"
+ },
+ {
+  "term": "Burst error",
+  "meaning": "Damage where all wrong bits lie inside a short range. Its length is counted from the first to the last wrong bit.",
+  "topic": "cn-error"
+ },
+ {
+  "term": "Internet checksum",
+  "meaning": "16 bit words are added with the carry wrapped around, and the result is flipped. Used by IP, TCP and UDP.",
+  "topic": "cn-error"
+ },
+ {
+  "term": "One's complement",
+  "meaning": "Flipping all bits. In one's complement addition a carry on the left is added back on the right.",
+  "topic": "cn-error"
+ },
+ {
+  "term": "Hamming code",
+  "meaning": "A code with check bits at positions 1, 2, 4, 8 and so on. It can repair one wrong bit.",
+  "topic": "cn-error"
+ },
+ {
+  "term": "SEC-DED",
+  "full": "Single error correction, double error detection",
+  "meaning": "A Hamming code with one more parity bit. It repairs one error and notices two.",
+  "topic": "cn-error"
+ },
+ {
+  "term": "FEC",
+  "full": "Forward error correction",
+  "meaning": "The receiver repairs errors itself with the extra bits, without a second copy.",
+  "topic": "cn-error"
+ },
+ {
+  "term": "MAC",
+  "full": "Medium access control",
+  "meaning": "The rules that decide which station may send on a shared channel.",
+  "topic": "cn-mac"
+ },
+ {
+  "term": "Collision",
+  "meaning": "Two frames on the same channel at the same time destroy each other.",
+  "topic": "cn-mac"
+ },
+ {
+  "term": "ALOHA",
+  "meaning": "A simple random access rule: send, and repeat after a random time if there was a collision.",
+  "topic": "cn-mac"
+ },
+ {
+  "term": "Vulnerable time",
+  "meaning": "The time in which another start would hit our frame.",
+  "topic": "cn-mac"
+ },
+ {
+  "term": "G",
+  "meaning": "Average number of sending attempts per frame time, new and repeated ones together.",
+  "topic": "cn-mac"
+ },
+ {
+  "term": "S",
+  "meaning": "Average number of successful frames per frame time in ALOHA.",
+  "topic": "cn-mac"
+ },
+ {
+  "term": "Poisson",
+  "meaning": "A model for events that happen at random, independent moments with a constant average rate.",
+  "topic": "cn-mac"
+ },
+ {
+  "term": "CSMA",
+  "full": "Carrier sense multiple access",
+  "meaning": "Listen first, and send only if the channel is idle.",
+  "topic": "cn-mac"
+ },
+ {
+  "term": "CSMA/CD",
+  "full": "CSMA with collision detection",
+  "meaning": "Keep listening while sending. After a collision stop and try again later. Used in classic Ethernet.",
+  "topic": "cn-mac"
+ },
+ {
+  "term": "CSMA/CA",
+  "full": "CSMA with collision avoidance",
+  "meaning": "Used in Wi-Fi. Avoids collisions with waiting times, random backoff and ACKs.",
+  "topic": "cn-mac"
+ },
+ {
+  "term": "Jam signal",
+  "meaning": "A short signal after a collision, so that all stations notice it.",
+  "topic": "cn-mac"
+ },
+ {
+  "term": "Hidden terminal",
+  "meaning": "Two senders that cannot hear each other but collide at the same receiver.",
+  "topic": "cn-mac"
+ },
+ {
+  "term": "Exposed terminal",
+  "meaning": "A station that stays silent because it hears another sender, although its own frame would do no harm.",
+  "topic": "cn-mac"
+ },
+ {
+  "term": "RTS/CTS",
+  "full": "Request to send / clear to send",
+  "meaning": "Two short frames that reserve the radio channel before a data frame.",
+  "topic": "cn-mac"
+ },
+ {
+  "term": "NAV",
+  "full": "Network allocation vector",
+  "meaning": "A timer in a Wi-Fi station. The station stays silent until it runs out.",
+  "topic": "cn-mac"
+ },
+ {
+  "term": "DIFS",
+  "full": "Distributed interframe space",
+  "meaning": "The idle time before a Wi-Fi station may send data.",
+  "topic": "cn-mac"
+ },
+ {
+  "term": "SIFS",
+  "full": "Short interframe space",
+  "meaning": "The short waiting time before a Wi-Fi ACK, a CTS, or the data after a CTS. It is shorter than DIFS, so ACKs go first.",
+  "topic": "cn-mac"
+ },
+ {
+  "term": "Polling",
+  "meaning": "A master asks each station in turn whether it wants to send.",
+  "topic": "cn-mac"
+ },
+ {
+  "term": "Token",
+  "meaning": "A small special frame that goes around. Only the station that holds it may send.",
+  "topic": "cn-mac"
+ },
+ {
+  "term": "TDMA",
+  "full": "Time division multiple access",
+  "meaning": "Each station may send only in its own time slot.",
+  "topic": "cn-mac"
+ },
+ {
+  "term": "FDMA",
+  "full": "Frequency division multiple access",
+  "meaning": "Each station uses its own frequency range.",
+  "topic": "cn-mac"
+ },
+ {
+  "term": "CDMA",
+  "full": "Code division multiple access",
+  "meaning": "All stations send at the same time, but each uses its own code.",
+  "topic": "cn-mac"
+ },
+ {
+  "term": "Ethernet",
+  "meaning": "The most common wired link technology. It carries frames inside one local network.",
+  "topic": "cn-ethernet"
+ },
+ {
+  "term": "MAC address",
+  "full": "Medium access control address",
+  "meaning": "The 48 bit hardware address of a network card. It is used only inside one local network.",
+  "topic": "cn-ethernet"
+ },
+ {
+  "term": "Preamble",
+  "meaning": "Eight bytes before an Ethernet frame that let the receiver find the beat of the bits. Not counted in the frame size.",
+  "topic": "cn-ethernet"
+ },
+ {
+  "term": "Padding",
+  "meaning": "Extra bytes that make a short frame reach the minimum size, or make a header fill a full row.",
+  "topic": "cn-ethernet"
+ },
+ {
+  "term": "Broadcast",
+  "meaning": "A frame or packet that goes to all stations of the network.",
+  "topic": "cn-ethernet"
+ },
+ {
+  "term": "Multicast",
+  "meaning": "A frame or packet that goes to a group of stations.",
+  "topic": "cn-ethernet"
+ },
+ {
+  "term": "Slot time",
+  "meaning": "The unit of waiting after a collision: 512 bit times, 51.2 µs at 10 Mbps.",
+  "topic": "cn-ethernet"
+ },
+ {
+  "term": "Binary exponential backoff",
+  "meaning": "After each collision of a frame the range of the random waiting time doubles, until it stops growing at the 10th collision.",
+  "topic": "cn-ethernet"
+ },
+ {
+  "term": "Collision domain",
+  "meaning": "A set of stations whose frames can collide.",
+  "topic": "cn-ethernet"
+ },
+ {
+  "term": "Broadcast domain",
+  "meaning": "A set of stations that all receive a broadcast frame.",
+  "topic": "cn-ethernet"
+ },
+ {
+  "term": "Switch",
+  "meaning": "A layer 2 device that learns which address is behind which port and sends a frame only there.",
+  "topic": "cn-ethernet"
+ },
+ {
+  "term": "Flooding",
+  "meaning": "Sending a copy on all links except the one it came from.",
+  "topic": "cn-ethernet"
+ },
+ {
+  "term": "Full duplex",
+  "meaning": "Both sides can send at the same time. In half duplex only one side can send at a time.",
+  "topic": "cn-ethernet"
+ },
+ {
+  "term": "VLAN",
+  "full": "Virtual local area network",
+  "meaning": "A logical network inside a switched network. It is its own broadcast domain.",
+  "topic": "cn-ethernet"
+ },
+ {
+  "term": "Trunk",
+  "meaning": "A link between switches that carries frames of several VLANs.",
+  "topic": "cn-ethernet"
+ },
+ {
+  "term": "ARP",
+  "full": "Address resolution protocol",
+  "meaning": "Asks on the local network which MAC address belongs to an IP address.",
+  "topic": "cn-ethernet"
+ },
+ {
+  "term": "Spanning tree",
+  "meaning": "A method by which switches turn off some links so that no loop is left.",
+  "topic": "cn-ethernet"
+ },
+ {
+  "term": "Flow control",
+  "meaning": "Slowing the sender down to what the receiver can take.",
+  "topic": "cn-flow"
+ },
+ {
+  "term": "ACK",
+  "full": "Acknowledgement",
+  "meaning": "A small message that says that data has arrived.",
+  "topic": "cn-flow"
+ },
+ {
+  "term": "NAK",
+  "full": "Negative acknowledgement",
+  "meaning": "A message that says that a frame is missing or damaged.",
+  "topic": "cn-flow"
+ },
+ {
+  "term": "ARQ",
+  "full": "Automatic repeat request",
+  "meaning": "Repairing losses with ACKs, timers and sending again.",
+  "topic": "cn-flow"
+ },
+ {
+  "term": "Timeout",
+  "meaning": "The moment when the timer runs out without an ACK. The sender sends again.",
+  "topic": "cn-flow"
+ },
+ {
+  "term": "Stop-and-wait",
+  "meaning": "Send one frame and wait for its ACK before the next one.",
+  "topic": "cn-flow"
+ },
+ {
+  "term": "Sliding window",
+  "meaning": "The sender may have several frames without an ACK. The window moves on when the oldest one is acknowledged.",
+  "topic": "cn-flow"
+ },
+ {
+  "term": "Window size",
+  "meaning": "The largest number of frames or bytes that may be sent without an ACK. Often written W.",
+  "topic": "cn-flow"
+ },
+ {
+  "term": "Sequence number",
+  "meaning": "A number in each frame, so that the receiver can see the order and find copies.",
+  "topic": "cn-flow"
+ },
+ {
+  "term": "GBN",
+  "full": "Go-Back-N",
+  "meaning": "The receiver accepts only frames in order. After a loss the sender repeats all frames from the lost one.",
+  "topic": "cn-flow"
+ },
+ {
+  "term": "SR",
+  "full": "Selective Repeat",
+  "meaning": "The receiver stores frames that are out of order. Only the lost frame is sent again.",
+  "topic": "cn-flow"
+ },
+ {
+  "term": "Cumulative ACK",
+  "meaning": "An ACK that covers everything before its number.",
+  "topic": "cn-flow"
+ },
+ {
+  "term": "Piggybacking",
+  "meaning": "Putting an ACK into the header of a data frame that goes in the other direction.",
+  "topic": "cn-flow"
+ },
+ {
+  "term": "rwnd",
+  "full": "Receive window",
+  "meaning": "The free buffer space that a TCP receiver reports in the Window field.",
+  "topic": "cn-flow"
+ },
+ {
+  "term": "Zero window probe",
+  "meaning": "A small segment that a TCP sender sends when rwnd is 0, to learn when the window opens again.",
+  "topic": "cn-flow"
+ },
+ {
+  "term": "Silly window syndrome",
+  "meaning": "Many tiny segments are sent, each with a full header.",
+  "topic": "cn-flow"
+ },
+ {
+  "term": "Nagle rule",
+  "meaning": "The sender holds small data back while earlier data has no ACK yet.",
+  "topic": "cn-flow"
+ },
+ {
+  "term": "Routing",
+  "meaning": "Finding paths and filling the forwarding tables.",
+  "topic": "cn-routing"
+ },
+ {
+  "term": "Forwarding",
+  "meaning": "Looking up a packet in the table and sending it to the next hop.",
+  "topic": "cn-routing"
+ },
+ {
+  "term": "Next hop",
+  "meaning": "The neighbour router that gets the packet next on the way to the destination.",
+  "topic": "cn-routing"
+ },
+ {
+  "term": "Link cost",
+  "meaning": "A number for a link, for example 1 per hop. Routing looks for the smallest total.",
+  "topic": "cn-routing"
+ },
+ {
+  "term": "DV",
+  "full": "Distance vector",
+  "meaning": "Routing where each router tells its whole distance table to its neighbours only.",
+  "topic": "cn-routing"
+ },
+ {
+  "term": "LS",
+  "full": "Link state",
+  "meaning": "Routing where each router tells its own links to all routers, and everybody computes on the full map.",
+  "topic": "cn-routing"
+ },
+ {
+  "term": "Bellman-Ford equation",
+  "meaning": "Distance to y = minimum over all neighbours of (cost to the neighbour + its distance to y).",
+  "topic": "cn-routing"
+ },
+ {
+  "term": "Dijkstra algorithm",
+  "meaning": "Finds shortest paths from one node by making the nearest open node final again and again.",
+  "topic": "cn-routing"
+ },
+ {
+  "term": "Convergence",
+  "meaning": "The state in which all routing tables are correct and no longer change.",
+  "topic": "cn-routing"
+ },
+ {
+  "term": "Count to infinity",
+  "meaning": "After a failure two or more routers point to each other, and their distance slowly climbs to the limit.",
+  "topic": "cn-routing"
+ },
+ {
+  "term": "Split horizon",
+  "meaning": "Do not tell a neighbour about a route that you use through that neighbour.",
+  "topic": "cn-routing"
+ },
+ {
+  "term": "Poison reverse",
+  "meaning": "Tell the neighbour about such a route, but with distance infinity.",
+  "topic": "cn-routing"
+ },
+ {
+  "term": "Triggered update",
+  "meaning": "A routing message that is sent at once after a change, not at the next regular time.",
+  "topic": "cn-routing"
+ },
+ {
+  "term": "LSP",
+  "full": "Link state packet",
+  "meaning": "The message with the links of one router, a sequence number and an age. In OSPF it is called LSA (link state advertisement).",
+  "topic": "cn-routing"
+ },
+ {
+  "term": "Reliable flooding",
+  "meaning": "Flooding where each neighbour confirms the message, and it is repeated if no ACK comes.",
+  "topic": "cn-routing"
+ },
+ {
+  "term": "RIP",
+  "full": "Routing Information Protocol",
+  "meaning": "Distance vector protocol with hop count. At most 15 hops, 16 means infinity. Uses UDP port 520.",
+  "topic": "cn-routing"
+ },
+ {
+  "term": "OSPF",
+  "full": "Open Shortest Path First",
+  "meaning": "Link state protocol inside one organisation. Runs directly on IP with protocol number 89.",
+  "topic": "cn-routing"
+ },
+ {
+  "term": "BGP",
+  "full": "Border Gateway Protocol",
+  "meaning": "Routing protocol between organisations. Path vector, over TCP port 179.",
+  "topic": "cn-routing"
+ },
+ {
+  "term": "AS",
+  "full": "Autonomous system",
+  "meaning": "The network of one organisation in the Internet, under one administration.",
+  "topic": "cn-routing"
+ },
+ {
+  "term": "Backbone area",
+  "meaning": "Area 0 in OSPF. All other areas are connected to it.",
+  "topic": "cn-routing"
+ },
+ {
+  "term": "MTU",
+  "full": "Maximum transmission unit",
+  "meaning": "The largest IP packet, with its header, that a link can carry. 1500 bytes for Ethernet.",
+  "topic": "cn-fragmentation"
+ },
+ {
+  "term": "Fragmentation",
+  "meaning": "Cutting an IP packet into smaller packets for a link with a small MTU.",
+  "topic": "cn-fragmentation"
+ },
+ {
+  "term": "Reassembly",
+  "meaning": "Putting the fragments together again. Only the destination does this.",
+  "topic": "cn-fragmentation"
+ },
+ {
+  "term": "IHL",
+  "full": "Internet header length",
+  "meaning": "Field with the IPv4 header size in units of 4 bytes. 5 means 20 bytes.",
+  "topic": "cn-fragmentation"
+ },
+ {
+  "term": "Total Length",
+  "meaning": "Field with the size of the IP packet in bytes, header and data together.",
+  "topic": "cn-fragmentation"
+ },
+ {
+  "term": "Identification",
+  "meaning": "A number that is the same in all fragments of one datagram.",
+  "topic": "cn-fragmentation"
+ },
+ {
+  "term": "Fragment Offset",
+  "meaning": "Position of the data of a fragment in the original data, in units of 8 bytes.",
+  "topic": "cn-fragmentation"
+ },
+ {
+  "term": "MF",
+  "full": "More fragments",
+  "meaning": "Flag that is 1 in every fragment except the last one.",
+  "topic": "cn-fragmentation"
+ },
+ {
+  "term": "DF",
+  "full": "Do not fragment",
+  "meaning": "Flag that forbids cutting. A packet that is too big is dropped and an error is sent.",
+  "topic": "cn-fragmentation"
+ },
+ {
+  "term": "TTL",
+  "full": "Time to live",
+  "meaning": "Counter in the IP header. Each router lowers it, and at 0 the packet is dropped.",
+  "topic": "cn-fragmentation"
+ },
+ {
+  "term": "ICMP",
+  "full": "Internet Control Message Protocol",
+  "meaning": "Carries error and control messages of IP, such as \"time exceeded\".",
+  "topic": "cn-fragmentation"
+ },
+ {
+  "term": "Path MTU",
+  "meaning": "The smallest MTU on the whole path from source to destination.",
+  "topic": "cn-fragmentation"
+ },
+ {
+  "term": "MSS",
+  "full": "Maximum segment size",
+  "meaning": "The largest amount of data in one TCP segment, without headers. Often 1460 bytes on Ethernet.",
+  "topic": "cn-fragmentation"
+ },
+ {
+  "term": "Reassembly timer",
+  "meaning": "If it runs out before all fragments have arrived, the destination throws the pieces away.",
+  "topic": "cn-fragmentation"
+ },
+ {
+  "term": "Hexadecimal",
+  "meaning": "Numbers in base 16 with digits 0 to 9 and A to F. One digit is 4 bits. Often marked with 0x.",
+  "topic": "cn-fragmentation"
+ },
+ {
+  "term": "Packet",
+  "meaning": "A piece of data with its own header that is sent through the network. The word is used mostly for the network layer (IP).",
+  "topic": "cn-layering"
+ },
+ {
+  "term": "Repeater",
+  "meaning": "A layer 1 device that makes a weak signal strong again. It does not read addresses. A hub is a repeater with many ports.",
+  "topic": "cn-layering"
+ },
+ {
+  "term": "Path vector",
+  "meaning": "Routing where each route carries the list of organisations it passes. A router that finds itself in the list rejects the route. Used by BGP.",
+  "topic": "cn-routing"
+ },
+ {
+  "term": "1-persistent",
+  "meaning": "A CSMA station that keeps listening to a busy channel and sends as soon as it is idle. Used by classic Ethernet.",
+  "topic": "cn-mac"
+ }
+]

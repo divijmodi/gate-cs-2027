@@ -1,0 +1,660 @@
+{
+ "id": "ga-data",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "What these questions test"
+  },
+  {
+   "t": "p",
+   "text": "Data interpretation means: a picture or a table holds some numbers, and you must read them correctly and do a little arithmetic. There is almost no theory. Marks are lost by reading the wrong label, the wrong unit or the wrong total. So the main skill is a fixed reading habit."
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "**Title:** what is counted? Money, people, percent?",
+    "**Axes and labels:** what is on the horizontal line, what is on the vertical line?",
+    "**Units and scale:** thousands? Does the axis start at 0? How much is one step?",
+    "**Notes:** small text such as “total = ₹20,000” is usually the key to the question.",
+    "**Question:** read it only now. Underline what is asked: a value, a difference, a percentage or a ratio."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Bar graphs"
+  },
+  {
+   "t": "p",
+   "text": "A bar graph shows one bar per item. The height of the bar is the value. You can judge by eye how many times taller one bar is only when the axis starts at 0. If the axis starts higher, a part of every bar is cut away, and small differences look big."
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox=\"0 0 560 250\" width=\"560\" height=\"250\" role=\"img\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"ah\"/></marker></defs><path d=\"M50 30L50 190\" class=\"ed\"/><path d=\"M50 190L240 190\" class=\"ed\"/><path d=\"M45 190L50 190\" class=\"ed\"/><text x=\"40\" y=\"195\" text-anchor=\"end\" class=\"el\">0</text><path d=\"M45 160L50 160\" class=\"ed\"/><text x=\"40\" y=\"165\" text-anchor=\"end\" class=\"el\">20</text><path d=\"M45 130L50 130\" class=\"ed\"/><text x=\"40\" y=\"135\" text-anchor=\"end\" class=\"el\">40</text><path d=\"M45 100L50 100\" class=\"ed\"/><text x=\"40\" y=\"105\" text-anchor=\"end\" class=\"el\">60</text><path d=\"M45 70L50 70\" class=\"ed\"/><text x=\"40\" y=\"75\" text-anchor=\"end\" class=\"el\">80</text><path d=\"M45 40L50 40\" class=\"ed\"/><text x=\"40\" y=\"45\" text-anchor=\"end\" class=\"el\">100</text><rect x=\"80\" y=\"55\" width=\"50\" height=\"135\" class=\"nd\"/><text x=\"105\" y=\"211\" text-anchor=\"middle\" class=\"el\">Shop A</text><text x=\"105\" y=\"48\" text-anchor=\"middle\" class=\"\">90</text><rect x=\"160\" y=\"40\" width=\"50\" height=\"150\" class=\"hl\"/><text x=\"185\" y=\"211\" text-anchor=\"middle\" class=\"el\">Shop B</text><text x=\"185\" y=\"33\" text-anchor=\"middle\" class=\"\">100</text><text x=\"145\" y=\"237\" text-anchor=\"middle\" class=\"\">Axis starts at 0</text><path d=\"M340 30L340 190\" class=\"ed\"/><path d=\"M340 190L530 190\" class=\"ed\"/><path d=\"M335 190L340 190\" class=\"ed\"/><text x=\"330\" y=\"195\" text-anchor=\"end\" class=\"el\">80</text><path d=\"M335 152.5L340 152.5\" class=\"ed\"/><text x=\"330\" y=\"157.5\" text-anchor=\"end\" class=\"el\">85</text><path d=\"M335 115L340 115\" class=\"ed\"/><text x=\"330\" y=\"120\" text-anchor=\"end\" class=\"el\">90</text><path d=\"M335 77.5L340 77.5\" class=\"ed\"/><text x=\"330\" y=\"82.5\" text-anchor=\"end\" class=\"el\">95</text><path d=\"M335 40L340 40\" class=\"ed\"/><text x=\"330\" y=\"45\" text-anchor=\"end\" class=\"el\">100</text><rect x=\"370\" y=\"115\" width=\"50\" height=\"75\" class=\"nd\"/><text x=\"395\" y=\"211\" text-anchor=\"middle\" class=\"el\">Shop A</text><text x=\"395\" y=\"108\" text-anchor=\"middle\" class=\"\">90</text><rect x=\"450\" y=\"40\" width=\"50\" height=\"150\" class=\"hl\"/><text x=\"475\" y=\"211\" text-anchor=\"middle\" class=\"el\">Shop B</text><text x=\"475\" y=\"33\" text-anchor=\"middle\" class=\"\">100</text><text x=\"435\" y=\"237\" text-anchor=\"middle\" class=\"\">Axis starts at 80</text></svg>",
+   "caption": "The same two values drawn twice. On the left the axis starts at 0 and the bars look almost equal, which is true. On the right the axis starts at 80, so B looks twice as tall as A although it is only 11.1% more."
+  },
+  {
+   "t": "p",
+   "text": "A **grouped** bar graph puts bars side by side. A **stacked** bar graph puts parts on top of each other, so one bar shows a total and its parts. For the lowest part you read the height directly. For any other part you must subtract: part = top − bottom."
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox=\"0 0 470 275\" width=\"470\" height=\"275\" role=\"img\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"ah\"/></marker></defs><path d=\"M55 30L55 230\" class=\"ed\"/><path d=\"M55 230L340 230\" class=\"ed\"/><path d=\"M50 230L55 230\" class=\"ed\"/><text x=\"45\" y=\"235\" text-anchor=\"end\" class=\"el\">0</text><path d=\"M50 199L55 199\" class=\"ed\"/><text x=\"45\" y=\"204\" text-anchor=\"end\" class=\"el\">50</text><path d=\"M50 168L55 168\" class=\"ed\"/><text x=\"45\" y=\"173\" text-anchor=\"end\" class=\"el\">100</text><path d=\"M50 137L55 137\" class=\"ed\"/><text x=\"45\" y=\"142\" text-anchor=\"end\" class=\"el\">150</text><path d=\"M50 106L55 106\" class=\"ed\"/><text x=\"45\" y=\"111\" text-anchor=\"end\" class=\"el\">200</text><path d=\"M50 75L55 75\" class=\"ed\"/><text x=\"45\" y=\"80\" text-anchor=\"end\" class=\"el\">250</text><path d=\"M50 44L55 44\" class=\"ed\"/><text x=\"45\" y=\"49\" text-anchor=\"end\" class=\"el\">300</text><rect x=\"80\" y=\"155.6\" width=\"56\" height=\"74.4\" class=\"nd\"/><rect x=\"80\" y=\"106\" width=\"56\" height=\"49.6\" class=\"hl\"/><text x=\"108\" y=\"253\" text-anchor=\"middle\" class=\"el\">2022</text><text x=\"108\" y=\"197.8\" text-anchor=\"middle\" class=\"\">120</text><text x=\"108\" y=\"135.8\" text-anchor=\"middle\" class=\"th\">80</text><rect x=\"170\" y=\"137\" width=\"56\" height=\"93\" class=\"nd\"/><rect x=\"170\" y=\"75\" width=\"56\" height=\"62\" class=\"hl\"/><text x=\"198\" y=\"253\" text-anchor=\"middle\" class=\"el\">2023</text><text x=\"198\" y=\"188.5\" text-anchor=\"middle\" class=\"\">150</text><text x=\"198\" y=\"111\" text-anchor=\"middle\" class=\"th\">100</text><rect x=\"260\" y=\"130.8\" width=\"56\" height=\"99.2\" class=\"nd\"/><rect x=\"260\" y=\"44\" width=\"56\" height=\"86.8\" class=\"hl\"/><text x=\"288\" y=\"253\" text-anchor=\"middle\" class=\"el\">2024</text><text x=\"288\" y=\"185.4\" text-anchor=\"middle\" class=\"\">160</text><text x=\"288\" y=\"92.4\" text-anchor=\"middle\" class=\"th\">140</text><rect x=\"365\" y=\"60\" width=\"16\" height=\"16\" class=\"hl\"/><text x=\"390\" y=\"73\" text-anchor=\"start\" class=\"el\">Girls</text><rect x=\"365\" y=\"90\" width=\"16\" height=\"16\" class=\"nd\"/><text x=\"390\" y=\"103\" text-anchor=\"start\" class=\"el\">Boys</text></svg>",
+   "caption": "A stacked bar graph of students in a school. Plain part = boys, coloured part = girls. The number of girls is the top reading minus the bottom reading of the coloured part."
+  },
+  {
+   "t": "p",
+   "text": "Read 2024 from the figure: the bar reaches 300, and the coloured part starts at 160. Girls = 300 − 160 = 140. A common mistake is to answer 300, the reading at the top."
+  },
+  {
+   "t": "p",
+   "text": "Now compare the share of girls. 2022: 80/200 = 40%. 2023: 100/250 = 40%. The number of girls went up from 80 to 100, but the share did not change. Number and share are different questions."
+  },
+  {
+   "t": "p",
+   "text": "To compare two shares without a calculator, multiply crosswise. Which is larger, 5/13 or 7/18? 5 × 18 = 90 and 7 × 13 = 91. The product with the 7 is larger, so 7/18 is larger. This is the same as writing both with the common base 13 × 18."
+  },
+  {
+   "t": "h",
+   "text": "Percentage change and percentage points"
+  },
+  {
+   "t": "formula",
+   "text": "percentage change = (new − old) / old × 100",
+   "where": "old ≠ 0. Always divide by the OLD value, because the change is measured from where you started."
+  },
+  {
+   "t": "p",
+   "text": "When the values themselves are percentages, there are two ways to speak about a change. From 20% to 30% is a rise of **10 percentage points** (just subtract). It is also a rise of **50 percent**, because 10 is half of the old 20. Read the wording of the question and of the options with care."
+  },
+  {
+   "t": "p",
+   "text": "Changes over several years do not add either. A value goes 100 → 120 → 150. The steps are +20% and +25%, but the total rise is 50%, because the second percentage has the larger base 120. When a graph shows only yearly growth **rates**, a falling line of positive rates still means that the value grows, only more slowly."
+  },
+  {
+   "t": "h",
+   "text": "Pie charts"
+  },
+  {
+   "t": "p",
+   "text": "A pie chart cuts a full circle into slices. The full circle is 360° and stands for 100%. So 1% is 360/100 = 3.6°. A slice of 40% has an angle of 40 × 3.6 = 144°."
+  },
+  {
+   "t": "formula",
+   "text": "angle = (part / total) × 360°        value = percentage × total",
+   "where": "the pie shows the full total"
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox=\"0 0 560 260\" width=\"560\" height=\"260\" role=\"img\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"ah\"/></marker></defs><path d=\"M130 115L130 10A105 105 0 0 1 191.72 199.95Z\" class=\"hl\"/><text x=\"195.91\" y=\"90.59\" text-anchor=\"middle\" class=\"th\">Food</text><text x=\"195.91\" y=\"107.59\" text-anchor=\"middle\" class=\"th\">40%</text><path d=\"M130 115L191.72 199.95A105 105 0 0 1 30.14 147.45Z\" class=\"nd\"/><text x=\"108.59\" y=\"177.91\" text-anchor=\"middle\" class=\"el\">Rent</text><text x=\"108.59\" y=\"194.91\" text-anchor=\"middle\" class=\"el\">30%</text><path d=\"M130 115L30.14 147.45A105 105 0 0 1 30.14 82.55Z\" class=\"nd\"/><text x=\"60.7\" y=\"112\" text-anchor=\"middle\" class=\"el\">Travel</text><text x=\"60.7\" y=\"129\" text-anchor=\"middle\" class=\"el\">10%</text><path d=\"M130 115L30.14 82.55A105 105 0 0 1 130 10Z\" class=\"nd\"/><text x=\"89.27\" y=\"55.94\" text-anchor=\"middle\" class=\"el\">Other</text><text x=\"89.27\" y=\"72.94\" text-anchor=\"middle\" class=\"el\">20%</text><text x=\"130\" y=\"249\" text-anchor=\"middle\" class=\"\">2020: total ₹20,000</text><path d=\"M420 115L420 10A105 105 0 0 1 504.95 176.72Z\" class=\"hl\"/><text x=\"481.75\" y=\"80.54\" text-anchor=\"middle\" class=\"th\">Food</text><text x=\"481.75\" y=\"97.54\" text-anchor=\"middle\" class=\"th\">35%</text><path d=\"M420 115L504.95 176.72A105 105 0 0 1 358.28 199.95Z\" class=\"nd\"/><text x=\"430.84\" y=\"180.45\" text-anchor=\"middle\" class=\"el\">Rent</text><text x=\"430.84\" y=\"197.45\" text-anchor=\"middle\" class=\"el\">25%</text><path d=\"M420 115L358.28 199.95A105 105 0 0 1 315 115Z\" class=\"nd\"/><text x=\"358.25\" y=\"143.46\" text-anchor=\"middle\" class=\"el\">Travel</text><text x=\"358.25\" y=\"160.46\" text-anchor=\"middle\" class=\"el\">15%</text><path d=\"M420 115L315 115A105 105 0 0 1 420 10Z\" class=\"nd\"/><text x=\"371\" y=\"63\" text-anchor=\"middle\" class=\"el\">Other</text><text x=\"371\" y=\"80\" text-anchor=\"middle\" class=\"el\">25%</text><text x=\"420\" y=\"249\" text-anchor=\"middle\" class=\"\">2025: total ₹32,000</text></svg>",
+   "caption": "Spending of one family. The Food slice is smaller in 2025, but the total is larger. The slice alone does not tell you whether the money went up or down."
+  },
+  {
+   "t": "p",
+   "text": "Two pies often have two different totals. Then you must change each percentage into a value before you compare."
+  },
+  {
+   "t": "example",
+   "title": "Two pies with different totals",
+   "problem": "Use the two pies above. By what percentage did the money spent on Food change from 2020 to 2025?",
+   "steps": [
+    "2020: 40% of 20,000 = 8,000.",
+    "2025: 35% of 32,000 = 11,200.",
+    "Change = 11,200 − 8,000 = 3,200.",
+    "Divide by the old value: 3,200 / 8,000 = 0.40."
+   ],
+   "answer": "Food spending rose by 40%, although its share fell by 5 percentage points."
+  },
+  {
+   "t": "note",
+   "title": "Group before you calculate",
+   "text": "If several slices share the same cost per unit, add their percentages first. Suppose 30%, 20% and 10% of a ₹4,000 budget go to three items that all cost ₹8 per kg. Then 60% of 4,000 = 2,400, and 2,400/8 = 300 kg. One multiplication, one division. This works only when the per-unit value is the same for all grouped slices."
+  },
+  {
+   "t": "example",
+   "title": "Total from a difference",
+   "problem": "In a pie chart of a budget, Rent has 35% and Food 20%. Rent is ₹4,500 more than Food. Find the total and the angle of the Rent slice.",
+   "steps": [
+    "The difference in percent is 35 − 20 = 15%.",
+    "15% = 4,500, so 1% = 300 and 100% = 30,000.",
+    "Angle: 35 × 3.6° = 126°."
+   ],
+   "answer": "₹30,000 and 126°"
+  },
+  {
+   "t": "p",
+   "text": "A percentage **of a part** needs two steps. A school has 1,200 students, 30% take science, and 45% of the science students are girls. Science: 360 students. Girls in science: 45% of 360 = 162. As a share of the whole school this is 0.30 × 0.45 = 13.5%, not 45%."
+  },
+  {
+   "t": "h",
+   "text": "Line graphs: the slope is the rate"
+  },
+  {
+   "t": "p",
+   "text": "A line graph shows how a value changes, usually with time. The height gives the value. The **slope** (steepness) gives the speed of change: change in y divided by change in x. A steep line is a fast change. A flat line means no change. It does not mean that the value is zero."
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox=\"0 0 540 265\" width=\"540\" height=\"265\" role=\"img\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"ah\"/></marker></defs><path d=\"M60 40L60 200\" class=\"ed\"/><path d=\"M60 200L520 200\" class=\"ed\"/><path d=\"M60 200L60 205\" class=\"ed\"/><text x=\"60\" y=\"221\" text-anchor=\"middle\" class=\"el\">0</text><path d=\"M115 200L115 205\" class=\"ed\"/><text x=\"115\" y=\"221\" text-anchor=\"middle\" class=\"el\">1</text><path d=\"M170 200L170 205\" class=\"ed\"/><text x=\"170\" y=\"221\" text-anchor=\"middle\" class=\"el\">2</text><path d=\"M225 200L225 205\" class=\"ed\"/><text x=\"225\" y=\"221\" text-anchor=\"middle\" class=\"el\">3</text><path d=\"M280 200L280 205\" class=\"ed\"/><text x=\"280\" y=\"221\" text-anchor=\"middle\" class=\"el\">4</text><path d=\"M335 200L335 205\" class=\"ed\"/><text x=\"335\" y=\"221\" text-anchor=\"middle\" class=\"el\">5</text><path d=\"M390 200L390 205\" class=\"ed\"/><text x=\"390\" y=\"221\" text-anchor=\"middle\" class=\"el\">6</text><path d=\"M445 200L445 205\" class=\"ed\"/><text x=\"445\" y=\"221\" text-anchor=\"middle\" class=\"el\">7</text><path d=\"M500 200L500 205\" class=\"ed\"/><text x=\"500\" y=\"221\" text-anchor=\"middle\" class=\"el\">8</text><path d=\"M55 200L60 200\" class=\"ed\"/><text x=\"50\" y=\"205\" text-anchor=\"end\" class=\"el\">0</text><path d=\"M55 166L60 166\" class=\"ed\"/><text x=\"50\" y=\"171\" text-anchor=\"end\" class=\"el\">10</text><path d=\"M55 132L60 132\" class=\"ed\"/><text x=\"50\" y=\"137\" text-anchor=\"end\" class=\"el\">20</text><path d=\"M55 98L60 98\" class=\"ed\"/><text x=\"50\" y=\"103\" text-anchor=\"end\" class=\"el\">30</text><path d=\"M55 64L60 64\" class=\"ed\"/><text x=\"50\" y=\"69\" text-anchor=\"end\" class=\"el\">40</text><path d=\"M60 200L170 64L335 64L500 166\" class=\"ed eh\"/><circle cx=\"60\" cy=\"200\" r=\"4\" class=\"ah\"/><circle cx=\"170\" cy=\"64\" r=\"4\" class=\"ah\"/><circle cx=\"335\" cy=\"64\" r=\"4\" class=\"ah\"/><circle cx=\"500\" cy=\"166\" r=\"4\" class=\"ah\"/><text x=\"290\" y=\"249\" text-anchor=\"middle\" class=\"el\">Time (hours)</text><text x=\"20\" y=\"23\" text-anchor=\"start\" class=\"el\">Litres</text><text x=\"129\" y=\"149.8\" text-anchor=\"start\" class=\"el\">+20 per hour</text><text x=\"252.5\" y=\"53\" text-anchor=\"middle\" class=\"el\">no change</text><text x=\"435\" y=\"109.8\" text-anchor=\"start\" class=\"el\">−10 per hour</text></svg>",
+   "caption": "Water in a tank. Each straight piece has its own slope: up, flat, down. The slope is the rate of filling or emptying."
+  },
+  {
+   "t": "p",
+   "text": "From hour 0 to 2 the level goes from 0 to 40, so the rate is 40/2 = 20 litres per hour. From hour 2 to 5 the line is flat at 40: the tank holds 40 litres and nothing changes. From hour 5 to 8 the level goes from 40 to 10, so the rate is (10 − 40)/3 = −10 litres per hour. The minus sign means emptying."
+  },
+  {
+   "t": "p",
+   "text": "**Cumulative** graphs show the total so far. Such a line (of counts) can never go down, and a flat part means that nothing new came. To get the value of one day, subtract the day before."
+  },
+  {
+   "t": "cells",
+   "rows": [
+    {
+     "label": "total so far",
+     "cells": [
+      {
+       "v": "5",
+       "top": "day 1"
+      },
+      {
+       "v": "12",
+       "top": "day 2"
+      },
+      {
+       "v": "20",
+       "top": "day 3"
+      },
+      {
+       "v": "24",
+       "top": "day 4"
+      }
+     ]
+    },
+    {
+     "label": "on this day",
+     "cells": [
+      {
+       "v": "5",
+       "hl": false
+      },
+      {
+       "v": "7",
+       "hl": false
+      },
+      {
+       "v": "8",
+       "hl": true
+      },
+      {
+       "v": "4",
+       "hl": false
+      }
+     ]
+    }
+   ],
+   "caption": "Tickets sold: the total so far (upper row) and the sales of each day (lower row). Day 3 alone: 20 − 12 = 8. The largest total is on day 4, but the best day is day 3."
+  },
+  {
+   "t": "p",
+   "text": "If a figure has **two lines and two vertical axes** (left and right), first find which line belongs to which axis. A crossing point of the lines then has no meaning, because the scales are different. With one common axis, a crossing means that both values are equal at that moment."
+  },
+  {
+   "t": "h",
+   "text": "Histograms and scatter plots"
+  },
+  {
+   "t": "p",
+   "text": "A **histogram** looks like a bar graph, but its horizontal axis is a number line cut into intervals, and the bars touch. The rule is: **area gives the frequency** (the count). If all intervals have the same width, comparing heights is enough. If the widths differ, multiply width × height."
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox=\"0 0 450 240\" width=\"450\" height=\"240\" role=\"img\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"ah\"/></marker></defs><path d=\"M60 30L60 180\" class=\"ed\"/><path d=\"M60 180L430 180\" class=\"ed\"/><path d=\"M55 180L60 180\" class=\"ed\"/><text x=\"48\" y=\"185\" text-anchor=\"end\" class=\"el\">0</text><path d=\"M55 135L60 135\" class=\"ed\"/><text x=\"48\" y=\"140\" text-anchor=\"end\" class=\"el\">1</text><path d=\"M55 90L60 90\" class=\"ed\"/><text x=\"48\" y=\"95\" text-anchor=\"end\" class=\"el\">2</text><path d=\"M55 45L60 45\" class=\"ed\"/><text x=\"48\" y=\"50\" text-anchor=\"end\" class=\"el\">3</text><rect x=\"60\" y=\"90\" width=\"70\" height=\"90\" class=\"nd\"/><text x=\"95\" y=\"140\" text-anchor=\"middle\" class=\"\">20</text><rect x=\"130\" y=\"45\" width=\"70\" height=\"135\" class=\"nd\"/><text x=\"165\" y=\"117.5\" text-anchor=\"middle\" class=\"\">30</text><rect x=\"200\" y=\"90\" width=\"140\" height=\"90\" class=\"hl\"/><text x=\"270\" y=\"140\" text-anchor=\"middle\" class=\"th\">40</text><rect x=\"340\" y=\"135\" width=\"70\" height=\"45\" class=\"nd\"/><text x=\"375\" y=\"162.5\" text-anchor=\"middle\" class=\"\">10</text><text x=\"60\" y=\"200\" text-anchor=\"middle\" class=\"el\">0</text><text x=\"130\" y=\"200\" text-anchor=\"middle\" class=\"el\">10</text><text x=\"200\" y=\"200\" text-anchor=\"middle\" class=\"el\">20</text><text x=\"340\" y=\"200\" text-anchor=\"middle\" class=\"el\">40</text><text x=\"410\" y=\"200\" text-anchor=\"middle\" class=\"el\">50</text><text x=\"235\" y=\"227\" text-anchor=\"middle\" class=\"el\">Age (years)</text><text x=\"14\" y=\"19\" text-anchor=\"start\" class=\"el\">People per year of age</text></svg>",
+   "caption": "A histogram with unequal widths. The 20–40 bar is as tall as the 0–10 bar, but it is twice as wide, so it holds twice as many people: 40, not 20."
+  },
+  {
+   "t": "p",
+   "text": "A **scatter plot** draws one point for each object, for example (hours studied, marks). If the points rise together from left to right, the relation is positive. If they fall, it is negative. If they form a shapeless cloud, there is no clear relation. A relation does not prove a cause: ice-cream sales and fan sales rise together because both depend on hot weather."
+  },
+  {
+   "t": "p",
+   "text": "The straight line drawn through the middle of the cloud is the **trend line** (line of best fit). It is used to estimate a value that was not measured. A point far away from the others is an **outlier**. In a **bubble plot** the size of each point shows a third number."
+  },
+  {
+   "t": "p",
+   "text": "A **box plot** shows five numbers of a sorted list. The line in the box is the **median**. The box goes from the lower quartile (about a quarter of the values lie below it) to the upper quartile (about a quarter lie above it). The two thin lines reach to the smallest and the largest value; outliers may be drawn as single points. So the box holds about half of the values. A longer part means that the values are more spread out, not that there are more of them."
+  },
+  {
+   "t": "h",
+   "text": "2-D plots of a function"
+  },
+  {
+   "t": "p",
+   "text": "For a plot of y against x, look for four things: where the line crosses the axes, where it is flat, where it bends, and where it is highest or lowest. Often the options are formulas, and you must find the formula that makes the plot."
+  },
+  {
+   "t": "p",
+   "text": "A useful building block is `max(x − K, 0)`. It is 0 until x = K. After that it rises with slope 1. So adding `max(x − K, 0)` makes the slope go up by 1 at K, and subtracting it makes the slope go down by 1 at K. This lets you read the formula from the bends."
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox=\"0 0 520 215\" width=\"520\" height=\"215\" role=\"img\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"ah\"/></marker></defs><path d=\"M50 30L50 170\" class=\"ed\"/><path d=\"M50 170L505 170\" class=\"ed\"/><path d=\"M50 170L50 175\" class=\"ed\"/><text x=\"50\" y=\"191\" text-anchor=\"middle\" class=\"el\">0</text><path d=\"M94 170L94 175\" class=\"ed\"/><text x=\"94\" y=\"191\" text-anchor=\"middle\" class=\"el\">1</text><path d=\"M138 170L138 175\" class=\"ed\"/><text x=\"138\" y=\"191\" text-anchor=\"middle\" class=\"el\">2</text><path d=\"M182 170L182 175\" class=\"ed\"/><text x=\"182\" y=\"191\" text-anchor=\"middle\" class=\"el\">3</text><path d=\"M226 170L226 175\" class=\"ed\"/><text x=\"226\" y=\"191\" text-anchor=\"middle\" class=\"el\">4</text><path d=\"M270 170L270 175\" class=\"ed\"/><text x=\"270\" y=\"191\" text-anchor=\"middle\" class=\"el\">5</text><path d=\"M314 170L314 175\" class=\"ed\"/><text x=\"314\" y=\"191\" text-anchor=\"middle\" class=\"el\">6</text><path d=\"M358 170L358 175\" class=\"ed\"/><text x=\"358\" y=\"191\" text-anchor=\"middle\" class=\"el\">7</text><path d=\"M402 170L402 175\" class=\"ed\"/><text x=\"402\" y=\"191\" text-anchor=\"middle\" class=\"el\">8</text><path d=\"M446 170L446 175\" class=\"ed\"/><text x=\"446\" y=\"191\" text-anchor=\"middle\" class=\"el\">9</text><path d=\"M490 170L490 175\" class=\"ed\"/><text x=\"490\" y=\"191\" text-anchor=\"middle\" class=\"el\">10</text><path d=\"M45 170L50 170\" class=\"ed\"/><text x=\"38\" y=\"175\" text-anchor=\"end\" class=\"el\">0</text><path d=\"M45 128L50 128\" class=\"ed\"/><text x=\"38\" y=\"133\" text-anchor=\"end\" class=\"el\">1</text><path d=\"M45 86L50 86\" class=\"ed\"/><text x=\"38\" y=\"91\" text-anchor=\"end\" class=\"el\">2</text><path d=\"M45 44L50 44\" class=\"ed\"/><text x=\"38\" y=\"49\" text-anchor=\"end\" class=\"el\">3</text><path d=\"M50 170L138 170L270 44L402 170L490 170\" class=\"ed eh\"/><text x=\"505\" y=\"205\" text-anchor=\"middle\" class=\"el\">x</text><text x=\"28\" y=\"23\" text-anchor=\"middle\" class=\"el\">y</text><text x=\"194\" y=\"95.2\" text-anchor=\"end\" class=\"el\">slope +1</text><text x=\"346\" y=\"95.2\" text-anchor=\"start\" class=\"el\">slope −1</text><text x=\"94\" y=\"161\" text-anchor=\"middle\" class=\"el\">slope 0</text><text x=\"454.8\" y=\"161\" text-anchor=\"middle\" class=\"el\">slope 0</text></svg>",
+   "caption": "A plot with three bends, at x = 2, 5 and 8. The slope goes 0, +1, −1, 0."
+  },
+  {
+   "t": "example",
+   "title": "Find the formula from the bends",
+   "problem": "Write the plot above using pieces of the form max(x − K, 0).",
+   "steps": [
+    "The plot starts flat at 0, so nothing is needed before the first bend.",
+    "At x = 2 the slope changes from 0 to +1. Change +1: add max(x − 2, 0).",
+    "At x = 5 the slope changes from +1 to −1. Change −2: subtract 2·max(x − 5, 0).",
+    "At x = 8 the slope changes from −1 to 0. Change +1: add max(x − 8, 0).",
+    "Test one point: x = 6 gives 4 − 2·1 + 0 = 2. The plot also shows 2 at x = 6."
+   ],
+   "answer": "y = max(x − 2, 0) − 2·max(x − 5, 0) + max(x − 8, 0)"
+  },
+  {
+   "t": "p",
+   "text": "This method works for plots made of straight pieces that start flat at 0. For curves, put easy values such as x = 0 and x = 1 into each option instead."
+  },
+  {
+   "t": "h",
+   "text": "3-D plots and contour maps"
+  },
+  {
+   "t": "p",
+   "text": "In a 3-D plot each point has three numbers (x, y, z). It is hard to read directly. The trick is a **slice**: fix one variable, and an ordinary 2-D curve is left. For z = x² + y², fix y = 1. You get z = x² + 1, a simple U-shaped curve. Fix z = 4 and you get x² + y² = 4, a circle of radius 2."
+  },
+  {
+   "t": "p",
+   "text": "A **contour map** is made of slices with fixed height. Each line joins points of equal value. Lines close together mean that the height changes quickly over a short distance: steep. Closed rings mean a peak or a pit. The numbers decide: values rising towards the centre mean a peak, values falling mean a pit."
+  },
+  {
+   "t": "cells",
+   "tight": true,
+   "rows": [
+    {
+     "label": "y = 2",
+     "cells": [
+      {
+       "v": "8",
+       "hl": false,
+       "top": "x=-2"
+      },
+      {
+       "v": "5",
+       "hl": false,
+       "top": "x=-1"
+      },
+      {
+       "v": "4",
+       "hl": true,
+       "top": "x=0"
+      },
+      {
+       "v": "5",
+       "hl": false,
+       "top": "x=1"
+      },
+      {
+       "v": "8",
+       "hl": false,
+       "top": "x=2"
+      }
+     ]
+    },
+    {
+     "label": "y = 1",
+     "cells": [
+      {
+       "v": "5",
+       "hl": false
+      },
+      {
+       "v": "2",
+       "hl": false
+      },
+      {
+       "v": "1",
+       "hl": false
+      },
+      {
+       "v": "2",
+       "hl": false
+      },
+      {
+       "v": "5",
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "y = 0",
+     "cells": [
+      {
+       "v": "4",
+       "hl": true
+      },
+      {
+       "v": "1",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "hl": false
+      },
+      {
+       "v": "1",
+       "hl": false
+      },
+      {
+       "v": "4",
+       "hl": true
+      }
+     ]
+    },
+    {
+     "label": "y = -1",
+     "cells": [
+      {
+       "v": "5",
+       "hl": false
+      },
+      {
+       "v": "2",
+       "hl": false
+      },
+      {
+       "v": "1",
+       "hl": false
+      },
+      {
+       "v": "2",
+       "hl": false
+      },
+      {
+       "v": "5",
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "y = -2",
+     "cells": [
+      {
+       "v": "8",
+       "hl": false
+      },
+      {
+       "v": "5",
+       "hl": false
+      },
+      {
+       "v": "4",
+       "hl": true
+      },
+      {
+       "v": "5",
+       "hl": false
+      },
+      {
+       "v": "8",
+       "hl": false
+      }
+     ]
+    }
+   ],
+   "caption": "The surface z = x² + y² written as a table of heights. The highlighted points all have z = 4. They lie on the contour line x² + y² = 4. The values rise in all directions from the centre, so the centre is a pit (a lowest point)."
+  },
+  {
+   "t": "p",
+   "text": "You can read many 3-D questions from such a table. Walk along one row (y fixed) and see whether the values rise, fall or stay. If a point is the lowest along one direction and the highest along the other, it is a **saddle**, like a mountain pass. Example: z = x² − y² at (0, 0). Along x it is the lowest point, along y the highest."
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox=\"0 0 520 270\" width=\"520\" height=\"270\" role=\"img\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"ah\"/></marker></defs><ellipse cx=\"250\" cy=\"125\" rx=\"220\" ry=\"110\" class=\"nd\"/><rect x=\"453\" y=\"114\" width=\"34\" height=\"22\" class=\"bk\"/><text x=\"470\" y=\"130\" text-anchor=\"middle\" class=\"el\">100</text><ellipse cx=\"205\" cy=\"125\" rx=\"160\" ry=\"82\" class=\"nd\"/><rect x=\"348\" y=\"114\" width=\"34\" height=\"22\" class=\"bk\"/><text x=\"365\" y=\"130\" text-anchor=\"middle\" class=\"el\">200</text><ellipse cx=\"165\" cy=\"125\" rx=\"105\" ry=\"56\" class=\"nd\"/><rect x=\"253\" y=\"114\" width=\"34\" height=\"22\" class=\"bk\"/><text x=\"270\" y=\"130\" text-anchor=\"middle\" class=\"el\">300</text><ellipse cx=\"125\" cy=\"125\" rx=\"50\" ry=\"28\" class=\"hl\"/><text x=\"125\" y=\"130\" text-anchor=\"middle\" class=\"th\">400</text><text x=\"14\" y=\"130\" text-anchor=\"middle\" class=\"el\">W</text><text x=\"505\" y=\"130\" text-anchor=\"middle\" class=\"el\">E</text><text x=\"250\" y=\"259\" text-anchor=\"middle\" class=\"el\">summit ring = 400 m</text></svg>",
+   "caption": "A contour map of a hill. Each ring joins points of the same height in metres. On the west side the rings are close together, so the slope is steep. On the east side they are far apart, so the slope is gentle."
+  },
+  {
+   "t": "h",
+   "text": "Maps, directions and scale"
+  },
+  {
+   "t": "p",
+   "text": "North is up unless an arrow on the map says something else. Going clockwise the main directions are N, E, S, W. If the north arrow is not up, first turn the page in your mind until it is."
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox=\"0 0 520 275\" width=\"520\" height=\"275\" role=\"img\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"ah\"/></marker></defs><path d=\"M100 56L380 56\" class=\"ed da\"/><path d=\"M100 112L380 112\" class=\"ed da\"/><path d=\"M100 168L380 168\" class=\"ed da\"/><path d=\"M100 224L380 224\" class=\"ed da\"/><path d=\"M140 33.6L140 246.4\" class=\"ed da\"/><path d=\"M240 33.6L240 246.4\" class=\"ed da\"/><path d=\"M340 33.6L340 246.4\" class=\"ed da\"/><rect x=\"106\" y=\"154\" width=\"68\" height=\"28\" class=\"nd\"/><text x=\"140\" y=\"173\" text-anchor=\"middle\" class=\"el\">Bank</text><rect x=\"306\" y=\"42\" width=\"68\" height=\"28\" class=\"nd\"/><text x=\"340\" y=\"61\" text-anchor=\"middle\" class=\"el\">School</text><rect x=\"106\" y=\"42\" width=\"68\" height=\"28\" class=\"nd\"/><text x=\"140\" y=\"61\" text-anchor=\"middle\" class=\"el\">Park</text><rect x=\"306\" y=\"154\" width=\"68\" height=\"28\" class=\"nd\"/><text x=\"340\" y=\"173\" text-anchor=\"middle\" class=\"el\">Temple</text><rect x=\"206\" y=\"210\" width=\"68\" height=\"28\" class=\"nd\"/><text x=\"240\" y=\"229\" text-anchor=\"middle\" class=\"el\">Station</text><path d=\"M450 130L450 96\" class=\"ed\" marker-end=\"url(#ar)\"/><text x=\"450\" y=\"83\" text-anchor=\"middle\" class=\"el\">N</text><path d=\"M450 130L474.04 105.96\" class=\"ed\" marker-end=\"url(#ar)\"/><text x=\"486.77\" y=\"98.23\" text-anchor=\"middle\" class=\"el\">NE</text><path d=\"M450 130L484 130\" class=\"ed\" marker-end=\"url(#ar)\"/><text x=\"502\" y=\"135\" text-anchor=\"middle\" class=\"el\">E</text><path d=\"M450 130L474.04 154.04\" class=\"ed\" marker-end=\"url(#ar)\"/><text x=\"486.77\" y=\"171.77\" text-anchor=\"middle\" class=\"el\">SE</text><path d=\"M450 130L450 164\" class=\"ed\" marker-end=\"url(#ar)\"/><text x=\"450\" y=\"187\" text-anchor=\"middle\" class=\"el\">S</text><path d=\"M450 130L425.96 154.04\" class=\"ed\" marker-end=\"url(#ar)\"/><text x=\"413.23\" y=\"171.77\" text-anchor=\"middle\" class=\"el\">SW</text><path d=\"M450 130L416 130\" class=\"ed\" marker-end=\"url(#ar)\"/><text x=\"398\" y=\"135\" text-anchor=\"middle\" class=\"el\">W</text><path d=\"M450 130L425.96 105.96\" class=\"ed\" marker-end=\"url(#ar)\"/><text x=\"413.23\" y=\"98.23\" text-anchor=\"middle\" class=\"el\">NW</text></svg>",
+   "caption": "A small town map with north up. One grid step is 1 km. The compass on the right shows the eight directions."
+  },
+  {
+   "t": "p",
+   "text": "“A is southeast of B” means: stand at B and look towards A. In the figure, start at the Park. The Temple is to the right (east) and down (south), so the Temple is southeast of the Park. In the other direction, the Park is northwest of the Temple. Swapping the two places reverses the direction."
+  },
+  {
+   "t": "formula",
+   "text": "real distance = map distance × scale factor",
+   "where": "plain scale such as 1 : 50,000. Both distances are in the same unit."
+  },
+  {
+   "t": "example",
+   "title": "Contour lines and scale together",
+   "problem": "A map has scale 1 : 50,000. Two points are 2 cm apart on the map. One lies on the 100 m contour, the other on the 400 m contour. What is the average slope in percent?",
+   "steps": [
+    "Real distance = 2 cm × 50,000 = 100,000 cm = 1,000 m.",
+    "Rise = 400 − 100 = 300 m.",
+    "Slope = rise / horizontal distance = 300/1,000 = 0.30."
+   ],
+   "answer": "30%"
+  },
+  {
+   "t": "p",
+   "text": "For an **area** on a map use the scale factor twice. With 1 : 50,000, 1 cm on the map is 500 m = 0.5 km. So 1 cm² is 0.5 × 0.5 = 0.25 km², and a lake of 4 cm² has an area of 1 km²."
+  },
+  {
+   "t": "h",
+   "text": "Tables"
+  },
+  {
+   "t": "p",
+   "text": "Tables are the most direct form, but they tempt you to use the wrong total. Ask: percentage **of what**? Of the row, of the column, or of the whole table?"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Units sold",
+    "Jan",
+    "Feb",
+    "Mar",
+    "Total"
+   ],
+   "rows": [
+    [
+     "Pens",
+     "40",
+     "50",
+     "60",
+     "150"
+    ],
+    [
+     "Books",
+     "80",
+     "60",
+     "40",
+     "180"
+    ],
+    [
+     "Bags",
+     "30",
+     "45",
+     "75",
+     "150"
+    ],
+    [
+     "Total",
+     "150",
+     "155",
+     "175",
+     "480"
+    ]
+   ]
+  },
+  {
+   "t": "example",
+   "title": "Choose the right total",
+   "problem": "From the table: (a) What percentage of the book sales happened in January? (b) By what percentage did the monthly total grow from February to March?",
+   "steps": [
+    "(a) The base is all books: 180. January books: 80. 80/180 = 0.444.",
+    "(b) The base is the February total: 155. Growth: 175 − 155 = 20. 20/155 = 0.129."
+   ],
+   "answer": "(a) about 44.4%, (b) about 12.9%"
+  },
+  {
+   "t": "example",
+   "title": "Fill the gaps first",
+   "problem": "A table of 110 workers has some empty cells. Office: 40 men, 65 in total. Field: 15 women. All men: 70. What percentage of the field workers are women?",
+   "steps": [
+    "Office women = 65 − 40 = 25.",
+    "Field men = 70 − 40 = 30.",
+    "Field total = 30 + 15 = 45. Check: 65 + 45 = 110.",
+    "Women in the field: 15/45."
+   ],
+   "answer": "33.3%"
+  },
+  {
+   "t": "table",
+   "head": [
+    "",
+    "Men",
+    "Women",
+    "Total"
+   ],
+   "rows": [
+    [
+     "Office",
+     "40",
+     "**25**",
+     "65"
+    ],
+    [
+     "Field",
+     "**30**",
+     "15",
+     "**45**"
+    ],
+    [
+     "Total",
+     "70",
+     "**40**",
+     "110"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The bold numbers were not given. Each row and each column with only one gap can be filled by subtraction, and every filled gap may open the next one. If the data come as a text without a table, draw the table yourself."
+  },
+  {
+   "t": "p",
+   "text": "Some tables hide a rule: a row of outputs is made from rows of inputs. Guess the rule from the first column, then **test it on all columns**. For example, with a = 2, 4, 1, 5 and b = 1, 2, 3, 0 and output 5, 18, 4, 25: the rule a² + b gives 5, 18, 4, 25. All four columns agree, so the rule is accepted. The rule 2a + b also gives 5 in the first column, but it gives 10 in the second, so it is wrong."
+  },
+  {
+   "t": "h",
+   "text": "Estimate when the options are far apart"
+  },
+  {
+   "t": "p",
+   "text": "Build percentages from blocks of 10%, 5% and 1%. To find 19.6% of 5,130, take 20% = 1,026. The answer is a little less (0.4% less is about 20), so about 1,005. If the options are 700, 1,000 and 1,400, stop there. If two options are closer together than your rounding error, calculate exactly."
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Question type",
+    "Shortest safe way",
+    "When it fails"
+   ],
+   "rows": [
+    [
+     "Two pies, change of a group",
+     "add the slices of the group in each pie, then (new − old)/old",
+     "different totals: change to values first"
+    ],
+    [
+     "Pie plus a value per unit",
+     "group the slices with the same unit value, one multiplication, one division",
+     "unit values differ: calculate each slice"
+    ],
+    [
+     "Map with statements",
+     "mark the places, test each option from its second place: “A is ... of B” means stand at B",
+     "the north arrow is not up"
+    ],
+    [
+     "Table with a hidden rule",
+     "guess from the first column, test on ALL columns, start with the option that is easiest to test",
+     "the first value is only a starting value: test from the second column on"
+    ],
+    [
+     "Plot and formulas",
+     "put x = 0, a bend and one large x into the options",
+     "two options agree at all tested points: test one more"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Wrong options are usually the results of typical slips: divided by the new value, used the wrong total, or gave points in place of percent. So if your number is among the options, that alone does not prove it is right. Spend five seconds on the question “percent of what?”."
+  },
+  {
+   "t": "summary",
+   "items": [
+    "Read in this order: title, axes, units and scale, notes, and only then the question.",
+    "Percentage change = (new − old)/old × 100. Percentage points are the plain difference of two percentages.",
+    "Pie: 100% = 360°, 1% = 3.6°, value = percentage × total. With different totals compare values, not slices.",
+    "Bars: check that the axis starts at 0. In a stacked bar, part = top − bottom.",
+    "Line graph: the slope is the rate; flat means no change, not zero. In a cumulative graph subtract neighbours.",
+    "Histogram: area gives the frequency; with equal widths the height is enough.",
+    "A scatter plot shows a relation, not a cause.",
+    "max(x − K, 0) is flat up to K and then has slope 1; the changes of slope at the bends give the formula of the plot.",
+    "Contour lines join equal values: close lines mean steep, far lines mean gentle, and the numbers tell peak from pit.",
+    "Map: north is up unless marked; “A is southeast of B” is seen from B; real distance = map distance × scale factor.",
+    "Tables: ask “percent of what?” and test a rule on all columns."
+   ]
+  },
+  {
+   "t": "check",
+   "q": "A slice of a pie chart has an angle of 54°. The total is ₹60,000. What is the value of the slice?",
+   "a": "54/360 = 0.15 = 15%. The value is 0.15 × 60,000 = ₹9,000."
+  },
+  {
+   "t": "check",
+   "q": "A party had 25% of the votes and now has 30%. Give the change in percentage points and in percent.",
+   "a": "It is 5 percentage points. In percent it is 5/25 = 20%."
+  },
+  {
+   "t": "check",
+   "q": "In the histogram above, what percentage of all people are 20 to 40 years old?",
+   "a": "The areas are 20, 30, 40 and 10, so the total is 100. The 20–40 bar has area 40, so the answer is 40%."
+  },
+  {
+   "t": "check",
+   "q": "In the town map, in which direction is the Bank from the School, and how far apart are they in a straight line?",
+   "a": "The Bank is 2 steps to the left (west) and 2 steps down (south), so it is southwest of the School. The distance is √(2² + 2²) = √8 ≈ 2.83 km."
+  },
+  {
+   "t": "check",
+   "q": "A line graph of a car’s distance from home is flat between 2 pm and 3 pm. Is the car at home?",
+   "a": "You cannot say that. Flat means that the distance does not change, so the car keeps the same distance from home (most likely it is parked). It is at home only if the height of the line is 0."
+  },
+  {
+   "t": "check",
+   "q": "The total number of downloads was 40, 90, 150 and 170 after weeks 1, 2, 3 and 4. In which week were there most downloads?",
+   "a": "The weekly values are 40, 50, 60 and 20. So week 3, although the total is largest after week 4."
+  }
+ ]
+}

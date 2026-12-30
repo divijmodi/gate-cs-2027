@@ -1,0 +1,220 @@
+{
+ "id": "coa-datapath",
+ "blocks": [
+  {
+   "t": "p",
+   "text": "This topic is not named in the 2027 syllabus. Read it once, because it makes the ALU, control unit and pipelining chapters easy to understand."
+  },
+  {
+   "t": "h",
+   "text": "What is a data-path?"
+  },
+  {
+   "t": "p",
+   "text": "The **data-path** is the set of registers, the ALU and the wires that carry data between them. The control unit decides what moves. The data-path is where it moves. The special registers are:"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**PC** (program counter): address of the next instruction.",
+    "**IR** (instruction register): the instruction being run now.",
+    "**MAR** (memory address register): the address sent to memory.",
+    "**MDR** (memory data register, also MBR): the data going to or coming from memory."
+   ]
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox='0 0 700 390' width='700' height='390'><defs><marker id='arC1' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' class='ah'/></marker></defs><rect x='330' y='8' width='150' height='36' rx='4' class='nd'/><text x='405' y='31' text-anchor='middle' class=''>Main memory</text><rect x='30' y='84' width='82' height='36' rx='4' class='nd'/><text x='71' y='107' text-anchor='middle' class=''>PC</text><rect x='140' y='84' width='82' height='36' rx='4' class='nd'/><text x='181' y='107' text-anchor='middle' class=''>IR</text><rect x='250' y='84' width='82' height='36' rx='4' class='nd'/><text x='291' y='107' text-anchor='middle' class=''>R0 .. Rn</text><rect x='360' y='84' width='82' height='36' rx='4' class='nd'/><text x='401' y='107' text-anchor='middle' class=''>MAR</text><rect x='480' y='84' width='82' height='36' rx='4' class='nd'/><text x='521' y='107' text-anchor='middle' class=''>MDR</text><path d='M60 168V121' class='ed' marker-end='url(#arC1)'/><path d='M82 120V167' class='ed' marker-end='url(#arC1)'/><path d='M181 168V121' class='ed' marker-end='url(#arC1)'/><path d='M280 168V121' class='ed' marker-end='url(#arC1)'/><path d='M302 120V167' class='ed' marker-end='url(#arC1)'/><path d='M401 168V121' class='ed' marker-end='url(#arC1)'/><path d='M510 168V121' class='ed' marker-end='url(#arC1)'/><path d='M532 120V167' class='ed' marker-end='url(#arC1)'/><path d='M401 84V45' class='ed' marker-end='url(#arC1)'/><text x='389' y='71' text-anchor='end' class='el'>address</text><path d='M480 26H521V83' class='ed' marker-end='url(#arC1)'/><path d='M521 64V26H481' class='ed' marker-end='url(#arC1)'/><text x='533' y='65' text-anchor='start' class='el'>data</text><rect x='20' y='169' width='660' height='20' rx='4' class='hl'/><text x='350' y='184' text-anchor='middle' class='th'></text><text x='350' y='184' text-anchor='middle' class='th'>single bus</text><path d='M260 189V215' class='ed' marker-end='url(#arC1)'/><rect x='215' y='216' width='90' height='32' rx='4' class='nd'/><text x='260' y='237' text-anchor='middle' class=''>Y</text><path d='M260 248V279' class='ed' marker-end='url(#arC1)'/><path d='M400 189V279' class='ed' marker-end='url(#arC1)'/><rect x='215' y='280' width='230' height='38' rx='4' class='nd'/><text x='330' y='304' text-anchor='middle' class=''>ALU</text><path d='M330 318V339' class='ed' marker-end='url(#arC1)'/><rect x='285' y='340' width='90' height='32' rx='4' class='nd'/><text x='330' y='361' text-anchor='middle' class=''>Z</text><path d='M375 356H560V190' class='ed' marker-end='url(#arC1)'/><text x='572' y='285' text-anchor='start' class='el'>result goes back</text><text x='412' y='241' text-anchor='start' class='el'>second input</text></svg>",
+   "caption": "A single-bus data-path. An arrow from the bus into a register is an \"in\" control signal. An arrow from a register to the bus is an \"out\" control signal."
+  },
+  {
+   "t": "p",
+   "text": "Each arrow at a register is a switch. `PCout` puts the PC on the bus, and `MARin` lets MAR store what is on the bus. Turning both on in one step does MAR ← PC. A line such as MAR ← PC is called a **register transfer** or micro-operation. M[MAR] means the memory place whose address is in MAR."
+  },
+  {
+   "t": "h",
+   "text": "Why do we need Y and Z?"
+  },
+  {
+   "t": "p",
+   "text": "A **bus** is a shared set of wires. Only one register may put a value on it at a time. Many registers may read that value in the same step. Now try to add R1 and R2. The ALU needs both numbers together, but the bus can bring only one. So we first save R1 in a temporary register **Y**. Then R2 comes on the bus and goes straight to the ALU. The result cannot go on the bus in the same step, because R2 is there. So it is saved in **Z**, and it moves in the next step."
+  },
+  {
+   "t": "gantt",
+   "unit": "steps",
+   "scale": 150,
+   "bars": [
+    {
+     "row": "Bus",
+     "label": "R1 to Y",
+     "from": 0,
+     "to": 1
+    },
+    {
+     "row": "Bus",
+     "label": "R2 to ALU",
+     "from": 1,
+     "to": 2
+    },
+    {
+     "row": "Bus",
+     "label": "Z to R0",
+     "from": 2,
+     "to": 3
+    },
+    {
+     "row": "ALU",
+     "label": "Y + R2, into Z",
+     "from": 1,
+     "to": 2,
+     "hl": true
+    }
+   ],
+   "caption": "R0 ← R1 + R2 on one bus takes 3 steps. The bus carries one value per step."
+  },
+  {
+   "t": "p",
+   "text": "With **three buses**, two bring the inputs and one takes the result back. Then the same addition takes 1 step, and Y and Z are not needed. More wires, fewer steps."
+  },
+  {
+   "t": "h",
+   "text": "Fetching an instruction"
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "MAR ← PC. The address must be in MAR before memory can read.",
+    "MDR ← M[MAR]. At the same time PC ← PC + instruction length, if the PC has its own adder. This does not use the bus, so it can overlap.",
+    "IR ← MDR."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "**No adder in the PC?** Then the ALU does it. In step 1 the PC value is on the bus anyway, so it also goes to the second ALU input. A MUX in front of the first input gives the constant 4 (for 4-byte instructions) in place of Y, and the sum goes to Z. In step 2 the bus is free, so PC ← Z. The fetch still takes 3 steps."
+  },
+  {
+   "t": "example",
+   "title": "Count the steps",
+   "problem": "On the single-bus data-path, count the steps to fetch and run `ADD R1, (R2)`, which means R1 ← R1 + M[R2]. Memory answers in one step and the PC has its own adder.",
+   "steps": [
+    "Fetch: 3 steps, as above.",
+    "Step 4: MAR ← R2 (bus).",
+    "Step 5: MDR ← M[MAR] uses memory, not the bus. So Y ← R1 can use the bus in the same step.",
+    "Step 6: Z ← Y + MDR (MDR is on the bus).",
+    "Step 7: R1 ← Z."
+   ],
+   "answer": "7 steps. If memory needed 3 steps for each read, add 2 steps for each of the 2 reads: 11 steps."
+  },
+  {
+   "t": "h",
+   "text": "Reading a list of transfers"
+  },
+  {
+   "t": "p",
+   "text": "An exam question may show some transfers and ask what they do. Look at what goes **to memory** and what goes **into the PC**."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Transfers",
+    "Meaning",
+    "Clue"
+   ],
+   "rows": [
+    [
+     "MAR ← PC; MDR ← M[MAR]; IR ← MDR",
+     "Instruction fetch",
+     "PC gives the address, data ends in IR"
+    ],
+    [
+     "MAR ← R2; MDR ← M[MAR]; R1 ← MDR",
+     "Load through a pointer",
+     "A register gives the address, data ends in a register"
+    ],
+    [
+     "MAR ← R2; MDR ← R1; M[MAR] ← MDR",
+     "Store through a pointer",
+     "Memory is written with register data"
+    ],
+    [
+     "MDR ← PC; MAR ← save address; PC ← routine address; M[MAR] ← MDR",
+     "Start of an interrupt",
+     "The old PC is written to memory and the PC gets a new value"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "In the last row the old PC must be copied to MDR **before** the PC is changed. Otherwise the return address is lost. The save address may come from the stack pointer. A CALL looks similar: the difference is that its new PC value comes from the instruction, not from the interrupt hardware."
+  },
+  {
+   "t": "h",
+   "text": "One long cycle or many short ones?"
+  },
+  {
+   "t": "p",
+   "text": "In a **single-cycle** CPU each instruction finishes in one clock cycle. So the clock must be long enough for the slowest instruction, and fast instructions wait. In a **multi-cycle** CPU each step takes one cycle. The clock is as long as the slowest step, and an instruction uses only the steps it needs, so CPI is more than 1."
+  },
+  {
+   "t": "formula",
+   "text": "single-cycle T ≥ longest instruction;  multi-cycle T ≥ longest step",
+   "where": "Register delays are added if they are given."
+  },
+  {
+   "t": "example",
+   "title": "Which is faster?",
+   "problem": "Steps take: fetch 200 ps, decode 100, ALU 150, memory 200, write back 100. Load uses all five steps, store uses 4, ALU instructions use 4, branch uses 3. The mix is load 25%, store 10%, ALU 45%, branch 20%.",
+   "steps": [
+    "Single-cycle: load is the longest: 200 + 100 + 150 + 200 + 100 = 750 ps. Average time per instruction = 750 ps.",
+    "Multi-cycle: T = 200 ps.",
+    "CPI = 0.25×5 + 0.10×4 + 0.45×4 + 0.20×3 = 4.05.",
+    "Average time = 4.05 × 200 = 810 ps.",
+    "Multi-cycle is slower here, because the short steps waste time: a 100 ps step wastes half of its 200 ps cycle, and the 150 ps ALU step wastes a quarter."
+   ],
+   "answer": "Single-cycle, 750 ps against 810 ps. Always compute; do not assume."
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "**Count steps on a given data-path.** Write the transfers in order. Put two in one step only if the bus carries one value and neither needs the result of the other.",
+    "Add waiting steps if memory needs more than one step for each access.",
+    "With two or three buses, first ask how many operands can reach the ALU in the same step. The one-bus answer is then too large.",
+    "**Compare clocks.** Single-cycle: longest instruction. Multi-cycle: longest step × average CPI. Compute both."
+   ]
+  },
+  {
+   "t": "summary",
+   "items": [
+    "The **data-path** is the registers, the ALU and the wires between them. The control unit decides what moves in each step.",
+    "PC holds the address of the next instruction, IR the present instruction, MAR the memory address and MDR the memory data.",
+    "On one bus only one value can move in a step. Many registers may read it, but only one may drive it.",
+    "On one bus the ALU needs Y for its first input and Z for its result, so R0 ← R1 + R2 takes 3 steps. With three buses it takes 1.",
+    "Fetch: MAR ← PC; MDR ← M[MAR] and PC ← PC + length; IR ← MDR.",
+    "At an interrupt the PC is saved to memory first, and only then replaced by the routine address.",
+    "Single-cycle clock ≥ longest instruction, CPI = 1. Multi-cycle clock ≥ longest step, CPI is more than 1. Neither is always faster, so compute."
+   ]
+  },
+  {
+   "t": "check",
+   "q": "Can PC and IR both load from the bus in the same step?",
+   "a": "Yes, if both should get the same value. Many can read the bus. Only one may drive it."
+  },
+  {
+   "t": "check",
+   "q": "Why is MAR ← PC the first step of every fetch?",
+   "a": "Memory takes its address only from MAR. Until MAR holds the PC value, memory cannot find the instruction."
+  },
+  {
+   "t": "check",
+   "q": "On one bus, how many steps does R3 ← R1 need, and how many does R3 ← R1 − R2 need?",
+   "a": "A copy needs 1 step. The subtraction needs 3: Y ← R1, then Z ← Y − R2, then R3 ← Z."
+  }
+ ]
+}

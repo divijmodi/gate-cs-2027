@@ -1,0 +1,601 @@
+{
+ "id": "dl-numbers",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "One pattern, many meanings"
+  },
+  {
+   "t": "p",
+   "text": "A computer stores only bits. The pattern `1010` has no meaning until you choose a rule for reading it. It may be 10, or −6, or −2, or −5. Most exam questions on this topic test one thing: do you use the right reading rule and the right range?"
+  },
+  {
+   "t": "h",
+   "text": "Number bases"
+  },
+  {
+   "t": "p",
+   "text": "In any base r, each position is worth r times the position to its right. After the point the weights go down: 1/r, 1/r², and so on. A digit must be smaller than the base."
+  },
+  {
+   "t": "formula",
+   "text": "value = Σ digit × r^position",
+   "where": "Positions are 0, 1, 2, ... to the left of the point and −1, −2, ... to the right."
+  },
+  {
+   "t": "p",
+   "text": "**To base r, whole part**: divide by r again and again, and read the remainders from last to first. Why? The first remainder is what is left after taking out all full groups of r, so it is the units digit. **Fraction part**: multiply by r again and again, and read the whole parts from first to last."
+  },
+  {
+   "t": "p",
+   "text": "**Hex and octal are short forms of binary.** One hexadecimal (base 16) digit is 4 bits. One octal (base 8) digit is 3 bits. Start grouping at the point and go outwards. To change octal into hex, go through binary."
+  },
+  {
+   "t": "example",
+   "title": "convert a number with a fraction",
+   "problem": "Write 45.6875 in binary, octal and hexadecimal.",
+   "steps": [
+    "Whole part: 45 = 32 + 8 + 4 + 1 = 101101.",
+    "Fraction: 0.6875 × 2 = 1.375 → 1. 0.375 × 2 = 0.75 → 0. 0.75 × 2 = 1.5 → 1. 0.5 × 2 = 1.0 → 1. Stop. So the fraction is .1011.",
+    "Octal, groups of 3: 101 101 . 101 100 = 55.54 (one group was filled with zeros on the right).",
+    "Hex, groups of 4: 0010 1101 . 1011 = 2D.B."
+   ],
+   "answer": "101101.1011 in base 2 = 55.54 in base 8 = 2D.B in base 16"
+  },
+  {
+   "t": "p",
+   "text": "Not every fraction ends. 0.1 in decimal is 0.000110011001... in binary, repeating for ever. A fraction has a finite binary form only if its denominator (in lowest terms) is a power of 2."
+  },
+  {
+   "t": "example",
+   "title": "find the unknown base",
+   "problem": "In some base b, 43 + 25 = 112. Find b.",
+   "steps": [
+    "Write each number by its weights: (4b + 3) + (2b + 5) = b² + b + 2.",
+    "So 6b + 8 = b² + b + 2, which gives b² − 5b − 6 = 0.",
+    "(b − 6)(b + 1) = 0, so b = 6. The other root −1 is not a base.",
+    "Check the digits: the largest digit is 5, and 5 < 6. Check the value: 27 + 17 = 44, and 112 in base 6 is 36 + 6 + 2 = 44."
+   ],
+   "answer": "b = 6"
+  },
+  {
+   "t": "h",
+   "text": "Three ways to write negative numbers"
+  },
+  {
+   "t": "p",
+   "text": "The leftmost bit is the sign bit in all three systems: 0 for plus and 1 for minus. They differ in the rest."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Sign-magnitude**: sign bit, then the size in plain binary.",
+    "**1's complement**: for a negative number, flip all bits of the positive one.",
+    "**2's complement**: flip all bits and add 1."
+   ]
+  },
+  {
+   "t": "table",
+   "head": [
+    "Bits",
+    "Unsigned",
+    "Sign-mag.",
+    "1's comp.",
+    "2's comp."
+   ],
+   "rows": [
+    [
+     "0111",
+     "7",
+     "+7",
+     "+7",
+     "7"
+    ],
+    [
+     "0001",
+     "1",
+     "+1",
+     "+1",
+     "1"
+    ],
+    [
+     "0000",
+     "0",
+     "+0",
+     "+0",
+     "0"
+    ],
+    [
+     "1000",
+     "8",
+     "−0",
+     "−7",
+     "−8"
+    ],
+    [
+     "1001",
+     "9",
+     "−1",
+     "−6",
+     "−7"
+    ],
+    [
+     "1111",
+     "15",
+     "−7",
+     "−0",
+     "−1"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The first two systems have **two zeros** (+0 and −0), so one pattern is wasted. 2's complement has one zero, and the free pattern becomes one more negative number."
+  },
+  {
+   "t": "formula",
+   "text": "2's complement: −2ⁿ⁻¹ to 2ⁿ⁻¹ − 1        sign-magnitude and 1's complement: −(2ⁿ⁻¹ − 1) to 2ⁿ⁻¹ − 1",
+   "where": "n bits in total. For n = 8: −128 to 127, against −127 to 127."
+  },
+  {
+   "t": "h",
+   "text": "Why 2's complement works"
+  },
+  {
+   "t": "p",
+   "text": "With n bits, all addition is done modulo 2ⁿ: the carry out of the top is lost, like a car meter that rolls over. So adding `2ⁿ − x` is the same as subtracting x. The pattern for −x is therefore `2ⁿ − x`. And flipping all bits of x gives `(2ⁿ−1) − x`, so \"flip and add 1\" gives exactly `2ⁿ − x`."
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox='0 0 580 372' width='580' height='372'><circle cx='230' cy='190' r='118' class='ed'/><circle cx='230.0' cy='72.0' r='4' class='ah'/><text x='230' y='101' text-anchor='middle' class='el'>0000</text><text x='230' y='55' text-anchor='middle' class=''>0</text><circle cx='275.2' cy='81.0' r='4' class='ah'/><text x='264.4' y='108.2' text-anchor='middle' class='el'>0001</text><text x='284.3' y='65.7' text-anchor='middle' class=''>+1</text><circle cx='313.4' cy='106.6' r='4' class='ah'/><text x='293.6' y='128.5' text-anchor='middle' class='el'>0010</text><text x='330.4' y='96' text-anchor='middle' class=''>+2</text><circle cx='339.0' cy='144.8' r='4' class='ah'/><text x='313.1' y='159' text-anchor='middle' class='el'>0011</text><text x='361.2' y='141.4' text-anchor='middle' class=''>+3</text><circle cx='348.0' cy='190.0' r='4' class='ah'/><text x='320' y='195' text-anchor='middle' class='el'>0100</text><text x='372' y='195' text-anchor='middle' class=''>+4</text><circle cx='339.0' cy='235.2' r='4' class='ah'/><text x='313.1' y='231' text-anchor='middle' class='el'>0101</text><text x='361.2' y='248.6' text-anchor='middle' class=''>+5</text><circle cx='313.4' cy='273.4' r='4' class='ah'/><text x='293.6' y='261.5' text-anchor='middle' class='el'>0110</text><text x='330.4' y='294' text-anchor='middle' class=''>+6</text><circle cx='275.2' cy='299.0' r='4' class='ah'/><text x='264.4' y='281.8' text-anchor='middle' class='el'>0111</text><text x='284.3' y='324.3' text-anchor='middle' class=''>+7</text><circle cx='230.0' cy='308.0' r='4' class='ah'/><text x='230' y='289' text-anchor='middle' class='el'>1000</text><text x='230' y='335' text-anchor='middle' class=''>−8</text><circle cx='184.8' cy='299.0' r='4' class='ah'/><text x='195.6' y='281.8' text-anchor='middle' class='el'>1001</text><text x='175.7' y='324.3' text-anchor='middle' class=''>−7</text><circle cx='146.6' cy='273.4' r='4' class='ah'/><text x='166.4' y='261.5' text-anchor='middle' class='el'>1010</text><text x='129.6' y='294' text-anchor='middle' class=''>−6</text><circle cx='121.0' cy='235.2' r='4' class='ah'/><text x='146.9' y='231' text-anchor='middle' class='el'>1011</text><text x='98.8' y='248.6' text-anchor='middle' class=''>−5</text><circle cx='112.0' cy='190.0' r='4' class='ah'/><text x='140' y='195' text-anchor='middle' class='el'>1100</text><text x='88' y='195' text-anchor='middle' class=''>−4</text><circle cx='121.0' cy='144.8' r='4' class='ah'/><text x='146.9' y='159' text-anchor='middle' class='el'>1101</text><text x='98.8' y='141.4' text-anchor='middle' class=''>−3</text><circle cx='146.6' cy='106.6' r='4' class='ah'/><text x='166.4' y='128.5' text-anchor='middle' class='el'>1110</text><text x='129.6' y='96' text-anchor='middle' class=''>−2</text><circle cx='184.8' cy='81.0' r='4' class='ah'/><text x='195.6' y='108.2' text-anchor='middle' class='el'>1111</text><text x='175.7' y='65.7' text-anchor='middle' class=''>−1</text><path d='M251.1 295.9L263.9 360.7' class='ed eh'/><text x='277.94571603080635' y='361.6566387901621' text-anchor='start' class='el'>overflow border</text><text x='400' y='105' text-anchor='start' class='el'>Add: move clockwise</text><text x='400' y='131' text-anchor='start' class='el'>Subtract: move back</text></svg>",
+   "caption": "4-bit 2's complement on a circle. Patterns are inside and values outside. The counting is ordinary, but the patterns that start with 1 are read as negative. Crossing the marked border gives overflow."
+  },
+  {
+   "t": "p",
+   "text": "The big gain is that the hardware needs only one adder. It adds the patterns and does not care about signs. `A − B` becomes `A + (flipped B) + 1`."
+  },
+  {
+   "t": "p",
+   "text": "**Read a value quickly**: the sign bit has weight −2ⁿ⁻¹, and all other bits have their normal weights. So 1010 = −8 + 2 = −6."
+  },
+  {
+   "t": "p",
+   "text": "**Negate quickly**: from the right, keep everything up to and including the first 1, then flip the rest. 20 = 00010**100** gives −20 = 11101**100**. The number −2ⁿ⁻¹ has no positive partner: negating 1000 gives 1000 again."
+  },
+  {
+   "t": "p",
+   "text": "**Sign extension**: to put a number in a wider word, copy the sign bit to the left. −6 is 1010 in 4 bits and 1111 1010 in 8 bits. Filling with zeros, or moving only the sign bit (1000 1010), gives a different value. In the other direction, you may delete extra copies of the sign bit."
+  },
+  {
+   "t": "p",
+   "text": "**1's complement addition** has one more step. If a carry comes out of the top, add it back at the right (**end-around carry**). Example in 4 bits: 6 + (−2) = 0110 + 1101 = 1 0011, then 0011 + 1 = 0100 = 4."
+  },
+  {
+   "t": "h",
+   "text": "Overflow is not carry"
+  },
+  {
+   "t": "p",
+   "text": "**Overflow** means the true answer does not fit in the range. Two numbers of different signs can never overflow when added, because the sum lies between the two numbers. So overflow needs two operands of the **same sign**, and it shows itself when the result has the **opposite** sign. For a subtraction A − B it is the reverse: overflow is possible only when A and B have different signs."
+  },
+  {
+   "t": "formula",
+   "text": "V = C_in(MSB) ⊕ C_out(MSB)",
+   "where": "2's complement addition. C_in is the carry going into the sign column and C_out is the carry coming out of it. V = 1 means overflow. The same test from the sign bits of A, B and the result S: V = AₛBₛSₛ' + Aₛ'Bₛ'Sₛ."
+  },
+  {
+   "t": "p",
+   "text": "Why? If both numbers are positive, the sign column is 0 + 0. The result looks negative only if a carry comes in, and then no carry goes out: 1 and 0. If both are negative, the sign column is 1 + 1, so a carry always goes out. The result looks positive only if no carry comes in: 0 and 1. In all correct cases the two carries are equal."
+  },
+  {
+   "t": "example",
+   "title": "carry against overflow",
+   "problem": "In 8-bit 2's complement, compute (a) 100 + 50 and (b) −100 + (−20). State carry out and overflow.",
+   "steps": [
+    "(a) 01100100 + 00110010 = 10010110. Carry out = 0.",
+    "Both inputs are positive but the sign bit is 1. The pattern reads −106. The true sum 150 is larger than 127: overflow.",
+    "(b) 10011100 + 11101100 = 1 10001000. Carry out = 1.",
+    "Drop the carry: 10001000 = −128 + 8 = −120. This is correct and within range: no overflow."
+   ],
+   "answer": "(a) carry 0, overflow 1; (b) carry 1, overflow 0"
+  },
+  {
+   "t": "cells",
+   "rows": [
+    {
+     "label": "carry in",
+     "cells": [
+      {
+       "v": "1",
+       "hl": true,
+       "top": "sign"
+      },
+      {
+       "v": "1",
+       "hl": false,
+       "top": ""
+      },
+      {
+       "v": "0",
+       "hl": false,
+       "top": ""
+      },
+      {
+       "v": "0",
+       "hl": false,
+       "top": ""
+      },
+      {
+       "v": "0",
+       "hl": false,
+       "top": ""
+      },
+      {
+       "v": "0",
+       "hl": false,
+       "top": ""
+      },
+      {
+       "v": "0",
+       "hl": false,
+       "top": ""
+      },
+      {
+       "v": "0",
+       "hl": false,
+       "top": ""
+      }
+     ]
+    },
+    {
+     "label": "100",
+     "cells": [
+      {
+       "v": "0",
+       "hl": true
+      },
+      {
+       "v": "1",
+       "hl": false
+      },
+      {
+       "v": "1",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "hl": false
+      },
+      {
+       "v": "1",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "+ 50",
+     "cells": [
+      {
+       "v": "0",
+       "hl": true
+      },
+      {
+       "v": "0",
+       "hl": false
+      },
+      {
+       "v": "1",
+       "hl": false
+      },
+      {
+       "v": "1",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "hl": false
+      },
+      {
+       "v": "1",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "result",
+     "cells": [
+      {
+       "v": "1",
+       "hl": true
+      },
+      {
+       "v": "0",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "hl": false
+      },
+      {
+       "v": "1",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "hl": false
+      },
+      {
+       "v": "1",
+       "hl": false
+      },
+      {
+       "v": "1",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "hl": false
+      }
+     ]
+    }
+   ],
+   "caption": "Case (a). A carry of 1 enters the sign column, and 0 + 0 + 1 gives 1 with no carry out. Carry in 1 and carry out 0 are different, so there is overflow."
+  },
+  {
+   "t": "p",
+   "text": "For **unsigned** numbers the rule is different: carry out = 1 means the sum does not fit. When you compute unsigned A − B as A + (2's complement of B), carry out = 0 means a borrow, that is A < B."
+  },
+  {
+   "t": "h",
+   "text": "Shifts"
+  },
+  {
+   "t": "p",
+   "text": "A left shift by k multiplies by 2ᵏ, as long as nothing overflows. A right shift divides by 2ᵏ. For signed numbers you must use the **arithmetic** right shift, which copies the sign bit. A **logical** shift fills with 0 and would make a negative number positive."
+  },
+  {
+   "t": "example",
+   "title": "arithmetic shift of a negative number",
+   "problem": "The 8-bit 2's complement word 11101101 is shifted right by 2, arithmetically and then logically. Find the values.",
+   "steps": [
+    "Read it: 11101101 = −128 + 64 + 32 + 8 + 4 + 1 = −19.",
+    "Arithmetic: 11111011 = −5.",
+    "−19 / 4 = −4.75, and the shift gave −5. So it rounds **down** (floor), not towards zero.",
+    "Logical: 00111011 = 59, which has nothing to do with −19 / 4."
+   ],
+   "answer": "−5 with the arithmetic shift, 59 with the logical shift"
+  },
+  {
+   "t": "h",
+   "text": "Fixed point numbers"
+  },
+  {
+   "t": "p",
+   "text": "A **fixed point** number is an integer with an agreed place for the point. Say we use 8 bits with 4 bits after the point. Then the stored integer is the value × 16. The step is 1/16 and the range is −8 to +7.9375."
+  },
+  {
+   "t": "formula",
+   "text": "signed range: −2ⁿ⁻¹⁻ᶠ to 2ⁿ⁻¹⁻ᶠ − 2⁻ᶠ        unsigned range: 0 to 2ⁿ⁻ᶠ − 2⁻ᶠ",
+   "where": "n bits in total, f of them after the point; signed means 2's complement. The step is 2⁻ᶠ everywhere. It is the integer range divided by 2ᶠ. For n = 8, f = 4 it gives −8 to 7.9375."
+  },
+  {
+   "t": "p",
+   "text": "The gaps are equal, but the range is small. Floating point, in its own chapter, makes the opposite choice: a very large range, with gaps that grow as the numbers grow."
+  },
+  {
+   "t": "cells",
+   "rows": [
+    {
+     "label": "weight",
+     "cells": [
+      {
+       "v": "−8"
+      },
+      {
+       "v": "4"
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "1/2"
+      },
+      {
+       "v": "1/4"
+      },
+      {
+       "v": "1/8"
+      },
+      {
+       "v": "1/16"
+      }
+     ]
+    },
+    {
+     "label": "−2.75",
+     "cells": [
+      {
+       "v": "1",
+       "hl": false
+      },
+      {
+       "v": "1",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "hl": false
+      },
+      {
+       "v": "1",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "hl": true
+      },
+      {
+       "v": "1",
+       "hl": true
+      },
+      {
+       "v": "0",
+       "hl": true
+      },
+      {
+       "v": "0",
+       "hl": true
+      }
+     ]
+    }
+   ],
+   "caption": "Fixed point with 4 fraction bits (marked). −2.75 × 16 = −44, and −44 in 8 bits is 11010100. Check: −8 + 4 + 1 + 1/4 = −2.75."
+  },
+  {
+   "t": "p",
+   "text": "To add, both numbers must have the point in the same place. Then it is ordinary integer addition. To multiply, multiply the integers, and the numbers of fraction bits **add**. For 1.5 × 2.25: 24 × 36 = 864 has 8 fraction bits, so the value is 864/256 = 3.375. To store it with 4 fraction bits, shift right by 4: 864/16 = 54, and 54/16 = 3.375."
+  },
+  {
+   "t": "h",
+   "text": "Codes: Gray, BCD, Excess-3"
+  },
+  {
+   "t": "p",
+   "text": "**Gray code**: neighbouring numbers differ in only one bit. This is useful for K-map labels and for sensors, where two bits never change at quite the same moment. Binary to Gray: keep the first bit, then each next bit is the XOR of two neighbouring binary bits. In short `G = B ⊕ (B >> 1)`. So 1011 becomes 1110. Gray to binary: take a running XOR from the left. So 1110 becomes 1, 1⊕1 = 0, 0⊕1 = 1, 1⊕0 = 1 = 1011."
+  },
+  {
+   "t": "p",
+   "text": "**BCD** (binary coded decimal) stores each decimal digit in 4 bits. Codes 1010 to 1111 are not used. When you add two digits and the sum is above 9 or gives a carry, add 6 to jump over the six unused codes. Example 58 + 67: units 8 + 7 = 15, add 6 to get 21 = 1 0101, so digit 5 and carry 1. Tens 5 + 6 + 1 = 12, add 6 to get 18 = 1 0010, so digit 2 and carry 1. The answer is 125."
+  },
+  {
+   "t": "p",
+   "text": "**Excess-3** is BCD plus 3. It is **self-complementing**: flipping the bits of a digit gives the code of 9 minus that digit. This is because d + 3 and (9 − d) + 3 add to 15 = 1111."
+  },
+  {
+   "t": "p",
+   "text": "**Complements in any base**: for n digits, the (r−1)'s complement of N is `rⁿ − 1 − N`, and the r's complement is `rⁿ − N`. For 274 in decimal these are 725 and 726."
+  },
+  {
+   "t": "h",
+   "text": "Byte order"
+  },
+  {
+   "t": "p",
+   "text": "A 32-bit word takes four bytes in memory. **Little endian** puts the least significant byte at the lowest address. **Big endian** puts the most significant byte there."
+  },
+  {
+   "t": "cells",
+   "rows": [
+    {
+     "label": "Big endian",
+     "cells": [
+      {
+       "v": "12",
+       "w": 1.4,
+       "top": "addr 100"
+      },
+      {
+       "v": "34",
+       "w": 1.4,
+       "top": "addr 101"
+      },
+      {
+       "v": "56",
+       "w": 1.4,
+       "top": "addr 102"
+      },
+      {
+       "v": "78",
+       "w": 1.4,
+       "top": "addr 103"
+      }
+     ]
+    },
+    {
+     "label": "Little endian",
+     "cells": [
+      {
+       "v": "78",
+       "w": 1.4,
+       "top": "addr 100"
+      },
+      {
+       "v": "56",
+       "w": 1.4,
+       "top": "addr 101"
+      },
+      {
+       "v": "34",
+       "w": 1.4,
+       "top": "addr 102"
+      },
+      {
+       "v": "12",
+       "w": 1.4,
+       "top": "addr 103"
+      }
+     ]
+    }
+   ],
+   "caption": "The word 0x12345678 stored from address 100. Only the order of whole bytes changes. The bits inside a byte do not."
+  },
+  {
+   "t": "note",
+   "title": "Traps",
+   "text": "Carry out does not mean overflow in 2's complement. −128 fits in 8-bit 2's complement but not in 8-bit sign-magnitude. For overflow questions, convert to decimal, do the sum, and compare with the range. It is quick and safe."
+  },
+  {
+   "t": "h",
+   "text": "Check yourself"
+  },
+  {
+   "t": "check",
+   "q": "Write −37 in 8-bit 2's complement.",
+   "a": "37 = 00100101. Keep the last 1 and flip everything to its left: 11011011. Check: −128 + 64 + 16 + 8 + 2 + 1 = −37."
+  },
+  {
+   "t": "check",
+   "q": "Convert 725 in octal to hexadecimal.",
+   "a": "Octal to binary: 111 010 101. Regroup by 4: 1 1101 0101 = 1D5. Both equal 469 in decimal."
+  },
+  {
+   "t": "check",
+   "q": "In 4-bit 2's complement, does 1010 + 1011 overflow?",
+   "a": "1010 = −6 and 1011 = −5. The sum −11 is below −8, so yes. The result pattern is 0101, which looks positive although both inputs are negative."
+  },
+  {
+   "t": "check",
+   "q": "How many different values can 6 bits hold in sign-magnitude and in 2's complement?",
+   "a": "2⁶ = 64 patterns. Sign-magnitude has two zeros, so 63 values (−31 to 31). 2's complement has 64 values (−32 to 31)."
+  },
+  {
+   "t": "check",
+   "q": "Convert the Gray code 1101 to binary.",
+   "a": "Running XOR from the left: 1, 1⊕1 = 0, 0⊕0 = 0, 0⊕1 = 1. Answer: 1001 (decimal 9)."
+  }
+ ]
+}

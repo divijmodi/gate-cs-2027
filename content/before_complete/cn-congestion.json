@@ -1,0 +1,451 @@
+{
+ "id": "cn-congestion",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "The problem: everybody sends too fast"
+  },
+  {
+   "t": "p",
+   "text": "Think of a road that can carry 100 cars a minute. If 200 cars a minute enter, a jam grows. Routers are the same. Each has a buffer (waiting space) for packets. When more packets come in than can go out, the buffer fills, waiting gets longer, and then packets are dropped. The senders then send the dropped packets again, which makes it worse. This is **congestion**."
+  },
+  {
+   "t": "p",
+   "text": "In basic TCP, nobody tells a sender how much the network can carry. It must find out by trying: send a little more, watch for loss, and slow down when loss appears. **TCP congestion control** is a careful version of this idea."
+  },
+  {
+   "t": "p",
+   "text": "Do not mix it up with flow control:"
+  },
+  {
+   "t": "table",
+   "head": [
+    "",
+    "Flow control",
+    "Congestion control"
+   ],
+   "rows": [
+    [
+     "Protects",
+     "the receiver buffer",
+     "the network (routers)"
+    ],
+    [
+     "Limit",
+     "rwnd (receiver window)",
+     "cwnd (congestion window)"
+    ],
+    [
+     "Who sets it",
+     "the receiver, in the Window field",
+     "the sender itself, it is never sent"
+    ]
+   ]
+  },
+  {
+   "t": "formula",
+   "text": "Unacknowledged data ≤ min(cwnd, rwnd)",
+   "where": "Both limits hold at the same time, so the smaller one decides."
+  },
+  {
+   "t": "p",
+   "text": "We count cwnd in **MSS** (maximum segment size, the most data in one segment). One round is one RTT (round trip time): send a full window, and get its ACKs."
+  },
+  {
+   "t": "h",
+   "text": "Slow start: find the rough speed quickly"
+  },
+  {
+   "t": "p",
+   "text": "A new connection knows nothing, so it starts small, in most questions with cwnd = 1 MSS. (Real TCP may start with more. Use what the question says.) The rule is: **for each ACK, add 1 MSS to cwnd**. Look at what this does. Send 1, get 1 ACK, cwnd = 2. Send 2, get 2 ACKs, cwnd = 4. Send 4, get 4 ACKs, cwnd = 8. The window doubles in every RTT. So the name is misleading: it starts slow but grows exponentially."
+  },
+  {
+   "t": "seq",
+   "caption": "Slow start. Each ACK adds 1 MSS, so each round doubles the window.",
+   "actors": [
+    "Sender",
+    "Receiver"
+   ],
+   "msgs": [
+    {
+     "from": "Sender",
+     "to": "Receiver",
+     "label": "round 1: 1 segment"
+    },
+    {
+     "from": "Receiver",
+     "to": "Sender",
+     "label": "1 ACK, cwnd = 2"
+    },
+    {
+     "from": "Sender",
+     "to": "Receiver",
+     "label": "round 2: 2 segments"
+    },
+    {
+     "from": "Receiver",
+     "to": "Sender",
+     "label": "2 ACKs, cwnd = 4"
+    },
+    {
+     "from": "Sender",
+     "to": "Receiver",
+     "label": "round 3: 4 segments"
+    },
+    {
+     "from": "Receiver",
+     "to": "Sender",
+     "label": "4 ACKs, cwnd = 8"
+    }
+   ]
+  },
+  {
+   "t": "formula",
+   "text": "Window in round n = 2^(n - 1)        Total sent in n rounds = 2ⁿ - 1",
+   "where": "In MSS. Start at 1 MSS, one ACK for each segment, no loss, still below ssthresh. The total is 1 + 2 + 4 + ... + 2^(n-1). If the start value is c, multiply both by c."
+  },
+  {
+   "t": "h",
+   "text": "Congestion avoidance: then go gently"
+  },
+  {
+   "t": "p",
+   "text": "Doubling cannot go on. TCP keeps a second number, **ssthresh** (slow start threshold). It is a memory of where trouble may begin. Below it, use slow start. From there on, use **congestion avoidance**: add only about **1 MSS per RTT**. If the window is W segments, each of the W ACKs adds 1/W of an MSS, so one full round adds 1."
+  },
+  {
+   "t": "p",
+   "text": "If doubling would jump over ssthresh, stop at ssthresh. For example, with ssthresh 12 the row is 1, 2, 4, 8, 12, 13. When cwnd equals ssthresh, the standard allows either method. GATE solutions go linear from there, so do the same."
+  },
+  {
+   "t": "h",
+   "text": "Reacting to loss"
+  },
+  {
+   "t": "p",
+   "text": "TCP learns about a loss in two ways, and they do not mean the same."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Timeout.** The timer ran out before the segment was acknowledged. Perhaps nothing gets through. This is a strong sign, so TCP goes back to the start.",
+    "**Three duplicate ACKs.** The same ACK number comes again three times (4 equal ACKs in total). Each duplicate means that a later segment did arrive. So only one segment is missing and the network still works. This is a mild sign."
+   ]
+  },
+  {
+   "t": "seq",
+   "caption": "Fast retransmit (ACKs count segments here). Segment 2 is lost. Segments 3, 4 and 5 each cause a duplicate ACK. The sender resends segment 2 without waiting for the timer.",
+   "actors": [
+    "Sender",
+    "Receiver"
+   ],
+   "msgs": [
+    {
+     "from": "Sender",
+     "to": "Receiver",
+     "label": "segment 1"
+    },
+    {
+     "from": "Receiver",
+     "to": "Sender",
+     "label": "ACK 2"
+    },
+    {
+     "from": "Sender",
+     "to": "Receiver",
+     "label": "segment 2",
+     "lost": true
+    },
+    {
+     "from": "Sender",
+     "to": "Receiver",
+     "label": "segments 3, 4, 5"
+    },
+    {
+     "from": "Receiver",
+     "to": "Sender",
+     "label": "ACK 2, ACK 2, ACK 2"
+    },
+    {
+     "from": "Sender",
+     "to": "Receiver",
+     "label": "segment 2 again",
+     "hl": true
+    },
+    {
+     "from": "Receiver",
+     "to": "Sender",
+     "label": "ACK 6"
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Why wait for three? Packets can also arrive in a changed order without any loss. That often gives one or two duplicates. Three is a reasonable proof that the segment is lost."
+  },
+  {
+   "t": "p",
+   "text": "Two old TCP versions react differently, and exams ask for both names:"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Event",
+    "Tahoe",
+    "Reno"
+   ],
+   "rows": [
+    [
+     "Timeout",
+     "ssthresh = half, cwnd = 1, slow start",
+     "same as Tahoe"
+    ],
+    [
+     "3 duplicate ACKs",
+     "ssthresh = half, cwnd = 1, slow start",
+     "ssthresh = half, cwnd = ssthresh, linear growth"
+    ]
+   ]
+  },
+  {
+   "t": "formula",
+   "text": "ssthresh = max(window / 2, 2 MSS)",
+   "where": "\"window\" is the data in flight when the loss is found, usually min(cwnd, rwnd). It is NOT half of the old ssthresh."
+  },
+  {
+   "t": "svg",
+   "caption": "The window of Reno (thick line) and Tahoe (dashed) with first ssthresh 16. Up to round 9 (thin line) both are the same. Three duplicate ACKs come in round 9 at window 20. Both set ssthresh to 10. Reno goes on from 10. Tahoe starts again from 1.",
+   "svg": "<svg viewBox='0 0 690 325' width='690' height='325'><path d='M50 30V270H672' class='ed'/><text x='40' y='275' text-anchor='end' class='el'>0</text><text x='40' y='222.5' text-anchor='end' class='el'>5</text><path d='M46 217.5H54' class='ed'/><text x='40' y='170' text-anchor='end' class='el'>10</text><path d='M46 165H54' class='ed'/><text x='40' y='117.5' text-anchor='end' class='el'>15</text><path d='M46 112.5H54' class='ed'/><text x='40' y='65' text-anchor='end' class='el'>20</text><path d='M46 60H54' class='ed'/><text x='50' y='290' text-anchor='middle' class='el'>1</text><text x='86' y='290' text-anchor='middle' class='el'>2</text><text x='122' y='290' text-anchor='middle' class='el'>3</text><text x='158' y='290' text-anchor='middle' class='el'>4</text><text x='194' y='290' text-anchor='middle' class='el'>5</text><text x='230' y='290' text-anchor='middle' class='el'>6</text><text x='266' y='290' text-anchor='middle' class='el'>7</text><text x='302' y='290' text-anchor='middle' class='el'>8</text><text x='338' y='290' text-anchor='middle' class='el'>9</text><text x='374' y='290' text-anchor='middle' class='el'>10</text><text x='410' y='290' text-anchor='middle' class='el'>11</text><text x='446' y='290' text-anchor='middle' class='el'>12</text><text x='482' y='290' text-anchor='middle' class='el'>13</text><text x='518' y='290' text-anchor='middle' class='el'>14</text><text x='554' y='290' text-anchor='middle' class='el'>15</text><text x='590' y='290' text-anchor='middle' class='el'>16</text><text x='626' y='290' text-anchor='middle' class='el'>17</text><path d='M50 259.5L86 249.0L122 228.0L158 186.0L194 102.0L230 91.5L266 81.0L302 70.5L338 60.0' class='ed'/><path d='M338 60L374 165' class='ed eh'/><path d='M374 165.0L410 154.5L446 144.0L482 133.5L518 123.0L554 112.5L590 102.0L626 91.5' class='ed eh'/><path d='M338 60L374 259.5' class='ed da'/><path d='M374 259.5L410 249.0L446 228.0L482 186.0L518 165.0L554 154.5L590 144.0L626 133.5' class='ed da'/><path d='M50 102H186' class='ed da'/><text x='62' y='90' class='el'>ssthresh 16</text><text x='350' y='58' class='el'>3 duplicate ACKs at window 20</text><text x='482' y='107.5' text-anchor='middle' class='el'>Reno</text><text x='554' y='204.5' text-anchor='middle' class='el'>Tahoe</text><text x='12' y='18' class='el'>cwnd (MSS)</text><text x='360' y='315' text-anchor='middle' class='el'>Round (one RTT each)</text></svg>"
+  },
+  {
+   "t": "p",
+   "text": "Read the picture from left to right. The row is 1, 2, 4, 8, 16, 17, 18, 19, 20. After the loss, Reno has 10, 11, 12, 13, 14 and so on. Tahoe has 1, 2, 4, 8, 10, 11, 12. Note that Tahoe goes 8 → 10, not 8 → 16, because the new ssthresh is 10."
+  },
+  {
+   "t": "note",
+   "title": "Fast recovery detail",
+   "text": "The standard (RFC 5681) sets cwnd to ssthresh + 3 MSS for a short time, because three later segments have already left the network. When the ACK for new data comes, cwnd becomes ssthresh. Textbook problems skip this and write ssthresh at once."
+  },
+  {
+   "t": "graph",
+   "caption": "Reno as a state machine. A timeout from any state leads to slow start.",
+   "nodes": [
+    {
+     "id": "s",
+     "label": "Slow start\n× 2 per RTT",
+     "x": 0,
+     "y": 0,
+     "shape": "box",
+     "start": true
+    },
+    {
+     "id": "c",
+     "label": "Congestion\navoidance\n+ 1 per RTT",
+     "x": 3,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "r",
+     "label": "Fast\nrecovery",
+     "x": 1.5,
+     "y": 2,
+     "shape": "box",
+     "hl": true
+    }
+   ],
+   "edges": [
+    {
+     "from": "s",
+     "to": "c",
+     "label": "reach ssthresh",
+     "curve": -0.25
+    },
+    {
+     "from": "c",
+     "to": "s",
+     "label": "timeout",
+     "curve": -0.15
+    },
+    {
+     "from": "s",
+     "to": "r",
+     "label": "3 dup ACKs",
+     "curve": 0.3
+    },
+    {
+     "from": "r",
+     "to": "s",
+     "label": "timeout",
+     "curve": 0.3
+    },
+    {
+     "from": "c",
+     "to": "r",
+     "label": "3 dup ACKs",
+     "curve": -0.3
+    },
+    {
+     "from": "r",
+     "to": "c",
+     "label": "new ACK",
+     "curve": -0.3
+    },
+    {
+     "from": "s",
+     "to": "s",
+     "label": "timeout"
+    }
+   ],
+   "gapX": 165,
+   "gapY": 90
+  },
+  {
+   "t": "h",
+   "text": "Worked problems"
+  },
+  {
+   "t": "example",
+   "title": "Write the window row",
+   "problem": "cwnd starts at 1 MSS and ssthresh is 12 MSS. (a) How many segments are sent in the first 7 rounds without loss? (b) A timeout happens at the window of round 7. Write the next 5 windows.",
+   "steps": [
+    "Double while below 12: 1, 2, 4, 8. The next would be 16, so stop at 12.",
+    "Then add 1 per round: 13, 14. The row is 1, 2, 4, 8, 12, 13, 14.",
+    "(a) Sum = 1 + 2 + 4 + 8 + 12 + 13 + 14 = 54.",
+    "(b) The window at the timeout is 14, so ssthresh = 7 and cwnd = 1.",
+    "1, 2, 4, then 8 would pass 7, so 7, then 8 (linear)."
+   ],
+   "answer": "(a) 54 segments, (b) 1, 2, 4, 7, 8"
+  },
+  {
+   "t": "example",
+   "title": "When is a segment sent?",
+   "problem": "cwnd starts at 2 MSS, ssthresh is very large, RTT is 20 ms, and there is no loss. Ignore transmission time. Segments are numbered from 1. In which time interval is segment 100 sent?",
+   "steps": [
+    "With start value 2, the total after n rounds is 2 × (2ⁿ - 1).",
+    "n = 5 gives 62. n = 6 gives 126. So segment 100 is in round 6.",
+    "Round 6 starts after 5 full RTTs = 100 ms and ends at 120 ms."
+   ],
+   "answer": "in round 6, which runs from 100 ms to 120 ms"
+  },
+  {
+   "t": "example",
+   "title": "Units and the receiver window",
+   "problem": "MSS = 1 KB, ssthresh = 16 KB, rwnd = 24 KB, RTT = 10 ms. cwnd is 1 KB at t = 0 and there is no loss. When does cwnd reach 24 KB? How much can the sender have in flight at t = 150 ms?",
+   "steps": [
+    "Slow start from 1 to 16 needs log₂ 16 = 4 RTTs.",
+    "From 16 to 24 needs 8 more RTTs, at 1 KB each. Total 12 RTTs = 120 ms.",
+    "At 150 ms, 15 RTTs have passed. In the textbook model, cwnd = 16 + 11 = 27 KB.",
+    "The sending window is min(27, 24) = 24 KB. The receiver is now the limit."
+   ],
+   "answer": "120 ms, and 24 KB"
+  },
+  {
+   "t": "example",
+   "title": "Two different losses",
+   "problem": "A Reno sender has cwnd = 24 MSS when 3 duplicate ACKs come. After that, in the round where the window is 16 MSS, a timeout happens. Find ssthresh after each event, and the window in the 7th round after the timeout.",
+   "steps": [
+    "3 duplicate ACKs at 24: ssthresh = 12 and cwnd = 12.",
+    "Linear growth: 12, 13, 14, 15, 16.",
+    "Timeout at 16: ssthresh = 16 / 2 = 8 and cwnd = 1. (Do not use 12 / 2 = 6. Half of the window counts, not half of ssthresh.)",
+    "Rounds after the timeout: 1, 2, 4, 8, 9, 10, 11. Doubling stops at 8, then it is linear."
+   ],
+   "answer": "ssthresh 12, then 8. The 7th window is 11 MSS"
+  },
+  {
+   "t": "h",
+   "text": "AIMD: why halve, and why add only one?"
+  },
+  {
+   "t": "p",
+   "text": "In the steady state, Reno adds 1 per RTT and halves on loss. This is called **AIMD**: additive increase, multiplicative decrease. The window looks like the teeth of a saw. AIMD also makes sharing fair. Take two flows on a link that loses packets when their windows add up to 80. They start at 20 and 60. Halving cuts the **difference** in half, and adding the same amount to both keeps it."
+  },
+  {
+   "t": "table",
+   "head": [
+    "At loss number",
+    "Flow 1",
+    "Flow 2",
+    "Difference"
+   ],
+   "rows": [
+    [
+     "1",
+     "20",
+     "60",
+     "40"
+    ],
+    [
+     "2",
+     "30",
+     "50",
+     "20"
+    ],
+    [
+     "3",
+     "35",
+     "45",
+     "10"
+    ],
+    [
+     "4",
+     "37.5",
+     "42.5",
+     "5"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Both flows move towards 40, the fair share."
+  },
+  {
+   "t": "formula",
+   "text": "Average throughput = 0.75 × W / RTT",
+   "where": "W = window at the moment of loss. The window goes in a straight line from W/2 to W, so the average is the middle, 3W/4. Steady saw tooth, constant RTT, no timeouts."
+  },
+  {
+   "t": "formula",
+   "text": "Throughput ≈ 1.22 × MSS / (RTT × √p)",
+   "where": "p = loss rate. One tooth lasts W/2 RTTs with 3W/4 segments each, which is 3W²/8 segments. One of them is lost, so p = 8/(3W²) and W = √(8/(3p)). Put this in the formula above: 0.75 × √(8/3) = √1.5 ≈ 1.22."
+  },
+  {
+   "t": "example",
+   "title": "Saw tooth throughput",
+   "problem": "A long Reno connection loses one segment each time the window reaches 80 MSS. MSS = 1250 bytes and RTT = 100 ms. Find the average throughput and the loss rate.",
+   "steps": [
+    "Average window = 0.75 × 80 = 60 segments per RTT.",
+    "60 segments in 0.1 s = 600 segments per second.",
+    "600 × 1250 × 8 = 6,000,000 bits per second.",
+    "Segments in one tooth ≈ 3 × 80² / 8 = 2400, and one is lost, so p ≈ 1/2400.",
+    "Check: 1.22 × 10000 bits / (0.1 s × √(1/2400)) ≈ 6 Mbps. It agrees."
+   ],
+   "answer": "6 Mbps, p ≈ 1/2400"
+  },
+  {
+   "t": "note",
+   "title": "Counting rounds",
+   "text": "The first window is there at time 0, before any RTT has passed. So \"in the n-th round\" means n - 1 growth steps, but \"after n RTTs\" means n steps. Read the question twice for this."
+  },
+  {
+   "t": "check",
+   "q": "cwnd = 1 and ssthresh = 20 MSS. What is the window in round 8?",
+   "a": "1, 2, 4, 8, 16, 20, 21, 22. The answer is 22 MSS."
+  },
+  {
+   "t": "check",
+   "q": "A sender has cwnd = 30 MSS and gets 3 duplicate ACKs. Give ssthresh and cwnd for Tahoe and for Reno.",
+   "a": "ssthresh = 15 for both. Tahoe: cwnd = 1. Reno: cwnd = 15 (after fast recovery)."
+  },
+  {
+   "t": "check",
+   "q": "The start value is 3 MSS and ssthresh is 24 MSS. How many RTTs until the window is 26 MSS?",
+   "a": "3, 6, 12, 24, 25, 26. The first value is at time 0, so 5 RTTs."
+  },
+  {
+   "t": "check",
+   "q": "Why is a timeout treated more strictly than 3 duplicate ACKs?",
+   "a": "Duplicate ACKs prove that later segments still reach the receiver, so the network works. After a timeout, TCP does not have this proof (fewer than three duplicates came). The sender must assume heavy congestion."
+  }
+ ]
+}

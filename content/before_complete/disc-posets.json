@@ -1,0 +1,986 @@
+{
+ "id": "disc-posets",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "1. Ordering when not everything can be compared"
+  },
+  {
+   "t": "p",
+   "text": "Numbers stand in a line: of any two, one is smaller. Real life is often looser. When you dress, socks come before shoes, but socks and shirt can go in any order. Course prerequisites, build steps and set inclusion behave the same way. A **partial order** is the mathematics of \"comes before\", where some pairs may simply be incomparable."
+  },
+  {
+   "t": "p",
+   "text": "A relation ≤ on a set is a **partial order** when it is:"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**reflexive**: a ≤ a,",
+    "**antisymmetric**: a ≤ b and b ≤ a only if a = b (no two different things are each below the other),",
+    "**transitive**: a ≤ b and b ≤ c give a ≤ c."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "A set with a partial order is a **poset**. Three examples to keep in mind: numbers with ≤, subsets of a set with ⊆, and positive integers with \"divides\" (a | b means b is a multiple of a). \"Divides\" is not a partial order on all integers, because 2 | −2 and −2 | 2, yet 2 ≠ −2."
+  },
+  {
+   "t": "p",
+   "text": "Two elements are **comparable** if a ≤ b or b ≤ a. If **every** pair is comparable, the order is a **total order**, also called a **chain**. In \"divides\", 4 and 6 are incomparable."
+  },
+  {
+   "t": "p",
+   "text": "How many partial orders exist on n labelled elements? There is no simple formula. The first values are 1, 3, 19, 219 for n = 1, 2, 3, 4."
+  },
+  {
+   "t": "h",
+   "text": "2. Hasse diagrams"
+  },
+  {
+   "t": "p",
+   "text": "A full graph of a poset has too many arrows. Most are predictable, so we leave them out. A **Hasse diagram** follows three rules:"
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "Draw no loops. Reflexive is understood.",
+    "Draw the bigger element higher, so no arrowheads are needed.",
+    "Draw a line from a to b only if b **covers** a: a < b with nothing strictly in between. Longer relations are understood by going up."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Let us draw the divisors of 12, called D(12) = {1, 2, 3, 4, 6, 12}, under \"divides\". 1 divides everything, so it is at the bottom. Is there a line from 2 to 12? No, because 2 | 4 | 12, so 4 is in between."
+  },
+  {
+   "t": "graph",
+   "gapX": 95,
+   "gapY": 80,
+   "nodes": [
+    {
+     "id": "1",
+     "label": "1",
+     "x": 1,
+     "y": 3,
+     "hl": false
+    },
+    {
+     "id": "2",
+     "label": "2",
+     "x": 0.4,
+     "y": 2,
+     "hl": false
+    },
+    {
+     "id": "3",
+     "label": "3",
+     "x": 1.6,
+     "y": 2,
+     "hl": false
+    },
+    {
+     "id": "4",
+     "label": "4",
+     "x": 0,
+     "y": 1,
+     "hl": false
+    },
+    {
+     "id": "6",
+     "label": "6",
+     "x": 1.2,
+     "y": 1,
+     "hl": false
+    },
+    {
+     "id": "12",
+     "label": "12",
+     "x": 0.6,
+     "y": 0,
+     "hl": false
+    }
+   ],
+   "edges": [
+    {
+     "from": "1",
+     "to": "2",
+     "dir": false
+    },
+    {
+     "from": "1",
+     "to": "3",
+     "dir": false
+    },
+    {
+     "from": "2",
+     "to": "4",
+     "dir": false
+    },
+    {
+     "from": "2",
+     "to": "6",
+     "dir": false
+    },
+    {
+     "from": "3",
+     "to": "6",
+     "dir": false
+    },
+    {
+     "from": "4",
+     "to": "12",
+     "dir": false
+    },
+    {
+     "from": "6",
+     "to": "12",
+     "dir": false
+    }
+   ],
+   "caption": "Hasse diagram of D(12). To test a ≤ b, look for a path that goes only upward from a to b. 2 ≤ 12 holds through 4. 3 and 4 have no upward path between them, so they are incomparable."
+  },
+  {
+   "t": "p",
+   "text": "For the subsets of an n-element set under ⊆, each line adds exactly one element. Each of the 2ⁿ subsets has a line for each of the n elements (one to add or one to remove). Each line is counted from both ends, so the diagram has n·2ⁿ/2 = n·2^(n−1) lines. For n = 3 this is 12, the edges of a cube."
+  },
+  {
+   "t": "h",
+   "text": "3. Maximal is not maximum"
+  },
+  {
+   "t": "p",
+   "text": "An element is **maximal** if nothing is above it. It is the **maximum** (or **greatest**) if it is above everything. Minimal and minimum (least) are the same ideas downward. A maximal element only says \"nobody beats me\". The greatest says \"I beat everybody\"."
+  },
+  {
+   "t": "graph",
+   "gapX": 95,
+   "gapY": 80,
+   "nodes": [
+    {
+     "id": "2",
+     "label": "2",
+     "x": 0.4,
+     "y": 2,
+     "hl": false
+    },
+    {
+     "id": "3",
+     "label": "3",
+     "x": 1.8,
+     "y": 2,
+     "hl": false
+    },
+    {
+     "id": "4",
+     "label": "4",
+     "x": 0.2,
+     "y": 1,
+     "hl": false
+    },
+    {
+     "id": "6",
+     "label": "6",
+     "x": 1.4,
+     "y": 1,
+     "hl": false
+    },
+    {
+     "id": "8",
+     "label": "8",
+     "x": 0,
+     "y": 0,
+     "hl": true
+    },
+    {
+     "id": "12",
+     "label": "12",
+     "x": 1,
+     "y": 0,
+     "hl": true
+    }
+   ],
+   "edges": [
+    {
+     "from": "2",
+     "to": "4",
+     "dir": false
+    },
+    {
+     "from": "2",
+     "to": "6",
+     "dir": false
+    },
+    {
+     "from": "3",
+     "to": "6",
+     "dir": false
+    },
+    {
+     "from": "4",
+     "to": "8",
+     "dir": false
+    },
+    {
+     "from": "4",
+     "to": "12",
+     "dir": false
+    },
+    {
+     "from": "6",
+     "to": "12",
+     "dir": false
+    }
+   ],
+   "caption": "The set {2, 3, 4, 6, 8, 12} under \"divides\". 8 and 12 are both maximal, so there is no greatest element. 2 and 3 are both minimal, so there is no least element."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "There can be many maximal elements, but at most one greatest: two greatest elements would each be below the other, so they would be equal.",
+    "A **finite** non-empty poset always has a maximal element. Start anywhere and keep going up. You can never return to an old element, so you must stop.",
+    "If a finite poset has exactly **one** maximal element, it is the greatest. From any element, going up must end at that one."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The word \"finite\" matters. ℤ with ≤ has no maximal element at all."
+  },
+  {
+   "t": "h",
+   "text": "4. Bounds, join and meet"
+  },
+  {
+   "t": "p",
+   "text": "An **upper bound** of a and b is any element that is ≥ both. The **least upper bound** (LUB, or **join**, a ∨ b) is an upper bound that lies below all other upper bounds. The **greatest lower bound** (GLB, or **meet**, a ∧ b) is the mirror idea. The same symbols ∨ and ∧ are used in logic, and this is no accident, as you will see with sets."
+  },
+  {
+   "t": "example",
+   "title": "Find joins and meets",
+   "problem": "In the poset {2, 3, 4, 6, 8, 12} drawn above, find 2 ∨ 3, 4 ∨ 6, 8 ∨ 12, 8 ∧ 12 and 2 ∧ 3.",
+   "steps": [
+    "2 ∨ 3: elements above both are 6 and 12. The least is 6.",
+    "4 ∨ 6: only 12 is above both. So 12.",
+    "8 ∨ 12: nothing is above both. It does not exist. (24 is not in the set.)",
+    "8 ∧ 12: elements below both are 2 and 4. The greatest is 4.",
+    "2 ∧ 3: nothing in the set is below both. (1 is not in the set.) It does not exist."
+   ],
+   "answer": "6, 12, none, 4, none"
+  },
+  {
+   "t": "h",
+   "text": "5. Lattices"
+  },
+  {
+   "t": "p",
+   "text": "A **lattice** is a poset in which **every pair** has both a join and a meet. Then ∨ and ∧ become real operations, like + and ×: you can always compute them."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Lattice",
+    "Join",
+    "Meet"
+   ],
+   "rows": [
+    [
+     "Positive integers, \"divides\"",
+     "LCM",
+     "GCD"
+    ],
+    [
+     "Subsets of S, ⊆",
+     "A ∪ B",
+     "A ∩ B"
+    ],
+    [
+     "Any chain, ≤",
+     "the larger",
+     "the smaller"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Why is the join LCM? The upper bounds of a and b are the common multiples, and the LCM divides every common multiple. So it is the least one."
+  },
+  {
+   "t": "p",
+   "text": "There are two ways to fail. First, a pair has no common upper (or lower) bound at all, like 8 and 12 above. Second, a pair has common upper bounds but no **least** one. This gives an X shape in the diagram."
+  },
+  {
+   "t": "graph",
+   "gapX": 95,
+   "gapY": 80,
+   "nodes": [
+    {
+     "id": "1",
+     "label": "1",
+     "x": 1,
+     "y": 3,
+     "hl": false
+    },
+    {
+     "id": "2",
+     "label": "2",
+     "x": 0.3,
+     "y": 2,
+     "hl": true
+    },
+    {
+     "id": "3",
+     "label": "3",
+     "x": 1.7,
+     "y": 2,
+     "hl": true
+    },
+    {
+     "id": "12",
+     "label": "12",
+     "x": 0.3,
+     "y": 1,
+     "hl": false
+    },
+    {
+     "id": "18",
+     "label": "18",
+     "x": 1.7,
+     "y": 1,
+     "hl": false
+    },
+    {
+     "id": "36",
+     "label": "36",
+     "x": 1,
+     "y": 0,
+     "hl": false
+    }
+   ],
+   "edges": [
+    {
+     "from": "1",
+     "to": "2",
+     "dir": false
+    },
+    {
+     "from": "1",
+     "to": "3",
+     "dir": false
+    },
+    {
+     "from": "2",
+     "to": "12",
+     "dir": false
+    },
+    {
+     "from": "2",
+     "to": "18",
+     "dir": false
+    },
+    {
+     "from": "3",
+     "to": "12",
+     "dir": false
+    },
+    {
+     "from": "3",
+     "to": "18",
+     "dir": false
+    },
+    {
+     "from": "12",
+     "to": "36",
+     "dir": false
+    },
+    {
+     "from": "18",
+     "to": "36",
+     "dir": false
+    }
+   ],
+   "caption": "{1, 2, 3, 12, 18, 36} under \"divides\". The common upper bounds of 2 and 3 are 12, 18 and 36. The two lowest, 12 and 18, are incomparable, so there is no least. Not a lattice, although it has a top and a bottom."
+  },
+  {
+   "t": "p",
+   "text": "A quick test for a **finite** diagram:"
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "No single top or no single bottom: not a lattice. (In a finite lattice you can join all elements one by one, and this gives a top.)",
+    "Look for the X shape: two elements with two different lowest common upper bounds.",
+    "If there is a top and every pair has a meet, you can stop. The join of a and b is then the meet of all their common upper bounds, so it exists too."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "A lattice only promises bounds for pairs, and so for every finite non-empty subset. If **every** subset, even an infinite one, has a LUB and a GLB, it is a **complete lattice**. ℕ with ≤ is a lattice but not a complete one: the set of even numbers has no upper bound. A lattice is **bounded** if it has a least element 0 and a greatest element 1. Every finite non-empty lattice is bounded and complete."
+  },
+  {
+   "t": "formula",
+   "text": "a ≤ b   exactly when   a ∧ b = a   exactly when   a ∨ b = b",
+   "where": "In any lattice. The absorption laws a ∨ (a ∧ b) = a and a ∧ (a ∨ b) = a also always hold. So do: a ∨ b = b ∨ a, (a ∨ b) ∨ c = a ∨ (b ∨ c), a ∨ a = a, and the same three for ∧."
+  },
+  {
+   "t": "h",
+   "text": "6. Distributive lattices, M3 and N5"
+  },
+  {
+   "t": "p",
+   "text": "A lattice is **distributive** if a ∧ (b ∨ c) = (a ∧ b) ∨ (a ∧ c) for all a, b, c. (Then the law with ∧ and ∨ exchanged holds too.) Sets obey it, so power sets are distributive. Chains obey it too. So does every D(n). But it is not automatic. Two small lattices fail."
+  },
+  {
+   "t": "graph",
+   "gapX": 85,
+   "gapY": 75,
+   "nodes": [
+    {
+     "id": "m0",
+     "label": "0",
+     "x": 1,
+     "y": 2.6,
+     "hl": false
+    },
+    {
+     "id": "a",
+     "label": "a",
+     "x": 0,
+     "y": 1.3,
+     "hl": true
+    },
+    {
+     "id": "b",
+     "label": "b",
+     "x": 1,
+     "y": 1.3,
+     "hl": true
+    },
+    {
+     "id": "c",
+     "label": "c",
+     "x": 2,
+     "y": 1.3,
+     "hl": true
+    },
+    {
+     "id": "m1",
+     "label": "1",
+     "x": 1,
+     "y": 0,
+     "hl": false
+    },
+    {
+     "id": "n0",
+     "label": "0",
+     "x": 4.6,
+     "y": 2.6,
+     "hl": false
+    },
+    {
+     "id": "x",
+     "label": "x",
+     "x": 3.7,
+     "y": 1.8,
+     "hl": true
+    },
+    {
+     "id": "z",
+     "label": "z",
+     "x": 3.7,
+     "y": 0.8,
+     "hl": true
+    },
+    {
+     "id": "y",
+     "label": "y",
+     "x": 5.5,
+     "y": 1.3,
+     "hl": true
+    },
+    {
+     "id": "n1",
+     "label": "1",
+     "x": 4.6,
+     "y": 0,
+     "hl": false
+    }
+   ],
+   "edges": [
+    {
+     "from": "m0",
+     "to": "a",
+     "dir": false
+    },
+    {
+     "from": "m0",
+     "to": "b",
+     "dir": false
+    },
+    {
+     "from": "m0",
+     "to": "c",
+     "dir": false
+    },
+    {
+     "from": "a",
+     "to": "m1",
+     "dir": false
+    },
+    {
+     "from": "b",
+     "to": "m1",
+     "dir": false
+    },
+    {
+     "from": "c",
+     "to": "m1",
+     "dir": false
+    },
+    {
+     "from": "n0",
+     "to": "x",
+     "dir": false
+    },
+    {
+     "from": "x",
+     "to": "z",
+     "dir": false
+    },
+    {
+     "from": "z",
+     "to": "n1",
+     "dir": false
+    },
+    {
+     "from": "n0",
+     "to": "y",
+     "dir": false
+    },
+    {
+     "from": "y",
+     "to": "n1",
+     "dir": false
+    }
+   ],
+   "caption": "Left: M3, the diamond. Right: N5, the pentagon. These are the two basic non-distributive lattices."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**M3:** a ∧ (b ∨ c) = a ∧ 1 = a. But (a ∧ b) ∨ (a ∧ c) = 0 ∨ 0 = 0.",
+    "**N5:** z ∧ (x ∨ y) = z ∧ 1 = z. But (z ∧ x) ∨ (z ∧ y) = x ∨ 0 = x."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "A known theorem says these are the only culprits: a lattice is distributive **exactly when** it has no sublattice shaped like M3 or N5."
+  },
+  {
+   "t": "note",
+   "title": "Sublattice, not just a look-alike",
+   "text": "A sublattice must use the joins and meets of the big lattice. In the subsets of {a, b, c}, the five sets ∅, {a}, {b}, {c}, {a, b, c} look like M3. But {a} ∪ {b} = {a, b} in the big lattice, not {a, b, c}. So it is not a sublattice, and the power set stays distributive."
+  },
+  {
+   "t": "h",
+   "text": "7. Complements and Boolean algebras"
+  },
+  {
+   "t": "p",
+   "text": "In a bounded lattice, b is a **complement** of a if a ∨ b = 1 and a ∧ b = 0. In a power set this is the normal set complement. In general a complement may be missing, or there may be several. In M3, a has two complements, b and c. In N5, y has two, x and z."
+  },
+  {
+   "t": "p",
+   "text": "**In a distributive lattice there is at most one.** Suppose b and c are both complements of a. Then b = b ∧ 1 = b ∧ (a ∨ c) = (b ∧ a) ∨ (b ∧ c) = 0 ∨ (b ∧ c) = b ∧ c. By the same steps c = b ∧ c. So b = c. This gives a fast exam test: **an element with two complements proves \"not distributive\"**. The reverse is not safe: seeing no double complement does not prove distributive."
+  },
+  {
+   "t": "p",
+   "text": "A **Boolean algebra** is a lattice that is distributive and complemented (every element has a complement). Every finite one looks exactly like the subsets of some n-element set, so its size is 2ⁿ. A lattice with 6 or 12 elements can never be one."
+  },
+  {
+   "t": "graph",
+   "gapX": 110,
+   "gapY": 80,
+   "nodes": [
+    {
+     "id": "1",
+     "label": "1",
+     "x": 1,
+     "y": 3,
+     "hl": false
+    },
+    {
+     "id": "2",
+     "label": "2",
+     "x": 0,
+     "y": 2,
+     "hl": false
+    },
+    {
+     "id": "3",
+     "label": "3",
+     "x": 1,
+     "y": 2,
+     "hl": false
+    },
+    {
+     "id": "5",
+     "label": "5",
+     "x": 2,
+     "y": 2,
+     "hl": true
+    },
+    {
+     "id": "6",
+     "label": "6",
+     "x": 0,
+     "y": 1,
+     "hl": true
+    },
+    {
+     "id": "10",
+     "label": "10",
+     "x": 1,
+     "y": 1,
+     "hl": false
+    },
+    {
+     "id": "15",
+     "label": "15",
+     "x": 2,
+     "y": 1,
+     "hl": false
+    },
+    {
+     "id": "30",
+     "label": "30",
+     "x": 1,
+     "y": 0,
+     "hl": false
+    }
+   ],
+   "edges": [
+    {
+     "from": "1",
+     "to": "2",
+     "dir": false
+    },
+    {
+     "from": "1",
+     "to": "3",
+     "dir": false
+    },
+    {
+     "from": "1",
+     "to": "5",
+     "dir": false
+    },
+    {
+     "from": "2",
+     "to": "6",
+     "dir": false
+    },
+    {
+     "from": "2",
+     "to": "10",
+     "dir": false
+    },
+    {
+     "from": "3",
+     "to": "6",
+     "dir": false
+    },
+    {
+     "from": "3",
+     "to": "15",
+     "dir": false
+    },
+    {
+     "from": "5",
+     "to": "10",
+     "dir": false
+    },
+    {
+     "from": "5",
+     "to": "15",
+     "dir": false
+    },
+    {
+     "from": "6",
+     "to": "30",
+     "dir": false
+    },
+    {
+     "from": "10",
+     "to": "30",
+     "dir": false
+    },
+    {
+     "from": "15",
+     "to": "30",
+     "dir": false
+    }
+   ],
+   "caption": "D(30) with 30 = 2·3·5. It is the cube, the same shape as the subsets of {2, 3, 5}: a divisor is just a choice of primes. The complement of d is 30/d, for example 6 and 5."
+  },
+  {
+   "t": "p",
+   "text": "In D(n), the join is LCM and the meet is GCD, the bottom is 1 and the top is n. So d has a complement when some e has LCM(d, e) = n and GCD(d, e) = 1. That forces e = n/d with GCD(d, n/d) = 1. If n is **square-free** (no prime squared divides n), this works for every d, so D(n) is a Boolean algebra. If p² divides n, the element p has no complement."
+  },
+  {
+   "t": "example",
+   "title": "Complements in D(60)",
+   "problem": "How many elements does D(60) have, and how many of them have a complement? Is it a Boolean algebra?",
+   "steps": [
+    "60 = 2²·3·5. Number of divisors = (2+1)(1+1)(1+1) = 12.",
+    "d has a complement when d and 60/d share no prime. So for each prime, d takes all of its power or none.",
+    "For prime 2: take 1 or 4 (not 2). For 3: 1 or 3. For 5: 1 or 5.",
+    "That gives 2·2·2 = 8 elements: 1, 3, 4, 5, 12, 15, 20, 60.",
+    "The other four, 2, 6, 10, 30, have no complement."
+   ],
+   "answer": "12 elements, 8 with a complement; not a Boolean algebra"
+  },
+  {
+   "t": "formula",
+   "text": "n = p₁^a₁·p₂^a₂·... has (a₁+1)(a₂+1)... divisors",
+   "where": "For each prime pᵢ choose a power from 0 to aᵢ. This is the size of D(n)."
+  },
+  {
+   "t": "h",
+   "text": "8. Total orders that contain a partial order"
+  },
+  {
+   "t": "p",
+   "text": "A computer must run tasks one at a time, but it must respect the prerequisites. So we stretch the partial order into a total order. This is a **linear extension**, also known as a **topological sort**. To count them: choose any minimal element as first, remove it, and repeat. Add over all choices."
+  },
+  {
+   "t": "example",
+   "title": "Count the schedules",
+   "problem": "Five tasks: a before b, a before c, b before d, c before d, c before e. In how many orders can they run?",
+   "steps": [
+    "Only a has nothing before it, so a is first. Next can be b or c.",
+    "Case b second: then only c is free (d and e need c). After c, both d and e are free: 2 orders. These are abcde and abced.",
+    "Case c second: now b and e are free.",
+    "If b is third: d and e in any order, 2 orders: acbde, acbed. If e is third: then b, then d, 1 order: acebd.",
+    "Total 2 + 2 + 1 = 5."
+   ],
+   "answer": "5"
+  },
+  {
+   "t": "tree",
+   "root": {
+    "label": "a",
+    "children": [
+     {
+      "label": "b",
+      "children": [
+       {
+        "label": "c",
+        "children": [
+         {
+          "label": "d",
+          "children": [
+           {
+            "label": "e"
+           }
+          ]
+         },
+         {
+          "label": "e",
+          "children": [
+           {
+            "label": "d"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "c",
+      "children": [
+       {
+        "label": "b",
+        "children": [
+         {
+          "label": "d",
+          "children": [
+           {
+            "label": "e"
+           }
+          ]
+         },
+         {
+          "label": "e",
+          "children": [
+           {
+            "label": "d"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "label": "e",
+        "children": [
+         {
+          "label": "b",
+          "children": [
+           {
+            "label": "d"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "gap": 22,
+   "caption": "The choices as a tree. Each path from the root to a leaf is one valid order, and there are 5 leaves."
+  },
+  {
+   "t": "p",
+   "text": "Two useful shortcuts. If the poset is only separate chains, you just interleave them:"
+  },
+  {
+   "t": "formula",
+   "text": "linear extensions of separate chains = (n₁ + ... + n_k)! / (n₁!·...·n_k!)",
+   "where": "Only when the poset is disjoint chains of sizes n₁..n_k. Reason: arrange everything freely, then divide by the orders inside each chain, because only one of them is allowed."
+  },
+  {
+   "t": "p",
+   "text": "For chains of sizes 2 and 3 this gives 5!/(2!·3!) = 10. And a completely unrelated extra element can be inserted anywhere: into an order of m elements it has m + 1 places."
+  },
+  {
+   "t": "h",
+   "text": "9. Chains and antichains"
+  },
+  {
+   "t": "p",
+   "text": "A **chain** is a set of elements that are all comparable. An **antichain** is a set in which no two different elements are comparable. Think of tasks: a chain must run one after another, an antichain can run in parallel."
+  },
+  {
+   "t": "cells",
+   "rows": [
+    {
+     "label": "level 4",
+     "cells": [
+      {
+       "v": "8",
+       "hl": true
+      },
+      {
+       "v": "12",
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "level 3",
+     "cells": [
+      {
+       "v": "4",
+       "hl": true
+      },
+      {
+       "v": "6",
+       "hl": false
+      },
+      {
+       "v": "9",
+       "hl": false
+      },
+      {
+       "v": "10",
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "level 2",
+     "cells": [
+      {
+       "v": "2",
+       "hl": true
+      },
+      {
+       "v": "3",
+       "hl": false
+      },
+      {
+       "v": "5",
+       "hl": false
+      },
+      {
+       "v": "7",
+       "hl": false
+      },
+      {
+       "v": "11",
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "level 1",
+     "cells": [
+      {
+       "v": "1",
+       "hl": true
+      }
+     ]
+    }
+   ],
+   "caption": "{1, ..., 12} under \"divides\". The level of x is the length of the longest chain ending at x. Each level is an antichain. The highlighted chain 1, 2, 4, 8 has one element on each level."
+  },
+  {
+   "t": "p",
+   "text": "The longest chain has 4 elements, and 4 antichains cover everything. This works in every finite poset: **the size of the longest chain = the minimum number of antichains that cover the poset**. You need at least that many, because two elements of a chain can never share an antichain. The levels show that this many is enough."
+  },
+  {
+   "t": "p",
+   "text": "The mirror statement, again for finite posets, is **Dilworth's theorem**: the size of the largest antichain = the minimum number of chains that cover the poset. Here {7, 8, 9, 10, 11, 12} is an antichain of size 6, and 6 chains are enough: 1-2-4-8, 3-6-12, 5-10, 7, 9, 11. So both numbers are 6."
+  },
+  {
+   "t": "h",
+   "text": "10. Mistakes to avoid"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "Mixing maximal and maximum. Three maximal elements are fine; then there is no maximum.",
+    "Checking only top and bottom for \"lattice\". The X shape also has both.",
+    "Forgetting that a bound must lie **inside the given set**. LCM(8, 12) = 24 is useless if 24 is not in the set.",
+    "Calling D(12) a Boolean algebra. 12 = 2²·3 is not square-free: 2 and 6 have no complement."
+   ]
+  },
+  {
+   "t": "check",
+   "q": "How many ordered pairs (a, b) with a ≤ b does the partial order of D(12) contain?",
+   "a": "Add the number of divisors of each element: 1 → 1, 2 → 2, 3 → 2, 4 → 3, 6 → 4, 12 → 6. Total 18. (The Hasse diagram has only 7 lines.)"
+  },
+  {
+   "t": "check",
+   "q": "Is every total order a distributive lattice? Does every element of a chain with 4 elements have a complement?",
+   "a": "Yes to the first: join is the larger, meet is the smaller, and the distributive law holds. No to the second: in a chain a ∧ b = 0 forces one of them to be 0, so only 0 and 1 have complements."
+  },
+  {
+   "t": "check",
+   "q": "A lattice has 5 elements. Can it be a Boolean algebra? Can it be distributive?",
+   "a": "Not Boolean, because 5 is not a power of 2. It can be distributive: a chain of 5 elements is one."
+  },
+  {
+   "t": "check",
+   "q": "A poset has four elements with a < b, a < c, b < d, c < d and one more element e that is unrelated to all. How many linear extensions?",
+   "a": "These four alone have 2 orders (b and c swap). e can go into any of 5 places in an order of 4 elements. 2·5 = 10."
+  }
+ ]
+}

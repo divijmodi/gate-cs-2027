@@ -1,0 +1,560 @@
+{
+ "id": "dbms-er-model",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "The problem: plan before you build"
+  },
+  {
+   "t": "p",
+   "text": "Suppose a college asks you to store its data. If you start making tables at once, you will probably repeat data or forget a rule. So you first draw a picture of **what exists** and **how things are connected**. This picture is the **Entity-Relationship (ER) model**. After people agree on it, you turn it into tables by fixed rules."
+  },
+  {
+   "t": "p",
+   "text": "We use one small college in all the DBMS query chapters: students, departments, courses and enrolments."
+  },
+  {
+   "t": "h",
+   "text": "Entities and attributes"
+  },
+  {
+   "t": "p",
+   "text": "An **entity** is one thing you can tell apart from others, such as the student Asha. An **entity set** is a group of similar entities, such as all students. It is a **rectangle**. An **attribute** is a property, such as name. It is an **oval**."
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox=\"0 0 660 300\" width=\"660\" height=\"300\"><defs><marker id=\"ar1\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" class=\"ah\"/></marker></defs><path d=\"M330 150L120 60\" class=\"ed\" /><path d=\"M330 150L330 50\" class=\"ed\" /><path d=\"M330 150L560 60\" class=\"ed\" /><path d=\"M330 150L130 235\" class=\"ed\" /><path d=\"M330 150L540 220\" class=\"ed\" /><path d=\"M540 220L450 275\" class=\"ed\" /><path d=\"M540 220L610 275\" class=\"ed\" /><rect x=\"281.8\" y=\"131\" width=\"96.39999999999999\" height=\"38\" class=\"hl\"/><text x=\"330\" y=\"155\" text-anchor=\"middle\" class=\"th\">Student</text><ellipse cx=\"120\" cy=\"60\" rx=\"30.799999999999997\" ry=\"19\" class=\"nd\"/><text x=\"120\" y=\"65\" text-anchor=\"middle\" class=\"\">sid</text><path d=\"M108 69h24\" class=\"ed\"/><ellipse cx=\"330\" cy=\"50\" rx=\"35.4\" ry=\"19\" class=\"nd\"/><text x=\"330\" y=\"55\" text-anchor=\"middle\" class=\"\">name</text><ellipse cx=\"560\" cy=\"60\" rx=\"40\" ry=\"19\" class=\"nd\"/><ellipse cx=\"560\" cy=\"60\" rx=\"35\" ry=\"14\" class=\"nd\"/><text x=\"560\" y=\"65\" text-anchor=\"middle\" class=\"\">phone</text><ellipse cx=\"130\" cy=\"235\" rx=\"30.799999999999997\" ry=\"19\" class=\"nd da\"/><text x=\"130\" y=\"240\" text-anchor=\"middle\" class=\"\">age</text><ellipse cx=\"540\" cy=\"220\" rx=\"49.199999999999996\" ry=\"19\" class=\"nd\"/><text x=\"540\" y=\"225\" text-anchor=\"middle\" class=\"\">address</text><ellipse cx=\"450\" cy=\"275\" rx=\"35.4\" ry=\"19\" class=\"nd\"/><text x=\"450\" y=\"280\" text-anchor=\"middle\" class=\"\">city</text><ellipse cx=\"610\" cy=\"275\" rx=\"30.799999999999997\" ry=\"19\" class=\"nd\"/><text x=\"610\" y=\"280\" text-anchor=\"middle\" class=\"\">pin</text><text x=\"120\" y=\"33\" text-anchor=\"middle\" class=\"el\">key</text><text x=\"330\" y=\"23\" text-anchor=\"middle\" class=\"el\">simple</text><text x=\"560\" y=\"33\" text-anchor=\"middle\" class=\"el\">multi-valued</text><text x=\"130\" y=\"273\" text-anchor=\"middle\" class=\"el\">derived</text><text x=\"625\" y=\"225\" text-anchor=\"middle\" class=\"el\">composite</text></svg>",
+   "caption": "Attributes of Student. The underline marks the key. A double oval holds many values. A dashed oval is calculated from other data (age from date of birth). A composite attribute splits into parts."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Simple** or **composite**: `pin` has no parts. `address` has parts (`city`, `pin`).",
+    "**Single-valued** or **multi-valued**: one student has one name but may have many phones.",
+    "**Stored** or **derived**: `age` changes every year, so you store the date of birth and calculate the age.",
+    "**Key**: attributes whose value is different for every entity. It is underlined."
+   ]
+  },
+  {
+   "t": "note",
+   "title": "Composite is not multi-valued",
+   "text": "An address has several parts but it is still one address. Phones are several full values of the same kind."
+  },
+  {
+   "t": "h",
+   "text": "Relationships and cardinality"
+  },
+  {
+   "t": "p",
+   "text": "A **relationship** connects entities, for example \"Asha majors in CS\". A **relationship set** is all connections of one kind. It is a **diamond**. It can have its own attributes: `marks` belongs to neither the student nor the course, but to the pair."
+  },
+  {
+   "t": "p",
+   "text": "**Degree** is the number of entity sets taking part: unary (a student mentors a student), binary (two sets), ternary (three sets)."
+  },
+  {
+   "t": "p",
+   "text": "In a unary relationship the same entity set takes part twice, so you write a **role** on each line. In \"a student mentors a student\" the roles are `mentor` and `mentee`. Without the roles you could not say which student is which."
+  },
+  {
+   "t": "p",
+   "text": "**Mapping cardinality** asks: how many partners can one entity have at most?"
+  },
+  {
+   "t": "graph",
+   "gapX": 210,
+   "gapY": 62,
+   "nodes": [
+    {
+     "id": "Asha",
+     "label": "Asha",
+     "x": 0,
+     "y": 0,
+     "shape": "box",
+     "hl": false
+    },
+    {
+     "id": "Ravi",
+     "label": "Ravi",
+     "x": 0,
+     "y": 1,
+     "shape": "box",
+     "hl": false
+    },
+    {
+     "id": "Meena",
+     "label": "Meena",
+     "x": 0,
+     "y": 2,
+     "shape": "box",
+     "hl": false
+    },
+    {
+     "id": "Kabir",
+     "label": "Kabir",
+     "x": 0,
+     "y": 3,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "Zoya",
+     "label": "Zoya",
+     "x": 0,
+     "y": 4,
+     "shape": "box",
+     "hl": false
+    },
+    {
+     "id": "CS",
+     "label": "CS",
+     "x": 1,
+     "y": 0.5,
+     "shape": "box",
+     "hl": false
+    },
+    {
+     "id": "Maths",
+     "label": "Maths",
+     "x": 1,
+     "y": 2,
+     "shape": "box",
+     "hl": false
+    },
+    {
+     "id": "Physics",
+     "label": "Physics",
+     "x": 1,
+     "y": 3.5,
+     "shape": "box",
+     "hl": true
+    }
+   ],
+   "edges": [
+    {
+     "from": "Asha",
+     "to": "CS",
+     "dir": false
+    },
+    {
+     "from": "Ravi",
+     "to": "CS",
+     "dir": false
+    },
+    {
+     "from": "Meena",
+     "to": "Maths",
+     "dir": false
+    },
+    {
+     "from": "Zoya",
+     "to": "Maths",
+     "dir": false
+    }
+   ],
+   "caption": "Majors, drawn entity by entity. The college's rule is that a student has at most one line, but a department can have many. So Student to Dept is many-to-one (N:1). Kabir and Physics have no line, so participation is partial on both sides."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Type",
+    "Meaning",
+    "Example"
+   ],
+   "rows": [
+    [
+     "1:1",
+     "at most one partner on both sides",
+     "Dept and its head"
+    ],
+    [
+     "1:N",
+     "one A has many B, each B has at most one A",
+     "Dept offers Course"
+    ],
+    [
+     "N:1",
+     "the same, read from the other side",
+     "Student majors in Dept"
+    ],
+    [
+     "M:N",
+     "many partners on both sides",
+     "Student enrols in Course"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "**Participation** asks about the minimum. **Total** (double line): every entity takes part at least once. **Partial** (single line): some may not."
+  },
+  {
+   "t": "p",
+   "text": "Notation differs between books. In Silberschatz, an **arrow points to the \"one\" side** and a plain line means \"many\". The same book also has `l..h` labels. A label beside an entity set says how many times **each entity of that set** takes part, from l (least) to h (most)."
+  },
+  {
+   "t": "example",
+   "title": "Reading l..h",
+   "problem": "Beside Teacher the label is 0..*. Beside Student the label is 1..1. The relationship is Guides. What type is it?",
+   "steps": [
+    "Teacher 0..*: one teacher guides zero or more students. No upper limit.",
+    "Student 1..1: each student has at least 1 guide (total participation) and at most 1 guide.",
+    "So one teacher has many students, and each student has one teacher."
+   ],
+   "answer": "One-to-many from Teacher to Student, total on the Student side. The star is beside Teacher, although Teacher is the \"one\" side."
+  },
+  {
+   "t": "example",
+   "title": "Counting the links",
+   "problem": "R is many-to-one from E1 to E2, and both sides are total. E1 has 10 entities and E2 has 4. How many links does R have? Can every E2 entity have exactly one partner?",
+   "steps": [
+    "Many-to-one from E1 to E2: each E1 entity has **at most** one partner.",
+    "E1 is total: each E1 entity has **at least** one partner. Together: exactly one.",
+    "So the number of links = the number of E1 entities = 10.",
+    "These 10 links end at only 4 entities of E2. If each had one partner, there would be only 4 links. So some E2 entity has more than one partner."
+   ],
+   "answer": "10 links. No: at least one E2 entity has two or more partners"
+  },
+  {
+   "t": "h",
+   "text": "Weak entity sets"
+  },
+  {
+   "t": "p",
+   "text": "The college stores guardians only by name. Asha and Ravi may both have a guardian called Sunita. The name alone does not identify a guardian. You must say \"Sunita, guardian of student 1\"."
+  },
+  {
+   "t": "p",
+   "text": "A **weak entity set** has no key of its own. The strong set that helps it is the **owner**, and the connection is the **identifying relationship**. The attribute that separates guardians of the same student is the **partial key** or **discriminator** (`gname`)."
+  },
+  {
+   "t": "formula",
+   "text": "Key of weak entity = key of owner + partial key",
+   "where": "Here: (sid, gname). Symbols: double rectangle, double diamond, dashed underline."
+  },
+  {
+   "t": "p",
+   "text": "**Why must the weak side be total?** Without an owner, half of its key is missing. The owner may be partial: a student may have no guardian stored. The relationship is one-to-many from owner to weak entity, because two owners would give two different keys."
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox=\"0 0 760 470\" width=\"760\" height=\"470\"><defs><marker id=\"ar1\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" class=\"ah\"/></marker></defs><path d=\"M120 63L300 63M120 57L300 57\" class=\"ed\"/><path d=\"M330 60L571 60\" class=\"ed\" marker-end=\"url(#ar1)\"/><path d=\"M620 60L620 230\" class=\"ed\" /><path d=\"M620 230L620 381\" class=\"ed\" marker-end=\"url(#ar1)\"/><path d=\"M620 60L330 230\" class=\"ed\" /><path d=\"M330 230L120 400\" class=\"ed\" /><path d=\"M380 400L585 400\" class=\"ed\" marker-end=\"url(#ar1)\"/><path d=\"M380 397L120 397M380 403L120 403\" class=\"ed\"/><path d=\"M330 230L190 195\" class=\"ed\" /><path d=\"M120 60L60 135\" class=\"ed\" /><rect x=\"67.2\" y=\"41\" width=\"105.6\" height=\"38\" class=\"nd\"/><rect x=\"72.2\" y=\"46\" width=\"95.6\" height=\"28\" class=\"nd\"/><text x=\"120\" y=\"65\" text-anchor=\"middle\" class=\"\">Guardian</text><path d=\"M282 60L330 30L378 60L330 90z\" class=\"nd\"/><path d=\"M294 60L330 36L366 60L330 84z\" class=\"nd\"/><text x=\"330\" y=\"65\" text-anchor=\"middle\" class=\"\">Has</text><rect x=\"571.8\" y=\"41\" width=\"96.39999999999999\" height=\"38\" class=\"hl\"/><text x=\"620\" y=\"65\" text-anchor=\"middle\" class=\"th\">Student</text><path d=\"M554 230L620 200L686 230L620 260z\" class=\"nd\"/><text x=\"620\" y=\"235\" text-anchor=\"middle\" class=\"\">Majors</text><rect x=\"585.6\" y=\"381\" width=\"68.8\" height=\"38\" class=\"nd\"/><text x=\"620\" y=\"405\" text-anchor=\"middle\" class=\"\">Dept</text><path d=\"M264 230L330 200L396 230L330 260z\" class=\"nd\"/><text x=\"330\" y=\"235\" text-anchor=\"middle\" class=\"\">Enrols</text><rect x=\"76.4\" y=\"381\" width=\"87.19999999999999\" height=\"38\" class=\"nd\"/><text x=\"120\" y=\"405\" text-anchor=\"middle\" class=\"\">Course</text><path d=\"M314 400L380 370L446 400L380 430z\" class=\"nd\"/><text x=\"380\" y=\"405\" text-anchor=\"middle\" class=\"\">Offers</text><ellipse cx=\"180\" cy=\"195\" rx=\"40\" ry=\"19\" class=\"nd\"/><text x=\"180\" y=\"200\" text-anchor=\"middle\" class=\"\">marks</text><ellipse cx=\"60\" cy=\"135\" rx=\"40\" ry=\"19\" class=\"nd\"/><text x=\"60\" y=\"140\" text-anchor=\"middle\" class=\"\">gname</text><path d=\"M40 144h40\" class=\"ed da\"/><text x=\"500\" y=\"51\" text-anchor=\"middle\" class=\"el\">1</text><text x=\"218\" y=\"47\" text-anchor=\"middle\" class=\"el\">N</text><text x=\"638\" y=\"135\" text-anchor=\"middle\" class=\"el\">N</text><text x=\"638\" y=\"325\" text-anchor=\"middle\" class=\"el\">1</text><text x=\"470\" y=\"130\" text-anchor=\"middle\" class=\"el\">M</text><text x=\"215\" y=\"305\" text-anchor=\"middle\" class=\"el\">N</text><text x=\"500\" y=\"391\" text-anchor=\"middle\" class=\"el\">1</text><text x=\"240\" y=\"389\" text-anchor=\"middle\" class=\"el\">N</text></svg>",
+   "caption": "ER diagram of the college. Double lines show total participation: every guardian has a student and every course has a department. Each arrow points to the \"one\" side of its relationship. A line without an arrow is a \"many\" side. Most attributes are left out to keep the picture clean."
+  },
+  {
+   "t": "p",
+   "text": "Follow the picture from Student. To the left is the weak entity Guardian. Below is the N:1 relationship Majors. The diagonal is the M:N relationship Enrols with its own attribute `marks`. At the bottom, Offers is 1:N from Dept to Course."
+  },
+  {
+   "t": "p",
+   "text": "**All symbols in one place.** Keep this table for diagram questions:"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Symbol",
+    "Meaning"
+   ],
+   "rows": [
+    [
+     "Rectangle / double rectangle",
+     "entity set / weak entity set"
+    ],
+    [
+     "Diamond / double diamond",
+     "relationship set / identifying relationship"
+    ],
+    [
+     "Oval / double oval / dashed oval",
+     "attribute / multi-valued / derived"
+    ],
+    [
+     "Underline / dashed underline",
+     "key / partial key"
+    ],
+    [
+     "Double line / single line",
+     "total / partial participation"
+    ],
+    [
+     "Arrow (Silberschatz)",
+     "points to the \"one\" side"
+    ],
+    [
+     "Triangle ISA",
+     "specialisation or generalisation"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Extended ER: ISA and aggregation"
+  },
+  {
+   "t": "p",
+   "text": "**Specialisation** splits a set into special kinds. **Generalisation** goes the other way and joins similar sets into one. Both use an **ISA** triangle (\"a student is a person\"). Lower sets inherit all attributes of the higher set."
+  },
+  {
+   "t": "graph",
+   "gapX": 180,
+   "gapY": 85,
+   "nodes": [
+    {
+     "id": "p",
+     "label": "Person\n(pid, name)",
+     "x": 0.5,
+     "y": 0,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "i",
+     "label": "ISA",
+     "x": 0.5,
+     "y": 1
+    },
+    {
+     "id": "s",
+     "label": "Student\n(year)",
+     "x": 0,
+     "y": 2,
+     "shape": "box"
+    },
+    {
+     "id": "t",
+     "label": "Teacher\n(salary)",
+     "x": 1,
+     "y": 2,
+     "shape": "box"
+    }
+   ],
+   "edges": [
+    {
+     "from": "p",
+     "to": "i",
+     "dir": false
+    },
+    {
+     "from": "i",
+     "to": "s",
+     "dir": false
+    },
+    {
+     "from": "i",
+     "to": "t",
+     "dir": false
+    }
+   ],
+   "caption": "The ISA triangle is drawn here as a circle. Student and Teacher inherit pid and name, and add their own attribute. The text below shows how to turn this into tables."
+  },
+  {
+   "t": "p",
+   "text": "There are three usual ways to turn ISA into tables:"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Method",
+    "Tables",
+    "Weak point"
+   ],
+   "rows": [
+    [
+     "1. Parent and children",
+     "Person(pid, name), Student(pid, year), Teacher(pid, salary). In the child tables, pid is the primary key and also a foreign key to Person.",
+     "You need a join to see the name and the year of a student"
+    ],
+    [
+     "2. All attributes in each table",
+     "Person(pid, name), Student(pid, name, year), Teacher(pid, name, salary)",
+     "If one person is both student and teacher, the name is stored more than once"
+    ],
+    [
+     "3. One table for all",
+     "Person(pid, name, year, salary)",
+     "NULL in every attribute that the person does not have"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "**When can you leave out the parent table?** Only in method 2, and only if the specialisation is **total**: every person is a student or a teacher. If it is partial, a person who is neither would have no table to go to, so you must keep Person. Overlapping does not forbid it, but then the name of a person who is both is stored twice. So it works best when the specialisation is total **and** disjoint. (These words are explained in the list just below.) One price remains: no single table has all pids, so a foreign key cannot point to “any person”."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Disjoint**: a person is in at most one lower set. **Overlapping**: may be in both.",
+    "**Total**: every person is in some lower set. **Partial**: some are in none.",
+    "**Aggregation**: treat a whole relationship as one entity, so that another relationship can connect to it. Example: an Evaluation connects to the enrolment (student, course), not to the student alone."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "To store an aggregation, make a table with the key of the inner relationship plus the key of the other entity set. In the example: Evaluated(sid, cid, evaluation_id). The pair (sid, cid) comes from Enrols."
+  },
+  {
+   "t": "h",
+   "text": "From ER to tables"
+  },
+  {
+   "t": "p",
+   "text": "The main question is always: **where can I store the link with one value in each cell?**"
+  },
+  {
+   "t": "table",
+   "head": [
+    "ER part",
+    "Table",
+    "Why"
+   ],
+   "rows": [
+    [
+     "Strong entity",
+     "one table; composite attributes become separate columns for their parts",
+     "one row for each entity"
+    ],
+    [
+     "Derived attribute",
+     "normally not stored",
+     "it can be calculated"
+    ],
+    [
+     "Multi-valued attribute",
+     "extra table: (sid, phone), both together are the key",
+     "a cell holds only one value"
+    ],
+    [
+     "Weak entity",
+     "table with owner key + partial key; identifying relationship needs no table",
+     "the owner key is already inside"
+    ],
+    [
+     "M:N",
+     "extra table: both keys + own attributes; key = both keys",
+     "neither side can hold many partners in one cell"
+    ],
+    [
+     "1:N",
+     "key of the \"one\" side goes into the \"many\" table",
+     "each \"many\" row has only one partner"
+    ],
+    [
+     "1:1",
+     "foreign key on either side, best on the total side",
+     "the total side never leaves it empty"
+    ],
+    [
+     "Three or more sets",
+     "extra table with the keys of all the sets",
+     "one link needs three or more keys, and an entity can be in many links"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "If a relationship does get its own table, its key is: both keys for M:N, the key of the many side for 1:N, and either key for 1:1. In 1:N each many-side entity appears only once, so its key is enough."
+  },
+  {
+   "t": "p",
+   "text": "A 1:1 pair can sometimes become **one table**. Look at the participation. **Total on both sides**: every row has both halves, so no NULL appears. Either key can be the primary key. **Total on one side only**: one table is still possible, but only if NULLs are allowed. Example: every Dept has a head, but not every Teacher is a head. Put the department columns into Teacher. The primary key must be the key of the **partial** side (teacher), because every row has a teacher. Teachers who head nothing get NULL in the department columns. **Partial on both sides**: keep two tables. Some rows would have no teacher and others no department, so neither key could be the primary key."
+  },
+  {
+   "t": "note",
+   "title": "NULL matters",
+   "text": "Kabir has no department. In the merged design his `did` is NULL (empty). If a question forbids NULL and the many side is partial, keep a separate relationship table."
+  },
+  {
+   "t": "formula",
+   "text": "Minimum tables = entity sets + M:N relationships + relationships of degree ≥ 3 + multi-valued attributes − (1:1 pairs merged into one table)",
+   "where": "Valid when NULL foreign keys are allowed and each merged pair is separate from the others. Always subtract a 1:1 pair that is total on both sides. If it is total on one side only, the usual design keeps 2 tables with a foreign key, but the smallest possible number is 1 (with NULLs). Read whether the question asks for the minimum and allows NULL. Count weak entity sets too. ISA and aggregation are handled separately."
+  },
+  {
+   "t": "example",
+   "title": "Tables for the college",
+   "problem": "Convert the college diagram. Student also has the multi-valued attribute phone.",
+   "steps": [
+    "Entity sets: Student, Dept, Course, Guardian = 4.",
+    "M:N: Enrols = 1 table, Enrol(sid, cid, marks).",
+    "Multi-valued: phone = 1 table, StudentPhone(sid, phone).",
+    "Majors is N:1: put `did` in Student. Offers is 1:N: put `did` in Course. Has is identifying: `sid` is already in Guardian. These add nothing.",
+    "4 + 1 + 1 = 6."
+   ],
+   "answer": "6 tables"
+  },
+  {
+   "t": "example",
+   "title": "GATE-level counting",
+   "problem": "Entity sets: Doctor, Cabin, Patient, Medicine, and Visit (weak, owner Patient). Relationships: Uses (Doctor-Cabin, 1:1, total on both sides), Treats (Doctor-Patient, M:N), Refers (Doctor-Patient, 1:N, partial on the Patient side), Prescribes (Doctor-Patient-Medicine, many on all sides). Patient has a multi-valued phone. Find the minimum number of tables, (a) with NULL allowed, (b) with NULL not allowed.",
+   "steps": [
+    "Entity sets: 5.",
+    "Treats is M:N: +1. Prescribes is ternary: +1. Phone: +1. Total 8.",
+    "Uses is 1:1 and total on both sides: Doctor and Cabin become one table: −1. Total 7.",
+    "Refers is 1:N: store the doctor key in Patient. It adds 0, but patients who were not referred get NULL.",
+    "For (b) that NULL is not allowed. Refers needs its own table, with the patient key as its key: 7 + 1 = 8."
+   ],
+   "answer": "(a) 7, (b) 8"
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Which diagram fits the text?** Underline the nouns (entity sets) and the verbs (relationships). Each sentence gives one diamond between **exactly** the sets it names. Cross out a diagram with a missing link, an extra link, or a link to the wrong set. \"Students register for courses\" needs a diamond between Student and Course, and nothing else.",
+    "**True or false about cardinality.** Say it for one entity: at most one (arrow or 1), at least one (double line). \"At most one\" and \"at least one\" together mean exactly one. Do not assume \"at least one\" if the line is single.",
+    "**Weak entity statements.** Weak side: always total. Owner side: free. Key: owner key + partial key.",
+    "**Number of tables.** Count entity sets (weak ones too), then M:N, then relationships of three or more sets, then multi-valued attributes. 1:N and identifying relationships add nothing. Then look for 1:1 pairs that merge. This count fails if NULL is forbidden and the many side is partial (one more table), and for ISA (use the method that the question names).",
+    "**Key of a relationship table.** M:N: both keys. 1:N: the key of the many side. 1:1: either key."
+   ]
+  },
+  {
+   "t": "summary",
+   "items": [
+    "An entity set is a rectangle, an attribute an oval, a relationship set a diamond. Double or dashed forms mark the special cases (weak, multi-valued, derived, partial key).",
+    "Cardinality (1:1, 1:N, M:N) says how many partners an entity can have at most. Participation says if it must have at least one (total, double line) or not (partial).",
+    "In the Silberschatz notation the arrow points to the \"one\" side. A label l..h beside a set says how often each entity of that set takes part.",
+    "A weak entity set has no key of its own. Its key is the owner key + the partial key. The weak side is always total, the owner side need not be.",
+    "M:N gets its own table with both keys as its key. Attributes of the relationship go there too.",
+    "1:N gets no table: put the key of the \"one\" side into the table of the \"many\" side as a foreign key.",
+    "A 1:1 pair can be one table without NULLs only if both sides are total. Otherwise use a foreign key, best on the total side.",
+    "Each multi-valued attribute gets its own table. A composite attribute is split into columns. A derived attribute is not stored.",
+    "Minimum tables = entity sets + M:N + relationships of degree 3 or more + multi-valued attributes − merged 1:1 pairs, if NULL foreign keys are allowed.",
+    "ISA: total means every parent entity is in some child set, disjoint means in at most one. You can leave out the parent table only if the specialisation is total.",
+    "Main trap: a composite attribute (parts of one value) is not multi-valued (several values)."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Check yourself"
+  },
+  {
+   "t": "check",
+   "q": "Must every owner entity have at least one weak entity?",
+   "a": "No. Only the weak entity set must have total participation. A student with no stored guardian is fine."
+  },
+  {
+   "t": "check",
+   "q": "What is the primary key of StudentPhone(sid, phone), and why?",
+   "a": "(sid, phone) together. One student may have many phones, so sid alone repeats. Two students may share a phone, so phone alone may repeat."
+  },
+  {
+   "t": "check",
+   "q": "Dept has at most one head (a Teacher), every Dept must have a head, and a teacher heads at most one department. Where do you put the foreign key?",
+   "a": "In Dept. It is 1:1 and Dept has total participation, so every row has a head and no NULL appears. In Teacher, every teacher who is not a head would have NULL."
+  },
+  {
+   "t": "check",
+   "q": "Enrols is M:N. Can you store cid inside Student instead?",
+   "a": "No. A student with three courses needs three values in one cell, or three rows for the same student. Then sid is no longer a key and name and city are repeated."
+  },
+  {
+   "t": "check",
+   "q": "A Student is in both Hostel and Sports lower sets, and some students are in neither. Name the two properties.",
+   "a": "Overlapping (can be in both) and partial (can be in none)."
+  }
+ ]
+}

@@ -1,0 +1,873 @@
+{
+ "id": "cn-error",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "The problem: bits get flipped"
+  },
+  {
+   "t": "p",
+   "text": "Noise on a wire can turn a 0 into a 1 or a 1 into a 0. The receiver sees only bits, so how can it know? The idea is to send some **extra bits** that are computed from the data. The receiver does the same computation. If the result does not fit, something was damaged. This is **error detection**. With enough extra bits the receiver can even find the wrong bit and flip it back. This is **error correction**."
+  },
+  {
+   "t": "p",
+   "text": "What happens after an error is found? The most common way is **detect and send again**: the damaged frame is dropped, and a protocol with ACKs sends a new copy. This may be the link protocol itself or TCP above it. (Ethernet only drops the frame, it never sends it again.) This way needs few extra bits. **Correction** (also called forward error correction, FEC) needs more extra bits, but no second copy. It is good when asking again is slow or impossible. The extra bits are called **redundancy** or **check bits**."
+  },
+  {
+   "t": "h",
+   "text": "Hamming distance: how strong is a code?"
+  },
+  {
+   "t": "p",
+   "text": "The sender uses only some bit patterns. These are the **valid codewords**. The **Hamming distance** of two words is the number of positions where they differ. For example, 1011 and 1101 differ in two places, so their distance is 2. The **distance of a code** is the smallest distance between any two valid codewords."
+  },
+  {
+   "t": "p",
+   "text": "Think of valid words as islands. An error moves you one step per flipped bit. You notice the error as long as you are in the water, not on another island."
+  },
+  {
+   "t": "graph",
+   "caption": "Two valid words at distance 3, with two invalid words between them. One flip from the left lands nearest to the left word. Two flips land in the water too, but nearer to the wrong island.",
+   "nodes": [
+    {
+     "id": "a",
+     "label": "valid\n000",
+     "x": 0,
+     "y": 0,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "b",
+     "label": "001",
+     "x": 1.3,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "c",
+     "label": "011",
+     "x": 2.6,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "d",
+     "label": "valid\n111",
+     "x": 3.9,
+     "y": 0,
+     "shape": "box",
+     "hl": true
+    }
+   ],
+   "edges": [
+    {
+     "from": "a",
+     "to": "b",
+     "label": "1 flip"
+    },
+    {
+     "from": "b",
+     "to": "c",
+     "label": "1 flip"
+    },
+    {
+     "from": "c",
+     "to": "d",
+     "label": "1 flip"
+    }
+   ]
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "To **detect** up to d errors, d flips must never reach another valid word. So the distance must be at least d + 1.",
+    "To **correct** up to t errors, the damaged word must still be nearest to the original. Circles of radius t around two valid words must not touch. So the distance must be at least 2t + 1.",
+    "To correct t **and** at the same time detect d errors (d ≥ t), the distance must be at least t + d + 1."
+   ]
+  },
+  {
+   "t": "formula",
+   "text": "detect d: distance ≥ d + 1     correct t: distance ≥ 2t + 1",
+   "where": "Use the minimum distance of the code. Each formula is for detection only or for correction only."
+  },
+  {
+   "t": "example",
+   "title": "What can this code do?",
+   "problem": "The valid codewords are 00000, 01011, 10101 and 11110. How many errors can the code surely detect, or surely correct?",
+   "steps": [
+    "Compare all pairs. 00000 and 01011: 3. 00000 and 10101: 3. 00000 and 11110: 4.",
+    "01011 and 10101 differ in 11110, so 4. 01011 and 11110 differ in 10101, so 3. 10101 and 11110 differ in 01011, so 3.",
+    "The smallest is 3, so the distance is 3.",
+    "Detect: d + 1 ≤ 3 gives d = 2. Correct: 2t + 1 ≤ 3 gives t = 1."
+   ],
+   "answer": "It detects up to 2 errors, or corrects 1 error"
+  },
+  {
+   "t": "p",
+   "text": "**A quick way for many codes.** If the XOR of any two valid words is again a valid word, the code is **linear**. Parity, CRC and Hamming codes with even parity are linear. Then the distance of the code is simply the smallest number of 1s in any valid word that is not all zeros, because the distance of two words is the number of 1s in their XOR. In the example, the words have three, three and four 1s, so the distance is 3. No pairs are needed."
+  },
+  {
+   "t": "h",
+   "text": "Parity"
+  },
+  {
+   "t": "p",
+   "text": "**Even parity** adds one bit so that the total number of 1s is even. For 1011 (three 1s) the parity bit is 1. One flip makes the count odd, so it is found. Two flips make it even again, so they are missed. In general a single parity bit finds every **odd** number of errors and misses every **even** number."
+  },
+  {
+   "t": "p",
+   "text": "**Odd parity** is the same idea with an odd total: for 1011 the odd parity bit is 0. It has exactly the same power. A code with one parity bit has distance 2, so it detects 1 error and corrects none."
+  },
+  {
+   "t": "p",
+   "text": "**Two dimensional parity** puts the data in a table. Each row and each column gets a parity bit. One wrong bit breaks exactly one row and one column, and they cross at the wrong bit. So every single error can be corrected. All 2 bit and 3 bit errors are detected."
+  },
+  {
+   "t": "cells",
+   "tight": true,
+   "caption": "Two dimensional even parity. The bit in row 2, column 3 was flipped from 1 to 0. Row 2 and column 3 now have an odd number of 1s, and they cross at the wrong bit.",
+   "rows": [
+    {
+     "label": "Row 1",
+     "cells": [
+      {
+       "v": "1",
+       "w": 1
+      },
+      {
+       "v": "0",
+       "w": 1
+      },
+      {
+       "v": "1",
+       "w": 1
+      },
+      {
+       "v": "1",
+       "w": 1
+      },
+      {
+       "v": "1",
+       "w": 1
+      }
+     ]
+    },
+    {
+     "label": "Row 2 (odd)",
+     "cells": [
+      {
+       "v": "0",
+       "w": 1
+      },
+      {
+       "v": "1",
+       "w": 1
+      },
+      {
+       "v": "0",
+       "w": 1,
+       "hl": true
+      },
+      {
+       "v": "0",
+       "w": 1
+      },
+      {
+       "v": "0",
+       "w": 1
+      }
+     ]
+    },
+    {
+     "label": "Row 3",
+     "cells": [
+      {
+       "v": "1",
+       "w": 1
+      },
+      {
+       "v": "1",
+       "w": 1
+      },
+      {
+       "v": "0",
+       "w": 1
+      },
+      {
+       "v": "0",
+       "w": 1
+      },
+      {
+       "v": "0",
+       "w": 1
+      }
+     ]
+    },
+    {
+     "label": "Column parity",
+     "cells": [
+      {
+       "v": "0",
+       "w": 1
+      },
+      {
+       "v": "0",
+       "w": 1
+      },
+      {
+       "v": "0",
+       "w": 1
+      },
+      {
+       "v": "1",
+       "w": 1
+      },
+      {
+       "v": "1",
+       "w": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Some 4 bit errors are missed: flip four bits at the corners of a rectangle. Each of the two rows and two columns then has exactly two flips, so all parities still look right."
+  },
+  {
+   "t": "h",
+   "text": "CRC: the check used by Ethernet"
+  },
+  {
+   "t": "p",
+   "text": "**CRC** (cyclic redundancy check) uses division. Sender and receiver agree on a bit pattern called the **generator**. The sender adds check bits so that the whole codeword can be divided by the generator with remainder 0. The receiver divides again. Any other remainder means there is an error."
+  },
+  {
+   "t": "p",
+   "text": "The arithmetic is **modulo 2**: there is no carry and no borrow, so subtraction is just **XOR** (same bits give 0, different bits give 1). A generator is often written as a polynomial. x³ + x² + 1 means 1 at x³, 1 at x², 0 at x¹ and 1 at x⁰, so it is 1101. Always write 0 for a missing power: x³ + 1 is 1001, not 101."
+  },
+  {
+   "t": "p",
+   "text": "The **degree** r is the highest power. It is the number of generator bits minus 1. The number of check bits is also r."
+  },
+  {
+   "t": "formula",
+   "text": "Codeword length = m + r",
+   "where": "m = data bits, r = degree of the generator = generator bits - 1."
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "Write the data and add r zeros.",
+    "Put the generator under the leftmost 1 and XOR.",
+    "Move to the next leftmost 1 and repeat, until the 1s left are only in the last r places.",
+    "The last r bits are the check bits. Keep leading zeros. Put them in the place of the zeros."
+   ]
+  },
+  {
+   "t": "example",
+   "title": "Find the CRC bits",
+   "problem": "Data = 1010011, generator x³ + x² + 1. Find the check bits and the codeword.",
+   "steps": [
+    "Generator = 1101, so r = 3. Add 3 zeros: 1010011000.",
+    "XOR 1101 under the leftmost 1 (place 1): 1010 ⊕ 1101 = 0111. Now 0111011000.",
+    "Next 1 is at place 2: 1110 ⊕ 1101 = 0011. Now 0001111000.",
+    "Next 1 is at place 4: 1111 ⊕ 1101 = 0010. Now 0000010000.",
+    "Next 1 is at place 6: 1000 ⊕ 1101 = 0101. Now 0000001010.",
+    "Next 1 is at place 7: 1010 ⊕ 1101 = 0111. Now 0000000111.",
+    "The last 3 bits are the remainder: 111."
+   ],
+   "answer": "Check bits 111, codeword 1010011111"
+  },
+  {
+   "t": "code",
+   "code": "1010011000\n1101          place 1\n0111011000\n 1101         place 2\n0001111000\n   1101       place 4\n0000010000\n     1101     place 6\n0000001010\n      1101    place 7\n0000000111    remainder 111"
+  },
+  {
+   "t": "cells",
+   "tight": false,
+   "caption": "The codeword sent: 7 data bits and 3 check bits (highlighted). The receiver divides all 10 bits by 1101 and must get remainder 000.",
+   "rows": [
+    {
+     "label": "Sent",
+     "cells": [
+      {
+       "v": "1",
+       "w": 1
+      },
+      {
+       "v": "0",
+       "w": 1
+      },
+      {
+       "v": "1",
+       "w": 1
+      },
+      {
+       "v": "0",
+       "w": 1
+      },
+      {
+       "v": "0",
+       "w": 1
+      },
+      {
+       "v": "1",
+       "w": 1
+      },
+      {
+       "v": "1",
+       "w": 1
+      },
+      {
+       "v": "1",
+       "w": 1,
+       "hl": true
+      },
+      {
+       "v": "1",
+       "w": 1,
+       "hl": true
+      },
+      {
+       "v": "1",
+       "w": 1,
+       "hl": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "**Why does this work?** Before we add the check bits, the remainder is some value C. XOR with C at the end removes exactly that remainder, so the rest is divisible."
+  },
+  {
+   "t": "p",
+   "text": "**The receiver side.** The receiver does not add zeros. It divides all received bits, data and check bits together. Suppose bit 6 of the codeword 1010011111 is flipped on the way, so 1010001111 arrives:"
+  },
+  {
+   "t": "code",
+   "code": "1010001111\n1101          place 1\n0111001111\n 1101         place 2\n0001101111\n   1101       place 4\n0000000111    remainder 111, not 000: error"
+  },
+  {
+   "t": "p",
+   "text": "The remainder is not 000, so the frame is dropped. The remainder does not have to be 1 for a one bit error. Any value except 000 means \"error\"."
+  },
+  {
+   "t": "h",
+   "text": "Which errors does CRC catch?"
+  },
+  {
+   "t": "p",
+   "text": "The received word is the codeword XOR an **error pattern** E, which has a 1 at every flipped bit. The codeword is divisible, so the error is missed only when **E itself is divisible** by the generator. Every rule comes from this fact."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**One wrong bit**: E is a single 1 followed by zeros. A generator with at least two terms never divides it. So all single errors are caught.",
+    "**Odd number of wrong bits**: if (x + 1) is a factor of the generator, every multiple of the generator has an even number of 1s. So all odd errors are caught.",
+    "**Burst errors**: a burst of length b means that all the wrong bits lie inside b neighbouring places, and the first and the last of these are wrong. If b ≤ r, and the generator has constant term 1, the burst is too short to be a multiple. So all bursts of length r or less are caught.",
+    "**Burst of length r + 1**: it is missed only when it looks exactly like the generator. The two end bits are 1 anyway and r - 1 bits are free, so 1/2^(r-1) of them are missed.",
+    "**Longer bursts**: a part of 1/2^r is missed (all patterns equally likely)."
+   ]
+  },
+  {
+   "t": "cells",
+   "tight": false,
+   "caption": "The error pattern 1101 is a copy of the generator, so it is missed. The received word is wrong, but it still gives remainder 000.",
+   "rows": [
+    {
+     "label": "Sent",
+     "cells": [
+      {
+       "v": "1",
+       "w": 1
+      },
+      {
+       "v": "0",
+       "w": 1
+      },
+      {
+       "v": "1",
+       "w": 1
+      },
+      {
+       "v": "0",
+       "w": 1
+      },
+      {
+       "v": "0",
+       "w": 1
+      },
+      {
+       "v": "1",
+       "w": 1
+      },
+      {
+       "v": "1",
+       "w": 1
+      },
+      {
+       "v": "1",
+       "w": 1
+      },
+      {
+       "v": "1",
+       "w": 1
+      },
+      {
+       "v": "1",
+       "w": 1
+      }
+     ]
+    },
+    {
+     "label": "Error pattern",
+     "cells": [
+      {
+       "v": "0",
+       "w": 1
+      },
+      {
+       "v": "0",
+       "w": 1
+      },
+      {
+       "v": "0",
+       "w": 1
+      },
+      {
+       "v": "1",
+       "w": 1,
+       "hl": true
+      },
+      {
+       "v": "1",
+       "w": 1,
+       "hl": true
+      },
+      {
+       "v": "0",
+       "w": 1
+      },
+      {
+       "v": "1",
+       "w": 1,
+       "hl": true
+      },
+      {
+       "v": "0",
+       "w": 1
+      },
+      {
+       "v": "0",
+       "w": 1
+      },
+      {
+       "v": "0",
+       "w": 1
+      }
+     ]
+    },
+    {
+     "label": "Received",
+     "cells": [
+      {
+       "v": "1",
+       "w": 1
+      },
+      {
+       "v": "0",
+       "w": 1
+      },
+      {
+       "v": "1",
+       "w": 1
+      },
+      {
+       "v": "1",
+       "w": 1,
+       "hl": true
+      },
+      {
+       "v": "1",
+       "w": 1,
+       "hl": true
+      },
+      {
+       "v": "1",
+       "w": 1
+      },
+      {
+       "v": "0",
+       "w": 1,
+       "hl": true
+      },
+      {
+       "v": "1",
+       "w": 1
+      },
+      {
+       "v": "1",
+       "w": 1
+      },
+      {
+       "v": "1",
+       "w": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Ethernet uses **CRC-32**: r = 32, a 4 byte trailer. All bursts up to 32 bits are caught."
+  },
+  {
+   "t": "p",
+   "text": "**Two wrong bits** at distance k from each other give E = xᵏ + 1, followed by zeros. For a generator with last bit 1, they are missed only if the generator divides xᵏ + 1. For the generator 1101 the first such k is 7. So two errors are always caught if the codeword has at most 7 bits. In our 10 bit codeword, a pair at distance 7 is missed (for example places 1 and 8)."
+  },
+  {
+   "t": "p",
+   "text": "**Test a generator in seconds.** Is the last bit 1? Then it catches all bursts up to length r. Does the generator have an **even** number of 1s? Then (x + 1) is a factor, and all odd numbers of errors are caught. (Put x = 1 with XOR: each 1 bit counts as 1, and an even count gives 0, so x + 1 divides it.) The generator 1101 has three 1s, so it does not promise this. The missed pattern in the picture has three errors."
+  },
+  {
+   "t": "p",
+   "text": "**How many patterns are missed in all?** The missed patterns are exactly the valid codewords that are not all zeros: 2ᵐ - 1 of them. In the example there are 2⁷ - 1 = 127 missed patterns among all 2¹⁰ - 1 = 1023 error patterns, about 1/8 = 1/2ʳ."
+  },
+  {
+   "t": "h",
+   "text": "Internet checksum"
+  },
+  {
+   "t": "p",
+   "text": "IP, TCP and UDP use something simpler, because it is easy in software. Cut the data into 16 bit words and add them. If a carry comes out on the left, add it back on the right. This is **one's complement addition**. At the end flip all bits. The receiver adds all words **and** the checksum, and must get all ones (FFFF)."
+  },
+  {
+   "t": "example",
+   "title": "Compute a checksum",
+   "problem": "The three words are A5C3, 7B1E and 3002 (hexadecimal). Find the checksum and check it.",
+   "steps": [
+    "A5C3 + 7B1E = 120E1. There is a carry 1, so wrap it: 20E1 + 1 = 20E2.",
+    "20E2 + 3002 = 50E4. No carry.",
+    "Flip all bits: FFFF - 50E4 = AF1B.",
+    "Receiver: 50E4 + AF1B = FFFF, so it accepts."
+   ],
+   "answer": "AF1B"
+  },
+  {
+   "t": "example",
+   "title": "The checksum of an IP header",
+   "problem": "An IPv4 header has these ten 16 bit words: 4500 0054 1A2B 4000 4006 0000 C0A8 0105 0A00 0002. The sixth word is the checksum field, set to 0 while computing. Find the checksum.",
+   "steps": [
+    "Add all words: 4500 + 0054 + 1A2B + 4000 + 4006 + 0000 + C0A8 + 0105 + 0A00 + 0002 = 1AB34.",
+    "Wrap the carry: AB34 + 1 = AB35.",
+    "Flip all bits: FFFF - AB35 = 54CA. This goes into the sixth word.",
+    "At the next router the time to live (first byte of 4006) falls from 40 to 3F. The word becomes 3F06, the sum is 100 (hex) smaller, and the new checksum is 55CA. That is why every router must change it."
+   ],
+   "answer": "54CA, and 55CA after one router"
+  },
+  {
+   "t": "p",
+   "text": "Hexadecimal help: A = 10, B = 11, C = 12, D = 13, E = 14, F = 15. To flip a hex digit, take F minus the digit."
+  },
+  {
+   "t": "p",
+   "text": "The checksum is weaker than CRC. If one word gets larger by 1 and another gets smaller by 1, the sum is the same and the error is missed. If two words change places, it is missed too. Remember: the IP checksum covers the **IP header only**, not the data."
+  },
+  {
+   "t": "h",
+   "text": "Hamming code: find the wrong bit"
+  },
+  {
+   "t": "p",
+   "text": "We want the receiver to compute a number that **is** the position of the wrong bit, with 0 for \"no error\". Number the positions 1, 2, 3 and so on. Put check bits at the powers of two: 1, 2, 4, 8. All other positions hold data. Every position number is a sum of powers of two, for example 11 = 8 + 2 + 1. So position 11 is covered by checks 8, 2 and 1."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Check bit",
+    "Covers positions (up to 11)"
+   ],
+   "rows": [
+    [
+     "1",
+     "1, 3, 5, 7, 9, 11"
+    ],
+    [
+     "2",
+     "2, 3, 6, 7, 10, 11"
+    ],
+    [
+     "4",
+     "4, 5, 6, 7"
+    ],
+    [
+     "8",
+     "8, 9, 10, 11"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "How many check bits are needed? With r checks the receiver can get 2ʳ different results. It must be able to name m + r positions and the case \"no error\":"
+  },
+  {
+   "t": "formula",
+   "text": "2ʳ ≥ m + r + 1",
+   "where": "m = data bits, r = check bits. Take the smallest r. This is for single error correction. Example: m = 32 needs r = 6, because 64 ≥ 39 but 32 < 38."
+  },
+  {
+   "t": "p",
+   "text": "**Fast way**: XOR the position numbers of all bits that are 1. For a correct word with even parity the result is 0. If one bit is wrong, the result is its position."
+  },
+  {
+   "t": "example",
+   "title": "Build and repair a Hamming codeword",
+   "problem": "Data bits are 1011001, even parity, and position 1 is on the left. Find the codeword. Then position 6 is flipped on the way. Show how the receiver finds it.",
+   "steps": [
+    "m = 7 needs r = 4, because 16 ≥ 12. So there are 11 positions.",
+    "Data goes to positions 3, 5, 6, 7, 9, 10, 11 = 1, 0, 1, 1, 0, 0, 1.",
+    "Data bits that are 1: positions 3, 6, 7, 11. XOR: 3 ⊕ 6 = 5, 5 ⊕ 7 = 2, 2 ⊕ 11 = 9.",
+    "9 = 8 + 1, so check bits 8 and 1 are 1, and check bits 2 and 4 are 0.",
+    "Codeword: 1 0 1 0 0 1 1 1 0 0 1.",
+    "Position 6 flips: 1 0 1 0 0 0 1 1 0 0 1. Now the ones are at 1, 3, 7, 8, 11.",
+    "XOR: 1 ⊕ 3 = 2, 2 ⊕ 7 = 5, 5 ⊕ 8 = 13, 13 ⊕ 11 = 6.",
+    "The result 6 is the wrong position. Flip it back."
+   ],
+   "answer": "Codeword 10100111001. The receiver gets 6 and repairs position 6"
+  },
+  {
+   "t": "cells",
+   "tight": false,
+   "caption": "Sent codeword with position numbers on top. Check bits are highlighted.",
+   "rows": [
+    {
+     "label": "Codeword",
+     "cells": [
+      {
+       "v": "1",
+       "w": 1,
+       "hl": true,
+       "top": "1"
+      },
+      {
+       "v": "0",
+       "w": 1,
+       "hl": true,
+       "top": "2"
+      },
+      {
+       "v": "1",
+       "w": 1,
+       "top": "3"
+      },
+      {
+       "v": "0",
+       "w": 1,
+       "hl": true,
+       "top": "4"
+      },
+      {
+       "v": "0",
+       "w": 1,
+       "top": "5"
+      },
+      {
+       "v": "1",
+       "w": 1,
+       "top": "6"
+      },
+      {
+       "v": "1",
+       "w": 1,
+       "top": "7"
+      },
+      {
+       "v": "1",
+       "w": 1,
+       "hl": true,
+       "top": "8"
+      },
+      {
+       "v": "0",
+       "w": 1,
+       "top": "9"
+      },
+      {
+       "v": "0",
+       "w": 1,
+       "top": "10"
+      },
+      {
+       "v": "1",
+       "w": 1,
+       "top": "11"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Some questions give a codeword with **unknown bits** and number the positions from the **right**. The XOR method still works: put the unknowns aside, XOR the rest, and choose the unknown bits so that the total becomes 0."
+  },
+  {
+   "t": "cells",
+   "tight": false,
+   "caption": "Position 1 is on the right here. x is a data bit (position 7) and y is a check bit (position 4). Check bits are highlighted.",
+   "rows": [
+    {
+     "label": "Bits",
+     "cells": [
+      {
+       "v": "1",
+       "w": 1,
+       "top": "11"
+      },
+      {
+       "v": "1",
+       "w": 1,
+       "top": "10"
+      },
+      {
+       "v": "0",
+       "w": 1,
+       "top": "9"
+      },
+      {
+       "v": "0",
+       "w": 1,
+       "top": "8",
+       "hl": true
+      },
+      {
+       "v": "x",
+       "w": 1,
+       "top": "7"
+      },
+      {
+       "v": "1",
+       "w": 1,
+       "top": "6"
+      },
+      {
+       "v": "0",
+       "w": 1,
+       "top": "5"
+      },
+      {
+       "v": "y",
+       "w": 1,
+       "top": "4",
+       "hl": true
+      },
+      {
+       "v": "1",
+       "w": 1,
+       "top": "3"
+      },
+      {
+       "v": "1",
+       "w": 1,
+       "top": "2",
+       "hl": true
+      },
+      {
+       "v": "1",
+       "w": 1,
+       "top": "1",
+       "hl": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "example",
+   "title": "Find the unknown bits",
+   "problem": "The codeword in the picture is correct and uses even parity. Find x and y.",
+   "steps": [
+    "Known bits that are 1: positions 11, 10, 6, 3, 2, 1.",
+    "XOR: 11 ⊕ 10 = 1, 1 ⊕ 6 = 7, 7 ⊕ 3 = 4, 4 ⊕ 2 = 6, 6 ⊕ 1 = 7.",
+    "The unknown positions 7 and 4 must cancel this 7. We need (7 if x = 1) ⊕ (4 if y = 1) = 7.",
+    "Only x = 1 and y = 0 works. (Both 1 gives 3, only y gives 4.)"
+   ],
+   "answer": "x = 1, y = 0"
+  },
+  {
+   "t": "p",
+   "text": "A Hamming code has distance 3, so it corrects 1 error. With two errors the result points to a wrong place. Add one overall parity bit and the distance becomes 4: it corrects 1 and detects 2. The receiver looks at both results. Position result not 0 and overall parity wrong: one error, repair it. Position result not 0 but overall parity right: two errors, do not repair. Position result 0 but overall parity wrong: only the extra parity bit itself is wrong. This version is called **SEC-DED** (single error correction, double error detection). In the exam, first look **from which side** positions are numbered. Some questions put position 1 on the right."
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "p",
+   "text": "Past papers asked for CRC bits (2021 and 2026) and for unknown bits of a Hamming codeword (2021). Both are pure routine. Be slow and exact."
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "**CRC bits**: write the generator with 0 for missing powers. r = its length - 1. Add r zeros, divide with XOR, keep exactly r bits with the leading zeros.",
+    "Check yourself: put the remainder in place of the zeros and divide again. You must get 0.",
+    "**Receiver question**: divide the received bits as they are. Do not add zeros."
+   ]
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**What does this generator catch?** Last bit 1 → bursts up to r. Even number of 1s → every odd number of errors. Two or more terms → every single error.",
+    "**Is this error pattern missed?** Divide the error pattern alone. Remainder 0 means missed. You do not need the data.",
+    "**Hamming**: read from which side the positions start, then XOR the positions of the 1s. This fails with two or more errors, or if the question defines other check groups. For odd parity, every check bit is the opposite of the even one.",
+    "**Number of check bits**: try r = 1, 2, 3 ... in 2ʳ ≥ m + r + 1. If the question gives the total length n = m + r, use 2ʳ ≥ n + 1.",
+    "**Distance**: compare all pairs, or take the fewest 1s if the code is linear. Then detect d - 1 errors or correct (d - 1)/2, rounded down, where d is the distance.",
+    "**Checksum**: add, wrap the carry, flip. Set the checksum field to 0 first."
+   ]
+  },
+  {
+   "t": "summary",
+   "items": [
+    "Extra check bits let the receiver find damaged data. Detection plus sending again is common. Correction needs more check bits.",
+    "Hamming distance = number of different places. The distance of a code is the smallest one between two valid words.",
+    "To detect d errors the distance must be ≥ d + 1. To correct t errors it must be ≥ 2t + 1.",
+    "One parity bit finds every odd number of errors and misses every even number. Two dimensional parity corrects one error.",
+    "CRC: add r zeros (r = generator bits - 1), divide with XOR, and the r bit remainder is the check. The receiver must get remainder 0.",
+    "A CRC error is missed only if the error pattern is a multiple of the generator.",
+    "CRC catches all single errors (two or more terms), all odd errors (x + 1 is a factor) and all bursts of length ≤ r (last bit 1).",
+    "Internet checksum: add 16 bit words, wrap the carry, flip all bits. In IP it covers the header only. It is weaker than CRC.",
+    "Hamming code: check bits at positions 1, 2, 4, 8, ... with 2ʳ ≥ m + r + 1. It has distance 3 and corrects one error.",
+    "XOR of the positions of all 1s gives the wrong position, or 0 if there is no error (even parity).",
+    "Main traps: a missing power in the generator is a 0, leading zeros of the remainder stay, and positions may start on the right."
+   ]
+  },
+  {
+   "t": "check",
+   "q": "A generator has 9 bits. How many zeros are added to the data, and how long a burst is surely caught?",
+   "a": "The degree is r = 8. Add 8 zeros, not 9. If the constant term is 1, all bursts of length 8 or less are caught."
+  },
+  {
+   "t": "check",
+   "q": "A code must correct 2 errors. What minimum distance does it need? How many errors could it detect if it is used only for detection?",
+   "a": "Distance ≥ 2 × 2 + 1 = 5. With distance 5, detection only, it finds up to 5 - 1 = 4 errors."
+  },
+  {
+   "t": "check",
+   "q": "How many check bits does a Hamming code need for 11 data bits? For 12?",
+   "a": "For 11: r = 4, because 16 ≥ 11 + 4 + 1 = 16. For 12: r = 4 fails, because 16 < 17, so r = 5."
+  },
+  {
+   "t": "check",
+   "q": "A receiver gets 1010011111 and the generator is 1101. It gets remainder 000. Is the word surely correct?",
+   "a": "No. Remainder 0 means \"accept\", but an error pattern that is a multiple of the generator is missed. This is rare, not impossible."
+  }
+ ]
+}

@@ -1,0 +1,1108 @@
+[
+ {
+  "term": "input size n",
+  "meaning": "The number that tells how big the input is, for example the number of items in an array.",
+  "topic": "algo-asymptotic"
+ },
+ {
+  "term": "asymptotic",
+  "meaning": "Describes what happens when n becomes very large. Small inputs and constant factors are ignored.",
+  "topic": "algo-asymptotic"
+ },
+ {
+  "term": "O(g)",
+  "full": "Big O, upper bound",
+  "meaning": "f = O(g) means that, for large n, f is at most a constant times g. f grows no faster than g.",
+  "topic": "algo-asymptotic"
+ },
+ {
+  "term": "Ω(g)",
+  "full": "Big omega, lower bound",
+  "meaning": "f = Ω(g) means that, for large n, f is at least a positive constant times g. f grows no slower than g.",
+  "topic": "algo-asymptotic"
+ },
+ {
+  "term": "Θ(g)",
+  "full": "Theta, tight bound",
+  "meaning": "f = Θ(g) means both O(g) and Ω(g). The two functions grow at the same rate.",
+  "topic": "algo-asymptotic"
+ },
+ {
+  "term": "little o: o(g)",
+  "meaning": "f = o(g) means f/g goes to 0. f grows strictly slower than g.",
+  "topic": "algo-asymptotic"
+ },
+ {
+  "term": "little omega: ω(g)",
+  "meaning": "f = ω(g) means f/g goes to infinity. f grows strictly faster than g.",
+  "topic": "algo-asymptotic"
+ },
+ {
+  "term": "log₂ n",
+  "full": "Logarithm to base 2",
+  "meaning": "The power you must give to 2 to get n. It is also about the number of times you can halve n until you reach 1.",
+  "topic": "algo-asymptotic"
+ },
+ {
+  "term": "log log n",
+  "meaning": "The log of the log of n. It grows extremely slowly: for n = 65536 it is 4.",
+  "topic": "algo-asymptotic"
+ },
+ {
+  "term": "⌈x⌉",
+  "full": "Ceiling",
+  "meaning": "x rounded up to a whole number, for example ⌈3.2⌉ = 4.",
+  "topic": "algo-asymptotic"
+ },
+ {
+  "term": "⌊x⌋",
+  "full": "Floor",
+  "meaning": "x rounded down to a whole number, for example ⌊3.9⌋ = 3.",
+  "topic": "algo-asymptotic"
+ },
+ {
+  "term": "n!",
+  "full": "n factorial",
+  "meaning": "The product 1·2·3·...·n. It is the number of ways to order n different items. 0! = 1.",
+  "topic": "algo-asymptotic"
+ },
+ {
+  "term": "Σ",
+  "full": "Sum sign",
+  "meaning": "Tells you to add all the terms that follow.",
+  "topic": "algo-asymptotic"
+ },
+ {
+  "term": "ε",
+  "full": "Epsilon",
+  "meaning": "A small positive constant. n^ε means some power of n above 0, however small.",
+  "topic": "algo-asymptotic"
+ },
+ {
+  "term": "worst case",
+  "meaning": "The input of size n that makes the algorithm take the most steps.",
+  "topic": "algo-asymptotic"
+ },
+ {
+  "term": "best case",
+  "meaning": "The input of size n that makes the algorithm take the fewest steps.",
+  "topic": "algo-asymptotic"
+ },
+ {
+  "term": "average case",
+  "meaning": "The mean number of steps over all inputs of size n, when you know how likely each input is.",
+  "topic": "algo-asymptotic"
+ },
+ {
+  "term": "amortised cost",
+  "meaning": "The cost per operation when you divide the total worst-case cost of a long sequence by the number of operations.",
+  "topic": "algo-asymptotic"
+ },
+ {
+  "term": "geometric sum",
+  "meaning": "A sum in which each term is the one before times a fixed number. If the terms shrink, the first one decides the order.",
+  "topic": "algo-asymptotic"
+ },
+ {
+  "term": "harmonic sum",
+  "meaning": "1 + 1/2 + 1/3 + ... + 1/n. It grows like log n.",
+  "topic": "algo-asymptotic"
+ },
+ {
+  "term": "time complexity",
+  "meaning": "The number of basic steps an algorithm needs, written as a function of the input size.",
+  "topic": "algo-asymptotic"
+ },
+ {
+  "term": "space complexity",
+  "meaning": "The memory an algorithm needs as a function of the input size.",
+  "topic": "algo-asymptotic"
+ },
+ {
+  "term": "extra space",
+  "meaning": "The memory used besides the input itself. Also called auxiliary space.",
+  "topic": "algo-asymptotic"
+ },
+ {
+  "term": "polynomial",
+  "meaning": "A function that is a sum of constant powers of n, such as n² + 3n. Its growth is far slower than exponential growth.",
+  "topic": "algo-asymptotic"
+ },
+ {
+  "term": "exponential",
+  "meaning": "A function like 2ⁿ, where n is in the power. It grows faster than every polynomial.",
+  "topic": "algo-asymptotic"
+ },
+ {
+  "term": "recurrence",
+  "meaning": "An equation that gives T(n) with the help of T for smaller values, for example T(n) = 2T(n/2) + n.",
+  "topic": "algo-recurrences"
+ },
+ {
+  "term": "T(n)",
+  "meaning": "The usual name for the running time of an algorithm on an input of size n.",
+  "topic": "algo-recurrences"
+ },
+ {
+  "term": "base case",
+  "meaning": "The smallest input, which is solved directly without a recursive call.",
+  "topic": "algo-recurrences"
+ },
+ {
+  "term": "recursion tree",
+  "meaning": "A drawing of all recursive calls. Each node shows the extra work of that call, and you add up the levels.",
+  "topic": "algo-recurrences"
+ },
+ {
+  "term": "Master theorem",
+  "meaning": "A rule that solves T(n) = a·T(n/b) + f(n) by comparing f(n) with n^(log_b a).",
+  "topic": "algo-recurrences"
+ },
+ {
+  "term": "regularity condition",
+  "meaning": "The extra condition in case 3 of the Master theorem: a·f(n/b) ≤ c·f(n) for some c < 1. It makes sure that the levels really shrink.",
+  "topic": "algo-recurrences"
+ },
+ {
+  "term": "unrolling",
+  "meaning": "Replacing T on the right side again and again until only a plain sum is left.",
+  "topic": "algo-recurrences"
+ },
+ {
+  "term": "change of variable",
+  "meaning": "Writing n in another form, such as n = 2^m, so that a recurrence with √n becomes a normal one.",
+  "topic": "algo-recurrences"
+ },
+ {
+  "term": "linear recurrence",
+  "meaning": "A recurrence in which T(n) is a sum of constants times earlier values, such as T(n) = 5T(n−1) − 6T(n−2).",
+  "topic": "algo-recurrences"
+ },
+ {
+  "term": "characteristic equation",
+  "meaning": "The equation you get by trying T(n) = xⁿ in a linear recurrence. Its roots give the solution.",
+  "topic": "algo-recurrences"
+ },
+ {
+  "term": "substitution method",
+  "meaning": "Guess the answer of a recurrence and prove it by induction.",
+  "topic": "algo-recurrences"
+ },
+ {
+  "term": "Tower of Hanoi",
+  "meaning": "A puzzle that moves n discs between three pegs. It needs 2ⁿ − 1 moves.",
+  "topic": "algo-recurrences"
+ },
+ {
+  "term": "φ",
+  "full": "Phi, the golden ratio",
+  "meaning": "About 1.618. The Fibonacci numbers grow like φⁿ.",
+  "topic": "algo-recurrences"
+ },
+ {
+  "term": "key",
+  "meaning": "The value by which an item is searched, sorted or stored.",
+  "topic": "algo-searching"
+ },
+ {
+  "term": "linear search",
+  "meaning": "Checks the items one by one. It needs up to n checks and works on unsorted data.",
+  "topic": "algo-searching"
+ },
+ {
+  "term": "binary search",
+  "meaning": "Searches a sorted array by checking the middle item and dropping half each time. It takes Θ(log n).",
+  "topic": "algo-searching"
+ },
+ {
+  "term": "adversary argument",
+  "meaning": "A way to prove a lower bound: imagine an opponent who may still choose every item you have not looked at.",
+  "topic": "algo-searching"
+ },
+ {
+  "term": "lower bound",
+  "meaning": "An amount of work that no algorithm for the problem can avoid in the worst case.",
+  "topic": "algo-searching"
+ },
+ {
+  "term": "peak",
+  "meaning": "An array item that is not smaller than its neighbours.",
+  "topic": "algo-searching"
+ },
+ {
+  "term": "two pointers",
+  "meaning": "A method that moves two positions through an array, often from both ends, and drops one item in each step.",
+  "topic": "algo-searching"
+ },
+ {
+  "term": "tournament method",
+  "meaning": "Finds the largest item by knockout matches. The second largest is one of the items that lost directly to the winner.",
+  "topic": "algo-searching"
+ },
+ {
+  "term": "transitive",
+  "meaning": "A relation where a before b and b before c always gives a before c. \"Less than\" is transitive.",
+  "topic": "algo-searching"
+ },
+ {
+  "term": "overflow",
+  "meaning": "A result that is too large for its integer type. low + high can overflow, so use low + (high − low)/2.",
+  "topic": "algo-searching"
+ },
+ {
+  "term": "in place",
+  "meaning": "A method that needs only a little memory besides the input array.",
+  "topic": "algo-sorting"
+ },
+ {
+  "term": "stable sort",
+  "meaning": "A sort that keeps items with equal keys in their input order.",
+  "topic": "algo-sorting"
+ },
+ {
+  "term": "comparison sort",
+  "meaning": "A sort that learns the order only by comparing two items at a time.",
+  "topic": "algo-sorting"
+ },
+ {
+  "term": "inversion",
+  "meaning": "A pair of items in the wrong order: a larger item somewhere before a smaller one.",
+  "topic": "algo-sorting"
+ },
+ {
+  "term": "bubble sort",
+  "meaning": "Compares neighbours and swaps them if they are in the wrong order. After each pass the largest remaining item is at the end.",
+  "topic": "algo-sorting"
+ },
+ {
+  "term": "selection sort",
+  "meaning": "Finds the smallest remaining item and swaps it to the front part. It makes at most n − 1 swaps.",
+  "topic": "algo-sorting"
+ },
+ {
+  "term": "insertion sort",
+  "meaning": "Takes the next item and shifts larger ones to the right until it fits. Very good for nearly sorted data.",
+  "topic": "algo-sorting"
+ },
+ {
+  "term": "merge",
+  "meaning": "Joins two sorted lists into one sorted list by always taking the smaller front item.",
+  "topic": "algo-sorting"
+ },
+ {
+  "term": "merge sort",
+  "meaning": "Sorts both halves by recursion and merges them. Θ(n log n) for every input, stable, Θ(n) extra space for arrays.",
+  "topic": "algo-sorting"
+ },
+ {
+  "term": "quicksort",
+  "meaning": "Puts smaller items to the left of a pivot and larger ones to the right, then sorts both sides. Average Θ(n log n), worst Θ(n²).",
+  "topic": "algo-sorting"
+ },
+ {
+  "term": "pivot",
+  "meaning": "The item that quicksort uses to split the array.",
+  "topic": "algo-sorting"
+ },
+ {
+  "term": "partition",
+  "meaning": "The step of quicksort that moves items to the correct side of the pivot.",
+  "topic": "algo-sorting"
+ },
+ {
+  "term": "Lomuto partition",
+  "meaning": "A simple partition that scans once from left to right and uses the last item as pivot. The pivot ends in its final place.",
+  "topic": "algo-sorting"
+ },
+ {
+  "term": "Hoare partition",
+  "meaning": "A partition with two indices that move from the two ends towards each other. It makes fewer swaps.",
+  "topic": "algo-sorting"
+ },
+ {
+  "term": "heapsort",
+  "meaning": "Builds a max-heap and repeatedly moves the largest item to the end. Θ(n log n) worst case with O(1) extra space.",
+  "topic": "algo-sorting"
+ },
+ {
+  "term": "max-heap",
+  "meaning": "A binary tree stored in an array in which every parent is at least as large as its children.",
+  "topic": "algo-sorting"
+ },
+ {
+  "term": "min-heap",
+  "meaning": "A binary tree stored in an array in which every parent is at most as large as its children, so the smallest item is at the root.",
+  "topic": "algo-sorting"
+ },
+ {
+  "term": "decision tree",
+  "meaning": "A tree of yes/no questions that shows every way a comparison sort can run. It needs at least n! leaves.",
+  "topic": "algo-sorting"
+ },
+ {
+  "term": "counting sort",
+  "meaning": "Sorts whole numbers from 0 to k by counting each key. It takes Θ(n + k).",
+  "topic": "algo-sorting"
+ },
+ {
+  "term": "radix sort",
+  "meaning": "Sorts numbers digit by digit, starting with the last digit, with a stable sort each time.",
+  "topic": "algo-sorting"
+ },
+ {
+  "term": "bucket sort",
+  "meaning": "Spreads items over equal ranges, sorts each range and joins them. Θ(n) on average for evenly spread keys.",
+  "topic": "algo-sorting"
+ },
+ {
+  "term": "hashing",
+  "meaning": "Storing items in a table at a position that is computed from the key, so that search is fast on average.",
+  "topic": "algo-hashing"
+ },
+ {
+  "term": "hash function",
+  "meaning": "A function h(k) that turns a key into a slot number.",
+  "topic": "algo-hashing"
+ },
+ {
+  "term": "slot",
+  "meaning": "One position of a hash table, numbered from 0 to m − 1.",
+  "topic": "algo-hashing"
+ },
+ {
+  "term": "home slot",
+  "meaning": "The slot h(k), which is always tried first for the key k.",
+  "topic": "algo-hashing"
+ },
+ {
+  "term": "direct addressing",
+  "meaning": "Using the key itself as the array index. It works only when the possible keys are few.",
+  "topic": "algo-hashing"
+ },
+ {
+  "term": "collision",
+  "meaning": "Two different keys get the same slot from the hash function.",
+  "topic": "algo-hashing"
+ },
+ {
+  "term": "load factor α",
+  "meaning": "n/m: the number of stored keys divided by the number of slots.",
+  "topic": "algo-hashing"
+ },
+ {
+  "term": "mod",
+  "full": "Modulo",
+  "meaning": "k mod m is the remainder when k is divided by m.",
+  "topic": "algo-hashing"
+ },
+ {
+  "term": "division method",
+  "meaning": "The hash function h(k) = k mod m, best with a prime m not close to a power of 2.",
+  "topic": "algo-hashing"
+ },
+ {
+  "term": "multiplication method",
+  "meaning": "The hash function h(k) = ⌊m·(kA mod 1)⌋ with a constant A between 0 and 1.",
+  "topic": "algo-hashing"
+ },
+ {
+  "term": "simple uniform hashing",
+  "meaning": "The assumption that each key goes to each slot with probability 1/m, independently of other keys.",
+  "topic": "algo-hashing"
+ },
+ {
+  "term": "chaining",
+  "meaning": "Each slot holds a list of all keys that hash to it.",
+  "topic": "algo-hashing"
+ },
+ {
+  "term": "open addressing",
+  "meaning": "All keys are stored inside the table. If a slot is full, other slots are tried in a fixed order.",
+  "topic": "algo-hashing"
+ },
+ {
+  "term": "probe",
+  "meaning": "One look at a slot of the table.",
+  "topic": "algo-hashing"
+ },
+ {
+  "term": "probe sequence",
+  "meaning": "The order in which the slots are tried for a key.",
+  "topic": "algo-hashing"
+ },
+ {
+  "term": "linear probing",
+  "meaning": "Tries the next slot, then the next one, and so on: (h(k) + i) mod m.",
+  "topic": "algo-hashing"
+ },
+ {
+  "term": "quadratic probing",
+  "meaning": "Tries slots at growing distances from the home slot: (h(k) + c₁i + c₂i²) mod m.",
+  "topic": "algo-hashing"
+ },
+ {
+  "term": "double hashing",
+  "meaning": "Uses a second hash function as the step size: (h₁(k) + i·h₂(k)) mod m.",
+  "topic": "algo-hashing"
+ },
+ {
+  "term": "primary clustering",
+  "meaning": "Long runs of filled slots in linear probing. Long runs catch more keys and grow even faster.",
+  "topic": "algo-hashing"
+ },
+ {
+  "term": "secondary clustering",
+  "meaning": "Keys with the same home slot follow exactly the same probe sequence, as in quadratic probing.",
+  "topic": "algo-hashing"
+ },
+ {
+  "term": "DEL mark",
+  "full": "Deleted mark, also called tombstone",
+  "meaning": "A sign in a slot whose key was deleted. Searches walk past it and insertions may reuse the slot.",
+  "topic": "algo-hashing"
+ },
+ {
+  "term": "uniform probing",
+  "meaning": "A model in which every probe hits a random slot. It describes double hashing well.",
+  "topic": "algo-hashing"
+ },
+ {
+  "term": "universal hashing",
+  "meaning": "Choosing the hash function at random from a family in which two different keys collide with probability at most 1/m.",
+  "topic": "algo-hashing"
+ },
+ {
+  "term": "rehashing",
+  "meaning": "Making a new, larger table and inserting all keys again.",
+  "topic": "algo-hashing"
+ },
+ {
+  "term": "expected value",
+  "meaning": "The average result of a random experiment if you repeat it many times.",
+  "topic": "algo-hashing"
+ },
+ {
+  "term": "gcd",
+  "full": "Greatest common divisor",
+  "meaning": "The largest whole number that divides both numbers.",
+  "topic": "algo-hashing"
+ },
+ {
+  "term": "C(n, k)",
+  "full": "n choose k",
+  "meaning": "The number of ways to choose k items from n: n!/(k!(n−k)!).",
+  "topic": "algo-hashing"
+ },
+ {
+  "term": "greedy algorithm",
+  "meaning": "Takes the choice that looks best now and never changes it. It is not correct for every problem.",
+  "topic": "algo-greedy"
+ },
+ {
+  "term": "greedy choice property",
+  "meaning": "Some best answer contains the first greedy choice.",
+  "topic": "algo-greedy"
+ },
+ {
+  "term": "optimal substructure",
+  "meaning": "A best answer is built from best answers of smaller problems.",
+  "topic": "algo-greedy"
+ },
+ {
+  "term": "exchange argument",
+  "meaning": "A proof that swaps a part of a best answer for the greedy choice and shows that the answer does not get worse.",
+  "topic": "algo-greedy"
+ },
+ {
+  "term": "counterexample",
+  "meaning": "One example for which a statement is false. It is enough to disprove the statement.",
+  "topic": "algo-greedy"
+ },
+ {
+  "term": "activity selection",
+  "meaning": "Choosing the most meetings without overlap. Always take the one that finishes earliest.",
+  "topic": "algo-greedy"
+ },
+ {
+  "term": "fractional knapsack",
+  "meaning": "Filling a bag when items may be cut. Taking the best value ÷ weight first is optimal.",
+  "topic": "algo-greedy"
+ },
+ {
+  "term": "job sequencing",
+  "meaning": "Choosing unit-time jobs with deadlines and profits to earn the most.",
+  "topic": "algo-greedy"
+ },
+ {
+  "term": "prefix-free code",
+  "meaning": "A code in which no code word is the beginning of another one, so it can be decoded without doubt. Also called prefix code.",
+  "topic": "algo-greedy"
+ },
+ {
+  "term": "Huffman coding",
+  "meaning": "Builds an optimal prefix-free code by joining the two smallest frequencies again and again.",
+  "topic": "algo-greedy"
+ },
+ {
+  "term": "frequency",
+  "meaning": "How many times a letter or key occurs.",
+  "topic": "algo-greedy"
+ },
+ {
+  "term": "Kraft inequality",
+  "meaning": "Σ 2^(−lᵢ) ≤ 1. A binary prefix code with the lengths lᵢ exists if and only if this holds.",
+  "topic": "algo-greedy"
+ },
+ {
+  "term": "internal node",
+  "meaning": "A tree node that has at least one child.",
+  "topic": "algo-greedy"
+ },
+ {
+  "term": "greedy colouring",
+  "meaning": "Gives each vertex in turn the smallest colour number that no coloured neighbour has.",
+  "topic": "algo-greedy"
+ },
+ {
+  "term": "Δ",
+  "full": "Delta, maximum degree",
+  "meaning": "The largest number of neighbours that any vertex of the graph has.",
+  "topic": "algo-greedy"
+ },
+ {
+  "term": "DP",
+  "full": "Dynamic programming",
+  "meaning": "Solves each different subproblem once, stores the answer and uses it again.",
+  "topic": "algo-dp"
+ },
+ {
+  "term": "overlapping subproblems",
+  "meaning": "The same smaller problems come up many times, so storing their answers saves work.",
+  "topic": "algo-dp"
+ },
+ {
+  "term": "memoisation",
+  "meaning": "Top-down dynamic programming: recursion that first looks in a table for the answer.",
+  "topic": "algo-dp"
+ },
+ {
+  "term": "tabulation",
+  "meaning": "Bottom-up dynamic programming: loops fill a table from small problems to large ones.",
+  "topic": "algo-dp"
+ },
+ {
+  "term": "0/1 knapsack",
+  "meaning": "Filling a bag of capacity W when each item is taken whole or not at all. DP solves it in Θ(nW).",
+  "topic": "algo-dp"
+ },
+ {
+  "term": "unbounded knapsack",
+  "meaning": "Knapsack in which each item may be used any number of times.",
+  "topic": "algo-dp"
+ },
+ {
+  "term": "pseudo-polynomial",
+  "meaning": "Polynomial in the value of a number such as W, but exponential in the number of bits needed to write it.",
+  "topic": "algo-dp"
+ },
+ {
+  "term": "subset sum",
+  "meaning": "Asks whether some of the given numbers add to exactly T.",
+  "topic": "algo-dp"
+ },
+ {
+  "term": "subsequence",
+  "meaning": "Letters or items in their original order, possibly with gaps.",
+  "topic": "algo-dp"
+ },
+ {
+  "term": "substring",
+  "meaning": "A part of a string without gaps.",
+  "topic": "algo-dp"
+ },
+ {
+  "term": "LCS",
+  "full": "Longest common subsequence",
+  "meaning": "The longest sequence that is a subsequence of both strings.",
+  "topic": "algo-dp"
+ },
+ {
+  "term": "LIS",
+  "full": "Longest increasing subsequence",
+  "meaning": "The longest subsequence of an array in which every item is larger than the one before.",
+  "topic": "algo-dp"
+ },
+ {
+  "term": "shortest common supersequence",
+  "meaning": "The shortest string that contains both strings as subsequences. Its length is m + n − LCS.",
+  "topic": "algo-dp"
+ },
+ {
+  "term": "matrix chain multiplication",
+  "meaning": "Finding the bracket order that multiplies a row of matrices with the fewest number multiplications.",
+  "topic": "algo-dp"
+ },
+ {
+  "term": "edit distance",
+  "meaning": "The least number of insertions, deletions and replacements that turn one string into another.",
+  "topic": "algo-dp"
+ },
+ {
+  "term": "Kadane’s method",
+  "meaning": "Finds the largest sum of neighbouring array items in one pass, Θ(n).",
+  "topic": "algo-dp"
+ },
+ {
+  "term": "optimal binary search tree",
+  "meaning": "A search tree with the least total search cost when you know how often each key is searched.",
+  "topic": "algo-dp"
+ },
+ {
+  "term": "Held-Karp",
+  "meaning": "A DP for the travelling salesman problem that takes O(n²·2ⁿ).",
+  "topic": "algo-dp"
+ },
+ {
+  "term": "travelling salesman problem",
+  "meaning": "Finding the cheapest round trip that visits every city exactly once.",
+  "topic": "algo-dp"
+ },
+ {
+  "term": "coin change",
+  "meaning": "Paying an amount with the fewest coins. Greedy is right for some coin sets only; dynamic programming is always right.",
+  "topic": "algo-dp"
+ },
+ {
+  "term": "divide and conquer",
+  "meaning": "Splits a problem into independent smaller ones, solves them by recursion and combines the answers.",
+  "topic": "algo-divide-conquer"
+ },
+ {
+  "term": "Karatsuba",
+  "meaning": "A way to multiply long numbers with 3 half-size products in place of 4. It takes Θ(n^1.585).",
+  "topic": "algo-divide-conquer"
+ },
+ {
+  "term": "Strassen",
+  "meaning": "A way to multiply matrices with 7 block products in place of 8. It takes Θ(n^2.81).",
+  "topic": "algo-divide-conquer"
+ },
+ {
+  "term": "closest pair of points",
+  "meaning": "The two points in a set that are nearest to each other. Found in Θ(n log n) for points in a plane.",
+  "topic": "algo-divide-conquer"
+ },
+ {
+  "term": "bitonic array",
+  "meaning": "An array that first rises and then falls. You can search it in Θ(log n).",
+  "topic": "algo-divide-conquer"
+ },
+ {
+  "term": "rotated sorted array",
+  "meaning": "A sorted array whose front part was moved to the end.",
+  "topic": "algo-divide-conquer"
+ },
+ {
+  "term": "maximum subarray",
+  "meaning": "The block of neighbouring items with the largest sum.",
+  "topic": "algo-divide-conquer"
+ },
+ {
+  "term": "quickselect",
+  "meaning": "Finds the k-th smallest item by partitioning and going into one side only. Average Θ(n), worst Θ(n²).",
+  "topic": "algo-divide-conquer"
+ },
+ {
+  "term": "median",
+  "meaning": "The middle item when the items are sorted. With an even number of items it is usually the mean of the two middle ones.",
+  "topic": "algo-divide-conquer"
+ },
+ {
+  "term": "median of medians",
+  "meaning": "A way to choose a good pivot with groups of 5. It makes selection Θ(n) in the worst case.",
+  "topic": "algo-divide-conquer"
+ },
+ {
+  "term": "fast power",
+  "meaning": "Computes xⁿ by squaring, with Θ(log n) multiplications.",
+  "topic": "algo-divide-conquer"
+ },
+ {
+  "term": "graph",
+  "meaning": "A set of vertices joined by edges.",
+  "topic": "algo-traversal"
+ },
+ {
+  "term": "vertex",
+  "meaning": "A point of a graph. The plural is vertices.",
+  "topic": "algo-traversal"
+ },
+ {
+  "term": "edge",
+  "meaning": "A connection between two vertices. It can have a direction and a weight.",
+  "topic": "algo-traversal"
+ },
+ {
+  "term": "V, E",
+  "meaning": "The number of vertices and the number of edges of a graph.",
+  "topic": "algo-traversal"
+ },
+ {
+  "term": "directed graph",
+  "meaning": "A graph in which every edge has one direction.",
+  "topic": "algo-traversal"
+ },
+ {
+  "term": "undirected graph",
+  "meaning": "A graph whose edges can be used in both directions.",
+  "topic": "algo-traversal"
+ },
+ {
+  "term": "degree",
+  "meaning": "The number of edges at a vertex.",
+  "topic": "algo-traversal"
+ },
+ {
+  "term": "in-degree",
+  "meaning": "The number of edges that come into a vertex of a directed graph.",
+  "topic": "algo-traversal"
+ },
+ {
+  "term": "cycle",
+  "meaning": "A path that comes back to its start without using an edge twice.",
+  "topic": "algo-traversal"
+ },
+ {
+  "term": "adjacency list",
+  "meaning": "For each vertex, a list of its neighbours. It needs Θ(V + E) space.",
+  "topic": "algo-traversal"
+ },
+ {
+  "term": "adjacency matrix",
+  "meaning": "A V × V table that shows which edges exist. It needs Θ(V²) space.",
+  "topic": "algo-traversal"
+ },
+ {
+  "term": "BFS",
+  "full": "Breadth-first search",
+  "meaning": "Visits a graph level by level with a queue. It finds paths with the fewest edges.",
+  "topic": "algo-traversal"
+ },
+ {
+  "term": "DFS",
+  "full": "Depth-first search",
+  "meaning": "Goes as deep as possible, then steps back. It uses recursion or a stack.",
+  "topic": "algo-traversal"
+ },
+ {
+  "term": "queue",
+  "meaning": "A waiting line: the item that came first leaves first.",
+  "topic": "algo-traversal"
+ },
+ {
+  "term": "stack",
+  "meaning": "A pile: the item that came last leaves first.",
+  "topic": "algo-traversal"
+ },
+ {
+  "term": "discovery time d[u]",
+  "meaning": "The clock value when DFS enters the vertex u.",
+  "topic": "algo-traversal"
+ },
+ {
+  "term": "finish time f[u]",
+  "meaning": "The clock value when DFS leaves the vertex u.",
+  "topic": "algo-traversal"
+ },
+ {
+  "term": "tree edge",
+  "meaning": "An edge through which a search first reaches a new vertex.",
+  "topic": "algo-traversal"
+ },
+ {
+  "term": "back edge",
+  "meaning": "An edge to an ancestor that DFS has not finished yet. In a directed graph it proves a cycle.",
+  "topic": "algo-traversal"
+ },
+ {
+  "term": "forward edge",
+  "meaning": "An edge to a deeper descendant that DFS reached earlier in another way.",
+  "topic": "algo-traversal"
+ },
+ {
+  "term": "cross edge",
+  "meaning": "An edge to a finished vertex that is not a descendant.",
+  "topic": "algo-traversal"
+ },
+ {
+  "term": "diameter",
+  "meaning": "The largest shortest-path distance between any two vertices of a graph.",
+  "topic": "algo-traversal"
+ },
+ {
+  "term": "DAG",
+  "full": "Directed acyclic graph",
+  "meaning": "A directed graph without a directed cycle.",
+  "topic": "algo-traversal"
+ },
+ {
+  "term": "topological order",
+  "meaning": "An order of the vertices of a DAG in which every edge goes from left to right.",
+  "topic": "algo-traversal"
+ },
+ {
+  "term": "Kahn’s method",
+  "meaning": "Finds a topological order by removing vertices with in-degree 0 again and again.",
+  "topic": "algo-traversal"
+ },
+ {
+  "term": "connected component",
+  "meaning": "A piece of an undirected graph in which every vertex can reach every other one, and to which no further vertex can be added.",
+  "topic": "algo-traversal"
+ },
+ {
+  "term": "SCC",
+  "full": "Strongly connected component",
+  "meaning": "A group of vertices in a directed graph in which each can reach every other one, and to which no further vertex can be added.",
+  "topic": "algo-traversal"
+ },
+ {
+  "term": "Kosaraju’s method",
+  "meaning": "Finds the SCCs with two DFS runs, the second one on the graph with all edges reversed.",
+  "topic": "algo-traversal"
+ },
+ {
+  "term": "Tarjan’s method",
+  "meaning": "Finds the SCCs with a single DFS.",
+  "topic": "algo-traversal"
+ },
+ {
+  "term": "bipartite graph",
+  "meaning": "A graph whose vertices can get 2 colours so that every edge joins different colours. It has no odd cycle.",
+  "topic": "algo-traversal"
+ },
+ {
+  "term": "bridge",
+  "meaning": "An edge whose removal disconnects a connected graph.",
+  "topic": "algo-traversal"
+ },
+ {
+  "term": "cut vertex",
+  "meaning": "A vertex whose removal disconnects a connected graph. Also called articulation point.",
+  "topic": "algo-traversal"
+ },
+ {
+  "term": "low[v]",
+  "meaning": "The smallest discovery time that can be reached from the subtree of v with at most one back edge.",
+  "topic": "algo-traversal"
+ },
+ {
+  "term": "neighbour",
+  "meaning": "A vertex joined to another one by an edge.",
+  "topic": "algo-traversal"
+ },
+ {
+  "term": "path",
+  "meaning": "A way from vertex to vertex along edges.",
+  "topic": "algo-traversal"
+ },
+ {
+  "term": "spanning tree",
+  "meaning": "A set of V − 1 edges that joins all vertices of a connected graph without a cycle.",
+  "topic": "algo-mst"
+ },
+ {
+  "term": "MST",
+  "full": "Minimum spanning tree",
+  "meaning": "A spanning tree with the smallest total weight.",
+  "topic": "algo-mst"
+ },
+ {
+  "term": "cut",
+  "meaning": "A split of the vertices into two groups.",
+  "topic": "algo-mst"
+ },
+ {
+  "term": "crossing edge",
+  "meaning": "An edge whose two ends are in different groups of a cut.",
+  "topic": "algo-mst"
+ },
+ {
+  "term": "cut property",
+  "meaning": "A lightest edge across any cut is in some MST. If it is the only lightest one, it is in every MST.",
+  "topic": "algo-mst"
+ },
+ {
+  "term": "cycle property",
+  "meaning": "An edge that is strictly the heaviest in some cycle is in no MST.",
+  "topic": "algo-mst"
+ },
+ {
+  "term": "Kruskal’s algorithm",
+  "meaning": "Takes the edges in sorted order and keeps each one that joins two different components.",
+  "topic": "algo-mst"
+ },
+ {
+  "term": "Prim’s algorithm",
+  "meaning": "Grows one tree by always adding the lightest edge that leaves it.",
+  "topic": "algo-mst"
+ },
+ {
+  "term": "union-find",
+  "meaning": "Keeps track of separate groups. It can tell if two items are in the same group and can join two groups. Also called disjoint-set structure.",
+  "topic": "algo-mst"
+ },
+ {
+  "term": "union by rank",
+  "meaning": "When two union-find trees are joined, the leader with the smaller rank goes under the other. If the ranks are equal, either may go under, and the rank of the new leader grows by 1.",
+  "topic": "algo-mst"
+ },
+ {
+  "term": "rank",
+  "meaning": "A number stored at the leader of a union-find tree. It is an upper limit for the height of the tree.",
+  "topic": "algo-mst"
+ },
+ {
+  "term": "path compression",
+  "meaning": "After a find, all vertices on the way point straight to the leader.",
+  "topic": "algo-mst"
+ },
+ {
+  "term": "Fibonacci heap",
+  "meaning": "A special heap in which making a key smaller costs O(1) amortised. It gives the best bounds for Prim and Dijkstra.",
+  "topic": "algo-mst"
+ },
+ {
+  "term": "sparse graph",
+  "meaning": "A graph with few edges, close to V.",
+  "topic": "algo-mst"
+ },
+ {
+  "term": "dense graph",
+  "meaning": "A graph with many edges, close to V².",
+  "topic": "algo-mst"
+ },
+ {
+  "term": "bottleneck path",
+  "meaning": "A path whose largest edge is as small as possible. Paths inside an MST have this property.",
+  "topic": "algo-mst"
+ },
+ {
+  "term": "maximum spanning tree",
+  "meaning": "A spanning tree with the largest total weight.",
+  "topic": "algo-mst"
+ },
+ {
+  "term": "Kₙ",
+  "full": "Complete graph",
+  "meaning": "A graph with n vertices in which every two vertices are joined. With labelled vertices it has n^(n−2) spanning trees.",
+  "topic": "algo-mst"
+ },
+ {
+  "term": "K(m, n)",
+  "full": "Complete bipartite graph",
+  "meaning": "Two groups of m and n vertices in which every vertex is joined to all vertices of the other group.",
+  "topic": "algo-mst"
+ },
+ {
+  "term": "matrix tree theorem",
+  "meaning": "The number of spanning trees is a cofactor of the matrix (degrees − adjacency).",
+  "topic": "algo-mst"
+ },
+ {
+  "term": "cofactor",
+  "meaning": "The determinant that is left after deleting one row and one column, with a plus or minus sign. If the row and column have the same number, the sign is plus.",
+  "topic": "algo-mst"
+ },
+ {
+  "term": "determinant",
+  "meaning": "One number computed from a square matrix. For the rows (a, b), (c, d) it is ad − bc.",
+  "topic": "algo-mst"
+ },
+ {
+  "term": "pendant edge",
+  "meaning": "An edge to a vertex of degree 1.",
+  "topic": "algo-mst"
+ },
+ {
+  "term": "key (Prim)",
+  "meaning": "The weight of the lightest edge that joins a vertex to the tree built so far.",
+  "topic": "algo-mst"
+ },
+ {
+  "term": "weight",
+  "meaning": "A number on an edge, for example its length or its cost.",
+  "topic": "algo-shortest-paths"
+ },
+ {
+  "term": "δ(s, v)",
+  "full": "Delta, shortest distance",
+  "meaning": "The length of a shortest path from s to v.",
+  "topic": "algo-shortest-paths"
+ },
+ {
+  "term": "relaxation",
+  "meaning": "Checks if going through u makes the way to v shorter, and if so stores the new distance.",
+  "topic": "algo-shortest-paths"
+ },
+ {
+  "term": "source",
+  "meaning": "The start vertex s from which all distances are measured.",
+  "topic": "algo-shortest-paths"
+ },
+ {
+  "term": "triangle inequality",
+  "meaning": "δ(s, v) ≤ δ(s, u) + w(u, v) for every edge u → v, if no negative cycle can be reached from s.",
+  "topic": "algo-shortest-paths"
+ },
+ {
+  "term": "negative cycle",
+  "meaning": "A cycle whose weights add to less than 0. If you can reach it, shortest distances behind it do not exist.",
+  "topic": "algo-shortest-paths"
+ },
+ {
+  "term": "Dijkstra’s algorithm",
+  "meaning": "Fixes the open vertex with the smallest distance again and again. It needs non-negative weights.",
+  "topic": "algo-shortest-paths"
+ },
+ {
+  "term": "Bellman-Ford",
+  "meaning": "Relaxes all edges V − 1 times. It allows negative weights and takes O(VE).",
+  "topic": "algo-shortest-paths"
+ },
+ {
+  "term": "Floyd-Warshall",
+  "meaning": "Finds the distances between all pairs in Θ(V³) with three loops. k is the outermost loop.",
+  "topic": "algo-shortest-paths"
+ },
+ {
+  "term": "shortest path tree",
+  "meaning": "A tree that contains one shortest path from the source to every vertex that can be reached.",
+  "topic": "algo-shortest-paths"
+ },
+ {
+  "term": "tight edge",
+  "meaning": "An edge u → v with δ(s, u) + w(u, v) = δ(s, v). With positive weights it lies on some shortest path from s to v.",
+  "topic": "algo-shortest-paths"
+ },
+ {
+  "term": "transitive closure",
+  "meaning": "A table that tells for every pair whether j can be reached from i.",
+  "topic": "algo-shortest-paths"
+ },
+ {
+  "term": "longest path in a DAG",
+  "meaning": "The path with the largest total weight in a graph without directed cycles. Found in topological order with max in place of min, in Θ(V + E).",
+  "topic": "algo-shortest-paths"
+ },
+ {
+  "term": "closed walk",
+  "meaning": "A walk along edges that ends where it started. It may use an edge more than once.",
+  "topic": "algo-shortest-paths"
+ },
+ {
+  "term": "shortest path with at most k edges",
+  "meaning": "d_k(v), the smallest weight of a path from s to v that uses k edges or fewer. It never grows when k grows.",
+  "topic": "algo-shortest-paths"
+ }
+]

@@ -1,0 +1,1271 @@
+{
+ "id": "compiler",
+ "name": "Compiler Design",
+ "sources": [
+  {
+   "title": "GATE CS 2021 paper with keys (both sets)",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2021/cs_2021.pdf"
+  },
+  {
+   "title": "GATE CS 2022 paper with key",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf"
+  },
+  {
+   "title": "GATE CS 2023 paper",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf"
+  },
+  {
+   "title": "GATE CS 2024 Set 1 paper",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf"
+  },
+  {
+   "title": "GATE CS 2024 Set 2 paper",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf"
+  },
+  {
+   "title": "GATE CS 2025 Set 1 paper",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf"
+  },
+  {
+   "title": "GATE CS 2025 Set 2 paper",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2025/CS22025.pdf"
+  },
+  {
+   "title": "GATE CS 2026 Set 1 paper",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf"
+  },
+  {
+   "title": "GATE CS 2026 Set 2 paper",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf"
+  },
+  {
+   "title": "GATE CS 2021 final key",
+   "url": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf"
+  },
+  {
+   "title": "GATE CS 2023 final key",
+   "url": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2023/CS_ANS_GATE2023.pdf"
+  },
+  {
+   "title": "GATE CS 2025 Set 1 key",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS1_Keys.pdf"
+  },
+  {
+   "title": "GATE CS 2025 Set 2 key",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS2_Keys.pdf"
+  },
+  {
+   "title": "GATE CS 2026 Set 1 key",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS1_Keys.pdf"
+  },
+  {
+   "title": "GATE CS 2026 Set 2 key",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS2_Keys.pdf"
+  },
+  {
+   "title": "GATE CS 2024 Set 1 final key",
+   "url": "https://gate2024.iisc.ac.in/wp-content/uploads/2024/CS1FinalAnswerKey.pdf"
+  },
+  {
+   "title": "GATE CS 2024 Set 2 final key",
+   "url": "https://gate2024.iisc.ac.in/wp-content/uploads/2024/CS2FinalAnswerKey.pdf"
+  },
+  {
+   "title": "Cornell CS 4120 notes: LR parsing",
+   "url": "https://www.cs.cornell.edu/courses/cs4120/2023sp/notes/lr/"
+  },
+  {
+   "title": "Stanford CS143 handout: LALR parsing",
+   "url": "https://web.stanford.edu/class/archive/cs/cs143/cs143.1128/handouts/140%20LALR%20Parsing.pdf"
+  },
+  {
+   "title": "NYU compilers lecture 13: runtime environments",
+   "url": "https://cs.nyu.edu/~gottlieb/courses/2000s/2007-08-fall/compilers/lectures/lecture-13.html"
+  },
+  {
+   "title": "FSU COP5621 chapter 6 handout: intermediate code generation",
+   "url": "https://cs.fsu.edu/~whalley/cop5621/chap6.handout.pdf"
+  },
+  {
+   "title": "Cornell CS 4120 notes: dataflow analysis",
+   "url": "https://www.cs.cornell.edu/courses/cs4120/2023sp/notes/dataflow/"
+  },
+  {
+   "title": "Harvard CS153 lecture 20: dataflow analysis",
+   "url": "https://groups.seas.harvard.edu/courses/cs153/2019fa/lectures/Lec20-Dataflow-analysis.pdf"
+  },
+  {
+   "title": "CMU 15-411 slides: dataflow analysis",
+   "url": "https://www.cs.cmu.edu/afs/cs/academic/class/15411-s26/www/slides/13-dataflow2.pdf"
+  },
+  {
+   "title": "University of Rochester CSC 255/455: constant propagation",
+   "url": "https://www.cs.rochester.edu/~sree/courses/csc-255-455/spring-2022/static/09-fdfa-2.pdf"
+  },
+  {
+   "title": "GeeksforGeeks: three address code",
+   "url": "https://www.geeksforgeeks.org/three-address-code-compiler/"
+  },
+  {
+   "title": "GeeksforGeeks: backpatching",
+   "url": "https://www.geeksforgeeks.org/compiler-design/backpatching-in-compiler-design/"
+  },
+  {
+   "title": "Wikipedia: LL parser",
+   "url": "https://en.wikipedia.org/wiki/LL_parser"
+  },
+  {
+   "title": "Wikipedia: L-attributed grammar",
+   "url": "https://en.wikipedia.org/wiki/L-attributed_grammar"
+  },
+  {
+   "title": "Wikipedia: Basic block",
+   "url": "https://en.wikipedia.org/wiki/Basic_block"
+  },
+  {
+   "title": "Wikipedia: Data-flow analysis",
+   "url": "https://en.wikipedia.org/wiki/Data-flow_analysis"
+  },
+  {
+   "title": "Wikipedia: Constant folding",
+   "url": "https://en.wikipedia.org/wiki/Constant_folding"
+  },
+  {
+   "title": "Wikipedia: Common subexpression elimination",
+   "url": "https://en.wikipedia.org/wiki/Common_subexpression_elimination"
+  },
+  {
+   "title": "Wikipedia: Three-address code",
+   "url": "https://en.wikipedia.org/wiki/Three-address_code"
+  },
+  {
+   "title": "GATE CS 2021 paper, both sets (official)",
+   "url": "https://gate2027.iitm.ac.in/static/doc/download/2021/cs_2021.pdf"
+  },
+  {
+   "title": "NPTEL compilers, chapter 8: backpatching rules",
+   "url": "https://archive.nptel.ac.in/content/storage2/courses/106104072/chapter_8/8_48.htm"
+  },
+  {
+   "title": "INFLIBNET e-book: DAG construction with arrays and pointers",
+   "url": "https://ebooks.inflibnet.ac.in/csp10/chapter/dag-construction-reordering-and-labeling"
+  },
+  {
+   "title": "Wikipedia: Row- and column-major order",
+   "url": "https://en.wikipedia.org/wiki/Row-_and_column-major_order"
+  },
+  {
+   "title": "Wikipedia: Copy propagation",
+   "url": "https://en.wikipedia.org/wiki/Copy_propagation"
+  }
+ ],
+ "topics": [
+  {
+   "id": "compiler-lexical",
+   "title": "Compiler phases and lexical analysis",
+   "syllabus": [
+    "Lexical analysis, parsing, syntax-directed translation."
+   ],
+   "priority": "medium",
+   "priorityWhy": "In the 2022 to 2026 papers: 2023 (two), 2024 Set 2, 2025 Set 1 and both 2026 sets, all 1-mark questions.",
+   "mustKnow": [
+    "Phases in order: lexical analysis, syntax analysis, semantic analysis, intermediate code generation, code optimisation, code generation.",
+    "Lexer: characters → tokens. Parser: tokens → parse tree or syntax tree. Semantic analyser: tree → checked tree with types. Code generator: intermediate code → target code.",
+    "The front end depends on the source language, not on the target machine. The back end depends on the target machine, not on the source language.",
+    "The symbol table can be used by all phases. It stores names, types, scope and more. It can be a list, hash table or search tree.",
+    "Lexeme = the actual characters. Token = the class (such as id, number). Pattern = the rule, usually a regular expression.",
+    "Longest match rule: the lexer takes the longest prefix that matches some pattern. If two patterns match the same length, the rule written first wins (as in lex).",
+    "The lexer usually removes white space and comments.",
+    "Lexical errors: illegal character, string literal that is never closed.",
+    "Syntax errors: missing semicolon, unbalanced brackets. Semantic errors: type mismatch, undeclared variable.",
+    "A misspelled keyword such as \"fi\" is a valid identifier for the lexer. The error is found later.",
+    "Lexers are built from regular expressions → NFA → DFA. Regular expressions cannot check balanced brackets.",
+    "The parser asks the lexer for the next token. The lexer returns a pair (token name, attribute). For an identifier the attribute is usually a pointer to its symbol table entry."
+   ],
+   "formulas": [],
+   "shortcuts": [
+    {
+     "title": "Count tokens",
+     "steps": [
+      "Go left to right. Take the longest lexeme each time.",
+      "A string literal in quotes is one token. Operators such as ++, <=, == are one token.",
+      "Skip spaces and comments.",
+      "\"7z\" becomes two tokens: 7 and z."
+     ],
+     "validWhen": "The lexer uses longest match, and the token rules are those given in the question.",
+     "failsWhen": "The question gives other rules, for example a rule that makes 7z an error."
+    },
+    {
+     "title": "Name the error phase",
+     "steps": [
+      "Can the token itself not be formed? Lexical.",
+      "Tokens are fine but the order breaks the grammar? Syntax.",
+      "The grammar is fine but the meaning or type is wrong? Semantic."
+     ],
+     "validWhen": "C-like languages, one error at a time.",
+     "failsWhen": "Several errors on one line. Then judge each error alone."
+    }
+   ],
+   "traps": [
+    "The symbol table is not needed after parsing -> later phases also use it.",
+    "The symbol table is used only by the lexer -> all phases can use it.",
+    "\"x1\" is two tokens -> it is one identifier by longest match."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2026 Set 2, Q.35",
+     "type": "NAT",
+     "marks": 1,
+     "idea": "Tokens: identifier = letter followed by letters or digits; number = one or more digits; white space is skipped. How many tokens are in: x1 23mm 78 y 7z zz5 14A 8H AaYcD ?",
+     "solution": [
+      "x1 (1), 23 and mm (2), 78 (1), y (1), 7 and z (2).",
+      "zz5 (1), 14 and A (2), 8 and H (2), AaYcD (1).",
+      "Total = 1+2+1+1+2+1+2+2+1 = 13."
+     ],
+     "answer": "13",
+     "officialKey": "13",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf"
+    },
+    {
+     "ref": "GATE CS 2026 Set 1, Q.27",
+     "type": "MSQ",
+     "marks": 1,
+     "idea": "Three C lines. S1 assigns a string literal whose closing quote is missing to a char pointer. S2 is a correct char pointer declaration with a string. S3 assigns a string literal to an int pointer. A: S1 and S2 have syntax errors. B: S2 lexical, S3 syntax. C: S1 lexical, S3 semantic. D: S1 syntax, S3 semantic.",
+     "solution": [
+      "S1: the string never closes, so the token cannot be formed. Lexical error.",
+      "S2 has no error.",
+      "S3: the grammar is fine but the types do not match. Semantic error."
+     ],
+     "answer": "C",
+     "officialKey": "C",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf"
+    },
+    {
+     "ref": "GATE CS 2025 Set 1, Q.12",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "Which statement about the symbol table is false? A: it tracks the scope of variables. B: it can be a binary search tree. C: it is not needed after parsing. D: it is created during lexical analysis.",
+     "solution": [
+      "Semantic analysis, intermediate code and code generation all read types and addresses from it.",
+      "So C is false."
+     ],
+     "answer": "C",
+     "officialKey": "C",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf"
+    }
+   ]
+  },
+  {
+   "id": "compiler-ll",
+   "title": "Top-down parsing: FIRST, FOLLOW and LL(1)",
+   "syllabus": [
+    "Lexical analysis, parsing, syntax-directed translation."
+   ],
+   "priority": "high",
+   "priorityWhy": "Parsing appeared in 7 of the 8 papers from 2022 to 2026 (all except 2023). FIRST, FOLLOW or LL(1) was asked in both 2024 sets, both 2025 sets and 2026 Set 1.",
+   "mustKnow": [
+    "FIRST(α) = terminals that can begin a string derived from α. It also has ε if α can derive ε.",
+    "FOLLOW(A) = terminals that can come right after A in some sentential form. $ is in FOLLOW(start). FOLLOW never contains ε.",
+    "LL(1): scan Left to right, Leftmost derivation, 1 symbol of lookahead.",
+    "LL(1) table: put A → α in cell [A, t] for every t in FIRST(α) except ε. If α can derive ε, also put it in [A, t] for every t in FOLLOW(A), including $.",
+    "A grammar is LL(1) if and only if no cell has two rules.",
+    "A left-recursive grammar is never LL(1) (when all symbols are useful). A grammar with two rules of one variable that begin with the same terminal is not LL(1).",
+    "An ambiguous grammar is never LL(k) for any k.",
+    "Removing left recursion and left factoring are needed, but they do not guarantee that the result is LL(1).",
+    "Recursive descent is top-down with one procedure for each variable. It loops forever on left recursion. A predictive parser is one without backtracking.",
+    "Worked example: E → TE', E' → +TE' | ε, T → FT', T' → *FT' | ε, F → (E) | id. FIRST(E) = FIRST(T) = FIRST(F) = {(, id}. FIRST(E') = {+, ε}. FIRST(T') = {*, ε}.",
+    "Same grammar: FOLLOW(E) = FOLLOW(E') = {$, )}. FOLLOW(T) = FOLLOW(T') = {+, $, )}. FOLLOW(F) = {*, +, $, )}. It is LL(1).",
+    "LL(1) parser with a stack: start with $ and S (S on top). Top is a terminal: it must equal the input symbol, pop it and move on. Top is a variable A: use cell [A, input symbol], pop A and push the right side in reverse order. An empty cell is a syntax error.",
+    "Left recursion can be indirect: S → Aa | b, A → Sc | d. Substitute S into A first, then remove the direct left recursion."
+   ],
+   "formulas": [
+    {
+     "name": "LL(1) test for A → α | β",
+     "formula": "FIRST(α) ∩ FIRST(β) = ∅; at most one of α, β derives ε; and if β ⇒* ε then FIRST(α) ∩ FOLLOW(A) = ∅",
+     "when": "Check every pair of rules of every variable"
+    },
+    {
+     "name": "Remove direct left recursion",
+     "formula": "A → Aα | β becomes A → βA', A' → αA' | ε",
+     "when": "β does not begin with A, α is not ε"
+    },
+    {
+     "name": "Left factoring",
+     "formula": "A → αβ₁ | αβ₂ becomes A → αA', A' → β₁ | β₂",
+     "when": "α is the longest common prefix"
+    },
+    {
+     "name": "FOLLOW rules",
+     "formula": "For B → αAβ: add FIRST(β) − {ε} to FOLLOW(A). If β ⇒* ε or β is empty: add FOLLOW(B) to FOLLOW(A)",
+     "when": "Repeat until nothing changes"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Fast FOLLOW",
+     "steps": [
+      "Put $ in FOLLOW(start).",
+      "Look only at RIGHT sides where A appears.",
+      "What comes next? Add its FIRST without ε. If all of the rest can vanish, add FOLLOW of the left side.",
+      "Repeat until no set grows."
+     ],
+     "validWhen": "Always.",
+     "failsWhen": "You stop after one pass. Sets that depend on each other need more passes."
+    },
+    {
+     "title": "Fast LL(1) check",
+     "steps": [
+      "Look for left recursion or a common first terminal. If found (with useful symbols), it is not LL(1).",
+      "Skip variables that have only one rule.",
+      "If no rule of the variable can derive ε, only compare FIRST sets.",
+      "If two rules can, it is not LL(1). If one can, also compare the other FIRST sets with FOLLOW(A)."
+     ],
+     "validWhen": "Always, if you check every variable with two or more rules.",
+     "failsWhen": "You see no left recursion and no common prefix and stop there. FIRST/FOLLOW clashes can still exist."
+    }
+   ],
+   "traps": [
+    "ε goes into FOLLOW(A) when A → ε -> no, ε goes into FIRST(A). FOLLOW never has ε.",
+    "$ goes into FIRST(S) -> $ goes into FOLLOW(S).",
+    "Left factored and not left recursive means LL(1) -> not enough. Check FIRST and FOLLOW.",
+    "A → ε goes in the column ε -> there is no ε column. Use the FOLLOW(A) columns."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2024 Set 1, Q.38",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "Grammar: S → daT | (1); T → aS | bT | (2); R → (3) | ε. Given FIRST(S)={c,d,f}, FIRST(T)={a,b,ε}, FIRST(R)={c,ε}, FOLLOW(S)=FOLLOW(T)={c,f,$}, FOLLOW(R)={f}. Which choice is right? A: (1) Rf, (2) ε, (3) cTR. B: fR, ε, cTR. C: fR, cT, cR. D: Rf, cT, cR.",
+     "solution": [
+      "T has ε in FIRST but no visible rule gives it, so (2) = ε.",
+      "FIRST(S) needs c and f. Rf gives c (from R) and f (when R is ε). So (1) = Rf. This also gives FOLLOW(R) = {f}.",
+      "FIRST(R) needs c: (3) = cTR. Then FOLLOW(T) gets c from FIRST(R) and f from FOLLOW(R), as given."
+     ],
+     "answer": "A ((1) = Rf, (2) = ε, (3) = cTR)",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf"
+    },
+    {
+     "ref": "GATE CS 2024 Set 2, Q.40",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "Grammar: S → AaAb | BbBa; A → cS | ε; B → dS | ε. Which rules go in the LL(1) cells [S,c], [S,d], [A,b], [B,a]?",
+     "solution": [
+      "FIRST(AaAb) = {c, a}, so [S,c] = S → AaAb.",
+      "FIRST(BbBa) = {d, b}, so [S,d] = S → BbBa.",
+      "b is in FOLLOW(A), so [A,b] = A → ε.",
+      "a is in FOLLOW(B), so [B,a] = B → ε."
+     ],
+     "answer": "A (S→AaAb, S→BbBa, A→ε, B→ε)",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf"
+    },
+    {
+     "ref": "GATE CS 2025 Set 1, Q.46",
+     "type": "MSQ",
+     "marks": 2,
+     "idea": "Which are true? A: for A → ε, add ε to FIRST(A). B: the end marker goes in FIRST(S). C: for A → ε, add ε to FOLLOW(A). D: the end marker goes in FOLLOW(S), S the start symbol.",
+     "solution": [
+      "ε belongs only in FIRST sets. A true, C false.",
+      "$ belongs in FOLLOW(start). D true, B false."
+     ],
+     "answer": "A;D",
+     "officialKey": "A;D",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf"
+    },
+    {
+     "ref": "GATE CS 2025 Set 2, Q.51",
+     "type": "MSQ",
+     "marks": 2,
+     "idea": "G1: S → if E then S | if E then S else S | a; E → b. G2: S → if E then S | M; M → if E then M else S | c; E → b. Which are true? A: G1 is not LL(1), G2 is LL(1). B: G1 is LL(1), G2 is not. C: neither is LL(1). D: both are ambiguous.",
+     "solution": [
+      "Both grammars have two rules of S that can begin with \"if\". The cell [S, if] has two rules, so neither is LL(1).",
+      "G1: \"if b then if b then a else a\" has 2 parse trees. The else can go with either if.",
+      "G2: \"if b then if b then c else if b then c else c\" has 2 parse trees. The last else can go with the first if or with the third if.",
+      "So C and D are true."
+     ],
+     "answer": "C;D (neither is LL(1), both are ambiguous)",
+     "officialKey": "C;D",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2025/CS22025.pdf"
+    },
+    {
+     "ref": "GATE CS 2026 Set 1, Q.28",
+     "type": "MSQ",
+     "marks": 1,
+     "idea": "Which are true? A: an LL(1) parser uses backtracking. B: an LL(1) grammar must be left-recursive. C: an LL(1) grammar must be left-factored. D: LL(1) parsers are more powerful than SLR parsers.",
+     "solution": [
+      "A is false: the table gives one choice, so there is no backtracking.",
+      "B is false: left recursion breaks LL(1).",
+      "C is true: a common prefix would put two rules in one cell.",
+      "D is false: for example S → Sa | b is SLR(1) but not LL(1)."
+     ],
+     "answer": "C (an LL(1) grammar must be left-factored)",
+     "officialKey": "C",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf"
+    }
+   ]
+  },
+  {
+   "id": "compiler-lr",
+   "title": "Bottom-up parsing: LR(0), SLR, LALR, CLR",
+   "syllabus": [
+    "Lexical analysis, parsing, syntax-directed translation."
+   ],
+   "priority": "high",
+   "priorityWhy": "LR item sets, conflicts or parser classes were asked in 2022 (two), both 2024 sets, 2025 Set 2 and 2026 Set 2.",
+   "mustKnow": [
+    "Bottom-up (shift-reduce) parsing builds a rightmost derivation in reverse. LR = Left to right scan, Rightmost derivation in reverse.",
+    "A handle is the right side that must be reduced next. When it is reduced, it is at the top of the stack.",
+    "Viable prefix: a prefix of a right sentential form that does not go past the end of its handle. The LR(0) automaton accepts exactly the viable prefixes.",
+    "LR(0): reduce in every terminal column and $. SLR(1): reduce A → α only on FOLLOW(A). LALR(1): use merged lookaheads. CLR(1) or LR(1): use exact lookaheads.",
+    "Power of grammars: LR(0) ⊂ SLR(1) ⊂ LALR(1) ⊂ CLR(1). All strict.",
+    "Every LL(1) grammar is LR(1). An LL(1) grammar may fail to be LALR(1) or SLR(1).",
+    "LALR merges CLR states with the same core (same items, different lookaheads).",
+    "Merging can create new reduce-reduce conflicts. It never creates a new shift-reduce conflict.",
+    "No ambiguous grammar is LR(k). Yacc uses precedence rules to choose an action for ambiguous grammars.",
+    "LR(1) grammars describe exactly the deterministic context-free languages.",
+    "Closure: if A → α•Bβ is in the state, add B → •γ for every rule of B. In LR(1), with lookahead a on the first item, the new item gets lookaheads FIRST(βa).",
+    "An ε-rule A → ε gives the item A → •. It is a reduce item from the start.",
+    "In the LR table, ACTION holds shift, reduce, accept, error. GOTO holds moves on variables.",
+    "LALR but not SLR: S → L=R | R, L → *R | id, R → L.",
+    "CLR but not LALR: S → aAd | bBd | aBe | bAe, A → c, B → c.",
+    "S → XX, X → aX | b (augmented) has 7 LR(0), SLR and LALR states and 10 CLR states.",
+    "Dangling else gives a shift-reduce conflict on else. Yacc shifts by default, so the else joins the nearest if. For reduce-reduce Yacc uses the rule written first.",
+    "Operator grammar: no ε-rules and no two variables side by side in a right side. Operator precedence parsing works bottom-up on such grammars, using the relations <·, =· and ·> between terminals."
+   ],
+   "formulas": [
+    {
+     "name": "Number of states",
+     "formula": "LR(0) = SLR(1) = LALR(1) ≤ CLR(1)",
+     "when": "Same grammar"
+    },
+    {
+     "name": "Maximum number of reductions",
+     "formula": "n − 1",
+     "when": "n input tokens; the added rule S' → S is not counted; grammar has no ε-rules and no rules with a single symbol on the right side"
+    },
+    {
+     "name": "Number of shifts",
+     "formula": "n",
+     "when": "n input tokens, successful parse"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Find the smallest class fast",
+     "steps": [
+      "S' → S• is the accept action, only on $. It never clashes with a shift. But a second completed item in the same state clashes with it on $ in LR(0) (example: S → Ab | c, A → S).",
+      "Look only at LR(0) states with a completed item A → α• that also have a shift on a terminal or a second completed item (S' → S• counts as one here).",
+      "No such state: LR(0), and so also SLR, LALR and CLR.",
+      "Check with FOLLOW: a shift symbol of that state is in FOLLOW(A), or two FOLLOW sets overlap (for S' → S• take {$}) → not SLR.",
+      "Then find the real lookaheads for that state, joined over equal cores. No clash → LALR(1).",
+      "Clash only after joining → CLR(1) but not LALR(1). Clash even before joining → not LR(1)."
+     ],
+     "validWhen": "Always, if you check every state that has a completed item.",
+     "failsWhen": "The grammar is ambiguous. Then it is in none of these classes, so stop at once."
+    },
+    {
+     "title": "Count LR(0) shift-reduce conflicts",
+     "steps": [
+      "List the states that have a completed item. Leave out S' → S•, which is accept.",
+      "In LR(0) the reduce fills every terminal column.",
+      "So each terminal shift in that state is one conflict cell. Count cells."
+     ],
+     "validWhen": "The question asks about LR(0) table entries.",
+     "failsWhen": "The question asks for the number of states with conflicts, or is about SLR. For SLR use only FOLLOW columns."
+    },
+    {
+     "title": "GOTO size",
+     "steps": [
+      "Move the dot over the symbol in every item that allows it. These are the kernel items.",
+      "Add closure items for each variable after a dot. Keep going for new variables.",
+      "Count kernel + closure items, each once."
+     ],
+     "validWhen": "Always.",
+     "failsWhen": "You forget rules reached through a second variable, or ε items."
+    }
+   ],
+   "traps": [
+    "LALR has fewer states than SLR -> they have the same number.",
+    "If CLR has no conflict then LALR has none -> false. Reduce-reduce conflicts can appear after merging.",
+    "Every LL(1) grammar is SLR(1) or LALR(1) -> false. It is only sure to be LR(1).",
+    "LR(0) reduces only on FOLLOW -> that is SLR. LR(0) reduces on all terminals."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2026 Set 2, Q.41",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "LR(0) parsing of S → ACB, A → aA | ε, C → cC | ε, B → bB | b. How many shift-reduce conflicts are in the ACTION table? A: 2. B: 3. C: 4. D: 5.",
+     "solution": [
+      "Start state: item A → • with shift on a. 1 conflict.",
+      "State after a: A → • with shift on a. 1 conflict.",
+      "State after A: C → • with shift on c. 1 conflict.",
+      "State after c: C → • with shift on c. 1 conflict.",
+      "State after b: B → b• with shift on b. 1 conflict.",
+      "Total 5."
+     ],
+     "answer": "D (5)",
+     "officialKey": "D",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf"
+    },
+    {
+     "ref": "GATE CS 2025 Set 2, Q.40",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "Which class fits S → Aa | bAc | dc | bda, A → d? A: neither LALR(1) nor SLR(1). B: CLR(1) but not LALR(1). C: LALR(1) but not SLR(1). D: both LALR(1) and SLR(1).",
+     "solution": [
+      "FOLLOW(A) = {a, c}.",
+      "After d at the start: A → d• and S → d•c. Shift on c, and c is in FOLLOW(A). SLR conflict.",
+      "After bd: A → d• and S → bd•a. Shift on a, and a is in FOLLOW(A). SLR conflict.",
+      "Exact lookaheads for A → d•: after d it is only a. After bd it is only c. No conflict.",
+      "The two states have different cores, so LALR does not merge them."
+     ],
+     "answer": "C",
+     "officialKey": "C",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2025/CS22025.pdf"
+    },
+    {
+     "ref": "GATE CS 2022, Q.29",
+     "type": "NAT",
+     "marks": 1,
+     "idea": "Augmented grammar: S' → S, S → S+R | R, R → R*P | P, P → (S) | id. How many items are in GOTO of {S' → S•, S → S•+R} on +?",
+     "solution": [
+      "Kernel: S → S+•R.",
+      "Closure on R: R → •R*P, R → •P.",
+      "Closure on P: P → •(S), P → •id.",
+      "Total 5."
+     ],
+     "answer": "5",
+     "officialKey": "5",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf"
+    },
+    {
+     "ref": "GATE CS 2024 Set 2, Q.65",
+     "type": "NAT",
+     "marks": 2,
+     "idea": "Augmented grammar with S' → S; S → SS | Aa | bAc | Bc | bBa; A → d#; B → @. I₀ is the LR(0) start state. How many items are in GOTO(I₀, S)?",
+     "solution": [
+      "Kernel: S' → S• and S → S•S. That is 2.",
+      "Closure on S adds 5 items: •SS, •Aa, •bAc, •Bc, •bBa.",
+      "Closure on A adds A → •d#. Closure on B adds B → •@.",
+      "Total 2 + 5 + 2 = 9."
+     ],
+     "answer": "9",
+     "officialKey": "9",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf"
+    },
+    {
+     "ref": "GATE CS 2022, Q.13",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "Which is true? A: if LR(1) has no reduce-reduce conflict then LALR(1) has none. B: the symbol table is used only in lexical analysis. C: data flow analysis is needed for run-time memory management. D: LR(1) parsing is enough for deterministic context-free languages.",
+     "solution": [
+      "A is false: merging can create reduce-reduce conflicts.",
+      "B and C are false.",
+      "D is true: every DCFL has an LR(1) grammar."
+     ],
+     "answer": "D",
+     "officialKey": "D",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf"
+    }
+   ]
+  },
+  {
+   "id": "compiler-sdt",
+   "title": "Syntax-directed translation",
+   "syllabus": [
+    "Lexical analysis, parsing, syntax-directed translation."
+   ],
+   "priority": "high",
+   "priorityWhy": "Asked in every year from 2022 to 2026 (6 of the 8 papers).",
+   "mustKnow": [
+    "SDD = grammar + attributes + semantic rules. SDT scheme = grammar with program actions placed inside right sides.",
+    "Synthesized attribute of a node: computed from its children (or its own attributes). Inherited attribute: computed from its parent, its siblings or itself.",
+    "Terminals have only synthesized attributes, given by the lexer.",
+    "S-attributed: only synthesized attributes. It can be evaluated bottom-up during LR parsing.",
+    "L-attributed: an inherited attribute of Xⱼ in A → X₁…Xₙ uses only inherited attributes of A and attributes of X₁…Xⱼ₋₁ (its left siblings), or attributes of Xⱼ itself if that makes no cycle. Synthesized attributes are also allowed.",
+    "Every S-attributed SDD is L-attributed. The reverse is false.",
+    "Every L-attributed SDD can be evaluated in one depth-first, left-to-right walk.",
+    "An attribute grammar is an SDD whose rules have no side effects.",
+    "The dependency graph shows the evaluation order. If it has a cycle, no order exists. Otherwise use any topological order.",
+    "L-attributed SDDs on LL(1) grammars can be evaluated during parsing. On an LR grammar, bottom-up evaluation is not always possible.",
+    "In a usual expression grammar, operators farther from the start symbol bind tighter. Left recursion gives left associativity. Right recursion gives right associativity.",
+    "Syntax tree (AST): a compact parse tree without extra variables and brackets."
+   ],
+   "formulas": [
+    {
+     "name": "Value of a binary string",
+     "formula": "I → I₁B: I.val = 2·I₁.val + B.val",
+     "when": "Most significant bit first"
+    },
+    {
+     "name": "Value of a binary fraction",
+     "formula": "F → B F₁: F.val = (B.val + F₁.val)/2;  F → B: F.val = B.val/2",
+     "when": "Bits after the point, left to right"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Read precedence instead of drawing the tree",
+     "steps": [
+      "Find which operator is nearer to the start symbol. It is done last.",
+      "Left recursive rule → group from the left.",
+      "Rewrite the input with brackets, then use the meaning given in the rules (# may mean ×)."
+     ],
+     "validWhen": "Unambiguous expression grammars with one operator per level, and rules that only combine values.",
+     "failsWhen": "Rules that print, count or use inherited attributes. Then walk the tree."
+    },
+    {
+     "title": "Classify an SDD in one look",
+     "steps": [
+      "For each rule, look at the attribute on the LEFT of \"=\".",
+      "It belongs to the head: synthesized. It belongs to a right-side symbol: inherited.",
+      "Any inherited one → not S-attributed.",
+      "An inherited one that uses a symbol to its right, or a synthesized attribute of the head → not L-attributed."
+     ],
+     "validWhen": "Always.",
+     "failsWhen": "You judge by names such as .val or .type. Look at the position, not the name."
+    },
+    {
+     "title": "Order of printed output",
+     "steps": [
+      "Actions at the end of rules run in the order of reductions (bottom-up).",
+      "For actions in the middle, walk the tree depth-first, left to right, and treat the action as a leaf."
+     ],
+     "validWhen": "Schemes that can run in a single left-to-right pass.",
+     "failsWhen": "The action uses a value not computed yet."
+    }
+   ],
+   "traps": [
+    "L-attributed means only inherited attributes -> it may also have synthesized ones.",
+    "# or % always means the same as in C -> use only the meaning in the given rules.",
+    "The rule for ε adds nothing -> check. The ε-rule may have its own value."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2022, Q.65",
+     "type": "NAT",
+     "marks": 2,
+     "idea": "Rules: S → S₁ # T {multiply}, S → T; T → T₁ % R {divide}, T → R; R → id. Find the value of 20 # 10 % 5 # 8 % 2 % 2.",
+     "solution": [
+      "% is deeper in the grammar, so it is done first and from the left.",
+      "10/5 = 2. 8/2/2 = 2.",
+      "# means multiply: 20 × 2 × 2 = 80."
+     ],
+     "answer": "80",
+     "officialKey": "80",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf"
+    },
+    {
+     "ref": "GATE CS 2024 Set 1, Q.37",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "S → DHTU adds the four values. D → M D₁: 5 + D₁, D → ε: −5. H → L H₁: 5·10 + H₁, H → ε: −10. T → C T₁: 5·100 + T₁, T → ε: −5. U → K: 5. Find S.val for the input MMLK. A: 45. B: 50. C: 55. D: 65.",
+     "solution": [
+      "D from MM: 5 + 5 − 5 = 5.",
+      "H from L: 50 − 10 = 40.",
+      "T from ε: −5. U: 5.",
+      "Sum = 5 + 40 − 5 + 5 = 45."
+     ],
+     "answer": "A (45)",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf"
+    },
+    {
+     "ref": "GATE CS 2025 Set 2, Q.22",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "Rule 1: R → AB with B.i = R.i − 1, A.i = B.i, R.i = A.i + 1. Rule 2: P → CD with P.i = C.i + D.i, D.i = C.i + 2. Rule 3: Q → EF with Q.i = E.i + F.i. For each rule, say if it is S-attributed and if it is L-attributed.",
+     "solution": [
+      "Rule 1: A.i uses B.i, a right sibling. Not L-attributed, so not S-attributed. (Its three rules also depend on each other in a circle.)",
+      "Rule 2: D.i uses C.i, a left sibling. L-attributed. D.i is inherited, so not S-attributed.",
+      "Rule 3: only a synthesized attribute. Both."
+     ],
+     "answer": "C (rule 1 neither; rule 2 only L-attributed; rule 3 both)",
+     "officialKey": "C",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2025/CS22025.pdf"
+    },
+    {
+     "ref": "GATE CS 2023, Q.60",
+     "type": "NAT",
+     "marks": 2,
+     "idea": "N → I # F adds the two values. I → I₁B: 2·I₁ + B; I → B: B. F → BF₁: (B + F₁)/2; F → B: B/2. Find the value for 10#011.",
+     "solution": [
+      "I for 10 = 2.",
+      "F for 011: last 1 gives 0.5. Next 1 gives (1 + 0.5)/2 = 0.75. First 0 gives (0 + 0.75)/2 = 0.375.",
+      "Sum = 2.375."
+     ],
+     "answer": "2.375",
+     "officialKey": "2.374 to 2.376",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf"
+    },
+    {
+     "ref": "GATE CS 2026 Set 1, Q.53",
+     "type": "MSQ",
+     "marks": 2,
+     "idea": "SDD1: D → T V {V.type = T.type}; T → int | float {T.type}; V → V₁ id {V₁.type = V.type; put(id, V.type)}; V → id {put(id, V.type)}. SDD2: D → D₁ id {put(id, D₁.type); D.type = D₁.type}; D → T id {put(id, T.type); D.type = T.type}; T → int | float {T.type}. In SDD1, D.type = T.type is also set. Which are true? A: both grammars give the same language. B: SDD2 is S-attributed with only synthesized attributes. C: SDD1 is L-attributed with only inherited attributes. D: both put the same entries in the symbol table.",
+     "solution": [
+      "Both grammars give: int or float, then one or more id. A is true.",
+      "SDD2: D.type and T.type belong to the head of their rules, so all are synthesized. B is true.",
+      "SDD1: V.type is inherited, but T.type is synthesized. So \"only inherited\" is false. C is false.",
+      "In both, every id is stored with the declared type. D is true."
+     ],
+     "answer": "A;B;D",
+     "officialKey": "A;B;D",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf"
+    }
+   ]
+  },
+  {
+   "id": "compiler-runtime",
+   "title": "Runtime environments",
+   "syllabus": [
+    "Runtime environments."
+   ],
+   "priority": "low",
+   "priorityWhy": "Rare: in the 2022 to 2026 papers only 2023 Q.36 is directly on it. But it is named in the syllabus.",
+   "mustKnow": [
+    "Memory areas: code, static (global) data, heap, stack. The stack holds activation records. The heap holds data that can outlive the call.",
+    "Activation tree: one node for each call. Children are the calls made by that activation, left to right.",
+    "Calls happen in preorder of the activation tree. Returns happen in postorder.",
+    "At any moment, the live activations are the current node and all its ancestors. They are the records on the stack.",
+    "Activation record fields: actual parameters, returned value, control link, access link, saved machine status, local data, temporaries.",
+    "Control link (dynamic link) points to the activation record of the caller.",
+    "Access link (static link) points to the most recent activation of the procedure that directly encloses this one in the source text. It is used for non-local names. (If procedures are passed as parameters, the link is passed along with them.)",
+    "Static allocation fixes all addresses at compile time. It cannot support recursion or data whose size is known only at run time.",
+    "Stack allocation supports recursion. Locals die when the call returns.",
+    "Heap allocation is needed when data must live after the call returns and its size or number is not known at compile time. Static data also lives after the call, but it is fixed at compile time.",
+    "A display is an array of pointers, one for each nesting level. It avoids following a chain of access links.",
+    "Static (lexical) scoping: a free name refers to the nearest enclosing block in the source text. Dynamic scoping: it refers to the most recent live call that declares the name.",
+    "Call by value copies the value. Call by reference passes the address. Copy-restore (value-result) copies in, then copies back at return. Call by name re-evaluates the argument text at each use.",
+    "Calling sequence: the caller evaluates and stores the arguments, the return address and the old frame pointer; the callee saves registers and sets up its locals. The return sequence undoes this and jumps back."
+   ],
+   "formulas": [
+    {
+     "name": "Access link hops for a variable",
+     "formula": "n_p − n_a links",
+     "when": "Procedure at nesting depth n_p uses a variable declared at depth n_a, static scoping"
+    },
+    {
+     "name": "Stack depth",
+     "formula": "Maximum number of records = number of nodes on the longest root-to-leaf path of the activation tree",
+     "when": "Counting main as one record"
+    },
+    {
+     "name": "Access link of a called procedure",
+     "formula": "follow n_p − n_q + 1 access links, starting from the caller's record",
+     "when": "Caller p at nesting depth n_p calls q at depth n_q, static scoping, q not passed as a parameter. For n_q = n_p + 1 this is 0 links: the caller itself"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Activation tree questions",
+     "steps": [
+      "Write main as the root.",
+      "Trace the code. For each call, add a child to the function that made the call.",
+      "Children go left to right in time order.",
+      "For call order use preorder. For return order use postorder."
+     ],
+     "validWhen": "Sequential programs, one thread.",
+     "failsWhen": "You attach a call to main when another function made it."
+    }
+   ],
+   "traps": [
+    "Control link and access link are the same -> control link is the caller, access link is the enclosing procedure in the text.",
+    "C needs access links -> standard C has no nested functions, so it does not.",
+    "Recursion works with static allocation -> it needs one record for each live call."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2023, Q.36",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "main calls f1(), then f2(2), then f3(). f1 and f3 make no calls. f2(X) first calls f3(). Then if X is 1 it returns f1(), else it returns X times f2(X−1). Which activation tree is right?",
+     "solution": [
+      "Root main has children f1, f2(2), f3.",
+      "f2(2) calls f3, then f2(1).",
+      "f2(1) calls f3, then f1.",
+      "Tree: main → (f1, f2 → (f3, f2 → (f3, f1)), f3)."
+     ],
+     "answer": "A (main → (f1, f2 → (f3, f2 → (f3, f1)), f3))",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf"
+    }
+   ]
+  },
+  {
+   "id": "compiler-icg",
+   "title": "Intermediate code, basic blocks and flow graphs",
+   "syllabus": [
+    "Intermediate code generation."
+   ],
+   "priority": "medium",
+   "priorityWhy": "Asked in 2021 Set 2, 2024 Set 1 and both 2025 sets. Counting basic blocks came twice for 2 marks.",
+   "mustKnow": [
+    "Intermediate forms: syntax tree, DAG, postfix, three-address code (3AC), control flow graph. The symbol table is NOT an intermediate form of the program. It is a table of facts about names.",
+    "Three-address code: at most one operator on the right side. Forms: x = y op z, x = op y, x = y, goto L, if x relop y goto L, param x, call p,n, return y, x = y[i], x[i] = y, x = &y, x = *y, *x = y.",
+    "Quadruple: (op, arg1, arg2, result). Easy to move instructions, because results have names.",
+    "Triple: (op, arg1, arg2). A result is named by its position. It saves names for temporaries, but moving code is hard.",
+    "Indirect triples: a separate list of pointers to triples. Reorder the pointer list, not the triples.",
+    "x[i] = y needs two triples, because it has three operands (x, i, y) and one triple holds only two.",
+    "Postfix example: (a+b)*(c+d) becomes ab+cd+*. Postfix needs no brackets.",
+    "Basic block: control enters only at the first instruction and leaves only at the last.",
+    "Leaders: the first instruction, every jump target, and every instruction right after a jump (conditional or not).",
+    "A block runs from one leader up to just before the next leader.",
+    "Flow graph edge B1 → B2: a jump goes from the end of B1 to B2, or B2 follows B1 and B1 does not end with an unconditional jump.",
+    "Backpatching: leave jump targets empty, keep them in lists, and fill them later. It allows one-pass code for Boolean expressions and for flow-of-control statements.",
+    "makelist(i) makes a list with instruction i. merge(p1, p2) joins two lists. backpatch(p, i) writes target i into every jump in list p.",
+    "Short circuit: in B1 || B2, B2 is evaluated only if B1 is false. In B1 && B2, only if B1 is true.",
+    "Static single assignment (SSA) is not named in the syllabus. Idea: each variable is assigned once in the text, and φ-functions join values."
+   ],
+   "formulas": [
+    {
+     "name": "1-D array address",
+     "formula": "base + (i − low)·w",
+     "when": "base = address of the first element, low = smallest index, w = element size. Same meaning in the two rows below"
+    },
+    {
+     "name": "2-D array address, row-major",
+     "formula": "base + ((i − l1)·n2 + (j − l2))·w",
+     "when": "n2 = number of columns = u2 − l2 + 1"
+    },
+    {
+     "name": "2-D array address, column-major",
+     "formula": "base + ((j − l2)·n1 + (i − l1))·w",
+     "when": "n1 = number of rows = u1 − l1 + 1"
+    },
+    {
+     "name": "Backpatch for B → B1 || M B2",
+     "formula": "backpatch(B1.falselist, M.instr); truelist = merge(B1.truelist, B2.truelist); falselist = B2.falselist",
+     "when": "M marks the start of B2"
+    },
+    {
+     "name": "Backpatch for B → B1 && M B2",
+     "formula": "backpatch(B1.truelist, M.instr); truelist = B2.truelist; falselist = merge(B1.falselist, B2.falselist)",
+     "when": "M marks the start of B2"
+    },
+    {
+     "name": "Backpatch for B → !B1",
+     "formula": "truelist = B1.falselist; falselist = B1.truelist",
+     "when": "Always"
+    },
+    {
+     "name": "Backpatch for if, if-else, while",
+     "formula": "if (B) M S1: backpatch(B.truelist, M); nextlist = merge(B.falselist, S1.nextlist).  if (B) M1 S1 N else M2 S2: backpatch(B.truelist, M1); backpatch(B.falselist, M2); nextlist = merge(S1.nextlist, N.nextlist, S2.nextlist).  while M1 (B) M2 S1: backpatch(S1.nextlist, M1); backpatch(B.truelist, M2); nextlist = B.falselist; emit goto M1",
+     "when": "M = index of the next instruction. N emits an empty goto that jumps over the else part. nextlist = jumps that must go to the code after the statement"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Count basic blocks",
+     "steps": [
+      "Mark instruction 1.",
+      "Mark every jump target.",
+      "Mark the instruction after every jump.",
+      "Number of blocks = number of different marked instructions.",
+      "Block size = gap between neighbouring marks. For the last block, count up to the end."
+     ],
+     "validWhen": "All jump targets are inside the code listed.",
+     "failsWhen": "A target outside the code is counted. It is not a leader here."
+    }
+   ],
+   "traps": [
+    "Only the target of a jump starts a block -> the instruction after a conditional jump also does.",
+    "The same leader is counted twice -> use a set of marks.",
+    "Triples are easy to reorder -> that is quadruples and indirect triples.",
+    "ENTRY and EXIT are basic blocks to count -> count them only if the question says so."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2024 Set 1, Q.39",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "A 15-line three-address code. Line 9 is a conditional jump to 11. Line 12 is a conditional jump to 4. Line 14 is a conditional jump to 3. There are no other jumps. Give the number of basic blocks and the size of the largest block. A: 6 and 6. B: 6 and 7. C: 7 and 7. D: 7 and 6.",
+     "solution": [
+      "Leaders: 1; targets 11, 4, 3; after jumps 10, 13, 15.",
+      "Sorted: 1, 3, 4, 10, 11, 13, 15. That is 7 blocks.",
+      "Sizes: 2, 1, 6, 1, 2, 2, 1. Largest is 6 (lines 4 to 9)."
+     ],
+     "answer": "D (7 basic blocks, largest has 6 instructions)",
+     "officialKey": "D",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf"
+    },
+    {
+     "ref": "GATE CS 2025 Set 1, Q.52",
+     "type": "NAT",
+     "marks": 2,
+     "idea": "A 17-line three-address code, lines 1001 to 1017. Line 1009 jumps conditionally to 1003. Line 1011 jumps conditionally to 1002. Line 1017 jumps conditionally to 1013. No other jumps. How many basic blocks?",
+     "solution": [
+      "Leaders: 1001; targets 1003, 1002, 1013; after jumps 1010, 1012.",
+      "1017 is the last line, so nothing follows it.",
+      "6 different leaders, so 6 blocks."
+     ],
+     "answer": "6",
+     "officialKey": "6 to 6",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf"
+    },
+    {
+     "ref": "GATE CS 2025 Set 2, Q.21",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "Can backpatching generate code in one pass for (I) Boolean expressions and (II) flow-of-control statements? A: only I. B: only II. C: both. D: neither.",
+     "solution": [
+      "Unknown targets are kept in lists and filled later in both cases.",
+      "So both are true."
+     ],
+     "answer": "C (both)",
+     "officialKey": "C",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2025/CS22025.pdf"
+    },
+    {
+     "ref": "GATE CS 2021 Set 2, Q.13",
+     "type": "MSQ",
+     "marks": 1,
+     "idea": "Which of these is/are NOT an intermediate representation of the source program? A: three-address code. B: abstract syntax tree. C: control flow graph. D: symbol table.",
+     "solution": [
+      "Three-address code, syntax tree and control flow graph all hold the program itself, in another form.",
+      "The symbol table only stores facts about names (type, scope, address). You cannot rebuild the program from it."
+     ],
+     "answer": "Only the symbol table (D)",
+     "officialKey": "D",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2021/cs_2021.pdf"
+    }
+   ]
+  },
+  {
+   "id": "compiler-local-opt",
+   "title": "Local optimisation and common subexpression elimination",
+   "syllabus": [
+    "Local optimisation, Data flow analyses: constant propagation, liveness analysis, common subexpression elimination."
+   ],
+   "priority": "medium",
+   "priorityWhy": "Named in the syllabus. A direct 2-mark question on common subexpressions came in 2021 Set 2 and in 2026 Set 1.",
+   "mustKnow": [
+    "Local optimisation works inside one basic block. Global optimisation works across blocks of one procedure.",
+    "Common subexpression elimination (CSE): if x op y was already computed and x and y have not changed since, reuse the old value.",
+    "An expression x op y is available at a point if EVERY path from entry to that point computes it, and after the last computation neither x nor y is assigned.",
+    "Available expressions: forward analysis, meet is intersection. Entry starts with ∅. All other blocks start with the full set.",
+    "An assignment to x kills every expression that uses x as an operand. If only the variable that held the result changes, the expression is still available. The compiler then keeps the value in a new temporary.",
+    "x = x + y does not make x + y available, because x changes right after the computation.",
+    "DAG of a basic block: leaves are initial values and constants. Inner nodes are operators. Before making a node, look for one with the same operator and the same children. If it exists, reuse it. This finds local common subexpressions.",
+    "Copy propagation: after x = y, use y in place of x while neither changes.",
+    "Dead code elimination: remove an assignment whose value is never used later, if it has no side effects.",
+    "Constant folding: compute constant expressions at compile time. Example: 2*3 becomes 6.",
+    "Algebraic simplification: x + 0 = x, x * 1 = x. Strength reduction: replace a costly operator by a cheaper one, such as x*2 by x+x.",
+    "Loop-invariant code motion moves a computation whose value does not change in the loop to before the loop. It is a loop (global) optimisation.",
+    "An array store a[j] = y may change a[i], because i and j may be equal. After it, an old a[i] cannot be reused. A store through an unknown pointer can change even more.",
+    "CSE may first regroup a sum: in p + x + 3 the compiler can use an old x + 3, because integer addition is associative."
+   ],
+   "formulas": [
+    {
+     "name": "Available expressions",
+     "formula": "IN[B] = ∩ OUT[P] over predecessors P;  OUT[B] = GEN[B] ∪ (IN[B] − KILL[B])",
+     "when": "IN[entry] = ∅; other OUT sets start as the set of all expressions"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Is this expression redundant here?",
+     "steps": [
+      "Walk backwards from the point along every path.",
+      "On each path you must meet the same expression before you meet an assignment to one of its operands.",
+      "In x = x + y walk backwards: you meet the write to x first, so x + y is not available after it.",
+      "A path that reaches the start of the program without meeting the expression fails.",
+      "If one path fails, it is not redundant."
+     ],
+     "validWhen": "Always for full redundancy. It is the definition of available.",
+     "failsWhen": "The question asks about partial redundancy, where one path is enough."
+    },
+    {
+     "title": "DAG by value numbers",
+     "steps": [
+      "Give each initial variable a number.",
+      "For each statement x = y op z, look up (op, number of y, number of z).",
+      "Found: reuse. Not found: new node.",
+      "Move the label x to that node.",
+      "For + and *, sort the two child numbers first."
+     ],
+     "validWhen": "Straight-line code without array or pointer writes. The sort step needs a commutative operator.",
+     "failsWhen": "There are array stores or pointer writes. They can change values you cannot see."
+    }
+   ],
+   "traps": [
+    "The same text means a common subexpression -> an operand may have changed in between.",
+    "Computed on one path is enough -> available needs all paths.",
+    "a = g*k followed by a = c*4 kills g*k -> no. Only a change to g or k kills it."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2026 Set 1, Q.42",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "Flow graph: B1 goes to B2 and B3; both go to B4; B4 goes to B5. B1: a=b+i. B2: a=g*k; f=d−f; a=c*4. B3: t=g*k; b=c+m. B4: x=g*k; y=b+i. B5: z=c+m. Which expressions are redundant in B4 and B5? A: {b+i}, {c+m}. B: {g*k}, {c+m}. C: {g*k, b+i}, {}. D: {g*k}, {}.",
+     "solution": [
+      "g*k is computed in both B2 and B3, and g and k never change. Redundant in B4.",
+      "b+i comes from B1, but B3 assigns b. On that path it is killed. Not redundant.",
+      "c+m is computed only in B3. The path through B2 does not have it. Not redundant in B5."
+     ],
+     "answer": "D (B4: {g*k}, B5: { })",
+     "officialKey": "D",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf"
+    },
+    {
+     "ref": "GATE CS 2021 Set 2, Q.30",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "C code: z = x+3+y->f1+y->f2; for (i=0; i<200; i=i+2) { if (z>i) { p = p+x+3; q = q+y->f1; } else { p = p+y->f2; q = q+x+3; } }. y points to a struct on the heap. x, y, z, p, q, i are in registers. After common subexpression elimination, how many additions and how many dereferences (y->f1 or y->f2) are done? A: 403 and 102. B: 203 and 2. C: 303 and 102. D: 303 and 2.",
+     "solution": [
+      "Before the loop: t1 = x+3, t2 = y->f1, t3 = y->f2, z = t1+t2+t3. That is 3 additions and 2 dereferences.",
+      "x, y and the fields never change, so t1, t2, t3 stay valid.",
+      "The loop runs 100 times. In either branch: one addition for p, one for q, and one for i = i+2. That is 3 per round, 300 in all.",
+      "Additions = 3 + 300 = 303. Dereferences = 2."
+     ],
+     "answer": "D (303 additions and 2 dereferences)",
+     "officialKey": "D",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2021/cs_2021.pdf"
+    }
+   ]
+  },
+  {
+   "id": "compiler-constprop",
+   "title": "Constant propagation",
+   "syllabus": [
+    "Local optimisation, Data flow analyses: constant propagation, liveness analysis, common subexpression elimination."
+   ],
+   "priority": "medium",
+   "priorityWhy": "Named in the syllabus. No direct question was found in the 2021-2026 papers. Constant folding appeared as an option in 2024 Set 2 and 2025 Set 1.",
+   "mustKnow": [
+    "Constant propagation: if a variable surely has one constant value at a point, replace its use by that constant.",
+    "Constant folding is different. It computes an operation on constants, such as 3 + 4. The two are used together, because one opens chances for the other.",
+    "It is a forward data flow analysis.",
+    "Each variable has one of these values: UNDEF (nothing known yet), a constant c, or NAC (not a constant).",
+    "During the analysis a value only goes down: UNDEF → c → NAC. So it changes at most two times, and the analysis always stops.",
+    "For x = y + z: both constants → x is their sum. If y or z is NAC → x is NAC. Otherwise → x is UNDEF.",
+    "The transfer functions are monotone but not distributive. So the usual iterative answer is safe, but it can miss some constants.",
+    "Example: path 1 has x=2, y=3. Path 2 has x=3, y=2. After the join, z = x + y is 5 on both paths. But the analysis has x = NAC and y = NAC, so z = NAC.",
+    "If a condition becomes a known constant, one branch can never run. It can be removed as unreachable code.",
+    "A value read from input, or passed in as an unknown parameter, is NAC."
+   ],
+   "formulas": [
+    {
+     "name": "Meet at a join",
+     "formula": "UNDEF ∧ v = v;  NAC ∧ v = NAC;  c ∧ c = c;  c1 ∧ c2 = NAC when c1 ≠ c2",
+     "when": "For each variable separately"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Do it by hand",
+     "steps": [
+      "Walk forward. Keep a small table: variable → value.",
+      "At a join, compare the tables from all incoming edges. Same constant: keep it. Different: NAC.",
+      "For a loop, also check what the back edge brings. If it brings a different value, the variable is NAC at the loop start.",
+      "Replace uses, then fold."
+     ],
+     "validWhen": "Gives the same safe answer as the iterative method if you repeat until nothing changes.",
+     "failsWhen": "You ignore the back edge of a loop."
+    }
+   ],
+   "traps": [
+    "Constant folding and constant propagation are the same -> folding computes, propagation replaces a variable by its value.",
+    "If a variable has constants on both paths it is constant -> only if both constants are equal.",
+    "The iterative method finds every constant -> it may miss some, because it is not distributive."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2024 Set 2, Q.21",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "Match the phase with what belongs to it. Phases: lexical analyser, syntax analyser, intermediate code generator, code optimiser. Items: token, parse tree, abstract syntax tree, constant folding. A: lexical–folding, syntax–abstract tree, intermediate–parse tree, optimiser–token. B: lexical–token, syntax–parse tree, intermediate–abstract tree, optimiser–folding. C: lexical–token, syntax–abstract tree, intermediate–parse tree, optimiser–folding. D: lexical–folding, syntax–parse tree, intermediate–token, optimiser–abstract tree.",
+     "solution": [
+      "Lexical analyser → token.",
+      "Syntax analyser → parse tree.",
+      "Intermediate code generator → abstract syntax tree.",
+      "Code optimiser → constant folding."
+     ],
+     "answer": "B (lexical–token, syntax–parse tree, intermediate–abstract syntax tree, optimiser–constant folding)",
+     "officialKey": "B",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf"
+    }
+   ]
+  },
+  {
+   "id": "compiler-dataflow",
+   "title": "Data flow analysis and liveness",
+   "syllabus": [
+    "Local optimisation, Data flow analyses: constant propagation, liveness analysis, common subexpression elimination."
+   ],
+   "priority": "high",
+   "priorityWhy": "Liveness or data flow equations were asked in 2021 Set 2, 2023, 2025 Set 1 and 2026 Set 2, mostly for 2 marks.",
+   "mustKnow": [
+    "A variable is live at a point if some path from that point reaches a use of it before any new assignment to it.",
+    "Liveness is a backward analysis. The meet is union. Start with empty sets.",
+    "USE[B] = variables read in B before any write in B. DEF[B] = variables written in B.",
+    "In x = x + 1, x is read first. So x is in USE if there was no earlier write in the block.",
+    "Liveness is used for register allocation and for removing dead code.",
+    "Reaching definitions: which assignments may reach a point. Forward, union, start empty.",
+    "Available expressions: forward, intersection.",
+    "Very busy (anticipated) expressions: on every path from here the expression is computed before an operand changes. Backward, intersection.",
+    "Memory aid: \"some path\" → union. \"All paths\" → intersection. About the past → forward. About the future → backward.",
+    "Within a block, if S2 follows S1 then OUT(S1) = IN(S2). For one statement: IN(S) = USE(S) ∪ (OUT(S) − DEF(S)).",
+    "The iterative method repeats until no set changes. The final answer does not depend on the order of visiting blocks. Only the speed does.",
+    "Two variables that are live at the same time normally need different registers."
+   ],
+   "formulas": [
+    {
+     "name": "Liveness",
+     "formula": "OUT[B] = ∪ IN[S] over successors S;  IN[B] = USE[B] ∪ (OUT[B] − DEF[B])",
+     "when": "OUT[exit] = ∅ unless the question says some variables are needed later"
+    },
+    {
+     "name": "Reaching definitions",
+     "formula": "IN[B] = ∪ OUT[P] over predecessors P;  OUT[B] = GEN[B] ∪ (IN[B] − KILL[B])",
+     "when": "OUT[entry] = ∅"
+    },
+    {
+     "name": "Available expressions",
+     "formula": "IN[B] = ∩ OUT[P] over predecessors P;  OUT[B] = GEN[B] ∪ (IN[B] − KILL[B])",
+     "when": "OUT[entry] = ∅, other sets start full"
+    },
+    {
+     "name": "Very busy expressions",
+     "formula": "OUT[B] = ∩ IN[S] over successors S;  IN[B] = GEN[B] ∪ (OUT[B] − KILL[B])",
+     "when": "OUT[exit] = ∅, other sets start full. Here GEN = expressions computed in B before any change of their operands"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Check one variable at one point",
+     "steps": [
+      "Start at the point. Follow the arrows forward.",
+      "You see a read of v first on some path: v is live.",
+      "Every path has a write first, or ends: v is dead."
+     ],
+     "validWhen": "Always. It is the definition, so it gives the same answer as the equations.",
+     "failsWhen": "You stop after one path. You need all paths to say \"dead\"."
+    },
+    {
+     "title": "Kill options fast in liveness MCQs",
+     "steps": [
+      "Find where the options differ.",
+      "Check only that variable in that block with the one-variable method.",
+      "Repeat until one option is left."
+     ],
+     "validWhen": "MCQ with full sets as options.",
+     "failsWhen": "NAT or MSQ. Then compute all sets."
+    },
+    {
+     "title": "Solve full liveness",
+     "steps": [
+      "Write USE and DEF for each block.",
+      "Start from the last block and go backwards.",
+      "Loop: go round again until no set changes."
+     ],
+     "validWhen": "Always.",
+     "failsWhen": "You stop after one round in a graph with a loop."
+    }
+   ],
+   "traps": [
+    "Liveness is forward because we follow paths forward by eye -> the equations send facts backward.",
+    "A variable written in a block is never live at its start -> it is live if it is read before the write.",
+    "OUT[B] uses predecessors -> for liveness it uses successors.",
+    "Forgetting the back edge -> a variable used at the loop top is live at the loop end."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2026 Set 2, Q.45",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "B1: a=b+c. B2: d=a+e. B3: e=a+f. B4: g=d+e. Edges: B1→B2, B1→B3, B3→B1, B2→B4. Find the live variables at the exit of each block. A: B1{a,b,c,e,f}, B2{d,e}, B3{b,c,e,f}, B4∅. B: B1∅, B2{d,e}, B3{a,c,f}, B4∅. C: like A but B3{c,e,f}. D: B1∅, B2{d,e,f}, B3{a,b,c,e,f}, B4∅.",
+     "solution": [
+      "OUT[B4] = ∅, IN[B4] = {d,e} = OUT[B2].",
+      "IN[B2] = {a,e}.",
+      "OUT[B3] = IN[B1]. B1 reads b and c, so b is in OUT[B3]. This removes B and C.",
+      "OUT[B1] includes a (B2 reads it). This removes D.",
+      "Full check: OUT[B1] = {a,b,c,e,f}, IN[B1] = {b,c,e,f} = OUT[B3]."
+     ],
+     "answer": "A (B1{a,b,c,e,f}, B2{d,e}, B3{b,c,e,f}, B4∅)",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf"
+    },
+    {
+     "ref": "GATE CS 2023, Q.37",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "B1: i=m−1, j=n, a=10. B2: i=i+1, j=j−1. B3: a=20. B4: i=a+1. Edges: B1→B2, B2→B3, B2→B4, B3→B4, B4→B2, B4→exit. Find the live variables at the exit of each block.",
+     "solution": [
+      "B2 reads i and j. B4 reads a.",
+      "IN[B2] = {a,i,j}. a is live because B2 can go straight to B4.",
+      "OUT[B1] = {a,i,j} and OUT[B4] = {a,i,j}.",
+      "B4 writes i before B2 reads it, so i is dead at the exit of B2 and B3. Both have {a,j}."
+     ],
+     "answer": "D (B1{a,i,j}, B2{a,j}, B3{a,j}, B4{a,i,j})",
+     "officialKey": "D",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf"
+    },
+    {
+     "ref": "GATE CS 2025 Set 1, Q.13",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "Which optimisation uses live variable analysis? A: run-time function call management. B: register assignment to variables. C: strength reduction. D: constant folding.",
+     "solution": [
+      "Two variables can share a register if they are not live together.",
+      "So register assignment needs liveness."
+     ],
+     "answer": "B (register assignment to variables)",
+     "officialKey": "B",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf"
+    },
+    {
+     "ref": "GATE CS 2021 Set 2, Q.38",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "USE(S), IN(S), OUT(S) = variables used in S, live at the entry of S, live at the exit of S. A basic block has S1 followed by S2. Which holds? A: OUT(S1) = IN(S2). B: OUT(S1) = IN(S1) ∪ USE(S1). C: OUT(S1) = IN(S2) ∪ OUT(S2). D: OUT(S1) = USE(S1) ∪ IN(S2).",
+     "solution": [
+      "The exit of S1 and the entry of S2 are the same point of the program.",
+      "OUT is the union of IN over all successors. S1 has one successor, S2.",
+      "So OUT(S1) = IN(S2)."
+     ],
+     "answer": "A (OUT(S1) = IN(S2))",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2021/cs_2021.pdf"
+    }
+   ]
+  }
+ ],
+ "unverified": [
+  "No question on constant propagation itself was found in the 2021-2026 papers. The PYQ there covers only constant folding.",
+  "The 2021 topic counts for questions not shown here come from GATE Overflow tags, not from solving those questions."
+ ]
+}

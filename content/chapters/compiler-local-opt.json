@@ -1,0 +1,526 @@
+{
+ "id": "compiler-local-opt",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "Why the compiler cleans up its own code"
+  },
+  {
+   "t": "p",
+   "text": "Intermediate code is produced piece by piece, without looking around. So it repeats work: it computes the same sum twice, copies values for no reason, or multiplies two constants while the program runs. An **optimisation** is a change that makes the code faster or smaller but never changes its result."
+  },
+  {
+   "t": "p",
+   "text": "Optimisations are named by how much code they look at:"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Local**: inside one **basic block** (a run of instructions entered only at the top and left only at the bottom).",
+    "**Global**: across all blocks of one procedure. This needs **data flow analysis**.",
+    "**Peephole**: a small window of a few neighbouring instructions slides over the code. It removes things like a load right after a store of the same value, or a jump to a jump."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Local work is easy because a block has no jumps inside. If you know the values at its start, you know everything up to its end."
+  },
+  {
+   "t": "h",
+   "text": "The standard improvements"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Name",
+    "What it does",
+    "Example"
+   ],
+   "rows": [
+    [
+     "Constant folding",
+     "compute constants now, not at run time",
+     "2 * 3 → 6"
+    ],
+    [
+     "Constant propagation",
+     "replace a variable by its known constant",
+     "after x = 4: x + y → 4 + y"
+    ],
+    [
+     "Common subexpression elimination (CSE)",
+     "reuse a value already computed",
+     "t2 = a + b → t2 = t1"
+    ],
+    [
+     "Copy propagation",
+     "after x = y, use y in place of x while neither changes",
+     "z = x + 1 → z = y + 1"
+    ],
+    [
+     "Dead code elimination",
+     "remove an assignment whose value is never used later and that has no side effect",
+     "x = 5 with no later use → removed"
+    ],
+    [
+     "Algebraic simplification",
+     "use rules of arithmetic",
+     "x + 0 → x,  x * 1 → x"
+    ],
+    [
+     "Strength reduction",
+     "replace a costly operator by a cheap one",
+     "x * 2 → x + x"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "A **side effect** is something other than storing the result, such as printing or calling a function. An assignment with a side effect cannot simply be removed."
+  },
+  {
+   "t": "p",
+   "text": "One change opens the door for the next, so compilers repeat them. CSE turns an expression into a copy. Copy propagation removes the uses of the copy. Then the copy is dead and can go."
+  },
+  {
+   "t": "example",
+   "title": "A chain of improvements",
+   "problem": "Improve this block. Only f and g are needed afterwards.  1: a = 6   2: b = a * 2   3: c = x + y   4: d = c   5: e = x + y   6: f = e * b   7: g = d + 0",
+   "steps": [
+    "Propagate a = 6 into line 2 and fold: b = 12. Propagate b into line 6: f = e * 12.",
+    "CSE: x + y was computed in line 3, and x and y have not changed. So line 5 becomes e = c.",
+    "Copy propagation: line 6 becomes f = c * 12, line 7 becomes g = c + 0.",
+    "Algebra: g = c.",
+    "Dead code: a, b, d and e are no longer used, so lines 1, 2, 4 and 5 go."
+   ],
+   "answer": "c = x + y;  f = c * 12;  g = c   (3 instructions instead of 7)"
+  },
+  {
+   "t": "h",
+   "text": "Common subexpressions: same text is not enough"
+  },
+  {
+   "t": "p",
+   "text": "An occurrence of `x op y` is a **common subexpression** (it is **redundant**) if the same expression was already computed and neither x nor y has been assigned since. The operands decide, not the text."
+  },
+  {
+   "t": "code",
+   "code": "1: p = a + b\n2: q = a + b      same value as line 1: q = p\n3: a = q * 2      a changes: every expression with a is dead now\n4: r = a + b      must be computed again"
+  },
+  {
+   "t": "p",
+   "text": "Three cases confuse many students:"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**The result variable changes.** In `p = a + b; p = 0; q = a + b` the value a + b is still valid, because a and b did not change. Only its holder p is lost. The compiler saves it first in a new temporary: `t = a + b; p = t; p = 0; q = t`.",
+    "**The target is also an operand.** After `x = x + y` the expression x + y is **not** available. It was computed with the old x, and x has a new value now.",
+    "**Other groupings.** In `p + x + 3` the machine would compute (p + x) + 3. Integer addition is associative, so the compiler may group it as p + (x + 3) and reuse an old x + 3. Exam questions may expect this."
+   ]
+  },
+  {
+   "t": "example",
+   "title": "Counting operations after CSE",
+   "problem": "t = a * b + c;  for (i = 0; i < 50; i++) { s = s + a * b;  u = u + c + i; }  All are separate integer variables. How many multiplications and additions run before and after CSE? (Count i++ as an addition; ignore comparisons.)",
+   "steps": [
+    "Before the loop: 1 multiplication, 1 addition.",
+    "One round of the loop: 1 multiplication (a * b); additions: 1 for s, 2 for u, 1 for i. That is 4.",
+    "Before CSE: 1 + 50 = 51 multiplications, 1 + 50 × 4 = 201 additions.",
+    "a and b never change, so a * b is computed once and kept in a temporary. No addition repeats: u and i change in every round.",
+    "After CSE: 1 multiplication, 201 additions."
+   ],
+   "answer": "51 and 201 before; 1 and 201 after"
+  },
+  {
+   "t": "h",
+   "text": "The DAG of a basic block"
+  },
+  {
+   "t": "p",
+   "text": "A **DAG** (directed acyclic graph: arrows, but no way to go round in a circle) finds all common subexpressions of a block in one pass. Leaves are the values that variables have at the **start** of the block, and constants. Inner nodes are operators. Each node carries a list of labels: the variables that hold this value **right now**."
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "For `x = y op z`, find the nodes that hold y and z now. If there is none yet, make a leaf.",
+    "Look for a node with the same operator and the same two children (in the same order; for + and * any order will do).",
+    "Found: reuse it. Not found: make a new node.",
+    "Take the label x away from its old node and put it on this one. For a plain copy `x = y`, only move the label x to the node of y."
+   ]
+  },
+  {
+   "t": "example",
+   "title": "Build a DAG",
+   "problem": "Block:  a = b + c;  d = a − e;  b = b + c;  f = c + d;  g = a − e.  How many operations are really needed?",
+   "steps": [
+    "a = b + c: leaves b₀ and c₀ (the start values), new node +. Label a.",
+    "d = a − e: leaf e₀, new node − over (a, e₀). Label d.",
+    "b = b + c: b is still b₀, c is c₀. The node + over (b₀, c₀) exists. Reuse it; labels are now a, b.",
+    "f = c + d: new node + over (c₀, d). Label f.",
+    "g = a − e: a is still the first +, e is e₀. The − node exists. Labels are now d, g.",
+    "Inner nodes: 3. The block had 5 operations."
+   ],
+   "answer": "6 nodes (3 leaves, 3 operators), so 3 operations"
+  },
+  {
+   "t": "graph",
+   "caption": "The DAG of the example. Labels after the colon are the variables that hold the value at the end.",
+   "nodes": [
+    {
+     "id": "f",
+     "label": "+ : f",
+     "x": 2.2,
+     "y": 0,
+     "shape": "circle"
+    },
+    {
+     "id": "d",
+     "label": "− : d,g",
+     "x": 1.1,
+     "y": 1,
+     "shape": "circle",
+     "hl": true
+    },
+    {
+     "id": "a",
+     "label": "+ : a,b",
+     "x": 0.5,
+     "y": 2,
+     "shape": "circle",
+     "hl": true
+    },
+    {
+     "id": "e",
+     "label": "e₀",
+     "x": 1.5,
+     "y": 2,
+     "shape": "circle"
+    },
+    {
+     "id": "b",
+     "label": "b₀",
+     "x": 0,
+     "y": 3.1,
+     "shape": "circle"
+    },
+    {
+     "id": "c",
+     "label": "c₀",
+     "x": 2.1,
+     "y": 3.1,
+     "shape": "circle"
+    }
+   ],
+   "edges": [
+    {
+     "from": "f",
+     "to": "c",
+     "label": "",
+     "dir": true
+    },
+    {
+     "from": "f",
+     "to": "d",
+     "label": "",
+     "dir": true
+    },
+    {
+     "from": "d",
+     "to": "a",
+     "label": "",
+     "dir": true
+    },
+    {
+     "from": "d",
+     "to": "e",
+     "label": "",
+     "dir": true
+    },
+    {
+     "from": "a",
+     "to": "b",
+     "label": "",
+     "dir": true
+    },
+    {
+     "from": "a",
+     "to": "c",
+     "label": "",
+     "dir": true
+    }
+   ],
+   "gapX": 130,
+   "gapY": 85
+  },
+  {
+   "t": "p",
+   "text": "Now write the code back, children before parents: `a = b + c; d = a − e; f = c + d; b = a; g = d`. Take care with the order: a copy such as `b = a` destroys the start value b₀, so it must come after every operation that still reads b₀. Here only the first line reads it, so all is well. Nodes with no label that is needed later, and no parents, are dead and are left out."
+  },
+  {
+   "t": "p",
+   "text": "This lookup can be done with numbers instead of a picture. Give every value a number and store (operator, left number, right number) in a table. This is called **value numbering** and it finds the same common subexpressions."
+  },
+  {
+   "t": "example",
+   "title": "When an operand changes",
+   "problem": "Block:  p = a * b;  q = p + c;  r = b * a;  a = r + c;  s = a − q;  t = a * b.  Which operations are common, and how many nodes does the DAG have?",
+   "steps": [
+    "p = a * b: node N1 = * over (a₀, b₀).",
+    "q = p + c: node N2 = + over (N1, c₀).",
+    "r = b * a: * is commutative (the order does not matter), so this is N1 again.",
+    "a = r + c: children N1 and c₀, so this is N2 again. Label a moves from the leaf a₀ to N2.",
+    "s = a − q: both are N2, so the node is − over (N2, N2). Algebra shows that s = 0.",
+    "t = a * b: a is now N2, not a₀. So this is a **new** node * over (N2, b₀), although the text equals the first line."
+   ],
+   "answer": "7 nodes: leaves a₀, b₀, c₀ and 4 operators (*, +, −, *)"
+  },
+  {
+   "t": "note",
+   "title": "Arrays and pointers",
+   "text": "Take `x = a[i]; a[j] = y; z = a[i]`. If i = j, the store changed a[i]. The compiler usually cannot know, so it must read a[i] again: a store into an array **kills** all remembered reads of that array. A store through an unknown pointer `*p = y` could change almost any variable, so it kills even more. But if there is no such store in between, a read such as `a[i]` or `y->f` can be reused like any other expression, and is done only once."
+  },
+  {
+   "t": "h",
+   "text": "Common subexpressions across blocks: available expressions"
+  },
+  {
+   "t": "p",
+   "text": "Across blocks there are several paths. An expression is **available** at a point if on **every** path from the entry to that point it is computed, and after the last computation neither operand is assigned. One path without it is enough to spoil it, because the program might take that path and find no saved value."
+  },
+  {
+   "t": "p",
+   "text": "For each block B write two sets. **GEN[B]**: expressions computed in B whose operands are not changed later in B. **KILL[B]**: expressions of the program that have an operand assigned in B and are not computed again after that."
+  },
+  {
+   "t": "formula",
+   "text": "IN[B] = ∩ OUT[P] over all predecessors P\nOUT[B] = GEN[B] ∪ (IN[B] − KILL[B])",
+   "where": "IN[entry block] = ∅, because nothing is computed yet. The other OUT sets start with ALL expressions. A predecessor is a block with an edge into B. ∩ means \"in all of them\"."
+  },
+  {
+   "t": "p",
+   "text": "In words: available on entry is what is available at the end of all predecessors. At the end you have what B made, plus what came in and survived. The information moves in the direction of the program, so this is a **forward** analysis."
+  },
+  {
+   "t": "p",
+   "text": "**Why start full and not empty?** Think of a loop block that computes nothing and changes nothing, with a + b computed before the loop. The block is its own predecessor. If its OUT starts empty, then IN = {a+b} ∩ ∅ = ∅, and it stays empty for ever, which is too pessimistic. Starting full and removing what fails gives the largest correct answer."
+  },
+  {
+   "t": "graph",
+   "caption": "Example graph. Highlighted: the block that ruins a + b for B5.",
+   "nodes": [
+    {
+     "id": "B1",
+     "label": "B1\nx = a + b\ny = c * d",
+     "x": 0,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "B2",
+     "label": "B2\nz = a + b\nc = z − y",
+     "x": 0,
+     "y": 1.25,
+     "shape": "box"
+    },
+    {
+     "id": "B3",
+     "label": "B3\na = c * d",
+     "x": -0.6,
+     "y": 2.5,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "B4",
+     "label": "B4\nw = c * d",
+     "x": 0.6,
+     "y": 2.5,
+     "shape": "box"
+    },
+    {
+     "id": "B5",
+     "label": "B5\nu = c * d\nv = a + b",
+     "x": 0,
+     "y": 3.7,
+     "shape": "box"
+    }
+   ],
+   "edges": [
+    {
+     "from": "B1",
+     "to": "B2",
+     "label": "",
+     "dir": true
+    },
+    {
+     "from": "B2",
+     "to": "B3",
+     "label": "",
+     "dir": true
+    },
+    {
+     "from": "B2",
+     "to": "B4",
+     "label": "",
+     "dir": true
+    },
+    {
+     "from": "B3",
+     "to": "B5",
+     "label": "",
+     "dir": true
+    },
+    {
+     "from": "B4",
+     "to": "B5",
+     "label": "",
+     "dir": true
+    },
+    {
+     "from": "B5",
+     "to": "B2",
+     "label": "",
+     "dir": true,
+     "curve": 2.3
+    }
+   ],
+   "gapY": 95
+  },
+  {
+   "t": "table",
+   "head": [
+    "Block",
+    "GEN",
+    "KILL",
+    "IN (final)",
+    "OUT (final)"
+   ],
+   "rows": [
+    [
+     "B1",
+     "a+b, c*d",
+     "z−y",
+     "∅",
+     "a+b, c*d"
+    ],
+    [
+     "B2",
+     "a+b, z−y",
+     "c*d",
+     "a+b, c*d",
+     "a+b, z−y"
+    ],
+    [
+     "B3",
+     "c*d",
+     "a+b",
+     "a+b, z−y",
+     "c*d, z−y"
+    ],
+    [
+     "B4",
+     "c*d",
+     "∅",
+     "a+b, z−y",
+     "a+b, c*d, z−y"
+    ],
+    [
+     "B5",
+     "a+b, c*d",
+     "∅",
+     "c*d, z−y",
+     "a+b, c*d, z−y"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Check some entries. B2 writes c and does not compute c*d again, so it kills c*d. B1 writes y, so it kills z−y. IN[B2] is OUT[B1] ∩ OUT[B5] = {a+b, c*d}. IN[B5] is OUT[B3] ∩ OUT[B4] = {c*d, z−y}."
+  },
+  {
+   "t": "p",
+   "text": "Now read off the result. An expression is redundant in a block if it is in IN and its operands are not changed before it is used. In B2, a+b is redundant. In B3 and B4, c*d is **not**, because B2 changed c. In B5, c*d is redundant: **both** paths computed it, although into different variables (a and w). The compiler stores it in one temporary t on both paths. But a+b is not redundant in B5, since B3 assigned a."
+  },
+  {
+   "t": "example",
+   "title": "Same question, no equations",
+   "problem": "B1: t = a + b.  B1 goes to B2 and B3.  B2: u = a + b; a = c − d.  B3: v = c − d.  Both go to B4: w = a + b; x = c − d.  What is redundant in B2 and in B4?",
+   "steps": [
+    "B2, a + b: walk back to B1. You meet a + b before any write to a or b. Redundant.",
+    "B4, a + b: through B2 you first meet a = c − d, a write to a. This path fails. Not redundant.",
+    "B4, c − d: through B2 you meet c − d; through B3 you meet c − d. c and d are never written. Redundant."
+   ],
+   "answer": "B2: {a + b}.  B4: {c − d}"
+  },
+  {
+   "t": "h",
+   "text": "Loops, briefly"
+  },
+  {
+   "t": "p",
+   "text": "Most time is spent in loops, so moving work out of them pays most. **Loop-invariant code motion** moves a computation whose operands do not change in the loop to the place before the loop. **Strength reduction** in a loop turns `t = 4 * i` with i growing by 1 into `t = t + 4`. Both look at more than one block, so they are not local optimisations."
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Which expressions are redundant in a block of a flow graph?** For each expression walk backwards on **every** path. You must meet the same expression before you meet a write to an operand, and before you reach the start of the program. One bad path is enough to say no. If there are many blocks and loops, use the equations.",
+    "**Count operations after CSE.** For each expression in the loop ask: was it already computed on every path before, with no operand changed since? Then it costs nothing in the loop. If it was not computed before the loop, CSE alone does not move it out; that would be loop-invariant code motion. Count per round, multiply by the number of rounds, add the work before the loop. Do not forget the loop step (i = i + 2), and try other groupings of sums.",
+    "**Minimum nodes or operations in a DAG.** Use the four steps and write small numbers (a₀, N1, ...) next to variables. The text alone misleads as soon as a variable is reassigned. Edges: two for each binary operator, even if both go to the same child. If the question asks for the **minimum**, also try algebra. In `a = b − c; d = a + c` the value of d is just b, so no + node is needed: 3 nodes and 2 edges instead of 4 and 4.",
+    "**Name the optimisation.** Computes constants: folding. Replaces a variable by a constant: constant propagation. Replaces by another variable: copy propagation. Cheaper operator: strength reduction.",
+    "The backward walk fails for **partially redundant** expressions, which are computed on some paths only. They are not available, so CSE alone does not remove them."
+   ]
+  },
+  {
+   "t": "summary",
+   "items": [
+    "Local optimisation works inside one basic block; global optimisation works across the blocks of a procedure.",
+    "Constant folding computes constants, constant propagation inserts them, copy propagation replaces a copy by its source, strength reduction uses a cheaper operator, dead code elimination removes unused assignments.",
+    "x op y is a common subexpression only if it was computed before and x and y have not been assigned since.",
+    "After x = x + y the expression x + y is not available, because x changed.",
+    "Changing only the variable that held the result does not kill the expression; the compiler keeps the value in a temporary.",
+    "In a DAG, a new statement reuses a node with the same operator and the same children. Number of inner nodes = operations needed (before algebra).",
+    "A write to an array element or through a pointer kills remembered reads that could be the same place.",
+    "Available means computed on every path with no later write to an operand: IN = ∩ OUT of predecessors, OUT = GEN ∪ (IN − KILL), forward, entry ∅, all others start full.",
+    "Main trap: judging by the text of the expression, or by one path only."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Check yourself"
+  },
+  {
+   "t": "check",
+   "q": "Block: u = m + n; v = u * k; m = m + n; w = m * k; y = v − w. How many DAG nodes and what is y?",
+   "a": "m = m + n is the same node as u. Then w = m * k has the same children as v, so it is the same node. Nodes: leaves m₀, n₀, k₀ and +, *, −, so 6. y = v − w = 0."
+  },
+  {
+   "t": "check",
+   "q": "b = b + c; d = b + c. Can the second b + c be replaced by the first?",
+   "a": "No. The first statement changes b, so the second one uses a different b."
+  },
+  {
+   "t": "check",
+   "q": "a*b is computed on one of two paths that join at block B. Is it available at B?",
+   "a": "No. Available needs every path. It is only partially redundant."
+  },
+  {
+   "t": "check",
+   "q": "Why must OUT sets start full for available expressions but IN of the entry block be empty?",
+   "a": "At the program start nothing has been computed, so the entry must be ∅. The other sets start full because intersection can only remove items; starting empty would lose expressions that really are available around a loop."
+  },
+  {
+   "t": "check",
+   "q": "Which optimisation turns x = y * 1 into x = y, and which one may then remove x?",
+   "a": "Algebraic simplification gives the copy. Copy propagation replaces the uses of x by y, and then dead code elimination removes x = y."
+  }
+ ]
+}

@@ -1,0 +1,1869 @@
+{
+ "id": "discrete",
+ "name": "Discrete Mathematics",
+ "sources": [
+  {
+   "title": "GATE CS 2021 (Sets 1 and 2) official answer key",
+   "url": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf"
+  },
+  {
+   "title": "GATE CS 2022 official question paper",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf"
+  },
+  {
+   "title": "GATE CS 2022 official answer key",
+   "url": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2022/cs_2022.pdf"
+  },
+  {
+   "title": "GATE CS 2023 official question paper",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf"
+  },
+  {
+   "title": "GATE CS 2023 official answer key",
+   "url": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2023/CS_ANS_GATE2023.pdf"
+  },
+  {
+   "title": "GATE CS 2024 Set 1 official question paper",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf"
+  },
+  {
+   "title": "GATE CS 2024 Set 1 official answer key",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2024/CS1FinalAnswerKey.pdf"
+  },
+  {
+   "title": "GATE CS 2024 Set 2 official question paper",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf"
+  },
+  {
+   "title": "GATE CS 2024 Set 2 official answer key",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2024/CS2FinalAnswerKey.pdf"
+  },
+  {
+   "title": "GATE CS 2025 Set 1 official question paper",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf"
+  },
+  {
+   "title": "GATE CS 2025 Set 1 official answer key",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS1_Keys.pdf"
+  },
+  {
+   "title": "GATE CS 2025 Set 2 official question paper",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2025/CS22025.pdf"
+  },
+  {
+   "title": "GATE CS 2025 Set 2 official answer key",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS2_Keys.pdf"
+  },
+  {
+   "title": "GATE CS 2026 Set 1 official question paper",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf"
+  },
+  {
+   "title": "GATE CS 2026 Set 1 official answer key",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS1_Keys.pdf"
+  },
+  {
+   "title": "GATE CS 2026 Set 2 official question paper",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf"
+  },
+  {
+   "title": "GATE CS 2026 Set 2 official answer key",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS2_Keys.pdf"
+  },
+  {
+   "title": "Official GATE 2027 CS syllabus",
+   "url": "https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/CS_GATE2027_Syllabus.pdf"
+  },
+  {
+   "title": "GATE Overflow: GATE CSE 2021 Set 1 questions",
+   "url": "https://gateoverflow.in/tag/gate2021-cse-set1?start=30"
+  },
+  {
+   "title": "GATE Overflow: GATE CSE 2017 Set 2 Q.47",
+   "url": "https://gateoverflow.in/118392/gate-cse-2017-set-2-question-47"
+  },
+  {
+   "title": "Testbook: GATE CS 2021 jobs and computers question",
+   "url": "https://testbook.com/question-answer/there-are-6-jobs-with-distinct-difficulty-levels--6034d1f954e4f85bf24973a4"
+  },
+  {
+   "title": "Twelvefold way (counting table)",
+   "url": "https://en.wikipedia.org/wiki/Twelvefold_way"
+  },
+  {
+   "title": "Distributive lattice (M3-N5 theorem)",
+   "url": "https://en.wikipedia.org/wiki/Distributive_lattice"
+  },
+  {
+   "title": "Matching in graphs (Gallai, Konig)",
+   "url": "https://en.wikipedia.org/wiki/Matching_(graph_theory)"
+  }
+ ],
+ "topics": [
+  {
+   "id": "disc-propositional",
+   "title": "Propositional logic",
+   "syllabus": [
+    "Propositional and first order logic"
+   ],
+   "priority": "high",
+   "priorityWhy": "Counted in the official papers of 2022-2026 (8 papers): 5 logic questions (propositional + first order). Short to learn, so good marks per hour.",
+   "mustKnow": [
+    "A proposition is a statement that is either true or false, not both.",
+    "p → q is false in only one case: p true and q false.",
+    "p → q is the same as ¬p ∨ q.",
+    "Contrapositive ¬q → ¬p is equivalent to p → q. Converse q → p and inverse ¬p → ¬q are NOT equivalent to p → q (but converse and inverse are equivalent to each other).",
+    "¬(p → q) is p ∧ ¬q. The negation of an implication is not an implication.",
+    "\"q if p\", \"p only if q\", \"q is necessary for p\", \"p is sufficient for q\", \"q whenever p\", \"q unless ¬p\" all mean p → q.",
+    "\"p unless q\" means ¬q → p, which is p ∨ q.",
+    "p ↔ q is true when both sides have the same value. It equals (p → q) ∧ (q → p), and equals ¬(p ⊕ q).",
+    "Tautology: always true. Contradiction: always false. Contingency: sometimes true, sometimes false. Satisfiable: true for at least one row.",
+    "A formula is valid (a tautology) exactly when its negation is unsatisfiable.",
+    "An argument is valid when (all premises ANDed) → conclusion is a tautology.",
+    "Valid rules: modus ponens (p, p→q give q), modus tollens (¬q, p→q give ¬p), hypothetical syllogism (p→q, q→r give p→r), disjunctive syllogism (p∨q, ¬p give q), resolution (p∨q, ¬p∨r give q∨r).",
+    "Implication is not associative and not commutative. ↔ and ⊕ are both associative and commutative.",
+    "Functionally complete sets: {¬,∧}, {¬,∨}, {¬,→}, {NAND}, {NOR}. The set {∧,∨} is not complete.",
+    "CNF is an AND of clauses. DNF is an OR of terms."
+   ],
+   "formulas": [
+    {
+     "name": "Implication",
+     "formula": "p → q ≡ ¬p ∨ q ≡ ¬q → ¬p",
+     "when": "always"
+    },
+    {
+     "name": "De Morgan",
+     "formula": "¬(p ∧ q) ≡ ¬p ∨ ¬q ;  ¬(p ∨ q) ≡ ¬p ∧ ¬q",
+     "when": "always"
+    },
+    {
+     "name": "Exportation",
+     "formula": "(p ∧ q) → r ≡ p → (q → r)",
+     "when": "always"
+    },
+    {
+     "name": "Joining implications",
+     "formula": "(p→r) ∧ (q→r) ≡ (p∨q)→r ;  (p→q) ∧ (p→r) ≡ p→(q∧r)",
+     "when": "always"
+    },
+    {
+     "name": "Absorption",
+     "formula": "p ∨ (p ∧ q) ≡ p ;  p ∧ (p ∨ q) ≡ p",
+     "when": "always"
+    },
+    {
+     "name": "Truth table size",
+     "formula": "n variables give 2ⁿ rows and 2^(2ⁿ) different Boolean functions",
+     "when": "n distinct variables"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Test \"is this implication a tautology?\" by trying to break it",
+     "steps": [
+      "Assume the left side is TRUE and the right side is FALSE.",
+      "Push these values into the parts and see if the variables get fixed without conflict.",
+      "Conflict found: it is a tautology. No conflict: you have a counterexample row."
+     ],
+     "validWhen": "the main connective is →",
+     "failsWhen": "the main connective is something else; then rewrite it first or use a truth table"
+    },
+    {
+     "title": "Substitute one value",
+     "steps": [
+      "Put p = T and simplify. Then put p = F and simplify.",
+      "If both give T, the formula is a tautology. If both give F, it is a contradiction."
+     ],
+     "validWhen": "any propositional formula; best when one variable appears many times",
+     "failsWhen": "never wrong, just slower when there are 4 or more variables"
+    }
+   ],
+   "traps": [
+    "Reading \"p only if q\" as q → p -> it is p → q.",
+    "Reading \"p unless q\" as p → q -> it is ¬q → p, that is p ∨ q.",
+    "Thinking p → q is false when p is false -> it is true whenever p is false.",
+    "Negating p → q as p → ¬q -> correct negation is p ∧ ¬q.",
+    "Affirming the consequent (p→q, q, so p) or denying the antecedent (p→q, ¬p, so ¬q) -> both are INVALID arguments."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2024 Set 2, Q.12",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "p = \"fail grade can be given\", q = \"student scores above 50%\". Write in logic: a fail grade cannot be given when the score is above 50%.",
+     "solution": [
+      "\"X when Y\" means Y → X.",
+      "Y is q. X is \"cannot give fail grade\" = ¬p.",
+      "So the formula is q → ¬p."
+     ],
+     "answer": "A: q → ¬p",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf"
+    },
+    {
+     "ref": "GATE CS 2025 Set 2, Q.15",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "P is any predicate on natural numbers 0,1,2,... Four formulas say: base case P(0) or P(1000), plus a step P(x)⇒P(x+1) or P(x)⇒P(x−1). Which one always gives ∀x P(x)?",
+     "solution": [
+      "Base 0 with step +1 reaches 0,1,2,... : every number. This is ordinary induction.",
+      "Base 0 with step −1 never moves above 0. Base 1000 with step −1 covers only 0..1000. Base 1000 with step +1 misses 0..999."
+     ],
+     "answer": "A: P(0) with step x to x+1",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2025/CS22025.pdf"
+    }
+   ]
+  },
+  {
+   "id": "disc-fol",
+   "title": "First order (predicate) logic",
+   "syllabus": [
+    "Propositional and first order logic"
+   ],
+   "priority": "high",
+   "priorityWhy": "Counted in the official papers of 2022-2026 (8 papers): 3 of the 5 logic questions were on quantifiers (2023, 2025 Set 1, 2026 Set 2), and 2025 Set 2 used quantified induction.",
+   "mustKnow": [
+    "∀x P(x): true for every x in the domain. ∃x P(x): true for at least one x.",
+    "Negation flips the quantifier: ¬∀x P ≡ ∃x ¬P and ¬∃x P ≡ ∀x ¬P.",
+    "\"All A are B\" is ∀x (A(x) → B(x)). Use → with ∀.",
+    "\"Some A is B\" is ∃x (A(x) ∧ B(x)). Use ∧ with ∃.",
+    "\"No A is B\" is ∀x (A(x) → ¬B(x)), the same as ¬∃x (A(x) ∧ B(x)).",
+    "\"Not all A are B\" is ∃x (A(x) ∧ ¬B(x)).",
+    "\"Exactly one x has P\" is ∃x (P(x) ∧ ∀z (P(z) → z = x)).",
+    "Two quantifiers of the same kind can be swapped. ∃y∀x Q implies ∀x∃y Q, but not the other way round.",
+    "∀ distributes over ∧. ∃ distributes over ∨.",
+    "∀xP ∨ ∀xQ implies ∀x(P∨Q), but not the reverse. ∃x(P∧Q) implies ∃xP ∧ ∃xQ, but not the reverse.",
+    "A variable inside the scope of its quantifier is bound; otherwise it is free. A formula with a free variable has no fixed truth value until you give that variable a value.",
+    "On an empty domain ∀ is true and ∃ is false. Unless told otherwise, exam questions take a non-empty domain.",
+    "Negating nested quantifiers: flip each one in turn. ¬∀x∃y P(x,y) ≡ ∃x∀y ¬P(x,y).",
+    "∃x (P(x) → Q(x)) ≡ (∀x P(x)) → (∃x Q(x))."
+   ],
+   "formulas": [
+    {
+     "name": "Quantifier negation",
+     "formula": "¬∀x P(x) ≡ ∃x ¬P(x) ;  ¬∃x P(x) ≡ ∀x ¬P(x)",
+     "when": "always"
+    },
+    {
+     "name": "Negated \"all A are B\"",
+     "formula": "¬∀x (A(x) → B(x)) ≡ ∃x (A(x) ∧ ¬B(x))",
+     "when": "always"
+    },
+    {
+     "name": "Pulling out of an implication",
+     "formula": "∀x (P(x) → R) ≡ (∃x P(x)) → R",
+     "when": "R does not contain x"
+    },
+    {
+     "name": "Unique existence",
+     "formula": "∃!x P(x) ≡ ∃x (P(x) ∧ ∀z (z ≠ x → ¬P(z)))",
+     "when": "always"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Check a translation with a tiny world",
+     "steps": [
+      "Take a domain of 2 people or numbers.",
+      "Make a world where the English sentence is true and one where it is false.",
+      "Evaluate each option in both worlds and remove the ones that disagree."
+     ],
+     "validWhen": "to eliminate wrong options",
+     "failsWhen": "it cannot prove an option right by itself; confirm the last one by reading it aloud"
+    },
+    {
+     "title": "Order of quantifiers",
+     "steps": [
+      "Read ∃y∀x as \"one fixed y works for everybody\".",
+      "Read ∀x∃y as \"each x has its own y, which may change\"."
+     ],
+     "validWhen": "always",
+     "failsWhen": "never"
+    }
+   ],
+   "traps": [
+    "Writing \"some A is B\" with → -> ∃x (A → B) is true as soon as one non-A exists; use ∧.",
+    "Writing \"all A are B\" with ∧ -> that says everything is both A and B; use →.",
+    "Swapping ∀x∃y into ∃y∀x -> this makes a stronger statement.",
+    "For \"exactly one\", forgetting the part that says nobody else has the property."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2026 Set 2, Q.11",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "M(x,y) means x knows y. Write: there is one person who knows nobody else but whom everybody else knows.",
+     "solution": [
+      "One fixed person y: start with ∃y. Then \"for every other x\": ∀x with x ≠ y →.",
+      "x knows y: M(x,y). y does not know x: ¬M(y,x).",
+      "(∃y)(∀x)[(x≠y) → (M(x,y) ∧ ¬M(y,x))]"
+     ],
+     "answer": "A: (∃y)(∀x)[(x≠y) → (M(x,y) ∧ ¬M(y,x))]",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf"
+    },
+    {
+     "ref": "GATE CS 2025 Set 1, Q.48",
+     "type": "MSQ",
+     "marks": 2,
+     "idea": "Which formulas say \"everyone has exactly one mother\"? Options: (A) some y is a mother and some z is not; (B) some y is the mother and every z ≠ y is not; (C) every mother y has some z that is a mother and equals y; (D) some y is the mother and there is no other z that is a mother.",
+     "solution": [
+      "Need existence plus uniqueness.",
+      "B has both. D is B with ¬∃ written in place of ∀¬, so it is equivalent.",
+      "A allows two mothers. C is always true (take z = y), even when there is no mother."
+     ],
+     "answer": "B and D: some y is the mother and nobody else is (D is the same as B)",
+     "officialKey": "B;D",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf"
+    },
+    {
+     "ref": "GATE CS 2023, Q.26",
+     "type": "MSQ",
+     "marks": 1,
+     "idea": "Conjecture: for all x, P(x) implies there is some y with Q(x,y). Which options are strong enough to imply it? (A) ∃x P(x) ∧ ∀y Q(x,y); (B) ∀x∀y Q(x,y); (C) ∃y∀x (P(x) ⇒ Q(x,y)); (D) ∃x P(x) ∧ ∃y Q(x,y).",
+     "solution": [
+      "B: Q is always true, so the right side always holds.",
+      "C: one common y works for every x, which is stronger than each x having its own y.",
+      "A and D only speak about some x, so they say nothing about all x."
+     ],
+     "answer": "B and C: ∀x∀y Q(x,y); ∃y∀x (P(x) ⇒ Q(x,y))",
+     "officialKey": "B, C",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf"
+    }
+   ]
+  },
+  {
+   "id": "disc-sets",
+   "title": "Sets",
+   "syllabus": [
+    "Sets, relations, functions, partial orders and lattices"
+   ],
+   "priority": "medium",
+   "priorityWhy": "Counted in the official papers of 2022-2026 (8 papers): no question on plain set algebra alone, but power sets appear inside other questions (group on a power set 2023, graph on subsets 2023), and inclusion-exclusion is needed in counting and aptitude.",
+   "mustKnow": [
+    "A set with n elements has 2ⁿ subsets and 2ⁿ − 1 proper subsets.",
+    "∅ is a subset of every set. ∅ is not an element of every set.",
+    "{∅} has one element. ∅ has zero elements.",
+    "|A × B| = |A|·|B|. A × B ≠ B × A in general.",
+    "A − B = A ∩ Bᶜ.",
+    "Symmetric difference A Δ B = (A − B) ∪ (B − A) = (A ∪ B) − (A ∩ B). It is commutative and associative.",
+    "P(A ∩ B) = P(A) ∩ P(B). P(A) ∪ P(B) is only a subset of P(A ∪ B).",
+    "Countable sets: ℕ, ℤ, ℚ, all finite strings over a finite alphabet. Uncountable: ℝ, the interval (0,1), the power set of ℕ, the set of all languages over a non-empty finite alphabet (over the empty alphabet there are only 2 languages: ∅ and {ε}).",
+    "No set has the same size as its power set (Cantor).",
+    "A countable union of countable sets is countable. A finite product of countable sets is countable.",
+    "Set laws: A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C), A ∪ (B ∩ C) = (A ∪ B) ∩ (A ∪ C). De Morgan: (A ∪ B)ᶜ = Aᶜ ∩ Bᶜ, (A ∩ B)ᶜ = Aᶜ ∪ Bᶜ."
+   ],
+   "formulas": [
+    {
+     "name": "Inclusion-exclusion, 2 sets",
+     "formula": "|A∪B| = |A| + |B| − |A∩B|",
+     "when": "finite sets"
+    },
+    {
+     "name": "Inclusion-exclusion, 3 sets",
+     "formula": "|A∪B∪C| = |A|+|B|+|C| − |A∩B| − |B∩C| − |C∩A| + |A∩B∩C|",
+     "when": "finite sets"
+    },
+    {
+     "name": "Subsets of size k",
+     "formula": "C(n,k) = n!/(k!(n−k)!)",
+     "when": "0 ≤ k ≤ n"
+    },
+    {
+     "name": "Ordered pairs (A,B) with A ⊆ B ⊆ S",
+     "formula": "3ⁿ",
+     "when": "|S| = n; each element is in neither, only B, or both"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "One choice per element",
+     "steps": [
+      "Ask: for one single element, how many legal states are there?",
+      "Raise that number to the power n."
+     ],
+     "validWhen": "the condition is checked separately for each element (like A ⊆ B, A∩B = ∅)",
+     "failsWhen": "the condition links different elements, for example |A| = |B|"
+    },
+    {
+     "title": "Prove or break a set identity",
+     "steps": [
+      "Use 0/1 membership of one element in A, B, C (8 rows).",
+      "Both sides must match in every row."
+     ],
+     "validWhen": "identities with ∪, ∩, −, Δ, complement",
+     "failsWhen": "statements about power sets or products"
+    }
+   ],
+   "traps": [
+    "Mixing ∈ and ⊆ -> 1 ∈ {1,2} but {1} ⊆ {1,2}.",
+    "Thinking |P(∅)| = 0 -> it is 1, since P(∅) = {∅}.",
+    "Calling ℚ uncountable -> it is countable."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2024 Set 2, Q.3",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "(Aptitude section, pure set counting) 10,000 students. 1,500 like neither core nor other branches. The number who like core is one fourth of the number who like other. 500 like both. How many like core?",
+     "solution": [
+      "Union = 10000 − 1500 = 8500.",
+      "Let core = c, other = 4c. Then c + 4c − 500 = 8500.",
+      "5c = 9000, so c = 1800."
+     ],
+     "answer": "A: 1,800",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf"
+    }
+   ]
+  },
+  {
+   "id": "disc-relations",
+   "title": "Relations and equivalence relations",
+   "syllabus": [
+    "Sets, relations, functions, partial orders and lattices"
+   ],
+   "priority": "high",
+   "priorityWhy": "Counted in the official papers of 2022-2026 (8 papers): 6 questions on relations, functions and partial orders together, about one in most papers.",
+   "mustKnow": [
+    "A relation on A is any subset of A × A.",
+    "Reflexive: (a,a) is present for EVERY a in A. Irreflexive: (a,a) is present for NO a.",
+    "Symmetric: (a,b) in R gives (b,a) in R.",
+    "Antisymmetric: (a,b) and (b,a) both in R only when a = b. Asymmetric: (a,b) in R means (b,a) is not in R; so asymmetric = antisymmetric + irreflexive.",
+    "Transitive: (a,b) and (b,c) in R give (a,c) in R.",
+    "A relation can be both symmetric and antisymmetric: exactly the subsets of the diagonal {(a,a)}.",
+    "The empty relation on a non-empty set is symmetric, antisymmetric, asymmetric, transitive and irreflexive, but not reflexive.",
+    "Equivalence relation = reflexive + symmetric + transitive. It is the same thing as a partition of the set.",
+    "Two equivalence classes are either equal or disjoint.",
+    "Number of pairs in an equivalence relation = sum of (class size)².",
+    "The intersection of two equivalence relations is an equivalence relation. The union need not be (transitivity can fail).",
+    "Transitive closure = R ∪ R² ∪ ... ∪ Rⁿ on n elements. Reflexive closure adds the diagonal. Symmetric closure is R ∪ R⁻¹.",
+    "R is transitive exactly when R² ⊆ R.",
+    "Composition: (a,c) is in S∘R when some b has (a,b) in R and (b,c) in S. R² means R∘R. R⁻¹ is the set of all (b,a) with (a,b) in R."
+   ],
+   "formulas": [
+    {
+     "name": "All relations on n elements",
+     "formula": "2^(n²)",
+     "when": "|A| = n"
+    },
+    {
+     "name": "Reflexive (also: irreflexive)",
+     "formula": "2^(n² − n)",
+     "when": "|A| = n"
+    },
+    {
+     "name": "Symmetric",
+     "formula": "2^(n(n+1)/2)",
+     "when": "|A| = n"
+    },
+    {
+     "name": "Reflexive and symmetric",
+     "formula": "2^(n(n−1)/2)",
+     "when": "|A| = n"
+    },
+    {
+     "name": "Antisymmetric",
+     "formula": "2ⁿ · 3^(n(n−1)/2)",
+     "when": "|A| = n"
+    },
+    {
+     "name": "Asymmetric",
+     "formula": "3^(n(n−1)/2)",
+     "when": "|A| = n"
+    },
+    {
+     "name": "Equivalence relations (Bell numbers)",
+     "formula": "n = 0,1,2,3,4,5,6 → 1, 1, 2, 5, 15, 52, 203",
+     "when": "B(n+1) = Σ C(n,k)·B(k)"
+    },
+    {
+     "name": "Relations from A to B",
+     "formula": "2^(m·n)",
+     "when": "|A| = m, |B| = n"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Count relations by filling the matrix",
+     "steps": [
+      "Diagonal cells: n. Off-diagonal cells come in n(n−1)/2 mirror pairs.",
+      "Count choices for one diagonal cell and for one mirror pair.",
+      "Answer = (diagonal choices)ⁿ × (pair choices)^(n(n−1)/2)."
+     ],
+     "validWhen": "reflexive, irreflexive, symmetric, antisymmetric, asymmetric and their combinations",
+     "failsWhen": "transitive relations: there is no simple formula"
+    },
+    {
+     "title": "Spot an equivalence relation",
+     "steps": [
+      "If the rule can be written \"f(a) = f(b)\" for some function f, it is an equivalence relation.",
+      "The classes are the sets where f has the same value."
+     ],
+     "validWhen": "always, when such an f exists",
+     "failsWhen": "rules like \"a and b share a common element\" or |a−b| ≤ 1; these are usually not transitive"
+    }
+   ],
+   "traps": [
+    "Saying antisymmetric is the opposite of symmetric -> a relation can be both or neither.",
+    "Missing one element when testing reflexive -> every element of A needs its pair, even an isolated one.",
+    "\"Symmetric + transitive gives reflexive\" -> false; an element with no pairs breaks it."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2026 Set 2, Q.26",
+     "type": "MSQ",
+     "marks": 1,
+     "idea": "On {1,...,10}, x R y when x·y is a perfect square. Which hold: (A) reflexive, (B) symmetric, (C) transitive, (D) antisymmetric?",
+     "solution": [
+      "x·x is a square: reflexive. x·y = y·x: symmetric.",
+      "xy and yz squares means xz = (xy)(yz)/y² is a square: transitive.",
+      "1·4 = 4 is a square and 1 ≠ 4, so both (1,4) and (4,1) are present: not antisymmetric."
+     ],
+     "answer": "A, B, C: reflexive, symmetric, transitive (an equivalence relation)",
+     "officialKey": "A;B;C",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf"
+    },
+    {
+     "ref": "GATE CS 2023, Q.49",
+     "type": "MSQ",
+     "marks": 2,
+     "idea": "f: A → B is onto. a1 ~ a2 when f(a1) = f(a2). E is the set of classes, and F sends the class [x] to f(x). Which are true: (A) F is not well defined, (B) F is onto, (C) F is one-one, (D) F is bijective?",
+     "solution": [
+      "All members of one class have the same f value, so F is well defined.",
+      "Two different classes have different f values, so F is one-one.",
+      "f is onto, so every b is reached: F is onto, hence bijective."
+     ],
+     "answer": "B, C, D: F is onto, one-one and so bijective",
+     "officialKey": "B, C, D",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf"
+    }
+   ]
+  },
+  {
+   "id": "disc-functions",
+   "title": "Functions",
+   "syllabus": [
+    "Sets, relations, functions, partial orders and lattices"
+   ],
+   "priority": "high",
+   "priorityWhy": "Counted in the official papers of 2022-2026 (8 papers): asked in 2023, 2024 Set 1 and 2025 Set 1; counting functions is also a base for combinatorics.",
+   "mustKnow": [
+    "One-one (injective): different inputs give different outputs. Onto (surjective): every element of the codomain is hit. Bijective: both.",
+    "Finite sets: one-one needs |A| ≤ |B|; onto needs |A| ≥ |B|; bijection needs |A| = |B|.",
+    "If |A| = |B| is finite, then one-one, onto and bijective all mean the same thing. This fails for infinite sets.",
+    "f∘g means apply g first, then f.",
+    "If f∘g is one-one, then g (the inner one) is one-one. If f∘g is onto, then f (the outer one) is onto.",
+    "If f and g are both one-one (or both onto), so is f∘g.",
+    "f has an inverse function exactly when f is a bijection. (f∘g)⁻¹ = g⁻¹∘f⁻¹.",
+    "f(X ∪ Y) = f(X) ∪ f(Y). f(X ∩ Y) ⊆ f(X) ∩ f(Y), with equality for all X, Y when f is one-one.",
+    "Inverse images behave well with everything: f⁻¹(X ∩ Y) = f⁻¹(X) ∩ f⁻¹(Y), and the same for ∪ and complement."
+   ],
+   "formulas": [
+    {
+     "name": "All functions A → B",
+     "formula": "nᵐ",
+     "when": "|A| = m, |B| = n"
+    },
+    {
+     "name": "One-one functions",
+     "formula": "n!/(n−m)! = n(n−1)...(n−m+1)",
+     "when": "m ≤ n, otherwise 0"
+    },
+    {
+     "name": "Onto functions",
+     "formula": "Σ (k = 0 to n) (−1)ᵏ · C(n,k) · (n−k)ᵐ",
+     "when": "m ≥ n, otherwise the sum gives 0"
+    },
+    {
+     "name": "Onto, codomain of size 2",
+     "formula": "2ᵐ − 2",
+     "when": "m ≥ 1"
+    },
+    {
+     "name": "Onto, codomain of size 3",
+     "formula": "3ᵐ − 3·2ᵐ + 3",
+     "when": "m ≥ 1"
+    },
+    {
+     "name": "Bijections on n elements",
+     "formula": "n!",
+     "when": "|A| = |B| = n"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Composition rule in one line",
+     "steps": [
+      "Write f(g(x)). One-one passes to the INNER function g. Onto passes to the OUTER function f.",
+      "Nothing else is forced."
+     ],
+     "validWhen": "any sets",
+     "failsWhen": "never"
+    },
+    {
+     "title": "Counting functions: sit in the input chair",
+     "steps": [
+      "Each input chooses one output, so the base is the codomain size and the power is the domain size: |B|^|A|."
+     ],
+     "validWhen": "always",
+     "failsWhen": "never; just do not swap base and power"
+    }
+   ],
+   "traps": [
+    "Writing mⁿ in place of nᵐ -> base is the codomain.",
+    "Using \"one-one means onto\" for ℕ or ℝ -> f(x) = 2x on ℕ is one-one but not onto.",
+    "Assuming that if f∘g is onto then g is onto -> only f must be onto."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2025 Set 1, Q.17",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "g: A → B, f: B → C. Both f and f(g(·)) are onto. What must be true for g: (A) onto, (B) one-one, (C) bijective, (D) neither onto nor one-one is required?",
+     "solution": [
+      "Onto of the composition only forces the outer function f.",
+      "Example: B = {1,2}, C = {1}, A = {1}, g(1) = 1. Everything holds, but g is not onto.",
+      "For \"not one-one\": A = {1,2}, both sent to the same point. So neither is forced."
+     ],
+     "answer": "D: g need not be one-one or onto",
+     "officialKey": "D",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf"
+    },
+    {
+     "ref": "GATE CS 2024 Set 1, Q.32",
+     "type": "NAT",
+     "marks": 1,
+     "idea": "A and B are non-empty finite sets. There is a bijection A → B and a bijection A × A → A ∪ B. How many values can |A| take?",
+     "solution": [
+      "|B| = |A| = n, and n² = |A ∪ B|.",
+      "|A ∪ B| lies between n and 2n, so n ≤ n² ≤ 2n, which gives n = 1 or 2.",
+      "n = 1: take A = B. n = 2: take A and B disjoint (union 4). Both work."
+     ],
+     "answer": "2",
+     "officialKey": "2 to 2",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf"
+    }
+   ]
+  },
+  {
+   "id": "disc-posets",
+   "title": "Partial orders and lattices",
+   "syllabus": [
+    "Sets, relations, functions, partial orders and lattices"
+   ],
+   "priority": "high",
+   "priorityWhy": "Counted in the official papers of 2022-2026 (8 papers): 2 questions, 2024 Set 2 (total orders containing a partial order) and 2025 Set 2 (lattice of functions).",
+   "mustKnow": [
+    "Partial order = reflexive + antisymmetric + transitive. A set with it is a poset.",
+    "Total order (chain): every two elements are comparable.",
+    "Hasse diagram: draw only covering pairs, with the larger element higher. Skip loops and edges implied by transitivity.",
+    "Maximal: nothing above it. There can be many. Maximum (greatest): above everything. At most one.",
+    "A finite non-empty poset always has at least one maximal and one minimal element. If a finite poset has exactly one maximal element, it is the greatest.",
+    "Lattice: every PAIR has a least upper bound (join ∨) and a greatest lower bound (meet ∧).",
+    "Every chain is a lattice, and it is distributive.",
+    "(ℕ⁺, divides): join = LCM, meet = GCD. (P(S), ⊆): join = ∪, meet = ∩.",
+    "Every finite non-empty lattice is bounded (has 0 and 1).",
+    "Complement of a: b with a ∨ b = 1 and a ∧ b = 0. It may not exist, or there may be many.",
+    "Distributive lattice: no sublattice is M3 (diamond) or N5 (pentagon). In a distributive bounded lattice, each element has AT MOST one complement.",
+    "Boolean algebra = distributive + complemented lattice. A finite one has 2ⁿ elements.",
+    "D(n), the divisors of n under \"divides\", is always a distributive lattice. It is a Boolean algebra exactly when n is square-free.",
+    "Topological sort = a total order that contains the given partial order (linear extension).",
+    "In a finite poset: longest chain size = the minimum number of antichains that cover the poset. Largest antichain size = the minimum number of chains that cover it (Dilworth).",
+    "Upper bound of a set S: an element that is ≥ every element of S. Least upper bound (LUB): the upper bound that is ≤ all other upper bounds. Lower bound and greatest lower bound (GLB) are the mirror image.",
+    "Lattice laws: a ≤ b ⇔ a ∧ b = a ⇔ a ∨ b = b. ∧ and ∨ are commutative, associative and idempotent (a ∧ a = a), and absorption holds: a ∨ (a ∧ b) = a. The distributive law is NOT automatic."
+   ],
+   "formulas": [
+    {
+     "name": "Linear extensions of k separate chains",
+     "formula": "(n₁+...+n_k)! / (n₁!·...·n_k!)",
+     "when": "the poset is only disjoint chains of sizes n₁..n_k"
+    },
+    {
+     "name": "Edges in the Hasse diagram of P(S)",
+     "formula": "n · 2^(n−1)",
+     "when": "|S| = n"
+    },
+    {
+     "name": "Number of divisors",
+     "formula": "n = p₁^a₁·p₂^a₂... has (a₁+1)(a₂+1)... divisors",
+     "when": "size of the lattice D(n)"
+    },
+    {
+     "name": "Number of partial orders on n labelled elements",
+     "formula": "n = 1,2,3,4 → 1, 3, 19, 219",
+     "when": "no simple general formula"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Is this Hasse diagram a lattice?",
+     "steps": [
+      "If the diagram is finite and has no single top or no single bottom: not a lattice.",
+      "Look for two elements that have two different minimal common upper bounds (an X shape). If found: not a lattice.",
+      "If a finite poset has a top and every pair has a meet, joins come for free, so you need to check only meets."
+     ],
+     "validWhen": "finite posets",
+     "failsWhen": "infinite posets (the \"check only one side\" rule can fail)"
+    },
+    {
+     "title": "Is it distributive?",
+     "steps": [
+      "Find any element with two complements. If found: not distributive.",
+      "Otherwise look for M3 or N5 as a sublattice (joins and meets must agree with the big lattice)."
+     ],
+     "validWhen": "finding two complements is a proof of \"not distributive\"",
+     "failsWhen": "finding unique or no complements does not prove distributive; do the M3/N5 check"
+    },
+    {
+     "title": "Count linear extensions",
+     "steps": [
+      "Pick a minimal element for the first place, remove it, and repeat.",
+      "Add the counts over all choices."
+     ],
+     "validWhen": "small posets",
+     "failsWhen": "large posets: too many branches"
+    }
+   ],
+   "traps": [
+    "\"Maximal\" and \"maximum\" are not the same -> a poset can have three maximal elements and no maximum.",
+    "Thinking a lattice needs a LUB for EVERY subset -> that is a complete lattice. A lattice only promises LUB and GLB for each pair, and so for each finite non-empty subset.",
+    "D(12) is not a Boolean algebra -> 12 = 2²·3 is not square-free."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2024 Set 2, Q.34",
+     "type": "NAT",
+     "marks": 1,
+     "idea": "Partial order on {1,2,3,4}: besides loops it has 1<2, 3<2, 3<4. How many total orders contain it?",
+     "solution": [
+      "We need orders with 1 before 2, 3 before 2, 3 before 4.",
+      "Start with 1: then 3, then 2,4 in any order: 1324, 1342 → 2.",
+      "Start with 3: remaining 1,2,4 with 1 before 2: 3!/2 = 3.",
+      "Total 5."
+     ],
+     "answer": "5",
+     "officialKey": "5 to 5",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf"
+    },
+    {
+     "ref": "GATE CS 2025 Set 2, Q.42",
+     "type": "MSQ",
+     "marks": 2,
+     "idea": "All functions from {1..n} to {0,1}, with f ≼ g when f(x) ≤ g(x) for every x. Which hold: (A) symmetric, (B) partial order, (C) lattice, (D) equivalence relation?",
+     "solution": [
+      "Each function is a subset of {1..n}, and ≼ is ⊆.",
+      "So it is a partial order and a lattice (join = max = union, meet = min = intersection).",
+      "It is not symmetric: zero function ≼ one function, but not the reverse. So not an equivalence."
+     ],
+     "answer": "B and C: a partial order and a lattice",
+     "officialKey": "B;C",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2025/CS22025.pdf"
+    }
+   ]
+  },
+  {
+   "id": "disc-groups",
+   "title": "Monoids and groups",
+   "syllabus": [
+    "Monoids, Groups"
+   ],
+   "priority": "high",
+   "priorityWhy": "Counted in the official papers of 2022-2026 (8 papers): 5 questions (2022, 2023, 2024 both sets, 2025 Set 1). Almost all are direct definition checks.",
+   "mustKnow": [
+    "Ladder: closed → groupoid (magma); + associative → semigroup; + identity → monoid; + inverse for every element → group; + commutative → abelian group.",
+    "The identity in a monoid is unique. In a group, the inverse of each element is unique.",
+    "In a group: (ab)⁻¹ = b⁻¹a⁻¹, and left and right cancellation hold.",
+    "(ℕ,+) with 0 is a monoid, not a group. (ℤ,+), (ℚ,+), (ℝ−{0},×) are abelian groups. (ℤ,×) is a monoid only.",
+    "(ℤₙ, + mod n) is a cyclic group for every n ≥ 1. ({1..p−1}, × mod p) is a group when p is prime.",
+    "Uₙ = numbers from 1 to n that are coprime to n, under × mod n, is a group of size φ(n).",
+    "All n×n matrices under multiplication: monoid. Only the invertible ones: group, non-abelian for n ≥ 2.",
+    "(P(X), Δ) is an abelian group: identity ∅, and each set is its own inverse.",
+    "Order of an element a: smallest k ≥ 1 with aᵏ = e.",
+    "Lagrange: in a finite group, the size of a subgroup divides the size of the group. The order of each element also divides it.",
+    "Every group of prime order is cyclic. Every cyclic group is abelian. Every group with at most 5 elements is abelian; the smallest non-abelian group has 6 elements (S₃).",
+    "Every subgroup of an abelian group is abelian. Every subgroup of a cyclic group is cyclic.",
+    "If x² = e for all x, the group is abelian. If (xy)² = x²y² for all x, y, the group is abelian.",
+    "A group is never the union of two proper subgroups.",
+    "Finite non-empty subset closed under the operation of a group → it is already a subgroup.",
+    "Subgroup test: a non-empty subset H is a subgroup when a, b in H gives ab⁻¹ in H.",
+    "Coset aH = {ah : h in H}. All cosets of H have the same size and they split G, so the number of cosets is |G|/|H| (G finite).",
+    "Homomorphism: f(ab) = f(a)f(b). It sends identity to identity and inverse to inverse. Isomorphism = homomorphism that is a bijection."
+   ],
+   "formulas": [
+    {
+     "name": "Generators of a cyclic group of order n",
+     "formula": "φ(n)",
+     "when": "finite cyclic group"
+    },
+    {
+     "name": "Euler phi",
+     "formula": "φ(n) = n · Π(1 − 1/p) over the primes p dividing n",
+     "when": "n ≥ 1"
+    },
+    {
+     "name": "Subgroups of a cyclic group of order n",
+     "formula": "one for each divisor of n",
+     "when": "finite cyclic group"
+    },
+    {
+     "name": "Order of aᵏ",
+     "formula": "n / gcd(n,k)",
+     "when": "a has order n"
+    },
+    {
+     "name": "Order of (a,b) in G×H",
+     "formula": "lcm(order a, order b)",
+     "when": "finite orders"
+    },
+    {
+     "name": "Self-inverse elements in ℤₙ",
+     "formula": "2 if n is even (0 and n/2), 1 if n is odd (only 0)",
+     "when": "(ℤₙ, +)"
+    },
+    {
+     "name": "Binary operations on n elements",
+     "formula": "n^(n²) in total; n^(n(n+1)/2) are commutative",
+     "when": "|set| = n"
+    },
+    {
+     "name": "Elements of order d in a cyclic group",
+     "formula": "φ(d)",
+     "when": "cyclic group of order n, d divides n"
+    },
+    {
+     "name": "When is ℤₘ × ℤₙ cyclic?",
+     "formula": "exactly when gcd(m,n) = 1",
+     "when": "m, n ≥ 1"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Check structure in fixed order",
+     "steps": [
+      "Closed? Associative? Identity? Inverse for all? Commutative?",
+      "Stop at the first failure and name the structure."
+     ],
+     "validWhen": "always",
+     "failsWhen": "never"
+    },
+    {
+     "title": "Product groups",
+     "steps": [
+      "Solve the condition in each factor alone, then multiply the counts."
+     ],
+     "validWhen": "conditions like \"x is its own inverse\" in G×H×K",
+     "failsWhen": "conditions about exact order: use the lcm rule"
+    },
+    {
+     "title": "Read a Cayley table",
+     "steps": [
+      "Identity e: both its row and its column copy the header.",
+      "Group test: every row and column must contain each element exactly once.",
+      "Commutative: table symmetric about the main diagonal."
+     ],
+     "validWhen": "finite sets",
+     "failsWhen": "the \"each once\" test alone does not prove associativity"
+    }
+   ],
+   "traps": [
+    "Calling (ℕ,+) a group -> 0 is there, but no negatives, so it is only a monoid.",
+    "Using the complement as the inverse in (P(X),Δ) -> the inverse of A is A itself.",
+    "Thinking the converse of Lagrange holds -> A₄ has 12 elements but no subgroup of size 6.",
+    "a□b = ab distributing over a◊b = a+2b is true, but ◊ is not associative -> test with small numbers."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2025 Set 1, Q.49",
+     "type": "MSQ",
+     "marks": 2,
+     "idea": "F = all functions from {0,1,2,...} to itself. (f1⊙f2)(n) = f1(n) + f2(n). Which structure: (A) abelian group, (B) abelian monoid, (C) non-abelian group, (D) non-abelian monoid?",
+     "solution": [
+      "Sum of non-negatives is non-negative: closed. Addition is associative and commutative.",
+      "Identity: the zero function. Inverse would need negative values, which are not allowed.",
+      "So: abelian monoid."
+     ],
+     "answer": "B: abelian monoid",
+     "officialKey": "B",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf"
+    },
+    {
+     "ref": "GATE CS 2023, Q.51",
+     "type": "MSQ",
+     "marks": 2,
+     "idea": "On the power set of X, A Δ B = (A−B) ∪ (B−A). Which are true: (A) it is a group; (B) inverses exist but it is not a group; (C) the inverse of A is its complement; (D) the inverse of A is A?",
+     "solution": [
+      "Δ is associative, ∅ is the identity.",
+      "A Δ A = ∅, so each A is its own inverse. Hence a group."
+     ],
+     "answer": "A and D: it is a group, and each A is its own inverse",
+     "officialKey": "A, D",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf"
+    },
+    {
+     "ref": "GATE CS 2024 Set 2, Q.63",
+     "type": "NAT",
+     "marks": 2,
+     "idea": "In ℤ₂ × ℤ₃ × ℤ₄ (addition), how many elements are their own inverse?",
+     "solution": [
+      "Need 2x = 0 in each part.",
+      "ℤ₂: 0,1 → 2. ℤ₃: only 0 → 1. ℤ₄: 0,2 → 2.",
+      "2·1·2 = 4."
+     ],
+     "answer": "4",
+     "officialKey": "4 to 4",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf"
+    },
+    {
+     "ref": "GATE CS 2022, Q.27",
+     "type": "MSQ",
+     "marks": 1,
+     "idea": "True statements about a group G: (A) (xy)² = x²y² for all x,y makes G commutative; (B) x² = 1 for all x makes G commutative; (C) order 2 makes G commutative; (D) a commutative group can have a non-commutative subgroup.",
+     "solution": [
+      "A: xyxy = xxyy; cancel x on the left and y on the right to get yx = xy.",
+      "B: xy = (xy)⁻¹ = y⁻¹x⁻¹ = yx.",
+      "C: order 2 is prime, so cyclic. D is false: a subgroup uses the same operation."
+     ],
+     "answer": "A, B, C: each of the three conditions makes G commutative",
+     "officialKey": "A,B,C",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf"
+    },
+    {
+     "ref": "GATE CS 2024 Set 1, Q.52",
+     "type": "MSQ",
+     "marks": 2,
+     "idea": "For positive integers a◊b = a + 2b and a□b = ab. Which are true: (A) ◊ is associative; (B) □ is associative; (C) ◊ distributes over □; (D) □ distributes over ◊?",
+     "solution": [
+      "◊: (1◊1)◊1 = 3+2 = 5 but 1◊(1◊1) = 1+6 = 7. Not associative.",
+      "□ is ordinary multiplication: associative.",
+      "□ over ◊: a(b+2c) = ab + 2ac. True. ◊ over □: a+2bc is not (a+2b)(a+2c)."
+     ],
+     "answer": "B and D: □ is associative, and □ distributes over ◊",
+     "officialKey": "B;D",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf"
+    }
+   ]
+  },
+  {
+   "id": "disc-graph-connectivity",
+   "title": "Graphs: basics and connectivity",
+   "syllabus": [
+    "Graphs: connectivity, matching, coloring"
+   ],
+   "priority": "high",
+   "priorityWhy": "Counted in the official papers of 2022-2026 (8 papers): 6 papers had 1 to 4 pure graph theory questions (2022, 2023, both 2024 sets, 2025 Set 1, 2026 Set 1), many worth 2 marks. In 2025 Set 2 and 2026 Set 2 graphs came only as BFS/DFS, spanning tree and path questions.",
+   "mustKnow": [
+    "Sum of degrees = 2 × edges. So the number of odd-degree vertices is even.",
+    "Simple graph on n vertices: at most n(n−1)/2 edges. In a simple graph with n ≥ 2, two vertices have the same degree.",
+    "Tree: connected and acyclic; n vertices, n−1 edges; exactly one path between any two vertices; at least two leaves when n ≥ 2.",
+    "Forest with n vertices and c components has n − c edges.",
+    "Fewer than n−1 edges → surely disconnected. n or more edges → surely has a cycle.",
+    "Bipartite ⇔ no odd cycle ⇔ 2-colourable.",
+    "Cut vertex: removing it increases the number of components. Cut edge (bridge): same for an edge. An edge is a bridge ⇔ it lies on no cycle.",
+    "Vertex connectivity κ: fewest vertices whose removal disconnects the graph (for Kₙ take n−1). Edge connectivity λ: fewest edges whose removal disconnects it. δ = smallest degree. Always κ ≤ λ ≤ δ.",
+    "Either G or its complement is connected (both can be).",
+    "Euler circuit (connected graph): all degrees even. Euler path but no circuit: exactly two odd-degree vertices.",
+    "Hamiltonian cycle: visits each vertex once. Dirac: n ≥ 3 and every degree ≥ n/2 is sufficient, not necessary.",
+    "Planar connected: V − E + F = 2. K₅ and K₃,₃ are not planar.",
+    "Degree sequence check: Havel-Hakimi. Remove the largest d, subtract 1 from the next d values, repeat.",
+    "Adjacency matrix A: entry (i,j) of Aᵏ = number of walks of length k. The diagonal of A² gives degrees.",
+    "Eccentricity of a vertex = farthest distance from it. Radius ≤ diameter ≤ 2 × radius. The BFS tree height from v equals the eccentricity of v.",
+    "Strongly connected digraph: a directed path both ways between every pair.",
+    "Isomorphic graphs must match in vertices, edges, degree sequence, cycle lengths. Matching all these is still not a proof.",
+    "Directed graph: sum of in-degrees = sum of out-degrees = number of edges. Weakly connected: connected when directions are ignored."
+   ],
+   "formulas": [
+    {
+     "name": "Handshake",
+     "formula": "Σ deg(v) = 2E",
+     "when": "undirected graph"
+    },
+    {
+     "name": "Maximum edges, disconnected simple graph",
+     "formula": "(n−1)(n−2)/2",
+     "when": "n ≥ 2; take K₍ₙ₋₁₎ plus one isolated vertex"
+    },
+    {
+     "name": "Edges with k components",
+     "formula": "n − k ≤ E ≤ (n−k)(n−k+1)/2",
+     "when": "simple graph"
+    },
+    {
+     "name": "Euler formula",
+     "formula": "V − E + F = 2 ;  V − E + F = 1 + k for k components",
+     "when": "planar graph"
+    },
+    {
+     "name": "Planar edge bound",
+     "formula": "E ≤ 3V − 6 ;  E ≤ 2V − 4 if there are no triangles",
+     "when": "simple, V ≥ 3 (these are necessary conditions only)"
+    },
+    {
+     "name": "Spanning trees",
+     "formula": "Kₙ: n^(n−2) ;  K₍ₘ,ₙ₎: m^(n−1)·n^(m−1) ;  Cₙ: n",
+     "when": "labelled vertices"
+    },
+    {
+     "name": "Triangles",
+     "formula": "trace(A³)/6",
+     "when": "simple undirected graph"
+    },
+    {
+     "name": "Hamiltonian cycles in Kₙ",
+     "formula": "(n−1)!/2",
+     "when": "n ≥ 3"
+    },
+    {
+     "name": "Labelled simple graphs on n vertices",
+     "formula": "2^(n(n−1)/2)",
+     "when": "n labelled vertices"
+    },
+    {
+     "name": "Maximum edges in a bipartite graph",
+     "formula": "⌊n²/4⌋",
+     "when": "n vertices"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Components from a forest",
+     "steps": [
+      "Components = vertices − edges of the spanning (DFS/BFS) forest."
+     ],
+     "validWhen": "a spanning forest of an undirected graph",
+     "failsWhen": "directed graphs"
+    },
+    {
+     "title": "\"Must be true\" graph options",
+     "steps": [
+      "Try small breakers first: a triangle plus an isolated vertex, two separate edges, a path on 3 vertices, a star, C₅.",
+      "One breaker kills an option."
+     ],
+     "validWhen": "eliminating options",
+     "failsWhen": "it does not prove the remaining option; check the logic once"
+    },
+    {
+     "title": "Edge counting for \"maximum n\"",
+     "steps": [
+      "Use 2E = Σdeg ≥ δ·n, so n ≤ 2E/δ."
+     ],
+     "validWhen": "minimum degree δ is given",
+     "failsWhen": "also check that such a graph exists"
+    }
+   ],
+   "traps": [
+    "\"n−1 edges means tree\" -> also needs connected (or acyclic).",
+    "E ≤ 3V−6 holds, so planar -> no, K₃,₃ satisfies it (9 ≤ 12) but is not planar.",
+    "Mixing Euler and Hamiltonian -> Euler uses every EDGE once, Hamilton every VERTEX once.",
+    "trace(A³) is not the triangle count -> divide by 6."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2022, Q.30",
+     "type": "NAT",
+     "marks": 1,
+     "idea": "A disconnected simple graph has 10 vertices. What is the maximum number of edges?",
+     "solution": [
+      "Keep one vertex alone and make the other 9 complete.",
+      "C(9,2) = 36."
+     ],
+     "answer": "36",
+     "officialKey": "36 to 36",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf"
+    },
+    {
+     "ref": "GATE CS 2025 Set 1, Q.43",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "A connected graph on 100 vertices has largest shortest distance (diameter) 30. T is any BFS tree. What is always true about its height: (A) exactly 15, (B) exactly 30, (C) at least 15, (D) at least 30?",
+     "solution": [
+      "Height of T = eccentricity of the root.",
+      "Eccentricity ≥ radius ≥ diameter/2 = 15. It can also be up to 30.",
+      "Path on 31 vertices with extra leaves: a middle root gives about 15, an end root gives 30. So A, B and D fail."
+     ],
+     "answer": "C: at least 15",
+     "officialKey": "C",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf"
+    },
+    {
+     "ref": "GATE CS 2022, Q.52",
+     "type": "MSQ",
+     "marks": 2,
+     "idea": "A is the adjacency matrix of a simple undirected graph on n vertices. Which hold? (A) the diagonal of A² gives degrees; (B) connected means no entry of A^(n−1)+I is zero; (C) sum of all entries ≤ 2(n−1) means acyclic; (D) a 1 in each row and column means connected.",
+     "solution": [
+      "A: walks v→u→v = degree of v. True.",
+      "B: path on 3 vertices: A²+I has a 0 between neighbours. False.",
+      "C: triangle plus isolated vertices has few edges but a cycle. False.",
+      "D: two separate edges. False."
+     ],
+     "answer": "A: the diagonal of A² gives the degrees",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf"
+    },
+    {
+     "ref": "GATE CS 2024 Set 1, Q.60",
+     "type": "NAT",
+     "marks": 2,
+     "idea": "DFS on an undirected graph with 100 vertices gives a forest with 40 edges. How many connected components?",
+     "solution": [
+      "Components = 100 − 40 = 60."
+     ],
+     "answer": "60",
+     "officialKey": "60 to 60",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf"
+    },
+    {
+     "ref": "GATE CS 2022, Q.37",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "A is the adjacency matrix of a simple undirected graph. The number of triangles (3-cycles) equals the trace of what: (A) A³, (B) A³/2, (C) A³/3, (D) A³/6?",
+     "solution": [
+      "A closed walk of length 3 goes around a triangle.",
+      "Each triangle is counted from 3 starts in 2 directions = 6 times.",
+      "So it is trace of A³ divided by 6."
+     ],
+     "answer": "D: A³ divided by 6",
+     "officialKey": "D",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf"
+    },
+    {
+     "ref": "GATE CS 2021 Set 1, Q.16 (CS part)",
+     "type": "NAT",
+     "marks": 1,
+     "idea": "A connected planar graph has 8 vertices and 5 faces. How many edges?",
+     "solution": [
+      "V − E + F = 2, so 8 − E + 5 = 2.",
+      "E = 11."
+     ],
+     "answer": "11",
+     "officialKey": "11 to 11",
+     "keyVerified": true,
+     "source": "https://gateoverflow.in/tag/gate2021-cse-set1?start=30"
+    }
+   ]
+  },
+  {
+   "id": "disc-matching",
+   "title": "Matching, covering and independent sets",
+   "syllabus": [
+    "Graphs: connectivity, matching, coloring"
+   ],
+   "priority": "high",
+   "priorityWhy": "Counted in the official papers of 2022-2026 (8 papers): 3 questions (2024 Set 2 perfect matching, 2026 Set 1 matchings of a path and vertex cover).",
+   "mustKnow": [
+    "Matching: a set of edges with no shared vertex. The empty set is also a matching.",
+    "Maximal: cannot add an edge. Maximum: largest possible size. Maximum is always maximal, not the reverse.",
+    "Perfect matching: covers every vertex. It needs an even number of vertices.",
+    "Vertex cover: vertices that touch every edge. Independent set: vertices with no edge between them.",
+    "S is a vertex cover ⇔ V − S is an independent set.",
+    "Edge cover: edges that touch every vertex (needs no isolated vertex).",
+    "In every graph: maximum matching ≤ minimum vertex cover ≤ 2 × maximum matching.",
+    "Konig: in a bipartite graph, maximum matching = minimum vertex cover.",
+    "Hall: in a bipartite graph with sides X and Y, all of X can be matched ⇔ every subset S of X has at least |S| neighbours.",
+    "Every regular bipartite graph with degree k ≥ 1 has a perfect matching.",
+    "Berge: a matching is maximum ⇔ there is no augmenting path.",
+    "If a vertex has degree > k, it must be in every vertex cover of size k.",
+    "Maximum matching size is at most ⌊n/2⌋. Path and cycle on n vertices: ⌊n/2⌋. K₍ₘ,ₙ₎: min(m,n). A tree has at most one perfect matching."
+   ],
+   "formulas": [
+    {
+     "name": "Gallai, vertices",
+     "formula": "α(G) + β(G) = n  (maximum independent set + minimum vertex cover)",
+     "when": "every graph"
+    },
+    {
+     "name": "Gallai, edges",
+     "formula": "maximum matching + minimum edge cover = n",
+     "when": "no isolated vertices"
+    },
+    {
+     "name": "Perfect matchings in K₂ₙ",
+     "formula": "(2n)! / (2ⁿ · n!) = 1·3·5·...·(2n−1)",
+     "when": "complete graph on 2n vertices"
+    },
+    {
+     "name": "Perfect matchings in Kₙ,ₙ",
+     "formula": "n!",
+     "when": "complete bipartite graph"
+    },
+    {
+     "name": "Number of matchings of a path",
+     "formula": "M(n) = M(n−1) + M(n−2), M(0) = M(1) = 1  → 1,1,2,3,5,8,13,21,34",
+     "when": "path on n vertices, counting the empty matching"
+    },
+    {
+     "name": "Number of matchings of a cycle",
+     "formula": "M(path n) + M(path n−2)",
+     "when": "cycle on n ≥ 3 vertices"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Count matchings by one edge",
+     "steps": [
+      "Pick an edge uv.",
+      "Matchings = (matchings without that edge) + (matchings after deleting both u and v)."
+     ],
+     "validWhen": "any graph; quick for paths, cycles, trees",
+     "failsWhen": "large dense graphs: too many branches"
+    },
+    {
+     "title": "Get all four numbers from one",
+     "steps": [
+      "Find the maximum matching m.",
+      "Bipartite: minimum vertex cover = m, maximum independent set = n − m, minimum edge cover = n − m."
+     ],
+     "validWhen": "bipartite graphs without isolated vertices",
+     "failsWhen": "non-bipartite graphs: C₅ has m = 2 but its minimum vertex cover is 3"
+    }
+   ],
+   "traps": [
+    "Forgetting the empty matching when asked \"number of matchings\" -> it counts.",
+    "Using Konig on a graph with an odd cycle -> not allowed.",
+    "A maximal matching taken as maximum -> on a path with 3 edges, the middle edge alone is maximal but not maximum."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2026 Set 1, Q.57",
+     "type": "NAT",
+     "marks": 2,
+     "idea": "How many matchings does a path on 8 vertices have?",
+     "solution": [
+      "M(n) = M(n−1) + M(n−2): the last vertex is either free or matched to the one before it.",
+      "1,1,2,3,5,8,13,21,34 for n = 0..8."
+     ],
+     "answer": "34",
+     "officialKey": "34 to 34",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf"
+    },
+    {
+     "ref": "GATE CS 2024 Set 2, Q.17",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "The adjacency matrix A of a simple undirected graph is its own inverse. What is G always: (A) a cycle, (B) a perfect matching, (C) a complete graph, (D) no such graph exists?",
+     "solution": [
+      "A² = I. The diagonal of A² gives degrees, so each vertex has degree 1.",
+      "Each vertex has exactly one neighbour: G is a perfect matching."
+     ],
+     "answer": "B: G is a perfect matching",
+     "officialKey": "B",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf"
+    },
+    {
+     "ref": "GATE CS 2026 Set 1, Q.47",
+     "type": "MSQ",
+     "marks": 2,
+     "idea": "The minimum vertex cover of a simple graph has size k, and S is any cover of that size. Which condition always forces v into S: (A) degree ≥ k+1; (B) on a path of length k+1; (C) on a cycle of length k+1; (D) in a clique of size k?",
+     "solution": [
+      "If v is not in S, all its neighbours must be in S.",
+      "With degree ≥ k+1 that needs more than k vertices: impossible. So v is in S.",
+      "B and D fail: path a-b-c-d has k = 2 with cover {b,c}; a is on a path of length 3 and in a clique of size 2, but not in the cover.",
+      "C fails: a triangle has k = 2, and the cover can leave out any one vertex."
+     ],
+     "answer": "A: degree of v is at least k+1",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf"
+    }
+   ]
+  },
+  {
+   "id": "disc-coloring",
+   "title": "Graph colouring",
+   "syllabus": [
+    "Graphs: connectivity, matching, coloring"
+   ],
+   "priority": "high",
+   "priorityWhy": "Counted in the official papers of 2022-2026 (8 papers): 5 questions involve colouring (2022, 2023, 2024 both sets, 2026 Set 1), most worth 2 marks.",
+   "mustKnow": [
+    "Proper colouring: neighbours get different colours. Chromatic number χ: the least number of colours.",
+    "χ(Kₙ) = n. χ(tree with at least one edge) = 2. χ(bipartite with an edge) = 2. χ(no edges) = 1.",
+    "χ(Cₙ) = 2 if n is even, 3 if n is odd (n ≥ 3).",
+    "Wheel (cycle of n vertices + hub): 3 if n is even, 4 if n is odd.",
+    "χ ≥ size of the largest clique ω. They can differ: C₅ has ω = 2 but χ = 3.",
+    "Δ = largest degree. χ ≤ Δ + 1 (greedy colouring). Brooks: χ ≤ Δ for a connected graph that is not complete and not an odd cycle.",
+    "Each colour class is an independent set, so χ ≥ n/α, where α is the largest independent set. So some independent set has size ≥ n/χ.",
+    "A graph with chromatic number k has at least k(k−1)/2 edges: every two colour classes must have an edge between them.",
+    "Planar graphs: χ ≤ 4. Planar graph without triangles: χ ≤ 3.",
+    "2-colourability is checked by BFS or DFS in O(V+E).",
+    "Edge chromatic number is Δ or Δ+1 for simple graphs (Vizing). For bipartite graphs it is Δ.",
+    "Petersen graph: χ = 3, has a Hamiltonian path but no Hamiltonian cycle, largest independent set 4.",
+    "Edge colouring of Kₙ (n ≥ 3) needs n−1 colours if n is even and n if n is odd.",
+    "The chromatic polynomial P(k) counts proper colourings with k available colours. χ is the smallest k ≥ 1 with P(k) > 0."
+   ],
+   "formulas": [
+    {
+     "name": "Chromatic polynomial, Kₙ",
+     "formula": "k(k−1)(k−2)...(k−n+1)",
+     "when": "k colours available"
+    },
+    {
+     "name": "Chromatic polynomial, tree",
+     "formula": "k(k−1)^(n−1)",
+     "when": "n vertices"
+    },
+    {
+     "name": "Chromatic polynomial, cycle",
+     "formula": "(k−1)ⁿ + (−1)ⁿ(k−1)",
+     "when": "n ≥ 3"
+    },
+    {
+     "name": "Bounds",
+     "formula": "max(ω, ⌈n/α⌉) ≤ χ ≤ Δ + 1",
+     "when": "every simple graph with n ≥ 1"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Find χ fast",
+     "steps": [
+      "No edges: 1. At least one edge but no odd cycle: 2.",
+      "Odd cycle found: at least 3. Look for K₄: at least 4.",
+      "Then give an actual colouring that meets the lower bound."
+     ],
+     "validWhen": "small graphs drawn in the exam",
+     "failsWhen": "the clique bound may not be reached; then argue by trying to colour"
+    },
+    {
+     "title": "Colour a graph with a hub",
+     "steps": [
+      "If one vertex joins all the others: χ(G) = 1 + χ(G without it)."
+     ],
+     "validWhen": "the vertex is adjacent to every other vertex",
+     "failsWhen": "it misses even one vertex"
+    }
+   ],
+   "traps": [
+    "\"χ = k means G contains K_k\" -> false, C₅ is the breaker.",
+    "\"Some vertex has degree ≥ k\" -> only degree ≥ k−1 is guaranteed.",
+    "Greedy gives the best colouring -> only an upper bound; it depends on the order."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2024 Set 1, Q.51",
+     "type": "MSQ",
+     "marks": 2,
+     "idea": "G has n vertices and chromatic number k. Which are always true: (A) contains K_k; (B) has an independent set of size ≥ n/k; (C) has at least k(k−1)/2 edges; (D) has a vertex of degree ≥ k?",
+     "solution": [
+      "C₅ (k=3) has no triangle and all degrees 2: options A and D fail.",
+      "k colour classes cover n vertices, so one has size ≥ n/k: true.",
+      "Each pair of colour classes needs an edge, else merge them: ≥ k(k−1)/2 edges: true."
+     ],
+     "answer": "B and C: independent set of size ≥ n/k; at least k(k−1)/2 edges",
+     "officialKey": "B;C",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf"
+    },
+    {
+     "ref": "GATE CS 2023, Q.55",
+     "type": "MSQ",
+     "marks": 2,
+     "idea": "Vertices are coloured in order v1..vn, each time using the smallest colour not used by a coloured neighbour. Which hold: (A) result is proper; (B) at most Δ+1 colours; (C) at most Δ colours; (D) exactly χ colours?",
+     "solution": [
+      "By rule, neighbours differ: proper.",
+      "At most Δ neighbours block Δ colours, so Δ+1 is enough.",
+      "Triangle needs 3 = Δ+1, so \"at most Δ\" fails. A bad order on a bipartite graph uses more than χ."
+     ],
+     "answer": "A and B: the colouring is proper and uses at most Δ+1 colours",
+     "officialKey": "A, B",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf"
+    },
+    {
+     "ref": "GATE CS 2026 Set 1, Q.55",
+     "type": "MSQ",
+     "marks": 2,
+     "idea": "True statements about 2-colourable graphs, given as an adjacency list: (A) may contain odd cycles; (B) may contain even cycles; (C) the best test takes Θ(V+E); (D) the best test takes Θ(E log V)?",
+     "solution": [
+      "2-colourable ⇔ bipartite ⇔ no odd cycle. Even cycles are fine.",
+      "One BFS/DFS that alternates colours decides it in Θ(V+E)."
+     ],
+     "answer": "B and C: even cycles are possible; the best test is Θ(V+E)",
+     "officialKey": "B;C",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf"
+    }
+   ]
+  },
+  {
+   "id": "disc-counting",
+   "title": "Combinatorics: counting",
+   "syllabus": [
+    "Combinatorics: counting, recurrence relations, generating functions"
+   ],
+   "priority": "high",
+   "priorityWhy": "Counted in the official papers of 2022-2026 (8 papers): 4 pure counting questions (2022, 2023, 2025 Set 1, 2026 Set 1), and counting is used in probability and aptitude too.",
+   "mustKnow": [
+    "AND means multiply, OR (separate cases) means add.",
+    "Order matters: permutation. Order does not matter: combination.",
+    "\"At least one\" is usually easiest as total − none.",
+    "Objects together: glue them into one block, then multiply by the ways inside the block.",
+    "Objects never together: place the others first, then put them into gaps.",
+    "Distinct balls or identical balls? Distinct boxes or identical boxes? Decide this before writing any formula.",
+    "Pigeonhole: n items in k boxes gives some box with at least ⌈n/k⌉ items.",
+    "Derangement: a permutation with no element in its own place. D(1..6) = 0, 1, 2, 9, 44, 265.",
+    "Catalan numbers 1, 1, 2, 5, 14, 42, 132 count: balanced bracket strings, binary tree shapes with n nodes, BSTs on n keys, stack output orders, triangulations of a polygon with n+2 sides."
+   ],
+   "formulas": [
+    {
+     "name": "Permutations and combinations",
+     "formula": "P(n,r) = n!/(n−r)! ;  C(n,r) = n!/(r!(n−r)!)",
+     "when": "0 ≤ r ≤ n"
+    },
+    {
+     "name": "Repeated letters",
+     "formula": "n!/(a!·b!·c!...)",
+     "when": "n objects with groups of a, b, c... identical ones"
+    },
+    {
+     "name": "Stars and bars, x₁+...+x_k = n, xᵢ ≥ 0",
+     "formula": "C(n+k−1, k−1)",
+     "when": "identical items, distinct boxes"
+    },
+    {
+     "name": "Stars and bars, xᵢ ≥ 1",
+     "formula": "C(n−1, k−1)",
+     "when": "n ≥ k"
+    },
+    {
+     "name": "Circular arrangements",
+     "formula": "(n−1)! ;  (n−1)!/2 if clockwise = anticlockwise",
+     "when": "n distinct objects; second form needs n ≥ 3"
+    },
+    {
+     "name": "Derangements",
+     "formula": "D(n) = n!·Σ (−1)ᵏ/k! = (n−1)(D(n−1) + D(n−2))",
+     "when": "n ≥ 2 for the recurrence"
+    },
+    {
+     "name": "Catalan",
+     "formula": "C(2n,n)/(n+1)",
+     "when": "n ≥ 0"
+    },
+    {
+     "name": "Binomial theorem",
+     "formula": "(x+y)ⁿ = Σ C(n,k) xᵏ y^(n−k) ;  Σ C(n,k) = 2ⁿ",
+     "when": "n a non-negative integer"
+    },
+    {
+     "name": "Pascal and Vandermonde",
+     "formula": "C(n,k) = C(n−1,k−1) + C(n−1,k) ;  Σ C(m,i)C(n,r−i) = C(m+n,r)",
+     "when": "integers"
+    },
+    {
+     "name": "Lattice paths",
+     "formula": "C(m+n, m)",
+     "when": "m steps right and n steps up, no other steps"
+    },
+    {
+     "name": "Even-parity 0/1 matrices",
+     "formula": "2^((m−1)(n−1))",
+     "when": "m×n, every row and every column has an even number of 1s"
+    },
+    {
+     "name": "Items into boxes (n items, k boxes)",
+     "formula": "distinct/distinct: kⁿ ;  distinct items, identical boxes, none empty: S(n,k) (Stirling number, see next line) ;  identical/distinct: C(n+k−1,k−1) ;  identical/identical: partitions of n into at most k parts",
+     "when": "boxes may be empty unless stated"
+    },
+    {
+     "name": "Stirling numbers of the second kind",
+     "formula": "S(n,k) = S(n−1,k−1) + k·S(n−1,k) ;  onto functions from n items to k boxes = k!·S(n,k)",
+     "when": "S(0,0) = 1, S(n,0) = 0 for n ≥ 1, S(n,k) = 0 for k > n"
+    },
+    {
+     "name": "No two neighbours chosen",
+     "formula": "C(n−k+1, k)",
+     "when": "choose k of n positions in a line, no two adjacent; k ≤ n−k+1, otherwise 0"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Lower bounds in stars and bars",
+     "steps": [
+      "If xᵢ ≥ aᵢ, subtract all aᵢ from n first.",
+      "Then use the xᵢ ≥ 0 formula on what is left."
+     ],
+     "validWhen": "lower bounds only",
+     "failsWhen": "upper bounds: use inclusion-exclusion or generating functions"
+    },
+    {
+     "title": "Parity conditions: free cells",
+     "steps": [
+      "Fill all but the last row and last column freely.",
+      "The last row and column are then forced."
+     ],
+     "validWhen": "the condition fixes only odd/even of each row and column",
+     "failsWhen": "conditions on exact counts"
+    },
+    {
+     "title": "\"Neighbours differ\" strings",
+     "steps": [
+      "First place: k choices. Every next place: k−1.",
+      "Strings with no two equal neighbours = k(k−1)^(n−1)."
+     ],
+     "validWhen": "only adjacent equality is restricted, in a line",
+     "failsWhen": "a circle: use the cycle colouring formula"
+    }
+   ],
+   "traps": [
+    "Using C(n+k−1,k−1) for distinct items -> that is for identical items; distinct items give kⁿ.",
+    "Identical bins counted as distinct -> list partitions such as 4+1+1.",
+    "Adding cases that overlap -> use inclusion-exclusion."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2025 Set 1, Q.30",
+     "type": "NAT",
+     "marks": 1,
+     "idea": "Strings of length 5 over {a,b,c}. How many contain at least one pair of equal neighbours (aa, bb or cc)?",
+     "solution": [
+      "Total 3⁵ = 243.",
+      "No equal neighbours: 3·2⁴ = 48.",
+      "243 − 48 = 195."
+     ],
+     "answer": "195",
+     "officialKey": "195 to 195",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf"
+    },
+    {
+     "ref": "GATE CS 2026 Set 1, Q.12",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "How many 4×4 matrices of 0s and 1s have an even number of 1s in every row and every column?",
+     "solution": [
+      "Choose the top-left 3×3 block freely: 2⁹ ways.",
+      "The last column and last row are forced by parity, and the corner cell agrees both ways.",
+      "2⁹ = 512."
+     ],
+     "answer": "A: 512",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf"
+    },
+    {
+     "ref": "GATE CS 2022, Q.32",
+     "type": "NAT",
+     "marks": 1,
+     "idea": "In how many ways can 6 identical balls go into 3 identical bins (bins may be empty)?",
+     "solution": [
+      "Count partitions of 6 into at most 3 parts.",
+      "6; 5+1; 4+2; 3+3; 4+1+1; 3+2+1; 2+2+2.",
+      "7 ways."
+     ],
+     "answer": "7",
+     "officialKey": "7 to 7",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf"
+    },
+    {
+     "ref": "GATE CS 2023, Q.48",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "U = {1..n}. A and B are disjoint subsets of size k each. How many permutations of U have all of A before all of B, or all of B before all of A?",
+     "solution": [
+      "Choose the 2k positions used by A ∪ B: C(n,2k).",
+      "Put A first or B first: 2 ways. Arrange inside: k!·k!.",
+      "Arrange the others: (n−2k)!."
+     ],
+     "answer": "D: 2·C(n,2k)·(n−2k)!·(k!)²",
+     "officialKey": "D",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf"
+    },
+    {
+     "ref": "GATE CS 2021 Set 1, Q.19 (CS part)",
+     "type": "NAT",
+     "marks": 1,
+     "idea": "6 jobs of different difficulty go to 3 computers of different speed. The fastest computer must get the hardest job, the slowest must get the easiest job, and every computer gets at least one job. How many assignments?",
+     "solution": [
+      "Two jobs are fixed. The other 4 jobs have 3⁴ = 81 assignments.",
+      "Only the middle computer can still be empty: 2⁴ = 16 bad cases.",
+      "81 − 16 = 65."
+     ],
+     "answer": "65",
+     "officialKey": "65 to 65",
+     "keyVerified": true,
+     "source": "https://testbook.com/question-answer/there-are-6-jobs-with-distinct-difficulty-levels--6034d1f954e4f85bf24973a4"
+    }
+   ]
+  },
+  {
+   "id": "disc-recurrence",
+   "title": "Recurrence relations",
+   "syllabus": [
+    "Combinatorics: counting, recurrence relations, generating functions"
+   ],
+   "priority": "high",
+   "priorityWhy": "Counted in the official papers of 2022-2026 (8 papers): asked as mathematics in 2022, 2023 and 2024 Set 2. The same skill is needed for recurrences in Algorithms.",
+   "mustKnow": [
+    "Order k linear recurrence needs k starting values.",
+    "For aₙ = c₁aₙ₋₁ + c₂aₙ₋₂, the characteristic equation is r² = c₁r + c₂.",
+    "Distinct roots r₁, r₂: aₙ = A·r₁ⁿ + B·r₂ⁿ. Equal roots r: aₙ = (A + Bn)·rⁿ.",
+    "Find A and B from the starting values. A constant can turn out to be 0, and then that root disappears from the answer.",
+    "With an extra term g(n): answer = homogeneous part + one particular solution.",
+    "Trial for g(n): constant → constant; polynomial → polynomial of the same degree; sⁿ → C·sⁿ. If the trial already solves the homogeneous part, multiply it by n (or n² for a double root).",
+    "Fibonacci roots are (1±√5)/2.",
+    "Example: binary strings of length n with no two 1s together: aₙ = aₙ₋₁ + aₙ₋₂ (last bit 0, or last two bits 01), a₁ = 2, a₂ = 3 → 2, 3, 5, 8, 13."
+   ],
+   "formulas": [
+    {
+     "name": "First order, constant term",
+     "formula": "aₙ = r·aₙ₋₁ + c  →  aₙ = rⁿ·a₀ + c(rⁿ − 1)/(r − 1)",
+     "when": "r ≠ 1"
+    },
+    {
+     "name": "First order, r = 1",
+     "formula": "aₙ = aₙ₋₁ + g(n)  →  aₙ = a₀ + Σ g(i) for i = 1..n",
+     "when": "always"
+    },
+    {
+     "name": "Fibonacci closed form",
+     "formula": "Fₙ = (φⁿ − ψⁿ)/√5, φ = (1+√5)/2, ψ = (1−√5)/2",
+     "when": "F₀ = 0, F₁ = 1"
+    },
+    {
+     "name": "Lucas closed form",
+     "formula": "Lₙ = φⁿ + ψⁿ",
+     "when": "L₁ = 1, L₂ = 3"
+    },
+    {
+     "name": "Tower of Hanoi",
+     "formula": "T(n) = 2T(n−1) + 1 → 2ⁿ − 1",
+     "when": "T(0) = 0"
+    },
+    {
+     "name": "Regions by n lines",
+     "formula": "n(n+1)/2 + 1",
+     "when": "no two parallel, no three through one point"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Check options with small n",
+     "steps": [
+      "Compute a₁, a₂, a₃ by hand from the recurrence.",
+      "Put the same n into each option and remove mismatches."
+     ],
+     "validWhen": "closed form options",
+     "failsWhen": "Θ options: small values do not decide growth, so solve it"
+    },
+    {
+     "title": "Count strings that avoid a pattern",
+     "steps": [
+      "Split by the last symbol(s).",
+      "Write aₙ using shorter strings, then iterate numbers instead of solving."
+     ],
+     "validWhen": "n is small (up to about 15)",
+     "failsWhen": "a closed form is asked"
+    }
+   ],
+   "traps": [
+    "Taking the largest root as the growth rate without using starting values -> its constant may be 0 (see 2024 Set 2).",
+    "Forgetting the factor n for equal roots.",
+    "Using (A + B)rⁿ for a double root -> that has only one free constant."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2024 Set 2, Q.15",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "T(0) = 1, T(1) = 2, T(n) = 5T(n−1) − 6T(n−2). What is the growth of T(n): (A) Θ(2ⁿ), (B) Θ(n·2ⁿ), (C) Θ(3ⁿ), (D) Θ(n·3ⁿ)?",
+     "solution": [
+      "r² − 5r + 6 = 0 → r = 2, 3. T(n) = A·2ⁿ + B·3ⁿ.",
+      "A + B = 1 and 2A + 3B = 2 → B = 0, A = 1.",
+      "So T(n) = 2ⁿ exactly."
+     ],
+     "answer": "A: Θ(2ⁿ)",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf"
+    },
+    {
+     "ref": "GATE CS 2023, Q.15",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "Lₙ = Lₙ₋₁ + Lₙ₋₂ with L₁ = 1, L₂ = 3. Pick the closed form, with φ, ψ = (1±√5)/2.",
+     "solution": [
+      "Test φⁿ + ψⁿ: n = 1 gives φ+ψ = 1. n = 2 gives φ²+ψ² = (φ+ψ)² − 2φψ = 1 + 2 = 3.",
+      "Both match, so it holds for all n."
+     ],
+     "answer": "A: φⁿ + ψⁿ",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf"
+    },
+    {
+     "ref": "GATE CS 2022, Q.51",
+     "type": "MSQ",
+     "marks": 2,
+     "idea": "f(1) = 1, f(2n) = 2f(n) − 1, f(2n+1) = 2f(n) + 1. Which hold: (A) f(2ⁿ−1) = 2ⁿ−1; (B) f(2ⁿ) = 1; (C) f(5·2ⁿ) = 2ⁿ⁺¹+1; (D) f(2ⁿ+1) = 2ⁿ+1?",
+     "solution": [
+      "This is the Josephus function: if N = 2ᵐ + L with 0 ≤ L < 2ᵐ, f(N) = 2L + 1.",
+      "2ⁿ−1 = 2ⁿ⁻¹ + (2ⁿ⁻¹−1) → 2ⁿ−1. True. 2ⁿ → 1. True.",
+      "5·2ⁿ = 2ⁿ⁺² + 2ⁿ → 2ⁿ⁺¹+1. True. 2ⁿ+1 → 3, so the last is false in general."
+     ],
+     "answer": "A, B, C: f(2ⁿ−1) = 2ⁿ−1, f(2ⁿ) = 1, f(5·2ⁿ) = 2ⁿ⁺¹+1",
+     "officialKey": "A,B,C",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf"
+    }
+   ]
+  },
+  {
+   "id": "disc-genfunc",
+   "title": "Generating functions",
+   "syllabus": [
+    "Combinatorics: counting, recurrence relations, generating functions"
+   ],
+   "priority": "medium",
+   "priorityWhy": "Counted in the official papers of 2022-2026 (8 papers): 1 question (2022, 2 marks). It was also asked in 2017 Set 2. Few formulas, so quick to prepare.",
+   "mustKnow": [
+    "The generating function of a₀, a₁, a₂... is A(x) = Σ aₙxⁿ.",
+    "Multiplying by x shifts right by one place. Adding two series adds the coefficients.",
+    "Multiplying two series counts \"choose i from the first and n−i from the second\".",
+    "Taking x·A′(x) multiplies aₙ by n.",
+    "A(x)/(1−x) gives partial sums a₀ + ... + aₙ.",
+    "Replacing x by x² leaves only even powers.",
+    "Upper limits on a variable become finite brackets such as 1 + x + x² + x³.",
+    "Shift left: (A(x) − a₀)/x gives a₁, a₂, a₃...",
+    "Solve a recurrence with A(x): multiply it by xⁿ, add over all valid n, solve for A(x), split into partial fractions, read the coefficient. Example: aₙ = 2aₙ₋₁ + 1, a₀ = 0 gives A(x) = x/((1−x)(1−2x)) = 1/(1−2x) − 1/(1−x), so aₙ = 2ⁿ − 1.",
+    "Exponential generating function: Σ aₙxⁿ/n!. Use it for arrangements where order matters; the ordinary one is for selections."
+   ],
+   "formulas": [
+    {
+     "name": "Geometric",
+     "formula": "1/(1−ax) = Σ aⁿxⁿ",
+     "when": "as formal series"
+    },
+    {
+     "name": "Negative power",
+     "formula": "1/(1−x)ᵏ = Σ C(n+k−1, k−1) xⁿ",
+     "when": "k ≥ 1 integer"
+    },
+    {
+     "name": "n+1",
+     "formula": "1/(1−x)² = Σ (n+1)xⁿ",
+     "when": "as formal series"
+    },
+    {
+     "name": "n",
+     "formula": "x/(1−x)² = Σ n·xⁿ",
+     "when": "as formal series"
+    },
+    {
+     "name": "n²",
+     "formula": "x(1+x)/(1−x)³ = Σ n²·xⁿ",
+     "when": "as formal series"
+    },
+    {
+     "name": "Finite sum",
+     "formula": "1 + x + ... + xᵐ = (1 − x^(m+1))/(1 − x)",
+     "when": "x ≠ 1"
+    },
+    {
+     "name": "Finite binomial",
+     "formula": "(1+x)ⁿ = Σ C(n,k) xᵏ",
+     "when": "n a non-negative integer"
+    },
+    {
+     "name": "Exponential",
+     "formula": "eˣ = Σ xⁿ/n!",
+     "when": "all x"
+    },
+    {
+     "name": "Odd positions only",
+     "formula": "x(1+x²)/(1−x²)² = Σ n·xⁿ over odd n",
+     "when": "as formal series"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Test options by the first few terms",
+     "steps": [
+      "Expand each option up to x³ using 1/(1−x) = 1+x+x²+x³ and 1/(1−x²)² = 1+2x²+3x⁴...",
+      "Compare with a₀, a₁, a₂, a₃."
+     ],
+     "validWhen": "multiple choice options",
+     "failsWhen": "two options that first differ at a later term; expand further"
+    },
+    {
+     "title": "Solve x₁+...+x_k = n with upper limits",
+     "steps": [
+      "Each variable with limit m gives (1−x^(m+1))/(1−x).",
+      "Multiply out the numerator, then use C(n+k−1,k−1) for each term."
+     ],
+     "validWhen": "integer variables with xᵢ ≥ 0",
+     "failsWhen": "equations with coefficients like 2x₁: use 1/(1−x²) for that variable"
+    }
+   ],
+   "traps": [
+    "Reading 1/(1−x)² as Σ n·xⁿ -> it is Σ (n+1)xⁿ.",
+    "Forgetting the constant term a₀."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2022, Q.36",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "aₙ = n + 1 when n is odd, and aₙ = 1 otherwise (n ≥ 0). Which closed form is its generating function?",
+     "solution": [
+      "Split: aₙ = 1 for all n, plus n for odd n.",
+      "Σ xⁿ = 1/(1−x). Σ over odd n of n·xⁿ = x(1+x²)/(1−x²)².",
+      "Check: a₀..a₃ = 1, 2, 1, 4. Matches."
+     ],
+     "answer": "A: x(1+x²)/(1−x²)² + 1/(1−x)",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf"
+    },
+    {
+     "ref": "GATE CS 2017 Set 2, Q.47",
+     "type": "NAT",
+     "marks": 2,
+     "idea": "The generating function of {aₙ} is (1+z)/(1−z)³. Find a₃ − a₀.",
+     "solution": [
+      "1/(1−z)³ has coefficients C(n+2,2) = 1, 3, 6, 10.",
+      "a₃ = 10 + 6 = 16, a₀ = 1. (In general aₙ = (n+1)².)",
+      "16 − 1 = 15."
+     ],
+     "answer": "15",
+     "officialKey": "",
+     "keyVerified": false,
+     "source": "https://gateoverflow.in/118392/gate-cse-2017-set-2-question-47"
+    }
+   ]
+  }
+ ],
+ "unverified": [
+  "The 2021 question papers were not opened from an official site (the file was too large to load). The two 2021 questions used here were read on GATE Overflow and Testbook, and their answers were matched to the official 2021 key.",
+  "GATE CS 2017 Set 2 Q.47: the question was read on GATE Overflow; the answer was computed, but the official 2017 key was not opened.",
+  "GATE CS 2023 Q.30 (sum of eigenvalues of a graph) has a double official key (2 or 4) and needs the figure, so it was left out.",
+  "GATE CS 2024 Set 2 Q.59 and Q.60 (spanning trees and chromatic number) depend fully on drawn graphs, so they were left out."
+ ]
+}

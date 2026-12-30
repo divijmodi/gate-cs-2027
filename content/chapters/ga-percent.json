@@ -1,0 +1,699 @@
+{
+ "id": "ga-percent",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "Ratios: think in equal parts"
+  },
+  {
+   "t": "p",
+   "text": "A **ratio** compares two amounts by division. If Asha and Bina share money in the ratio 3 : 5, it does not mean ₹3 and ₹5. It means that the money is cut into 3 + 5 = 8 equal parts. Asha gets 3 parts and Bina gets 5 parts."
+  },
+  {
+   "t": "cells",
+   "rows": [
+    {
+     "label": "₹640",
+     "cells": [
+      {
+       "v": "80",
+       "hl": true,
+       "top": "A"
+      },
+      {
+       "v": "80",
+       "hl": true,
+       "top": "A"
+      },
+      {
+       "v": "80",
+       "hl": true,
+       "top": "A"
+      },
+      {
+       "v": "80",
+       "hl": false,
+       "top": "B"
+      },
+      {
+       "v": "80",
+       "hl": false,
+       "top": "B"
+      },
+      {
+       "v": "80",
+       "hl": false,
+       "top": "B"
+      },
+      {
+       "v": "80",
+       "hl": false,
+       "top": "B"
+      },
+      {
+       "v": "80",
+       "hl": false,
+       "top": "B"
+      }
+     ]
+    }
+   ],
+   "caption": "₹640 shared in the ratio 3 : 5. One part is 640/8 = ₹80. Asha (A, highlighted) gets 3 × 80 = ₹240 and Bina (B) gets 5 × 80 = ₹400."
+  },
+  {
+   "t": "p",
+   "text": "In algebra, write the shares as 3k and 5k, where k is the size of one part. The total is 8k. If the shares are whole numbers and the ratio is in lowest form, k is a whole number, so the total must be a multiple of 8. This removes wrong options in seconds. It does not work for things like litres, which can be fractions."
+  },
+  {
+   "t": "example",
+   "title": "Join two ratios",
+   "problem": "a : b = 2 : 3 and b : c = 4 : 5. Find a : b : c.",
+   "steps": [
+    "b is 3 parts in the first ratio and 4 parts in the second. The parts have different sizes, so you cannot simply write 2 : 3 : 5.",
+    "Make b equal in both. The LCM (least common multiple) of 3 and 4 is 12.",
+    "Multiply the first ratio by 4: a : b = 8 : 12.",
+    "Multiply the second ratio by 3: b : c = 12 : 15."
+   ],
+   "answer": "8 : 12 : 15"
+  },
+  {
+   "t": "p",
+   "text": "Watch **what** the ratio counts. If ₹2, ₹5 and ₹10 coins are in the ratio 30 : 20 : 10 by number, the money is in the ratio 60 : 100 : 100. Multiply each count by the coin value before you speak about money."
+  },
+  {
+   "t": "h",
+   "text": "Proportion: when one amount changes with another"
+  },
+  {
+   "t": "p",
+   "text": "Two amounts are in **direct proportion** if doubling one doubles the other: pens and their total price. The ratio stays the same, so a/b = c/d. Multiply crosswise and you get ad = bc. Two amounts are in **inverse proportion** if doubling one halves the other: workers and days for one fixed job. Here the **product** stays the same."
+  },
+  {
+   "t": "formula",
+   "text": "workers × days × hours per day ÷ work = constant",
+   "where": "all workers are equally fast. Leave out what does not change. Written with two situations: M₁D₁H₁/W₁ = M₂D₂H₂/W₂."
+  },
+  {
+   "t": "example",
+   "title": "Workers, days and hours",
+   "problem": "8 workers, 6 hours a day, build 48 m of wall in 10 days. How many days do 12 workers need for 90 m if they work 5 hours a day?",
+   "steps": [
+    "Count the effort in worker-hours: 8 × 6 × 10 = 480 for 48 m. That is 10 worker-hours per metre.",
+    "90 m need 90 × 10 = 900 worker-hours.",
+    "12 workers at 5 hours give 60 worker-hours per day.",
+    "900/60 = 15."
+   ],
+   "answer": "15 days"
+  },
+  {
+   "t": "p",
+   "text": "**Sharing a business profit.** Partners share profit in the ratio (money put in) × (time it stayed). If A puts in ₹20,000 for 12 months and B puts in ₹30,000 for 6 months, the ratio is 240 : 180 = 4 : 3. A profit of ₹35,000 is shared as ₹20,000 and ₹15,000."
+  },
+  {
+   "t": "h",
+   "text": "Percent means “out of 100”"
+  },
+  {
+   "t": "p",
+   "text": "x% is the number x/100. So “x% of y” is xy/100. Since xy = yx, **x% of y = y% of x**. This helps: 16% of 25 looks hard, but 25% of 16 is 4."
+  },
+  {
+   "t": "p",
+   "text": "Learn the common fractions. They turn a long division into one easy step."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Fraction",
+    "Percent",
+    "Fraction",
+    "Percent"
+   ],
+   "rows": [
+    [
+     "1/2",
+     "50%",
+     "1/8",
+     "12.5%"
+    ],
+    [
+     "1/3",
+     "33.33%",
+     "3/8",
+     "37.5%"
+    ],
+    [
+     "1/4",
+     "25%",
+     "1/9",
+     "11.11%"
+    ],
+    [
+     "1/5",
+     "20%",
+     "1/11",
+     "9.09%"
+    ],
+    [
+     "1/6",
+     "16.67%",
+     "1/12",
+     "8.33%"
+    ],
+    [
+     "1/7",
+     "14.29%",
+     "2/3",
+     "66.67%"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Three small jobs that come back in every question. **Fraction to percent:** multiply by 100, so 3/8 = 37.5%. **“A is what percent of B?”** is A/B × 100: 18 is 30% of 60. **“A is what percent more than B?”** is (A − B)/B × 100: 60 is 20% more than 50. The number after “of” or “than” is the base, and it goes below the line."
+  },
+  {
+   "t": "example",
+   "title": "Pass marks",
+   "problem": "A student gets 32% of the marks and fails by 12 marks. Another gets 46% and has 30 marks more than the pass mark. Find the maximum marks and the pass mark.",
+   "steps": [
+    "Compare the two students. In percent they differ by 46 − 32 = 14%.",
+    "In marks they differ by 12 + 30 = 42, because the pass mark lies between them.",
+    "So 14% = 42 marks, 1% = 3 marks, and 100% = 300 marks.",
+    "Pass mark = 32% of 300 + 12 = 96 + 12 = 108."
+   ],
+   "answer": "300 marks, pass mark 108 (36%)"
+  },
+  {
+   "t": "h",
+   "text": "The multiplier: the best tool for changes"
+  },
+  {
+   "t": "p",
+   "text": "“Increase by 20%” means: keep the 100% and add 20%. You now have 120%, so multiply by 1.20. “Decrease by 10%” means that 90% is left, so multiply by 0.90. For several changes one after another, multiply the multipliers. A 20% rise and then a 10% fall gives 1.2 × 0.9 = 1.08, a net rise of 8%."
+  },
+  {
+   "t": "formula",
+   "text": "net % = a + b + ab/100",
+   "where": "two changes one after another, a% and then b%. Use a minus sign for a decrease."
+  },
+  {
+   "t": "p",
+   "text": "Why is there an extra term ab/100? The second change acts on the already changed amount, not on the first one. Multiply out (1 + a/100)(1 + b/100) = 1 + (a + b)/100 + ab/10,000, and the term appears."
+  },
+  {
+   "t": "p",
+   "text": "Put b = −a. The net change is a − a − a²/100 = −a²/100. So **up by x% and then down by x% always ends lower**, by x²/100 percent. Example: 30% up and 30% down gives 1.3 × 0.7 = 0.91, a fall of 9%."
+  },
+  {
+   "t": "h",
+   "text": "Going back is a different percentage"
+  },
+  {
+   "t": "graph",
+   "gapX": 340,
+   "nodes": [
+    {
+     "id": "b",
+     "label": "B = 100",
+     "x": 0,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "a",
+     "label": "A = 125",
+     "x": 1,
+     "y": 0,
+     "shape": "box",
+     "hl": true
+    }
+   ],
+   "edges": [
+    {
+     "from": "b",
+     "to": "a",
+     "label": "+25%  (× 1.25)",
+     "curve": -0.45
+    },
+    {
+     "from": "a",
+     "to": "b",
+     "label": "−20%  (× 0.80)",
+     "curve": -0.45
+    }
+   ],
+   "caption": "Going up from 100 to 125 is +25%. Coming back from 125 to 100 is only −20%, because now the base is 125."
+  },
+  {
+   "t": "p",
+   "text": "The difference is 25 both times, but it is compared with 100 the first time and with 125 the second time. In general, let B = 100 and A = 100 + r. The difference is r, and compared with A it is r/(100 + r)."
+  },
+  {
+   "t": "formula",
+   "text": "if A is r% more than B, then B is 100r/(100 + r) % less than A",
+   "where": "r > 0. Example: r = 25 gives 2500/125 = 20."
+  },
+  {
+   "t": "note",
+   "title": "Take 100",
+   "text": "If a question gives only percentages, let the starting value be 100 and follow the changes. If a real amount is given, work with 100 first and scale at the end."
+  },
+  {
+   "t": "p",
+   "text": "A common use of this: spending = price × amount. The price of sugar rises by 25% and a family wants to spend the same as before. The price is multiplied by 5/4, so the amount must be multiplied by 4/5. They must buy 20% less, not 25% less."
+  },
+  {
+   "t": "h",
+   "text": "Cost, marked price, selling price"
+  },
+  {
+   "t": "p",
+   "text": "**Cost price (CP)** is what the shop paid. **Marked price (MP)** is written on the label. **Selling price (SP)** is what the customer really pays. Profit = SP − CP. Two rules about the base, unless the question says something else: profit and loss percentages are on **CP**, and discount is on **MP**."
+  },
+  {
+   "t": "graph",
+   "gapX": 200,
+   "nodes": [
+    {
+     "id": "c",
+     "label": "CP\n100",
+     "x": 0,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "m",
+     "label": "MP\n140",
+     "x": 1,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "s",
+     "label": "SP\n105",
+     "x": 2,
+     "y": 0,
+     "shape": "box",
+     "hl": true
+    }
+   ],
+   "edges": [
+    {
+     "from": "c",
+     "to": "m",
+     "label": "+40%"
+    },
+    {
+     "from": "m",
+     "to": "s",
+     "label": "−25%"
+    },
+    {
+     "from": "c",
+     "to": "s",
+     "label": "profit +5%",
+     "curve": 0.45,
+     "dash": true
+    }
+   ],
+   "caption": "A shop marks its goods 40% above cost and then gives a 25% discount. The dashed arrow compares SP with CP directly."
+  },
+  {
+   "t": "formula",
+   "text": "profit % = (SP − CP)/CP × 100        SP = CP × (1 + p/100)",
+   "where": "CP > 0. For a loss, p is negative."
+  },
+  {
+   "t": "p",
+   "text": "In the picture: 100 × 1.40 × 0.75 = 105. The profit is 5%, not 40 − 25 = 15%, because the discount is taken from the larger number 140."
+  },
+  {
+   "t": "p",
+   "text": "**Two discounts** one after another do not add. 20% and then 10% leaves 0.8 × 0.9 = 0.72 of the price, which is one discount of 28%, not 30%."
+  },
+  {
+   "t": "example",
+   "title": "Find the marked price",
+   "problem": "An item costs the shop ₹540. The shop wants to give a 10% discount and still make a 20% profit. What must the label say?",
+   "steps": [
+    "Go from CP to SP: SP = 540 × 1.20 = 648.",
+    "SP is 90% of the marked price: 0.90 × MP = 648.",
+    "MP = 648/0.90 = 720.",
+    "Check: 10% of 720 is 72, and 720 − 72 = 648."
+   ],
+   "answer": "₹720"
+  },
+  {
+   "t": "p",
+   "text": "**Wrong weight.** A seller says “I sell at cost price” but gives 900 g and calls it 1 kg. He pays for 900 g and is paid for 1000 g. His gain is 100/900 = 11.11%. The base is what he really gave, because that is his cost."
+  },
+  {
+   "t": "example",
+   "title": "Money put into shares",
+   "problem": "You put ₹600 into share X at ₹40 each and ₹600 into share Y at ₹75 each. Later X is ₹44 and Y is ₹69, and you sell all. What is the result?",
+   "steps": [
+    "First find how many shares you have. X: 600/40 = 15. Y: 600/75 = 8.",
+    "Change for X: 15 × (+4) = +60.",
+    "Change for Y: 8 × (−6) = −48.",
+    "Total +12 on ₹1,200, which is 1%."
+   ],
+   "answer": "A profit of ₹12, or 1%"
+  },
+  {
+   "t": "example",
+   "title": "Same selling price, gain and loss",
+   "problem": "Two chairs are sold for the same price. One gives a 20% profit and the other a 20% loss. What is the overall result?",
+   "steps": [
+    "Let each SP be ₹96. (Any number gives the same percentage. 96 is chosen because it divides well by 1.2 and by 0.8.)",
+    "First chair: CP = 96/1.2 = 80.",
+    "Second chair: CP = 96/0.8 = 120.",
+    "Total CP = 200. Total SP = 192. Loss = 8.",
+    "Loss % = 8/200 = 4%."
+   ],
+   "answer": "A loss of 4%"
+  },
+  {
+   "t": "p",
+   "text": "Why is it always a loss? The losing item had the larger cost, so its percentage acts on more money. With equal selling prices and ±x% the overall loss is x²/100 percent. For x = 20 this is 4, as found above. With equal **cost** prices the result would be zero."
+  },
+  {
+   "t": "h",
+   "text": "Speed, distance and time"
+  },
+  {
+   "t": "p",
+   "text": "Speed tells how much distance is covered in one unit of time. So distance = speed × time, and from this time = distance/speed. The units must match. If the speed is in km/h and the time in seconds, change one of them first. 1 km/h = 1000 m in 3600 s = 5/18 m/s."
+  },
+  {
+   "t": "formula",
+   "text": "distance = speed × time        km/h → m/s: × 5/18        m/s → km/h: × 18/5",
+   "where": "constant speed. Example: 72 km/h = 72 × 5/18 = 20 m/s."
+  },
+  {
+   "t": "p",
+   "text": "**Relative speed** is how fast the gap between two moving things changes. If they move towards each other, or away from each other in opposite directions, **add** the speeds. If they move in the same direction, **subtract**. Example: A leaves at 40 km/h. B follows 2 hours later at 60 km/h. The gap is 80 km and it shrinks by 20 km every hour, so B needs 4 hours to catch A."
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox=\"0 0 520 190\" width=\"520\" height=\"190\" role=\"img\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"ah\"/></marker></defs><rect x=\"40\" y=\"40\" width=\"120\" height=\"26\" class=\"hl\"/><text x=\"100\" y=\"58\" text-anchor=\"middle\" class=\"th\">train</text><rect x=\"160\" y=\"78\" width=\"200\" height=\"14\" class=\"nd\"/><text x=\"260\" y=\"112\" text-anchor=\"middle\" class=\"el\">platform</text><rect x=\"360\" y=\"40\" width=\"120\" height=\"26\" class=\"nd\"/><text x=\"420\" y=\"58\" text-anchor=\"middle\" class=\"\">train</text><path d=\"M30 92L500 92\" class=\"ed\"/><path d=\"M160 66L160 150\" class=\"ed da\"/><path d=\"M480 66L480 150\" class=\"ed da\"/><path d=\"M160 145L478 145\" class=\"ed eh\" marker-end=\"url(#ar)\"/><text x=\"320\" y=\"170\" text-anchor=\"middle\" class=\"el\">the front moves: platform + train</text><text x=\"100\" y=\"28\" text-anchor=\"middle\" class=\"el\">just entering</text><text x=\"420\" y=\"28\" text-anchor=\"middle\" class=\"el\">just out</text></svg>",
+   "caption": "A train passes a platform. The clock starts when the front reaches the platform and stops when the back leaves it. So the front moves over the length of the platform plus the length of the train."
+  },
+  {
+   "t": "p",
+   "text": "For a train, first ask: what distance is covered? To pass a **pole** or a standing man: its own length. To pass a **platform or bridge**: train + platform. To pass **another train**: the sum of the two lengths, at the relative speed."
+  },
+  {
+   "t": "example",
+   "title": "One train, three questions",
+   "problem": "A train is 180 m long and runs at 54 km/h. How long does it take to pass (a) a pole, (b) a platform of 270 m, (c) a train of 120 m that comes towards it at 36 km/h?",
+   "steps": [
+    "54 km/h = 54 × 5/18 = 15 m/s and 36 km/h = 10 m/s.",
+    "(a) 180/15 = 12 s.",
+    "(b) (180 + 270)/15 = 450/15 = 30 s.",
+    "(c) Lengths 180 + 120 = 300 m, relative speed 15 + 10 = 25 m/s. 300/25 = 12 s."
+   ],
+   "answer": "12 s, 30 s, 12 s"
+  },
+  {
+   "t": "p",
+   "text": "**Boats.** With the stream (downstream) the water helps: speed = boat + stream. Against it (upstream): speed = boat − stream. Add the two results and the stream cancels, so boat = (down + up)/2 and stream = (down − up)/2. Example: 30 km take 2 hours downstream and 3 hours upstream. The speeds are 15 and 10 km/h, so the boat does 12.5 km/h in still water and the stream 2.5 km/h."
+  },
+  {
+   "t": "h",
+   "text": "Average speed"
+  },
+  {
+   "t": "p",
+   "text": "Average speed = total distance / total time. For two equal distances it is not the plain average of the two speeds, because you spend **more time** at the slower speed. The plain average is right only when you spend equal times at the two speeds."
+  },
+  {
+   "t": "gantt",
+   "unit": "hours",
+   "bars": [
+    {
+     "row": "Trip",
+     "label": "120 km at 40 km/h",
+     "from": 0,
+     "to": 3
+    },
+    {
+     "row": "Trip",
+     "label": "120 km at 60 km/h",
+     "from": 3,
+     "to": 5,
+     "hl": true
+    }
+   ],
+   "caption": "Going at 40 km/h takes 3 hours, coming back at 60 km/h takes only 2 hours. 240 km in 5 hours is 48 km/h, closer to the slower speed."
+  },
+  {
+   "t": "formula",
+   "text": "equal distances: average = 2ab/(a + b)        equal times: average = (a + b)/2",
+   "where": "two speeds a and b"
+  },
+  {
+   "t": "p",
+   "text": "The first formula comes from distance d each way: 2d ÷ (d/a + d/b) = 2ab/(a + b). Here 2·40·60/100 = 48. Notice also that the speeds are 2 : 3 and the times are 3 : 2. For the same distance, the time ratio is the speed ratio turned around."
+  },
+  {
+   "t": "h",
+   "text": "Work questions: count units of work"
+  },
+  {
+   "t": "p",
+   "text": "If a person finishes a job in n days, that person does 1/n of the job per day. When people work together, their **rates** add. The days do not add. To avoid fractions, let the whole job be the LCM of the days."
+  },
+  {
+   "t": "example",
+   "title": "One worker leaves early",
+   "problem": "A can do a job in 10 days, B in 15 days. They work together for 4 days, then A leaves. How many more days does B need?",
+   "steps": [
+    "Let the job be 30 units, the LCM of 10 and 15.",
+    "A does 30/10 = 3 units per day. B does 30/15 = 2 units per day.",
+    "Together they do 5 units per day. In 4 days: 20 units.",
+    "Left: 30 − 20 = 10 units. B alone needs 10/2 = 5 days."
+   ],
+   "answer": "5 more days"
+  },
+  {
+   "t": "formula",
+   "text": "time together = ab/(a + b)",
+   "where": "two workers who need a and b days alone. It comes from 1 ÷ (1/a + 1/b). Example: 12 and 18 days give 216/30 = 7.2 days."
+  },
+  {
+   "t": "p",
+   "text": "**Faster and slower workers.** “A is twice as fast as B” means that A does 2 units while B does 1. Suppose they finish together in 14 days. The job is (2 + 1) × 14 = 42 units. A alone needs 42/2 = 21 days, B alone 42/1 = 42 days. If they are paid by work done, they share the money 2 : 1. **Pipes** work the same way. A pipe that empties the tank has a minus sign."
+  },
+  {
+   "t": "h",
+   "text": "Mixing two prices (alligation)"
+  },
+  {
+   "t": "p",
+   "text": "You mix rice at ₹40 per kg with rice at ₹60 per kg and want a mixture worth ₹45 per kg. How much of each? On every kg of the cheap rice you “gain” 5 compared with the mean. On every kg of the dear rice you “lose” 15. The gain and loss must balance, so you need 3 kg of cheap rice for each 1 kg of dear rice."
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox=\"0 0 420 215\" width=\"420\" height=\"215\" role=\"img\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"ah\"/></marker></defs><rect x=\"20\" y=\"14\" width=\"130\" height=\"36\" class=\"nd\"/><text x=\"85\" y=\"37\" text-anchor=\"middle\" class=\"\">cheap ₹40</text><rect x=\"270\" y=\"14\" width=\"130\" height=\"36\" class=\"nd\"/><text x=\"335\" y=\"37\" text-anchor=\"middle\" class=\"\">dear ₹60</text><rect x=\"145\" y=\"89\" width=\"130\" height=\"36\" class=\"hl\"/><text x=\"210\" y=\"112\" text-anchor=\"middle\" class=\"th\">mean ₹45</text><rect x=\"20\" y=\"164\" width=\"130\" height=\"36\" class=\"nd\"/><text x=\"85\" y=\"187\" text-anchor=\"middle\" class=\"\">60 − 45 = 15</text><rect x=\"270\" y=\"164\" width=\"130\" height=\"36\" class=\"nd\"/><text x=\"335\" y=\"187\" text-anchor=\"middle\" class=\"\">45 − 40 = 5</text><path d=\"M120 50L168 88\" class=\"ed\"/><path d=\"M252 126L300 163\" class=\"ed\" marker-end=\"url(#ar)\"/><path d=\"M300 50L252 88\" class=\"ed\"/><path d=\"M168 126L120 163\" class=\"ed\" marker-end=\"url(#ar)\"/></svg>",
+   "caption": "The cross picture for mixing. Subtract along the diagonals: 60 − 45 = 15 goes to the cheap one, 45 − 40 = 5 goes to the dear one. Cheap : dear = 15 : 5 = 3 : 1."
+  },
+  {
+   "t": "formula",
+   "text": "cheap quantity : dear quantity = (dear − mean) : (mean − cheap)",
+   "where": "the mean price must lie between the two prices"
+  },
+  {
+   "t": "p",
+   "text": "Check: 3 kg at 40 and 1 kg at 60 cost 180, and 180/4 = 45. The same rule works for percentages, speeds over time, and class averages."
+  },
+  {
+   "t": "h",
+   "text": "Mixtures of liquids"
+  },
+  {
+   "t": "p",
+   "text": "Look for the part that does **not** change. If you add water to milk, the amount of milk stays the same. Write the amounts, not only the ratio."
+  },
+  {
+   "t": "example",
+   "title": "Add water",
+   "problem": "40 litres of a mixture contain milk and water in the ratio 4 : 1. How much water must be added to make the ratio 2 : 1?",
+   "steps": [
+    "Milk = 4/5 of 40 = 32 L. Water = 8 L.",
+    "Milk stays 32 L. For 2 : 1 the water must be 32/2 = 16 L.",
+    "Add 16 − 8 = 8 L."
+   ],
+   "answer": "8 litres"
+  },
+  {
+   "t": "p",
+   "text": "**Taking out and refilling.** A can holds 50 L of milk. You take out 10 L and fill up with water. You removed 1/5 of everything, so 4/5 of the milk is left: 40 L. Stir and do the same again. Again 4/5 of the milk stays: 50 × (4/5)² = 32 L. It is not 30 L, because the second time you take out a mixture, not pure milk."
+  },
+  {
+   "t": "formula",
+   "text": "milk left = V × (1 − x/V)ⁿ",
+   "where": "V = full volume, x = amount taken out and replaced by water each time, n = number of times; the liquid is well mixed"
+  },
+  {
+   "t": "h",
+   "text": "Simple and compound interest"
+  },
+  {
+   "t": "p",
+   "text": "**Simple interest** is always calculated on the first amount, so it is the same every year. **Compound interest** is calculated on the amount including earlier interest, so it grows."
+  },
+  {
+   "t": "table",
+   "head": [
+    "₹10,000 at 10%",
+    "Simple: amount",
+    "Compound: amount"
+   ],
+   "rows": [
+    [
+     "after 1 year",
+     "11,000",
+     "11,000"
+    ],
+    [
+     "after 2 years",
+     "12,000",
+     "12,100"
+    ],
+    [
+     "after 3 years",
+     "13,000",
+     "13,310"
+    ]
+   ]
+  },
+  {
+   "t": "formula",
+   "text": "simple interest = PRT/100        compound amount = P(1 + R/100)ᵀ",
+   "where": "P = starting amount, R = rate in % per period, T = number of periods. The first gives only the interest, the second gives the whole amount."
+  },
+  {
+   "t": "p",
+   "text": "After one year both are equal. After two years the difference is the interest on the first year’s interest: 10% of 1,000 = 100. In general it is P(R/100)² for two years."
+  },
+  {
+   "t": "example",
+   "title": "Interest added twice a year",
+   "problem": "₹8,000 is lent for 1 year at 10% per year, compounded half-yearly. Find the amount.",
+   "steps": [
+    "“Half-yearly” means that a period is 6 months. The rate per period is 10/2 = 5%.",
+    "One year has T = 2 periods.",
+    "Amount = 8000 × 1.05² = 8000 × 1.1025."
+   ],
+   "answer": "₹8,820 (with yearly compounding it would be ₹8,800)"
+  },
+  {
+   "t": "p",
+   "text": "The same formula describes everything that grows or shrinks by a fixed percent each year. A machine of ₹50,000 that loses 10% of its value every year is worth 50,000 × 0.9² = ₹40,500 after 2 years. For simple interest, remember what “the money doubles” means: the interest equals P. If that takes 8 years, the rate is 100/8 = 12.5% per year."
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Question type",
+    "Shortest safe way",
+    "When it fails"
+   ],
+   "rows": [
+    [
+     "Same selling price, gain and loss of x%",
+     "loss of x²/100 %",
+     "equal COST prices: result 0; different percentages: take a common SP and calculate"
+    ],
+    [
+     "Coins or notes in a ratio",
+     "count × value first, then the share",
+     "if the ratio already is a money ratio"
+    ],
+    [
+     "Buy shares, sell later",
+     "number = money ÷ price, then number × change",
+     "do not add the percent changes when the amounts put in differ"
+    ],
+    [
+     "Possible total for a ratio",
+     "total is a multiple of the sum of the parts",
+     "litres, kg and other amounts that can be fractions; ratio not in lowest form"
+    ],
+    [
+     "Only percentages given",
+     "start with 100",
+     "a real amount is given: scale at the end"
+    ],
+    [
+     "Work and pipes",
+     "job = LCM of the days, add units per day",
+     "the workers do not all stay: go phase by phase"
+    ],
+    [
+     "Average speed",
+     "total distance ÷ total time",
+     "never"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "A last check that costs five seconds: is the answer on the sensible side? A mixture price lies between the two prices, an average speed lies between the two speeds, and two workers together need less time than the faster one alone."
+  },
+  {
+   "t": "summary",
+   "items": [
+    "A ratio a : b means a and b equal parts; write ak and bk, and for whole things the total is a multiple of a + b (ratio in lowest form).",
+    "x% change = multiply by (1 ± x/100); for several changes multiply the multipliers. For two changes: net % = a + b + ab/100.",
+    "Percent change is measured from the old value. If A is r% more than B, then B is 100r/(100 + r) % less than A.",
+    "Profit % is on cost price, discount is on marked price: SP = CP(1 + p/100) = MP(1 − d/100).",
+    "Two items at the same selling price, one +x% and one −x%, always give a loss of x²/100 %.",
+    "Distance = speed × time; km/h × 5/18 = m/s; add speeds for opposite directions, subtract for the same direction; a train passing a platform covers train + platform.",
+    "Average speed = total distance/total time, which is 2ab/(a + b) for two equal distances and never simply (a + b)/2 there.",
+    "Work: take the LCM of the days as the job, add units per day; two workers need ab/(a + b) days.",
+    "Mixing: cheap : dear = (dear − mean) : (mean − cheap). After n replacements the milk left is V(1 − x/V)ⁿ.",
+    "Simple interest = PRT/100; compound amount = P(1 + R/100)ᵀ; for two years they differ by P(R/100)²."
+   ]
+  },
+  {
+   "t": "check",
+   "q": "A number is raised by 25%. By what percentage must the result be lowered to get the original number?",
+   "a": "100 × 25/125 = 20%. Check: 100 → 125, and 20% of 125 is 25."
+  },
+  {
+   "t": "check",
+   "q": "The boys and girls in a school are in the ratio 4 : 5. There are 540 students. How many boys are there?",
+   "a": "There are 9 parts. One part is 540/9 = 60. Boys = 4 × 60 = 240."
+  },
+  {
+   "t": "check",
+   "q": "A price rises by 20% in each of two years. Is the total rise 40%?",
+   "a": "No. 1.2 × 1.2 = 1.44, so the rise is 44%. The formula gives the same: 20 + 20 + 400/100 = 44."
+  },
+  {
+   "t": "check",
+   "q": "You cover half of a distance at 30 km/h and the other half at 60 km/h. What is the average speed?",
+   "a": "Equal distances: 2·30·60/90 = 40 km/h. It is not 45."
+  },
+  {
+   "t": "check",
+   "q": "A pump fills a tank in 6 hours. A leak empties the full tank in 12 hours. How long does the pump need when the leak is open?",
+   "a": "Let the tank be 12 units. The pump adds 2 units per hour and the leak removes 1. Net 1 unit per hour, so 12 hours."
+  },
+  {
+   "t": "check",
+   "q": "The price of an item is raised by 20% and then a 20% discount is given. A shop did this to an item that cost ₹500 and was first priced at ₹500. What is the result?",
+   "a": "500 × 1.2 × 0.8 = 480. A loss of ₹20, which is 4%."
+  },
+  {
+   "t": "check",
+   "q": "Two trains of 100 m and 150 m run in the same direction at 20 m/s and 10 m/s. How long does the faster one need to pass the other completely?",
+   "a": "Distance 100 + 150 = 250 m, relative speed 20 − 10 = 10 m/s, so 25 seconds."
+  }
+ ]
+}

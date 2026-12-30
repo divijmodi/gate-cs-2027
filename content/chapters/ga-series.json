@@ -1,0 +1,529 @@
+{
+ "id": "ga-series",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "What a series question asks"
+  },
+  {
+   "t": "p",
+   "text": "You see some numbers or letters that follow a rule. You must find the next one, a missing one, or the sum. The rule is not given. So you need a fixed **order of tests**, so that you do not stare at the numbers."
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "Differences between neighbours.",
+    "Differences of the differences.",
+    "Ratios: is each term about 2 or 3 times the one before?",
+    "Squares or cubes, perhaps plus or minus a small number.",
+    "Is each term the sum of the two terms before it?",
+    "Two mixed series: look at every second term.",
+    "Primes: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Step 1: write the differences"
+  },
+  {
+   "t": "p",
+   "text": "Take 2, 6, 12, 20, 30, ?. Write the differences under the terms."
+  },
+  {
+   "t": "cells",
+   "rows": [
+    {
+     "label": "terms",
+     "cells": [
+      {
+       "v": "2",
+       "w": 2,
+       "hl": false
+      },
+      {
+       "v": "6",
+       "w": 2,
+       "hl": false
+      },
+      {
+       "v": "12",
+       "w": 2,
+       "hl": false
+      },
+      {
+       "v": "20",
+       "w": 2,
+       "hl": false
+      },
+      {
+       "v": "30",
+       "w": 2,
+       "hl": false
+      },
+      {
+       "v": "42",
+       "w": 2,
+       "hl": true
+      }
+     ]
+    },
+    {
+     "label": "1st differences",
+     "cells": [
+      {
+       "v": "",
+       "w": 1
+      },
+      {
+       "v": "4",
+       "w": 2,
+       "hl": false
+      },
+      {
+       "v": "6",
+       "w": 2,
+       "hl": false
+      },
+      {
+       "v": "8",
+       "w": 2,
+       "hl": false
+      },
+      {
+       "v": "10",
+       "w": 2,
+       "hl": false
+      },
+      {
+       "v": "12",
+       "w": 2,
+       "hl": true
+      },
+      {
+       "v": "",
+       "w": 1
+      }
+     ]
+    },
+    {
+     "label": "2nd differences",
+     "cells": [
+      {
+       "v": "",
+       "w": 2
+      },
+      {
+       "v": "2",
+       "w": 2,
+       "hl": false
+      },
+      {
+       "v": "2",
+       "w": 2,
+       "hl": false
+      },
+      {
+       "v": "2",
+       "w": 2,
+       "hl": false
+      },
+      {
+       "v": "2",
+       "w": 2,
+       "hl": true
+      },
+      {
+       "v": "",
+       "w": 2
+      }
+     ]
+    }
+   ],
+   "caption": "A difference table. Each number is the gap between the two numbers above it. The second differences are constant, so you can go back up: 2, then 10 + 2 = 12, then 30 + 12 = 42."
+  },
+  {
+   "t": "p",
+   "text": "What the differences tell you:"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Differences look like",
+    "Kind of rule",
+    "Example"
+   ],
+   "rows": [
+    [
+     "constant",
+     "add the same number",
+     "7, 11, 15, 19"
+    ],
+    [
+     "1, 4, 9, 16, 25",
+     "add squares",
+     "1, 2, 6, 15, 31, 56"
+    ],
+    [
+     "2, 4, 8, 16",
+     "doubling",
+     "5, 7, 11, 19, 35"
+    ],
+    [
+     "3, 5, 7, 9",
+     "squares ± a number",
+     "3, 6, 11, 18 (n² + 2)"
+    ],
+    [
+     "grow as fast as the terms",
+     "multiply, perhaps then add",
+     "4, 9, 19, 39 (×2 + 1)"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Two more forms are popular. **The multiplier itself changes:** 2, 3, 8, 27, 112 is ×1 + 1, ×2 + 2, ×3 + 3, ×4 + 4. You notice it because the ratio of neighbours keeps growing. **The sign changes:** 1, −2, 4, −8 has the ratio −2. Look at the sizes and at the signs separately."
+  },
+  {
+   "t": "note",
+   "title": "Check every term",
+   "text": "Many rules fit the first three terms. Accept a rule only when it fits ALL given terms. If two rules fit, choose the one whose result is among the options."
+  },
+  {
+   "t": "example",
+   "title": "Find the wrong term",
+   "problem": "One term is wrong in 4, 9, 19, 39, 78, 159. Which one?",
+   "steps": [
+    "Each term is about twice the one before. 2 × 4 + 1 = 9, 2 × 9 + 1 = 19, 2 × 19 + 1 = 39. The rule is ×2 + 1.",
+    "2 × 39 + 1 = 79, but 78 is given.",
+    "Go on with the correct value: 2 × 79 + 1 = 159. It fits the last term.",
+    "So exactly one term breaks the rule. Always test the term after the suspect too."
+   ],
+   "answer": "78 (it should be 79)"
+  },
+  {
+   "t": "p",
+   "text": "If the differences jump up and down, suspect **two mixed series**. In 3, 50, 6, 45, 12, 40, 24, ? the odd places are 3, 6, 12, 24 (doubling) and the even places are 50, 45, 40, so the next term is 35. Squares and cubes hide in many series, so it helps to know the squares from 1 to 30 (for example 13² = 169, 17² = 289, 24² = 576) and the cubes from 1 to 12 (for example 7³ = 343, 9³ = 729, 12³ = 1728)."
+  },
+  {
+   "t": "cells",
+   "rows": [
+    {
+     "cells": [
+      {
+       "v": "3",
+       "top": "1",
+       "hl": true
+      },
+      {
+       "v": "50",
+       "top": "2",
+       "hl": false
+      },
+      {
+       "v": "6",
+       "top": "3",
+       "hl": true
+      },
+      {
+       "v": "45",
+       "top": "4",
+       "hl": false
+      },
+      {
+       "v": "12",
+       "top": "5",
+       "hl": true
+      },
+      {
+       "v": "40",
+       "top": "6",
+       "hl": false
+      },
+      {
+       "v": "24",
+       "top": "7",
+       "hl": true
+      },
+      {
+       "v": "35",
+       "top": "8",
+       "hl": false
+      }
+     ]
+    }
+   ],
+   "caption": "Two series in one. The highlighted odd places double. The even places go down by 5. A sign of this type: the series is long (7 or more terms) and goes up and down."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "Squares 11 to 20: 121, 144, 169, 196, 225, 256, 289, 324, 361, 400",
+    "Squares 21 to 30: 441, 484, 529, 576, 625, 676, 729, 784, 841, 900",
+    "Cubes 1 to 12: 1, 8, 27, 64, 125, 216, 343, 512, 729, 1000, 1331, 1728"
+   ]
+  },
+  {
+   "t": "example",
+   "title": "A missing term in the middle",
+   "problem": "Find x in 3, 6, 11, x, 27, 38.",
+   "steps": [
+    "Known differences: 3, 5, ?, ?, 11.",
+    "The two unknown differences together make 27 − 11 = 16.",
+    "The start 3, 5 and the end 11 suggest odd numbers: 3, 5, 7, 9, 11. Test: 7 + 9 = 16. It fits.",
+    "x = 11 + 7 = 18, and 18 + 9 = 27."
+   ],
+   "answer": "18"
+  },
+  {
+   "t": "p",
+   "text": "Notice the method: a missing term hides **two** differences, but you always know their sum. This sum tests your idea for the rule."
+  },
+  {
+   "t": "h",
+   "text": "Arithmetic series: add the same number"
+  },
+  {
+   "t": "p",
+   "text": "In an **arithmetic** series each term is the one before plus a fixed difference d. To reach term n from the first term a, you make n − 1 steps. So aₙ = a + (n − 1)d."
+  },
+  {
+   "t": "p",
+   "text": "For the sum, write the series forwards and backwards under each other. Every pair adds to first + last. There are n pairs, and each term is used twice. So the sum is n × (first + last)/2."
+  },
+  {
+   "t": "formula",
+   "text": "aₙ = a + (n − 1)d        Sₙ = n(first + last)/2",
+   "where": "constant difference d. First + last over 2 is the average term."
+  },
+  {
+   "t": "example",
+   "title": "Sum of an arithmetic series",
+   "problem": "Find the sum of the first 20 terms of 7, 11, 15, 19, ...",
+   "steps": [
+    "a = 7, d = 4.",
+    "Term 20 = 7 + 19 × 4 = 83. Note the 19: there are 19 steps.",
+    "Sum = 20 × (7 + 83)/2 = 20 × 45."
+   ],
+   "answer": "900"
+  },
+  {
+   "t": "p",
+   "text": "**How many terms?** From first to last there are (last − first)/d steps, and one more term than steps. So n = (last − first)/d + 1. Forgetting the + 1 is the usual slip."
+  },
+  {
+   "t": "example",
+   "title": "Count, then add",
+   "problem": "Find the sum of all three-digit multiples of 7.",
+   "steps": [
+    "First: 105 = 7 × 15. Last: 994 = 7 × 142.",
+    "Number of terms: (994 − 105)/7 + 1 = 127 + 1 = 128. (Or 142 − 15 + 1.)",
+    "Sum = 128 × (105 + 994)/2 = 64 × 1099."
+   ],
+   "answer": "70,336"
+  },
+  {
+   "t": "p",
+   "text": "If the number of terms is odd, the average is the **middle term**. So for three unknown terms write a − d, a, a + d: their sum is 3a and d disappears. Example: three numbers in arithmetic series have sum 24 and product 440. Then a = 8, and 8(64 − d²) = 440 gives d² = 9. The numbers are 5, 8, 11."
+  },
+  {
+   "t": "h",
+   "text": "Geometric series: multiply by the same number"
+  },
+  {
+   "t": "p",
+   "text": "In a **geometric** series each term is the one before times a fixed ratio r. To add it, call the sum S = a + ar + ... + arⁿ⁻¹. Then rS has almost the same terms, moved by one place. Subtract, and only two terms stay: rS − S = arⁿ − a."
+  },
+  {
+   "t": "formula",
+   "text": "aₙ = a·rⁿ⁻¹        Sₙ = a(rⁿ − 1)/(r − 1)        infinite sum = a/(1 − r)",
+   "where": "r ≠ 1. The infinite sum exists only for −1 < r < 1, because then rⁿ goes to 0."
+  },
+  {
+   "t": "p",
+   "text": "Example: 3 + 6 + 12 + ... with 8 terms is 3(2⁸ − 1)/(2 − 1) = 3 × 255 = 765. Example of an infinite sum: 12 + 4 + 4/3 + ... has r = 1/3, so it is 12/(2/3) = 18."
+  },
+  {
+   "t": "p",
+   "text": "If a, x, b are three terms of an **arithmetic** series, x = (a + b)/2, the arithmetic mean. If they are positive terms of a **geometric** series, x/a = b/x, so x = √(ab), the geometric mean. Between 4 and 9 these are 6.5 and 6."
+  },
+  {
+   "t": "example",
+   "title": "A bouncing ball",
+   "problem": "A ball falls from 10 m. After each hit it rises to half of the height it fell from. How far does it travel in all, if it bounces for ever?",
+   "steps": [
+    "First fall: 10 m.",
+    "Then it goes up 5 and down 5, up 2.5 and down 2.5, and so on. Each later height counts twice.",
+    "Heights after the first fall: 5 + 2.5 + 1.25 + ... = 5/(1 − 1/2) = 10.",
+    "Total = 10 + 2 × 10."
+   ],
+   "answer": "30 m"
+  },
+  {
+   "t": "p",
+   "text": "A repeating decimal is also an infinite geometric sum. 0.272727... = 27/100 + 27/10,000 + ... = (27/100)/(1 − 1/100) = 27/99 = 3/11. Short rule: put the repeating block over as many nines as it has digits, if the repetition starts right after the point."
+  },
+  {
+   "t": "h",
+   "text": "Sums worth knowing"
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox=\"0 0 210 212\" width=\"210\" height=\"212\" role=\"img\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"ah\"/></marker></defs><rect x=\"20\" y=\"156\" width=\"34\" height=\"34\" class=\"nd\"/><text x=\"37\" y=\"178\" text-anchor=\"middle\" class=\"el\">1</text><rect x=\"54\" y=\"156\" width=\"34\" height=\"34\" class=\"hl\"/><text x=\"71\" y=\"178\" text-anchor=\"middle\" class=\"th\">3</text><rect x=\"88\" y=\"156\" width=\"34\" height=\"34\" class=\"nd\"/><text x=\"105\" y=\"178\" text-anchor=\"middle\" class=\"el\">5</text><rect x=\"122\" y=\"156\" width=\"34\" height=\"34\" class=\"hl\"/><text x=\"139\" y=\"178\" text-anchor=\"middle\" class=\"th\">7</text><rect x=\"156\" y=\"156\" width=\"34\" height=\"34\" class=\"nd\"/><text x=\"173\" y=\"178\" text-anchor=\"middle\" class=\"el\">9</text><rect x=\"20\" y=\"122\" width=\"34\" height=\"34\" class=\"hl\"/><text x=\"37\" y=\"144\" text-anchor=\"middle\" class=\"th\">3</text><rect x=\"54\" y=\"122\" width=\"34\" height=\"34\" class=\"hl\"/><text x=\"71\" y=\"144\" text-anchor=\"middle\" class=\"th\">3</text><rect x=\"88\" y=\"122\" width=\"34\" height=\"34\" class=\"nd\"/><text x=\"105\" y=\"144\" text-anchor=\"middle\" class=\"el\">5</text><rect x=\"122\" y=\"122\" width=\"34\" height=\"34\" class=\"hl\"/><text x=\"139\" y=\"144\" text-anchor=\"middle\" class=\"th\">7</text><rect x=\"156\" y=\"122\" width=\"34\" height=\"34\" class=\"nd\"/><text x=\"173\" y=\"144\" text-anchor=\"middle\" class=\"el\">9</text><rect x=\"20\" y=\"88\" width=\"34\" height=\"34\" class=\"nd\"/><text x=\"37\" y=\"110\" text-anchor=\"middle\" class=\"el\">5</text><rect x=\"54\" y=\"88\" width=\"34\" height=\"34\" class=\"nd\"/><text x=\"71\" y=\"110\" text-anchor=\"middle\" class=\"el\">5</text><rect x=\"88\" y=\"88\" width=\"34\" height=\"34\" class=\"nd\"/><text x=\"105\" y=\"110\" text-anchor=\"middle\" class=\"el\">5</text><rect x=\"122\" y=\"88\" width=\"34\" height=\"34\" class=\"hl\"/><text x=\"139\" y=\"110\" text-anchor=\"middle\" class=\"th\">7</text><rect x=\"156\" y=\"88\" width=\"34\" height=\"34\" class=\"nd\"/><text x=\"173\" y=\"110\" text-anchor=\"middle\" class=\"el\">9</text><rect x=\"20\" y=\"54\" width=\"34\" height=\"34\" class=\"hl\"/><text x=\"37\" y=\"76\" text-anchor=\"middle\" class=\"th\">7</text><rect x=\"54\" y=\"54\" width=\"34\" height=\"34\" class=\"hl\"/><text x=\"71\" y=\"76\" text-anchor=\"middle\" class=\"th\">7</text><rect x=\"88\" y=\"54\" width=\"34\" height=\"34\" class=\"hl\"/><text x=\"105\" y=\"76\" text-anchor=\"middle\" class=\"th\">7</text><rect x=\"122\" y=\"54\" width=\"34\" height=\"34\" class=\"hl\"/><text x=\"139\" y=\"76\" text-anchor=\"middle\" class=\"th\">7</text><rect x=\"156\" y=\"54\" width=\"34\" height=\"34\" class=\"nd\"/><text x=\"173\" y=\"76\" text-anchor=\"middle\" class=\"el\">9</text><rect x=\"20\" y=\"20\" width=\"34\" height=\"34\" class=\"nd\"/><text x=\"37\" y=\"42\" text-anchor=\"middle\" class=\"el\">9</text><rect x=\"54\" y=\"20\" width=\"34\" height=\"34\" class=\"nd\"/><text x=\"71\" y=\"42\" text-anchor=\"middle\" class=\"el\">9</text><rect x=\"88\" y=\"20\" width=\"34\" height=\"34\" class=\"nd\"/><text x=\"105\" y=\"42\" text-anchor=\"middle\" class=\"el\">9</text><rect x=\"122\" y=\"20\" width=\"34\" height=\"34\" class=\"nd\"/><text x=\"139\" y=\"42\" text-anchor=\"middle\" class=\"el\">9</text><rect x=\"156\" y=\"20\" width=\"34\" height=\"34\" class=\"nd\"/><text x=\"173\" y=\"42\" text-anchor=\"middle\" class=\"el\">9</text></svg>",
+   "caption": "A 5 × 5 square cut into L-shaped layers. The number in each cell is the size of its layer: 1, 3, 5, 7, 9. Together they fill the square, so 1 + 3 + 5 + 7 + 9 = 25 = 5²."
+  },
+  {
+   "t": "p",
+   "text": "Each new layer adds the next odd number and makes the next larger square. That is why the first n odd numbers add up to n². It also explains why the differences between neighbouring squares are 1, 3, 5, 7, ..."
+  },
+  {
+   "t": "formula",
+   "text": "1 + 2 + ... + n = n(n + 1)/2\n1² + 2² + ... + n² = n(n + 1)(2n + 1)/6\n1³ + 2³ + ... + n³ = (n(n + 1)/2)²\n1 + 3 + ... + (2n − 1) = n²",
+   "where": "n ≥ 1. For n = 10 the first three are 55, 385 and 3025."
+  },
+  {
+   "t": "p",
+   "text": "The first formula is the pairing trick again: 1 + n, 2 + (n − 1), and so on, all have the same sum. You can also combine the formulas. For example, 11 + 12 + ... + 20 is the sum up to 20 minus the sum up to 10: 210 − 55 = 155."
+  },
+  {
+   "t": "p",
+   "text": "**Telescoping** means that the middle terms cancel. Write 1/(k(k + 1)) as 1/k − 1/(k + 1). Then (1 − 1/2) + (1/2 − 1/3) + (1/3 − 1/4) + ... leaves only the first and the last part."
+  },
+  {
+   "t": "formula",
+   "text": "1/(1·2) + 1/(2·3) + ... + 1/(n(n + 1)) = 1 − 1/(n + 1) = n/(n + 1)",
+   "where": "n ≥ 1. For n = 9 the sum is 9/10."
+  },
+  {
+   "t": "p",
+   "text": "The trick also works when the two factors differ by 2, but then you must divide by 2: 1/(1·3) = ½(1 − 1/3). So 1/(1·3) + 1/(3·5) + ... + 1/(9·11) = ½(1 − 1/11) = 5/11."
+  },
+  {
+   "t": "p",
+   "text": "If the **sum** Sₙ is given as a formula, one term is the difference of two sums: aₙ = Sₙ − Sₙ₋₁. For Sₙ = 3n² + 2n, term 5 is S₅ − S₄ = 85 − 56 = 29."
+  },
+  {
+   "t": "h",
+   "text": "Letters and recurrences"
+  },
+  {
+   "t": "p",
+   "text": "For letters use the positions A = 1, B = 2, ..., Z = 26. The position from the end is 27 − position. D is 4, so its partner from the end is letter 23, which is W."
+  },
+  {
+   "t": "example",
+   "title": "A letter series",
+   "problem": "Find the next letter: B, C, F, K, R, ?",
+   "steps": [
+    "Positions: 2, 3, 6, 11, 18.",
+    "Differences: 1, 3, 5, 7. These are the odd numbers (not the primes, because 1 is not a prime), so the next difference is 9.",
+    "18 + 9 = 27. This is more than 26, so go round: 27 − 26 = 1.",
+    "Position 1 is A. (Going round after Z is the usual reading when the count passes 26.)"
+   ],
+   "answer": "A"
+  },
+  {
+   "t": "p",
+   "text": "In mixed series such as B4, D16, F36, ? treat the letters and the numbers as two series. Letters: 2, 4, 6, 8, so H. Numbers: 2², 4², 6², 8², so 64. Here the number is also the square of the letter position. The next term is H64."
+  },
+  {
+   "t": "p",
+   "text": "**Repeating patterns** need only a remainder. The letters GATECS are written again and again. Which letter is number 100? The block has 6 letters and 100 = 6·16 + 4, so it is letter 4 of the block: E. Remainder 0 means the **last** letter of the block."
+  },
+  {
+   "t": "p",
+   "text": "A **recurrence** gives a term from earlier terms, for example Tₙ₊₁ = Tₙ + Tₙ₋₁. You can also walk **backwards**: Tₙ₋₁ = Tₙ₊₁ − Tₙ."
+  },
+  {
+   "t": "example",
+   "title": "Walk backwards",
+   "problem": "Tₙ₊₁ = Tₙ + Tₙ₋₁, T₇ = 55 and T₈ = 89. Find T₄.",
+   "steps": [
+    "T₆ = 89 − 55 = 34.",
+    "T₅ = 55 − 34 = 21.",
+    "T₄ = 34 − 21 = 13.",
+    "Check forwards: 13 + 21 = 34, 21 + 34 = 55, 34 + 55 = 89."
+   ],
+   "answer": "13"
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Question type",
+    "Shortest safe way",
+    "When it fails"
+   ],
+   "rows": [
+    [
+     "Missing term",
+     "write the differences; use the sum of the two hidden ones; test an option in the gap",
+     "up-and-down series: split into odd and even places"
+    ],
+    [
+     "Next term",
+     "differences, second differences, ratio, then squares and cubes",
+     "fewer than 4 terms given: several rules fit, so use the options"
+    ],
+    [
+     "Find an early term from late terms",
+     "turn the rule around, Tₙ₋₁ = Tₙ₊₁ − Tₙ, and go back step by step",
+     "the rule is not a sum of two terms: turn around the rule that is given"
+    ],
+    [
+     "Sum of many terms",
+     "name the type, count the terms, then use the formula",
+     "neither constant difference nor constant ratio: split the term or telescope"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "When going back, count the steps carefully. From T₆ and T₇ to T₁ you make five subtractions: T₅, T₄, T₃, T₂, T₁. Write the index over each number, and check at the end by going forwards."
+  },
+  {
+   "t": "summary",
+   "items": [
+    "Test in this order: differences, second differences, ratios, squares or cubes, sum of the last two terms, two mixed series, primes.",
+    "A rule is accepted only if it fits every given term.",
+    "A missing term in the middle hides two differences, but their sum is known.",
+    "Arithmetic: aₙ = a + (n − 1)d, sum = n(first + last)/2, number of terms = (last − first)/d + 1.",
+    "Geometric: aₙ = arⁿ⁻¹, sum = a(rⁿ − 1)/(r − 1) for r ≠ 1; infinite sum a/(1 − r) only for |r| < 1.",
+    "1 + 2 + ... + n = n(n + 1)/2; squares n(n + 1)(2n + 1)/6; cubes (n(n + 1)/2)²; first n odd numbers n².",
+    "Telescoping: 1/(k(k + 1)) = 1/k − 1/(k + 1), so the sum up to n is n/(n + 1).",
+    "Letters: A = 1 to Z = 26, position from the end = 27 − position.",
+    "A rule Tₙ₊₁ = Tₙ + Tₙ₋₁ can be walked backwards by subtraction."
+   ]
+  },
+  {
+   "t": "check",
+   "q": "Find the missing term: 5, 7, 11, ?, 35, 67.",
+   "a": "The known differences are 2, 4, ?, ?, 32. Doubling fits: 2, 4, 8, 16, 32. The missing term is 11 + 8 = 19, and 19 + 16 = 35 fits."
+  },
+  {
+   "t": "check",
+   "q": "Add all multiples of 3 from 1 to 100.",
+   "a": "They are 3, 6, ..., 99: 33 terms. Sum = 33 × (3 + 99)/2 = 33 × 51 = 1683."
+  },
+  {
+   "t": "check",
+   "q": "What is 1 + 3 + 5 + ... + 29?",
+   "a": "29 = 2·15 − 1, so there are 15 odd numbers. The sum is 15² = 225."
+  },
+  {
+   "t": "check",
+   "q": "Find the next term: 3, 8, 15, 24, ?",
+   "a": "The differences are 5, 7, 9, so the next is 11 and the term is 35. The rule is n² − 1 starting with n = 2."
+  },
+  {
+   "t": "check",
+   "q": "What is the next term: 1, 2, 6, 24, 120, ?",
+   "a": "The ratios are 2, 3, 4, 5, so the next ratio is 6 and the term is 720."
+  }
+ ]
+}

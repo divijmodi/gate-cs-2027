@@ -1,0 +1,719 @@
+{
+ "id": "disc-matching",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "The problem: pairing without sharing"
+  },
+  {
+   "t": "p",
+   "text": "Four students each want a project. Each student likes only some projects, and a project can go to one student only. How many students can you satisfy? Draw students and projects as vertices, and draw an edge for \"likes\". You must now pick edges so that **no two picked edges share a vertex**. Such a set of edges is a **matching**. The empty set is also a matching."
+  },
+  {
+   "t": "graph",
+   "nodes": [
+    {
+     "id": "s1",
+     "label": "1",
+     "x": 0,
+     "y": 0
+    },
+    {
+     "id": "s2",
+     "label": "2",
+     "x": 1,
+     "y": 0
+    },
+    {
+     "id": "s3",
+     "label": "3",
+     "x": 2,
+     "y": 0
+    },
+    {
+     "id": "s4",
+     "label": "4",
+     "x": 3,
+     "y": 0
+    },
+    {
+     "id": "a",
+     "label": "a",
+     "x": 0,
+     "y": 1.3
+    },
+    {
+     "id": "b",
+     "label": "b",
+     "x": 1,
+     "y": 1.3
+    },
+    {
+     "id": "c",
+     "label": "c",
+     "x": 2,
+     "y": 1.3
+    },
+    {
+     "id": "d",
+     "label": "d",
+     "x": 3,
+     "y": 1.3
+    }
+   ],
+   "edges": [
+    {
+     "from": "s1",
+     "to": "a",
+     "dir": false,
+     "hl": true
+    },
+    {
+     "from": "s1",
+     "to": "b",
+     "dir": false
+    },
+    {
+     "from": "s2",
+     "to": "a",
+     "dir": false
+    },
+    {
+     "from": "s2",
+     "to": "c",
+     "dir": false,
+     "hl": true
+    },
+    {
+     "from": "s3",
+     "to": "b",
+     "dir": false,
+     "hl": true
+    },
+    {
+     "from": "s3",
+     "to": "c",
+     "dir": false
+    },
+    {
+     "from": "s4",
+     "to": "c",
+     "dir": false
+    },
+    {
+     "from": "s4",
+     "to": "d",
+     "dir": false,
+     "hl": true
+    }
+   ],
+   "caption": "Students 1–4 and projects a–d. The highlighted edges are a matching of size 4: 1–a, 2–c, 3–b, 4–d. Every vertex is covered."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "A **maximum** matching has the largest possible size. We call this size m.",
+    "A **maximal** matching cannot take one more edge. It may still be too small.",
+    "A **perfect** matching covers every vertex. It needs an even number of vertices, and its size is n/2."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "**Sizes to know.** Each edge uses 2 vertices, so m ≤ ⌊n/2⌋ in every graph. A path or a cycle on n vertices reaches ⌊n/2⌋: take every second edge. K₍ₘ,ₙ₎ has a maximum matching of size min(m,n) (here m and n are the side sizes), because the smaller side runs out first. A **tree** has at most one perfect matching: a leaf must be matched to its only neighbour. Remove both and the same argument repeats."
+  },
+  {
+   "t": "h",
+   "text": "Maximal is not maximum"
+  },
+  {
+   "t": "graph",
+   "nodes": [
+    {
+     "id": "a",
+     "label": "a",
+     "x": 0,
+     "y": 0
+    },
+    {
+     "id": "b",
+     "label": "b",
+     "x": 1,
+     "y": 0
+    },
+    {
+     "id": "c",
+     "label": "c",
+     "x": 2,
+     "y": 0
+    },
+    {
+     "id": "d",
+     "label": "d",
+     "x": 3,
+     "y": 0
+    },
+    {
+     "id": "e",
+     "label": "e",
+     "x": 0,
+     "y": 1
+    },
+    {
+     "id": "f",
+     "label": "f",
+     "x": 1,
+     "y": 1
+    },
+    {
+     "id": "g",
+     "label": "g",
+     "x": 2,
+     "y": 1
+    },
+    {
+     "id": "h",
+     "label": "h",
+     "x": 3,
+     "y": 1
+    }
+   ],
+   "edges": [
+    {
+     "from": "a",
+     "to": "b",
+     "dir": false
+    },
+    {
+     "from": "b",
+     "to": "c",
+     "dir": false,
+     "hl": true
+    },
+    {
+     "from": "c",
+     "to": "d",
+     "dir": false
+    },
+    {
+     "from": "e",
+     "to": "f",
+     "dir": false,
+     "hl": true
+    },
+    {
+     "from": "f",
+     "to": "g",
+     "dir": false
+    },
+    {
+     "from": "g",
+     "to": "h",
+     "dir": false,
+     "hl": true
+    }
+   ],
+   "caption": "Two copies of a path with 3 edges. Top: the middle edge alone blocks both others, so it is maximal (size 1). Bottom: the two outer edges give the maximum (size 2).",
+   "gapY": 80
+  },
+  {
+   "t": "p",
+   "text": "How do you repair a bad matching? Look at the top path: a–b is unused, b–c used, c–d unused. The path **alternates** between unused and used edges, and both ends are free (unmatched). This is an **augmenting path**. Swap used and unused along it. You lose 1 edge and gain 2, so the matching grows by 1."
+  },
+  {
+   "t": "note",
+   "title": "Berge’s theorem",
+   "text": "A matching is maximum ⇔ there is no augmenting path. If a bigger matching existed, lay it over yours. In the mix every vertex has at most one edge of each kind, so the pieces are alternating paths and even cycles. The bigger one must win on some piece, and that piece is an augmenting path."
+  },
+  {
+   "t": "example",
+   "title": "Grow a matching",
+   "problem": "In the student graph, start with the matching 1–b, 2–a, 3–c. Student 4 and project d are free. Then suppose edge 4–d is removed from the graph. Is a matching of size 4 still possible?",
+   "steps": [
+    "With edge 4–d present, that edge itself is an augmenting path of length 1. Add it: size 4.",
+    "Without 4–d, project d has no edges at all. So d can never be matched.",
+    "Projects a, b, c can serve at most 3 students. Size 4 is impossible and 1–b, 2–a, 3–c with size 3 is maximum."
+   ],
+   "answer": "Size 4 with the edge, size 3 without it"
+  },
+  {
+   "t": "h",
+   "text": "Counting perfect matchings"
+  },
+  {
+   "t": "p",
+   "text": "In **Kₙ,ₙ** the first left vertex has n choices, the next n−1, and so on: n!. In **K₂ₙ**, take the first vertex. It has 2n−1 possible partners. Remove the pair. The next remaining vertex has 2n−3 partners, and so on."
+  },
+  {
+   "t": "formula",
+   "text": "K₂ₙ: (2n−1)(2n−3)···3·1 = (2n)! / (2ⁿ · n!)       Kₙ,ₙ: n!",
+   "where": "The second form: order all 2n vertices, cut into pairs, then forget the order inside each pair (2ⁿ) and the order of the pairs (n!)."
+  },
+  {
+   "t": "example",
+   "title": "Perfect matchings with a missing edge",
+   "problem": "How many perfect matchings has K₆? How many are left if one edge uv is deleted?",
+   "steps": [
+    "K₆: 5 × 3 × 1 = 15.",
+    "Count those that use uv: match u with v, then the other 4 vertices form K₄, which has 3 × 1 = 3.",
+    "Matchings without uv: 15 − 3 = 12."
+   ],
+   "answer": "15, and 12 after deleting one edge"
+  },
+  {
+   "t": "h",
+   "text": "Covers and independent sets"
+  },
+  {
+   "t": "p",
+   "text": "Now a guard problem. Put guards on vertices so that every edge has a guard on at least one end. That set is a **vertex cover**. Its smallest size is β. An **independent set** has no edge inside it. Its largest size is α."
+  },
+  {
+   "t": "graph",
+   "nodes": [
+    {
+     "id": "a",
+     "label": "a",
+     "x": 0,
+     "y": 0
+    },
+    {
+     "id": "b",
+     "label": "b",
+     "x": 1,
+     "y": 0,
+     "hl": true
+    },
+    {
+     "id": "c",
+     "label": "c",
+     "x": 2,
+     "y": 0
+    },
+    {
+     "id": "d",
+     "label": "d",
+     "x": 0.5,
+     "y": 1,
+     "hl": true
+    },
+    {
+     "id": "e",
+     "label": "e",
+     "x": 1.5,
+     "y": 1,
+     "hl": true
+    },
+    {
+     "id": "f",
+     "label": "f",
+     "x": 2.5,
+     "y": 1
+    }
+   ],
+   "edges": [
+    {
+     "from": "a",
+     "to": "b",
+     "dir": false
+    },
+    {
+     "from": "b",
+     "to": "c",
+     "dir": false
+    },
+    {
+     "from": "a",
+     "to": "d",
+     "dir": false
+    },
+    {
+     "from": "b",
+     "to": "d",
+     "dir": false
+    },
+    {
+     "from": "b",
+     "to": "e",
+     "dir": false
+    },
+    {
+     "from": "c",
+     "to": "e",
+     "dir": false
+    },
+    {
+     "from": "d",
+     "to": "e",
+     "dir": false
+    },
+    {
+     "from": "e",
+     "to": "f",
+     "dir": false
+    }
+   ],
+   "caption": "Highlighted {b, d, e}: a smallest vertex cover, β = 3. The other vertices {a, c, f} have no edge between them: an independent set, α = 3."
+  },
+  {
+   "t": "p",
+   "text": "**S is a vertex cover ⇔ the rest V − S is an independent set.** S covers all edges exactly when no edge has both ends outside S. So the smallest cover leaves the largest independent set:"
+  },
+  {
+   "t": "formula",
+   "text": "α + β = n",
+   "where": "every graph (Gallai)"
+  },
+  {
+   "t": "p",
+   "text": "An **edge cover** is a set of edges that touches every vertex. It needs a graph with no isolated vertex. To build a small one, take a maximum matching (m edges cover 2m vertices), then add one edge for each of the n − 2m free vertices. The total is m + (n − 2m) = n − m, and this is the best possible. Why: a smallest edge cover is made of separate stars (an edge with both ends already covered by other edges could be dropped). With s stars it has n − s edges. One edge from each star gives a matching, so s ≤ m and n − s ≥ n − m."
+  },
+  {
+   "t": "formula",
+   "text": "maximum matching + minimum edge cover = n",
+   "where": "graphs with no isolated vertex (Gallai)"
+  },
+  {
+   "t": "h",
+   "text": "Matching against cover"
+  },
+  {
+   "t": "formula",
+   "text": "m ≤ β ≤ 2m",
+   "where": "every graph"
+  },
+  {
+   "t": "p",
+   "text": "Left side: the m matched edges share no vertex, so a cover needs a different vertex for each. Right side: take both ends of every edge in a maximum matching, 2m vertices. If some edge were not touched, you could add it to the matching. So this set is a cover."
+  },
+  {
+   "t": "graph",
+   "nodes": [
+    {
+     "id": "p",
+     "label": "p",
+     "x": 1,
+     "y": 0,
+     "hl": true
+    },
+    {
+     "id": "q",
+     "label": "q",
+     "x": 2,
+     "y": 0.7
+    },
+    {
+     "id": "r",
+     "label": "r",
+     "x": 1.6,
+     "y": 1.7,
+     "hl": true
+    },
+    {
+     "id": "s",
+     "label": "s",
+     "x": 0.4,
+     "y": 1.7,
+     "hl": true
+    },
+    {
+     "id": "t",
+     "label": "t",
+     "x": 0,
+     "y": 0.7
+    }
+   ],
+   "edges": [
+    {
+     "from": "p",
+     "to": "q",
+     "dir": false,
+     "hl": true
+    },
+    {
+     "from": "q",
+     "to": "r",
+     "dir": false
+    },
+    {
+     "from": "r",
+     "to": "s",
+     "dir": false,
+     "hl": true
+    },
+    {
+     "from": "s",
+     "to": "t",
+     "dir": false
+    },
+    {
+     "from": "t",
+     "to": "p",
+     "dir": false
+    }
+   ],
+   "caption": "C₅ shows that m and β can differ. Highlighted edges: maximum matching, m = 2. Highlighted vertices: smallest cover, β = 3.",
+   "gapY": 85
+  },
+  {
+   "t": "note",
+   "title": "König’s theorem",
+   "text": "In a **bipartite** graph, maximum matching = minimum vertex cover: m = β. An odd cycle can break it, as C₅ shows. Never use it before you check that the graph is bipartite. (Some non-bipartite graphs do have m = β, but you cannot rely on it.)"
+  },
+  {
+   "t": "p",
+   "text": "This gives a fast method. For a bipartite graph with n vertices and no isolated vertex, find m. Then β = m, α = n − m, and minimum edge cover = n − m."
+  },
+  {
+   "t": "example",
+   "title": "All four numbers from one",
+   "problem": "A bipartite graph has left side {1,2,3,4,5}, right side {a,b,c,d} and edges 1a, 2a, 3a, 3b, 4b, 4c, 4d, 5d. Find the maximum matching, minimum vertex cover, maximum independent set and minimum edge cover.",
+   "steps": [
+    "n = 9 and no vertex is isolated.",
+    "Matching: 1a, 3b, 4c, 5d. Size 4. The right side has only 4 vertices, so 4 is the maximum. m = 4.",
+    "König: β = 4. Indeed {a, b, c, d} touches every edge.",
+    "α = 9 − 4 = 5: the set {1,2,3,4,5}.",
+    "Minimum edge cover = 9 − 4 = 5: add edge 2a to the matching."
+   ],
+   "answer": "4, 4, 5, 5"
+  },
+  {
+   "t": "h",
+   "text": "When can one whole side be matched? Hall"
+  },
+  {
+   "t": "p",
+   "text": "Suppose three students together like only two projects. One of them must lose. Hall’s theorem says this is the **only** possible obstacle. For a set S of left vertices, N(S) means all their neighbours together."
+  },
+  {
+   "t": "formula",
+   "text": "All of X can be matched  ⇔  |N(S)| ≥ |S| for every subset S of X",
+   "where": "bipartite graph with sides X and Y (Hall)"
+  },
+  {
+   "t": "graph",
+   "nodes": [
+    {
+     "id": "s1",
+     "label": "1",
+     "x": 0,
+     "y": 0,
+     "hl": true
+    },
+    {
+     "id": "s2",
+     "label": "2",
+     "x": 1,
+     "y": 0,
+     "hl": true
+    },
+    {
+     "id": "s3",
+     "label": "3",
+     "x": 2,
+     "y": 0,
+     "hl": true
+    },
+    {
+     "id": "s4",
+     "label": "4",
+     "x": 3,
+     "y": 0
+    },
+    {
+     "id": "a",
+     "label": "a",
+     "x": 0,
+     "y": 1.3
+    },
+    {
+     "id": "b",
+     "label": "b",
+     "x": 1,
+     "y": 1.3
+    },
+    {
+     "id": "c",
+     "label": "c",
+     "x": 2,
+     "y": 1.3
+    },
+    {
+     "id": "d",
+     "label": "d",
+     "x": 3,
+     "y": 1.3
+    }
+   ],
+   "edges": [
+    {
+     "from": "s1",
+     "to": "a",
+     "dir": false
+    },
+    {
+     "from": "s2",
+     "to": "a",
+     "dir": false
+    },
+    {
+     "from": "s2",
+     "to": "b",
+     "dir": false
+    },
+    {
+     "from": "s3",
+     "to": "b",
+     "dir": false
+    },
+    {
+     "from": "s4",
+     "to": "b",
+     "dir": false
+    },
+    {
+     "from": "s4",
+     "to": "c",
+     "dir": false
+    },
+    {
+     "from": "s4",
+     "to": "d",
+     "dir": false
+    }
+   ],
+   "caption": "Hall fails: students 1, 2, 3 (highlighted) like only projects a and b. |S| = 3 but |N(S)| = 2. The maximum matching has size 3, not 4."
+  },
+  {
+   "t": "p",
+   "text": "**Regular bipartite graphs.** If every vertex has the same degree k ≥ 1, a perfect matching exists. Take any S on the left. It sends out k|S| edges. All of them land in N(S), and N(S) can receive at most k|N(S)|. So |N(S)| ≥ |S| and Hall holds. The two sides have equal size, because the edge count k|X| = k|Y|."
+  },
+  {
+   "t": "h",
+   "text": "Counting all matchings"
+  },
+  {
+   "t": "p",
+   "text": "Sometimes GATE asks for the number of matchings of any size. Pick an edge uv. Every matching either does not use it (delete the edge) or uses it (delete both vertices u and v). Add the two counts. For a path, use the last edge: the last vertex is free, or it is matched to the one before it."
+  },
+  {
+   "t": "formula",
+   "text": "Path on n vertices: M(n) = M(n−1) + M(n−2),  M(0) = M(1) = 1",
+   "where": "values for n = 0, 1, 2, ...: 1, 1, 2, 3, 5, 8, 13, 21, 34. The empty matching is included."
+  },
+  {
+   "t": "tree",
+   "root": {
+    "label": "edge 3–4?",
+    "shape": "box",
+    "children": [
+     {
+      "label": "path 1–2–3",
+      "shape": "box",
+      "edge": "not used",
+      "children": [
+       {
+        "label": "none",
+        "hl": true
+       },
+       {
+        "label": "1–2",
+        "hl": true
+       },
+       {
+        "label": "2–3",
+        "hl": true
+       }
+      ]
+     },
+     {
+      "label": "path 1–2",
+      "shape": "box",
+      "edge": "used",
+      "children": [
+       {
+        "label": "3–4",
+        "hl": true
+       },
+       {
+        "label": "3–4\n1–2",
+        "hl": true
+       }
+      ]
+     }
+    ]
+   },
+   "caption": "The 5 matchings of a path 1–2–3–4, found by deciding edge 3–4 first"
+  },
+  {
+   "t": "formula",
+   "text": "Cycle on n vertices: M(path n) + M(path n−2)",
+   "where": "n ≥ 3. Cut one edge: not used leaves the whole path; used removes two vertices."
+  },
+  {
+   "t": "example",
+   "title": "Matchings of a cycle and a triangle with a tail",
+   "problem": "(i) How many matchings does C₆ have? (ii) A triangle x, y, z has one extra edge z–w. How many matchings?",
+   "steps": [
+    "(i) M(path 6) + M(path 4) = 13 + 5 = 18.",
+    "(ii) Choose edge z–w. Not used: the triangle alone, M = M(path 3) + M(path 1) = 3 + 1 = 4 (w stays free).",
+    "Used: delete z and w. Edge x–y is left: 2 matchings.",
+    "Total 4 + 2 = 6. Check by listing: empty, xy, yz, xz, zw, and {xy, zw}. That is 6."
+   ],
+   "answer": "18 and 6"
+  },
+  {
+   "t": "h",
+   "text": "A rule about high degree"
+  },
+  {
+   "t": "p",
+   "text": "Suppose a vertex cover has size k and vertex v is **not** in it. Every edge at v must be covered from its other end, so **all neighbours of v are in the cover**. That needs deg(v) ≤ k. So a vertex with degree greater than k is in **every** vertex cover of size k. Being on a long path or in a clique does not force this."
+  },
+  {
+   "t": "example",
+   "title": "Forced vertices",
+   "problem": "A graph has 10 vertices. Vertex v has degree 6, and the graph has a vertex cover of size 4. What can you say about v and about α and m?",
+   "steps": [
+    "If v were outside the cover, its 6 neighbours would all be inside a set of size 4. Impossible. So v is in every cover of size 4.",
+    "β ≤ 4, so α = 10 − β ≥ 6.",
+    "m ≤ β ≤ 4, so no perfect matching (it would need m = 5)."
+   ],
+   "answer": "v is in every cover of size 4; α ≥ 6; m ≤ 4, so no perfect matching"
+  },
+  {
+   "t": "note",
+   "title": "Common traps",
+   "text": "Count the empty matching. Do not use König with an odd cycle. A maximal matching may be only half the size of a maximum one. An even number of vertices does not guarantee a perfect matching: a star with 3 leaves has 4 vertices and m = 1."
+  },
+  {
+   "t": "h",
+   "text": "Check yourself"
+  },
+  {
+   "t": "check",
+   "q": "How many perfect matchings do K₈ and K₄,₄ have?",
+   "a": "K₈: 7 × 5 × 3 × 1 = 105. K₄,₄: 4! = 24."
+  },
+  {
+   "t": "check",
+   "q": "A graph has 14 vertices and its largest independent set has 9. What is the minimum vertex cover? Can the graph have a perfect matching?",
+   "a": "β = 14 − 9 = 5. Then m ≤ 5, but a perfect matching needs 7 edges. So no."
+  },
+  {
+   "t": "check",
+   "q": "How many matchings does a star with one centre and 5 leaves have?",
+   "a": "Any two edges share the centre, so a matching has at most one edge. 1 empty + 5 single edges = 6."
+  },
+  {
+   "t": "check",
+   "q": "Which of m = β, α + β = n, m ≤ β holds for every graph?",
+   "a": "α + β = n and m ≤ β always hold. m = β is guaranteed only for bipartite graphs; C₅ breaks it (2 and 3)."
+  },
+  {
+   "t": "check",
+   "q": "A bipartite graph has 7 vertices on each side and every vertex has degree 3. What are m and α?",
+   "a": "It is regular, so a perfect matching exists: m = 7. By König β = 7, so α = 14 − 7 = 7."
+  }
+ ]
+}

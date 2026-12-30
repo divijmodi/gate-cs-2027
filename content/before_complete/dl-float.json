@@ -1,0 +1,499 @@
+{
+ "id": "dl-float",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "Why the point must float"
+  },
+  {
+   "t": "p",
+   "text": "In fixed point, the place of the point is agreed once and never moves. That is fine for money, but not for science. The mass of an atom and the mass of the Sun do not fit in one fixed layout. You would need a huge number of bits, and most of them would be zeros."
+  },
+  {
+   "t": "p",
+   "text": "People solve this with scientific notation: 6.02 × 10²³. You keep a few important digits and, separately, a power that says where the point is. **Floating point** does the same in binary: ±1.xxx × 2ᵉ. **IEEE 754** is the standard that fixes how those parts are packed into bits, so that all machines agree."
+  },
+  {
+   "t": "h",
+   "text": "The layout"
+  },
+  {
+   "t": "cells",
+   "rows": [
+    {
+     "label": "Single (32)",
+     "cells": [
+      {
+       "v": "S\n1 bit",
+       "w": 1
+      },
+      {
+       "v": "Exponent E\n8 bits",
+       "w": 2.4,
+       "hl": true
+      },
+      {
+       "v": "Fraction F\n23 bits",
+       "w": 5
+      }
+     ]
+    },
+    {
+     "label": "Double (64)",
+     "cells": [
+      {
+       "v": "S\n1 bit",
+       "w": 1
+      },
+      {
+       "v": "Exponent E\n11 bits",
+       "w": 2.4,
+       "hl": true
+      },
+      {
+       "v": "Fraction F\n52 bits",
+       "w": 5
+      }
+     ]
+    }
+   ],
+   "caption": "The three fields (not to scale). Single precision has bias 127. Double precision has bias 1023."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**S** is the sign: 0 for plus, 1 for minus. The rest of the word is the size, as in sign-magnitude.",
+    "**E** is the exponent field. It stores the true exponent e plus a constant, the **bias**.",
+    "**F** is the fraction: the bits after the point."
+   ]
+  },
+  {
+   "t": "formula",
+   "text": "value = (−1)^S × 1.F × 2^(E − 127)",
+   "where": "Single precision, normal numbers only: 1 ≤ E ≤ 254. 1.F means 1 + F/2²³ and is called the significand."
+  },
+  {
+   "t": "p",
+   "text": "**Why is the 1 hidden?** In binary scientific notation the digit before the point is never 0, so it must be 1. If it is always 1, you need not store it. This gives one bit of precision for free: 24 significant bits from 23 stored ones."
+  },
+  {
+   "t": "p",
+   "text": "**Why a bias?** The true exponent can be negative. Adding 127 makes the field an unsigned number. Then a bigger field means a bigger number. So the hardware can compare two positive floats by comparing their words as plain unsigned integers."
+  },
+  {
+   "t": "formula",
+   "text": "bias = 2^(k−1) − 1",
+   "where": "k is the number of exponent bits, for IEEE-style formats. k = 8 gives 127, and k = 11 gives 1023."
+  },
+  {
+   "t": "h",
+   "text": "From decimal to hex, and back"
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "Write the size in binary.",
+    "Move the point until you have 1.something. Count the places: this is e.",
+    "E = e + 127. Write it in 8 bits.",
+    "F = the bits after the point, filled with zeros on the **right** up to 23 bits.",
+    "Put S E F together and group by 4."
+   ]
+  },
+  {
+   "t": "example",
+   "title": "encode a number",
+   "problem": "Write −13.625 in single precision hex.",
+   "steps": [
+    "13.625 = 1101.101 in binary.",
+    "Move the point 3 places left: 1.101101 × 2³. So e = 3.",
+    "E = 3 + 127 = 130 = 10000010.",
+    "F = 101101 followed by 17 zeros. S = 1.",
+    "Bits: 1 10000010 10110100...0. Group by 4: 1100 0001 0101 1010 0000 ... = C 1 5 A 0 0 0 0."
+   ],
+   "answer": "0xC15A0000"
+  },
+  {
+   "t": "cells",
+   "rows": [
+    {
+     "label": "hex",
+     "cells": [
+      {
+       "v": "C",
+       "w": 4
+      },
+      {
+       "v": "1",
+       "w": 4
+      },
+      {
+       "v": "5",
+       "w": 4
+      },
+      {
+       "v": "A",
+       "w": 4
+      },
+      {
+       "v": "0 0 0 0",
+       "w": 4
+      }
+     ]
+    },
+    {
+     "label": "bits",
+     "cells": [
+      {
+       "v": "1",
+       "w": 1,
+       "hl": false
+      },
+      {
+       "v": "1",
+       "w": 1,
+       "hl": true
+      },
+      {
+       "v": "0",
+       "w": 1,
+       "hl": true
+      },
+      {
+       "v": "0",
+       "w": 1,
+       "hl": true
+      },
+      {
+       "v": "0",
+       "w": 1,
+       "hl": true
+      },
+      {
+       "v": "0",
+       "w": 1,
+       "hl": true
+      },
+      {
+       "v": "0",
+       "w": 1,
+       "hl": true
+      },
+      {
+       "v": "1",
+       "w": 1,
+       "hl": true
+      },
+      {
+       "v": "0",
+       "w": 1,
+       "hl": true
+      },
+      {
+       "v": "1",
+       "w": 1,
+       "hl": false
+      },
+      {
+       "v": "0",
+       "w": 1,
+       "hl": false
+      },
+      {
+       "v": "1",
+       "w": 1,
+       "hl": false
+      },
+      {
+       "v": "1",
+       "w": 1,
+       "hl": false
+      },
+      {
+       "v": "0",
+       "w": 1,
+       "hl": false
+      },
+      {
+       "v": "1",
+       "w": 1,
+       "hl": false
+      },
+      {
+       "v": "0",
+       "w": 1,
+       "hl": false
+      },
+      {
+       "v": "0...0",
+       "w": 4
+      }
+     ]
+    }
+   ],
+   "caption": "The word 0xC15A0000. The marked bits are the exponent field 10000010. It starts at the second bit, so it does not line up with the hex digits."
+  },
+  {
+   "t": "example",
+   "title": "decode a word",
+   "problem": "What is the value of 0x41D60000?",
+   "steps": [
+    "First three hex digits in binary: 0100 0001 1101. S = 0, E = 10000011, and the first three fraction bits are 101.",
+    "E = 131, so e = 131 − 127 = 4.",
+    "The next digit 6 = 0110 continues the fraction: F = 1010110...",
+    "Significand 1.101011. Move the point 4 places right: 11010.11.",
+    "11010 = 26 and .11 = 0.75."
+   ],
+   "answer": "26.75"
+  },
+  {
+   "t": "p",
+   "text": "Shortcut: three hex digits give you the sign, all 8 exponent bits and 3 fraction bits. If the first hex digit is 8 to F, the number is negative."
+  },
+  {
+   "t": "h",
+   "text": "Special values"
+  },
+  {
+   "t": "p",
+   "text": "The fields E = 0 and E = 255 are kept for special use. Always look at E first."
+  },
+  {
+   "t": "table",
+   "head": [
+    "E",
+    "F = 0",
+    "F ≠ 0"
+   ],
+   "rows": [
+    [
+     "0",
+     "zero (+0 or −0)",
+     "subnormal: 0.F × 2⁻¹²⁶"
+    ],
+    [
+     "1 to 254",
+     "normal: 1.0 × 2^(E−127)",
+     "normal: 1.F × 2^(E−127)"
+    ],
+    [
+     "255",
+     "+∞ or −∞",
+     "NaN"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Zero needs its own code, because 1.F can never be 0. **Infinity** is the result of overflow, or of dividing a non-zero number by 0. **NaN** means \"not a number\", for example 0/0. NaN is not equal to anything, not even to itself."
+  },
+  {
+   "t": "p",
+   "text": "**Subnormal** numbers fill the hole between 0 and the smallest normal number. They have no hidden 1. Their exponent is −126, and **not** −127. Here is why. The smallest normal number is 1.0 × 2⁻¹²⁶. The largest subnormal is 0.111...1 × 2⁻¹²⁶, which is just one step below it. With −127 there would be a jump."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Positive single precision",
+    "Hex",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Largest finite",
+     "7F7FFFFF",
+     "(2 − 2⁻²³) × 2¹²⁷"
+    ],
+    [
+     "Smallest normal",
+     "00800000",
+     "2⁻¹²⁶"
+    ],
+    [
+     "Largest subnormal",
+     "007FFFFF",
+     "2⁻¹²⁶ − 2⁻¹⁴⁹"
+    ],
+    [
+     "Smallest subnormal",
+     "00000001",
+     "2⁻¹⁴⁹"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "You can rebuild this table. The largest has E = 254 and all fraction bits 1, because 255 is taken. The smallest subnormal has only the last fraction bit: 2⁻²³ × 2⁻¹²⁶ = 2⁻¹⁴⁹."
+  },
+  {
+   "t": "example",
+   "title": "GATE level: a tiny format",
+   "problem": "An 8-bit IEEE-style format has 1 sign bit, 4 exponent bits and 3 fraction bits. Find the bias, the largest finite value, the smallest positive normal value and the smallest positive subnormal value. Encode 5.5.",
+   "steps": [
+    "Bias = 2³ − 1 = 7. The fields 0 and 15 are special, so normal E goes from 1 to 14.",
+    "Largest: E = 14, F = 111: 1.111 × 2^(14−7) = 1.875 × 128 = 240.",
+    "Smallest normal: E = 1, F = 000: 2^(1−7) = 2⁻⁶ = 1/64.",
+    "Smallest subnormal: 0.001 × 2⁻⁶ = 2⁻⁹ = 1/512.",
+    "5.5 = 101.1 = 1.011 × 2². E = 2 + 7 = 9 = 1001, F = 011."
+   ],
+   "answer": "Bias 7, largest 240, smallest normal 2⁻⁶, smallest subnormal 2⁻⁹; 5.5 = 0 1001 011"
+  },
+  {
+   "t": "h",
+   "text": "How far apart are the numbers?"
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox='0 0 670 112' width='670' height='112'><path d='M30 60H650' class='ed'/><path d='M30.0 40V80' class='ed'/><text x='30' y='101' text-anchor='middle' class='el'>0</text><path d='M39.4 48V72' class='ed eh'/><path d='M48.8 48V72' class='ed eh'/><path d='M58.1 48V72' class='ed eh'/><path d='M67.5 48V72' class='ed'/><path d='M76.9 48V72' class='ed'/><path d='M86.3 48V72' class='ed'/><path d='M95.6 48V72' class='ed'/><path d='M105.0 40V80' class='ed'/><text x='105' y='101' text-anchor='middle' class='el'>0.5</text><path d='M123.8 48V72' class='ed'/><path d='M142.5 48V72' class='ed'/><path d='M161.3 48V72' class='ed'/><path d='M180.0 40V80' class='ed'/><text x='180' y='101' text-anchor='middle' class='el'>1</text><path d='M217.5 48V72' class='ed'/><path d='M255.0 48V72' class='ed'/><path d='M292.5 48V72' class='ed'/><path d='M330.0 40V80' class='ed'/><text x='330' y='101' text-anchor='middle' class='el'>2</text><path d='M405.0 48V72' class='ed'/><path d='M480.0 48V72' class='ed'/><path d='M555.0 48V72' class='ed'/><path d='M630.0 40V80' class='ed'/><text x='630' y='101' text-anchor='middle' class='el'>4</text><text x='330' y='23' text-anchor='middle' class='el'>Small numbers sit close together. Large numbers sit far apart.</text></svg>",
+   "caption": "All values from 0 to 4 in a tiny format (3 exponent bits, 2 fraction bits, bias 3). The gap doubles at 0.5, 1 and 2. The red marks are the subnormals: they fill the space near zero evenly."
+  },
+  {
+   "t": "p",
+   "text": "Between 2ᵉ and 2ᵉ⁺¹ there are always the same number of values, 2²³ in single precision. When the interval doubles in length, the gap must double too."
+  },
+  {
+   "t": "formula",
+   "text": "gap = 2^(e − 23)",
+   "where": "Distance between neighbours for normal single precision numbers with true exponent e. It is the value of the last fraction bit."
+  },
+  {
+   "t": "p",
+   "text": "For e = 20 the gap is 2⁻³ = 0.125. For e = 24 it is 2, so odd integers are skipped. That is why every integer up to 2²⁴ in size is exact in single precision, but 2²⁴ + 1 is not."
+  },
+  {
+   "t": "p",
+   "text": "Most decimal fractions are not exact either. In lowest terms, a fraction needs a power of 2 as its denominator. 0.1 = 1/10 fails, so the machine stores the nearest value it has."
+  },
+  {
+   "t": "h",
+   "text": "Addition"
+  },
+  {
+   "t": "p",
+   "text": "You cannot add 5 metres and 3 kilometres until they have the same unit. In the same way, two floats must first have the same exponent."
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "Compare the exponents. Shift the significand of the **smaller** number right until they agree.",
+    "Add or subtract the significands.",
+    "**Normalise**: move the point so that the result is 1.xxx again, and correct the exponent.",
+    "Round to 23 fraction bits. If rounding carries over, normalise once more."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Why shift the smaller one? The bits that fall off on the right are then the least important ones. Remember to write the hidden 1 before you shift."
+  },
+  {
+   "t": "example",
+   "title": "add two hex floats",
+   "problem": "X = 0x40B00000 and Y = 0x3FA00000. Find X + Y in hex.",
+   "steps": [
+    "X: E = 129, F = 011..., so X = 1.011 × 2² (5.5).",
+    "Y: E = 127, F = 01..., so Y = 1.01 × 2⁰ (1.25).",
+    "The difference is 2. Shift Y right by 2: 0.0101 × 2².",
+    "Add: 1.0110 + 0.0101 = 1.1011. It is already normal, so E stays 129.",
+    "S = 0, E = 10000001, F = 1011...: 0100 0000 1101 1000 = 40D8.",
+    "Check: 5.5 + 1.25 = 6.75 = 110.11 = 1.1011 × 2²."
+   ],
+   "answer": "0x40D80000"
+  },
+  {
+   "t": "h",
+   "text": "Multiplication"
+  },
+  {
+   "t": "p",
+   "text": "Powers add when you multiply: (a × 2^p)(b × 2^q) = ab × 2^(p+q). So no alignment is needed."
+  },
+  {
+   "t": "formula",
+   "text": "S = S1 ⊕ S2        E = E1 + E2 − 127   (+1 if the significand product, after rounding, is 2 or more)",
+   "where": "Single precision, normal result. Each field already contains one bias, so the sum has two. Subtract one of them."
+  },
+  {
+   "t": "p",
+   "text": "Each significand is at least 1 and less than 2, so the product is at least 1 and less than 4. At most one shift right is needed (rounding may cause one more in rare cases)."
+  },
+  {
+   "t": "example",
+   "title": "multiply, with normalisation",
+   "problem": "X = 0x40600000 and Y = 0xC0200000. Find X × Y in hex.",
+   "steps": [
+    "X: E = 128, significand 1.11 = 1.75, so X = 3.5.",
+    "Y: S = 1, E = 128, significand 1.01 = 1.25, so Y = −2.5.",
+    "Sign: 0 ⊕ 1 = 1.",
+    "Exponent field: 128 + 128 − 127 = 129.",
+    "Significands: 1.75 × 1.25 = 2.1875 = 10.0011 in binary. This is 2 or more, so shift right once: 1.00011, and E = 130.",
+    "S = 1, E = 10000010, F = 00011...: 1100 0001 0000 1100 = C10C.",
+    "Check: 3.5 × −2.5 = −8.75 = −1000.11 = −1.00011 × 2³."
+   ],
+   "answer": "0xC10C0000"
+  },
+  {
+   "t": "p",
+   "text": "**Shortcut for powers of 2.** To multiply by 2ᵏ, add k to the exponent field and leave F alone. One step of E is 0x00800000 in the word. For 5.5 × 8: 0x40B00000 + 3 × 0x00800000 = 0x42300000 = 44. It holds while the result stays normal."
+  },
+  {
+   "t": "h",
+   "text": "Rounding and its surprises"
+  },
+  {
+   "t": "p",
+   "text": "The default rule is **round to nearest, ties to even**. Take the closer neighbour. If the exact value is in the middle, take the one whose last bit is 0. Always rounding a tie up would push long sums upwards. Going to even balances this."
+  },
+  {
+   "t": "p",
+   "text": "Look at integers just above 2²⁴, where the gap is 2. The value 2²⁴ + 1 is a tie between 2²⁴ and 2²⁴ + 2, and it goes to 2²⁴. The value 2²⁴ + 3 is a tie between 2²⁴ + 2 and 2²⁴ + 4, and it goes to 2²⁴ + 4."
+  },
+  {
+   "t": "p",
+   "text": "Now add 2²⁴, 1 and 1 in single precision, rounding after every step. `(2²⁴ + 1) + 1` gives 2²⁴ + 1 = 2²⁴ after rounding, and then 2²⁴ again. But `2²⁴ + (1 + 1)` gives 2²⁴ + 2. So floating point addition is **commutative** (a + b = b + a) but **not associative**. The order of a long sum matters."
+  },
+  {
+   "t": "h",
+   "text": "Comparing floats"
+  },
+  {
+   "t": "p",
+   "text": "For two positive numbers, compare the hex words as unsigned integers. The larger word is the larger number. For two negative numbers the order is reversed, because a larger word means a larger size. NaN has no place in the order."
+  },
+  {
+   "t": "note",
+   "title": "Traps",
+   "text": "E = 255 is infinity or NaN, never the largest number. Subnormals use −126. Do not forget the hidden 1 when you add or multiply. Subtract the bias once in a product, not twice."
+  },
+  {
+   "t": "h",
+   "text": "Check yourself"
+  },
+  {
+   "t": "check",
+   "q": "Write 0.15625 in single precision hex.",
+   "a": "0.15625 = 5/32 = 0.00101 in binary = 1.01 × 2⁻³. E = −3 + 127 = 124 = 01111100, F = 01000... Bits 0011 1110 0010 0000... = 0x3E200000."
+  },
+  {
+   "t": "check",
+   "q": "What is the value of 0xC0D00000?",
+   "a": "S = 1. E = 10000001 = 129, so e = 2. F = 101..., so 1.101 × 2² = 110.1 = 6.5. The value is −6.5."
+  },
+  {
+   "t": "check",
+   "q": "X = 0x42200000 and Y = 0xBEC00000. Find X × Y in hex.",
+   "a": "X: E = 132, 1.01 × 2⁵ = 40. Y: E = 125, −1.1 × 2⁻² = −0.375. Field: 132 + 125 − 127 = 130. Significand 1.25 × 1.5 = 1.875 = 1.111, no shift. Word: 1 10000010 111... = 0xC1700000 = −15."
+  },
+  {
+   "t": "check",
+   "q": "What is the gap between neighbouring single precision numbers just above 1? And just above 1024?",
+   "a": "For 1, e = 0, so the gap is 2⁻²³. For 1024, e = 10, so the gap is 2⁻¹³."
+  },
+  {
+   "t": "check",
+   "q": "Which word comes right after 0x3FFFFFFF, and what is special about it?",
+   "a": "0x40000000 = 2.0. The fraction was all 1s, so adding 1 carried into the exponent field. The bias and field order make this step give exactly the next larger number."
+  }
+ ]
+}

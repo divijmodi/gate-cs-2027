@@ -1,0 +1,742 @@
+{
+ "id": "disc-sets",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "1. What a set is"
+  },
+  {
+   "t": "p",
+   "text": "A **set** is a collection where only one question matters: \"is this thing inside or not?\" Order does not matter and repeats do not count, so {1, 2}, {2, 1} and {1, 1, 2} are the same set. We write x ∈ A for \"x is an element of A\". Two sets are equal when they have exactly the same elements. |A| is the number of elements of A, called its **size** or cardinality."
+  },
+  {
+   "t": "p",
+   "text": "∅ is the **empty set**, with no elements. Think of sets as boxes. ∅ is an empty box. {∅} is a box that holds an empty box, so it is **not** empty: it has one element."
+  },
+  {
+   "t": "p",
+   "text": "You can list a set, {2, 4, 6}, or describe it by a condition: {x | x is even and x < 7} is read \"all x **such that** ...\". This is called **set-builder** form. Some sets have fixed names:"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Symbol",
+    "Set"
+   ],
+   "rows": [
+    [
+     "ℕ",
+     "natural numbers 0, 1, 2, ... (some books start at 1; read the question)"
+    ],
+    [
+     "ℤ",
+     "integers ..., −2, −1, 0, 1, 2, ..."
+    ],
+    [
+     "ℚ",
+     "rational numbers: fractions p/q with integers p, q and q ≠ 0"
+    ],
+    [
+     "ℝ",
+     "real numbers: every point on the number line"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "x ∉ A means x is not in A. A ⊂ B usually means **proper subset**: A ⊆ B but A ≠ B. Two sets are **disjoint** if they share no element. A **partition** of A cuts A into non-empty, disjoint pieces that together give all of A."
+  },
+  {
+   "t": "h",
+   "text": "2. Element or subset?"
+  },
+  {
+   "t": "p",
+   "text": "A ⊆ B (A is a **subset** of B) means every element of A is also in B. It compares two boxes by their contents. x ∈ B asks whether x itself lies directly inside B. The difference is only confusing when sets contain sets. Take B = {1, {2}, ∅}."
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox='0 0 520 170' width='520' height='170'><rect x='10' y='34' width='500' height='126' rx='8' class='nd'/><text x='20' y='22' class='el'>B = {1, {2}, ∅} has 3 elements</text><text x='90' y='104' text-anchor='middle'>1</text><rect x='190' y='62' width='110' height='74' rx='6' class='hl'/><text x='245' y='104' text-anchor='middle' class='th'>2</text><rect x='380' y='62' width='90' height='74' rx='6' class='hl'/></svg>",
+   "caption": "B drawn as a box. Directly inside B you find: the number 1, a box that contains 2, and an empty box. The number 2 is not directly inside B."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Statement",
+    "True?",
+    "Reason"
+   ],
+   "rows": [
+    [
+     "1 ∈ B",
+     "yes",
+     "1 lies directly inside"
+    ],
+    [
+     "2 ∈ B",
+     "no",
+     "2 is one box deeper"
+    ],
+    [
+     "{2} ∈ B",
+     "yes",
+     "that inner box is an element"
+    ],
+    [
+     "{2} ⊆ B",
+     "no",
+     "needs 2 ∈ B"
+    ],
+    [
+     "{1} ⊆ B",
+     "yes",
+     "because 1 ∈ B"
+    ],
+    [
+     "∅ ∈ B",
+     "yes, here",
+     "B was built with ∅ inside; most sets are not"
+    ],
+    [
+     "∅ ⊆ B",
+     "yes, always",
+     "no element of ∅ can fail the test"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "3. Power set: one yes/no choice per element"
+  },
+  {
+   "t": "p",
+   "text": "The **power set** P(A) is the set of all subsets of A. To build a subset, visit each element and decide \"take\" or \"leave\". With n elements there are n independent choices with 2 options each. So there are 2ⁿ subsets. One of them is A itself, so there are 2ⁿ − 1 **proper** subsets."
+  },
+  {
+   "t": "tree",
+   "root": {
+    "label": "start",
+    "shape": "box",
+    "children": [
+     {
+      "label": "a",
+      "edge": "take a",
+      "children": [
+       {
+        "label": "{a, b}",
+        "shape": "box",
+        "hl": true,
+        "edge": "take b"
+       },
+       {
+        "label": "{a}",
+        "shape": "box",
+        "hl": true,
+        "edge": "leave b"
+       }
+      ]
+     },
+     {
+      "label": "·",
+      "edge": "leave a",
+      "children": [
+       {
+        "label": "{b}",
+        "shape": "box",
+        "hl": true,
+        "edge": "take b"
+       },
+       {
+        "label": "∅",
+        "shape": "box",
+        "hl": true,
+        "edge": "leave b"
+       }
+      ]
+     }
+    ]
+   },
+   "gap": 76,
+   "caption": "Building all subsets of {a, b}. Each leaf is one subset. Two levels of choices give 2² = 4 leaves."
+  },
+  {
+   "t": "formula",
+   "text": "|P(A)| = 2ⁿ,   subsets of size k: C(n,k) = n!/(k!(n−k)!)",
+   "where": "|A| = n and 0 ≤ k ≤ n. Adding C(n,k) over all k gives 2ⁿ."
+  },
+  {
+   "t": "p",
+   "text": "Even the empty set has a power set with one element: P(∅) = {∅}, size 2⁰ = 1. Then P(P(∅)) = {∅, {∅}}, size 2."
+  },
+  {
+   "t": "p",
+   "text": "The yes/no idea answers more. **Subsets that contain a fixed element**: that choice is forced, so 2^(n−1). **Subsets with an even number of elements**: decide the first n − 1 elements freely, and the last one is forced by parity. So this is also 2^(n−1), for n ≥ 1. Example: subsets of {1, ..., 8} that contain 1 but not 2: two choices are forced, 2⁶ = 64."
+  },
+  {
+   "t": "h",
+   "text": "4. Operations and identities"
+  },
+  {
+   "t": "p",
+   "text": "Let U be the universe, the set of everything under discussion."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Operation",
+    "x is in it when"
+   ],
+   "rows": [
+    [
+     "A ∪ B (union)",
+     "x ∈ A or x ∈ B"
+    ],
+    [
+     "A ∩ B (intersection)",
+     "x ∈ A and x ∈ B"
+    ],
+    [
+     "Aᶜ (complement)",
+     "x ∈ U and x ∉ A"
+    ],
+    [
+     "A − B (difference)",
+     "x ∈ A and x ∉ B, so A − B = A ∩ Bᶜ"
+    ],
+    [
+     "A Δ B (symmetric difference)",
+     "x is in exactly one of them, so A Δ B = (A − B) ∪ (B − A) = (A ∪ B) − (A ∩ B)"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Each set operation is a logic connective in disguise: ∪ is ∨, ∩ is ∧, complement is ¬, Δ is XOR. So all logic laws carry over. For example De Morgan becomes (A ∪ B)ᶜ = Aᶜ ∩ Bᶜ and (A ∩ B)ᶜ = Aᶜ ∪ Bᶜ, and distribution becomes A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C) and A ∪ (B ∩ C) = (A ∪ B) ∩ (A ∪ C). And since XOR is commutative and associative, so is Δ. But difference is neither: with A = B = C = {1}, (A − B) − C = ∅ while A − (B − C) = {1}."
+  },
+  {
+   "t": "p",
+   "text": "Four more laws are used all the time: A ∪ (A ∩ B) = A and A ∩ (A ∪ B) = A (absorption), A Δ A = ∅, and A Δ ∅ = A. From the last two you may cancel: if A Δ B = A Δ C, then B = C. Union does not allow this: {1} ∪ {1} = {1} ∪ ∅, but {1} ≠ ∅."
+  },
+  {
+   "t": "p",
+   "text": "**Four ways to say subset.** A ⊆ B, A ∩ B = A, A ∪ B = B and A − B = ∅ all mean the same: nothing of A lies outside B. An option in the exam often hides \"A ⊆ B\" in one of these forms."
+  },
+  {
+   "t": "p",
+   "text": "This also gives a sure method to test an identity. Follow one element, write 1 if it is in the set and 0 if not, and compare all 8 rows. Here is A − (B ∪ C) = (A − B) ∩ (A − C)."
+  },
+  {
+   "t": "table",
+   "head": [
+    "A",
+    "B",
+    "C",
+    "A − (B ∪ C)",
+    "(A − B) ∩ (A − C)"
+   ],
+   "rows": [
+    [
+     "1",
+     "1",
+     "1",
+     "0",
+     "0"
+    ],
+    [
+     "1",
+     "1",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "1",
+     "0",
+     "1",
+     "0",
+     "0"
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "1",
+     "1"
+    ],
+    [
+     "0",
+     "1",
+     "1",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "1",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "0",
+     "1",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The last two columns match in every row, so the identity is true for all sets. One row that differs would give you a counterexample. This works for ∪, ∩, −, Δ and complement, but not for power sets or products."
+  },
+  {
+   "t": "p",
+   "text": "For **power sets**, think directly. X ∈ P(A ∩ B) means X fits inside both A and B, so P(A ∩ B) = P(A) ∩ P(B). Union is different. With A = {1} and B = {2}, the set {1, 2} is in P(A ∪ B), but it is not a subset of A alone or B alone. So in general only P(A) ∪ P(B) ⊆ P(A ∪ B)."
+  },
+  {
+   "t": "p",
+   "text": "The **product** A × B is the set of ordered pairs (a, b) with a ∈ A and b ∈ B. For each of |A| first parts there are |B| second parts, so |A × B| = |A|·|B|. Pairs are ordered, so A × B ≠ B × A in general."
+  },
+  {
+   "t": "p",
+   "text": "If one side is empty, there are no pairs: A × ∅ = ∅. Products split over ∪, ∩ and −: A × (B ∪ C) = (A × B) ∪ (A × C), and the same with ∩ or − in place of ∪. Example: |A| = 2 and |B| = 3 give 6 pairs, so A × B has 2⁶ = 64 subsets. Each such subset is a **relation** from A to B, the topic of the next chapter."
+  },
+  {
+   "t": "h",
+   "text": "5. Inclusion-exclusion"
+  },
+  {
+   "t": "p",
+   "text": "How many elements are in A ∪ B? If you add |A| + |B|, things in both sets are counted twice, so subtract |A ∩ B| once. With three sets, an element in all three is added 3 times (once per set), subtracted 3 times (once per pair), and so is counted 0 times. That is why you add the triple part back."
+  },
+  {
+   "t": "formula",
+   "text": "|A ∪ B| = |A| + |B| − |A ∩ B|\n|A ∪ B ∪ C| = |A| + |B| + |C| − |A ∩ B| − |B ∩ C| − |C ∩ A| + |A ∩ B ∩ C|",
+   "where": "Finite sets."
+  },
+  {
+   "t": "example",
+   "title": "A three-set survey",
+   "problem": "Out of 60 students, 30 know C, 25 know Python, 20 know Java. 10 know C and Python, 8 know Python and Java, 7 know Java and C, and 3 know all three. How many know none? How many know exactly one?",
+   "steps": [
+    "Union = 30 + 25 + 20 − 10 − 8 − 7 + 3 = 53. So none = 60 − 53 = 7.",
+    "For \"exactly one\", fill the Venn diagram from the centre. Centre = 3.",
+    "Exactly two: C and Python only 10 − 3 = 7, Python and Java only 8 − 3 = 5, Java and C only 7 − 3 = 4.",
+    "Exactly one: C only 30 − 7 − 4 − 3 = 16, Python only 25 − 7 − 5 − 3 = 10, Java only 20 − 5 − 4 − 3 = 8.",
+    "Exactly one in total = 16 + 10 + 8 = 34. Check: 34 + (7 + 5 + 4) + 3 = 53."
+   ],
+   "answer": "7 know none, 34 know exactly one"
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox='0 0 460 330' width='460' height='330'><rect x='4' y='4' width='452' height='322' rx='8' class='ed'/><circle cx='180' cy='125' r='95' class='ed'/><circle cx='280' cy='125' r='95' class='ed'/><circle cx='230' cy='210' r='95' class='ed'/><text x='64' y='40' text-anchor='middle'>C: 30</text><text x='396' y='40' text-anchor='middle'>Python: 25</text><text x='366' y='285' text-anchor='middle'>Java: 20</text><text x='135' y='110' text-anchor='middle'>16</text><text x='325' y='110' text-anchor='middle'>10</text><text x='230' y='270' text-anchor='middle'>8</text><text x='230' y='90' text-anchor='middle'>7</text><text x='292' y='182' text-anchor='middle'>5</text><text x='168' y='182' text-anchor='middle'>4</text><text x='230' y='155' text-anchor='middle'>3</text><text x='50' y='300' text-anchor='middle'>none: 7</text></svg>",
+   "caption": "The seven regions of the survey. Always start from the centre and subtract outwards."
+  },
+  {
+   "t": "note",
+   "title": "\"C and Python\" or \"only C and Python\"?",
+   "text": "\"10 know C and Python\" includes those who also know Java. If the question says \"only C and Python\", that number is already the outer region, so do not subtract the centre again."
+  },
+  {
+   "t": "example",
+   "title": "An unknown size",
+   "problem": "Of 240 students, 20 take neither maths nor physics. Physics has twice as many students as maths. 35 take both. How many take maths?",
+   "steps": [
+    "In at least one of the two: 240 − 20 = 220.",
+    "Let maths = m, so physics = 2m.",
+    "Union: m + 2m − 35 = 220, so 3m = 255 and m = 85.",
+    "Check: physics 170, and 85 + 170 − 35 = 220."
+   ],
+   "answer": "85"
+  },
+  {
+   "t": "p",
+   "text": "**Smallest and largest overlap.** If only |A|, |B| and |U| are known, the overlap is not fixed. It is at most the smaller set. It is at least |A| + |B| − |U|, because the union cannot be bigger than U."
+  },
+  {
+   "t": "formula",
+   "text": "max(0, |A| + |B| − |U|) ≤ |A ∩ B| ≤ min(|A|, |B|)",
+   "where": "U = everything. With |U| = 100, |A| = 70, |B| = 50, the overlap is from 20 to 50."
+  },
+  {
+   "t": "p",
+   "text": "For more sets the pattern goes on: add the singles, subtract the pairs, add the triples, subtract the fours, ... For 4 sets this has 4 + 6 + 4 + 1 = 15 terms."
+  },
+  {
+   "t": "h",
+   "text": "6. Counting families of sets"
+  },
+  {
+   "t": "p",
+   "text": "How many ordered pairs (A, B) satisfy A ⊆ B ⊆ S with |S| = n? Do not list sets. Look at **one element** of S. It can be in neither, in B only, or in both. \"In A only\" is not allowed. So it has 3 legal states, and the n elements choose independently: 3ⁿ."
+  },
+  {
+   "t": "formula",
+   "text": "pairs (A, B) with A ⊆ B ⊆ S: 3ⁿ",
+   "where": "|S| = n. The same count holds for A ∩ B = ∅, and for A ∪ B = S, because each of them also forbids exactly one of the 4 states."
+  },
+  {
+   "t": "example",
+   "title": "States plus a condition on size",
+   "problem": "S has 5 elements. How many ordered pairs (A, B) of subsets have A ∪ B = S and |A ∩ B| = 2?",
+   "steps": [
+    "States of one element: only A, only B, both. \"Neither\" is forbidden because the union is S.",
+    "Exactly 2 elements must be in state \"both\". Choose them: C(5,2) = 10.",
+    "Each of the other 3 elements chooses \"only A\" or \"only B\": 2³ = 8.",
+    "Multiply: 10 · 8 = 80."
+   ],
+   "answer": "80"
+  },
+  {
+   "t": "p",
+   "text": "The pure power trick fails when a condition ties elements together, like |A| = |B|. Then you count by size: Σ C(n,k)² , which equals C(2n,n). For n = 4 this is 70."
+  },
+  {
+   "t": "h",
+   "text": "7. Countable and uncountable"
+  },
+  {
+   "t": "p",
+   "text": "Infinite sets also have sizes. A set is **countable** if it is finite or its elements can be put in a list (first, second, third, ...) so that each element appears at some finite place."
+  },
+  {
+   "t": "p",
+   "text": "Two sets have the **same size** when you can pair their elements one to one with nothing left over. ℕ and the even numbers have the same size: pair n with 2n. So an infinite set can be as big as a part of itself."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "ℤ is countable: 0, 1, −1, 2, −2, ...",
+    "ℚ is countable: list the fractions p/q by growing |p| + q. Each group is finite, so every fraction is reached.",
+    "All finite strings over a finite alphabet: list by length, and alphabetically inside each length.",
+    "A countable union of countable sets is countable, and so is a product of finitely many countable sets."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Some sets cannot be listed at all. **Cantor's diagonal argument** shows this for the subsets of ℕ. Suppose somebody claims a full list S₀, S₁, S₂, ... Write each set as a row of 0s and 1s, where column k says whether k is in the set. Now walk down the diagonal and flip every bit."
+  },
+  {
+   "t": "cells",
+   "tight": true,
+   "rows": [
+    {
+     "label": "k =",
+     "cells": [
+      {
+       "v": "0"
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "3"
+      },
+      {
+       "v": "4"
+      }
+     ]
+    },
+    {
+     "label": "S₀",
+     "cells": [
+      {
+       "v": "0",
+       "hl": true
+      },
+      {
+       "v": "1",
+       "hl": false
+      },
+      {
+       "v": "1",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "hl": false
+      },
+      {
+       "v": "1",
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "S₁",
+     "cells": [
+      {
+       "v": "1",
+       "hl": false
+      },
+      {
+       "v": "1",
+       "hl": true
+      },
+      {
+       "v": "0",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "S₂",
+     "cells": [
+      {
+       "v": "0",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "hl": true
+      },
+      {
+       "v": "1",
+       "hl": false
+      },
+      {
+       "v": "1",
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "S₃",
+     "cells": [
+      {
+       "v": "1",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "hl": false
+      },
+      {
+       "v": "1",
+       "hl": false
+      },
+      {
+       "v": "1",
+       "hl": true
+      },
+      {
+       "v": "0",
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "S₄",
+     "cells": [
+      {
+       "v": "0",
+       "hl": false
+      },
+      {
+       "v": "1",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "hl": false
+      },
+      {
+       "v": "1",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "hl": true
+      }
+     ]
+    },
+    {
+     "label": "new set",
+     "cells": [
+      {
+       "v": "1"
+      },
+      {
+       "v": "0"
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "0"
+      },
+      {
+       "v": "1"
+      }
+     ]
+    }
+   ],
+   "caption": "The highlighted diagonal is 0 1 0 1 0. Flipped, it gives the new set 1 0 1 0 1. It differs from S₀ at place 0, from S₁ at place 1, and so on. So it is missing from the list, whatever the list was."
+  },
+  {
+   "t": "p",
+   "text": "So P(ℕ) is **uncountable**. The same idea proves **Cantor's theorem**: no set has the same size as its power set. Other uncountable sets are ℝ, the interval (0, 1), and the set of all languages over a non-empty finite alphabet. (Non-empty is needed: over the empty alphabet the only string is the empty string ε, so there are just 2 languages, ∅ and {ε}.) The last one matters in Theory of Computation: there are uncountably many languages but only countably many programs, so some languages have no program."
+  },
+  {
+   "t": "p",
+   "text": "Use this table to decide quickly. The rule of thumb: **finite descriptions are countable, infinitely many free choices are not.** Also, every subset of a countable set is countable."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Set",
+    "Countable?",
+    "Reason"
+   ],
+   "rows": [
+    [
+     "pairs of integers, ℤ × ℤ",
+     "yes",
+     "finite product of countable sets"
+    ],
+    [
+     "all **finite** subsets of ℕ",
+     "yes",
+     "finitely many with largest element k, for each k"
+    ],
+    [
+     "**all** subsets of ℕ",
+     "no",
+     "Cantor"
+    ],
+    [
+     "functions {0, 1} → ℕ",
+     "yes",
+     "such a function is a pair of numbers"
+    ],
+    [
+     "functions ℕ → {0, 1}",
+     "no",
+     "each one is a subset of ℕ"
+    ],
+    [
+     "all C programs",
+     "yes",
+     "finite strings over a finite alphabet"
+    ],
+    [
+     "irrational numbers",
+     "no",
+     "ℚ is countable; if these were too, ℝ would be"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "8. Mistakes to avoid"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "Mixing ∈ and ⊆: 1 ∈ {1, 2}, but {1} ⊆ {1, 2}.",
+    "Thinking |P(∅)| = 0. It is 1.",
+    "Calling ℚ uncountable because it is \"dense\". It can be listed, so it is countable.",
+    "Assuming P(A ∪ B) = P(A) ∪ P(B)."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Question type",
+    "Shortest safe steps",
+    "When it fails"
+   ],
+   "rows": [
+    [
+     "∈ or ⊆ statements",
+     "Draw boxes. ∈: is it directly inside? ⊆: is each element directly inside?",
+     "Sets that contain ∅ or other sets need care"
+    ],
+    [
+     "Is an identity true?",
+     "Check the 8 membership rows, or draw the Venn regions",
+     "Not usable for power sets and products; argue with elements"
+    ],
+    [
+     "Sizes in a survey",
+     "Union = total − none; put unknown sizes into inclusion-exclusion and solve",
+     "\"Only A and B\" is a region, \"A and B\" is not"
+    ],
+    [
+     "Count pairs or families of sets",
+     "Count the legal states of one element and raise to the power n",
+     "A condition on sizes links the elements: count by size"
+    ],
+    [
+     "Countable or not?",
+     "Finite description: countable. Infinite choices: not. Compare with the table",
+     "A set can be infinite and still countable"
+    ]
+   ]
+  },
+  {
+   "t": "summary",
+   "items": [
+    "A set is decided only by its elements. Order and repeats do not matter.",
+    "x ∈ A asks about an element. A ⊆ B asks whether every element of A is in B. ∅ ⊆ A always; ∅ ∈ A only if A lists it.",
+    "A set with n elements has 2ⁿ subsets, 2ⁿ − 1 proper subsets, and C(n,k) subsets of size k. |P(∅)| = 1.",
+    "∪, ∩, complement and Δ follow the laws of ∨, ∧, ¬ and XOR. A − B = A ∩ Bᶜ, and A Δ B holds the elements in exactly one of the two.",
+    "To test an identity, compare both sides in all 8 membership rows of A, B, C.",
+    "P(A ∩ B) = P(A) ∩ P(B), but P(A) ∪ P(B) is only a subset of P(A ∪ B).",
+    "|A × B| = |A|·|B|, and pairs are ordered.",
+    "|A ∪ B| = |A| + |B| − |A ∩ B|. For three sets, add singles, subtract pairs, add the triple.",
+    "If a condition is checked for each element alone, the count is (legal states)ⁿ. Pairs with A ⊆ B ⊆ S: 3ⁿ.",
+    "Countable: ℤ, ℚ, all finite strings, all programs, finite subsets of ℕ. Uncountable: ℝ, P(ℕ), all languages over a non-empty finite alphabet.",
+    "Cantor: no set has the same size as its power set."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Check yourself"
+  },
+  {
+   "t": "check",
+   "q": "How many integers from 1 to 100 are divisible by none of 2, 3, 5?",
+   "a": "Divisible by 2: 50, by 3: 33, by 5: 20. By 6: 16, by 10: 10, by 15: 6. By 30: 3. Union = 50 + 33 + 20 − 16 − 10 − 6 + 3 = 74. None = 100 − 74 = 26."
+  },
+  {
+   "t": "check",
+   "q": "In how many pairs (A, B) is A a proper subset of B, if |S| = 4?",
+   "a": "A ⊆ B gives 3⁴ = 81. Remove the pairs with A = B: 2⁴ = 16. Answer 65."
+  },
+  {
+   "t": "check",
+   "q": "For A = {∅, {∅}}, is {∅} an element of A, a subset of A, or both?",
+   "a": "Both. {∅} is listed as an element. It is also a subset, because its only element ∅ is in A."
+  }
+ ]
+}

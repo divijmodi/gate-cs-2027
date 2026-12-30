@@ -1,0 +1,595 @@
+{
+ "id": "coa-addressing",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "The problem: where is the operand?"
+  },
+  {
+   "t": "p",
+   "text": "An ADD instruction needs data. The data can be in the instruction itself, in a register, or somewhere in memory. The rule that says how to find the operand is called the **addressing mode**. A few bits in the instruction (or the opcode itself) tell the CPU which rule to use."
+  },
+  {
+   "t": "p",
+   "text": "Why not have only one rule? Because programs use data in different ways. A constant like 5 never changes. An array element depends on the index i. A pointer is known only while the program runs. Also, a full 32-bit memory address does not fit in a 32-bit instruction together with an opcode. Good modes solve both problems: they match the data structure and they save bits."
+  },
+  {
+   "t": "p",
+   "text": "The **effective address (EA)** is the final memory address of the operand, after all calculation. We write `(R)` for \"the contents of register R\" and `M[x]` for \"the contents of memory location x\"."
+  },
+  {
+   "t": "example",
+   "title": "Where the mode is written",
+   "problem": "A 32-bit instruction has an opcode, a mode field for 10 addressing modes, two register fields (32 registers) and a 12-bit offset. How many opcodes are possible?",
+   "steps": [
+    "Mode: ⌈log₂ 10⌉ = 4 bits. Registers: 2 × 5 = 10 bits. Offset: 12 bits.",
+    "Opcode: 32 − 4 − 10 − 12 = 6 bits.",
+    "2⁶ = 64. Each opcode can be used with every mode, because the mode has its own field."
+   ],
+   "answer": "64 opcodes"
+  },
+  {
+   "t": "h",
+   "text": "The simple modes: no address calculation"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Immediate:** the operand is written in the instruction, as in `ADD R1, #5`. No memory read for the operand. Good for constants. The value is limited by the field size.",
+    "**Register:** the operand is in a register, as in `ADD R1, R2`. No memory read. A register number needs few bits.",
+    "**Implied (implicit):** the opcode fixes the place. For example, a stack ADD always uses the top of the stack, and `CLEAR AC` always uses the accumulator."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Direct and indirect: follow the arrows"
+  },
+  {
+   "t": "p",
+   "text": "**Direct** (also called absolute) mode writes the address in the instruction: EA = address field. The CPU goes to that place and reads the operand. This takes one memory read. It is good for a global variable, whose place is fixed."
+  },
+  {
+   "t": "p",
+   "text": "**Memory indirect** mode writes the address of a place that holds the address. EA = M[address field]. The CPU reads memory once to get the EA and again to get the operand: two reads. This is exactly how a pointer variable works. The program can change the pointer without changing the instruction."
+  },
+  {
+   "t": "p",
+   "text": "**Register indirect** mode keeps the pointer in a register: EA = (R). Getting the EA is free, so only one memory read is needed. The instruction is short too, because it holds only a register number."
+  },
+  {
+   "t": "p",
+   "text": "**How the modes look in assembly.** `#5` is the constant 5. `800` alone is a direct address. `@900` is memory indirect. `(R3)` is register indirect. `12(R4)` means EA = (R4) + 12. Books and machines differ, so a question explains its own signs. Read that line first."
+  },
+  {
+   "t": "graph",
+   "gapX": 215,
+   "gapY": 80,
+   "nodes": [
+    {
+     "id": "d",
+     "label": "Direct:\nfield 2000",
+     "x": 0,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "d1",
+     "label": "M[2000]\n= 2600",
+     "x": 1,
+     "y": 0,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "i",
+     "label": "Indirect:\nfield 2000",
+     "x": 0,
+     "y": 1,
+     "shape": "box"
+    },
+    {
+     "id": "i1",
+     "label": "M[2000]\n= 2600",
+     "x": 1,
+     "y": 1,
+     "shape": "box"
+    },
+    {
+     "id": "i2",
+     "label": "M[2600]\n= 77",
+     "x": 2,
+     "y": 1,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "r",
+     "label": "Reg. indirect:\nfield R5",
+     "x": 0,
+     "y": 2,
+     "shape": "box"
+    },
+    {
+     "id": "r1",
+     "label": "R5\n= 3000",
+     "x": 1,
+     "y": 2,
+     "shape": "box"
+    },
+    {
+     "id": "r2",
+     "label": "M[3000]\n= 42",
+     "x": 2,
+     "y": 2,
+     "shape": "box",
+     "hl": true
+    }
+   ],
+   "edges": [
+    {
+     "from": "d",
+     "to": "d1",
+     "label": "read 1"
+    },
+    {
+     "from": "i",
+     "to": "i1",
+     "label": "read 1"
+    },
+    {
+     "from": "i1",
+     "to": "i2",
+     "label": "read 2"
+    },
+    {
+     "from": "r",
+     "to": "r1",
+     "label": "no read",
+     "dash": true
+    },
+    {
+     "from": "r1",
+     "to": "r2",
+     "label": "read 1"
+    }
+   ],
+   "caption": "The highlighted box holds the operand. Solid arrows into memory cost one memory read each. The dashed arrow is a register access, which is not a memory read."
+  },
+  {
+   "t": "h",
+   "text": "Modes that add something"
+  },
+  {
+   "t": "p",
+   "text": "Often the address is \"a start plus a distance\". These modes let the hardware do the addition."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Indexed:** EA = address field + (index register). The field holds the start of an array. The register holds the distance. Change the register and you move through the array.",
+    "**Base with displacement:** EA = (base register) + offset. The register holds the start of a record or a stack frame. The offset is a small constant known to the compiler: the place of the field inside the record.",
+    "**Base with index:** EA = (base) + (index). Both parts are in registers. Some machines also multiply the index by the element size (scaling).",
+    "**PC-relative:** EA = PC + offset. Used mostly for branches."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Indexed and base modes use the same addition. The difference is which part is fixed. In indexed mode the **start** is in the instruction and the distance changes. In base mode the **distance** is in the instruction and the start changes. Base mode also helps **relocation**: if the operating system moves the program, only the base register changes, not the instructions."
+  },
+  {
+   "t": "p",
+   "text": "**Indexed and indirect together.** Some machines use both in one operand, and the order matters. **Pre-indexed** (index first): EA = M[A + (R)]. **Post-indexed** (indirect first): EA = M[A] + (R). Take field A = 2000, R = 40, M[2000] = 2600 and M[2040] = 15. Pre-indexed gives EA = M[2040] = 15. Post-indexed gives EA = 2600 + 40 = 2640. Both read memory twice in total: once for the address and once for the operand. (ARM manuals use the same two words for something else, so follow the definition in the question.)"
+  },
+  {
+   "t": "formula",
+   "text": "EA of a[i] = base + i × element size",
+   "where": "Byte-addressable memory, index i starts at 0. The multiplication is there because each element takes several addresses."
+  },
+  {
+   "t": "h",
+   "text": "Autoincrement and autodecrement"
+  },
+  {
+   "t": "p",
+   "text": "Loops walk through arrays. So some machines join \"use the pointer\" and \"move the pointer\" in one instruction. **Autoincrement**, written `(R)+`: first EA = (R), then R becomes R + size. **Autodecrement**, written `−(R)`: first R becomes R − size, then EA = (R). Look at the order. Increment happens **after** use and decrement happens **before** use."
+  },
+  {
+   "t": "p",
+   "text": "Why this order? Because then they are opposites, and together they make a stack. If the stack grows down and SP points to the top item, PUSH is a store with `−(SP)`, and POP is a load with `(SP)+`."
+  },
+  {
+   "t": "cells",
+   "rows": [
+    {
+     "label": "Memory",
+     "cells": [
+      {
+       "v": "6",
+       "top": "500",
+       "hl": true
+      },
+      {
+       "v": "1",
+       "top": "504"
+      },
+      {
+       "v": "9",
+       "top": "508"
+      },
+      {
+       "v": "4",
+       "top": "512"
+      }
+     ]
+    },
+    {
+     "label": "After 1 load",
+     "cells": [
+      {
+       "v": "6",
+       "top": "500"
+      },
+      {
+       "v": "1",
+       "top": "504",
+       "hl": true
+      },
+      {
+       "v": "9",
+       "top": "508"
+      },
+      {
+       "v": "4",
+       "top": "512"
+      }
+     ]
+    },
+    {
+     "label": "After 2 loads",
+     "cells": [
+      {
+       "v": "6",
+       "top": "500"
+      },
+      {
+       "v": "1",
+       "top": "504"
+      },
+      {
+       "v": "9",
+       "top": "508",
+       "hl": true
+      },
+      {
+       "v": "4",
+       "top": "512"
+      }
+     ]
+    }
+   ],
+   "caption": "Autoincrement on an array of 4-byte integers. The highlighted cell is where the pointer register points. It moves by 4 each time, not by 1."
+  },
+  {
+   "t": "example",
+   "title": "All modes on one machine",
+   "problem": "An instruction at address 1000 is 4 bytes long and has address field 2000. R5 = 3000, R6 = 40. The operand size is 4 bytes. Memory holds M[2000] = 2600, M[2040] = 15, M[2600] = 77, M[2996] = 9, M[3000] = 42, M[3004] = 63, M[3040] = 88. Find the operand in each mode.",
+   "steps": [
+    "Immediate: the operand is the field itself, 2000.",
+    "Direct: EA = 2000, operand 2600.",
+    "Memory indirect: EA = M[2000] = 2600, operand 77.",
+    "Register (R5): operand 3000, no EA in memory.",
+    "Register indirect (R5): EA = 3000, operand 42.",
+    "Autoincrement (R5)+: EA = 3000, operand 42, and then R5 = 3004.",
+    "Autodecrement −(R5), starting again from R5 = 3000: R5 = 2996 first, EA = 2996, operand 9.",
+    "Indexed with R6: EA = 2000 + 40 = 2040, operand 15.",
+    "PC-relative: the PC is already 1004. EA = 1004 + 2000 = 3004, operand 63.",
+    "Base R5 with index R6: EA = 3000 + 40 = 3040, operand 88."
+   ],
+   "answer": "The same instruction bits can lead to very different operands. The mode decides."
+  },
+  {
+   "t": "h",
+   "text": "PC-relative branches in detail"
+  },
+  {
+   "t": "p",
+   "text": "Most jumps go to a nearby place: the top of a loop or past an `if`. So store the **distance**, not the full address. A small field is enough. There is a second gain: if the whole program is loaded at another place, the distance does not change. Such code is called **position independent**."
+  },
+  {
+   "t": "p",
+   "text": "One detail decides many marks. The PC is increased when the instruction is fetched. So when the offset is added, the PC already holds the address of the **next** instruction."
+  },
+  {
+   "t": "formula",
+   "text": "target = (address of branch + its length) + offset",
+   "where": "Offset in bytes, PC already updated at fetch. If the ISA counts the offset in words, multiply it by the word size first."
+  },
+  {
+   "t": "formula",
+   "text": "offset = (target − address of next instruction)",
+   "where": "Same condition. Divide by the word size if the offset is stored in words. n-bit signed range: −2^(n−1) to 2^(n−1) − 1."
+  },
+  {
+   "t": "p",
+   "text": "The offset field is short, so the CPU sign-extends it (copies its sign bit to the left) before adding. That is how a backward jump with a negative offset works."
+  },
+  {
+   "t": "cells",
+   "rows": [
+    {
+     "label": "Code",
+     "cells": [
+      {
+       "v": "loop start",
+       "top": "1960",
+       "hl": true
+      },
+      {
+       "v": "...",
+       "top": "1964 to 1996"
+      },
+      {
+       "v": "BRANCH",
+       "top": "2000"
+      },
+      {
+       "v": "next",
+       "top": "2004",
+       "hl": true
+      }
+     ]
+    }
+   ],
+   "caption": "The distance is measured from 2004, the instruction after the branch, back to 1960."
+  },
+  {
+   "t": "example",
+   "title": "Encode a backward branch",
+   "problem": "A 4-byte branch at address 2000 must jump to 1960. The offset field is 8 bits, in 2's complement, and counts words of 4 bytes. What bits are stored? How far can this branch reach?",
+   "steps": [
+    "Next instruction: 2000 + 4 = 2004.",
+    "Offset in bytes: 1960 − 2004 = −44.",
+    "In words: −44 / 4 = −11.",
+    "11 = `00001011`. Invert: `11110100`. Add 1: `11110101`, which is F5 in hex.",
+    "Range in words: −128 to 127. Lowest target: 2004 − 512 = 1492. Highest: 2004 + 508 = 2512."
+   ],
+   "answer": "Stored offset `11110101` (−11). Reach 1492 to 2512."
+  },
+  {
+   "t": "h",
+   "text": "Counting memory reads"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Mode",
+    "Effective address",
+    "Memory reads for the operand",
+    "Typical use"
+   ],
+   "rows": [
+    [
+     "Immediate",
+     "none",
+     "0",
+     "Constant"
+    ],
+    [
+     "Register",
+     "none",
+     "0",
+     "Local variable"
+    ],
+    [
+     "Direct",
+     "field",
+     "1",
+     "Global variable"
+    ],
+    [
+     "Memory indirect",
+     "M[field]",
+     "2",
+     "Pointer in memory"
+    ],
+    [
+     "Register indirect",
+     "(R)",
+     "1",
+     "Pointer in a register"
+    ],
+    [
+     "Autoincrement, autodecrement",
+     "(R) with change of R",
+     "1",
+     "Array loop, stack"
+    ],
+    [
+     "Indexed",
+     "field + (R)",
+     "1",
+     "Array element"
+    ],
+    [
+     "Base + displacement",
+     "(R) + offset",
+     "1",
+     "Record field"
+    ],
+    [
+     "Base + index",
+     "(Rb) + (Ri)",
+     "1",
+     "Array element"
+    ],
+    [
+     "PC-relative",
+     "PC + offset",
+     "1 for data, 0 for a branch target",
+     "Branch"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "A branch only needs the address itself, so computing a PC-relative target costs no operand read. Reading the **instruction** from memory is extra: an instruction of k words needs k reads if memory gives one word at a time. For a store, the last access is a write in place of a read."
+  },
+  {
+   "t": "example",
+   "title": "Total memory accesses",
+   "problem": "Memory gives one word per access and there is no cache. Find the total accesses for the program below. `@900` means memory indirect. Instruction sizes are given. (1) `LOAD R1, #5` (1 word) (2) `LOAD R2, 800` (2 words) (3) `ADD R2, (R3)` (1 word) (4) `ADD R2, @900` (2 words) (5) `STORE R2, 12(R4)` (2 words)",
+   "steps": [
+    "Instruction fetch: 1 + 2 + 1 + 2 + 2 = 8.",
+    "(1) immediate: 0. (2) direct: 1. (3) register indirect: 1. (4) memory indirect: 2. (5) base with displacement: 1 write.",
+    "Operand accesses: 0 + 1 + 1 + 2 + 1 = 5.",
+    "Total = 8 + 5 = 13."
+   ],
+   "answer": "13 memory accesses"
+  },
+  {
+   "t": "h",
+   "text": "Reading a loop in assembly"
+  },
+  {
+   "t": "p",
+   "text": "Exam programs mix these modes. Do not guess. Make a table with one row per turn of the loop. Here R1 = 500, R2 = 4, R3 = 0, and memory holds 6, 1, 9, 4 from address 500 (4-byte integers)."
+  },
+  {
+   "t": "code",
+   "code": "L:  ADD  R3, (R1)+     ; R3 = R3 + M[R1], then R1 = R1 + 4\n    SUB  R2, #1        ; one element less\n    BNZ  L             ; PC-relative, go back if R2 is not 0"
+  },
+  {
+   "t": "table",
+   "head": [
+    "EA used",
+    "Value",
+    "R3",
+    "R1 after",
+    "R2 after"
+   ],
+   "rows": [
+    [
+     "500",
+     "6",
+     "6",
+     "504",
+     "3"
+    ],
+    [
+     "504",
+     "1",
+     "7",
+     "508",
+     "2"
+    ],
+    [
+     "508",
+     "9",
+     "16",
+     "512",
+     "1"
+    ],
+    [
+     "512",
+     "4",
+     "20",
+     "516",
+     "0"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The loop adds the array: R3 = 20. At the end R1 = 516, which is **one element past the array**. Location 516 was never read. Questions often ask about such a cell to see if you stop at the right turn."
+  },
+  {
+   "t": "p",
+   "text": "Another common question gives a C loop and its assembly with blanks. Take `for(i=0;i<5;i++) a[i]=a[i]*4+1;` with 2-byte integers and array a at address 600:"
+  },
+  {
+   "t": "code",
+   "code": "     MOV   r1, #0        ; i = 0\n     MOV   r2, #5        ; limit\n     MOV   r3, #600      ; pointer to a[0]\nLT:  BEQ   r1, r2, LE    ; leave if i == 5\n     LOAD  r5, 0(r3)\n     SHL   r5, #X        ; shift left by X bits\n     ADD   r5, #1\n     STORE r5, 0(r3)\n     ADD   r3, #Y\n     ADD   r1, #1\n     JMP   Z\nLE:  ..."
+  },
+  {
+   "t": "example",
+   "title": "Fill the blanks in a compiled loop",
+   "problem": "In the code above, find X, Y and Z. How often is BEQ executed, and what is r3 at the end?",
+   "steps": [
+    "Shift left by k multiplies by 2^k. ×4 = 2², so X = 2.",
+    "r3 is the pointer. It moves by one element, and an element has 2 bytes, so Y = 2.",
+    "r1 is the counter i. It moves by 1, not by the element size.",
+    "After the body the exit test must run again, so Z = LT. A jump past the test would never stop.",
+    "The test runs once before each of the 5 turns and once more to leave: 6 times.",
+    "r3 = 600 + 5 × 2 = 610."
+   ],
+   "answer": "X = 2, Y = 2, Z = LT; BEQ runs 6 times; r3 = 610"
+  },
+  {
+   "t": "h",
+   "text": "Mistakes to avoid"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "Forgetting that the PC has moved to the next instruction before the offset is added.",
+    "Adding 1 instead of the element size in autoincrement.",
+    "Mixing up indirect modes: through a register it is 1 memory read, through memory it is 2.",
+    "Forgetting to multiply a word offset by the word size.",
+    "In a match question, one mode can have two uses. Match the clear ones first: constant with immediate, pointer with indirect, record field with base and displacement."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "**Match a mode to a use.** Pair the clear ones first: constant with immediate, pointer with indirect, record field with base and displacement, branch with PC-relative. What is left is the array element with indexed or base and index. This is fast, but fails if you start with a mode that has two uses.",
+    "**Find the operand.** Write the EA formula of the mode, put in the numbers, then read M[EA]. Do not stop at the EA if the operand is asked.",
+    "**Branch offset.** First write the address of the next instruction. Offset = target − that address. Divide by the word size only if the offset counts words. Then check that it fits the signed range.",
+    "**Count memory accesses.** Add instruction words and operand accesses separately. Immediate, register and a branch target 0, memory indirect 2, the other modes 1.",
+    "**Program trace.** Make a table with one row per turn. Note how many turns there are and the **last** address touched. A cell to which no turn stores keeps its old value. Questions often ask for the cell just after the last one."
+   ]
+  },
+  {
+   "t": "summary",
+   "items": [
+    "An **addressing mode** is the rule that finds the operand. The **effective address (EA)** is its final memory address.",
+    "**Immediate:** operand in the instruction. **Register:** operand in a register. Both need 0 memory reads for the operand.",
+    "**Direct:** EA = field, 1 read. **Memory indirect:** EA = M[field], 2 reads. **Register indirect:** EA = (R), 1 read.",
+    "**Indexed:** EA = field + (index), for arrays. **Base with displacement:** EA = (base) + offset, for record fields and relocation. **Base with index:** EA = (base) + (index).",
+    "Autoincrement uses (R) and then adds the element size. Autodecrement subtracts first and then uses (R). Together they make a stack.",
+    "**PC-relative:** target = address of the next instruction + offset. It suits branches and gives position independent code.",
+    "Stored offset = target − address of the next instruction, divided by the word size if it counts words. An n-bit field reaches −2^(n−1) to 2^(n−1) − 1.",
+    "Address of a[i] = base + i × element size, in byte-addressable memory with i from 0.",
+    "If memory gives one word at a time and there is no cache: total memory accesses = instruction words fetched + operand reads and writes.",
+    "Main traps: the PC has already moved on, and pointers move by the element size, not by 1."
+   ]
+  },
+  {
+   "t": "check",
+   "q": "A 4-byte branch at address 5000 has a byte offset of −24. Where does it jump?",
+   "a": "The next instruction is at 5004. Target = 5004 − 24 = 4980."
+  },
+  {
+   "t": "check",
+   "q": "An array of records starts at 4000. Each record has 8 bytes. The field you want is 4 bytes from the start of the record. What is the address of this field in record 7 (counting from 0)?",
+   "a": "4000 + 7 × 8 + 4 = 4060. With base = 4056 (start of the record) and displacement 4, this is base with displacement mode."
+  },
+  {
+   "t": "check",
+   "q": "A 12-bit signed byte offset is used in PC-relative mode. What offsets are possible?",
+   "a": "−2¹¹ to 2¹¹ − 1, which is −2048 to 2047, counted from the next instruction."
+  },
+  {
+   "t": "check",
+   "q": "Why does PC-relative addressing make code position independent, but direct addressing does not?",
+   "a": "If the whole program moves, the branch and its target move by the same amount, so the distance stays the same. A direct address is a fixed place in memory, so it would point to the old place."
+  }
+ ]
+}

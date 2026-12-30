@@ -1,0 +1,442 @@
+{
+ "id": "cn-switching",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "The problem: many users, few wires"
+  },
+  {
+   "t": "p",
+   "text": "We cannot put a private wire between every pair of computers. So hosts are joined by **switches**, boxes that take data in on one link and send it out on another. The question is how users should share the links. There are three answers: circuit switching, datagram packet switching, and virtual circuit packet switching."
+  },
+  {
+   "t": "h",
+   "text": "Circuit switching: reserve first"
+  },
+  {
+   "t": "p",
+   "text": "In **circuit switching**, a path is set up before any data flows, and a fixed share of every link on the path is **reserved** for you. The old telephone network works like this. After set up nobody else can use your share, so there is no queueing. But when you are silent, your share is wasted."
+  },
+  {
+   "t": "p",
+   "text": "A link is divided in one of two ways. **FDM** (frequency division multiplexing) gives each user a frequency band all the time. **TDM** (time division multiplexing) gives each user the whole link, but only in a repeating time slot. With n equal slots, each user gets the rate R/n."
+  },
+  {
+   "t": "cells",
+   "tight": false,
+   "caption": "TDM with 4 users. User 2 is silent, but slot 2 stays reserved, so it is sent empty (highlighted).",
+   "rows": [
+    {
+     "label": "Link",
+     "cells": [
+      {
+       "v": "U1",
+       "w": 1,
+       "top": "slot 1"
+      },
+      {
+       "v": "empty",
+       "w": 1,
+       "hl": true,
+       "top": "slot 2"
+      },
+      {
+       "v": "U3",
+       "w": 1,
+       "top": "slot 3"
+      },
+      {
+       "v": "U4",
+       "w": 1,
+       "top": "slot 4"
+      },
+      {
+       "v": "U1",
+       "w": 1,
+       "top": "slot 1"
+      },
+      {
+       "v": "empty",
+       "w": 1,
+       "hl": true,
+       "top": "slot 2"
+      },
+      {
+       "v": "U3",
+       "w": 1,
+       "top": "slot 3"
+      },
+      {
+       "v": "U4",
+       "w": 1,
+       "top": "slot 4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "formula",
+   "text": "Circuit total time = S + M/B + k × d",
+   "where": "S = set up time, M = message bits, B = rate of the circuit (your share, not the full link rate), k = number of links, d = propagation delay (travel time of a signal) of each link. Tear down time is not counted."
+  },
+  {
+   "t": "p",
+   "text": "M/B appears only once. The bits flow through the reserved path like water in a pipe. No switch waits to collect the message."
+  },
+  {
+   "t": "example",
+   "title": "Circuit switching time",
+   "problem": "A 2 Mbps link (1 Mbps = 1,000,000 bits per second) is shared by TDM among 20 users. The path has 4 such links, each with 5 ms propagation delay. Set up takes 200 ms. How long does it take to send 500,000 bits?",
+   "steps": [
+    "Rate of one user: B = 2,000,000/20 = 100,000 bits/s.",
+    "Push time: M/B = 500,000/100,000 = 5 s.",
+    "Propagation: 4 × 5 ms = 20 ms = 0.02 s.",
+    "Total = 0.2 + 5 + 0.02 = 5.22 s."
+   ],
+   "answer": "5.22 s"
+  },
+  {
+   "t": "h",
+   "text": "Packet switching: share on demand"
+  },
+  {
+   "t": "p",
+   "text": "In **packet switching** data is cut into **packets**, and nothing is reserved. Any packet can use the full link when the link is free. This is good for computer traffic, which comes in bursts. The price: packets may wait in a **queue**, and if the queue is full they are dropped."
+  },
+  {
+   "t": "p",
+   "text": "Most switches are **store and forward**: a switch must receive the **whole** packet before it starts to send it on the next link. So a packet of L bits pays L/R on **every** link, where R is the link rate. If there are k links between two hosts, there are k - 1 switches."
+  },
+  {
+   "t": "h",
+   "text": "Why small packets are faster"
+  },
+  {
+   "t": "p",
+   "text": "Look at 3 packets on 3 links. Each packet needs 1 time unit per link. While link 2 carries packet 1, link 1 already carries packet 2. The links work in parallel."
+  },
+  {
+   "t": "gantt",
+   "caption": "Three equal packets over three equal links. Packet 1 arrives at time 3. After that one packet arrives in every unit, so all are there at time 5.",
+   "unit": "units of L/R",
+   "bars": [
+    {
+     "row": "Link 1",
+     "label": "P1",
+     "from": 0,
+     "to": 1,
+     "hl": true
+    },
+    {
+     "row": "Link 1",
+     "label": "P2",
+     "from": 1,
+     "to": 2
+    },
+    {
+     "row": "Link 1",
+     "label": "P3",
+     "from": 2,
+     "to": 3
+    },
+    {
+     "row": "Link 2",
+     "label": "P1",
+     "from": 1,
+     "to": 2,
+     "hl": true
+    },
+    {
+     "row": "Link 2",
+     "label": "P2",
+     "from": 2,
+     "to": 3
+    },
+    {
+     "row": "Link 2",
+     "label": "P3",
+     "from": 3,
+     "to": 4
+    },
+    {
+     "row": "Link 3",
+     "label": "P1",
+     "from": 2,
+     "to": 3,
+     "hl": true
+    },
+    {
+     "row": "Link 3",
+     "label": "P2",
+     "from": 3,
+     "to": 4
+    },
+    {
+     "row": "Link 3",
+     "label": "P3",
+     "from": 4,
+     "to": 5
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The first packet needs k units. Each of the other N - 1 packets arrives one unit after the packet before it. That gives N + k - 1 units:"
+  },
+  {
+   "t": "formula",
+   "text": "Total = (N + k - 1) × L/R + k × d",
+   "where": "N equal packets, k identical links, sent back to back, no processing delay, no other traffic, enough buffer space."
+  },
+  {
+   "t": "p",
+   "text": "When the links have different rates, packets pile up in front of the **slowest** link and leave it one after another. So the gap between arrivals is the packet time on the slowest link:"
+  },
+  {
+   "t": "formula",
+   "text": "Total = Σ (L/Rᵢ + dᵢ) + (N - 1) × L/Rmin",
+   "where": "Sum over all links. Rmin = smallest link rate. Same conditions as above, but links may differ. It fails if packets have different sizes."
+  },
+  {
+   "t": "example",
+   "title": "One big packet or six small ones?",
+   "problem": "60,000 bits go over 3 links of 1 Mbps. Ignore propagation and headers. Compare (a) one packet and (b) six equal packets.",
+   "steps": [
+    "(a) L/R = 60,000/1,000,000 = 60 ms. It is paid on all 3 links: 3 × 60 = 180 ms.",
+    "(b) Each packet has 10,000 bits, so L/R = 10 ms.",
+    "N + k - 1 = 6 + 3 - 1 = 8 units, so the time is 8 × 10 = 80 ms."
+   ],
+   "answer": "(a) 180 ms, (b) 80 ms"
+  },
+  {
+   "t": "example",
+   "title": "Links with different rates",
+   "problem": "Five packets of 1000 bytes go over three links: 8 Mbps with 1 ms propagation, 2 Mbps with 3 ms, and 4 Mbps with 2 ms. When does the last bit of the last packet arrive?",
+   "steps": [
+    "L = 8000 bits. Push times: 8000/8M = 1 ms, 8000/2M = 4 ms, 8000/4M = 2 ms.",
+    "First packet: (1 + 4 + 2) + (1 + 3 + 2) = 7 + 6 = 13 ms.",
+    "Slowest link is 2 Mbps, so the gap is 4 ms.",
+    "Other 4 packets: 4 × 4 = 16 ms.",
+    "Total = 13 + 16 = 29 ms."
+   ],
+   "answer": "29 ms"
+  },
+  {
+   "t": "p",
+   "text": "For a very large file with tiny packets, the first part is small, so the time is about **file size / slowest link rate**. Do not add the full file time for every link. That is right only when the file is one single packet."
+  },
+  {
+   "t": "h",
+   "text": "How small should a packet be?"
+  },
+  {
+   "t": "p",
+   "text": "Very small packets are bad too, because each one carries a header of h bits. With p data bits per packet there are M/p packets, so the time is (M/p + k - 1) × (p + h)/R. Multiply out: the parts that change with p are M × h/p and (k - 1) × p. One falls and the other grows, and the sum is smallest when they are equal. So p² = h × M/(k - 1)."
+  },
+  {
+   "t": "formula",
+   "text": "Best data size p = √(h × M/(k - 1))",
+   "where": "M = message bits, h = header bits per packet, k > 1 equal links. M/p is treated as a real number, so test nearby whole values."
+  },
+  {
+   "t": "p",
+   "text": "Example: M = 90,000, h = 100, k = 5 gives p = √(100 × 90,000/4) = √2,250,000 = 1500 bits. At 1 Mbps the time is (60 + 4) × 1600 bits = 102.4 ms. With p = 500 it is 110.4 ms and with p = 3000 it is 105.4 ms, so both sides are worse."
+  },
+  {
+   "t": "h",
+   "text": "Datagram or virtual circuit?"
+  },
+  {
+   "t": "p",
+   "text": "In **datagram** switching there is no set up. Every packet carries the full destination address, and each router decides again for each packet. Packets may take different paths and arrive out of order. Routers remember nothing about your connection, so if one fails, packets can go around it. IP works like this."
+  },
+  {
+   "t": "p",
+   "text": "In a **virtual circuit** (VC) network there is a set up phase first. It picks one path, and each switch on it stores a table entry. Then all packets follow that path in order. Each packet carries only a short number, the **virtual circuit identifier** (VCI). ATM, Frame Relay and X.25 work like this. Set up costs at least one round trip before the first data packet."
+  },
+  {
+   "t": "graph",
+   "caption": "Two virtual circuits. The number on each link is its VCI. H1 and H2 both use VCI 5. This is fine because a VCI has meaning on one link only.",
+   "nodes": [
+    {
+     "id": "h1",
+     "label": "H1",
+     "x": 0,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "h2",
+     "label": "H2",
+     "x": 0,
+     "y": 1.4,
+     "shape": "box"
+    },
+    {
+     "id": "s1",
+     "label": "Switch S1",
+     "x": 1.5,
+     "y": 0.7,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "s2",
+     "label": "Switch S2",
+     "x": 3.4,
+     "y": 0.7,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "h3",
+     "label": "H3",
+     "x": 4.9,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "h4",
+     "label": "H4",
+     "x": 4.9,
+     "y": 1.4,
+     "shape": "box"
+    }
+   ],
+   "edges": [
+    {
+     "from": "h1",
+     "to": "s1",
+     "label": "5"
+    },
+    {
+     "from": "h2",
+     "to": "s1",
+     "label": "5"
+    },
+    {
+     "from": "s1",
+     "to": "s2",
+     "label": "11",
+     "curve": -0.25
+    },
+    {
+     "from": "s1",
+     "to": "s2",
+     "label": "7",
+     "curve": 0.25
+    },
+    {
+     "from": "s2",
+     "to": "h3",
+     "label": "5"
+    },
+    {
+     "from": "s2",
+     "to": "h4",
+     "label": "9"
+    }
+   ]
+  },
+  {
+   "t": "table",
+   "head": [
+    "Switch S1: input port",
+    "input VCI",
+    "output port",
+    "output VCI"
+   ],
+   "rows": [
+    [
+     "1 (from H1)",
+     "5",
+     "3",
+     "11"
+    ],
+    [
+     "2 (from H2)",
+     "5",
+     "3",
+     "7"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The switch looks up (input port, input VCI), changes the VCI in the packet to the output VCI, and sends it on. If S1 fails, every VC through it is broken and must be set up again."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Point",
+    "Circuit",
+    "Datagram",
+    "Virtual circuit"
+   ],
+   "rows": [
+    [
+     "Set up first",
+     "yes",
+     "no",
+     "yes"
+    ],
+    [
+     "Bandwidth reserved",
+     "yes",
+     "no",
+     "not always"
+    ],
+    [
+     "Can queue",
+     "no",
+     "yes",
+     "yes"
+    ],
+    [
+     "Same path, in order",
+     "yes",
+     "no guarantee",
+     "yes"
+    ],
+    [
+     "Packet carries",
+     "no address needed",
+     "full address",
+     "short VCI"
+    ],
+    [
+     "State in switches",
+     "yes",
+     "none per connection",
+     "yes"
+    ]
+   ]
+  },
+  {
+   "t": "note",
+   "title": "Common trap",
+   "text": "A virtual circuit is **not** circuit switching. It still cuts data into packets, stores and forwards them, and may queue them."
+  },
+  {
+   "t": "check",
+   "q": "A path from host to host has 4 links. How many switches are on it, and how many L/R does one packet pay?",
+   "a": "There are 3 switches. The packet is sent once on every link, so it pays 4 × L/R."
+  },
+  {
+   "t": "check",
+   "q": "10 packets of 2000 bits go over 3 links of 1 Mbps with 1 ms propagation each. Total time?",
+   "a": "L/R = 2 ms. Time = (10 + 3 - 1) × 2 + 3 × 1 = 24 + 3 = 27 ms."
+  },
+  {
+   "t": "check",
+   "q": "Why can circuit switching waste capacity while packet switching does not?",
+   "a": "In circuit switching a silent user still holds a reserved share. In packet switching a link is used by any packet that is waiting, so an idle user takes nothing."
+  },
+  {
+   "t": "check",
+   "q": "Why may two different virtual circuits have the same VCI?",
+   "a": "The VCI is local to one link. The switch uses the input port together with the VCI, so equal numbers on different links are not mixed up."
+  }
+ ]
+}

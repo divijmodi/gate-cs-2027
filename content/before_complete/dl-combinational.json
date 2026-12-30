@@ -1,0 +1,338 @@
+{
+ "id": "dl-combinational",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "What is a combinational circuit?"
+  },
+  {
+   "t": "p",
+   "text": "Some circuits remember nothing. The output depends only on the inputs you apply **now**. An adder is like this: 3 + 5 gives 8 whatever you added before. Such a circuit is called **combinational**. A circuit with memory, such as a counter, is called **sequential** and is covered in the next chapters."
+  },
+  {
+   "t": "p",
+   "text": "The design recipe never changes: write what the circuit must do in words, make the truth table, use one K-map for each output, then draw the gates."
+  },
+  {
+   "t": "example",
+   "title": "design from words",
+   "problem": "A decimal digit comes in as 4 bits A B C D (A is the MSB, the most significant bit). Output F must be 1 when the digit is 5 or more. Codes 10 to 15 never occur. Design F.",
+   "steps": [
+    "1 rows: 5, 6, 7, 8, 9. Don't cares: 10 to 15.",
+    "On the K-map, rows AB = 11 and 10 are all 1 or X. That block of eight gives A.",
+    "Cells 5, 7, 13, 15 give BD. Cells 6, 7, 14, 15 give BC.",
+    "All three are essential: 8 needs A, 5 needs BD, 6 needs BC."
+   ],
+   "answer": "F = A + BD + BC"
+  },
+  {
+   "t": "h",
+   "text": "Adders and subtractors"
+  },
+  {
+   "t": "p",
+   "text": "Adding two bits gives 0, 1 or 2. In binary, 2 is `10`, so you need two outputs: a **sum** bit S and a **carry** bit C. S is 1 when exactly one input is 1, so it is XOR. C is 1 when both are 1, so it is AND. This is the **half adder**: `S = A⊕B`, `C = AB`."
+  },
+  {
+   "t": "p",
+   "text": "In a longer addition each column also gets a carry from the right. The **full adder** adds three bits. The sum is 1 when an odd number of inputs are 1. The carry is 1 when at least two are 1 (the majority)."
+  },
+  {
+   "t": "formula",
+   "text": "S = A⊕B⊕Cin        Cout = AB + Cin(A⊕B) = AB + BCin + ACin",
+   "where": "Both forms of Cout are equal. They differ only on the row where A and B are both 1, and there AB already gives 1."
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox='0 0 660 190' width='660' height='190'><path d='M28 30L109 30' class='ed'/><path d='M28 50L109 50' class='ed'/><path d='M60 30L60 140L110 140' class='ed'/><path d='M84 50L84 160L110 160' class='ed'/><path d='M170 40L299 40' class='ed'/><path d='M230 40L230 120L300 120' class='ed'/><path d='M36 85L256 85L256 60L299 60' class='ed'/><path d='M256 85L256 100L300 100' class='ed'/><path d='M360 50L530 50' class='ed'/><path d='M358 110L400 110L400 135L434 135' class='ed'/><path d='M168 150L400 150L400 155L434 155' class='ed'/><path d='M490 145L530 145' class='ed'/><path d='M110 20h16q28 2 44 20q-16 18 -44 20h-16q12 -20 0 -40z' class='nd'/><path d='M103 20q12 20 0 40' class='ed'/><text x='142' y='45' text-anchor='middle' class='el'>XOR</text><path d='M110 130h38a20 20 0 0 1 0 40h-38z' class='nd'/><text x='137' y='155' text-anchor='middle' class='el'>AND</text><path d='M300 30h16q28 2 44 20q-16 18 -44 20h-16q12 -20 0 -40z' class='nd'/><path d='M293 30q12 20 0 40' class='ed'/><text x='332' y='55' text-anchor='middle' class='el'>XOR</text><path d='M300 90h38a20 20 0 0 1 0 40h-38z' class='nd'/><text x='327' y='115' text-anchor='middle' class='el'>AND</text><path d='M430 125h16q28 2 44 20q-16 18 -44 20h-16q12 -20 0 -40z' class='nd'/><text x='462' y='150' text-anchor='middle' class='el'>OR</text><text x='14' y='35' text-anchor='middle' class=''>A</text><text x='14' y='55' text-anchor='middle' class=''>B</text><text x='14' y='90' text-anchor='middle' class=''>Cin</text><circle cx='60' cy='30' r='4' class='ah'/><circle cx='84' cy='50' r='4' class='ah'/><circle cx='230' cy='40' r='4' class='ah'/><circle cx='256' cy='85' r='4' class='ah'/><text x='538' y='55' text-anchor='start' class=''>S = A⊕B⊕Cin</text><text x='538' y='150' text-anchor='start' class=''>Cout</text><text x='200' y='27' text-anchor='middle' class=''>A⊕B</text><text x='250' y='171' text-anchor='middle' class=''>AB</text></svg>",
+   "caption": "A full adder is two half adders and one OR gate. The first half adder adds A and B. The second one adds Cin. A carry from either one makes Cout = 1."
+  },
+  {
+   "t": "p",
+   "text": "The two half adders can never both give a carry. If AB = 1, then A⊕B = 0. A full adder can also be made with 9 two-input NAND gates."
+  },
+  {
+   "t": "p",
+   "text": "**Subtractors** follow the same path. For A − B the difference bit is again `A⊕B`. You need a **borrow** when A is 0 and B is 1, so the borrow is `A'B`. A full subtractor also takes a borrow-in: `D = A⊕B⊕Bin` and `Bout = A'B + A'Bin + B·Bin`. It is the full adder carry with A complemented."
+  },
+  {
+   "t": "h",
+   "text": "Multiplexer: choose one input"
+  },
+  {
+   "t": "p",
+   "text": "A **multiplexer** (MUX) is a selector switch. A 2ⁿ×1 MUX has 2ⁿ data inputs, n select lines and one output. The select lines hold a binary number i, and the output copies input Iᵢ."
+  },
+  {
+   "t": "formula",
+   "text": "Y = S1'S0'·I0 + S1'S0·I1 + S1S0'·I2 + S1S0·I3",
+   "where": "For a 4×1 MUX. In general Y = Σ mᵢ(select)·Iᵢ. S1 is the MSB unless the figure says otherwise."
+  },
+  {
+   "t": "p",
+   "text": "Look at the formula again. It is the Shannon expansion: \"for each value of the select variables, use the matching part of the function\". So a MUX can make any function. Put some variables on the select lines. For each select value, simplify the function. What is left goes to that data input."
+  },
+  {
+   "t": "example",
+   "title": "function to MUX inputs",
+   "problem": "Make F(A,B,C) = Σ(1,2,6,7) with one 4×1 MUX, S1 = A, S0 = B.",
+   "steps": [
+    "Select 0 (A B = 0 0): rows 0 and 1 hold 0, 1. That equals C. So I0 = C.",
+    "Select 1 (0 1): rows 2 and 3 hold 1, 0. So I1 = C'.",
+    "Select 2 (1 0): rows 4 and 5 hold 0, 0. So I2 = 0.",
+    "Select 3 (1 1): rows 6 and 7 hold 1, 1. So I3 = 1."
+   ],
+   "answer": "I0 = C, I1 = C', I2 = 0, I3 = 1"
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox='0 0 710 236' width='710' height='236'><path d='M60 40L120 40' class='ed'/><path d='M60 80L120 80' class='ed'/><path d='M60 120L120 120' class='ed'/><path d='M60 160L120 160' class='ed'/><path d='M210 101L270 101' class='ed'/><path d='M150 176L150 214' class='ed'/><path d='M185 169L185 214' class='ed'/><path d='M390 65L420 65' class='ed'/><path d='M390 105L420 105' class='ed'/><path d='M390 145L420 145' class='ed'/><path d='M510 60L590 60' class='ed'/><path d='M510 90L590 90' class='ed'/><path d='M510 120L590 120' class='ed'/><path d='M510 150L590 150' class='ed'/><path d='M640 105L670 105' class='ed'/><text x='48' y='45' text-anchor='end' class=''>C</text><text x='108' y='35' text-anchor='middle' class=''>I0</text><text x='48' y='85' text-anchor='end' class=''>C'</text><text x='108' y='75' text-anchor='middle' class=''>I1</text><text x='48' y='125' text-anchor='end' class=''>0</text><text x='108' y='115' text-anchor='middle' class=''>I2</text><text x='48' y='165' text-anchor='end' class=''>1</text><text x='108' y='155' text-anchor='middle' class=''>I3</text><path d='M120 16L210 43.2V158.79999999999998L120 186z' class='nd'/><text x='171' y='106' text-anchor='middle' class=''>4×1 MUX</text><text x='278' y='106' text-anchor='start' class=''>F(A,B,C)</text><text x='150' y='229' text-anchor='end' class=''>S1=A</text><text x='182' y='229' text-anchor='start' class=''>S0=B</text><rect x='420' y='40' width='90' height='130' rx='4' class='nd'/><text x='465' y='101' text-anchor='middle' class=''>3×8</text><text x='465' y='119' text-anchor='middle' class=''>decoder</text><text x='380' y='70' text-anchor='middle' class=''>A</text><text x='380' y='110' text-anchor='middle' class=''>B</text><text x='380' y='150' text-anchor='middle' class=''>C</text><text x='550' y='55' text-anchor='middle' class=''>m1</text><text x='550' y='85' text-anchor='middle' class=''>m2</text><text x='550' y='115' text-anchor='middle' class=''>m6</text><text x='550' y='145' text-anchor='middle' class=''>m7</text><rect x='590' y='40' width='50' height='130' rx='4' class='nd'/><text x='615' y='110' text-anchor='middle' class=''>OR</text><text x='678' y='110' text-anchor='start' class=''>F</text></svg>",
+   "caption": "The same function F = Σ(1,2,6,7) made in two ways: with a 4×1 MUX (left), and with a decoder and an OR gate (right)."
+  },
+  {
+   "t": "p",
+   "text": "So a 2ⁿ×1 MUX makes any function of n variables with only 0 and 1 at the inputs. It makes any function of n+1 variables if you also allow the last variable and its complement. You may need one NOT gate for that."
+  },
+  {
+   "t": "p",
+   "text": "**Bigger MUX from small ones.** Build a tree. The first level uses the lower select bit, and the last level uses the highest one."
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox='0 0 370 232' width='370' height='232'><path d='M40 38L70 38' class='ed'/><path d='M40 74L70 74' class='ed'/><path d='M102 91L102 108' class='ed'/><path d='M40 148L70 148' class='ed'/><path d='M40 184L70 184' class='ed'/><path d='M102 201L102 218' class='ed'/><path d='M134 56L190 56L190 92L230 92' class='ed'/><path d='M134 166L190 166L190 130L230 130' class='ed'/><path d='M294 111L330 111' class='ed'/><path d='M262 149L262 172' class='ed'/><path d='M70 16L134 28.8V83.2L70 96z' class='nd'/><text x='108' y='61' text-anchor='middle' class=''>MUX</text><text x='28' y='43' text-anchor='middle' class=''>I0</text><text x='28' y='79' text-anchor='middle' class=''>I1</text><text x='110' y='113' text-anchor='start' class=''>S0</text><path d='M70 126L134 138.8V193.2L70 206z' class='nd'/><text x='108' y='171' text-anchor='middle' class=''>MUX</text><text x='28' y='153' text-anchor='middle' class=''>I2</text><text x='28' y='189' text-anchor='middle' class=''>I3</text><text x='110' y='223' text-anchor='start' class=''>S0</text><path d='M230 66L294 80.4V141.6L230 156z' class='nd'/><text x='268' y='116' text-anchor='middle' class=''>MUX</text><text x='338' y='116' text-anchor='start' class=''>Y</text><text x='270' y='177' text-anchor='start' class=''>S1</text></svg>",
+   "caption": "A 4×1 MUX from three 2×1 MUXes. S0 picks one of each pair, and S1 picks between the two winners."
+  },
+  {
+   "t": "p",
+   "text": "Each 2×1 MUX removes one candidate, like a knockout match. To go from 2ⁿ inputs to 1 you remove 2ⁿ−1. So you need **2ⁿ−1** of them. A 4×1 MUX removes three candidates, so 4ᵏ inputs need **(4ᵏ−1)/3**. For 16×1 that is 5."
+  },
+  {
+   "t": "h",
+   "text": "Decoder, demultiplexer, encoder"
+  },
+  {
+   "t": "p",
+   "text": "A **decoder** does the reverse job of reading a number. An n×2ⁿ decoder takes an n-bit number i and makes only output i equal to 1. So output i is exactly minterm mᵢ. If you OR the outputs for the 1 rows, you get any function in SOP, as in the right half of the figure above. One decoder can serve many functions, with one OR gate for each."
+  },
+  {
+   "t": "p",
+   "text": "In many chips the outputs are **active-low**: the chosen output is 0 and all others are 1. Then output i is `mᵢ'`, and a NAND gate replaces the OR, because `(m1'·m2')' = m1 + m2`."
+  },
+  {
+   "t": "p",
+   "text": "A decoder often has an **enable** input E. With E = 0 all outputs are 0. If you feed a data bit into E, that bit appears at the output chosen by the address. This is a **demultiplexer**: one input, many possible outputs."
+  },
+  {
+   "t": "graph",
+   "gapX": 130,
+   "gapY": 90,
+   "nodes": [
+    {
+     "id": "t",
+     "label": "2×4 decoder\ninputs A3 A2",
+     "x": 1.5,
+     "y": 0,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "d0",
+     "label": "2×4\nout 0-3",
+     "shape": "box",
+     "x": 0,
+     "y": 1.35
+    },
+    {
+     "id": "d1",
+     "label": "2×4\nout 4-7",
+     "shape": "box",
+     "x": 1,
+     "y": 1.35
+    },
+    {
+     "id": "d2",
+     "label": "2×4\nout 8-11",
+     "shape": "box",
+     "x": 2,
+     "y": 1.35
+    },
+    {
+     "id": "d3",
+     "label": "2×4\nout 12-15",
+     "shape": "box",
+     "x": 3,
+     "y": 1.35
+    }
+   ],
+   "edges": [
+    {
+     "from": "t",
+     "to": "d0",
+     "label": "E0"
+    },
+    {
+     "from": "t",
+     "to": "d1",
+     "label": "E1"
+    },
+    {
+     "from": "t",
+     "to": "d2",
+     "label": "E2"
+    },
+    {
+     "from": "t",
+     "to": "d3",
+     "label": "E3"
+    }
+   ],
+   "caption": "A 4×16 decoder from five 2×4 decoders. The top one reads the two high bits and enables one of the four lower ones. All four lower decoders read A1 A0."
+  },
+  {
+   "t": "p",
+   "text": "An **encoder** goes from 2ⁿ lines to an n-bit number. It fails if two lines are 1 at once. A **priority encoder** fixes that: the highest active line wins. A valid bit V says whether any line is active. With D3 as the highest priority:"
+  },
+  {
+   "t": "formula",
+   "text": "Y1 = D3 + D2        Y0 = D3 + D2'D1        V = D0 + D1 + D2 + D3",
+   "where": "Reason for Y0: the answer is odd if D3 wins, or if D1 wins. D1 wins only if D2 and D3 are 0. The D3' is dropped by A + A'B = A + B."
+  },
+  {
+   "t": "h",
+   "text": "Comparator and parity"
+  },
+  {
+   "t": "p",
+   "text": "To compare two bits: `A>B` is `AB'`, `A<B` is `A'B`, and `A=B` is XNOR. For longer numbers do what you do with decimal numbers. Start from the leftmost bit. The first place where the bits differ decides everything."
+  },
+  {
+   "t": "formula",
+   "text": "A>B for two bits:  A1B1' + (A1⊕B1)'·A0B0'",
+   "where": "Either the high bit already decides, or the high bits are equal and the low bit decides."
+  },
+  {
+   "t": "p",
+   "text": "How many input pairs give A>B for n-bit unsigned numbers? There are 2²ⁿ pairs, and 2ⁿ of them are equal. By symmetry the rest split into two halves: **(2²ⁿ − 2ⁿ)/2**. For n = 3 this is (64 − 8)/2 = 28."
+  },
+  {
+   "t": "p",
+   "text": "**Parity** is a simple error check. The even parity bit is the XOR of all data bits, so the total number of 1s becomes even. The odd parity bit is its complement."
+  },
+  {
+   "t": "h",
+   "text": "Delay and hazards"
+  },
+  {
+   "t": "p",
+   "text": "On paper `X·X' = 0`. In a real circuit the NOT gate takes a little time, so for a moment both inputs of the AND can be 1. A short wrong pulse like this is a **glitch**. A circuit that may produce one has a **hazard**."
+  },
+  {
+   "t": "p",
+   "text": "Take `F = AB + A'C` with B = C = 1. F should stay 1 when A changes from 1 to 0. But the term AB switches off before A'C switches on."
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox='0 0 482 252' width='482' height='252'><path d='M185.8 10V240' class='ed da'/><path d='M277.8 10V240' class='ed da'/><path d='M323.8 10V240' class='ed da'/><text x='35.8' y='36' text-anchor='end' class=''>A</text><path d='M47.8 18L93.8 18L93.8 18L139.8 18L139.8 18L185.8 18L185.8 44L231.8 44L231.8 44L277.8 44L277.8 44L323.8 44L323.8 44L369.8 44L369.8 44L415.8 44L415.8 44L461.8 44' class='ed'/><text x='35.8' y='82' text-anchor='end' class=''>A'</text><path d='M47.8 90L93.8 90L93.8 90L139.8 90L139.8 90L185.8 90L185.8 90L231.8 90L231.8 64L277.8 64L277.8 64L323.8 64L323.8 64L369.8 64L369.8 64L415.8 64L415.8 64L461.8 64' class='ed'/><text x='35.8' y='128' text-anchor='end' class=''>AB</text><path d='M47.8 110L93.8 110L93.8 110L139.8 110L139.8 110L185.8 110L185.8 110L231.8 110L231.8 136L277.8 136L277.8 136L323.8 136L323.8 136L369.8 136L369.8 136L415.8 136L415.8 136L461.8 136' class='ed'/><text x='35.8' y='174' text-anchor='end' class=''>A'C</text><path d='M47.8 182L93.8 182L93.8 182L139.8 182L139.8 182L185.8 182L185.8 182L231.8 182L231.8 182L277.8 182L277.8 156L323.8 156L323.8 156L369.8 156L369.8 156L415.8 156L415.8 156L461.8 156' class='ed'/><text x='35.8' y='220' text-anchor='end' class=''>F</text><path d='M47.8 202L93.8 202L93.8 202L139.8 202L139.8 202L185.8 202L185.8 202L231.8 202L231.8 202L277.8 202L277.8 228L323.8 228L323.8 202L369.8 202L369.8 202L415.8 202L415.8 202L461.8 202' class='ed eh'/></svg>",
+   "caption": "Static-1 hazard with one unit of delay per gate, B = C = 1. For one unit both terms are 0, so F drops to 0 for a moment."
+  },
+  {
+   "t": "p",
+   "text": "The cure comes from the K-map. The cells ABC = 111 and 011 are neighbours, but no single group covers both. Add the group that does: the consensus term `BC`. It stays 1 during the change and holds F at 1. The minimal expression is not always the safest one."
+  },
+  {
+   "t": "h",
+   "text": "ROM, PLA and PAL"
+  },
+  {
+   "t": "p",
+   "text": "A **ROM** (read only memory) with n address lines and m outputs stores a full truth table: 2ⁿ words of m bits. It is a fixed decoder followed by programmable OR gates."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Device",
+    "AND part",
+    "OR part"
+   ],
+   "rows": [
+    [
+     "ROM (PROM)",
+     "fixed (all minterms)",
+     "programmable"
+    ],
+    [
+     "PLA",
+     "programmable",
+     "programmable"
+    ],
+    [
+     "PAL",
+     "programmable",
+     "fixed"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "A PLA or PAL makes only the product terms you need, so it can be smaller than a ROM. For a ROM the number of terms does not matter. Only n and m matter. A table of squares of 3-bit numbers has outputs up to 49, which need 6 bits, so its size is 8 × 6 = 48 bits."
+  },
+  {
+   "t": "h",
+   "text": "More worked examples"
+  },
+  {
+   "t": "example",
+   "title": "count the 1s of a MUX circuit",
+   "problem": "A 4×1 MUX has S1 = A, S0 = B, I0 = C⊕D, I1 = C+D, I2 = CD, I3 = 1. For how many of the 16 input rows is the output 1?",
+   "steps": [
+    "Each select value gives 4 rows, one for each value of C and D.",
+    "Select 0: C⊕D is 1 for 2 rows.",
+    "Select 1: C+D is 1 for 3 rows.",
+    "Select 2: CD is 1 for 1 row.",
+    "Select 3: always 1, so 4 rows.",
+    "Total: 2 + 3 + 1 + 4 = 10."
+   ],
+   "answer": "10"
+  },
+  {
+   "t": "example",
+   "title": "GATE level: work with minterm lists",
+   "problem": "f1 = Σ(1,2,5,6), f2 = Σ(2,3,5,7), f3 = Σ(0,2,4), all on (A,B,C). Find Y = (f1·f2) ⊕ f3.",
+   "steps": [
+    "AND of functions means rows in both lists: {2, 5}.",
+    "XOR means rows in exactly one of the lists {2, 5} and {0, 2, 4}.",
+    "Row 2 is in both, so it goes out. The rest are 0, 4, 5."
+   ],
+   "answer": "Y = Σ(0,4,5)"
+  },
+  {
+   "t": "note",
+   "title": "Traps",
+   "text": "Read the select order in the figure. If S1 = A and S0 = C, then input 2 means A = 1, C = 0. If one variable is both a data input and a select line, fix its value first. The borrow of A − B is A'B, not AB'. For OR, AND and XOR of lists, the variables must be in the same order in all lists."
+  },
+  {
+   "t": "h",
+   "text": "Check yourself"
+  },
+  {
+   "t": "check",
+   "q": "A 4×1 MUX has S1 = A, S0 = B and inputs I0 = 1, I1 = C, I2 = C', I3 = 0. Write F as a minterm list.",
+   "a": "Select 0 gives rows 0 and 1. Select 1 with C gives row 3. Select 2 with C' gives row 4. Select 3 gives nothing. F = Σ(0,1,3,4)."
+  },
+  {
+   "t": "check",
+   "q": "How many 4×1 MUXes make a 64×1 MUX with no extra gates?",
+   "a": "64 = 4³, so (64 − 1)/3 = 21. By levels: 16 + 4 + 1 = 21."
+  },
+  {
+   "t": "check",
+   "q": "How can you make AND and NOT from a 2×1 MUX with constants allowed?",
+   "a": "With S = A, the output is A'·I0 + A·I1. For NOT put I0 = 1, I1 = 0. For AB put I0 = 0, I1 = B. So a 2×1 MUX with constants 0 and 1 is functionally complete."
+  },
+  {
+   "t": "check",
+   "q": "Does F = AB' + BC have a static-1 hazard? How do you remove it?",
+   "a": "The terms oppose each other in B. With A = C = 1, F should stay 1 while B changes, but no single term covers both cells. So there is a hazard. Add the consensus term AC."
+  }
+ ]
+}

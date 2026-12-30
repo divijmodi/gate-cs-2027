@@ -1,0 +1,931 @@
+[
+ {
+  "term": "Boolean algebra",
+  "meaning": "The rules for working with values that can only be 0 or 1. Used to simplify logic circuits.",
+  "topic": "dl-boolean"
+ },
+ {
+  "term": "Boolean variable",
+  "meaning": "A letter such as A that holds 0 or 1.",
+  "topic": "dl-boolean"
+ },
+ {
+  "term": "Complement (A')",
+  "meaning": "The opposite value: 0 becomes 1 and 1 becomes 0. Written A', and read \"NOT A\".",
+  "topic": "dl-boolean"
+ },
+ {
+  "term": "Literal",
+  "meaning": "A variable or its complement. A and A' are two literals.",
+  "topic": "dl-boolean"
+ },
+ {
+  "term": "Truth table",
+  "meaning": "A list of all input combinations with the output for each. n variables need 2ⁿ rows.",
+  "topic": "dl-boolean"
+ },
+ {
+  "term": "Logic gate",
+  "meaning": "A small circuit that gives one output bit from one or more input bits, such as AND or NOT.",
+  "topic": "dl-boolean"
+ },
+ {
+  "term": "AND (A·B)",
+  "meaning": "Gate whose output is 1 only if all inputs are 1. Written AB or A·B.",
+  "topic": "dl-boolean"
+ },
+ {
+  "term": "OR (A+B)",
+  "meaning": "Gate whose output is 1 if at least one input is 1. Written A+B.",
+  "topic": "dl-boolean"
+ },
+ {
+  "term": "NAND",
+  "full": "NOT AND",
+  "meaning": "An AND followed by NOT. It is 0 only when all inputs are 1. It can build every other gate.",
+  "topic": "dl-boolean"
+ },
+ {
+  "term": "NOR",
+  "full": "NOT OR",
+  "meaning": "An OR followed by NOT. It is 1 only when all inputs are 0. It can build every other gate.",
+  "topic": "dl-boolean"
+ },
+ {
+  "term": "XOR (⊕)",
+  "full": "Exclusive OR",
+  "meaning": "1 when two inputs are different. With many inputs it is 1 when the number of 1s is odd.",
+  "topic": "dl-boolean"
+ },
+ {
+  "term": "XNOR",
+  "full": "Exclusive NOR",
+  "meaning": "The complement of XOR. With two inputs it is 1 when they are equal.",
+  "topic": "dl-boolean"
+ },
+ {
+  "term": "Absorption",
+  "meaning": "The laws A + AB = A and A(A+B) = A: a term that needs more than A adds nothing to A.",
+  "topic": "dl-boolean"
+ },
+ {
+  "term": "De Morgan's laws",
+  "meaning": "(AB)' = A' + B' and (A+B)' = A'B'. They tell you how to complement an expression.",
+  "topic": "dl-boolean"
+ },
+ {
+  "term": "Dual",
+  "meaning": "The expression you get by swapping AND with OR and 0 with 1, with the literals unchanged.",
+  "topic": "dl-boolean"
+ },
+ {
+  "term": "Self-dual function",
+  "meaning": "A function equal to its own dual. Flipping all inputs always flips its output.",
+  "topic": "dl-boolean"
+ },
+ {
+  "term": "Neutral function",
+  "meaning": "A function with as many 1 rows as 0 rows in its truth table.",
+  "topic": "dl-boolean"
+ },
+ {
+  "term": "Minterm (mᵢ)",
+  "meaning": "An AND of all variables that is 1 for exactly one row i of the truth table.",
+  "topic": "dl-boolean"
+ },
+ {
+  "term": "Maxterm (Mᵢ)",
+  "meaning": "An OR of all variables that is 0 for exactly one row i of the truth table.",
+  "topic": "dl-boolean"
+ },
+ {
+  "term": "Σ (minterm list)",
+  "meaning": "In logic, Σ(1,3) means the function is 1 in rows 1 and 3 and 0 in the others.",
+  "topic": "dl-boolean"
+ },
+ {
+  "term": "Π (maxterm list)",
+  "meaning": "In logic, Π(0,2) means the function is 0 in rows 0 and 2 and 1 in the others.",
+  "topic": "dl-boolean"
+ },
+ {
+  "term": "SOP",
+  "full": "Sum of products",
+  "meaning": "An OR of AND terms, such as AB + C'.",
+  "topic": "dl-boolean"
+ },
+ {
+  "term": "POS",
+  "full": "Product of sums",
+  "meaning": "An AND of OR terms, such as (A+B)(C'+D).",
+  "topic": "dl-boolean"
+ },
+ {
+  "term": "Canonical form",
+  "meaning": "An SOP or POS in which every term contains all the variables. It is unique for a function.",
+  "topic": "dl-boolean"
+ },
+ {
+  "term": "Consensus term",
+  "meaning": "The extra term BC in AB + A'C + BC. It never changes the value, so it can be removed or added.",
+  "topic": "dl-boolean"
+ },
+ {
+  "term": "Shannon expansion",
+  "meaning": "Splitting a function on one variable: F = A·F(A=1) + A'·F(A=0).",
+  "topic": "dl-boolean"
+ },
+ {
+  "term": "Cofactor",
+  "meaning": "What is left of a function after you fix one variable to 0 or 1.",
+  "topic": "dl-boolean"
+ },
+ {
+  "term": "Functionally complete",
+  "meaning": "A set of gates that can build every Boolean function. NAND alone is an example.",
+  "topic": "dl-boolean"
+ },
+ {
+  "term": "Partially complete",
+  "meaning": "A set of gates that becomes functionally complete only if the constants 0 and 1 are also given.",
+  "topic": "dl-boolean"
+ },
+ {
+  "term": "Post's theorem",
+  "meaning": "A test for functional completeness with five properties. For each property, some gate of the set must lack it.",
+  "topic": "dl-boolean"
+ },
+ {
+  "term": "Monotone function",
+  "meaning": "A function whose output never goes from 1 to 0 when an input goes from 0 to 1.",
+  "topic": "dl-boolean"
+ },
+ {
+  "term": "Linear function (Boolean)",
+  "meaning": "A Boolean function that can be written with only XOR and constants.",
+  "topic": "dl-boolean"
+ },
+ {
+  "term": "Commutative",
+  "meaning": "The order of the inputs does not matter: AB = BA.",
+  "topic": "dl-boolean"
+ },
+ {
+  "term": "Associative",
+  "meaning": "The grouping does not matter: (AB)C = A(BC). NAND and NOR are not associative.",
+  "topic": "dl-boolean"
+ },
+ {
+  "term": "Majority function",
+  "meaning": "A function that is 1 when more than half of its inputs are 1. For three inputs: AB + BC + AC.",
+  "topic": "dl-boolean"
+ },
+ {
+  "term": "Negative logic",
+  "meaning": "An agreement that the low voltage means 1. In positive logic the high voltage means 1.",
+  "topic": "dl-boolean"
+ },
+ {
+  "term": "K-map",
+  "full": "Karnaugh map",
+  "meaning": "A truth table drawn as a grid in which neighbouring cells differ in one variable. You circle 1s to find the shortest expression.",
+  "topic": "dl-kmap"
+ },
+ {
+  "term": "Implicant",
+  "meaning": "A product term (a legal group of 1s) that is 1 only where the function is 1 or don't care.",
+  "topic": "dl-kmap"
+ },
+ {
+  "term": "PI",
+  "full": "Prime implicant",
+  "meaning": "A group that cannot be made bigger.",
+  "topic": "dl-kmap"
+ },
+ {
+  "term": "EPI",
+  "full": "Essential prime implicant",
+  "meaning": "A prime implicant that covers at least one 1 which no other prime implicant covers. Every minimal SOP contains it.",
+  "topic": "dl-kmap"
+ },
+ {
+  "term": "Redundant prime implicant",
+  "meaning": "A prime implicant whose 1s are all covered already by the essential prime implicants. No minimal answer uses it.",
+  "topic": "dl-kmap"
+ },
+ {
+  "term": "Selective prime implicant",
+  "meaning": "A prime implicant that is neither essential nor redundant. You choose among these to cover the 1s that the essential ones leave.",
+  "topic": "dl-kmap"
+ },
+ {
+  "term": "Don't care (X)",
+  "meaning": "An input case that never happens or whose output does not matter. You may treat it as 0 or 1. In a function it is listed as d(...).",
+  "topic": "dl-kmap"
+ },
+ {
+  "term": "Cyclic map",
+  "meaning": "A map in which the 1s form a ring, so there is no essential prime implicant and there are several minimal answers.",
+  "topic": "dl-kmap"
+ },
+ {
+  "term": "Checkerboard map",
+  "meaning": "A map in which 1s and 0s alternate everywhere. It is the XOR or XNOR of all the variables.",
+  "topic": "dl-kmap"
+ },
+ {
+  "term": "Minimal expression",
+  "meaning": "The SOP or POS with the fewest terms and, among those, the fewest literals.",
+  "topic": "dl-kmap"
+ },
+ {
+  "term": "MSQ",
+  "full": "Multiple select question",
+  "meaning": "A GATE question in which one or more options are correct and you must mark all of them.",
+  "topic": "dl-kmap"
+ },
+ {
+  "term": "Tabular method (Quine-McCluskey)",
+  "meaning": "A method that finds all prime implicants and a minimal SOP with lists of bits. It works for any number of variables.",
+  "topic": "dl-tabular"
+ },
+ {
+  "term": "Dash (-) in a term",
+  "meaning": "Marks a bit that dropped out. For example -011 stands for 0011 and 1011.",
+  "topic": "dl-tabular"
+ },
+ {
+  "term": "Prime implicant chart",
+  "meaning": "A table with prime implicants as rows and real minterms as columns. It is used to choose the cheapest cover.",
+  "topic": "dl-tabular"
+ },
+ {
+  "term": "Cover",
+  "meaning": "A set of terms that together include every 1 of the function.",
+  "topic": "dl-tabular"
+ },
+ {
+  "term": "Row dominance",
+  "meaning": "A chart rule: delete a row if another row covers all its remaining columns and does not cost more.",
+  "topic": "dl-tabular"
+ },
+ {
+  "term": "Column dominance",
+  "meaning": "A chart rule: delete a column if it has marks in every row where some other column has marks.",
+  "topic": "dl-tabular"
+ },
+ {
+  "term": "Petrick's method",
+  "meaning": "Finds all minimal answers: write one OR-bracket for each column, AND them, multiply out and keep the cheapest products.",
+  "topic": "dl-tabular"
+ },
+ {
+  "term": "Heuristic",
+  "meaning": "A quick method that usually gives a good answer but does not promise the best one.",
+  "topic": "dl-tabular"
+ },
+ {
+  "term": "Combinational circuit",
+  "meaning": "A circuit without memory. Its output depends only on the present inputs.",
+  "topic": "dl-combinational"
+ },
+ {
+  "term": "Half adder",
+  "meaning": "A circuit that adds two bits: S = A⊕B and carry C = AB.",
+  "topic": "dl-combinational"
+ },
+ {
+  "term": "FA",
+  "full": "Full adder",
+  "meaning": "A circuit that adds three bits (two bits and a carry in) and gives a sum and a carry out.",
+  "topic": "dl-combinational"
+ },
+ {
+  "term": "Cin, Cout",
+  "full": "Carry in, carry out",
+  "meaning": "The carry that enters an adder from the right, and the carry that leaves it to the left.",
+  "topic": "dl-combinational"
+ },
+ {
+  "term": "Borrow",
+  "meaning": "The 1 that a column takes from the next column in a subtraction. For A − B in one bit it is A'B.",
+  "topic": "dl-combinational"
+ },
+ {
+  "term": "MUX",
+  "full": "Multiplexer",
+  "meaning": "A selector switch: it copies the data input whose number is on the select lines.",
+  "topic": "dl-combinational"
+ },
+ {
+  "term": "Select lines (S0, S1)",
+  "meaning": "The inputs of a MUX that hold the number of the chosen data input. S1 is the higher bit unless the figure says otherwise.",
+  "topic": "dl-combinational"
+ },
+ {
+  "term": "Decoder",
+  "meaning": "A circuit that takes an n-bit number i and, when enabled, makes only output i active.",
+  "topic": "dl-combinational"
+ },
+ {
+  "term": "Enable (E)",
+  "meaning": "An input that switches a circuit on or off. A decoder that is not enabled has no active output.",
+  "topic": "dl-combinational"
+ },
+ {
+  "term": "Active-low, active-high",
+  "meaning": "Active-low means that 0 is the value that does the work. Active-high means that 1 does it.",
+  "topic": "dl-combinational"
+ },
+ {
+  "term": "Demultiplexer",
+  "meaning": "A circuit that sends one data input to one of many outputs. A decoder with data on its enable input does this.",
+  "topic": "dl-combinational"
+ },
+ {
+  "term": "Encoder",
+  "meaning": "The reverse of a decoder: it turns the number of the active line into binary.",
+  "topic": "dl-combinational"
+ },
+ {
+  "term": "Priority encoder",
+  "meaning": "An encoder that gives the number of the highest active line when several lines are active.",
+  "topic": "dl-combinational"
+ },
+ {
+  "term": "Comparator",
+  "meaning": "A circuit that tells whether A > B, A = B or A < B.",
+  "topic": "dl-combinational"
+ },
+ {
+  "term": "Parity bit",
+  "meaning": "An extra bit that makes the total number of 1s even (even parity) or odd (odd parity). It finds a single wrong bit, but not two.",
+  "topic": "dl-combinational"
+ },
+ {
+  "term": "Propagation delay (t_pd)",
+  "meaning": "The time a gate or flip-flop needs before its output shows the new value.",
+  "topic": "dl-combinational"
+ },
+ {
+  "term": "Critical path",
+  "meaning": "The slowest path from an input to an output. It decides the delay of the whole circuit.",
+  "topic": "dl-combinational"
+ },
+ {
+  "term": "Glitch",
+  "meaning": "A short wrong pulse at an output, caused by paths with different delays.",
+  "topic": "dl-combinational"
+ },
+ {
+  "term": "Hazard",
+  "meaning": "The possibility of a glitch. A static-1 hazard is a short 0 in an output that should stay 1. A static-0 hazard is a short 1 in an output that should stay 0.",
+  "topic": "dl-combinational"
+ },
+ {
+  "term": "ROM (as logic)",
+  "full": "Read only memory",
+  "meaning": "A memory whose contents are fixed. With n address lines and m outputs it stores a truth table of 2ⁿ × m bits.",
+  "topic": "dl-combinational"
+ },
+ {
+  "term": "PLA",
+  "full": "Programmable logic array",
+  "meaning": "A logic chip in which both the AND part and the OR part can be programmed.",
+  "topic": "dl-combinational"
+ },
+ {
+  "term": "PAL",
+  "full": "Programmable array logic",
+  "meaning": "A logic chip in which only the AND part can be programmed. The OR part is fixed.",
+  "topic": "dl-combinational"
+ },
+ {
+  "term": "Sequential circuit",
+  "meaning": "A circuit with memory. Its output depends on the present inputs and on the stored state.",
+  "topic": "dl-flipflops"
+ },
+ {
+  "term": "State",
+  "meaning": "The set of bits that a sequential circuit remembers at this moment.",
+  "topic": "dl-flipflops"
+ },
+ {
+  "term": "Feedback",
+  "meaning": "Sending an output back to an input. This is how gates can store a bit.",
+  "topic": "dl-flipflops"
+ },
+ {
+  "term": "Clock",
+  "meaning": "A signal that goes 0, 1, 0, 1 at a steady rate, so that all parts of a circuit work in step.",
+  "topic": "dl-flipflops"
+ },
+ {
+  "term": "Latch",
+  "meaning": "A one-bit memory that is level sensitive: its input can change it during the whole time it is enabled.",
+  "topic": "dl-flipflops"
+ },
+ {
+  "term": "FF",
+  "full": "Flip-flop",
+  "meaning": "A one-bit memory that changes only at a clock edge.",
+  "topic": "dl-flipflops"
+ },
+ {
+  "term": "Edge triggered",
+  "meaning": "Acts only at the moment the clock changes. Rising edge is 0 to 1, falling edge is 1 to 0.",
+  "topic": "dl-flipflops"
+ },
+ {
+  "term": "Level sensitive",
+  "meaning": "Acts during the whole time that the clock or enable has its active value.",
+  "topic": "dl-flipflops"
+ },
+ {
+  "term": "SR latch",
+  "full": "Set-reset latch",
+  "meaning": "The simplest memory cell: S = 1 sets Q to 1 and R = 1 resets it to 0 (NOR version).",
+  "topic": "dl-flipflops"
+ },
+ {
+  "term": "D flip-flop",
+  "full": "Data (or delay) flip-flop",
+  "meaning": "A flip-flop whose next state is the value at its input D.",
+  "topic": "dl-flipflops"
+ },
+ {
+  "term": "JK flip-flop",
+  "meaning": "A flip-flop with set (J), reset (K), hold (00) and toggle (11).",
+  "topic": "dl-flipflops"
+ },
+ {
+  "term": "T flip-flop",
+  "full": "Toggle flip-flop",
+  "meaning": "A flip-flop that flips its value when T = 1 and holds it when T = 0.",
+  "topic": "dl-flipflops"
+ },
+ {
+  "term": "Q⁺",
+  "meaning": "The next state of a flip-flop, after the clock edge. Q is the present state.",
+  "topic": "dl-flipflops"
+ },
+ {
+  "term": "Toggle",
+  "meaning": "To flip to the opposite value.",
+  "topic": "dl-flipflops"
+ },
+ {
+  "term": "Characteristic equation",
+  "meaning": "A formula for the next state of a flip-flop, for example Q⁺ = JQ' + K'Q.",
+  "topic": "dl-flipflops"
+ },
+ {
+  "term": "Race around",
+  "meaning": "Repeated toggling of a level triggered JK during one long clock pulse when J = K = 1.",
+  "topic": "dl-flipflops"
+ },
+ {
+  "term": "Master-slave flip-flop",
+  "meaning": "Two latches in a row that are open in opposite halves of the clock, so the output changes once per clock.",
+  "topic": "dl-flipflops"
+ },
+ {
+  "term": "Setup time (t_setup)",
+  "meaning": "The time before the clock edge during which the input must already be steady.",
+  "topic": "dl-flipflops"
+ },
+ {
+  "term": "Hold time (t_hold)",
+  "meaning": "The time after the clock edge during which the input must stay steady.",
+  "topic": "dl-flipflops"
+ },
+ {
+  "term": "Clock-to-Q delay",
+  "meaning": "The time from the clock edge until the output of a flip-flop shows the new value.",
+  "topic": "dl-flipflops"
+ },
+ {
+  "term": "Clock skew",
+  "meaning": "The difference in time at which the same clock edge reaches two flip-flops.",
+  "topic": "dl-flipflops"
+ },
+ {
+  "term": "Preset and clear",
+  "meaning": "Inputs that force a flip-flop to 1 (preset) or 0 (clear). The asynchronous kind does not wait for the clock. Both must never be active together.",
+  "topic": "dl-flipflops"
+ },
+ {
+  "term": "Shift register",
+  "meaning": "A row of flip-flops in which every bit moves one place at each clock.",
+  "topic": "dl-flipflops"
+ },
+ {
+  "term": "SISO, SIPO, PISO, PIPO",
+  "full": "Serial or parallel in, serial or parallel out",
+  "meaning": "The four kinds of shift register, named by how data goes in and comes out.",
+  "topic": "dl-flipflops"
+ },
+ {
+  "term": "Counter",
+  "meaning": "A sequential circuit that goes through a fixed cycle of states.",
+  "topic": "dl-flipflops"
+ },
+ {
+  "term": "Modulus (mod-M)",
+  "meaning": "The number of states in the cycle of a counter. A mod-6 counter repeats after 6 clocks.",
+  "topic": "dl-flipflops"
+ },
+ {
+  "term": "Ripple counter",
+  "meaning": "A counter in which the output of one flip-flop is the clock of the next. Also called asynchronous.",
+  "topic": "dl-flipflops"
+ },
+ {
+  "term": "Synchronous",
+  "meaning": "All flip-flops use the same clock and change together.",
+  "topic": "dl-flipflops"
+ },
+ {
+  "term": "Ring counter",
+  "meaning": "A shift register whose last output returns to the first input. With a single 1 it has n states.",
+  "topic": "dl-flipflops"
+ },
+ {
+  "term": "Johnson counter",
+  "meaning": "A shift register whose complemented last output returns to the first input. It has 2n states from the all-0 start. Also called twisted ring counter.",
+  "topic": "dl-flipflops"
+ },
+ {
+  "term": "LFSR",
+  "full": "Linear feedback shift register",
+  "meaning": "A shift register whose new bit is the XOR (or XNOR) of some of its outputs. With n flip-flops a cycle has at most 2ⁿ − 1 states.",
+  "topic": "dl-flipflops"
+ },
+ {
+  "term": "Duty cycle",
+  "meaning": "The part of each period during which a signal is 1.",
+  "topic": "dl-flipflops"
+ },
+ {
+  "term": "State diagram",
+  "meaning": "A picture of a sequential circuit: circles are states and arrows show where each input leads.",
+  "topic": "dl-seq-design"
+ },
+ {
+  "term": "State table",
+  "meaning": "The rows \"present state, input, next state, output\" of a sequential circuit.",
+  "topic": "dl-seq-design"
+ },
+ {
+  "term": "Mealy machine",
+  "meaning": "A state machine whose output depends on the state and the present input.",
+  "topic": "dl-seq-design"
+ },
+ {
+  "term": "Moore machine",
+  "meaning": "A state machine whose output depends only on the state.",
+  "topic": "dl-seq-design"
+ },
+ {
+  "term": "Excitation table",
+  "meaning": "A table that gives the flip-flop inputs needed for each change from Q to Q⁺. It is used in design.",
+  "topic": "dl-seq-design"
+ },
+ {
+  "term": "Characteristic table",
+  "meaning": "A table that gives the next state of a flip-flop for each input. It is used in analysis.",
+  "topic": "dl-seq-design"
+ },
+ {
+  "term": "Equivalent states",
+  "meaning": "Two states that give the same output for every input and whose next states are the same or equivalent. They can be merged.",
+  "topic": "dl-seq-design"
+ },
+ {
+  "term": "State reduction",
+  "meaning": "Merging equivalent states to get the machine with the fewest states.",
+  "topic": "dl-seq-design"
+ },
+ {
+  "term": "Partition method",
+  "meaning": "State reduction by grouping states with the same outputs and splitting groups until nothing changes.",
+  "topic": "dl-seq-design"
+ },
+ {
+  "term": "Sequence detector",
+  "meaning": "A circuit that gives 1 when the last input bits form a wanted pattern.",
+  "topic": "dl-seq-design"
+ },
+ {
+  "term": "Overlapping detection",
+  "meaning": "The last bits of one match may also be the first bits of the next match.",
+  "topic": "dl-seq-design"
+ },
+ {
+  "term": "Self-starting counter",
+  "meaning": "A counter whose unused states all lead back into the main cycle.",
+  "topic": "dl-seq-design"
+ },
+ {
+  "term": "One-hot code",
+  "meaning": "A state code with one flip-flop for each state. Exactly one of them is 1.",
+  "topic": "dl-seq-design"
+ },
+ {
+  "term": "Saturating counter",
+  "meaning": "A counter that stays at its largest or smallest value and does not wrap around.",
+  "topic": "dl-seq-design"
+ },
+ {
+  "term": "Base (radix)",
+  "meaning": "The number of different digits in a number system. Binary has base 2 and hexadecimal has base 16.",
+  "topic": "dl-numbers"
+ },
+ {
+  "term": "Hexadecimal",
+  "meaning": "Base 16, with digits 0 to 9 and A to F. One hex digit stands for 4 bits. Often written with 0x in front.",
+  "topic": "dl-numbers"
+ },
+ {
+  "term": "Octal",
+  "meaning": "Base 8, with digits 0 to 7. One octal digit stands for 3 bits.",
+  "topic": "dl-numbers"
+ },
+ {
+  "term": "MSB",
+  "full": "Most significant bit",
+  "meaning": "The leftmost bit, with the largest weight.",
+  "topic": "dl-numbers"
+ },
+ {
+  "term": "LSB",
+  "full": "Least significant bit",
+  "meaning": "The rightmost bit, with weight 1 in a whole number.",
+  "topic": "dl-numbers"
+ },
+ {
+  "term": "Sign-magnitude",
+  "meaning": "A signed form with one sign bit followed by the size in plain binary. It has two zeros.",
+  "topic": "dl-numbers"
+ },
+ {
+  "term": "1's complement",
+  "meaning": "A signed form in which a negative number is the positive one with all bits flipped. It has two zeros.",
+  "topic": "dl-numbers"
+ },
+ {
+  "term": "2's complement",
+  "meaning": "The usual signed form: flip all bits and add 1 to negate. The MSB has weight −2ⁿ⁻¹ and there is one zero.",
+  "topic": "dl-numbers"
+ },
+ {
+  "term": "Excess-K",
+  "meaning": "A form that stores value + K as an unsigned number.",
+  "topic": "dl-numbers"
+ },
+ {
+  "term": "Sign extension",
+  "meaning": "Copying the sign bit to the left to make a 2's complement number longer. The value stays the same.",
+  "topic": "dl-numbers"
+ },
+ {
+  "term": "Overflow (integer)",
+  "meaning": "The true result does not fit in the range of the number format.",
+  "topic": "dl-numbers"
+ },
+ {
+  "term": "End-around carry",
+  "meaning": "In 1's complement addition, a carry out of the top is added back at the right end.",
+  "topic": "dl-numbers"
+ },
+ {
+  "term": "Arithmetic shift",
+  "meaning": "A right shift that copies the sign bit, so a signed number is divided by 2 and rounded down.",
+  "topic": "dl-numbers"
+ },
+ {
+  "term": "Logical shift",
+  "meaning": "A shift that fills the empty place with 0.",
+  "topic": "dl-numbers"
+ },
+ {
+  "term": "Fixed point",
+  "meaning": "A number format in which the point has a fixed place. The value is the stored integer divided by 2ᶠ.",
+  "topic": "dl-numbers"
+ },
+ {
+  "term": "Gray code",
+  "meaning": "A code in which neighbouring numbers differ in only one bit.",
+  "topic": "dl-numbers"
+ },
+ {
+  "term": "BCD",
+  "full": "Binary coded decimal",
+  "meaning": "Each decimal digit is stored in its own 4 bits, 0000 to 1001.",
+  "topic": "dl-numbers"
+ },
+ {
+  "term": "Excess-3",
+  "meaning": "BCD plus 3. Flipping the bits of a digit gives the code of 9 minus that digit.",
+  "topic": "dl-numbers"
+ },
+ {
+  "term": "Self-complementing code",
+  "meaning": "A decimal code in which flipping all bits of digit d gives the code of 9 − d.",
+  "topic": "dl-numbers"
+ },
+ {
+  "term": "r's and (r−1)'s complement",
+  "meaning": "For an n-digit N in base r: rⁿ − N and rⁿ − 1 − N. They turn a subtraction into an addition.",
+  "topic": "dl-numbers"
+ },
+ {
+  "term": "Little endian",
+  "meaning": "The least significant byte is stored at the lowest address.",
+  "topic": "dl-numbers"
+ },
+ {
+  "term": "Big endian",
+  "meaning": "The most significant byte is stored at the lowest address.",
+  "topic": "dl-numbers"
+ },
+ {
+  "term": "⌈x⌉ and ⌊x⌋",
+  "full": "Ceiling and floor",
+  "meaning": "⌈x⌉ rounds x up to a whole number and ⌊x⌋ rounds it down.",
+  "topic": "dl-numbers"
+ },
+ {
+  "term": "Ripple carry adder",
+  "meaning": "A row of full adders in which the carry passes from each stage to the next. Simple but slow.",
+  "topic": "dl-arithmetic"
+ },
+ {
+  "term": "CLA",
+  "full": "Carry lookahead adder",
+  "meaning": "An adder that computes all carries directly from the inputs, without waiting for the previous carry.",
+  "topic": "dl-arithmetic"
+ },
+ {
+  "term": "Generate (Gᵢ)",
+  "meaning": "Gᵢ = AᵢBᵢ. The column makes a carry by itself.",
+  "topic": "dl-arithmetic"
+ },
+ {
+  "term": "Propagate (Pᵢ)",
+  "meaning": "Pᵢ = Aᵢ⊕Bᵢ. The column passes an incoming carry on.",
+  "topic": "dl-arithmetic"
+ },
+ {
+  "term": "Fan-in",
+  "meaning": "The number of inputs of a gate.",
+  "topic": "dl-arithmetic"
+ },
+ {
+  "term": "CSA",
+  "full": "Carry save adder",
+  "meaning": "A row of independent full adders that turns three numbers into a sum word and a carry word.",
+  "topic": "dl-arithmetic"
+ },
+ {
+  "term": "Multiplicand (M) and multiplier (Q)",
+  "meaning": "In M × Q, M is the number that is added again and again, and the bits of Q decide when.",
+  "topic": "dl-arithmetic"
+ },
+ {
+  "term": "Array multiplier",
+  "meaning": "A circuit that makes all partial product bits with AND gates at once and adds the rows with adders.",
+  "topic": "dl-arithmetic"
+ },
+ {
+  "term": "Booth's algorithm",
+  "meaning": "Signed multiplication that subtracts M where a run of 1s in Q begins and adds M where it ends.",
+  "topic": "dl-arithmetic"
+ },
+ {
+  "term": "Radix-4 Booth",
+  "meaning": "A Booth version that handles two bits of Q in each step, so at most n/2 additions or subtractions are needed. Also called bit-pair recoding.",
+  "topic": "dl-arithmetic"
+ },
+ {
+  "term": "Restoring division",
+  "meaning": "Division that adds the divisor back when a trial subtraction gives a negative result.",
+  "topic": "dl-arithmetic"
+ },
+ {
+  "term": "Non-restoring division",
+  "meaning": "Division that does not add back at once but adds the divisor in the next step.",
+  "topic": "dl-arithmetic"
+ },
+ {
+  "term": "BCD adder",
+  "meaning": "An adder for decimal digits in BCD. It adds 6 when the digit sum is more than 9.",
+  "topic": "dl-arithmetic"
+ },
+ {
+  "term": "Θ (theta)",
+  "meaning": "Θ(n) means \"grows in proportion to n\" for large n. Θ(log n) grows much more slowly.",
+  "topic": "dl-arithmetic"
+ },
+ {
+  "term": "Floating point",
+  "meaning": "A number format like scientific notation: sign, significand and exponent. The point can move.",
+  "topic": "dl-float"
+ },
+ {
+  "term": "IEEE 754",
+  "meaning": "The standard that fixes the layout, special values and rounding of floating point numbers.",
+  "topic": "dl-float"
+ },
+ {
+  "term": "Single precision",
+  "meaning": "The 32-bit IEEE 754 format: 1 sign bit, 8 exponent bits, 23 fraction bits, bias 127.",
+  "topic": "dl-float"
+ },
+ {
+  "term": "Double precision",
+  "meaning": "The 64-bit IEEE 754 format: 1 sign bit, 11 exponent bits, 52 fraction bits, bias 1023.",
+  "topic": "dl-float"
+ },
+ {
+  "term": "Bias",
+  "meaning": "The constant added to the true exponent before it is stored: 127 in single precision.",
+  "topic": "dl-float"
+ },
+ {
+  "term": "Exponent field (E)",
+  "meaning": "The stored exponent bits. For normal single precision numbers the true exponent is E − 127.",
+  "topic": "dl-float"
+ },
+ {
+  "term": "Fraction (F)",
+  "meaning": "The stored bits after the point of the significand.",
+  "topic": "dl-float"
+ },
+ {
+  "term": "Significand (mantissa)",
+  "meaning": "The digits part of a floating point number, 1.F for a normal number.",
+  "topic": "dl-float"
+ },
+ {
+  "term": "Hidden bit",
+  "meaning": "The leading 1 of a normal number. It is always 1, so it is not stored.",
+  "topic": "dl-float"
+ },
+ {
+  "term": "Normalise",
+  "meaning": "To move the point until the significand is 1.xxx, and to correct the exponent.",
+  "topic": "dl-float"
+ },
+ {
+  "term": "Normal number",
+  "meaning": "A floating point number with a hidden 1. In single precision E is 1 to 254.",
+  "topic": "dl-float"
+ },
+ {
+  "term": "Subnormal number",
+  "meaning": "A very small number with E = 0 and no hidden 1: 0.F × 2⁻¹²⁶ in single precision.",
+  "topic": "dl-float"
+ },
+ {
+  "term": "NaN",
+  "full": "Not a number",
+  "meaning": "The result of an operation without a meaning, such as 0/0. E is all 1s and F is not 0.",
+  "topic": "dl-float"
+ },
+ {
+  "term": "Infinity (∞) in floats",
+  "meaning": "A special value for results that are too large, or for a non-zero number divided by 0. E is all 1s and F is 0.",
+  "topic": "dl-float"
+ },
+ {
+  "term": "Underflow",
+  "meaning": "A non-zero result is too small to be a normal number.",
+  "topic": "dl-float"
+ },
+ {
+  "term": "Overflow (floating point)",
+  "meaning": "The rounded result is larger in size than the largest finite number. With the default rounding it becomes infinity.",
+  "topic": "dl-float"
+ },
+ {
+  "term": "Round to nearest, ties to even",
+  "meaning": "The default rounding: take the closest value, and in the exact middle take the one whose last bit is 0.",
+  "topic": "dl-float"
+ },
+ {
+  "term": "Guard, round and sticky bits",
+  "meaning": "Extra bits kept during an operation so that the result can be rounded correctly.",
+  "topic": "dl-float"
+ },
+ {
+  "term": "Machine epsilon",
+  "meaning": "The gap between 1 and the next larger number: 2⁻²³ in single precision.",
+  "topic": "dl-float"
+ },
+ {
+  "term": "Loss of significance",
+  "meaning": "The loss of correct digits when two nearly equal rounded numbers are subtracted.",
+  "topic": "dl-float"
+ }
+]

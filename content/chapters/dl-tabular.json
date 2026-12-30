@@ -1,0 +1,968 @@
+{
+ "id": "dl-tabular",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "Why a second method?"
+  },
+  {
+   "t": "p",
+   "text": "The K-map depends on your eyes. It is quick for 4 variables, slow for 5, and hopeless for 8. It is also not something you can easily program. The **tabular method**, also called the **Quine-McCluskey method**, does the same work with lists of bits. It works for any number of variables, and it always finds an exact minimum if you complete it."
+  },
+  {
+   "t": "p",
+   "text": "It uses the same single idea as the K-map: `XY' + XY = X`. Two terms that differ in one bit join into one, and that bit drops out. We write a dash in the place of the lost bit."
+  },
+  {
+   "t": "cells",
+   "rows": [
+    {
+     "label": "3",
+     "cells": [
+      {
+       "v": "0",
+       "top": "A",
+       "hl": true
+      },
+      {
+       "v": "0",
+       "top": "B",
+       "hl": false
+      },
+      {
+       "v": "1",
+       "top": "C",
+       "hl": false
+      },
+      {
+       "v": "1",
+       "top": "D",
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "11",
+     "cells": [
+      {
+       "v": "1",
+       "hl": true
+      },
+      {
+       "v": "0",
+       "hl": false
+      },
+      {
+       "v": "1",
+       "hl": false
+      },
+      {
+       "v": "1",
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "joined",
+     "cells": [
+      {
+       "v": "-",
+       "hl": true
+      },
+      {
+       "v": "0",
+       "hl": false
+      },
+      {
+       "v": "1",
+       "hl": false
+      },
+      {
+       "v": "1",
+       "hl": false
+      }
+     ]
+    }
+   ],
+   "caption": "Minterms 3 and 11 differ only in A. They join to -011, which means B'CD."
+  },
+  {
+   "t": "p",
+   "text": "The method has two parts. Part 1 finds **all** prime implicants (PIs: terms that cannot be made bigger). Part 2 chooses the cheapest set of them that covers every 1."
+  },
+  {
+   "t": "graph",
+   "gapX": 170,
+   "gapY": 80,
+   "nodes": [
+    {
+     "id": "a",
+     "label": "Write in binary,\ngroup by 1s",
+     "x": 0,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "b",
+     "label": "Join terms that\ndiffer in 1 bit",
+     "x": 1.1,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "c",
+     "label": "Unticked terms\n= all PIs",
+     "x": 2.2,
+     "y": 0,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "d",
+     "label": "Make the\nPI chart",
+     "x": 2.2,
+     "y": 1.2,
+     "shape": "box"
+    },
+    {
+     "id": "e",
+     "label": "Take the\nessential PIs",
+     "x": 1.1,
+     "y": 1.2,
+     "shape": "box"
+    },
+    {
+     "id": "g",
+     "label": "Cover the rest\n(Petrick)",
+     "x": 0,
+     "y": 1.2,
+     "shape": "box",
+     "hl": true
+    }
+   ],
+   "edges": [
+    {
+     "from": "a",
+     "to": "b"
+    },
+    {
+     "from": "b",
+     "to": "c"
+    },
+    {
+     "from": "c",
+     "to": "d"
+    },
+    {
+     "from": "d",
+     "to": "e"
+    },
+    {
+     "from": "e",
+     "to": "g"
+    }
+   ],
+   "caption": "The whole method. The joining step is repeated until nothing joins any more."
+  },
+  {
+   "t": "h",
+   "text": "Part 1: find all prime implicants"
+  },
+  {
+   "t": "p",
+   "text": "We will follow one function all the way: F(A,B,C,D) = Σ(2,3,7,9,11,13) + d(1,10,15). The d list holds **don't cares**: inputs where the output does not matter."
+  },
+  {
+   "t": "p",
+   "text": "**Step 1.** Write the minterms and the don't cares in binary. Put them in groups by the number of 1s. Don't cares help terms grow, so they join in here."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Number of 1s",
+    "Rows"
+   ],
+   "rows": [
+    [
+     "1",
+     "1 = 0001, 2 = 0010"
+    ],
+    [
+     "2",
+     "3 = 0011, 9 = 1001, 10 = 1010"
+    ],
+    [
+     "3",
+     "7 = 0111, 11 = 1011, 13 = 1101"
+    ],
+    [
+     "4",
+     "15 = 1111"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "**Step 2.** Compare each row only with rows of the next group. Why only those? If two rows differ in exactly one bit, one of them has exactly one more 1. So rows from the same group, or from groups further apart, can never join. When two rows join, write the new row with a dash and **tick both parents**. A tick means \"this one is covered by something bigger\"."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Pairs from groups",
+    "Joined rows"
+   ],
+   "rows": [
+    [
+     "1 and 2",
+     "1,3 = 00-1;  1,9 = -001;  2,3 = 001-;  2,10 = -010"
+    ],
+    [
+     "2 and 3",
+     "3,7 = 0-11;  3,11 = -011;  9,11 = 10-1;  9,13 = 1-01;  10,11 = 101-"
+    ],
+    [
+     "3 and 4",
+     "7,15 = -111;  11,15 = 1-11;  13,15 = 11-1"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Working in decimal is faster. Join a (smaller) from one group with b from the next group if b − a is 1, 2, 4, 8 and so on. Both conditions matter. The numbers 3 = 011 and 4 = 100 have difference 1, but they differ in three bits. Here the smaller number, 3, is in the group with more 1s, so they do not join. For the next round, write the difference beside each pair, like 1,3 (2). Two pairs can join only if these differences are equal, because equal differences mean the dashes are in the same place."
+  },
+  {
+   "t": "graph",
+   "gapX": 150,
+   "gapY": 78,
+   "nodes": [
+    {
+     "id": "1",
+     "label": "1",
+     "x": 0,
+     "y": 0.5
+    },
+    {
+     "id": "2",
+     "label": "2",
+     "x": 0,
+     "y": 1.5
+    },
+    {
+     "id": "9",
+     "label": "9",
+     "x": 1,
+     "y": 0
+    },
+    {
+     "id": "3",
+     "label": "3",
+     "x": 1,
+     "y": 1,
+     "hl": true
+    },
+    {
+     "id": "10",
+     "label": "10",
+     "x": 1,
+     "y": 2
+    },
+    {
+     "id": "13",
+     "label": "13",
+     "x": 2,
+     "y": 0
+    },
+    {
+     "id": "11",
+     "label": "11",
+     "x": 2,
+     "y": 1,
+     "hl": true
+    },
+    {
+     "id": "7",
+     "label": "7",
+     "x": 2,
+     "y": 2,
+     "hl": true
+    },
+    {
+     "id": "15",
+     "label": "15",
+     "x": 3,
+     "y": 1,
+     "hl": true
+    }
+   ],
+   "edges": [
+    {
+     "from": "1",
+     "to": "3",
+     "dir": false
+    },
+    {
+     "from": "1",
+     "to": "9",
+     "dir": false
+    },
+    {
+     "from": "2",
+     "to": "3",
+     "dir": false
+    },
+    {
+     "from": "2",
+     "to": "10",
+     "dir": false
+    },
+    {
+     "from": "3",
+     "to": "7",
+     "dir": false,
+     "hl": true
+    },
+    {
+     "from": "3",
+     "to": "11",
+     "dir": false,
+     "hl": true
+    },
+    {
+     "from": "7",
+     "to": "15",
+     "dir": false,
+     "hl": true
+    },
+    {
+     "from": "9",
+     "to": "11",
+     "dir": false
+    },
+    {
+     "from": "9",
+     "to": "13",
+     "dir": false
+    },
+    {
+     "from": "10",
+     "to": "11",
+     "dir": false
+    },
+    {
+     "from": "11",
+     "to": "15",
+     "dir": false,
+     "hl": true
+    },
+    {
+     "from": "13",
+     "to": "15",
+     "dir": false
+    }
+   ],
+   "caption": "Each column is a group (one to four 1s). Each line is a pair that can join. The marked square 3-7-15-11 becomes the term --11 = CD."
+  },
+  {
+   "t": "p",
+   "text": "**Step 3.** Repeat with the pairs. Two pairs join only if their dashes are in the **same place** and they differ in exactly one other bit. For example `00-1` and `10-1` give `-0-1`. But `00-1` and `001-` have different dashes, so they do not join."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Four minterms",
+    "Row",
+    "Term"
+   ],
+   "rows": [
+    [
+     "1,3,9,11",
+     "-0-1",
+     "B'D"
+    ],
+    [
+     "2,3,10,11",
+     "-01-",
+     "B'C"
+    ],
+    [
+     "3,7,11,15",
+     "--11",
+     "CD"
+    ],
+    [
+     "9,11,13,15",
+     "1--1",
+     "AD"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Each of these appears twice, for example 1,3,9,11 comes from (1,3)(9,11) and from (1,9)(3,11). Write it once. All 12 pairs got a tick. The four rows cannot join any more, so they have no tick. **Rows without a tick are the prime implicants**: 4 PIs here."
+  },
+  {
+   "t": "formula",
+   "text": "a row with d dashes covers 2ᵈ minterms and has n − d literals",
+   "where": "n is the number of variables. It is the same rule as for K-map groups."
+  },
+  {
+   "t": "h",
+   "text": "Part 2: the prime implicant chart"
+  },
+  {
+   "t": "p",
+   "text": "**Step 4.** Make a chart. Rows are the PIs. Columns are only the **real** minterms. Leave out the don't cares, because nobody has to cover them. Mark a cell if the PI covers that minterm."
+  },
+  {
+   "t": "cells",
+   "rows": [
+    {
+     "label": "PI",
+     "cells": [
+      {
+       "v": "2"
+      },
+      {
+       "v": "3"
+      },
+      {
+       "v": "7"
+      },
+      {
+       "v": "9"
+      },
+      {
+       "v": "11"
+      },
+      {
+       "v": "13"
+      }
+     ]
+    },
+    {
+     "label": "B'D",
+     "cells": [
+      {
+       "v": " ",
+       "hl": false
+      },
+      {
+       "v": "x",
+       "hl": false
+      },
+      {
+       "v": " ",
+       "hl": false
+      },
+      {
+       "v": "x",
+       "hl": false
+      },
+      {
+       "v": "x",
+       "hl": false
+      },
+      {
+       "v": " ",
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "B'C",
+     "cells": [
+      {
+       "v": "x",
+       "hl": true
+      },
+      {
+       "v": "x",
+       "hl": false
+      },
+      {
+       "v": " ",
+       "hl": false
+      },
+      {
+       "v": " ",
+       "hl": false
+      },
+      {
+       "v": "x",
+       "hl": false
+      },
+      {
+       "v": " ",
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "CD",
+     "cells": [
+      {
+       "v": " ",
+       "hl": false
+      },
+      {
+       "v": "x",
+       "hl": false
+      },
+      {
+       "v": "x",
+       "hl": true
+      },
+      {
+       "v": " ",
+       "hl": false
+      },
+      {
+       "v": "x",
+       "hl": false
+      },
+      {
+       "v": " ",
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "AD",
+     "cells": [
+      {
+       "v": " ",
+       "hl": false
+      },
+      {
+       "v": " ",
+       "hl": false
+      },
+      {
+       "v": " ",
+       "hl": false
+      },
+      {
+       "v": "x",
+       "hl": false
+      },
+      {
+       "v": "x",
+       "hl": false
+      },
+      {
+       "v": "x",
+       "hl": true
+      }
+     ]
+    }
+   ],
+   "caption": "The PI chart. A highlighted mark is the only mark in its column, so its row is an essential PI."
+  },
+  {
+   "t": "p",
+   "text": "**Step 5.** Find columns with a single mark. Column 2 has only `B'C`. Column 7 has only `CD`. Column 13 has only `AD`. These three are the **essential prime implicants**. Take them and cross out every column they cover: 2, 3, 11, then 7, then 9 and 13. All columns are gone, so we are done."
+  },
+  {
+   "t": "p",
+   "text": "The answer is `F = B'C + CD + AD`. The fourth PI, `B'D`, is a real prime implicant but it is not needed."
+  },
+  {
+   "t": "p",
+   "text": "**What does \"cheapest\" mean?** First fewest terms, because each term is one gate. If two covers have the same number of terms, take the one with fewer literals, because each literal is one gate input. If a PI covers only don't cares, its row in the chart is empty. Such a PI is never needed."
+  },
+  {
+   "t": "p",
+   "text": "**For a minimal POS**, run the same method on the 0s of F. The result is the minimal SOP of F', and De Morgan turns it into the POS of F."
+  },
+  {
+   "t": "example",
+   "title": "the same function as POS",
+   "problem": "F(A,B,C,D) = Σ(2,3,7,9,11,13) + d(1,10,15). Find a minimal POS.",
+   "steps": [
+    "The zeros are the numbers in neither list: 0, 4, 5, 6, 8, 12, 14. The don't cares 1, 10, 15 help again in joining.",
+    "Groups by number of 1s: {0}, {1, 4, 8}, {5, 6, 10, 12}, {14}, {15}.",
+    "Joining ends with these fours: 0,1,4,5 = A'C'; 0,4,8,12 = C'D'; 4,6,12,14 = BD'; 8,10,12,14 = AD'. The pair 14,15 = ABC stays unticked. So there are 5 PIs.",
+    "Chart with the real zeros only: 5 is only in A'C', and 6 is only in BD'. Both are essential. They cover 0, 4, 5, 6, 12, 14.",
+    "Left: 8. It is in C'D' and in AD', both with 2 literals. Take AD'.",
+    "F' = A'C' + BD' + AD'. Complement each part."
+   ],
+   "answer": "F = (A+C)(B'+D)(A'+D); using C'D' in place of AD' gives (A+C)(B'+D)(C+D), which is equally short"
+  },
+  {
+   "t": "h",
+   "text": "When essential PIs are not enough"
+  },
+  {
+   "t": "p",
+   "text": "**Step 6.** Often some columns remain. Two rules shrink the chart."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Row dominance.** If row P covers all the remaining columns that row Q covers, and P does not cost more, delete Q. You can always use P in its place.",
+    "**Column dominance.** If column X has marks in every row where column Y has marks (and maybe more), delete X. Whatever covers Y will also cover X."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Be careful: you delete the smaller row but the larger column. After deleting, look again for columns with a single mark."
+  },
+  {
+   "t": "p",
+   "text": "If you are still stuck, or you want **all** minimal answers, use **Petrick's method**. Give each PI a letter. For each remaining column write \"this PI or that PI\". All columns must be covered, so AND these brackets together. Then multiply out. Each product is one complete cover."
+  },
+  {
+   "t": "example",
+   "title": "Petrick with three answers",
+   "problem": "Find all minimal SOPs of F(A,B,C,D) = Σ(4,5,6,8,9,10,13).",
+   "steps": [
+    "Joining gives only pairs: 4,5 = A'BC'; 4,6 = A'BD'; 5,13 = BC'D; 8,9 = AB'C'; 8,10 = AB'D'; 9,13 = AC'D. No two pairs join further. So there are 6 PIs.",
+    "Column 6 is only in A'BD'. Column 10 is only in AB'D'. These two are essential. They cover 4, 6, 8, 10.",
+    "Left: 5, 9, 13. Name the other PIs: p = A'BC' (covers 5), q = BC'D (5, 13), r = AB'C' (9), s = AC'D (9, 13).",
+    "Petrick: (p+q) for 5, (r+s) for 9, (q+s) for 13. P = (p+q)(r+s)(q+s).",
+    "Use the distributive law: (p+q)(q+s) = q + ps. Then (q+ps)(r+s) = qr + qs + prs + ps = qr + qs + ps.",
+    "Each product has 2 PIs with 3 literals each, so all three are equally good."
+   ],
+   "answer": "Three minimal forms: A'BD' + AB'D' plus one of { BC'D + AB'C', BC'D + AC'D, A'BC' + AC'D }"
+  },
+  {
+   "t": "cells",
+   "rows": [
+    {
+     "label": "PI",
+     "cells": [
+      {
+       "v": "5",
+       "hl": false
+      },
+      {
+       "v": "9",
+       "hl": false
+      },
+      {
+       "v": "13",
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "p = A'BC'",
+     "cells": [
+      {
+       "v": "x",
+       "hl": false
+      },
+      {
+       "v": " ",
+       "hl": false
+      },
+      {
+       "v": " ",
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "q = BC'D",
+     "cells": [
+      {
+       "v": "x",
+       "hl": false
+      },
+      {
+       "v": " ",
+       "hl": false
+      },
+      {
+       "v": "x",
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "r = AB'C'",
+     "cells": [
+      {
+       "v": " ",
+       "hl": false
+      },
+      {
+       "v": "x",
+       "hl": false
+      },
+      {
+       "v": " ",
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "s = AC'D",
+     "cells": [
+      {
+       "v": " ",
+       "hl": false
+      },
+      {
+       "v": "x",
+       "hl": false
+      },
+      {
+       "v": "x",
+       "hl": false
+      }
+     ]
+    }
+   ],
+   "caption": "The chart of this example after the two essential PIs. Column 5 needs p or q, column 9 needs r or s, and column 13 needs q or s."
+  },
+  {
+   "t": "p",
+   "text": "When you multiply out, use three small laws: `X·X = X`, `X + X = X` and `X + XY = X`. The last one removes `prs`, because `ps` is already there and needs one PI less."
+  },
+  {
+   "t": "p",
+   "text": "See what row dominance does in this example. q covers everything p covers, and s covers everything r covers. So you delete p and r and get only `q + s`. That is a correct minimal answer, but you lose the other two. If a question asks **how many** minimal forms exist, use Petrick and not dominance."
+  },
+  {
+   "t": "h",
+   "text": "The cyclic chart"
+  },
+  {
+   "t": "p",
+   "text": "Sometimes there is no essential PI at all. Take Σ(0,1,2,5,6,7) of three variables. Each minterm is in exactly two PIs, so the picture is a ring."
+  },
+  {
+   "t": "graph",
+   "gapX": 110,
+   "gapY": 85,
+   "nodes": [
+    {
+     "id": "0",
+     "label": "0",
+     "x": 1,
+     "y": 0
+    },
+    {
+     "id": "1",
+     "label": "1",
+     "x": 2,
+     "y": 0
+    },
+    {
+     "id": "5",
+     "label": "5",
+     "x": 3,
+     "y": 1
+    },
+    {
+     "id": "7",
+     "label": "7",
+     "x": 2,
+     "y": 2
+    },
+    {
+     "id": "6",
+     "label": "6",
+     "x": 1,
+     "y": 2
+    },
+    {
+     "id": "2",
+     "label": "2",
+     "x": 0,
+     "y": 1
+    }
+   ],
+   "edges": [
+    {
+     "from": "0",
+     "to": "1",
+     "dir": false,
+     "hl": true,
+     "label": "A'B'"
+    },
+    {
+     "from": "1",
+     "to": "5",
+     "dir": false,
+     "label": "B'C"
+    },
+    {
+     "from": "5",
+     "to": "7",
+     "dir": false,
+     "hl": true,
+     "label": "AC"
+    },
+    {
+     "from": "7",
+     "to": "6",
+     "dir": false,
+     "label": "AB"
+    },
+    {
+     "from": "6",
+     "to": "2",
+     "dir": false,
+     "hl": true,
+     "label": "BC'"
+    },
+    {
+     "from": "2",
+     "to": "0",
+     "dir": false,
+     "label": "A'C'"
+    }
+   ],
+   "caption": "A cyclic chart. Nodes are minterms and edges are PIs. Take every second edge: the marked three, or the other three."
+  },
+  {
+   "t": "p",
+   "text": "The two minimal forms are `A'B' + AC + BC'` and `A'C' + AB + B'C`. In a chart like this, choose any one PI, finish the cover, then compare with the cover you get without it. Petrick does this for you."
+  },
+  {
+   "t": "p",
+   "text": "Here Petrick starts with six brackets, one for each column, with two letters each. After multiplying out, the smallest products have three letters, and there are exactly two of them."
+  },
+  {
+   "t": "example",
+   "title": "count prime implicants",
+   "problem": "How many PIs does F(A,B,C,D) = Σ(1,4,5,6,7,12,14) have, and how many are essential?",
+   "steps": [
+    "Groups: {1, 4}, {5, 6, 12}, {7, 14}.",
+    "Pairs: 1,5 = 0-01; 4,5 = 010-; 4,6 = 01-0; 4,12 = -100; 5,7 = 01-1; 6,7 = 011-; 6,14 = -110; 12,14 = 11-0.",
+    "Fours: 4,5,6,7 = 01-- (A'B); 4,6,12,14 = -1-0 (BD').",
+    "Only the pair 1,5 has no tick: 0-01 = A'C'D.",
+    "Chart: 1 is only in A'C'D; 5 is in two PIs, but 7 is only in A'B; 12 and 14 are only in BD'."
+   ],
+   "answer": "3 PIs, all essential: F = A'B + BD' + A'C'D"
+  },
+  {
+   "t": "h",
+   "text": "Cost and mistakes to avoid"
+  },
+  {
+   "t": "p",
+   "text": "The method is exact, but it is not fast for large n. The number of PIs can grow exponentially with the number of variables. So real design tools use heuristics (quick methods that give a good answer, not always the best one)."
+  },
+  {
+   "t": "table",
+   "head": [
+    "",
+    "K-map",
+    "Tabular method"
+   ],
+   "rows": [
+    [
+     "Best for",
+     "up to 4 variables, by hand",
+     "many variables, by program"
+    ],
+    [
+     "How groups are found",
+     "by eye",
+     "by comparing every possible pair"
+    ],
+    [
+     "Can you miss a PI?",
+     "yes, easily",
+     "no, if no comparison is skipped"
+    ],
+    [
+     "Result",
+     "minimal if you see all groups",
+     "minimal if you finish the chart"
+    ]
+   ]
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "Don't cares are used for joining, but they are never columns of the chart.",
+    "Tick both parents. A missed tick gives a false PI.",
+    "Do not skip any comparison, even if both rows already have ticks.",
+    "Do not stop after the essential PIs. Check that every column is covered."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Question type",
+    "Shortest safe steps"
+   ],
+   "rows": [
+    [
+     "How many PIs?",
+     "Join in decimal until nothing joins. Count the unticked rows. For 4 variables you can check with a K-map."
+    ],
+    [
+     "How many EPIs?",
+     "Make the chart with real minterms only. Count the PIs that own a column with a single mark."
+    ],
+    [
+     "Which pairs can join?",
+     "The bit patterns must differ in one place, and dashes must be in the same places."
+    ],
+    [
+     "How many minimal forms?",
+     "Take the EPIs, then use Petrick on the rest, without row dominance. Count the products with the fewest PIs and, among them, the fewest literals."
+    ],
+    [
+     "Minimal SOP for 5 or more variables",
+     "Use the full table. The steps do not change."
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "**When the short way fails.** The decimal test \"difference is a power of 2\" is valid only if the bigger number is in the next group. Dominance is valid for finding one minimal answer, but not for counting all of them."
+  },
+  {
+   "t": "summary",
+   "items": [
+    "The tabular (Quine-McCluskey) method does the work of a K-map with lists of bits, for any number of variables.",
+    "Write the minterms and don't cares in binary, group them by the number of 1s, and compare only neighbouring groups.",
+    "Two rows join if their dashes are in the same places and exactly one other bit differs; put a dash there and tick both rows.",
+    "In decimal, a joins b in the next group if b − a is a power of 2, and pairs join only if their differences are equal.",
+    "Rows that never get a tick are the prime implicants (PIs).",
+    "A row with d dashes covers 2ᵈ minterms and has n − d literals.",
+    "In the PI chart the rows are PIs and the columns are only the real minterms, never the don't cares.",
+    "A column with a single mark makes its PI essential; take it and cross out all columns it covers.",
+    "For what is left, delete a dominated (smaller) row, if the larger row does not cost more, and a dominating (larger) column; this finds one minimal answer.",
+    "To find or count all minimal answers use Petrick's method: AND together one OR-bracket for each column, multiply out, and keep the cheapest products.",
+    "Main traps: don't cares as chart columns, a missed tick, and stopping after the essential PIs."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Check yourself"
+  },
+  {
+   "t": "check",
+   "q": "Can 0-10 and 01-0 join?",
+   "a": "No. The dashes are in different places. A join needs the same dash positions and exactly one differing bit."
+  },
+  {
+   "t": "check",
+   "q": "A row of a 6-variable table has 2 dashes. How many minterms does it cover, and how many literals does it have?",
+   "a": "It covers 2² = 4 minterms and has 6 − 2 = 4 literals."
+  },
+  {
+   "t": "check",
+   "q": "In a chart, column 5 has marks in rows P and Q. Column 9 has marks in rows P, Q and R. Which column can you delete?",
+   "a": "Column 9. Any PI that covers column 5 (P or Q) also covers column 9, so column 9 will be covered automatically."
+  },
+  {
+   "t": "check",
+   "q": "Why do don't cares take part in joining but not in the chart?",
+   "a": "Joining with them makes terms bigger, so they have fewer literals. But no one asks you to give 1 there. As chart columns they would force extra terms."
+  }
+ ]
+}

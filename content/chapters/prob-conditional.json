@@ -1,0 +1,1097 @@
+{
+ "id": "prob-conditional",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "What probability measures"
+  },
+  {
+   "t": "p",
+   "text": "You often must act without knowing what will happen. Will this packet be lost? Will two keys land in the same hash slot? Probability gives such an event a number from 0 (never happens) to 1 (always happens)."
+  },
+  {
+   "t": "p",
+   "text": "Three words come up everywhere. An **experiment** is something with an uncertain result, like rolling two dice. The **sample space** is the set of all possible results, called outcomes. An **event** is any set of outcomes you care about, like \"the sum is 8\"."
+  },
+  {
+   "t": "formula",
+   "text": "P(event) = (number of favourable outcomes) / (total number of outcomes)",
+   "where": "Valid only when all outcomes are equally likely."
+  },
+  {
+   "t": "p",
+   "text": "Two dice give 6 × 6 = 36 equally likely outcomes if you treat the dice as different (first, second). The sum is 8 for (2,6), (3,5), (4,4), (5,3), (6,2). So P(sum 8) = 5/36. Do not say \"there are 11 possible sums, so 1/11\". The 11 sums are not equally likely."
+  },
+  {
+   "t": "p",
+   "text": "Two phrases to know. A **fair** coin or die has equally likely sides. Choosing **uniformly at random** means that every choice has the same chance."
+  },
+  {
+   "t": "cells",
+   "tight": true,
+   "rows": [
+    {
+     "label": "first = 1",
+     "cells": [
+      {
+       "v": "2",
+       "top": "1"
+      },
+      {
+       "v": "3",
+       "top": "2"
+      },
+      {
+       "v": "4",
+       "top": "3"
+      },
+      {
+       "v": "5",
+       "top": "4"
+      },
+      {
+       "v": "6",
+       "top": "5"
+      },
+      {
+       "v": "7",
+       "top": "6"
+      }
+     ]
+    },
+    {
+     "label": "first = 2",
+     "cells": [
+      {
+       "v": "3"
+      },
+      {
+       "v": "4"
+      },
+      {
+       "v": "5"
+      },
+      {
+       "v": "6"
+      },
+      {
+       "v": "7"
+      },
+      {
+       "v": "8",
+       "hl": true
+      }
+     ]
+    },
+    {
+     "label": "first = 3",
+     "cells": [
+      {
+       "v": "4"
+      },
+      {
+       "v": "5"
+      },
+      {
+       "v": "6"
+      },
+      {
+       "v": "7"
+      },
+      {
+       "v": "8",
+       "hl": true
+      },
+      {
+       "v": "9"
+      }
+     ]
+    },
+    {
+     "label": "first = 4",
+     "cells": [
+      {
+       "v": "5"
+      },
+      {
+       "v": "6"
+      },
+      {
+       "v": "7"
+      },
+      {
+       "v": "8",
+       "hl": true
+      },
+      {
+       "v": "9"
+      },
+      {
+       "v": "10"
+      }
+     ]
+    },
+    {
+     "label": "first = 5",
+     "cells": [
+      {
+       "v": "6"
+      },
+      {
+       "v": "7"
+      },
+      {
+       "v": "8",
+       "hl": true
+      },
+      {
+       "v": "9"
+      },
+      {
+       "v": "10"
+      },
+      {
+       "v": "11"
+      }
+     ]
+    },
+    {
+     "label": "first = 6",
+     "cells": [
+      {
+       "v": "7"
+      },
+      {
+       "v": "8",
+       "hl": true
+      },
+      {
+       "v": "9"
+      },
+      {
+       "v": "10"
+      },
+      {
+       "v": "11"
+      },
+      {
+       "v": "12"
+      }
+     ]
+    }
+   ],
+   "caption": "All 36 sums. Each row is a value of the first die, and the small numbers on top are the second die. Equal sums lie on a slanting line. The five 8s are highlighted."
+  },
+  {
+   "t": "p",
+   "text": "For other conditions, go row by row: count the good cells in each row and add. For a sum of at least 10 the rows give 0, 0, 0, 1, 2, 3. That is 6 cells, so P = 6/36 = 1/6. A sum s from 2 to 12 appears 6 − |s − 7| times."
+  },
+  {
+   "t": "p",
+   "text": "When the list is too long to write, count with factorials. n! = n·(n−1)·…·1 is the number of orders of n different items, and 0! = 1. **C(n,k)** = n!/(k!(n−k)!) is the number of ways to choose k items out of n when order does not matter. For example C(5,2) = 10."
+  },
+  {
+   "t": "h",
+   "text": "Not, or, and"
+  },
+  {
+   "t": "p",
+   "text": "**Aᶜ** (the complement) means \"A does not happen\". **A∩B** means both happen. **A∪B** means at least one of them happens. The picture below shows every case for one pair of events. The four numbers cover everything, so they add to 1."
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox='0 0 560 250' width='560' height='250'><rect x='10' y='10' width='540' height='230' rx='6' class='nd'/><ellipse cx='215' cy='130' rx='140' ry='85' class='ed'/><ellipse cx='345' cy='130' rx='140' ry='85' class='ed'/><path d='M280 54.7A140 85 0 0 1 280 205.3A140 85 0 0 1 280 54.7z' class='hl'/><text x='140' y='127' text-anchor='middle' class='el'>only A</text><text x='140' y='147' text-anchor='middle' class='el'>0.3</text><text x='280' y='127' text-anchor='middle' class='th'>both</text><text x='280' y='147' text-anchor='middle' class='th'>0.2</text><text x='420' y='127' text-anchor='middle' class='el'>only B</text><text x='420' y='147' text-anchor='middle' class='el'>0.2</text><text x='120' y='35' text-anchor='middle' class='el'>A</text><text x='440' y='35' text-anchor='middle' class='el'>B</text><text x='60' y='220' text-anchor='middle' class='el'>neither</text><text x='105' y='220' text-anchor='middle' class='el'>0.3</text></svg>",
+   "caption": "P(A) = 0.5, P(B) = 0.4, P(A∩B) = 0.2. The highlighted lens belongs to both ovals."
+  },
+  {
+   "t": "p",
+   "text": "Look at the lens. If you add P(A) + P(B) = 0.9, the lens is counted twice. Subtract it once and you get the true value, 0.7."
+  },
+  {
+   "t": "formula",
+   "text": "P(A∪B) = P(A) + P(B) − P(A∩B)",
+   "where": "Always true. Neither: P(Aᶜ∩Bᶜ) = 1 − P(A∪B), here 0.3. Only A: P(A∩Bᶜ) = P(A) − P(A∩B), here 0.3."
+  },
+  {
+   "t": "formula",
+   "text": "P(exactly one of A, B) = P(A) + P(B) − 2·P(A∩B)",
+   "where": "Always true. The lens is counted in both P(A) and P(B), and now you do not want it at all, so remove it twice. Here 0.5 + 0.4 − 0.4 = 0.5."
+  },
+  {
+   "t": "p",
+   "text": "Do not mix up two sentences. \"**Neither** A nor B\" is 1 − P(A∪B), here 0.3. \"**Not both**\" is 1 − P(A∩B), here 0.8."
+  },
+  {
+   "t": "p",
+   "text": "How big can the overlap be? It lies inside A and inside B, so P(A∩B) is at most the smaller of the two. And P(A∪B) cannot pass 1, so P(A∩B) is at least P(A) + P(B) − 1 (or 0, if that number is negative). With P(A) = 0.7 and P(B) = 0.5 the overlap is somewhere from 0.2 to 0.5. Without more information you cannot say more, and you must not assume 0.7 × 0.5."
+  },
+  {
+   "t": "formula",
+   "text": "P(A∪B∪C) = P(A)+P(B)+P(C) − P(A∩B)−P(B∩C)−P(A∩C) + P(A∩B∩C)",
+   "where": "Always true. The triple overlap was added 3 times and removed 3 times, so add it back once."
+  },
+  {
+   "t": "note",
+   "title": "\"At least one\" means 1 − none",
+   "text": "\"At least one success\" covers many cases: exactly one, exactly two, and so on. Its opposite, \"no success\", is one single case. So compute P(none) and subtract it from 1."
+  },
+  {
+   "t": "example",
+   "title": "Collision in a hash table",
+   "problem": "4 keys are hashed into 10 slots. Each key picks a slot uniformly at random, independently. What is the probability that at least two keys get the same slot?",
+   "steps": [
+    "The opposite of \"some collision\" is \"all 4 slots are different\".",
+    "The first key can use any of 10 slots. The second must avoid 1 slot (9 left), the third 8, the fourth 7.",
+    "P(all different) = (10·9·8·7)/10⁴ = 5040/10000 = 0.504.",
+    "P(collision) = 1 − 0.504."
+   ],
+   "answer": "0.496. With only 4 keys in 10 slots, a collision is almost as likely as not."
+  },
+  {
+   "t": "formula",
+   "text": "P(some two equal) = 1 − n(n−1)…(n−k+1)/nᵏ",
+   "where": "k independent uniform picks from n values. This is the birthday problem."
+  },
+  {
+   "t": "h",
+   "text": "Conditional probability: shrink the world"
+  },
+  {
+   "t": "p",
+   "text": "Now you get a piece of information. Someone rolls two dice and tells you \"the sum is 8\". What is the chance that one of the dice shows 3? The 36 outcomes no longer matter. Only five are still possible, and they are still equally likely."
+  },
+  {
+   "t": "cells",
+   "rows": [
+    {
+     "label": "sum is 8",
+     "cells": [
+      {
+       "v": "(2,6)"
+      },
+      {
+       "v": "(3,5)",
+       "hl": true
+      },
+      {
+       "v": "(4,4)"
+      },
+      {
+       "v": "(5,3)",
+       "hl": true
+      },
+      {
+       "v": "(6,2)"
+      }
+     ]
+    }
+   ],
+   "caption": "The new, smaller world after we learn that the sum is 8. Two of the five outcomes contain a 3."
+  },
+  {
+   "t": "p",
+   "text": "So the answer is 2/5. We write it P(contains 3 | sum is 8) and read the bar \"|\" as \"given\". We divided the outcomes in both events by the outcomes in the condition. The same idea with probabilities is the definition:"
+  },
+  {
+   "t": "formula",
+   "text": "P(A|B) = P(A∩B) / P(B)",
+   "where": "Needs P(B) > 0. Dividing by P(B) rescales the smaller world so that its total is 1 again."
+  },
+  {
+   "t": "p",
+   "text": "Check: P(both) = 2/36 and P(sum 8) = 5/36. The ratio is 2/5, as before."
+  },
+  {
+   "t": "note",
+   "title": "P(A|B) is not P(B|A)",
+   "text": "Turn the question round: given that at least one die shows 3, what is the chance that the sum is 8? There are 11 outcomes containing a 3, and 2 of them have sum 8. The answer is 2/11, not 2/5. The top is the same but the world you divide by is different."
+  },
+  {
+   "t": "p",
+   "text": "Inside the smaller world all the usual rules still work, as long as the condition stays the same. So P(Aᶜ|B) = 1 − P(A|B). But P(A|B) and P(A|Bᶜ) belong to two different worlds and need not add to 1. In the dice example P(contains 3 | sum is 8) = 2/5, and P(contains 3 | sum is not 8) = 9/31."
+  },
+  {
+   "t": "p",
+   "text": "Three quick cases, all with P(B) > 0. If A and B are exclusive, P(A|B) = 0. If B lies completely inside A, P(A|B) = 1. If A lies completely inside B, then A∩B is A itself, so P(A|B) = P(A)/P(B)."
+  },
+  {
+   "t": "h",
+   "text": "Chain rule and probability trees"
+  },
+  {
+   "t": "p",
+   "text": "Multiply the definition by P(B) and you get P(A∩B) = P(B)·P(A|B). In words: \"both\" = the first happens, then the second happens given the first. It extends to any number of steps."
+  },
+  {
+   "t": "formula",
+   "text": "P(A∩B∩C) = P(A) · P(B|A) · P(C|A∩B)",
+   "where": "Each factor is conditioned on everything before it. The conditions must have positive probability."
+  },
+  {
+   "t": "p",
+   "text": "A **probability tree** draws this rule. A bag has 3 white (W) and 2 black (B) balls. You draw two balls **without replacement**, meaning the first ball is not put back. Then the total drops from 5 to 4, and the count of the drawn colour drops too."
+  },
+  {
+   "t": "graph",
+   "gapX": 100,
+   "gapY": 105,
+   "nodes": [
+    {
+     "id": "r",
+     "label": "start",
+     "shape": "box",
+     "x": 1.5,
+     "y": 0
+    },
+    {
+     "id": "l00",
+     "label": "WW\n6/20",
+     "shape": "box",
+     "x": 0,
+     "y": 2,
+     "hl": true
+    },
+    {
+     "id": "l01",
+     "label": "WB\n6/20",
+     "shape": "box",
+     "x": 1,
+     "y": 2
+    },
+    {
+     "id": "k0",
+     "label": "W",
+     "shape": "box",
+     "x": 0.5,
+     "y": 1
+    },
+    {
+     "id": "l10",
+     "label": "BW\n6/20",
+     "shape": "box",
+     "x": 2,
+     "y": 2,
+     "hl": true
+    },
+    {
+     "id": "l11",
+     "label": "BB\n2/20",
+     "shape": "box",
+     "x": 3,
+     "y": 2
+    },
+    {
+     "id": "k1",
+     "label": "B",
+     "shape": "box",
+     "x": 2.5,
+     "y": 1
+    }
+   ],
+   "edges": [
+    {
+     "from": "k0",
+     "to": "l00",
+     "label": "2/4",
+     "dir": false
+    },
+    {
+     "from": "k0",
+     "to": "l01",
+     "label": "2/4",
+     "dir": false
+    },
+    {
+     "from": "r",
+     "to": "k0",
+     "label": "3/5",
+     "dir": false
+    },
+    {
+     "from": "k1",
+     "to": "l10",
+     "label": "3/4",
+     "dir": false
+    },
+    {
+     "from": "k1",
+     "to": "l11",
+     "label": "1/4",
+     "dir": false
+    },
+    {
+     "from": "r",
+     "to": "k1",
+     "label": "2/5",
+     "dir": false
+    }
+   ],
+   "caption": "Two draws without replacement. Multiply along a path. Add the leaves you want. Highlighted: the second ball is white."
+  },
+  {
+   "t": "p",
+   "text": "How to read it: numbers on the branches leaving one node add to 1. Multiply along a path to get the leaf: WW = 3/5 × 2/4 = 6/20. Add leaves to get an event: P(second is white) = 6/20 + 6/20 = 12/20 = 3/5. This equals P(first is white). Before you see any ball, every position in the draw is alike, so this is no accident."
+  },
+  {
+   "t": "p",
+   "text": "If a question says \"given that the first ball is white\", start from the W node. The answer for the second white ball is then just 2/4. Do not multiply by 3/5 again, because that step has already happened."
+  },
+  {
+   "t": "p",
+   "text": "**With replacement** means that the ball goes back, so nothing changes between draws. Some questions change the bag in another way, for example \"put the ball back with one more of the same colour\". The method is the same: write the new contents at every node. From 2 red and 3 blue balls with that rule, P(red, then red) = 2/5 × 3/6 = 1/5."
+  },
+  {
+   "t": "example",
+   "title": "Choosing a group",
+   "problem": "A box has 10 chips and 4 of them are faulty. You take 3 at random. Find P(exactly one faulty) and P(at least one faulty).",
+   "steps": [
+    "Order does not matter, so count groups. All groups: C(10,3) = 120.",
+    "Exactly one faulty: choose 1 of the 4 faulty and 2 of the 6 good chips: C(4,1)·C(6,2) = 4 × 15 = 60. So 60/120 = 1/2.",
+    "No faulty chip: C(6,3) = 20 groups, so 20/120 = 1/6. At least one: 1 − 1/6 = 5/6.",
+    "Check with the chain rule: the order faulty, good, good has probability 4/10 × 6/9 × 5/8 = 1/6. The faulty chip can be first, second or third: 3 × 1/6 = 1/2."
+   ],
+   "answer": "1/2 and 5/6"
+  },
+  {
+   "t": "formula",
+   "text": "P(exactly k special) = C(K,k)·C(N−K, r−k) / C(N,r)",
+   "where": "r items are drawn without replacement from N items, and K of the N are special."
+  },
+  {
+   "t": "h",
+   "text": "Independent events"
+  },
+  {
+   "t": "p",
+   "text": "Sometimes the information does not help. If you toss a coin and then roll a die, the coin says nothing about the die. A and B are **independent** when P(A|B) = P(A), that is, when learning B does not change the chance of A. Put this in P(A∩B) = P(B)·P(A|B):"
+  },
+  {
+   "t": "formula",
+   "text": "A and B are independent ⇔ P(A∩B) = P(A) · P(B)",
+   "where": "Use it as a test: compute both sides and compare. This form also works when P(B) = 0, where P(A|B) is not defined."
+  },
+  {
+   "t": "p",
+   "text": "If A and B are independent, then so are A and Bᶜ. Reason: P(A∩Bᶜ) = P(A) − P(A)P(B) = P(A)(1 − P(B)) = P(A)P(Bᶜ). By the same step, Aᶜ and Bᶜ are independent too."
+  },
+  {
+   "t": "table",
+   "head": [
+    "",
+    "Independent",
+    "Mutually exclusive"
+   ],
+   "rows": [
+    [
+     "Meaning",
+     "one tells nothing about the other",
+     "they cannot happen together"
+    ],
+    [
+     "P(A∩B)",
+     "P(A)·P(B)",
+     "0"
+    ],
+    [
+     "P(A∪B)",
+     "P(A) + P(B) − P(A)P(B)",
+     "P(A) + P(B)"
+    ],
+    [
+     "Example",
+     "first toss H, second toss H",
+     "first toss H, first toss T"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "These two ideas are almost opposites. If A and B are exclusive and A happens, you know for sure that B did not. That is strong information. So exclusive events with positive probabilities are never independent."
+  },
+  {
+   "t": "p",
+   "text": "**Three events.** Full (mutual) independence needs the product rule for every pair and also for all three together. Pairs alone are not enough. Toss two fair coins: A = first is H, B = second is H, C = both are the same."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Outcome",
+    "A",
+    "B",
+    "C"
+   ],
+   "rows": [
+    [
+     "HH",
+     "yes",
+     "yes",
+     "yes"
+    ],
+    [
+     "HT",
+     "yes",
+     "no",
+     "no"
+    ],
+    [
+     "TH",
+     "no",
+     "yes",
+     "no"
+    ],
+    [
+     "TT",
+     "no",
+     "no",
+     "yes"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Each event has probability 1/2. Each pair happens together only in HH, so 1/4 = ½·½ and every pair is independent. But all three together also have probability 1/4, not ½·½·½ = 1/8. So they are pairwise independent but not mutually independent. Indeed, A and B together fix C."
+  },
+  {
+   "t": "h",
+   "text": "Total probability: split into cases"
+  },
+  {
+   "t": "p",
+   "text": "Often the event E is easy to judge only when you know the cause. Let H₁, H₂, …, Hₙ be causes that do not overlap and cover everything. Then E is cut into separate pieces, one inside each cause. Add the pieces:"
+  },
+  {
+   "t": "formula",
+   "text": "P(E) = Σ P(Hᵢ) · P(E|Hᵢ)",
+   "where": "H₁…Hₙ cover everything and do not overlap. This is \"multiply along each path, then add\" in a tree."
+  },
+  {
+   "t": "graph",
+   "gapX": 100,
+   "gapY": 105,
+   "nodes": [
+    {
+     "id": "r",
+     "label": "request",
+     "shape": "box",
+     "x": 2.5,
+     "y": 0
+    },
+    {
+     "id": "l00",
+     "label": "error\n0.005",
+     "shape": "box",
+     "x": 0,
+     "y": 2,
+     "hl": true
+    },
+    {
+     "id": "l01",
+     "label": "ok",
+     "shape": "box",
+     "x": 1,
+     "y": 2
+    },
+    {
+     "id": "k0",
+     "label": "A",
+     "shape": "box",
+     "x": 0.5,
+     "y": 1
+    },
+    {
+     "id": "l10",
+     "label": "error\n0.006",
+     "shape": "box",
+     "x": 2,
+     "y": 2,
+     "hl": true
+    },
+    {
+     "id": "l11",
+     "label": "ok",
+     "shape": "box",
+     "x": 3,
+     "y": 2
+    },
+    {
+     "id": "k1",
+     "label": "B",
+     "shape": "box",
+     "x": 2.5,
+     "y": 1
+    },
+    {
+     "id": "l20",
+     "label": "error\n0.010",
+     "shape": "box",
+     "x": 4,
+     "y": 2,
+     "hl": true
+    },
+    {
+     "id": "l21",
+     "label": "ok",
+     "shape": "box",
+     "x": 5,
+     "y": 2
+    },
+    {
+     "id": "k2",
+     "label": "C",
+     "shape": "box",
+     "x": 4.5,
+     "y": 1
+    }
+   ],
+   "edges": [
+    {
+     "from": "k0",
+     "to": "l00",
+     "label": "0.01",
+     "dir": false
+    },
+    {
+     "from": "k0",
+     "to": "l01",
+     "label": "0.99",
+     "dir": false
+    },
+    {
+     "from": "r",
+     "to": "k0",
+     "label": "0.5",
+     "dir": false
+    },
+    {
+     "from": "k1",
+     "to": "l10",
+     "label": "0.02",
+     "dir": false
+    },
+    {
+     "from": "k1",
+     "to": "l11",
+     "label": "0.98",
+     "dir": false
+    },
+    {
+     "from": "r",
+     "to": "k1",
+     "label": "0.3",
+     "dir": false
+    },
+    {
+     "from": "k2",
+     "to": "l20",
+     "label": "0.05",
+     "dir": false
+    },
+    {
+     "from": "k2",
+     "to": "l21",
+     "label": "0.95",
+     "dir": false
+    },
+    {
+     "from": "r",
+     "to": "k2",
+     "label": "0.2",
+     "dir": false
+    }
+   ],
+   "caption": "Servers A, B and C take 50%, 30% and 20% of the requests. Their error rates are 1%, 2% and 5%. The highlighted leaves together form the event \"error\"."
+  },
+  {
+   "t": "p",
+   "text": "P(error) = 0.005 + 0.006 + 0.010 = 0.021."
+  },
+  {
+   "t": "p",
+   "text": "The same split works inside a condition: P(E|F) = Σ P(Hᵢ|F)·P(E|Hᵢ∩F). Every factor now carries the condition F. Use it when two events share a part of the experiment: split on the shared part."
+  },
+  {
+   "t": "example",
+   "title": "Two events that share one roll",
+   "problem": "A fair die is rolled three times. You learn that rolls 1 and 2 add to 5. What is the probability that rolls 2 and 3 add to at least 8?",
+   "steps": [
+    "The only shared roll is roll 2. Split on it.",
+    "Given that the first two add to 5, the pairs are (1,4), (2,3), (3,2), (4,1), equally likely. So roll 2 is 1, 2, 3 or 4 with probability 1/4 each.",
+    "Roll 3 is not touched by the condition. It must be at least 7, 6, 5 or 4 in these cases: probabilities 0, 1/6, 2/6, 3/6.",
+    "Total = 1/4 × (0 + 1 + 2 + 3)/6 = 1/4."
+   ],
+   "answer": "1/4"
+  },
+  {
+   "t": "h",
+   "text": "Bayes theorem: from the effect back to the cause"
+  },
+  {
+   "t": "p",
+   "text": "The tree goes from cause to effect. Real questions often go backwards: you see an error, which server caused it? Write the \"both\" probability in two ways: P(H∩E) = P(E)·P(H|E) = P(H)·P(E|H). Divide by P(E):"
+  },
+  {
+   "t": "formula",
+   "text": "P(Hⱼ|E) = P(Hⱼ)·P(E|Hⱼ) / Σ P(Hᵢ)·P(E|Hᵢ)",
+   "where": "P(E) > 0. The wanted leaf divided by the sum of all leaves where E happened."
+  },
+  {
+   "t": "p",
+   "text": "P(Hⱼ) is called the **prior**: your belief before the evidence. P(E|Hⱼ) is the **likelihood**: how well this cause explains the evidence. P(Hⱼ|E) is the **posterior**: your belief after the evidence."
+  },
+  {
+   "t": "example",
+   "title": "Bayes as a small table",
+   "problem": "In the server tree above, a request failed. What is the probability that server C handled it?",
+   "steps": [
+    "Make one row per cause: prior × likelihood. A: 0.5 × 0.01 = 0.005. B: 0.3 × 0.02 = 0.006. C: 0.2 × 0.05 = 0.010.",
+    "Multiply all rows by 1000 to remove the decimals: 5, 6, 10. A common factor cancels in the ratio.",
+    "Sum = 21. The row for C is 10.",
+    "P(C | error) = 10/21."
+   ],
+   "answer": "10/21 ≈ 0.476. C gets the fewest requests, but it is the most likely cause of a failure."
+  },
+  {
+   "t": "h",
+   "text": "Why a positive test can still mislead"
+  },
+  {
+   "t": "p",
+   "text": "A scanner checks files. 1% of the files are infected. The scanner raises an alarm for 90% of infected files, and also (wrongly) for 5% of clean files. An alarm rings. Is the file infected? Most people say \"about 90%\". Count real files instead:"
+  },
+  {
+   "t": "graph",
+   "gapX": 100,
+   "gapY": 105,
+   "nodes": [
+    {
+     "id": "r",
+     "label": "10000 files",
+     "shape": "box",
+     "x": 1.5,
+     "y": 0
+    },
+    {
+     "id": "l00",
+     "label": "alarm\n90",
+     "shape": "box",
+     "x": 0,
+     "y": 2,
+     "hl": true
+    },
+    {
+     "id": "l01",
+     "label": "silent\n10",
+     "shape": "box",
+     "x": 1,
+     "y": 2
+    },
+    {
+     "id": "k0",
+     "label": "infected\n100",
+     "shape": "box",
+     "x": 0.5,
+     "y": 1
+    },
+    {
+     "id": "l10",
+     "label": "alarm\n495",
+     "shape": "box",
+     "x": 2,
+     "y": 2,
+     "hl": true
+    },
+    {
+     "id": "l11",
+     "label": "silent\n9405",
+     "shape": "box",
+     "x": 3,
+     "y": 2
+    },
+    {
+     "id": "k1",
+     "label": "clean\n9900",
+     "shape": "box",
+     "x": 2.5,
+     "y": 1
+    }
+   ],
+   "edges": [
+    {
+     "from": "k0",
+     "to": "l00",
+     "label": "90%",
+     "dir": false
+    },
+    {
+     "from": "k0",
+     "to": "l01",
+     "label": "10%",
+     "dir": false
+    },
+    {
+     "from": "r",
+     "to": "k0",
+     "label": "1%",
+     "dir": false
+    },
+    {
+     "from": "k1",
+     "to": "l10",
+     "label": "5%",
+     "dir": false
+    },
+    {
+     "from": "k1",
+     "to": "l11",
+     "label": "95%",
+     "dir": false
+    },
+    {
+     "from": "r",
+     "to": "k1",
+     "label": "99%",
+     "dir": false
+    }
+   ],
+   "caption": "The same problem with whole numbers. The highlighted boxes are all the alarms: 90 + 495 = 585."
+  },
+  {
+   "t": "p",
+   "text": "Only 90 of the 585 alarms come from infected files: 90/585 = 2/13 ≈ 0.154. Clean files are so common that even a small false-alarm rate gives many false alarms. The 90% was P(alarm | infected). The question asked for P(infected | alarm)."
+  },
+  {
+   "t": "example",
+   "title": "Two pieces of evidence",
+   "problem": "The same scanner is run twice on one file. Given the true state of the file, the two runs are independent. Both runs raise an alarm. What is the probability that the file is infected?",
+   "steps": [
+    "Given infected, both alarms: 0.9 × 0.9 = 0.81. Given clean: 0.05 × 0.05 = 0.0025.",
+    "Infected row: 0.01 × 0.81 = 0.0081. Clean row: 0.99 × 0.0025 = 0.002475.",
+    "Sum = 0.010575.",
+    "P(infected | two alarms) = 0.0081/0.010575 = 36/47.",
+    "Second way: use 2/13 as the new prior and apply Bayes with one more alarm. Rows: 2 × 0.9 = 1.8 and 11 × 0.05 = 0.55. Then 1.8/2.35 = 36/47, the same."
+   ],
+   "answer": "36/47 ≈ 0.766"
+  },
+  {
+   "t": "note",
+   "title": "Careful",
+   "text": "The runs are independent **given the state of the file**. They are not independent overall: a first alarm makes infection, and so a second alarm, more likely. So never write P(two alarms) = P(alarm)²."
+  },
+  {
+   "t": "h",
+   "text": "Two patterns worth knowing"
+  },
+  {
+   "t": "p",
+   "text": "**Taking turns.** A and B toss a fair coin in turn, A first. The first to get a head wins. The game could go on for a long time, but after two tails we are back at the start. That loop gives a short equation."
+  },
+  {
+   "t": "graph",
+   "gapX": 150,
+   "nodes": [
+    {
+     "id": "a",
+     "label": "A tosses",
+     "shape": "box",
+     "x": 0,
+     "y": 0,
+     "start": true
+    },
+    {
+     "id": "b",
+     "label": "B tosses",
+     "shape": "box",
+     "x": 1.2,
+     "y": 0
+    },
+    {
+     "id": "x",
+     "label": "A wins",
+     "shape": "box",
+     "x": 0,
+     "y": 1.2,
+     "hl": true
+    },
+    {
+     "id": "y",
+     "label": "B wins",
+     "shape": "box",
+     "x": 1.2,
+     "y": 1.2
+    }
+   ],
+   "edges": [
+    {
+     "from": "a",
+     "to": "x",
+     "label": "H ½"
+    },
+    {
+     "from": "a",
+     "to": "b",
+     "label": "T ½",
+     "curve": -0.45
+    },
+    {
+     "from": "b",
+     "to": "a",
+     "label": "T ½",
+     "curve": -0.45
+    },
+    {
+     "from": "b",
+     "to": "y",
+     "label": "H ½"
+    }
+   ],
+   "caption": "Each arrow is one toss. Two tails in a row bring the game back to its starting state."
+  },
+  {
+   "t": "example",
+   "title": "Who wins the turn game?",
+   "problem": "In the game above, find P(A wins).",
+   "steps": [
+    "Let w = P(A wins) when A is about to toss.",
+    "A wins at once with probability 1/2. Or both toss tails (1/2 × 1/2 = 1/4) and the game restarts, where A again wins with probability w.",
+    "So w = 1/2 + w/4.",
+    "(3/4)w = 1/2, so w = 2/3."
+   ],
+   "answer": "2/3. Going first is a real advantage."
+  },
+  {
+   "t": "p",
+   "text": "Every such game has **rounds** that are alike. Let r be the chance that a round decides nothing and the game restarts. Then the game is decided exactly in round k with probability rᵏ⁻¹(1 − r): k − 1 undecided rounds and then a decided one. Here a round is one toss each, r = 1/4, and P(decided in round 3) = (1/4)² × 3/4 = 3/64."
+  },
+  {
+   "t": "formula",
+   "text": "P(A wins) = P(A wins in one round) / P(someone wins in one round)",
+   "where": "Only when all rounds are alike and independent, and the game goes on until someone wins. Here (1/2)/(3/4) = 2/3, the same as from the equation."
+  },
+  {
+   "t": "p",
+   "text": "**Random order.** In a random permutation (a random arrangement) all orders of any chosen items are equally likely. So \"i comes before j\" has probability 1/2, and one fixed order of k items has probability 1/k!. Statements about separate items (no item in common) are independent. Statements that share an item may not be: \"1 before 2\" and \"2 before 3\" together mean the order 1, 2, 3, which has probability 1/6, not 1/4."
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "Name the events with letters. Mark what is **given** and what is **asked**.",
+    "Are all outcomes equally likely? Then list only the outcomes in the condition and count.",
+    "Does the experiment have stages or hidden causes? Draw a tree or a Bayes table.",
+    "See \"at least one\"? Use 1 − none.",
+    "Multiply plainly only if the events are independent. Otherwise use the conditional value.",
+    "Check that the answer is between 0 and 1 and makes sense."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Now match the question with one of these types. All of them occurred in GATE CS papers between 2018 and 2026."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Type",
+    "Safe steps",
+    "When it goes wrong"
+   ],
+   "rows": [
+    [
+     "Two dice, digits, strings",
+     "go row by row and count; divide by the total",
+     "outcomes not equally likely"
+    ],
+    [
+     "\"All different\" or \"at least two equal\"",
+     "all different: n(n−1)…(n−k+1)/nᵏ; else 1 − that",
+     "picks not uniform or not independent"
+    ],
+    [
+     "P(A), P(B), P(A∩B) given; which statements hold?",
+     "fill the four areas of the oval picture and read each statement",
+     "assuming independence instead of testing it"
+    ],
+    [
+     "Balls from a bag",
+     "tree; write the new contents at each node",
+     "\"given the first is red\": start at that node"
+    ],
+    [
+     "You see the effect, asked for the cause",
+     "Bayes table: prior × likelihood, wanted row / sum",
+     "answering P(effect | cause)"
+    ],
+    [
+     "Two events share some tosses",
+     "split on the shared tosses",
+     "multiplying as if independent"
+    ],
+    [
+     "Order in a random permutation",
+     "look only at the named items: k! equal orders",
+     "statements with a common item"
+    ],
+    [
+     "Repeat until someone wins",
+     "rounds: rᵏ⁻¹(1−r), or the restart equation",
+     "rounds that differ from each other"
+    ],
+    [
+     "\"Pick one object at random from all objects with a property\"",
+     "first find and list all such objects, then count",
+     "counting the same object twice"
+    ]
+   ]
+  },
+  {
+   "t": "note",
+   "title": "Common mistakes",
+   "text": "Swapping P(A|B) and P(B|A). Treating \"exclusive\" as \"independent\". Keeping the old total after a draw without replacement. Multiplying by the probability of something that is already given."
+  },
+  {
+   "t": "summary",
+   "items": [
+    "Equally likely outcomes: P = favourable / total. C(n,k) counts groups when order does not matter.",
+    "P(A∪B) = P(A) + P(B) − P(A∩B). Neither = 1 − P(A∪B). Exactly one = P(A) + P(B) − 2P(A∩B).",
+    "\"At least one\" = 1 − none. For k uniform picks from n values, P(some two equal) = 1 − n(n−1)…(n−k+1)/nᵏ.",
+    "Conditional probability shrinks the world to B: P(A|B) = P(A∩B)/P(B). It is not P(B|A).",
+    "Chain rule: P(A∩B) = P(A)·P(B|A). In a tree, multiply along a path and add the leaves you want.",
+    "Independent means P(A∩B) = P(A)·P(B). Exclusive means P(A∩B) = 0. Exclusive events with positive probability are never independent.",
+    "Pairwise independence of three events does not give full independence. The product rule for all three must hold too.",
+    "Total probability: P(E) = Σ P(Hᵢ)·P(E|Hᵢ) over causes that cover everything and do not overlap.",
+    "Bayes: P(cause | evidence) = prior × likelihood of that cause, divided by the sum of prior × likelihood over all causes.",
+    "Without replacement, the total and the drawn colour go down. If the first draw is given, do not multiply by its probability again.",
+    "If a game restarts after an undecided round, P(A wins) = P(A wins a round) / P(someone wins a round).",
+    "In a random permutation, one fixed order of k chosen items has probability 1/k!."
+   ]
+  },
+  {
+   "t": "check",
+   "q": "P(A) = 0.3, P(B) = 0.2, and A and B are independent. Find P(A∪B) and P(A | A∪B).",
+   "a": "P(neither) = 0.7 × 0.8 = 0.56, so P(A∪B) = 0.44. If A happens then A∪B happens, so P(A ∩ (A∪B)) = P(A) = 0.3. P(A | A∪B) = 0.3/0.44 = 15/22 ≈ 0.682."
+  },
+  {
+   "t": "check",
+   "q": "A bag has 3 white and 2 black balls. Two are drawn without replacement. The second is white. What is the probability that the first was also white?",
+   "a": "From the tree, P(second white) = 12/20 and P(both white) = 6/20. The ratio is 1/2. Shortcut: the known white ball leaves 2 white and 2 black for the other position, so 2/4."
+  },
+  {
+   "t": "check",
+   "q": "Two fair coins are tossed. You learn that at least one is a head. What is the probability that both are heads?",
+   "a": "The world is now HH, HT, TH: three equally likely outcomes. One is HH, so the answer is 1/3, not 1/2."
+  },
+  {
+   "t": "check",
+   "q": "60% of emails come by route X and 40% by route Y. X loses 2% and Y loses 7%. An email is lost. What is the probability that it went by X?",
+   "a": "Rows: X: 60 × 2 = 120. Y: 40 × 7 = 280. Answer = 120/400 = 0.3."
+  },
+  {
+   "t": "check",
+   "q": "A and B take turns, A first. A hits a target with probability 0.2 on each try, and B with probability 0.3. The first hit wins. Find P(A wins).",
+   "a": "Both miss with probability 0.8 × 0.7 = 0.56, and then the game restarts. So w = 0.2 + 0.56w, w = 0.2/0.44 = 5/11 ≈ 0.4545."
+  }
+ ]
+}

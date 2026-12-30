@@ -1,0 +1,496 @@
+{
+ "id": "ga-analogy",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "What an analogy is"
+  },
+  {
+   "t": "p",
+   "text": "An analogy says that two pairs have the **same relation**. \"Horse : Stable :: Dog : Kennel\" is read as \"Horse is to stable as dog is to kennel\". The sign **:** means \"is to\" and **::** means \"as\". You are not looking for a word that matches the topic. You are looking for a word that repeats the relation."
+  },
+  {
+   "t": "h",
+   "text": "The bridge sentence"
+  },
+  {
+   "t": "p",
+   "text": "The safest method is to say the relation of the complete pair as a full sentence. Then put the second pair into the **same sentence** without changing it."
+  },
+  {
+   "t": "graph",
+   "caption": "Both pairs must cross the same bridge, in the same direction.",
+   "nodes": [
+    {
+     "id": "a",
+     "label": "horse",
+     "x": 0,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "b",
+     "label": "stable",
+     "x": 2.4,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "c",
+     "label": "dog",
+     "x": 0,
+     "y": 1,
+     "shape": "box"
+    },
+    {
+     "id": "d",
+     "label": "kennel",
+     "x": 2.4,
+     "y": 1,
+     "shape": "box",
+     "hl": true
+    }
+   ],
+   "edges": [
+    {
+     "from": "a",
+     "to": "b",
+     "label": "lives in a"
+    },
+    {
+     "from": "c",
+     "to": "d",
+     "label": "lives in a"
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Why a sentence and not just \"they are linked\"? Because almost any two words on one topic are linked. Dog is linked to bone, bark, tail and kennel. The sentence \"a horse lives in a stable\" allows only kennel."
+  },
+  {
+   "t": "p",
+   "text": "Test yourself with this pair: \"Ink : Pen\". A weak sentence is \"ink and pen are used for writing\". A good sentence is \"ink is **filled into** a pen and **used up** when it works\". Now \"Petrol : Car\" fits, but \"Paper : Pencil\" does not. Notice that the sentence starts with ink, because ink stands first."
+  },
+  {
+   "t": "h",
+   "text": "Common relations"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Relation",
+    "Examples"
+   ],
+   "rows": [
+    [
+     "Animal : home",
+     "bird : nest, bee : hive, lion : den, spider : web, horse : stable, dog : kennel, pig : sty"
+    ],
+    [
+     "Animal : young one",
+     "cow : calf, horse : foal, dog : puppy, lion : cub, cat : kitten, sheep : lamb, swan : cygnet, frog : tadpole"
+    ],
+    [
+     "Member : group",
+     "fish : school, wolf : pack, lion : pride, star : constellation, bee : swarm, sheep : flock, ship : fleet"
+    ],
+    [
+     "Worker : tool",
+     "surgeon : scalpel, carpenter : saw, blacksmith : anvil, doctor : stethoscope"
+    ],
+    [
+     "Worker : workplace",
+     "teacher : school, chef : kitchen"
+    ],
+    [
+     "Tool : action",
+     "needle : sew, broom : sweep, pen : write, knife : cut"
+    ],
+    [
+     "Instrument : what it measures",
+     "thermometer : temperature, barometer : air pressure, ammeter : electric current, odometer : distance, hygrometer : humidity, seismograph : earthquakes"
+    ],
+    [
+     "Part : whole",
+     "petal : flower, page : book"
+    ],
+    [
+     "Cause : effect",
+     "fire : smoke, virus : disease, drought : famine"
+    ],
+    [
+     "Weak : strong (degree)",
+     "warm : hot, breeze : gale"
+    ],
+    [
+     "Synonyms / antonyms",
+     "brief : short / ancient : modern"
+    ],
+    [
+     "Study : subject",
+     "ornithology : birds, entomology : insects, botany : plants, seismology : earthquakes, etymology : origin of words"
+    ],
+    [
+     "Need : what ends it",
+     "thirst : water, hunger : food, ignorance : knowledge, darkness : light"
+    ],
+    [
+     "Worker : product",
+     "sculptor : statue, author : book, cobbler : shoe"
+    ],
+    [
+     "Kind : class",
+     "rose : flower, copper : metal"
+    ],
+    [
+     "Thing : material",
+     "statue : marble, tyre : rubber"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "A **gale** is a very strong wind, and a **breeze** is a light one. **Ornithology** and **entomology** are the scientific studies of birds and insects. Do not mix up two rows: lion : den is a home, but lion : pride is a group."
+  },
+  {
+   "t": "p",
+   "text": "Some less common words in the table: a **sty** is a pen for pigs, a **cygnet** is a young swan, a **tadpole** is a young frog, an **anvil** is the iron block on which a blacksmith hammers metal, a **cobbler** mends or makes shoes, and a **drought** is a long time with too little rain. **Part : whole** and **kind : class** are often mixed up. A petal is a **part of** a flower, but a rose **is** a flower. Test it with the words \"is a\"."
+  },
+  {
+   "t": "tree",
+   "caption": "First decide what kind of pair it is. Then test the relations of that branch.",
+   "root": {
+    "label": "What is given?",
+    "shape": "box",
+    "children": [
+     {
+      "label": "words",
+      "shape": "box",
+      "children": [
+       {
+        "label": "thing and home,\npart, group, tool",
+        "shape": "box"
+       },
+       {
+        "label": "meaning: same,\nopposite, degree",
+        "shape": "box"
+       }
+      ]
+     },
+     {
+      "label": "numbers",
+      "shape": "box",
+      "children": [
+       {
+        "label": "+, ×, square,\ncube, digits",
+        "shape": "box"
+       }
+      ]
+     },
+     {
+      "label": "letters",
+      "shape": "box",
+      "children": [
+       {
+        "label": "shift, reverse,\nopposite letter",
+        "shape": "box"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "t": "h",
+   "text": "When two options still fit"
+  },
+  {
+   "t": "p",
+   "text": "Then your sentence is too loose. Add detail until only one option survives. Also check two things that students forget:"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Order**: tool : action is not the same as action : tool. If the first pair is part : whole, the second must be part : whole too.",
+    "**Part of speech**: if the first pair is noun : verb, the second must be noun : verb."
+   ]
+  },
+  {
+   "t": "example",
+   "title": "Tighten the sentence",
+   "problem": "Drizzle : Downpour :: Breeze : ? Options: wind, gale, umbrella, cloud.",
+   "steps": [
+    "Loose sentence: \"Both are about weather.\" Then wind, gale and cloud all fit. Too loose.",
+    "Tighter: \"Drizzle is **light** rain, and a downpour is **very heavy** rain.\" So the pair goes from the light form to the very strong form of the same thing.",
+    "Test: \"A breeze is a light wind, and a ___ is a very strong wind.\" Cloud and umbrella fail. \"Wind\" is the general word; it can be weak or strong. \"Gale\" means a very strong wind."
+   ],
+   "answer": "gale"
+  },
+  {
+   "t": "p",
+   "text": "\"Wind\" was the trap. It has the right topic but not the right **step in strength**."
+  },
+  {
+   "t": "h",
+   "text": "Two blanks: Water : P :: Food : Q"
+  },
+  {
+   "t": "p",
+   "text": "Sometimes one word is given on each side, and the options fill **both** gaps. Now you cannot get the bridge from a complete pair. Take one option at a time, make a sentence with its first pair, and put its second pair into the same sentence."
+  },
+  {
+   "t": "example",
+   "title": "Both second words are missing",
+   "problem": "Lamp : P :: Teacher : Q. Options: (A) P = darkness, Q = ignorance (B) P = bright, Q = school (C) P = oil, Q = ignorance (D) P = darkness, Q = student.",
+   "steps": [
+    "A: \"A lamp **removes** darkness. A teacher **removes** ignorance.\" The same sentence works.",
+    "B: \"A lamp is bright. A teacher is school.\" The second is nonsense, and an adjective is mixed with a noun.",
+    "C: \"A lamp uses oil. A teacher uses ignorance.\" Wrong.",
+    "D: \"A lamp removes darkness. A teacher removes students.\" Wrong. \"Student\" is linked to teacher only by topic."
+   ],
+   "answer": "(A)"
+  },
+  {
+   "t": "p",
+   "text": "Notice that C and D each contain **one** correct word. An option is right only if both words fit one sentence."
+  },
+  {
+   "t": "h",
+   "text": "Number analogies"
+  },
+  {
+   "t": "p",
+   "text": "Here the bridge is a rule of arithmetic. One pair can fit many rules. For example, 3 : 12 fits \"× 4\", \"+ 9\" and also \"n² + n\" (9 + 3 = 12). So use every pair you are given, and keep only the rule that fits them **all**."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Pair",
+    "× 4",
+    "+ 9",
+    "n × (n + 1)"
+   ],
+   "rows": [
+    [
+     "3 : 12",
+     "12 ✓",
+     "12 ✓",
+     "3 × 4 = 12 ✓"
+    ],
+    [
+     "5 : 30",
+     "20 ✗",
+     "14 ✗",
+     "5 × 6 = 30 ✓"
+    ]
+   ]
+  },
+  {
+   "t": "example",
+   "title": "Two pairs, one rule",
+   "problem": "3 : 12 and 5 : 30 follow the same rule. Find x in 8 : x.",
+   "steps": [
+    "From the table, \"× 4\" and \"+ 9\" fit the first pair but fail for the second.",
+    "n × (n + 1) fits both, and it is the simplest rule that does.",
+    "For n = 8: 8 × 9 = 72."
+   ],
+   "answer": "72"
+  },
+  {
+   "t": "p",
+   "text": "Try the rules in this order: add or subtract, multiply, square or cube, square plus or minus the number, digit sum. If only one pair is given, let the options decide. The option that fits the simplest rule is usually the intended one."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Pair",
+    "Rule",
+    "Check"
+   ],
+   "rows": [
+    [
+     "4 : 15, 7 : 48",
+     "n² − 1",
+     "16 − 1, 49 − 1"
+    ],
+    [
+     "2 : 9, 3 : 28",
+     "n³ + 1",
+     "8 + 1, 27 + 1"
+    ],
+    [
+     "23 : 5, 47 : 11",
+     "sum of the digits",
+     "2 + 3, 4 + 7"
+    ],
+    [
+     "12 : 21, 35 : 53",
+     "digits reversed",
+     "12 → 21, 35 → 53"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Learn the squares up to 15² = 225 and the cubes up to 10³ = 1000. If a number is one more or one less than a square or a cube, you will then see the rule at once."
+  },
+  {
+   "t": "h",
+   "text": "Letter analogies"
+  },
+  {
+   "t": "p",
+   "text": "Give each letter its position: A = 1, B = 2, up to Z = 26. Then compare the letters one by one. There are three usual rules: a **shift** (each letter moves by some steps), a **reversal** (the word is written backwards), or the **opposite letter** (A ↔ Z, B ↔ Y). Opposite letters have positions that add up to 27."
+  },
+  {
+   "t": "p",
+   "text": "Two rules may be combined. In DEER : SFFE the word is reversed to REED, and then each letter moves by +1. If no shift works from left to right, compare the code with the word read backwards. After Z the count starts again at A."
+  },
+  {
+   "t": "example",
+   "title": "A growing shift",
+   "problem": "BDG : CFJ :: HKN : ?",
+   "steps": [
+    "B → C is 2 → 3, a shift of +1.",
+    "D → F is 4 → 6, a shift of +2. G → J is 7 → 10, a shift of +3. So the shifts are +1, +2, +3.",
+    "H + 1 = I, K + 2 = M, N + 3 = Q."
+   ],
+   "answer": "IMQ"
+  },
+  {
+   "t": "cells",
+   "caption": "The shift grows from letter to letter. The same shifts give the answer.",
+   "rows": [
+    {
+     "label": "from",
+     "cells": [
+      {
+       "v": "B",
+       "top": "+1"
+      },
+      {
+       "v": "D",
+       "top": "+2"
+      },
+      {
+       "v": "G",
+       "top": "+3"
+      },
+      {
+       "v": "H",
+       "top": "+1"
+      },
+      {
+       "v": "K",
+       "top": "+2"
+      },
+      {
+       "v": "N",
+       "top": "+3"
+      }
+     ]
+    },
+    {
+     "label": "to",
+     "cells": [
+      {
+       "v": "C"
+      },
+      {
+       "v": "F"
+      },
+      {
+       "v": "J"
+      },
+      {
+       "v": "I",
+       "hl": true
+      },
+      {
+       "v": "M",
+       "hl": true
+      },
+      {
+       "v": "Q",
+       "hl": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "p",
+   "text": "Recent papers asked one pair to complete (Bird : Nest :: Bee : ?), two blanks (Water : P :: Food : Q) and strength (diet, fast, ...). The steps are the same."
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "Name the kind of pair: words, numbers or letters.",
+    "Say the complete pair as one exact sentence, in the given order.",
+    "Put each option into that sentence. Remove what does not fit.",
+    "Two options left: make the sentence tighter, then compare the part of speech.",
+    "Numbers or letters: test the rule on every given pair, not only on the first."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The short way fails when the first pair has **two** honest relations. \"Lion : Pride\" can be member and group, but pride is also a feeling. Then let the options tell you which relation is meant."
+  },
+  {
+   "t": "note",
+   "title": "Common traps",
+   "text": "Choosing a word from the same **topic** but with another relation (surgeon : scalpel :: carpenter : **wood**; the tool is a **saw**). Reversing the order of the pair. Checking only the first letter of a code."
+  },
+  {
+   "t": "summary",
+   "items": [
+    "An analogy repeats a **relation**, not a topic. A : B :: C : D is read \"A is to B as C is to D\".",
+    "Say the first pair as an exact sentence (the bridge) and put the second pair into the same sentence.",
+    "Keep the order and the part of speech: tool : action is not action : tool.",
+    "Common relations: home, young one, group, tool, workplace, action, measure, part and whole, kind and class, cause and effect, degree, need and what ends it, synonym, antonym.",
+    "If two options fit, add detail to the sentence until only one is left.",
+    "With two blanks, an option is right only if **both** its words fit one and the same sentence.",
+    "Number pairs: test + and −, ×, square, cube, square or cube ± a small number, digit sum, reversal. The rule must fit every given pair.",
+    "Letter pairs: use A = 1 to Z = 26. Test a shift, a reversal, both together, and opposite letters (positions add up to 27).",
+    "Main trap: a word from the same topic with another relation, such as carpenter : wood where carpenter : saw is needed."
+   ]
+  },
+  {
+   "t": "check",
+   "q": "Thermometer : Temperature :: Barometer : ? (weather, air pressure, glass, height)",
+   "a": "air pressure. Bridge: \"A thermometer is an instrument that **measures** temperature.\" A barometer measures air pressure. Weather is only the topic."
+  },
+  {
+   "t": "check",
+   "q": "Page : Book :: ? : Flower. Choose from garden, petal, rose, smell.",
+   "a": "petal. Bridge: \"A page is a **part of** a book.\" A petal is a part of a flower. A rose is a kind of flower, and a garden contains flowers."
+  },
+  {
+   "t": "check",
+   "q": "ROAD : ILZW :: CLAY : ? (opposite letters)",
+   "a": "XOZB. Check the rule: R = 18 and I = 9 add to 27. Then C → X (3 + 24), L → O (12 + 15), A → Z (1 + 26), Y → B (25 + 2)."
+  },
+  {
+   "t": "check",
+   "q": "Which pair matches \"Needle : Sew\"? (Sweep : Broom) or (Broom : Sweep)?",
+   "a": "Broom : Sweep. The first pair is tool : action, so the tool must come first."
+  },
+  {
+   "t": "check",
+   "q": "4 : 15, 7 : 48 and 10 : 99 follow one rule. Find x in 9 : x.",
+   "a": "80. The rule is n² − 1: 16 − 1 = 15, 49 − 1 = 48, 100 − 1 = 99. So 81 − 1 = 80."
+  },
+  {
+   "t": "check",
+   "q": "Rose : Flower :: ? Choose from Petal : Rose, Copper : Metal, Garden : Flower.",
+   "a": "Copper : Metal. Bridge: \"A rose **is a kind of** flower.\" Copper is a kind of metal. A petal is a part of a rose, and a garden is a place for flowers."
+  }
+ ]
+}

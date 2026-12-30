@@ -1,0 +1,675 @@
+{
+ "id": "dbms-relational-model",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "The idea: everything is a table"
+  },
+  {
+   "t": "p",
+   "text": "Before relational databases, programs followed pointers from record to record. If the storage changed, the programs often had to be rewritten. The **relational model** gives you a simpler view: data is a set of tables, and tables are connected only by **values**. How the bytes lie on the disk is hidden from you."
+  },
+  {
+   "t": "p",
+   "text": "Here is our college database. All the query chapters use these four tables."
+  },
+  {
+   "t": "p",
+   "text": "**Dept** (department)"
+  },
+  {
+   "t": "table",
+   "head": [
+    "did",
+    "dname"
+   ],
+   "rows": [
+    [
+     "D1",
+     "CS"
+    ],
+    [
+     "D2",
+     "Maths"
+    ],
+    [
+     "D3",
+     "Physics"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "**Student** (`mentor` is the sid of an older student)"
+  },
+  {
+   "t": "table",
+   "head": [
+    "sid",
+    "name",
+    "city",
+    "did",
+    "mentor"
+   ],
+   "rows": [
+    [
+     "1",
+     "Asha",
+     "Pune",
+     "D1",
+     "NULL"
+    ],
+    [
+     "2",
+     "Ravi",
+     "Delhi",
+     "D1",
+     "1"
+    ],
+    [
+     "3",
+     "Meena",
+     "Pune",
+     "D2",
+     "1"
+    ],
+    [
+     "4",
+     "Kabir",
+     "Delhi",
+     "NULL",
+     "2"
+    ],
+    [
+     "5",
+     "Zoya",
+     "Pune",
+     "D2",
+     "3"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "**Course**"
+  },
+  {
+   "t": "table",
+   "head": [
+    "cid",
+    "title",
+    "did",
+    "credits"
+   ],
+   "rows": [
+    [
+     "C1",
+     "DBMS",
+     "D1",
+     "4"
+    ],
+    [
+     "C2",
+     "OS",
+     "D1",
+     "4"
+    ],
+    [
+     "C3",
+     "Algebra",
+     "D2",
+     "3"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "**Enrol** (who takes which course)"
+  },
+  {
+   "t": "table",
+   "head": [
+    "sid",
+    "cid",
+    "marks"
+   ],
+   "rows": [
+    [
+     "1",
+     "C1",
+     "80"
+    ],
+    [
+     "1",
+     "C2",
+     "70"
+    ],
+    [
+     "1",
+     "C3",
+     "90"
+    ],
+    [
+     "2",
+     "C1",
+     "60"
+    ],
+    [
+     "2",
+     "C2",
+     "NULL"
+    ],
+    [
+     "3",
+     "C1",
+     "75"
+    ],
+    [
+     "3",
+     "C3",
+     "85"
+    ],
+    [
+     "5",
+     "C3",
+     "50"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "**NULL** means \"no value\": unknown or not applicable. Kabir (4) has not chosen a department. Ravi (2) has no marks yet in C2."
+  },
+  {
+   "t": "h",
+   "text": "The words"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Formal word",
+    "Everyday word",
+    "In Student"
+   ],
+   "rows": [
+    [
+     "Relation",
+     "table",
+     "Student"
+    ],
+    [
+     "Tuple",
+     "row",
+     "(1, Asha, Pune, D1, NULL)"
+    ],
+    [
+     "Attribute",
+     "column",
+     "city"
+    ],
+    [
+     "Domain",
+     "allowed values of a column",
+     "whole numbers for sid"
+    ],
+    [
+     "Degree or arity",
+     "number of attributes",
+     "5"
+    ],
+    [
+     "Cardinality",
+     "number of tuples",
+     "5"
+    ],
+    [
+     "Schema",
+     "the design",
+     "Student(sid, name, city, did, mentor)"
+    ],
+    [
+     "Instance",
+     "the rows at this moment",
+     "the five rows above"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "A relation is a **set** of tuples. So by definition it has no duplicate tuples and no row order. Real SQL tables are looser: a table with no key may hold the same row twice."
+  },
+  {
+   "t": "h",
+   "text": "Keys"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Superkey**: a set of attributes that is different for every tuple. {sid} is one. {sid, name} is also one, because adding a column cannot create a repeat.",
+    "**Candidate key**: a **minimal** superkey. If you remove any attribute, it stops being a superkey. {sid, name} is not minimal.",
+    "**Primary key**: the candidate key you choose. The others are **alternate keys**. In Dept both `did` and `dname` are candidate keys.",
+    "**Foreign key**: attributes that refer to a key of a table, maybe the same table."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Every relation has a key: tuples are all different, so all attributes together always work in the worst case."
+  },
+  {
+   "t": "note",
+   "title": "One instance cannot prove a key",
+   "text": "In our five rows, `name` never repeats. That is luck. Another Asha may join tomorrow. Keys come from the rules of the real world. An instance can only prove that something is **not** a key: `city` repeats, so it is not."
+  },
+  {
+   "t": "h",
+   "text": "Counting superkeys"
+  },
+  {
+   "t": "p",
+   "text": "Suppose there are n attributes and one candidate key with k attributes. A superkey must contain those k. Each of the other n − k attributes may be in or out: two choices each."
+  },
+  {
+   "t": "formula",
+   "text": "Superkeys = 2ⁿ⁻ᵏ",
+   "where": "n = number of attributes, k = size of the only candidate key."
+  },
+  {
+   "t": "p",
+   "text": "With two candidate keys K1 and K2, add both counts. But sets that contain both keys were counted twice, so subtract them once."
+  },
+  {
+   "t": "formula",
+   "text": "Superkeys = 2^(n − |K1|) + 2^(n − |K2|) − 2^(n − |K1 ∪ K2|)",
+   "where": "Exactly two candidate keys. |K| = number of attributes in K."
+  },
+  {
+   "t": "example",
+   "title": "Two candidate keys",
+   "problem": "R(A, B, C, D, E) has exactly two candidate keys: {A} and {B, C}. How many superkeys?",
+   "steps": [
+    "Contain A: 2⁵⁻¹ = 16.",
+    "Contain B and C: 2⁵⁻² = 8.",
+    "Contain A, B and C (counted twice): 2⁵⁻³ = 4.",
+    "16 + 8 − 4 = 20."
+   ],
+   "answer": "20"
+  },
+  {
+   "t": "p",
+   "text": "How many candidate keys are possible? No candidate key may contain another. The biggest such family takes all subsets of the middle size: **C(n, ⌊n/2⌋)**. Here ⌊n/2⌋ is n/2 rounded down, and C(n, k) is the number of ways to choose k things out of n. For n = 4 that is C(4, 2) = 6."
+  },
+  {
+   "t": "h",
+   "text": "Integrity constraints"
+  },
+  {
+   "t": "p",
+   "text": "A **constraint** is a rule that the database checks at every change. If a change breaks it, the change is refused (or repaired, as you will see)."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Constraint",
+    "Rule",
+    "Change that breaks it"
+   ],
+   "rows": [
+    [
+     "Domain",
+     "value must be from the allowed domain",
+     "credits = 9, when only 1 to 6 is allowed"
+    ],
+    [
+     "Key",
+     "no two tuples with the same key value",
+     "a second student with sid 1"
+    ],
+    [
+     "Entity integrity",
+     "no primary key attribute is NULL",
+     "an Enrol row with cid NULL"
+    ],
+    [
+     "Referential integrity",
+     "a foreign key is NULL or matches an existing key value",
+     "an Enrol row with sid 9"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "**Why no NULL in the primary key?** The key is the name of the row. A row without a name cannot be found or referred to. For a key of two attributes, **both** must be non-NULL."
+  },
+  {
+   "t": "graph",
+   "gapX": 215,
+   "gapY": 140,
+   "nodes": [
+    {
+     "id": "E",
+     "label": "Enrol\n(sid, cid, marks)",
+     "x": 0,
+     "y": 0.5,
+     "shape": "box"
+    },
+    {
+     "id": "S",
+     "label": "Student\n(sid, name, city,\ndid, mentor)",
+     "x": 1.2,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "C",
+     "label": "Course\n(cid, title, did,\ncredits)",
+     "x": 1.2,
+     "y": 1.2,
+     "shape": "box"
+    },
+    {
+     "id": "D",
+     "label": "Dept\n(did, dname)",
+     "x": 2.4,
+     "y": 0.5,
+     "shape": "box",
+     "hl": true
+    }
+   ],
+   "edges": [
+    {
+     "from": "E",
+     "to": "S",
+     "label": "sid"
+    },
+    {
+     "from": "E",
+     "to": "C",
+     "label": "cid"
+    },
+    {
+     "from": "S",
+     "to": "D",
+     "label": "did"
+    },
+    {
+     "from": "C",
+     "to": "D",
+     "label": "did"
+    },
+    {
+     "from": "S",
+     "to": "S",
+     "label": "mentor"
+    }
+   ],
+   "caption": "Foreign keys as arrows, from the referencing table to the referenced table. Student has two foreign keys, and one of them points back to Student itself. Dept (highlighted) has no foreign key: it only gets referred to."
+  },
+  {
+   "t": "p",
+   "text": "The arrows show that a table can have **many** foreign keys, and that a foreign key can refer to **its own** table. A foreign key may be NULL, unless it is declared NOT NULL or is part of the primary key. Kabir's `did` may be NULL. In Enrol, `sid` may not."
+  },
+  {
+   "t": "code",
+   "code": "CREATE TABLE Dept   (did TEXT PRIMARY KEY, dname TEXT NOT NULL UNIQUE);\nCREATE TABLE Student(sid INTEGER PRIMARY KEY, name TEXT NOT NULL, city TEXT,\n  did TEXT REFERENCES Dept(did), mentor INTEGER REFERENCES Student(sid));\nCREATE TABLE Course (cid TEXT PRIMARY KEY, title TEXT, did TEXT NOT NULL REFERENCES Dept(did),\n  credits INTEGER CHECK (credits BETWEEN 1 AND 6));\nCREATE TABLE Enrol  (sid INTEGER REFERENCES Student(sid), cid TEXT REFERENCES Course(cid),\n  marks INTEGER, PRIMARY KEY (sid, cid));"
+  },
+  {
+   "t": "p",
+   "text": "How to read it: `PRIMARY KEY` gives the primary key. `REFERENCES Student(sid)` makes a foreign key to that column. `UNIQUE` means that no value repeats. `NOT NULL` forbids NULL. `dname` has both, so it is an alternate key. A key of two attributes is written at the end, as in Enrol."
+  },
+  {
+   "t": "p",
+   "text": "`CHECK (condition)` tests each new or changed row. The change is refused if the condition is **false**. So credits = 9 is refused. But if `credits` is NULL, the condition is neither true nor false but **unknown**, and the row is accepted. Add NOT NULL if you do not want that."
+  },
+  {
+   "t": "h",
+   "text": "Which operations are dangerous?"
+  },
+  {
+   "t": "p",
+   "text": "For the arrow Enrol → Student, Enrol is the **referencing** (child) table and Student is the **referenced** (parent) table. A violation is an arrow that points to nothing."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Operation",
+    "On child (Enrol)",
+    "On parent (Student)"
+   ],
+   "rows": [
+    [
+     "INSERT",
+     "can violate: the new row may point to nothing",
+     "safe"
+    ],
+    [
+     "DELETE",
+     "safe: an arrow disappears",
+     "can violate: the target disappears"
+    ],
+    [
+     "UPDATE",
+     "can violate, if the foreign key changes",
+     "can violate, if the referenced key changes"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "A self-referencing table such as Student is child and parent at once. So the word \"safe\" in the table does not hold for it. Deleting student 1 removes a row that has the foreign key `mentor`, but it also removes the target of Ravi's and Meena's `mentor`. That breaks referential integrity. The rule \"a delete from the child table is always safe\" is true only when child and parent are **different** tables."
+  },
+  {
+   "t": "p",
+   "text": "When a parent row is deleted, you choose the action in the table definition:"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**RESTRICT / NO ACTION**: refuse the delete. NO ACTION is the default.",
+    "**ON DELETE CASCADE**: delete the child rows too.",
+    "**ON DELETE SET NULL**: keep the child rows and make their foreign key NULL.",
+    "**ON DELETE SET DEFAULT**: put the default value there."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The same actions exist for ON UPDATE."
+  },
+  {
+   "t": "note",
+   "title": "SET NULL has a limit",
+   "text": "If the foreign key is part of the primary key, it cannot become NULL. In Enrol, `sid` is part of the key. So with ON DELETE SET NULL on Enrol.sid, deleting student 1 is refused, because it would break entity integrity."
+  },
+  {
+   "t": "example",
+   "title": "Cascade delete",
+   "problem": "Every foreign key in our database is ON DELETE CASCADE. You delete the student with sid 3 (Meena). How many rows disappear in total?",
+   "steps": [
+    "Delete student 3.",
+    "Rows whose mentor is 3: student 5 (Zoya). Delete it.",
+    "Rows whose mentor is 5: none. Stop here for Student: 2 rows.",
+    "Enrol rows with sid 3: (3, C1), (3, C3). Enrol rows with sid 5: (5, C3). That is 3 rows.",
+    "Total 2 + 3 = 5."
+   ],
+   "answer": "5 rows"
+  },
+  {
+   "t": "tree",
+   "root": {
+    "label": "Student 3",
+    "shape": "box",
+    "hl": true,
+    "children": [
+     {
+      "label": "Student 5",
+      "shape": "box",
+      "edge": "mentor",
+      "children": [
+       {
+        "label": "Enrol 5, C3",
+        "shape": "box",
+        "edge": "sid"
+       }
+      ]
+     },
+     {
+      "label": "Enrol 3, C1",
+      "shape": "box",
+      "edge": "sid"
+     },
+     {
+      "label": "Enrol 3, C3",
+      "shape": "box",
+      "edge": "sid"
+     }
+    ]
+   },
+   "caption": "The cascade as a tree. Each level uses the key values of the rows deleted one level above. Count all the boxes: 5."
+  },
+  {
+   "t": "note",
+   "title": "Look up the right value",
+   "text": "At each step use the **key** of the deleted row, not its foreign key. Student 3 has mentor 1, but student 1 is not deleted. Cascade moves from parent to child, never back."
+  },
+  {
+   "t": "h",
+   "text": "Three levels of a database"
+  },
+  {
+   "t": "graph",
+   "gapX": 170,
+   "gapY": 85,
+   "nodes": [
+    {
+     "id": "a",
+     "label": "View 1",
+     "x": 0,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "b",
+     "label": "View 2",
+     "x": 1,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "c",
+     "label": "View 3",
+     "x": 2,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "l",
+     "label": "Logical level: relations",
+     "x": 1,
+     "y": 1,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "p",
+     "label": "Physical level: files, indexes",
+     "x": 1,
+     "y": 2,
+     "shape": "box"
+    }
+   ],
+   "edges": [
+    {
+     "from": "a",
+     "to": "l",
+     "dir": false
+    },
+    {
+     "from": "b",
+     "to": "l",
+     "dir": false
+    },
+    {
+     "from": "c",
+     "to": "l",
+     "dir": false
+    },
+    {
+     "from": "l",
+     "to": "p",
+     "dir": false
+    }
+   ],
+   "caption": "The external (view) level shows each user only a part. A view is a virtual table that is defined by a query. The logical level holds all the tables. The physical level stores them on disk."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Physical data independence**: you can change storage, for example add an index, and the logical schema stays the same.",
+    "**Logical data independence**: you can change the logical schema, for example split a table, and the views stay the same. This is **harder**, because views and programs are written directly on top of the tables."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Count the superkeys.** First find all candidate keys. One key: 2ⁿ⁻ᵏ. Two keys: add both counts and subtract the count for their union. With three or more keys the two-key formula fails. Then use inclusion-exclusion (see the chapter on functional dependencies).",
+    "**True or false about foreign keys.** Test each sentence with Student: it has two foreign keys, one points to its own table, and both may be NULL. This kills the usual false statements (\"at most one\", \"must refer to another table\", \"never NULL\").",
+    "**Which change can break referential integrity?** Think of arrows from child to parent. Child: INSERT and UPDATE. Parent: DELETE and UPDATE. If the table refers to itself, all of them can.",
+    "**Cascade delete.** Make a list of deleted key values. For each value find the rows that refer to it, delete them, add **their** keys to the list. Stop when nothing new appears. Look in every table that has such a foreign key.",
+    "**Match the levels.** View = external, relations = logical, files and indexes = physical.",
+    "**Degree or cardinality?** Degree counts columns, cardinality counts rows."
+   ]
+  },
+  {
+   "t": "summary",
+   "items": [
+    "A relation is a set of tuples: no duplicates and no order. SQL tables may have duplicates if there is no key.",
+    "Degree (arity) is the number of attributes. Cardinality is the number of tuples.",
+    "A superkey is different for every tuple. A candidate key is a superkey from which nothing can be removed. The primary key is the chosen candidate key.",
+    "Number of superkeys with one candidate key: 2ⁿ⁻ᵏ (n attributes, k in the key). With two keys: 2^(n−|K1|) + 2^(n−|K2|) − 2^(n−|K1 ∪ K2|).",
+    "With n attributes there can be at most C(n, ⌊n/2⌋) candidate keys.",
+    "Entity integrity: no attribute of the primary key is NULL.",
+    "Referential integrity: a foreign key is NULL or equals an existing key value. It may point to its own table, and a table may have many foreign keys.",
+    "Danger for referential integrity: INSERT and UPDATE on the child table, DELETE and UPDATE on the parent table.",
+    "ON DELETE: NO ACTION or RESTRICT refuses, CASCADE deletes the children too, SET NULL and SET DEFAULT change the foreign key.",
+    "Levels: external (views), logical (relations), physical (files, indexes). Physical data independence is easier to get than logical data independence.",
+    "Main trap: a table with some rows can prove that something is not a key. It can never prove that something is a key."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Check yourself"
+  },
+  {
+   "t": "check",
+   "q": "A relation has 6 attributes and exactly two candidate keys, {A, B} and {B, C}. How many superkeys?",
+   "a": "2⁶⁻² + 2⁶⁻² − 2⁶⁻³ = 16 + 16 − 8 = 24. The union {A, B, C} has 3 attributes, because B is shared."
+  },
+  {
+   "t": "check",
+   "q": "Relation S(A, B, C, D) has one candidate key {A}. How many superkeys?",
+   "a": "2⁴⁻¹ = 8. A is always in, and B, C, D are free."
+  },
+  {
+   "t": "check",
+   "q": "With no ON DELETE action given, can you delete department D3? And D1?",
+   "a": "D3 (Physics): yes, no row refers to it. D1 (CS): no, two students and two courses refer to it."
+  },
+  {
+   "t": "check",
+   "q": "Now `mentor` is ON DELETE SET NULL and Enrol.sid is ON DELETE CASCADE. You delete student 3. What happens?",
+   "a": "Student 3 and her two Enrol rows go: 3 rows. Zoya (5) stays, but her mentor becomes NULL. Zoya's Enrol row stays too."
+  },
+  {
+   "t": "check",
+   "q": "Can a new Enrol row (2, C3, NULL) be inserted?",
+   "a": "Yes. Student 2 and course C3 exist, the pair (2, C3) is new, and marks may be NULL because it is not part of the key."
+  }
+ ]
+}

@@ -1,0 +1,497 @@
+{
+ "id": "cn-fragmentation",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "The problem: big packets, small links"
+  },
+  {
+   "t": "p",
+   "text": "An IP packet, also called a **datagram**, crosses many kinds of links. Each link has a largest packet it can carry, the **MTU** (maximum transmission unit). For Ethernet it is 1500 bytes. The MTU **includes the IP header**. What if a router gets a packet of 3500 bytes and the next link has MTU 1000? IPv4 cuts the packet into smaller packets, called **fragments**. The destination puts them together again. To make this possible, the header needs some special fields."
+  },
+  {
+   "t": "h",
+   "text": "The IPv4 header"
+  },
+  {
+   "t": "p",
+   "text": "The header is drawn in rows of 32 bits (4 bytes). Without options there are 5 rows = **20 bytes**."
+  },
+  {
+   "t": "cells",
+   "tight": true,
+   "caption": "IPv4 header. The number on top is the size in bits. The highlighted fields are used for fragmentation.",
+   "rows": [
+    {
+     "cells": [
+      {
+       "v": "Version",
+       "w": 4,
+       "top": "4"
+      },
+      {
+       "v": "IHL",
+       "w": 4,
+       "top": "4"
+      },
+      {
+       "v": "Type of service",
+       "w": 8,
+       "top": "8"
+      },
+      {
+       "v": "Total Length",
+       "w": 16,
+       "hl": true,
+       "top": "16"
+      }
+     ]
+    },
+    {
+     "cells": [
+      {
+       "v": "Identification",
+       "w": 16,
+       "hl": true,
+       "top": "16"
+      },
+      {
+       "v": "Flags",
+       "w": 3,
+       "hl": true,
+       "top": "3"
+      },
+      {
+       "v": "Fragment Offset",
+       "w": 13,
+       "hl": true,
+       "top": "13"
+      }
+     ]
+    },
+    {
+     "cells": [
+      {
+       "v": "TTL",
+       "w": 8,
+       "top": "8"
+      },
+      {
+       "v": "Protocol",
+       "w": 8,
+       "top": "8"
+      },
+      {
+       "v": "Header Checksum",
+       "w": 16,
+       "top": "16"
+      }
+     ]
+    },
+    {
+     "cells": [
+      {
+       "v": "Source IP address",
+       "w": 32,
+       "top": "32"
+      }
+     ]
+    },
+    {
+     "cells": [
+      {
+       "v": "Destination IP address",
+       "w": 32,
+       "top": "32"
+      }
+     ]
+    },
+    {
+     "cells": [
+      {
+       "v": "Options (0 to 40 bytes)",
+       "w": 32
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**IHL** (header length): counts in units of **4 bytes**. It has 4 bits and goes from 5 (20 bytes) to 15 (60 bytes).",
+    "**Total Length**: header + data in **bytes**. 16 bits, so the largest datagram is 65,535 bytes.",
+    "**Identification**: a number that is the same in all fragments of one datagram.",
+    "**Flags**: DF (do not fragment) and MF (more fragments). The third bit is reserved.",
+    "**Fragment Offset**: where this data belongs in the original data, in units of **8 bytes**.",
+    "**TTL** (time to live): each router lowers it by at least 1. At 0 the packet is dropped. This kills packets that run in circles.",
+    "**Protocol**: who gets the data. ICMP (error and control messages) 1, IGMP (multicast groups) 2, TCP 6, UDP 17, OSPF (routing) 89. RIP is not here because it runs over UDP.",
+    "**Header Checksum**: covers the header only. Every router must compute it again, because TTL changes."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Why is the offset in units of 8? The largest data position is about 65,535, which needs 16 bits. But 3 bits are used by the flags, so only 13 are left. 13 bits count up to 8191, and 8191 × 8 = 65,528. So units of 8 = 2³ bytes cover everything. The price: **every fragment except the last must carry a multiple of 8 data bytes**, or the next one could not write its position."
+  },
+  {
+   "t": "h",
+   "text": "How to cut"
+  },
+  {
+   "t": "p",
+   "text": "Let H be the IP header size, usually 20. Each fragment is a full IP packet with its own header. So the room for data is MTU - H. Round this **down** to a multiple of 8:"
+  },
+  {
+   "t": "formula",
+   "text": "Data per full fragment m = 8 × floor((MTU - H)/8)",
+   "where": "For all fragments except the last. floor means round down."
+  },
+  {
+   "t": "formula",
+   "text": "Number of fragments = ceil(D/m)",
+   "where": "D = data bytes of the datagram without its IP header, D > MTU - H. ceil means round up. It is exact when MTU - H is a multiple of 8. If not, check the last piece by hand."
+  },
+  {
+   "t": "formula",
+   "text": "Offset of fragment i = i × m/8",
+   "where": "i counts from 0, and all earlier fragments are full."
+  },
+  {
+   "t": "example",
+   "title": "Cut one datagram",
+   "problem": "A datagram of 3500 bytes (header 20) must cross a link with MTU 1000. Give all fragments.",
+   "steps": [
+    "D = 3500 - 20 = 3480 bytes of data.",
+    "MTU - H = 980. 980/8 = 122.5, so m = 8 × 122 = 976.",
+    "3480 - 976 = 2504. 2504 - 976 = 1528. 1528 - 976 = 552. 552 fits, so it is the last piece.",
+    "Offsets: 0, 976/8 = 122, 244, 366.",
+    "Total lengths: 976 + 20 = 996 three times, and 552 + 20 = 572.",
+    "Check: 8 × 366 + 552 = 2928 + 552 = 3480."
+   ],
+   "answer": "4 fragments: 996, 996, 996 and 572 bytes"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Fragment",
+    "Total Length",
+    "Data bytes",
+    "Offset field",
+    "MF"
+   ],
+   "rows": [
+    [
+     "1",
+     "996",
+     "0 to 975",
+     "0",
+     "1"
+    ],
+    [
+     "2",
+     "996",
+     "976 to 1951",
+     "122",
+     "1"
+    ],
+    [
+     "3",
+     "996",
+     "1952 to 2927",
+     "244",
+     "1"
+    ],
+    [
+     "4",
+     "572",
+     "2928 to 3479",
+     "366",
+     "0"
+    ]
+   ]
+  },
+  {
+   "t": "cells",
+   "tight": false,
+   "caption": "The original data on top and its four parts below. The number on top is the offset field (first byte / 8). Each part gets its own 20 byte IP header.",
+   "rows": [
+    {
+     "label": "Original",
+     "cells": [
+      {
+       "v": "IP",
+       "w": 1,
+       "hl": true
+      },
+      {
+       "v": "3480 bytes of data",
+       "w": 10
+      }
+     ]
+    },
+    {
+     "label": "F1",
+     "cells": [
+      {
+       "v": "IP",
+       "w": 1,
+       "hl": true
+      },
+      {
+       "v": "976 bytes",
+       "w": 2.8045977011494254,
+       "top": "offset 0"
+      }
+     ]
+    },
+    {
+     "label": "F2",
+     "cells": [
+      {
+       "v": "IP",
+       "w": 1,
+       "hl": true
+      },
+      {
+       "v": "976 bytes",
+       "w": 2.8045977011494254,
+       "top": "offset 122"
+      }
+     ]
+    },
+    {
+     "label": "F3",
+     "cells": [
+      {
+       "v": "IP",
+       "w": 1,
+       "hl": true
+      },
+      {
+       "v": "976 bytes",
+       "w": 2.8045977011494254,
+       "top": "offset 244"
+      }
+     ]
+    },
+    {
+     "label": "F4",
+     "cells": [
+      {
+       "v": "IP",
+       "w": 1,
+       "hl": true
+      },
+      {
+       "v": "552 bytes",
+       "w": 1.5862068965517242,
+       "top": "offset 366"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "MF is 1 while more data follows and 0 at the end. So you can recognise every kind of packet:"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Offset",
+    "MF",
+    "Meaning"
+   ],
+   "rows": [
+    [
+     "0",
+     "0",
+     "not fragmented"
+    ],
+    [
+     "0",
+     "1",
+     "first fragment"
+    ],
+    [
+     "more than 0",
+     "1",
+     "middle fragment"
+    ],
+    [
+     "more than 0",
+     "0",
+     "last fragment"
+    ]
+   ]
+  },
+  {
+   "t": "note",
+   "title": "A small exception",
+   "text": "The last fragment does not need a multiple of 8, so it may use the full MTU - H. Take D = 2932 and MTU 1000. Then m = 976 and 2932/976 = 3.004, so the formula says 4. But after two pieces 2932 - 1952 = 980 bytes are left, and 980 fits. So 3 fragments are enough. If MTU - 20 is not a multiple of 8, subtract by hand at the end."
+  },
+  {
+   "t": "h",
+   "text": "Reading a fragment"
+  },
+  {
+   "t": "p",
+   "text": "Many questions go the other way: you see the header fields and must find the byte numbers."
+  },
+  {
+   "t": "formula",
+   "text": "First byte = 8 × offset     Last byte = 8 × offset + data - 1",
+   "where": "Data = Total Length - 4 × IHL. Byte numbers start at 0. For the last fragment (MF = 0), original data size = 8 × offset + data."
+  },
+  {
+   "t": "example",
+   "title": "From header to byte numbers",
+   "problem": "A fragment has IHL = 6, Total Length = 1044, Offset = 300 and MF = 0. Which data bytes does it carry, and how much data had the original datagram?",
+   "steps": [
+    "Header = 4 × 6 = 24 bytes (there are 4 bytes of options). Do not take 20 without looking.",
+    "Data = 1044 - 24 = 1020 bytes.",
+    "First byte = 8 × 300 = 2400.",
+    "Last byte = 2400 + 1020 - 1 = 3419.",
+    "MF = 0, so this is the last piece. Original data = 2400 + 1020 = 3420 bytes."
+   ],
+   "answer": "Bytes 2400 to 3419. The original had 3420 data bytes"
+  },
+  {
+   "t": "h",
+   "text": "Fragments of fragments"
+  },
+  {
+   "t": "p",
+   "text": "**Any router** on the way, or the source, can cut. A fragment can be cut again if a later link is even smaller. The offset is always counted from the start of the **original** data. MF stays 1 in all new pieces, unless the piece holds the end of the original datagram."
+  },
+  {
+   "t": "p",
+   "text": "But only the **final destination** joins the fragments. Routers do not, because fragments may take different paths, and storing them would cost memory and time. So if a later link is larger, nothing changes."
+  },
+  {
+   "t": "example",
+   "title": "Two links in a row, with UDP",
+   "problem": "An application sends 2992 bytes in one UDP message. The IP header has 20 bytes. The first link has MTU 1500, the second has MTU 700. How many fragments arrive?",
+   "steps": [
+    "UDP adds an 8 byte header: D = 2992 + 8 = 3000 bytes.",
+    "Link 1: m = 1480 (a multiple of 8). Pieces: 1480, 1480, 40. Offsets 0, 185, 370.",
+    "Link 2: 700 - 20 = 680 = 8 × 85, so m = 680.",
+    "1480 becomes 680 + 680 + 120. This happens twice: 6 pieces.",
+    "40 + 20 = 60 bytes fits, so it stays 1 piece.",
+    "Total = 3 + 3 + 1 = 7.",
+    "Cutting 3000 directly by 680 would give 5. That is wrong here, because the router cuts each fragment alone."
+   ],
+   "answer": "7 fragments"
+  },
+  {
+   "t": "tree",
+   "caption": "Data bytes in each piece, with the offset field below. MF is 0 only in the piece that holds the end of the original data (highlighted).",
+   "root": {
+    "label": "3000",
+    "shape": "box",
+    "children": [
+     {
+      "label": "1480\noff 0",
+      "shape": "box",
+      "children": [
+       {
+        "label": "680\noff 0",
+        "shape": "box"
+       },
+       {
+        "label": "680\noff 85",
+        "shape": "box"
+       },
+       {
+        "label": "120\noff 170",
+        "shape": "box"
+       }
+      ]
+     },
+     {
+      "label": "1480\noff 185",
+      "shape": "box",
+      "children": [
+       {
+        "label": "680\noff 185",
+        "shape": "box"
+       },
+       {
+        "label": "680\noff 270",
+        "shape": "box"
+       },
+       {
+        "label": "120\noff 355",
+        "shape": "box"
+       }
+      ]
+     },
+     {
+      "label": "40\noff 370",
+      "shape": "box",
+      "hl": true
+     }
+    ]
+   }
+  },
+  {
+   "t": "p",
+   "text": "For the pieces of the second big fragment, start at its own offset: 185, then 185 + 85 = 270, then 270 + 85 = 355."
+  },
+  {
+   "t": "h",
+   "text": "Putting it together, and losing a piece"
+  },
+  {
+   "t": "p",
+   "text": "The destination collects packets with the same **source, destination, protocol and identification**. It sorts them by offset. The piece with MF = 0 tells where the end is. The order of arrival does not matter."
+  },
+  {
+   "t": "p",
+   "text": "If one fragment is lost, the **whole datagram** is lost. IP never sends anything again, and a router keeps no copy. If TCP was used, the TCP at the source sends the **whole segment** again. So more fragments mean more risk: with 4 fragments and a loss chance of 0.01 for each (independent), all arrive with probability 0.99⁴ = 0.9606."
+  },
+  {
+   "t": "p",
+   "text": "Fragments also cost bytes. Each new one needs its own header: extra bytes = (number of fragments - 1) × H, with no options. For the 4 fragments above that is 3 × 20 = 60 bytes."
+  },
+  {
+   "t": "p",
+   "text": "If **DF = 1** and the packet is too big, the router must not cut it. It drops the packet and sends an ICMP error message to the source. The source can then use smaller packets."
+  },
+  {
+   "t": "p",
+   "text": "One more exam point: the TCP or UDP header sits at the start of the IP data. So only the **first fragment** contains it. From any other fragment you cannot read the port numbers."
+  },
+  {
+   "t": "note",
+   "title": "Method for the exam",
+   "text": "1. D = total length - header. Add 8 for a UDP header if the size is UDP data. 2. m = MTU - 20, rounded down to a multiple of 8. 3. Subtract m until the rest fits in MTU - 20. 4. Offset = first byte / 8, and total length = piece + header."
+  },
+  {
+   "t": "check",
+   "q": "A link has MTU 620 and the header has 20 bytes. How much data is in a full fragment, and what is the offset of the third one?",
+   "a": "600 is a multiple of 8, so m = 600. The third fragment starts at byte 1200, so its offset is 1200/8 = 150."
+  },
+  {
+   "t": "check",
+   "q": "A fragment has offset 0 and MF = 1. Can you know the size of the original datagram from it?",
+   "a": "No. You know only that it is the first piece and that more follow. The size comes from the last piece: 8 × offset + its data."
+  },
+  {
+   "t": "check",
+   "q": "Path: MTU 1500, then 600, then 1500. Where are fragments joined?",
+   "a": "Only at the final destination. The router before the last link does not join them, although they would fit in a larger packet."
+  },
+  {
+   "t": "check",
+   "q": "Which header fields differ between two fragments of the same datagram made by one router?",
+   "a": "Offset, checksum, and often Total Length and MF. Identification, source, destination and protocol are equal."
+  },
+  {
+   "t": "check",
+   "q": "One of 5 fragments of a TCP segment is lost. What is sent again, and by whom?",
+   "a": "The TCP at the source sends the whole segment again. No router keeps or repeats fragments."
+  }
+ ]
+}

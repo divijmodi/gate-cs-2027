@@ -1,0 +1,847 @@
+{
+ "id": "compiler-lr",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "The idea: build the tree from the leaves"
+  },
+  {
+   "t": "p",
+   "text": "A top-down parser must guess a rule before it has seen the text that belongs to it. A **bottom-up parser** waits. It reads tokens, puts them on a **stack**, and only when the full right side of a rule is lying on top of the stack does it replace it by the left side. So it can decide later and with more knowledge. This is why it can handle more grammars. Left recursion is no problem for it."
+  },
+  {
+   "t": "p",
+   "text": "It uses four actions:"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Shift**: move the next token to the stack.",
+    "**Reduce** by A → α: α is on top of the stack; take it off and put A there.",
+    "**Accept**: only the start symbol is left and the input is finished.",
+    "**Error**: no action is possible."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Take the grammar E → E + T | T, T → id and the input `id + id`:"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Stack",
+    "Input left",
+    "Action"
+   ],
+   "rows": [
+    [
+     "(empty)",
+     "id + id $",
+     "shift"
+    ],
+    [
+     "id",
+     "+ id $",
+     "reduce T → id"
+    ],
+    [
+     "T",
+     "+ id $",
+     "reduce E → T"
+    ],
+    [
+     "E",
+     "+ id $",
+     "shift"
+    ],
+    [
+     "E +",
+     "id $",
+     "shift"
+    ],
+    [
+     "E + id",
+     "$",
+     "reduce T → id"
+    ],
+    [
+     "E + T",
+     "$",
+     "reduce E → E + T"
+    ],
+    [
+     "E",
+     "$",
+     "accept"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Read the reductions from the last to the first: E ⇒ E + T ⇒ E + id ⇒ T + id ⇒ id + id. At each step the rightmost variable was replaced. So a bottom-up parser follows a **rightmost derivation in reverse**. That is what **LR** means: scan **L**eft to right, **R**ightmost derivation in reverse."
+  },
+  {
+   "t": "tree",
+   "caption": "The parse tree of id + id. The numbers show the order in which the reductions create the nodes: children always before parents.",
+   "root": {
+    "label": "E (4)",
+    "shape": "box",
+    "hl": true,
+    "children": [
+     {
+      "label": "E (2)",
+      "shape": "box",
+      "hl": true,
+      "children": [
+       {
+        "label": "T (1)",
+        "shape": "box",
+        "hl": true,
+        "children": [
+         {
+          "label": "id",
+          "shape": "box"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "+",
+      "shape": "box"
+     },
+     {
+      "label": "T (3)",
+      "shape": "box",
+      "hl": true,
+      "children": [
+       {
+        "label": "id",
+        "shape": "box"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "t": "p",
+   "text": "The **handle** is the right side that must be reduced next, at its exact place. When it is time to reduce, the handle is always on top of the stack, never deeper. Choosing the right handle is the hard part. In the table, at stack `E + T`, the T must not be reduced to E by E → T, although T alone is also a right side: E + E leads nowhere."
+  },
+  {
+   "t": "p",
+   "text": "A **viable prefix** is a row of symbols that can be on the stack of a correct run: a beginning of a right sentential form that does not go past the end of the handle. Here E, E +, E + T are viable prefixes, but E + E is not."
+  },
+  {
+   "t": "formula",
+   "text": "number of shifts = n        number of reductions ≤ n − 1",
+   "where": "n = number of tokens of a correct input. The limit n − 1 holds if the grammar has no ε-rules and no rules with a single symbol on the right side, and the added start rule is not counted: then every reduction makes the row at least one symbol shorter, from n down to 1."
+  },
+  {
+   "t": "h",
+   "text": "Items: remembering where we are"
+  },
+  {
+   "t": "p",
+   "text": "How can the parser know the handle? It keeps track of all rules it could be inside. An **LR(0) item** is a rule with a dot. E → E • + T means: \"E is already on the stack, now I expect + T\". E → E + T • is a **completed item**: the whole right side is there and can be reduced. For an ε-rule the only item is A → •, which is complete from the start."
+  },
+  {
+   "t": "p",
+   "text": "First add a new start rule S' → S (here E' → E). The grammar is then called **augmented**. It gives a clear end: completing this rule means accept. Two operations build the states:"
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "**Closure**: if the dot stands before a variable B (as in A → α • B β), then the parser is also at the beginning of every rule of B. Add B → • γ for all rules of B. Repeat for new variables.",
+    "**GOTO(I, X)**: take the items of state I with the dot directly before X, move the dot over X, then take the closure. This is the state after X has been put on the stack. The moved items are the **kernel** of the new state."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Start with the closure of E' → • E and use GOTO on every symbol until no new state appears:"
+  },
+  {
+   "t": "graph",
+   "gapX": 88,
+   "caption": "The LR(0) automaton of E → E + T | T, T → id. Highlighted: states that contain a completed item.",
+   "nodes": [
+    {
+     "id": "0",
+     "label": "I0\nE' → •E\nE → •E+T\nE → •T\nT → •id",
+     "x": 0,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "1",
+     "label": "I1\nE' → E•\nE → E•+T",
+     "x": 2,
+     "y": 0,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "4",
+     "label": "I4\nE → E+•T\nT → •id",
+     "x": 4,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "5",
+     "label": "I5\nE → E+T•",
+     "x": 6,
+     "y": 0,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "2",
+     "label": "I2\nE → T•",
+     "x": 0,
+     "y": 1.9,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "3",
+     "label": "I3\nT → id•",
+     "x": 2.6,
+     "y": 1.9,
+     "shape": "box",
+     "hl": true
+    }
+   ],
+   "edges": [
+    {
+     "from": "0",
+     "to": "1",
+     "label": "E"
+    },
+    {
+     "from": "0",
+     "to": "2",
+     "label": "T"
+    },
+    {
+     "from": "0",
+     "to": "3",
+     "label": "id"
+    },
+    {
+     "from": "1",
+     "to": "4",
+     "label": "+"
+    },
+    {
+     "from": "4",
+     "to": "5",
+     "label": "T"
+    },
+    {
+     "from": "4",
+     "to": "3",
+     "label": "id"
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "This finite automaton accepts exactly the viable prefixes. So the parser only has to remember the state numbers on its stack. The top state tells it what is possible now."
+  },
+  {
+   "t": "h",
+   "text": "The parsing table"
+  },
+  {
+   "t": "p",
+   "text": "The table has two parts. **ACTION** has the terminals and $ as columns; **GOTO** has the variables."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "An arrow on a terminal a from state i to j: ACTION[i, a] = shift j, written s j.",
+    "An arrow on a variable A from i to j: GOTO[i, A] = j.",
+    "State i contains S' → S •: ACTION[i, $] = accept.",
+    "State i contains another completed item A → α •: write \"reduce by A → α\" (r and the rule number). **In which columns?** This is the main difference between LR(0), SLR(1), LALR(1) and CLR(1). (CLR(1) also has more states, as you will see.)"
+   ]
+  },
+  {
+   "t": "p",
+   "text": "**LR(0)** looks at no token: it writes the reduction in **every** terminal column and $. Rules: 1 is E → E + T, 2 is E → T, 3 is T → id."
+  },
+  {
+   "t": "table",
+   "head": [
+    "State",
+    "id",
+    "+",
+    "$",
+    "E",
+    "T"
+   ],
+   "rows": [
+    [
+     "0",
+     "s3",
+     "",
+     "",
+     "1",
+     "2"
+    ],
+    [
+     "1",
+     "",
+     "s4",
+     "acc",
+     "",
+     ""
+    ],
+    [
+     "2",
+     "r2",
+     "r2",
+     "r2",
+     "",
+     ""
+    ],
+    [
+     "3",
+     "r3",
+     "r3",
+     "r3",
+     "",
+     ""
+    ],
+    [
+     "4",
+     "s3",
+     "",
+     "",
+     "",
+     "5"
+    ],
+    [
+     "5",
+     "r1",
+     "r1",
+     "r1",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "To run it, keep states on the stack. On a shift push the new state. On a reduction by A → α, pop as many states as α has symbols, look at the state now on top, and push GOTO[that state, A]."
+  },
+  {
+   "t": "table",
+   "head": [
+    "State stack",
+    "Symbols",
+    "Input left",
+    "Action"
+   ],
+   "rows": [
+    [
+     "0",
+     "(empty)",
+     "id + id $",
+     "shift"
+    ],
+    [
+     "0 3",
+     "id",
+     "+ id $",
+     "reduce T → id"
+    ],
+    [
+     "0 2",
+     "T",
+     "+ id $",
+     "reduce E → T"
+    ],
+    [
+     "0 1",
+     "E",
+     "+ id $",
+     "shift"
+    ],
+    [
+     "0 1 4",
+     "E +",
+     "id $",
+     "shift"
+    ],
+    [
+     "0 1 4 3",
+     "E + id",
+     "$",
+     "reduce T → id"
+    ],
+    [
+     "0 1 4 5",
+     "E + T",
+     "$",
+     "reduce E → E + T"
+    ],
+    [
+     "0 1",
+     "E",
+     "$",
+     "accept"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "For example, at stack 0 1 4 3 the parser reduces by T → id. It pops one state (3). State 4 is on top, and GOTO[4, T] = 5."
+  },
+  {
+   "t": "h",
+   "text": "Conflicts"
+  },
+  {
+   "t": "p",
+   "text": "If a cell gets two actions, the grammar does not belong to that class."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Shift-reduce conflict** (SR): shift and reduce in the same cell.",
+    "**Reduce-reduce conflict** (RR): two different reductions in the same cell.",
+    "There is no shift-shift conflict, because GOTO gives one state for each symbol."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Look at the grammar E → T + E | T, T → id. After T the state is {E → T • + E, E → T •}. LR(0) reduces in all columns, also in the + column, where there is a shift. So there is an SR conflict: not LR(0). But a look at the next token would settle it."
+  },
+  {
+   "t": "h",
+   "text": "SLR(1): reduce only on FOLLOW"
+  },
+  {
+   "t": "p",
+   "text": "If we reduce to A, the next token must be something that can come after A. So **SLR(1)** (simple LR) writes A → α only in the columns of **FOLLOW(A)**. The states are the same as for LR(0). In our example FOLLOW(E) = {$}. The reduction goes only to $, the shift is on +, and the conflict is gone. This grammar is SLR(1) but not LR(0)."
+  },
+  {
+   "t": "formula",
+   "text": "SLR(1) needs, in every state:\n(1) for A → α • and a shift on t:  t is not in FOLLOW(A)\n(2) for A → α • and B → β •:  FOLLOW(A) ∩ FOLLOW(B) = ∅",
+   "where": "S' → S • counts as accept in the $ column only. So another completed item A → β • beside it clashes with it if $ is in FOLLOW(A)."
+  },
+  {
+   "t": "example",
+   "title": "Two completed items in one state",
+   "problem": "S → pAq | pr | sAr, A → t | r. Is it LR(0)? SLR(1)?",
+   "steps": [
+    "After p, r the state is {S → pr •, A → r •}. Two completed items: RR conflict in LR(0).",
+    "FOLLOW(S) = {$}. FOLLOW(A) = {q, r}.",
+    "They share nothing, so SLR(1) knows what to do: on $ reduce to S, on q or r reduce to A.",
+    "No other state has a completed item together with something else."
+   ],
+   "answer": "Not LR(0), but SLR(1)"
+  },
+  {
+   "t": "h",
+   "text": "When FOLLOW is too rough"
+  },
+  {
+   "t": "p",
+   "text": "FOLLOW(A) collects everything that can come after A **anywhere** in the program. In a certain state only some of these tokens may be possible. The standard example has assignments with pointers: S → L = R | R, L → * R | id, R → L."
+  },
+  {
+   "t": "p",
+   "text": "After L at the start, the state is {S → L • = R, R → L •}. FOLLOW(R) contains = (from L → * R and L = R: something like `*id = id`). So SLR sees \"shift =\" and \"reduce on =\" and has a conflict. But at the **start** of the input, reducing L to R before = is never right: then we would have R =, and no sentential form begins like that. The grammar is fine; FOLLOW is too rough."
+  },
+  {
+   "t": "h",
+   "text": "CLR(1): exact lookaheads"
+  },
+  {
+   "t": "p",
+   "text": "**Canonical LR(1)**, also called CLR(1) or just LR(1), writes the lookahead inside the item: [A → α • β, a]. It means: this rule is being used at a place where a comes after it. A completed item [A → α •, a] is reduced **only on a**. The start item is [S' → • S, $]. The closure must pass the information on:"
+  },
+  {
+   "t": "formula",
+   "text": "from [A → α • B β, a] add [B → • γ, b] for every b in FIRST(βa)",
+   "where": "After B comes β, and if β can vanish, then a comes. GOTO moves the dot and keeps the lookahead."
+  },
+  {
+   "t": "p",
+   "text": "In the assignment example the state after L becomes {[S → L • = R, $], [R → L •, $]}: reduce only on $, shift on =. No conflict."
+  },
+  {
+   "t": "p",
+   "text": "The price is size. Two states can have the same rules and dots but different lookaheads. For S → XX, X → aX | b there are 10 states. The first X is followed by a or b, the second by $, so everything inside X exists twice:"
+  },
+  {
+   "t": "graph",
+   "gapX": 95,
+   "caption": "The LR(1) automaton of S → XX, X → aX | b. The twins 3 and 6, 4 and 7, 8 and 9 differ only in the lookahead.",
+   "nodes": [
+    {
+     "id": "0",
+     "label": "0",
+     "x": 0,
+     "y": 1
+    },
+    {
+     "id": "1",
+     "label": "1",
+     "x": 1,
+     "y": 0
+    },
+    {
+     "id": "2",
+     "label": "2",
+     "x": 1.6,
+     "y": 1
+    },
+    {
+     "id": "5",
+     "label": "5",
+     "x": 2.4,
+     "y": 0
+    },
+    {
+     "id": "3",
+     "label": "3",
+     "x": -1,
+     "y": 2.2,
+     "hl": true
+    },
+    {
+     "id": "8",
+     "label": "8",
+     "x": -2.3,
+     "y": 2.2,
+     "hl": true
+    },
+    {
+     "id": "4",
+     "label": "4",
+     "x": 1,
+     "y": 2.2,
+     "hl": true
+    },
+    {
+     "id": "6",
+     "label": "6",
+     "x": 3.2,
+     "y": 1,
+     "hl": true
+    },
+    {
+     "id": "9",
+     "label": "9",
+     "x": 4.6,
+     "y": 1,
+     "hl": true
+    },
+    {
+     "id": "7",
+     "label": "7",
+     "x": 3.2,
+     "y": 2.2,
+     "hl": true
+    }
+   ],
+   "edges": [
+    {
+     "from": "0",
+     "to": "1",
+     "label": "S"
+    },
+    {
+     "from": "0",
+     "to": "2",
+     "label": "X"
+    },
+    {
+     "from": "0",
+     "to": "3",
+     "label": "a"
+    },
+    {
+     "from": "0",
+     "to": "4",
+     "label": "b"
+    },
+    {
+     "from": "2",
+     "to": "5",
+     "label": "X"
+    },
+    {
+     "from": "2",
+     "to": "6",
+     "label": "a"
+    },
+    {
+     "from": "2",
+     "to": "7",
+     "label": "b"
+    },
+    {
+     "from": "3",
+     "to": "3",
+     "label": "a"
+    },
+    {
+     "from": "3",
+     "to": "8",
+     "label": "X"
+    },
+    {
+     "from": "3",
+     "to": "4",
+     "label": "b"
+    },
+    {
+     "from": "6",
+     "to": "6",
+     "label": "a"
+    },
+    {
+     "from": "6",
+     "to": "9",
+     "label": "X"
+    },
+    {
+     "from": "6",
+     "to": "7",
+     "label": "b"
+    }
+   ]
+  },
+  {
+   "t": "table",
+   "head": [
+    "Twin states",
+    "Same items without lookahead (core)",
+    "Lookaheads"
+   ],
+   "rows": [
+    [
+     "3 and 6",
+     "X → a•X, X → •aX, X → •b",
+     "a, b  /  $"
+    ],
+    [
+     "4 and 7",
+     "X → b•",
+     "a, b  /  $"
+    ],
+    [
+     "8 and 9",
+     "X → aX•",
+     "a, b  /  $"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "LALR(1): merge the twins"
+  },
+  {
+   "t": "p",
+   "text": "**LALR(1)** (lookahead LR) joins all LR(1) states with the same **core** and unites their lookaheads. Here 10 states become 10 − 3 = 7. That is exactly the number of LR(0) states, and this is always so: the cores of the LR(1) states are the LR(0) states. Tools such as **yacc** and bison build LALR tables, because they are small and still strong."
+  },
+  {
+   "t": "formula",
+   "text": "states: LR(0) = SLR(1) = LALR(1) ≤ CLR(1)",
+   "where": "For the same grammar."
+  },
+  {
+   "t": "p",
+   "text": "Merging can do harm. Take S → aAd | bBd | aBe | bAe, A → c, B → c. After a, c the state is {[A → c •, d], [B → c •, e]}. After b, c it is {[A → c •, e], [B → c •, d]}. Each one alone is clear. Merged, both reductions stand on d and on e: two RR conflicts. The grammar is CLR(1) but not LALR(1)."
+  },
+  {
+   "t": "note",
+   "title": "Merging never makes a new shift-reduce conflict",
+   "text": "Suppose the merged state shifts on t and reduces A → α on t. The reduction on t came from one of the old states. That old state has the same core, so it also has the shift on t. So the conflict was already there in CLR(1)."
+  },
+  {
+   "t": "h",
+   "text": "The classes side by side"
+  },
+  {
+   "t": "svg",
+   "caption": "Each class contains the ones inside it. In every ring: a grammar that belongs there and in no smaller class. Outside: an ambiguous grammar.",
+   "svg": "<svg viewBox='0 0 640 330' width='640' height='330'><rect class='nd' x='10' y='10' width='620' height='270' rx='10'/><rect class='nd' x='30' y='64' width='580' height='204' rx='10'/><rect class='nd' x='50' y='118' width='540' height='138' rx='10'/><rect class='hl' x='70' y='172' width='500' height='72' rx='10'/><text x='26' y='32'>CLR(1)</text><text class='el' x='26' y='52'>S → aAd | bBd | aBe | bAe, A → c, B → c</text><text x='46' y='86'>LALR(1)</text><text class='el' x='46' y='106'>S → L = R | R, L → *R | id, R → L</text><text x='66' y='140'>SLR(1)</text><text class='el' x='66' y='160'>E → T + E | T, T → id</text><text class='th' x='86' y='202'>LR(0)</text><text class='th' x='86' y='226'>E → E + T | T, T → id</text><text class='el' x='20' y='312'>In none of them: E → E + E | E * E | id</text></svg>"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "Every **LL(1)** grammar is LR(1), but it may fail to be SLR(1) or even LALR(1). Example: S → aX | Eb | Fc, X → Ec | Fb, E → A, F → A, A → ε is LL(1) and not LALR(1).",
+    "No **ambiguous** grammar is LR(k). But an unambiguous grammar can also fail: S → aSa | bSb | ε is unambiguous, but the parser cannot know where the middle is.",
+    "LR(1) grammars describe exactly the **deterministic context-free languages**. This is about languages; a certain grammar of such a language may still not be LR(1).",
+    "The CLR(1) parser stops on a wrong token before it does any more reductions. SLR and LALR may do some extra reductions first, but none of them ever shifts a wrong token."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Ambiguous grammars in practice"
+  },
+  {
+   "t": "p",
+   "text": "E → E + E | E * E | id is short but ambiguous. Its SLR table has 4 conflict cells: in the state after E + E on + and *, and in the state after E * E on + and *. Yacc lets you solve them with **precedence** (which operator binds tighter) and **associativity** (which side groups first):"
+  },
+  {
+   "t": "table",
+   "head": [
+    "On the stack",
+    "Next token",
+    "Choose",
+    "Reason"
+   ],
+   "rows": [
+    [
+     "E + E",
+     "*",
+     "shift",
+     "* binds tighter"
+    ],
+    [
+     "E + E",
+     "+",
+     "reduce",
+     "+ groups from the left"
+    ],
+    [
+     "E * E",
+     "+",
+     "reduce",
+     "* binds tighter"
+    ],
+    [
+     "E * E",
+     "*",
+     "reduce",
+     "* groups from the left"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Without instructions, yacc shifts in an SR conflict and uses the rule written first in an RR conflict. For the **dangling else** the shift is what we want: the else joins the nearest if."
+  },
+  {
+   "t": "p",
+   "text": "An older method is **operator precedence parsing**. It works for **operator grammars**: no ε-rules and never two variables side by side in a right side. Between two terminals there may be at most one relation (none means a syntax error): <· (the handle begins here, go on shifting), =· (same handle), ·> (the handle ends here, reduce)."
+  },
+  {
+   "t": "h",
+   "text": "Working on typical tasks"
+  },
+  {
+   "t": "example",
+   "title": "Count items in a GOTO",
+   "problem": "S → S , P | P,  P → Q : P | Q,  Q → [ S ] | k, augmented with S' → S. How many items are in GOTO(I0, [ )?",
+   "steps": [
+    "Kernel: Q → [ • S ]. That is 1.",
+    "Dot before S: add S → • S , P and S → • P. Now 3.",
+    "Dot before P: add P → • Q : P and P → • Q. Now 5.",
+    "Dot before Q: add Q → • [ S ] and Q → • k. Now 7.",
+    "No new variable. S' → • S is not added: S' never stands after a dot."
+   ],
+   "answer": "7 items"
+  },
+  {
+   "t": "example",
+   "title": "Count LR(0) conflicts",
+   "problem": "S → ( S ) S | ε. How many shift-reduce conflicts does the LR(0) table have? Is the grammar SLR(1)?",
+   "steps": [
+    "States with the item S → •: every state in which the dot stands before S. These are the start state, the state after \"(\" and the state after \")\".",
+    "Each of them also has S → • ( S ) S, so it shifts on \"(\". LR(0) reduces in every column, also \"(\".",
+    "So 3 conflict cells.",
+    "SLR: FOLLOW(S) = {$, )}. \"(\" is not in it. All conflicts disappear."
+   ],
+   "answer": "3 SR conflicts; the grammar is SLR(1) but not LR(0)"
+  },
+  {
+   "t": "example",
+   "title": "Find the class",
+   "problem": "S → Kn | mKr | mvn, K → v. Which is the smallest class?",
+   "steps": [
+    "The interesting state is after m, v: {S → mv • n, K → v •}. It shifts on n.",
+    "FOLLOW(K) = {n, r}: n from Kn, r from mKr. n is in it. SR conflict: not SLR(1).",
+    "Exact lookahead in this state: K came from mKr, so only r. Shift on n, reduce on r: no conflict.",
+    "After v at the very start the state is {K → v •} alone, lookahead n. It has a different core, so it is not merged."
+   ],
+   "answer": "LALR(1), not SLR(1)"
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**\"Which class?\"** (1) Ambiguous? Then none. (2) Go only to states with a completed item **and** a terminal shift or a second completed item. S' → S • alone with shifts is harmless, but S' → S • together with another completed item is a clash on $ in LR(0). None → LR(0). (3) Test with FOLLOW → SLR. (4) Work out the exact lookaheads of that state. If they are clear after joining states with the same core → LALR. (5) Clear only before joining → CLR. Not clear even then → not LR(1). Usually one or two states decide; you do not need the whole automaton.",
+    "**\"How many items / states?\"** Do closure slowly, one variable at a time, and tick off each variable once. For the number of states list the GOTOs state by state and compare each new kernel with the old ones.",
+    "**\"How many conflicts?\"** For LR(0) every terminal shift in a state with a completed item (other than S' → S •) is one shift-reduce conflict cell. For SLR count only the columns in FOLLOW. Read whether the question wants cells or states.",
+    "**True or false on merging.** New RR conflicts: possible. New SR conflicts: impossible. Fewer states than SLR: no, equal.",
+    "**\"How many reductions?\"** Count the inner nodes of the parse tree. Each one is one reduction."
+   ]
+  },
+  {
+   "t": "note",
+   "title": "When the short way fails",
+   "text": "Do not count S' → S • as a reduce item: it acts only on $, so it never clashes with a shift. But it does clash in LR(0) with a second completed item, because that one reduces on $ too. Example: S → Ab | c, A → S. After S the state is {S' → S •, A → S •}: not LR(0). FOLLOW(A) = {b} has no $, so it is SLR(1). A completed item beside an item like B → • A (dot before a variable) is not yet a conflict; look at the terminals that the closure lets you shift, and at ε-rules that it adds, because they are completed items too. And the LL(1) test tells you nothing about SLR or LALR."
+  },
+  {
+   "t": "summary",
+   "items": [
+    "A bottom-up parser shifts tokens onto a stack and reduces a right side to its left side. It follows a rightmost derivation in reverse.",
+    "The handle is the right side to reduce next; it is always on top of the stack. The LR(0) automaton accepts exactly the viable prefixes.",
+    "Closure: dot before B → add all rules of B with the dot at the start. GOTO: move the dot over a symbol, then closure.",
+    "LR(0) reduces in all columns, SLR(1) on FOLLOW(A), CLR(1) on the exact lookahead in the item, LALR(1) on the united lookaheads of merged states.",
+    "LR(1) closure: from [A → α • B β, a] add [B → • γ, b] for b in FIRST(βa).",
+    "LR(0) ⊂ SLR(1) ⊂ LALR(1) ⊂ CLR(1), all strict. Every LL(1) grammar is CLR(1).",
+    "Number of states: LR(0) = SLR = LALR ≤ CLR.",
+    "Merging LR(1) states with the same core can create reduce-reduce conflicts, but never new shift-reduce conflicts.",
+    "S → L = R | R, L → *R | id, R → L is LALR(1) but not SLR(1). S → aAd | bBd | aBe | bAe, A → c, B → c is CLR(1) but not LALR(1).",
+    "No ambiguous grammar is LR(k). Yacc solves conflicts by precedence; by default it shifts, or takes the first rule.",
+    "A parse of n tokens has n shifts. Without ε-rules and single-symbol rules it has at most n − 1 reductions."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Check yourself"
+  },
+  {
+   "t": "check",
+   "q": "A grammar has 25 LALR(1) states. How many states does its SLR(1) automaton have?",
+   "a": "25. SLR uses the LR(0) states, and LALR has the same number."
+  },
+  {
+   "t": "check",
+   "q": "S → AB, A → mA | m, B → nB | n. Which states have LR(0) conflicts, and is it SLR(1)?",
+   "a": "After m: {A → m • A, A → m •, …} shifts on m and reduces: 1 conflict. After n the same with n: 1 conflict. SLR: FOLLOW(A) = {n}, FOLLOW(B) = {$}. m is not in FOLLOW(A) and n is not in FOLLOW(B), so it is SLR(1)."
+  },
+  {
+   "t": "check",
+   "q": "Why does CLR(1) need more states than LALR(1)?",
+   "a": "It keeps states apart that have the same items but different lookaheads. LALR(1) merges them."
+  },
+  {
+   "t": "check",
+   "q": "An LR(1) state contains [A → x • B y, c]. With which lookahead is B → • z added?",
+   "a": "FIRST(yc) = {y}, because y is a terminal. So [B → • z, y]."
+  },
+  {
+   "t": "check",
+   "q": "A parser reduces by C → D E F. How many states does it pop, and what does it do next?",
+   "a": "It pops 3 states, one for each symbol of the right side. Then it pushes GOTO[state now on top, C]."
+  }
+ ]
+}

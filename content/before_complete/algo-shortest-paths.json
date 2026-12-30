@@ -1,0 +1,1141 @@
+{
+ "id": "algo-shortest-paths",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "The problem and the one basic step"
+  },
+  {
+   "t": "p",
+   "text": "A map gives each road a length. What is the shortest way from S to every other place? The length of a path is the sum of its edge weights. We write δ(s, v) for the true shortest distance from s to v. If v cannot be reached, the distance is ∞."
+  },
+  {
+   "t": "p",
+   "text": "Almost all algorithms here keep a guess d[v] for each vertex. At the start d[s] = 0 and all others are ∞. The guess is never too small: it is always the length of some real path, or ∞. The guesses improve by one step, called **relaxation**. If going to u first and then using the edge u → v is shorter, use it."
+  },
+  {
+   "t": "formula",
+   "text": "if d[u] + w(u, v) < d[v] then d[v] = d[u] + w(u, v)",
+   "where": "Relaxing the edge u → v of weight w(u, v). Store u as the parent of v, so that you can read the path backwards."
+  },
+  {
+   "t": "p",
+   "text": "Three facts are used again and again:"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Every part of a shortest path is a shortest path.** If a part could be shorter, replacing it would make the whole path shorter.",
+    "**Triangle inequality:** δ(s, v) ≤ δ(s, u) + w(u, v) for every edge u → v, if no negative cycle can be reached from s.",
+    "A **negative cycle** is a cycle whose weights add to less than 0. If you can reach one, you can go around it forever and get smaller and smaller totals. Then no shortest distance exists for the vertices after it. If there is no negative cycle, going around a cycle never helps. So for every vertex you can reach there **exists** a shortest path with no repeated vertex, and it has **at most V - 1 edges**."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "If all weights are **equal and positive**, you need nothing new. The path with the fewest edges is then the shortest, and BFS (breadth-first search) finds it in Θ(V + E)."
+  },
+  {
+   "t": "h",
+   "text": "Dijkstra: no negative weights"
+  },
+  {
+   "t": "p",
+   "text": "Dijkstra **fixes** one vertex at a time. In each step, take the open (not yet fixed) vertex with the smallest d, fix it, and relax its outgoing edges."
+  },
+  {
+   "t": "graph",
+   "caption": "A weighted directed graph. Highlighted edges form the shortest path tree from S.",
+   "nodes": [
+    {
+     "id": "S",
+     "label": "S",
+     "x": 0,
+     "y": 1
+    },
+    {
+     "id": "A",
+     "label": "A",
+     "x": 1.1,
+     "y": 0
+    },
+    {
+     "id": "B",
+     "label": "B",
+     "x": 1.1,
+     "y": 2
+    },
+    {
+     "id": "C",
+     "label": "C",
+     "x": 2.4,
+     "y": 0
+    },
+    {
+     "id": "D",
+     "label": "D",
+     "x": 2.4,
+     "y": 2
+    },
+    {
+     "id": "T",
+     "label": "T",
+     "x": 3.5,
+     "y": 1
+    }
+   ],
+   "edges": [
+    {
+     "from": "S",
+     "to": "A",
+     "label": "7",
+     "hl": false
+    },
+    {
+     "from": "S",
+     "to": "B",
+     "label": "2",
+     "hl": true
+    },
+    {
+     "from": "B",
+     "to": "A",
+     "label": "3",
+     "hl": true
+    },
+    {
+     "from": "A",
+     "to": "C",
+     "label": "4",
+     "hl": true
+    },
+    {
+     "from": "B",
+     "to": "C",
+     "label": "8",
+     "hl": false
+    },
+    {
+     "from": "B",
+     "to": "D",
+     "label": "10",
+     "hl": false
+    },
+    {
+     "from": "C",
+     "to": "D",
+     "label": "1",
+     "hl": true
+    },
+    {
+     "from": "C",
+     "to": "T",
+     "label": "9",
+     "hl": false
+    },
+    {
+     "from": "D",
+     "to": "T",
+     "label": "5",
+     "hl": true
+    }
+   ]
+  },
+  {
+   "t": "example",
+   "title": "Dijkstra by table",
+   "problem": "Find the shortest distances from S in the graph above.",
+   "steps": [
+    "Fix S (0). Relax: A = 7, B = 2.",
+    "Fix B (2). A = min(7, 2 + 3) = 5. C = 2 + 8 = 10. D = 2 + 10 = 12.",
+    "Fix A (5). C = min(10, 5 + 4) = 9.",
+    "Fix C (9). D = min(12, 9 + 1) = 10. T = 9 + 9 = 18.",
+    "Fix D (10). T = min(18, 10 + 5) = 15.",
+    "Fix T (15). Done."
+   ],
+   "answer": "A 5, B 2, C 9, D 10, T 15. The path to T is S → B → A → C → D → T"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Fixed",
+    "A",
+    "B",
+    "C",
+    "D",
+    "T"
+   ],
+   "rows": [
+    [
+     "S",
+     "7",
+     "2",
+     "∞",
+     "∞",
+     "∞"
+    ],
+    [
+     "B",
+     "5",
+     "2",
+     "10",
+     "12",
+     "∞"
+    ],
+    [
+     "A",
+     "5",
+     "2",
+     "9",
+     "12",
+     "∞"
+    ],
+    [
+     "C",
+     "5",
+     "2",
+     "9",
+     "10",
+     "18"
+    ],
+    [
+     "D",
+     "5",
+     "2",
+     "9",
+     "10",
+     "15"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Each row shows the guesses after that vertex is fixed. The vertices were fixed in the order S, B, A, C, D, T, with distances 0, 2, 5, 9, 10, 15. These never go down: **Dijkstra fixes vertices in non-decreasing order of distance**."
+  },
+  {
+   "t": "p",
+   "text": "**Why the smallest open guess is final:** let u be the open vertex with the smallest d. Any other path to u must leave the fixed group and enter some open vertex x first. That already costs at least d[x] ≥ d[u], and the rest of the path adds 0 or more. So no other path is shorter. The words \"0 or more\" are exactly where we need non-negative weights."
+  },
+  {
+   "t": "p",
+   "text": "With a **negative edge**, this argument breaks, even if there is no negative cycle."
+  },
+  {
+   "t": "graph",
+   "caption": "Dijkstra fails here. It fixes B with 2, but the path A → C → B costs 4 - 3 = 1.",
+   "nodes": [
+    {
+     "id": "A",
+     "label": "A",
+     "x": 0,
+     "y": 0.6
+    },
+    {
+     "id": "B",
+     "label": "B",
+     "x": 1.3,
+     "y": 0
+    },
+    {
+     "id": "C",
+     "label": "C",
+     "x": 1.3,
+     "y": 1.2
+    },
+    {
+     "id": "D",
+     "label": "D",
+     "x": 2.5,
+     "y": 0
+    }
+   ],
+   "edges": [
+    {
+     "from": "A",
+     "to": "B",
+     "label": "2"
+    },
+    {
+     "from": "A",
+     "to": "C",
+     "label": "4"
+    },
+    {
+     "from": "C",
+     "to": "B",
+     "label": "-3",
+     "hl": true
+    },
+    {
+     "from": "B",
+     "to": "D",
+     "label": "1"
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Dijkstra fixes A (0), B (2), D (3), then C (4). The edge C → B offers 1, but B is already fixed. So it reports B = 2 and D = 3. The true values are B = 1 and D = 2. If a question asks what the algorithm **outputs**, follow its steps exactly, even when the result is wrong."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Dijkstra with",
+    "Time"
+   ],
+   "rows": [
+    [
+     "Array (scan for the smallest)",
+     "O(V²)"
+    ],
+    [
+     "Binary heap",
+     "O((V + E) log V)"
+    ],
+    [
+     "Fibonacci heap",
+     "O(E + V log V)"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "There are V removals of the smallest vertex and up to E updates. In an array a removal costs V and an update costs 1. In a binary heap both cost log V. So for a dense graph (E near V²) the array version is better than the binary heap."
+  },
+  {
+   "t": "note",
+   "title": "Dijkstra is not Prim",
+   "text": "Both add the closest vertex. Prim compares the weight of **one edge** to the tree. Dijkstra compares the **whole distance from s**. In a triangle with A–B 2, B–C 2 and A–C 3, the minimum spanning tree is {A–B, B–C}, but the shortest path tree from A is {A–B, A–C}."
+  },
+  {
+   "t": "h",
+   "text": "Bellman-Ford: negative weights allowed"
+  },
+  {
+   "t": "p",
+   "text": "When weights may be negative, we cannot fix vertices early. Bellman-Ford simply relaxes **every edge**, and repeats this V - 1 times. The time is O(VE)."
+  },
+  {
+   "t": "p",
+   "text": "**Why V - 1 rounds are enough:** look at a shortest path with k edges. After round 1 its first vertex after s is correct. After round 2 the next one is correct, and so on. After k rounds the end is correct. If no negative cycle can be reached, every reachable vertex has a shortest path with at most V - 1 edges, so V - 1 rounds are enough."
+  },
+  {
+   "t": "graph",
+   "caption": "A graph with one negative edge. The source is A.",
+   "nodes": [
+    {
+     "id": "A",
+     "label": "A",
+     "x": 0,
+     "y": 1
+    },
+    {
+     "id": "B",
+     "label": "B",
+     "x": 1.2,
+     "y": 0
+    },
+    {
+     "id": "C",
+     "label": "C",
+     "x": 1.2,
+     "y": 2
+    },
+    {
+     "id": "D",
+     "label": "D",
+     "x": 2.5,
+     "y": 0
+    },
+    {
+     "id": "E",
+     "label": "E",
+     "x": 2.5,
+     "y": 2
+    }
+   ],
+   "edges": [
+    {
+     "from": "D",
+     "to": "E",
+     "label": "2",
+     "hl": false
+    },
+    {
+     "from": "B",
+     "to": "D",
+     "label": "3",
+     "hl": false
+    },
+    {
+     "from": "C",
+     "to": "B",
+     "label": "-4",
+     "hl": true
+    },
+    {
+     "from": "A",
+     "to": "C",
+     "label": "5",
+     "hl": false
+    },
+    {
+     "from": "A",
+     "to": "B",
+     "label": "6",
+     "hl": false
+    },
+    {
+     "from": "C",
+     "to": "E",
+     "label": "7",
+     "hl": false
+    }
+   ]
+  },
+  {
+   "t": "example",
+   "title": "Bellman-Ford round by round",
+   "problem": "Relax the edges in this order in every round: D→E, B→D, C→B, A→C, A→B, C→E. Start from A.",
+   "steps": [
+    "Round 1: d[D], d[B] and d[C] are still ∞ when the first three edges are tried. Then C = 5, B = 6, E = 5 + 7 = 12.",
+    "Round 2: D = 6 + 3 = 9, then B = 5 - 4 = 1. E does not change, because D was ∞ when D→E was tried.",
+    "Round 3: E = 9 + 2 = 11, then D = 1 + 3 = 4.",
+    "Round 4: E = 4 + 2 = 6. This is round V - 1, so stop."
+   ],
+   "answer": "B 1, C 5, D 4, E 6. The path to E is A → C → B → D → E"
+  },
+  {
+   "t": "table",
+   "head": [
+    "After round",
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+   ],
+   "rows": [
+    [
+     "0",
+     "0",
+     "∞",
+     "∞",
+     "∞",
+     "∞"
+    ],
+    [
+     "1",
+     "0",
+     "6",
+     "5",
+     "∞",
+     "12"
+    ],
+    [
+     "2",
+     "0",
+     "1",
+     "5",
+     "9",
+     "12"
+    ],
+    [
+     "3",
+     "0",
+     "1",
+     "5",
+     "4",
+     "11"
+    ],
+    [
+     "4",
+     "0",
+     "1",
+     "5",
+     "4",
+     "6"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "This edge order is a very bad one, so all 4 rounds were needed. With a good order the values settle earlier. So after k rounds, every vertex that has a shortest path with **at most k edges** is correct, and others **may** also be correct. If a full round changes nothing, you can stop."
+  },
+  {
+   "t": "p",
+   "text": "**Finding a negative cycle:** run one more round, number V. If some distance still goes down, a negative cycle can be reached from the source. A negative cycle that the source cannot reach is **not** found, because its vertices stay at ∞."
+  },
+  {
+   "t": "graph",
+   "caption": "A negative cycle A → B → C → A of weight 1 - 3 + 1 = -1. T has no shortest distance: each extra lap saves 1.",
+   "nodes": [
+    {
+     "id": "S",
+     "label": "S",
+     "x": 0,
+     "y": 0
+    },
+    {
+     "id": "A",
+     "label": "A",
+     "x": 1.1,
+     "y": 0
+    },
+    {
+     "id": "B",
+     "label": "B",
+     "x": 2.3,
+     "y": 0
+    },
+    {
+     "id": "C",
+     "label": "C",
+     "x": 1.7,
+     "y": 1.1
+    },
+    {
+     "id": "T",
+     "label": "T",
+     "x": 3.4,
+     "y": 0
+    }
+   ],
+   "edges": [
+    {
+     "from": "S",
+     "to": "A",
+     "label": "4"
+    },
+    {
+     "from": "A",
+     "to": "B",
+     "label": "1",
+     "hl": true
+    },
+    {
+     "from": "B",
+     "to": "C",
+     "label": "-3",
+     "hl": true
+    },
+    {
+     "from": "C",
+     "to": "A",
+     "label": "1",
+     "hl": true
+    },
+    {
+     "from": "B",
+     "to": "T",
+     "label": "5"
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "In an **undirected** graph, one negative edge is already a problem. You can walk over it, come back, and walk again, and the total goes down each time."
+  },
+  {
+   "t": "h",
+   "text": "DAG: one pass in topological order"
+  },
+  {
+   "t": "p",
+   "text": "A **DAG** is a directed graph with no directed cycle. Its vertices can be written in a **topological order**, where every edge goes from left to right. Handle the vertices in that order and relax their outgoing edges. When you reach u, all edges into u have been relaxed, so d[u] is final. Each edge is relaxed once, so the time is **Θ(V + E)**. Negative weights are fine, and a negative cycle cannot exist."
+  },
+  {
+   "t": "graph",
+   "caption": "The DAG of the next example. Highlighted edges form the shortest path from S to T.",
+   "nodes": [
+    {
+     "id": "S",
+     "label": "S",
+     "x": 0,
+     "y": 1
+    },
+    {
+     "id": "A",
+     "label": "A",
+     "x": 1.1,
+     "y": 0
+    },
+    {
+     "id": "B",
+     "label": "B",
+     "x": 1.1,
+     "y": 2
+    },
+    {
+     "id": "C",
+     "label": "C",
+     "x": 2.4,
+     "y": 0
+    },
+    {
+     "id": "D",
+     "label": "D",
+     "x": 2.4,
+     "y": 2
+    },
+    {
+     "id": "T",
+     "label": "T",
+     "x": 3.5,
+     "y": 1
+    }
+   ],
+   "edges": [
+    {
+     "from": "S",
+     "to": "A",
+     "label": "4",
+     "hl": false
+    },
+    {
+     "from": "S",
+     "to": "B",
+     "label": "2",
+     "hl": true
+    },
+    {
+     "from": "B",
+     "to": "A",
+     "label": "-1",
+     "hl": true
+    },
+    {
+     "from": "A",
+     "to": "C",
+     "label": "5",
+     "hl": true
+    },
+    {
+     "from": "B",
+     "to": "C",
+     "label": "8",
+     "hl": false
+    },
+    {
+     "from": "B",
+     "to": "D",
+     "label": "6",
+     "hl": false
+    },
+    {
+     "from": "C",
+     "to": "D",
+     "label": "-3",
+     "hl": true
+    },
+    {
+     "from": "C",
+     "to": "T",
+     "label": "4",
+     "hl": false
+    },
+    {
+     "from": "D",
+     "to": "T",
+     "label": "3",
+     "hl": true
+    }
+   ]
+  },
+  {
+   "t": "example",
+   "title": "Shortest and longest path in a DAG",
+   "problem": "Edges: S→A 4, S→B 2, B→A -1, A→C 5, B→C 8, B→D 6, C→D -3, C→T 4, D→T 3. Find the shortest and the longest distance from S to T.",
+   "steps": [
+    "The topological order is S, B, A, C, D, T.",
+    "Shortest: B = 2. A = min(4, 2 - 1) = 1. C = min(1 + 5, 2 + 8) = 6. D = min(2 + 6, 6 - 3) = 3. T = min(6 + 4, 3 + 3) = 6.",
+    "Longest: use max in place of min. B = 2. A = max(4, 1) = 4. C = max(9, 10) = 10. D = max(8, 7) = 8. T = max(14, 11) = 14."
+   ],
+   "answer": "Shortest 6 (S→B→A→C→D→T), longest 14 (S→B→C→T)"
+  },
+  {
+   "t": "p",
+   "text": "The longest path is easy only because there is no cycle. For general graphs no polynomial-time algorithm for the longest simple path is known."
+  },
+  {
+   "t": "h",
+   "text": "Floyd-Warshall: all pairs"
+  },
+  {
+   "t": "p",
+   "text": "Now you want the distance between **every** pair. Number the vertices 1 to V. Let D_k(i, j) be the length of the shortest path from i to j that may pass **only through vertices 1 to k** on the way. When you allow k, either the best path does not use k, or it goes i to k and then k to j."
+  },
+  {
+   "t": "formula",
+   "text": "D_k(i, j) = min( D_(k-1)(i, j), D_(k-1)(i, k) + D_(k-1)(k, j) )",
+   "where": "D₀ holds the edge weights, 0 on the diagonal and ∞ where there is no edge. Negative edges are allowed, negative cycles are not."
+  },
+  {
+   "t": "code",
+   "code": "for k = 1 to V:\n  for i = 1 to V:\n    for j = 1 to V:\n      D[i][j] = min(D[i][j], D[i][k] + D[k][j])"
+  },
+  {
+   "t": "p",
+   "text": "**k must be the outermost loop.** The formula needs all pairs finished for k - 1 before k starts. If k is the innermost loop, each pair is decided once, using distances that are not ready. Three loops give **Θ(V³)** time. One matrix can be reused, so the space is Θ(V²)."
+  },
+  {
+   "t": "graph",
+   "caption": "A graph for Floyd-Warshall.",
+   "nodes": [
+    {
+     "id": "1",
+     "label": "1",
+     "x": 0,
+     "y": 1.8
+    },
+    {
+     "id": "2",
+     "label": "2",
+     "x": 2.8,
+     "y": 1.8
+    },
+    {
+     "id": "3",
+     "label": "3",
+     "x": 1.4,
+     "y": 1.1
+    },
+    {
+     "id": "4",
+     "label": "4",
+     "x": 1.4,
+     "y": 0
+    }
+   ],
+   "edges": [
+    {
+     "from": "1",
+     "to": "2",
+     "label": "6"
+    },
+    {
+     "from": "1",
+     "to": "3",
+     "label": "2"
+    },
+    {
+     "from": "3",
+     "to": "2",
+     "label": "3"
+    },
+    {
+     "from": "2",
+     "to": "4",
+     "label": "1"
+    },
+    {
+     "from": "3",
+     "to": "4",
+     "label": "9"
+    },
+    {
+     "from": "4",
+     "to": "1",
+     "label": "4"
+    }
+   ]
+  },
+  {
+   "t": "example",
+   "title": "Floyd-Warshall by hand",
+   "problem": "Run Floyd-Warshall on the graph above and list what changes for each k.",
+   "steps": [
+    "k = 1: paths through 1. 4→1→2 = 4 + 6 = 10. 4→1→3 = 4 + 2 = 6.",
+    "k = 2: 1→2→4 = 6 + 1 = 7. 3→2→4 = 3 + 1 = 4, better than 9.",
+    "k = 3: 1→3→2 = 2 + 3 = 5, better than 6. 1→3→4 = 2 + 4 = 6, better than 7. 4→3→2 = 6 + 3 = 9, better than 10.",
+    "k = 4: 2→4→1 = 1 + 4 = 5. 2→4→3 = 1 + 6 = 7. 3→4→1 = 4 + 4 = 8."
+   ],
+   "answer": "The three tables below show the start, the state after k = 3, and the end"
+  },
+  {
+   "t": "cells",
+   "caption": "D₀: the edge weights. Rows are \"from\", columns are \"to\".",
+   "rows": [
+    {
+     "label": "1",
+     "cells": [
+      {
+       "v": "0",
+       "top": "1",
+       "hl": false
+      },
+      {
+       "v": "6",
+       "top": "2",
+       "hl": false
+      },
+      {
+       "v": "2",
+       "top": "3",
+       "hl": false
+      },
+      {
+       "v": "∞",
+       "top": "4",
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "2",
+     "cells": [
+      {
+       "v": "∞",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "hl": false
+      },
+      {
+       "v": "∞",
+       "hl": false
+      },
+      {
+       "v": "1",
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "3",
+     "cells": [
+      {
+       "v": "∞",
+       "hl": false
+      },
+      {
+       "v": "3",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "hl": false
+      },
+      {
+       "v": "9",
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "4",
+     "cells": [
+      {
+       "v": "4",
+       "hl": false
+      },
+      {
+       "v": "∞",
+       "hl": false
+      },
+      {
+       "v": "∞",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "hl": false
+      }
+     ]
+    }
+   ],
+   "tight": true
+  },
+  {
+   "t": "cells",
+   "caption": "D₃: after k = 3. Highlighted cells changed in this step.",
+   "rows": [
+    {
+     "label": "1",
+     "cells": [
+      {
+       "v": "0",
+       "top": "1",
+       "hl": false
+      },
+      {
+       "v": "5",
+       "top": "2",
+       "hl": true
+      },
+      {
+       "v": "2",
+       "top": "3",
+       "hl": false
+      },
+      {
+       "v": "6",
+       "top": "4",
+       "hl": true
+      }
+     ]
+    },
+    {
+     "label": "2",
+     "cells": [
+      {
+       "v": "∞",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "hl": false
+      },
+      {
+       "v": "∞",
+       "hl": false
+      },
+      {
+       "v": "1",
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "3",
+     "cells": [
+      {
+       "v": "∞",
+       "hl": false
+      },
+      {
+       "v": "3",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "hl": false
+      },
+      {
+       "v": "4",
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "4",
+     "cells": [
+      {
+       "v": "4",
+       "hl": false
+      },
+      {
+       "v": "9",
+       "hl": true
+      },
+      {
+       "v": "6",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "hl": false
+      }
+     ]
+    }
+   ],
+   "tight": true
+  },
+  {
+   "t": "cells",
+   "caption": "D₄: the final distances. Highlighted cells changed in this step.",
+   "rows": [
+    {
+     "label": "1",
+     "cells": [
+      {
+       "v": "0",
+       "top": "1",
+       "hl": false
+      },
+      {
+       "v": "5",
+       "top": "2",
+       "hl": false
+      },
+      {
+       "v": "2",
+       "top": "3",
+       "hl": false
+      },
+      {
+       "v": "6",
+       "top": "4",
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "2",
+     "cells": [
+      {
+       "v": "5",
+       "hl": true
+      },
+      {
+       "v": "0",
+       "hl": false
+      },
+      {
+       "v": "7",
+       "hl": true
+      },
+      {
+       "v": "1",
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "3",
+     "cells": [
+      {
+       "v": "8",
+       "hl": true
+      },
+      {
+       "v": "3",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "hl": false
+      },
+      {
+       "v": "4",
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "4",
+     "cells": [
+      {
+       "v": "4",
+       "hl": false
+      },
+      {
+       "v": "9",
+       "hl": false
+      },
+      {
+       "v": "6",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "hl": false
+      }
+     ]
+    }
+   ],
+   "tight": true
+  },
+  {
+   "t": "p",
+   "text": "At the end, look at the diagonal. If some D(i, i) is **negative**, vertex i lies on a closed walk of negative weight, so there is a negative cycle."
+  },
+  {
+   "t": "h",
+   "text": "Choosing the algorithm"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Situation",
+    "Use",
+    "Time"
+   ],
+   "rows": [
+    [
+     "All weights equal and positive",
+     "BFS",
+     "Θ(V + E)"
+    ],
+    [
+     "DAG, any weights",
+     "Topological order",
+     "Θ(V + E)"
+    ],
+    [
+     "No negative weights",
+     "Dijkstra",
+     "O((V + E) log V)"
+    ],
+    [
+     "Negative weights, one source",
+     "Bellman-Ford",
+     "O(VE)"
+    ],
+    [
+     "All pairs",
+     "Floyd-Warshall",
+     "Θ(V³)"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Changing all the weights"
+  },
+  {
+   "t": "p",
+   "text": "Multiplying every weight by a positive constant multiplies every path by it, so the shortest paths stay the same. **Adding** a constant c is different:"
+  },
+  {
+   "t": "formula",
+   "text": "new length = old length + c × (number of edges on the path)",
+   "where": "For each path. Paths with many edges are punished more."
+  },
+  {
+   "t": "example",
+   "title": "Adding a constant",
+   "problem": "Path 1 has three edges of weight 2. Path 2 is a single edge of weight 8. What happens if 2 is added to every edge?",
+   "steps": [
+    "Before: path 1 costs 6 and path 2 costs 8. Path 1 is shorter.",
+    "After: path 1 costs 3 × 4 = 12. Path 2 costs 10.",
+    "Path 2 is now shorter. The change happens when 6 + 3c > 8 + c, which means c > 1."
+   ],
+   "answer": "The shortest path changes from path 1 to path 2"
+  },
+  {
+   "t": "p",
+   "text": "So you cannot remove negative weights by adding a big constant and then running Dijkstra. Minimum spanning trees do stay the same after adding a constant, because every spanning tree has the same number of edges."
+  },
+  {
+   "t": "h",
+   "text": "Check yourself"
+  },
+  {
+   "t": "check",
+   "q": "Dijkstra fixes vertices with distances 0, 3, 5 and then x. What do you know about x?",
+   "a": "x ≥ 5, because vertices are fixed in non-decreasing order of distance."
+  },
+  {
+   "t": "check",
+   "q": "A graph has 6 vertices. In Bellman-Ford, a distance still goes down in round 6. What does it mean?",
+   "a": "V - 1 = 5 rounds are enough without a negative cycle. So a negative cycle can be reached from the source."
+  },
+  {
+   "t": "check",
+   "q": "A dense graph has E close to V²/2 and no negative weights. Array or binary heap for Dijkstra?",
+   "a": "The array takes O(V²). The binary heap takes O(E log V), which is O(V² log V) here. The array is better."
+  },
+  {
+   "t": "check",
+   "q": "You have a DAG with negative weights. Is Bellman-Ford needed?",
+   "a": "No. Relaxing edges in topological order gives the right answer in Θ(V + E), which is faster than O(VE)."
+  },
+  {
+   "t": "check",
+   "q": "The shortest path from s to t has 4 edges and length 20. All weights are multiplied by 3. What is the new length, and does the path change?",
+   "a": "The length is 60 and the same path is still shortest. If you add 3 to each weight, this path costs 20 + 12 = 32, but another path with fewer edges may now be shorter."
+  }
+ ]
+}

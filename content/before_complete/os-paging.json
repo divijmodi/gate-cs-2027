@@ -1,0 +1,531 @@
+{
+ "id": "os-paging",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "The idea: cut memory into equal pieces"
+  },
+  {
+   "t": "p",
+   "text": "With contiguous allocation, a process needs one unbroken block of memory. Free memory slowly breaks into holes, and a large process cannot be loaded although the total free space is enough. **Paging** solves this by removing the demand for one block."
+  },
+  {
+   "t": "p",
+   "text": "Cut the logical (virtual) address space of the process into equal blocks called **pages**. Cut physical memory into blocks of the same size called **frames**. Any page can go into any free frame. Neighbouring pages may live far apart in memory. The **page table** of the process remembers which frame holds each page. All free frames are equally useful, so there is no external fragmentation. Only the last page of the process may be partly empty, so there is a little internal fragmentation, about half a page on average."
+  },
+  {
+   "t": "h",
+   "text": "Translating an address"
+  },
+  {
+   "t": "p",
+   "text": "Take page size 1024 bytes. Which page holds logical address 5300? Pages 0 to 4 cover addresses 0 to 5119. So 5300 is in page 5, at distance 5300 − 5120 = 180 from its start. This distance is the **offset**. The whole page is copied into a frame without changing its inside order. So byte 180 of the page is byte 180 of the frame: **the offset never changes**."
+  },
+  {
+   "t": "formula",
+   "text": "page = address div page size,  offset = address mod page size\nphysical address = frame × page size + offset",
+   "where": "div is the quotient, mod is the remainder. Page size = frame size."
+  },
+  {
+   "t": "p",
+   "text": "Page sizes are powers of 2, so the hardware does not divide. In binary, the lowest log₂(page size) bits are the offset. All bits above them are the page number. Translation replaces the page number by the frame number and copies the offset."
+  },
+  {
+   "t": "cells",
+   "tight": false,
+   "rows": [
+    {
+     "label": "virtual",
+     "cells": [
+      {
+       "v": "page 0x3A",
+       "w": 3,
+       "top": "virtual page number",
+       "hl": true
+      },
+      {
+       "v": "0x7C4",
+       "w": 3,
+       "top": "offset, 12 bits"
+      }
+     ]
+    },
+    {
+     "label": "page table",
+     "cells": [
+      {
+       "v": "entry 0x3A holds frame 0x1F",
+       "w": 6
+      }
+     ]
+    },
+    {
+     "label": "physical",
+     "cells": [
+      {
+       "v": "frame 0x1F",
+       "w": 3,
+       "top": "frame number",
+       "hl": true
+      },
+      {
+       "v": "0x7C4",
+       "w": 3,
+       "top": "same offset"
+      }
+     ]
+    }
+   ],
+   "caption": "Translation of virtual address 0x3A7C4 with 4 KB pages. The page number changes, the 12 offset bits are copied.",
+   "unit": 55
+  },
+  {
+   "t": "example",
+   "title": "translate in decimal and in hexadecimal",
+   "problem": "(a) Page size 1024 bytes, logical address 5300, page 5 is in frame 9. (b) Page size 4 KB, virtual address 0x3A7C4, page 0x3A is in frame 0x1F.",
+   "steps": [
+    "(a) Page = 5300 div 1024 = 5. Offset = 5300 mod 1024 = 180.",
+    "Physical = 9 × 1024 + 180 = 9396.",
+    "(b) 4 KB = 2¹² bytes, so the offset is 12 bits, exactly 3 hex digits.",
+    "Split the digits: page 3A, offset 7C4. Replace 3A by 1F and join."
+   ],
+   "answer": "(a) 9396, (b) 0x1F7C4"
+  },
+  {
+   "t": "h",
+   "text": "Counting bits and entries"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "Offset bits = log₂(page size).",
+    "Page number bits = virtual address bits − offset bits.",
+    "Frame number bits = physical address bits − offset bits."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "A single-level page table is an array indexed by page number. Hardware jumps directly to entry number p. So there must be a place for **every** virtual page, used or not. Its number of entries depends on the **virtual** address size. The physical size decides only how wide the frame number inside each entry is."
+  },
+  {
+   "t": "formula",
+   "text": "entries = 2^(virtual address bits) / page size\ntable size = entries × size of one entry",
+   "where": "Single-level table, byte-addressable memory."
+  },
+  {
+   "t": "note",
+   "title": "Word-addressable memory",
+   "text": "If one address names a word and not a byte, count addresses per page in words. With 4-byte words, an 8 KB page has 2048 addresses, so the offset is 11 bits, not 13."
+  },
+  {
+   "t": "p",
+   "text": "One **page table entry** (PTE) holds more than the frame number."
+  },
+  {
+   "t": "cells",
+   "tight": false,
+   "rows": [
+    {
+     "cells": [
+      {
+       "v": "frame number",
+       "w": 5,
+       "hl": true
+      },
+      {
+       "v": "valid",
+       "w": 2
+      },
+      {
+       "v": "protection",
+       "w": 3
+      },
+      {
+       "v": "dirty",
+       "w": 2
+      },
+      {
+       "v": "reference",
+       "w": 3
+      }
+     ]
+    }
+   ],
+   "caption": "A typical page table entry. The exact layout differs between machines."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Valid bit**: 1 if the page is in memory and may be used. If 0, the hardware traps to the OS.",
+    "**Protection bits**: read, write or execute allowed.",
+    "**Dirty (modified) bit**: the page was written after loading.",
+    "**Reference bit**: the page was used recently. Page replacement uses it."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The table is in main memory. The **page table base register** (PTBR) holds its **physical** address. It must be physical, otherwise you would need a translation to start a translation. At a process switch the OS loads the PTBR of the new process."
+  },
+  {
+   "t": "h",
+   "text": "How big should a page be?"
+  },
+  {
+   "t": "p",
+   "text": "Small pages waste less in the last page, but need a larger table. Large pages do the opposite. Let s be the process size, e the entry size and P the page size. The table takes (s/P) × e bytes and the average waste is P/2. The sum is smallest when the two parts are equal: s·e/P = P/2, so P² = 2·s·e."
+  },
+  {
+   "t": "formula",
+   "text": "best page size = √(2 × process size × entry size)",
+   "where": "Minimises table size + average internal fragmentation, single-level table. Example: s = 8 MB, e = 4 B gives √(2²⁶) = 2¹³ = 8 KB."
+  },
+  {
+   "t": "h",
+   "text": "Multi-level page tables"
+  },
+  {
+   "t": "p",
+   "text": "With a 32-bit virtual address, 4 KB pages and 4-byte entries, a table has 2³² / 2¹² = 2²⁰ entries, so 4 MB **for every process**. Most processes use only a small part of their address space, so most entries are empty."
+  },
+  {
+   "t": "p",
+   "text": "The solution is to page the page table. Cut it into pieces of one page each. Keep an **outer table** that points to the pieces. If a piece has no used entry, do not create it. Only the outer table must always exist."
+  },
+  {
+   "t": "tree",
+   "root": {
+    "label": "outer table\n1 page",
+    "shape": "box",
+    "children": [
+     {
+      "label": "inner 0",
+      "shape": "box",
+      "edge": "0",
+      "children": [
+       {
+        "label": "page 0",
+        "shape": "box"
+       },
+       {
+        "label": "... page 1023",
+        "shape": "box"
+       }
+      ]
+     },
+     {
+      "label": "inner 1",
+      "shape": "box",
+      "edge": "1"
+     },
+     {
+      "label": "inner 2",
+      "shape": "box",
+      "edge": "2"
+     },
+     {
+      "label": "none",
+      "shape": "box",
+      "edge": "3..."
+     },
+     {
+      "label": "inner 1023",
+      "shape": "box",
+      "edge": "1023",
+      "hl": true
+     }
+    ]
+   },
+   "caption": "Two-level table for a process with 12 MB at the bottom of its space and one stack page at the top. Entries 3 to 1022 of the outer table are empty, so no inner table is made for them. Only 5 tables exist instead of 1025."
+  },
+  {
+   "t": "p",
+   "text": "One table page of 4 KB holds 4096/4 = 1024 = 2¹⁰ entries. So 10 bits choose an entry in it. The 32 bits split as 10 + 10 + 12. The first 10 bits index the outer table, the next 10 bits index the inner table, and the last 12 are the offset."
+  },
+  {
+   "t": "formula",
+   "text": "bits per level = log₂(page size / entry size)\nlevels = ceil((virtual address bits − offset bits) / bits per level)",
+   "where": "Valid when a table at any level must fit in one page. ceil means round up. If the division is not exact, the outermost table uses fewer bits."
+  },
+  {
+   "t": "example",
+   "title": "how many levels?",
+   "problem": "Entries are 8 bytes. Find the number of levels for (a) 48-bit virtual address, 4 KB pages, (b) 48-bit virtual address, 8 KB pages.",
+   "steps": [
+    "(a) Offset 12 bits, 36 bits remain. Entries per table = 4096/8 = 512, so 9 bits per level. 36/9 = 4 levels.",
+    "(b) Offset 13 bits, 35 bits remain. Entries per table = 8192/8 = 1024, so 10 bits per level. 35/10 = 3.5, rounded up to 4.",
+    "In (b) the split is 5 + 10 + 10 + 10 + 13. The outermost table uses only 5 bits."
+   ],
+   "answer": "4 levels in both cases"
+  },
+  {
+   "t": "p",
+   "text": "How many table pages does a process need? If its pages lie together, they share tables. If they are scattered, each may need its own. For the **minimum**, let E be the entries per table. The last level needs ceil(pages / E) tables. Each level above needs ceil(tables below / E). Do this for **all** k levels, then add. Do not stop when you reach 1: every level needs at least one table, because the hardware always walks through all k levels. For example, even a process with 1 page needs 1 + 1 + 1 = 3 tables in a three-level scheme. The minimum is reached when the pages are neighbours and start at the beginning of a last-level table. For the **maximum**, each used page needs a different table, until all possible tables are used."
+  },
+  {
+   "t": "example",
+   "title": "minimum and maximum table pages, three levels",
+   "problem": "Virtual address is 39 bits, pages 4 KB, entries 8 bytes, three levels, tables made only when needed. A process uses 600 pages. Find the minimum and maximum number of table pages.",
+   "steps": [
+    "Entries per table = 4096/8 = 512. The split is 9 + 9 + 9 + 12.",
+    "Minimum: last level ceil(600/512) = 2, middle ceil(2/512) = 1, outer 1. Total 4.",
+    "Maximum: 600 last-level tables, because 2¹⁸ are possible and 600 is less.",
+    "Middle level: at most 512 exist, so min(600, 512) = 512. Outer: 1.",
+    "Total = 600 + 512 + 1 = 1113."
+   ],
+   "answer": "Minimum 4, maximum 1113"
+  },
+  {
+   "t": "p",
+   "text": "The price is time. Without any help, a k-level table needs k memory accesses to read the tables and one more to read the data."
+  },
+  {
+   "t": "h",
+   "text": "Inverted page table"
+  },
+  {
+   "t": "p",
+   "text": "A normal table asks: page p is in which frame? An **inverted page table** asks: frame f holds which page of which process? It has one entry per physical **frame**, one table for the whole system. Each entry stores (process id, page number). Its size depends on physical memory, not on virtual space. But now the CPU has a page number and must **search** for it. A hash table makes the search short, but its time is not constant. Sharing pages is also harder, because one frame has only one entry."
+  },
+  {
+   "t": "h",
+   "text": "TLB: a small cache for translations"
+  },
+  {
+   "t": "p",
+   "text": "Even one table level doubles memory time: one access for the entry, one for the data. Programs use the same pages again and again, so the CPU keeps recent translations in a small, very fast memory, the **TLB** (translation lookaside buffer). Its entries are searched in parallel."
+  },
+  {
+   "t": "graph",
+   "gapX": 150,
+   "gapY": 100,
+   "nodes": [
+    {
+     "id": "v",
+     "label": "virtual\naddress",
+     "x": 0,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "t",
+     "label": "in TLB?",
+     "x": 1.1,
+     "y": 0,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "a",
+     "label": "access memory\nor cache",
+     "x": 3.4,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "w",
+     "label": "read page\ntable(s)",
+     "x": 1.1,
+     "y": 1.2,
+     "shape": "box"
+    },
+    {
+     "id": "q",
+     "label": "valid?",
+     "x": 2.3,
+     "y": 1.2,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "u",
+     "label": "update TLB",
+     "x": 3.4,
+     "y": 1.2,
+     "shape": "box"
+    },
+    {
+     "id": "f",
+     "label": "page fault:\nOS loads page",
+     "x": 2.3,
+     "y": 2.4,
+     "shape": "box"
+    }
+   ],
+   "edges": [
+    {
+     "from": "v",
+     "to": "t"
+    },
+    {
+     "from": "t",
+     "to": "a",
+     "label": "hit",
+     "hl": true
+    },
+    {
+     "from": "t",
+     "to": "w",
+     "label": "miss"
+    },
+    {
+     "from": "w",
+     "to": "q"
+    },
+    {
+     "from": "q",
+     "to": "u",
+     "label": "yes"
+    },
+    {
+     "from": "u",
+     "to": "a"
+    },
+    {
+     "from": "q",
+     "to": "f",
+     "label": "no"
+    }
+   ],
+   "caption": "Path of one memory access. The hit path uses no page table access. After a page fault is handled, the instruction runs again from the start."
+  },
+  {
+   "t": "p",
+   "text": "Now derive the average time. Let t be TLB time, m one memory access, h the hit ratio and k the number of table levels. The TLB is searched **always**, so t is always paid. The data is read always, so one m is always paid. Only on a miss, with probability 1 − h, you also read k tables."
+  },
+  {
+   "t": "formula",
+   "text": "average access time = t + m + (1 − h) × k × m",
+   "where": "Same as h(t + m) + (1 − h)(t + (k + 1)m). TLB checked first, no page fault, no data cache."
+  },
+  {
+   "t": "example",
+   "title": "average time with a TLB",
+   "problem": "TLB time 10 ns, memory 100 ns, two-level table. (a) Find the average time for hit ratio 90%. (b) What hit ratio gives an average of 120 ns?",
+   "steps": [
+    "(a) Always paid: 10 + 100 = 110 ns.",
+    "Miss part: 0.1 × 2 × 100 = 20 ns. Total 130 ns.",
+    "Check the long way: 0.9 × 110 + 0.1 × 310 = 99 + 31 = 130.",
+    "(b) 110 + (1 − h) × 200 = 120, so 1 − h = 0.05."
+   ],
+   "answer": "(a) 130 ns, (b) 95%"
+  },
+  {
+   "t": "formula",
+   "text": "TLB reach = number of TLB entries × page size",
+   "where": "The amount of memory you can touch without a TLB miss. 64 entries with 4 KB pages reach 256 KB."
+  },
+  {
+   "t": "p",
+   "text": "Another process uses the same page numbers for different frames. So at a process switch the TLB must be emptied (**flushed**), or each entry must carry a process tag, the **ASID** (address space identifier). With an ASID, entries of several processes can stay together. To find TLB size, add the bits of one entry: ASID + page number + frame number + control bits. This holds for a fully associative TLB."
+  },
+  {
+   "t": "h",
+   "text": "Who does what, and which cases are impossible"
+  },
+  {
+   "t": "p",
+   "text": "The **MMU** (memory management unit) hardware translates, checks protection and raises a trap. The **OS** creates page tables, chooses frames and handles the fault."
+  },
+  {
+   "t": "p",
+   "text": "Exam questions combine TLB, page table and cache. Here a page table hit means the page is in memory. The cache uses physical addresses, and blocks of removed pages are deleted from the cache. The TLB keeps entries only for pages in memory. Two rules decide everything: a TLB hit needs the page in memory, and a cache hit needs the page in memory."
+  },
+  {
+   "t": "table",
+   "head": [
+    "TLB",
+    "Page table",
+    "Cache",
+    "Possible?"
+   ],
+   "rows": [
+    [
+     "hit",
+     "hit",
+     "hit or miss",
+     "yes"
+    ],
+    [
+     "miss",
+     "hit",
+     "hit or miss",
+     "yes"
+    ],
+    [
+     "miss",
+     "miss",
+     "miss",
+     "yes, page fault"
+    ],
+    [
+     "hit",
+     "miss",
+     "any",
+     "**no**"
+    ],
+    [
+     "miss",
+     "miss",
+     "hit",
+     "**no**"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Adding page faults to the average"
+  },
+  {
+   "t": "p",
+   "text": "If the page is not in memory, the OS must read it from disk. This takes milliseconds. Let p be the page fault rate per memory access and S the service time."
+  },
+  {
+   "t": "formula",
+   "text": "average time = (1 − p) × memory access time + p × S",
+   "where": "If a fraction d of the faults must first write back a dirty page, and one page transfer takes T, then S = (1 + d) × T, plus other costs given in the question."
+  },
+  {
+   "t": "example",
+   "title": "how rare must faults be?",
+   "problem": "Memory access takes 200 ns and page fault service takes 8 ms. (a) One access in 100000 faults. Find the average time. (b) What fault rate keeps the average at or below 220 ns?",
+   "steps": [
+    "8 ms = 8,000,000 ns. Use one unit everywhere.",
+    "(a) p = 0.00001: 0.99999 × 200 + 0.00001 × 8000000 = 199.998 + 80 = 279.998 ns.",
+    "(b) 200 + p × (8000000 − 200) ≤ 220, so p ≤ 20 / 7999800 ≈ 0.0000025."
+   ],
+   "answer": "(a) about 280 ns, (b) about 1 fault in 400000 accesses"
+  },
+  {
+   "t": "note",
+   "title": "Read the rate carefully",
+   "text": "Check whether the fault rate is given per memory access or per TLB miss. Also check whether the service time already includes the final memory access."
+  },
+  {
+   "t": "check",
+   "q": "A page is 1 KB. Page 11 is in frame 6. Translate virtual address 0x2C35.",
+   "a": "The offset is 10 bits, so it does not end at a hex digit. 0x2C35 = 11317. 11317 div 1024 = 11, remainder 53. Physical = 6 × 1024 + 53 = 6197."
+  },
+  {
+   "t": "check",
+   "q": "Virtual address is 42 bits, pages are 8 KB, entries are 8 bytes. How many levels are needed if each table fits in one page?",
+   "a": "Offset 13 bits, 29 bits remain. Entries per table = 1024, so 10 bits per level. ceil(29/10) = 3 levels. The outermost table uses 9 bits."
+  },
+  {
+   "t": "check",
+   "q": "TLB time 20 ns, memory 100 ns, hit ratio 90%, three-level table. What is the average access time without page faults?",
+   "a": "20 + 100 + 0.1 × 3 × 100 = 150 ns."
+  },
+  {
+   "t": "check",
+   "q": "Physical memory is 1 GB, pages are 4 KB and an inverted table entry has 8 bytes. How large is the table? Does it grow with more processes?",
+   "a": "Frames = 2³⁰ / 2¹² = 2¹⁸. Size = 2¹⁸ × 8 = 2 MB. It does not grow with more processes, because it has one entry per frame for the whole system."
+  },
+  {
+   "t": "check",
+   "q": "Why can there never be a TLB hit for a page that is not in memory?",
+   "a": "The TLB is a cache of valid page table entries. When the OS removes a page from memory, it also removes or invalidates its TLB entry. So a TLB hit always gives a real frame."
+  }
+ ]
+}

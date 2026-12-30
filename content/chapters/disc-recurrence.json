@@ -1,0 +1,717 @@
+{
+ "id": "disc-recurrence",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "The idea: describe the next value by earlier ones"
+  },
+  {
+   "t": "p",
+   "text": "You climb stairs taking 1 or 2 steps at a time. In how many ways can you climb n stairs? Listing is slow. Think about the **last move** instead. Either it was 1 step (before it you had climbed n−1 stairs) or 2 steps (you had climbed n−2). So aₙ = aₙ₋₁ + aₙ₋₂, with a₁ = 1 and a₂ = 2. Now you can fill in values: 1, 2, 3, 5, 8, 13."
+  },
+  {
+   "t": "p",
+   "text": "A rule like this is a **recurrence relation**. You also need **starting values**. If aₙ uses the previous k values, the recurrence has **order k** and needs k starting values. **Solving** means finding a formula with only n in it, a **closed form**."
+  },
+  {
+   "t": "p",
+   "text": "Exam questions name the type. Know the words:"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Word",
+    "Meaning",
+    "Example"
+   ],
+   "rows": [
+    [
+     "Linear",
+     "each earlier term stands alone, times a factor without a: no aₙ₋₁², no aₙ₋₁·aₙ₋₂",
+     "aₙ = 2aₙ₋₁ yes; aₙ = (aₙ₋₁)² no"
+    ],
+    [
+     "Homogeneous",
+     "no extra term without a",
+     "aₙ = aₙ₋₁ + aₙ₋₂ yes; aₙ = aₙ₋₁ + n no"
+    ],
+    [
+     "Constant coefficients",
+     "the factors in front are fixed numbers, they do not depend on n",
+     "aₙ = 3aₙ₋₁ yes; aₙ = n·aₙ₋₁ no"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The characteristic equation below works only for **linear** recurrences with **constant coefficients**."
+  },
+  {
+   "t": "tree",
+   "root": {
+    "label": "a₄ = 5",
+    "shape": "box",
+    "children": [
+     {
+      "label": "a₃ = 3",
+      "shape": "box",
+      "edge": "last +1",
+      "children": [
+       {
+        "label": "a₂ = 2",
+        "shape": "box",
+        "edge": "last +1"
+       },
+       {
+        "label": "a₁ = 1",
+        "shape": "box",
+        "edge": "last +2"
+       }
+      ]
+     },
+     {
+      "label": "a₂ = 2",
+      "shape": "box",
+      "edge": "last +2",
+      "hl": true
+     }
+    ]
+   },
+   "caption": "Climbing 4 stairs, split by the last move: a₄ = a₃ + a₂ = 3 + 2 = 5",
+   "gap": 40
+  },
+  {
+   "t": "h",
+   "text": "First order: unroll it"
+  },
+  {
+   "t": "p",
+   "text": "**Adding each time**: aₙ = aₙ₋₁ + g(n). Replace aₙ₋₁, then aₙ₋₂, down to a₀. Every step leaves one g behind."
+  },
+  {
+   "t": "formula",
+   "text": "aₙ = aₙ₋₁ + g(n)   →   aₙ = a₀ + g(1) + g(2) + ... + g(n)",
+   "where": "always valid"
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox=\"0 0 420 250\" width=\"420\" height=\"250\"><path class=\"ed\" d=\"M20 190L400 190M70 235L250 15M170 15L350 235\"/><text x=\"210\" y=\"28\" text-anchor=\"middle\">1</text><text x=\"90\" y=\"110\" text-anchor=\"middle\">2</text><text x=\"210\" y=\"145\" text-anchor=\"middle\">3</text><text x=\"330\" y=\"110\" text-anchor=\"middle\">4</text><text x=\"40\" y=\"222\" text-anchor=\"middle\">5</text><text x=\"210\" y=\"225\" text-anchor=\"middle\">6</text><text x=\"375\" y=\"222\" text-anchor=\"middle\">7</text></svg>",
+   "caption": "Three lines, no two parallel, no three through one point: 7 regions. Line n crosses the n−1 older lines, so it is cut into n pieces, and each piece splits one region into two."
+  },
+  {
+   "t": "p",
+   "text": "So the regions made by n lines satisfy R(n) = R(n−1) + n with R(0) = 1. Unroll: R(n) = 1 + (1 + 2 + ... + n) = n(n+1)/2 + 1. For n = 3 that is 7."
+  },
+  {
+   "t": "p",
+   "text": "**Multiplying and adding**: aₙ = r·aₙ₋₁ + c. Unroll: aₙ = r²aₙ₋₂ + rc + c = ... = rⁿa₀ + c(1 + r + ... + rⁿ⁻¹). The bracket is a geometric sum."
+  },
+  {
+   "t": "formula",
+   "text": "aₙ = r·aₙ₋₁ + c   →   aₙ = rⁿ·a₀ + c(rⁿ − 1)/(r − 1)",
+   "where": "r ≠ 1. (For r = 1 the answer is a₀ + cn.)"
+  },
+  {
+   "t": "p",
+   "text": "**Tower of Hanoi**: to move n discs, move n−1 away, move the big one, move n−1 back. T(n) = 2T(n−1) + 1, T(0) = 0. Here r = 2, c = 1, so T(n) = 2ⁿ − 1."
+  },
+  {
+   "t": "p",
+   "text": "Unrolling also handles rules with changing factors. For aₙ = n·aₙ₋₁ with a₀ = 1 you get n·(n−1)·...·1 = n!. For adding rules you need these sums:"
+  },
+  {
+   "t": "formula",
+   "text": "1 + 2 + ... + n = n(n+1)/2\n1² + 2² + ... + n² = n(n+1)(2n+1)/6\n1 + r + r² + ... + r^(n−1) = (rⁿ − 1)/(r − 1)",
+   "where": "the last one for r ≠ 1; for r = 2 it is 2ⁿ − 1"
+  },
+  {
+   "t": "p",
+   "text": "Example: aₙ = aₙ₋₁ + n², a₀ = 0 gives a₃ = 3·4·7/6 = 14 = 1 + 4 + 9."
+  },
+  {
+   "t": "h",
+   "text": "Second order: the characteristic equation"
+  },
+  {
+   "t": "p",
+   "text": "Take aₙ = c₁aₙ₋₁ + c₂aₙ₋₂. First order gave powers rⁿ, so try aₙ = rⁿ here too. Then rⁿ = c₁rⁿ⁻¹ + c₂rⁿ⁻². Divide by rⁿ⁻²:"
+  },
+  {
+   "t": "formula",
+   "text": "r² = c₁r + c₂",
+   "where": "the characteristic equation. Order k gives an equation of degree k."
+  },
+  {
+   "t": "p",
+   "text": "Each root r gives a solution rⁿ. The recurrence is linear, so you can multiply solutions by constants and add them. Two starting values need two free constants A and B:"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Roots",
+    "General solution"
+   ],
+   "rows": [
+    [
+     "r₁ ≠ r₂",
+     "aₙ = A·r₁ⁿ + B·r₂ⁿ"
+    ],
+    [
+     "r twice",
+     "aₙ = (A + B·n)·rⁿ"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Why the extra n? With a double root, A·rⁿ + B·rⁿ is just (A+B)·rⁿ: only **one** free constant. You need a second, different solution, and n·rⁿ is one. For example, aₙ = 6aₙ₋₁ − 9aₙ₋₂ has the double root 3. Test n·3ⁿ: 6(n−1)3ⁿ⁻¹ − 9(n−2)3ⁿ⁻² = 3ⁿ(2(n−1) − (n−2)) = n·3ⁿ. It works."
+  },
+  {
+   "t": "example",
+   "title": "Two different roots",
+   "problem": "Solve aₙ = 7aₙ₋₁ − 10aₙ₋₂ with a₀ = 2, a₁ = 7.",
+   "steps": [
+    "r² − 7r + 10 = 0 → (r−2)(r−5) = 0 → r = 2, 5.",
+    "aₙ = A·2ⁿ + B·5ⁿ.",
+    "n = 0: A + B = 2. n = 1: 2A + 5B = 7. So B = 1, A = 1.",
+    "aₙ = 2ⁿ + 5ⁿ. Check a₂: from the recurrence 49 − 20 = 29, from the formula 4 + 25 = 29."
+   ],
+   "answer": "aₙ = 2ⁿ + 5ⁿ"
+  },
+  {
+   "t": "example",
+   "title": "A double root",
+   "problem": "Solve aₙ = 6aₙ₋₁ − 9aₙ₋₂ with a₀ = 1, a₁ = 6.",
+   "steps": [
+    "r² − 6r + 9 = (r−3)² = 0 → r = 3 twice.",
+    "aₙ = (A + Bn)·3ⁿ.",
+    "n = 0: A = 1. n = 1: (1 + B)·3 = 6 → B = 1.",
+    "aₙ = (n + 1)·3ⁿ. Check a₂: 36 − 9 = 27 = 3 × 9."
+   ],
+   "answer": "aₙ = (n+1)·3ⁿ"
+  },
+  {
+   "t": "note",
+   "title": "A constant can be 0",
+   "text": "The root with the largest absolute value usually decides the growth, but only if its constant is not 0. Take the first example with a₀ = 1, a₁ = 2 instead: then A = 1, B = 0, and aₙ = 2ⁿ. The root 5 disappears. Always use the starting values before you say Θ(...)."
+  },
+  {
+   "t": "p",
+   "text": "If the quadratic does not factor, use r = (c₁ ± √(c₁² + 4c₂))/2. If the part under the root is negative, the roots are **complex** and the sequence swings up and down. Do not solve; just iterate. For aₙ = aₙ₋₁ − aₙ₋₂ with a₀ = 0, a₁ = 1 you get 0, 1, 1, 0, −1, −1, 0, 1, ...: it repeats every 6 steps. So a₁₀₀ = a₄ = −1, because 100 = 16·6 + 4."
+  },
+  {
+   "t": "h",
+   "text": "Fibonacci and Lucas"
+  },
+  {
+   "t": "p",
+   "text": "Fₙ = Fₙ₋₁ + Fₙ₋₂ gives r² = r + 1. The roots are φ = (1+√5)/2 ≈ 1.618 and ψ = (1−√5)/2 ≈ −0.618. Useful: φ + ψ = 1 and φψ = −1."
+  },
+  {
+   "t": "formula",
+   "text": "Fₙ = (φⁿ − ψⁿ)/√5   (F₀ = 0, F₁ = 1);     Lₙ = φⁿ + ψⁿ   (L₁ = 1, L₂ = 3)",
+   "where": "the same recurrence with different starting values, so different constants"
+  },
+  {
+   "t": "p",
+   "text": "Values: F = 0, 1, 1, 2, 3, 5, 8, 13 and L (from n = 1) = 1, 3, 4, 7, 11, 18. The stairs count is aₙ = Fₙ₊₁."
+  },
+  {
+   "t": "p",
+   "text": "Because |ψ| < 1, the term ψⁿ dies out. So both Fₙ and Lₙ grow like Θ(φⁿ), about 1.618ⁿ, and Fₙ is the integer nearest to φⁿ/√5."
+  },
+  {
+   "t": "h",
+   "text": "An extra term g(n)"
+  },
+  {
+   "t": "p",
+   "text": "Now take aₙ = c₁aₙ₋₁ + c₂aₙ₋₂ + g(n). The part without g is the **homogeneous** part. Any one solution of the full rule is a **particular solution** p. If a and p both solve the full rule, g(n) cancels in a − p, so a − p solves the homogeneous rule. Therefore:"
+  },
+  {
+   "t": "formula",
+   "text": "general solution = homogeneous solution + one particular solution",
+   "where": "linear recurrences. Fit A and B only after adding the two parts."
+  },
+  {
+   "t": "table",
+   "head": [
+    "g(n)",
+    "Trial solution"
+   ],
+   "rows": [
+    [
+     "constant",
+     "C"
+    ],
+    [
+     "polynomial of degree d",
+     "full polynomial of degree d: Cn + D for d = 1"
+    ],
+    [
+     "sⁿ",
+     "C·sⁿ"
+    ],
+    [
+     "trial already solves the homogeneous part",
+     "multiply it by n (by n² for a double root)"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Two more cases. If g(n) is a **sum**, for example 2ⁿ + n, find a particular solution for each part and add them. If g(n) is a **product** such as n·sⁿ, try (Cn + D)·sⁿ, again times n if s is a root of the characteristic equation (times n² if s is a double root)."
+  },
+  {
+   "t": "graph",
+   "nodes": [
+    {
+     "id": "a",
+     "label": "roots of\ncharacteristic eq.",
+     "x": 0,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "b",
+     "label": "homogeneous\npart with A, B",
+     "x": 1.55,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "c",
+     "label": "particular\nsolution for g(n)",
+     "x": 3.05,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "d",
+     "label": "add, then use\nstarting values",
+     "x": 4.55,
+     "y": 0,
+     "shape": "box",
+     "hl": true
+    }
+   ],
+   "edges": [
+    {
+     "from": "a",
+     "to": "b",
+     "dir": true
+    },
+    {
+     "from": "b",
+     "to": "c",
+     "dir": true
+    },
+    {
+     "from": "c",
+     "to": "d",
+     "dir": true
+    }
+   ],
+   "caption": "The order of work for a recurrence with an extra term"
+  },
+  {
+   "t": "example",
+   "title": "Extra term sⁿ, and an extra term n",
+   "problem": "(i) aₙ = 3aₙ₋₁ + 2ⁿ, a₀ = 1. (ii) aₙ = 2aₙ₋₁ + n, a₀ = 0.",
+   "steps": [
+    "(i) Homogeneous: A·3ⁿ. Trial C·2ⁿ: C·2ⁿ = 3C·2ⁿ⁻¹ + 2ⁿ. Divide by 2ⁿ⁻¹: 2C = 3C + 2 → C = −2.",
+    "aₙ = A·3ⁿ − 2·2ⁿ. a₀ = 1 → A = 3. So aₙ = 3ⁿ⁺¹ − 2ⁿ⁺¹. Check a₁: 3 + 2 = 5 = 9 − 4.",
+    "(ii) Homogeneous: A·2ⁿ. Trial Cn + D: Cn + D = 2C(n−1) + 2D + n.",
+    "Compare n: C = 2C + 1 → C = −1. Compare constants: D = −2C + 2D → D = 2C = −2.",
+    "aₙ = A·2ⁿ − n − 2. a₀ = 0 → A = 2. So aₙ = 2ⁿ⁺¹ − n − 2. Check a₁: 0 + 1 = 1 = 4 − 3."
+   ],
+   "answer": "(i) 3ⁿ⁺¹ − 2ⁿ⁺¹   (ii) 2ⁿ⁺¹ − n − 2"
+  },
+  {
+   "t": "example",
+   "title": "GATE-level: the trial collides",
+   "problem": "Solve aₙ = 3aₙ₋₁ − 2aₙ₋₂ + 1 with a₀ = a₁ = 0.",
+   "steps": [
+    "r² − 3r + 2 = 0 → r = 1, 2. Homogeneous: A + B·2ⁿ.",
+    "g(n) = 1 suggests a constant C. But a constant is already a solution (root 1): C = 3C − 2C + 1 gives 0 = 1. So multiply by n: try Cn.",
+    "Cn = 3C(n−1) − 2C(n−2) + 1 = Cn + C + 1 → C = −1.",
+    "aₙ = A + B·2ⁿ − n. a₀: A + B = 0. a₁: A + 2B = 1. So B = 1, A = −1.",
+    "aₙ = 2ⁿ − n − 1. The values are 0, 0, 1, 4, 11. Check a₄ = 3·4 − 2·1 + 1 = 11."
+   ],
+   "answer": "aₙ = 2ⁿ − n − 1, so Θ(2ⁿ)"
+  },
+  {
+   "t": "h",
+   "text": "Order three and higher"
+  },
+  {
+   "t": "p",
+   "text": "Nothing new happens. The characteristic equation has a higher degree, you need more starting values, and each root gives its own part. A root that appears three times gives (A + Bn + Cn²)·rⁿ. To find roots by hand, test small whole numbers such as 1, −1, 2 and −2 first, then divide out the factor you found."
+  },
+  {
+   "t": "example",
+   "title": "Order three",
+   "problem": "Solve aₙ = 6aₙ₋₁ − 11aₙ₋₂ + 6aₙ₋₃ with a₀ = 3, a₁ = 6, a₂ = 14.",
+   "steps": [
+    "r³ − 6r² + 11r − 6 = 0. Test r = 1: 1 − 6 + 11 − 6 = 0, so 1 is a root.",
+    "Divide by (r − 1): r² − 5r + 6 = (r − 2)(r − 3). Roots 1, 2, 3.",
+    "aₙ = A + B·2ⁿ + C·3ⁿ. The equations are A + B + C = 3, A + 2B + 3C = 6, A + 4B + 9C = 14.",
+    "Subtract neighbours: B + 2C = 3 and 2B + 6C = 8. So C = 1, B = 1, A = 1.",
+    "aₙ = 1 + 2ⁿ + 3ⁿ. Check a₃: the recurrence gives 84 − 66 + 18 = 36, the formula gives 1 + 8 + 27 = 36."
+   ],
+   "answer": "aₙ = 1 + 2ⁿ + 3ⁿ"
+  },
+  {
+   "t": "h",
+   "text": "Building the recurrence yourself"
+  },
+  {
+   "t": "p",
+   "text": "Many questions give a story, not a recurrence. Split by the **last** (or first) symbol and ask what is left."
+  },
+  {
+   "t": "p",
+   "text": "**Binary strings with no two 1s together.** If the string ends in 0, the front is any good string of length n−1. If it ends in 1, the symbol before must be 0, so it ends in 01 and the front is any good string of length n−2."
+  },
+  {
+   "t": "cells",
+   "rows": [
+    {
+     "label": "ends in 0",
+     "cells": [
+      {
+       "v": "any good string of length n−1",
+       "w": 7
+      },
+      {
+       "v": "0",
+       "w": 1,
+       "hl": true
+      }
+     ]
+    },
+    {
+     "label": "ends in 01",
+     "cells": [
+      {
+       "v": "any good string of length n−2",
+       "w": 6
+      },
+      {
+       "v": "0",
+       "w": 1,
+       "hl": true
+      },
+      {
+       "v": "1",
+       "w": 1,
+       "hl": true
+      }
+     ]
+    }
+   ],
+   "caption": "Good strings of length n, split by the ending: aₙ = aₙ₋₁ + aₙ₋₂, a₁ = 2, a₂ = 3"
+  },
+  {
+   "t": "p",
+   "text": "Values: 2, 3, 5, 8, 13, 21. If n is small, just iterate numbers like this. Do not solve for a closed form unless the question asks for it."
+  },
+  {
+   "t": "example",
+   "title": "Ternary strings without 00",
+   "problem": "How many strings of length 5 over {0, 1, 2} do not contain 00?",
+   "steps": [
+    "Ends in 1 or 2: two choices, and the front is any good string: 2aₙ₋₁.",
+    "Ends in 0: the symbol before is 1 or 2, and the front is any good string: 2aₙ₋₂.",
+    "aₙ = 2aₙ₋₁ + 2aₙ₋₂, a₁ = 3, a₂ = 9 − 1 = 8.",
+    "a₃ = 16 + 6 = 22, a₄ = 44 + 16 = 60, a₅ = 120 + 44 = 164."
+   ],
+   "answer": "164"
+  },
+  {
+   "t": "h",
+   "text": "Two recurrences that feed each other"
+  },
+  {
+   "t": "p",
+   "text": "Sometimes one sequence is not enough. Split the strings into **states** and write one recurrence for each state."
+  },
+  {
+   "t": "example",
+   "title": "Even number of 0s",
+   "problem": "How many strings of length n over {0, 1, 2} contain an even number of 0s?",
+   "steps": [
+    "Let eₙ count the strings with an even number of 0s, and oₙ those with an odd number. e₀ = 1 (the empty string has zero 0s).",
+    "To end up even: add 1 or 2 to an even string (2eₙ₋₁), or add 0 to an odd one (oₙ₋₁). So eₙ = 2eₙ₋₁ + oₙ₋₁.",
+    "All strings are even or odd: oₙ₋₁ = 3ⁿ⁻¹ − eₙ₋₁. Put it in: eₙ = eₙ₋₁ + 3ⁿ⁻¹.",
+    "Unroll: eₙ = 1 + (1 + 3 + ... + 3ⁿ⁻¹) = 1 + (3ⁿ − 1)/2.",
+    "Values 2, 5, 14, 41 for n = 1 to 4. Check n = 1: the strings 1 and 2."
+   ],
+   "answer": "(3ⁿ + 1)/2"
+  },
+  {
+   "t": "h",
+   "text": "Fast checking in the exam"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Closed-form options**: compute a₁, a₂, a₃ from the recurrence, put the same n in every option, and remove mismatches.",
+    "This does **not** work for Θ options. Small values do not show growth. Solve, or at least find the roots and check the constants.",
+    "**Rules that jump** from n to 2n and 2n+1 (halving rules): make a table for n = 1..8 and look for the pattern near powers of 2."
+   ]
+  },
+  {
+   "t": "example",
+   "title": "A rule that jumps",
+   "problem": "f(1) = 1, f(2n) = f(n) and f(2n+1) = f(n) + 1. Find f(100) without finding a formula first.",
+   "steps": [
+    "100 and 50 are even: f(100) = f(50) = f(25).",
+    "25 = 2·12 + 1: f(25) = f(12) + 1.",
+    "f(12) = f(6) = f(3), and 3 = 2·1 + 1: f(3) = f(1) + 1 = 2.",
+    "So f(100) = 2 + 1 = 3.",
+    "What does f mean? Halving removes the last binary digit, and we add 1 only when that digit is 1. So f(n) counts the 1s in binary. 100 is 1100100 in binary, which has three 1s."
+   ],
+   "answer": "3"
+  },
+  {
+   "t": "h",
+   "text": "The survivor in a circle (Josephus)"
+  },
+  {
+   "t": "p",
+   "text": "A famous jumping rule. n people stand in a circle, numbered 1 to n. Person 2 leaves, then every second remaining person, until one is left. Let f(n) be the number of the survivor. With 2n people, the first round removes all even numbers. The n people left have the numbers 1, 3, 5, ..., so the person now in place j had number 2j − 1. With 2n + 1 people, after the even ones person 1 leaves too, and place j had number 2j + 1."
+  },
+  {
+   "t": "formula",
+   "text": "f(1) = 1,   f(2n) = 2f(n) − 1,   f(2n+1) = 2f(n) + 1",
+   "where": "n ≥ 1"
+  },
+  {
+   "t": "cells",
+   "tight": true,
+   "rows": [
+    {
+     "label": "n",
+     "cells": [
+      {
+       "v": "1",
+       "hl": true
+      },
+      {
+       "v": "2",
+       "hl": true
+      },
+      {
+       "v": "3"
+      },
+      {
+       "v": "4",
+       "hl": true
+      },
+      {
+       "v": "5"
+      },
+      {
+       "v": "6"
+      },
+      {
+       "v": "7"
+      },
+      {
+       "v": "8",
+       "hl": true
+      },
+      {
+       "v": "9"
+      },
+      {
+       "v": "10"
+      },
+      {
+       "v": "11"
+      },
+      {
+       "v": "12"
+      },
+      {
+       "v": "13"
+      },
+      {
+       "v": "14"
+      },
+      {
+       "v": "15"
+      },
+      {
+       "v": "16",
+       "hl": true
+      }
+     ]
+    },
+    {
+     "label": "f(n)",
+     "cells": [
+      {
+       "v": "1",
+       "hl": true
+      },
+      {
+       "v": "1",
+       "hl": true
+      },
+      {
+       "v": "3"
+      },
+      {
+       "v": "1",
+       "hl": true
+      },
+      {
+       "v": "3"
+      },
+      {
+       "v": "5"
+      },
+      {
+       "v": "7"
+      },
+      {
+       "v": "1",
+       "hl": true
+      },
+      {
+       "v": "3"
+      },
+      {
+       "v": "5"
+      },
+      {
+       "v": "7"
+      },
+      {
+       "v": "9"
+      },
+      {
+       "v": "11"
+      },
+      {
+       "v": "13"
+      },
+      {
+       "v": "15"
+      },
+      {
+       "v": "1",
+       "hl": true
+      }
+     ]
+    }
+   ],
+   "caption": "At every power of 2 the value starts again at 1 and then goes up by 2: 1; 1, 3; 1, 3, 5, 7; 1, 3, ..., 15; 1."
+  },
+  {
+   "t": "formula",
+   "text": "n = 2ᵐ + L with 0 ≤ L < 2ᵐ   →   f(n) = 2L + 1",
+   "where": "2ᵐ is the largest power of 2 that is ≤ n"
+  },
+  {
+   "t": "p",
+   "text": "Example: f(100): 100 = 64 + 36, so f(100) = 73. Check with the rule: f(3) = 3, f(6) = 5, f(12) = 9, f(25) = 19, f(50) = 37, f(100) = 73. In options, write each argument as \"power of 2 + rest\" first: 3·2ⁿ = 2ⁿ⁺¹ + 2ⁿ gives 2ⁿ⁺¹ + 1."
+  },
+  {
+   "t": "p",
+   "text": "**Halving rules in algorithms.** For T(n) = 2T(n/2) + n with T(1) = 1, put n = 2ᵏ and aₖ = T(2ᵏ). Then aₖ = 2aₖ₋₁ + 2ᵏ, an ordinary first-order rule. The trial collides (2 is the root), so aₖ = (k + 1)·2ᵏ, that is T(n) = n·log₂n + n. The chapter on recurrences in Algorithms gives the general method."
+  },
+  {
+   "t": "note",
+   "title": "Common traps",
+   "text": "Do not forget the n for a double root. Do not fit A and B before adding the particular solution. Check which index the starting values begin at: a₀ or a₁."
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Question type",
+    "Shortest safe steps",
+    "When it fails"
+   ],
+   "rows": [
+    [
+     "Closed form asked, options given",
+     "Compute a₁, a₂, a₃ and test the options",
+     "Θ options: small values do not help. Two options still agree: compute one more term"
+    ],
+    [
+     "Growth Θ(...) of a linear recurrence without extra term",
+     "Roots, then the constants from the starting values. The root of largest absolute value whose constant is not 0 decides",
+     "Double root: do not forget the factor n. Roots r and −r: odd and even n can behave differently, so look at the values"
+    ],
+    [
+     "Extra term g(n)",
+     "Homogeneous part + trial for g(n); fit A, B at the very end",
+     "Trial already a solution: multiply by n"
+    ],
+    [
+     "Count strings or tilings",
+     "Split by the last symbol, get starting values by listing, iterate",
+     "Check a₁, a₂ and a₃ by hand; a missed case shows there"
+    ],
+    [
+     "Rule with 2n and 2n+1",
+     "Table for n = 1 to 8, guess with powers of 2, test on n = 9 or 10",
+     "A pattern seen only at powers of 2 need not hold in between"
+    ]
+   ]
+  },
+  {
+   "t": "summary",
+   "items": [
+    "A recurrence gives aₙ from earlier terms. Order k needs k starting values. A closed form uses only n.",
+    "aₙ = aₙ₋₁ + g(n) unrolls to a₀ + g(1) + ... + g(n).",
+    "aₙ = r·aₙ₋₁ + c with r ≠ 1 gives rⁿa₀ + c(rⁿ − 1)/(r − 1). Tower of Hanoi: 2ⁿ − 1.",
+    "aₙ = c₁aₙ₋₁ + c₂aₙ₋₂ has the characteristic equation r² = c₁r + c₂.",
+    "Different roots: A·r₁ⁿ + B·r₂ⁿ. Double root: (A + Bn)·rⁿ. Find A and B from the starting values.",
+    "With an extra term: homogeneous solution + one particular solution. If the trial already solves the homogeneous part, multiply it by n.",
+    "Without an extra term, the growth is decided by the root of largest absolute value whose constant is not 0, so always use the starting values. With an extra term g(n), compare with the particular solution too.",
+    "Fibonacci: (φⁿ − ψⁿ)/√5. Lucas: φⁿ + ψⁿ. Both have roots φ, ψ = (1 ± √5)/2.",
+    "Counting problems: split by the last symbol. Strings without 11: aₙ = aₙ₋₁ + aₙ₋₂ with 2, 3, 5, 8, 13.",
+    "Josephus: for n = 2ᵐ + L with 0 ≤ L < 2ᵐ, f(n) = 2L + 1.",
+    "n lines, no two parallel and no three through one point, make n(n+1)/2 + 1 regions."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Check yourself"
+  },
+  {
+   "t": "check",
+   "q": "Solve aₙ = 4aₙ₋₁ + 3, a₀ = 1.",
+   "a": "aₙ = 4ⁿ·1 + 3(4ⁿ − 1)/3 = 2·4ⁿ − 1. Check a₁ = 7."
+  },
+  {
+   "t": "check",
+   "q": "What form does the solution of aₙ = 4aₙ₋₁ − 4aₙ₋₂ take? Find it for a₀ = 1, a₁ = 4.",
+   "a": "Double root 2: (A + Bn)2ⁿ. A = 1, and (1 + B)·2 = 4 gives B = 1. So aₙ = (n+1)·2ⁿ."
+  },
+  {
+   "t": "check",
+   "q": "Which trial do you use for aₙ = 2aₙ₋₁ + 2ⁿ? Solve it for a₀ = 1.",
+   "a": "2ⁿ already solves the homogeneous part, so try C·n·2ⁿ. This gives C = 1. aₙ = (n + 1)·2ⁿ. Check a₁ = 2 + 2 = 4."
+  },
+  {
+   "t": "check",
+   "q": "How many ways are there to tile a 2×7 board with 2×1 dominoes?",
+   "a": "The last column is one vertical domino, or the last two columns are two horizontal ones: tₙ = tₙ₋₁ + tₙ₋₂, t₁ = 1, t₂ = 2. So 1, 2, 3, 5, 8, 13, 21: answer 21."
+  },
+  {
+   "t": "check",
+   "q": "How many regions do 10 lines in general position make?",
+   "a": "10 × 11 / 2 + 1 = 56."
+  }
+ ]
+}

@@ -1,0 +1,1131 @@
+{
+ "id": "algo-dp",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "The problem: solving the same thing again and again"
+  },
+  {
+   "t": "p",
+   "text": "You climb stairs and each step covers 1 or 2 stairs. In how many ways can you climb n stairs? The last step was either 1 or 2, so ways(n) = ways(n-1) + ways(n-2), with ways(1) = 1 and ways(2) = 2. A plain recursive program is correct but wasteful, as the tree shows."
+  },
+  {
+   "t": "tree",
+   "caption": "Calls made by plain recursion for ways(5). The highlighted part ways(3) is solved twice.",
+   "root": {
+    "label": "w5",
+    "children": [
+     {
+      "label": "w4",
+      "children": [
+       {
+        "label": "w3",
+        "children": [
+         {
+          "label": "w2"
+         },
+         {
+          "label": "w1"
+         }
+        ],
+        "hl": true
+       },
+       {
+        "label": "w2"
+       }
+      ]
+     },
+     {
+      "label": "w3",
+      "children": [
+       {
+        "label": "w2"
+       },
+       {
+        "label": "w1"
+       }
+      ],
+      "hl": true
+     }
+    ]
+   }
+  },
+  {
+   "t": "p",
+   "text": "For larger n the number of calls grows exponentially, but there are only n **different** questions. **Dynamic programming (DP)** solves each different question once and stores the answer. Here ways(3) = 3, ways(4) = 5 and ways(5) = 8, with one addition each."
+  },
+  {
+   "t": "p",
+   "text": "DP fits a problem when both of these hold:"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Optimal substructure**: the best answer is built from best answers of smaller problems.",
+    "**Overlapping subproblems**: the same smaller problems come up many times. If they are all different, as in merge sort, storing answers does not help. That is plain divide and conquer."
+   ]
+  },
+  {
+   "t": "table",
+   "head": [
+    "",
+    "Top-down (memoisation)",
+    "Bottom-up (tabulation)"
+   ],
+   "rows": [
+    [
+     "How",
+     "Recursion; look in the table before computing",
+     "Loops fill the table from small to large"
+    ],
+    [
+     "Solves",
+     "Only the subproblems that are needed",
+     "Usually all of them"
+    ],
+    [
+     "Order",
+     "Decided by the recursion",
+     "You must choose it"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Both versions for the stairs problem. The top-down version is called **memoisation** because the program keeps a memo (a note) of every answer:"
+  },
+  {
+   "t": "code",
+   "code": "ways(n):                       // top-down\n  if (memo[n] is known) return memo[n];\n  if (n <= 2) memo[n] = n;\n  else memo[n] = ways(n-1) + ways(n-2);\n  return memo[n];\n\nw[1] = 1;  w[2] = 2;           // bottom-up\nfor (i = 3; i <= n; i++) w[i] = w[i-1] + w[i-2];"
+  },
+  {
+   "t": "p",
+   "text": "A bottom-up order is correct if every cell is filled **after all cells it uses**. Row by row is common, but column by column or by diagonals is fine too when it respects this rule."
+  },
+  {
+   "t": "formula",
+   "text": "time = number of subproblems × work for each subproblem",
+   "where": "Work for one subproblem means the time to combine stored answers."
+  },
+  {
+   "t": "note",
+   "title": "How to design a DP",
+   "text": "1. Say in words what one table cell means. 2. Look at the last choice and write the recurrence. 3. Write the base cases. 4. Choose a filling order. 5. Say which cell holds the answer."
+  },
+  {
+   "t": "table",
+   "head": [
+    "",
+    "Divide and conquer",
+    "Greedy",
+    "Dynamic programming"
+   ],
+   "rows": [
+    [
+     "Choices",
+     "none, just split",
+     "one, never changed",
+     "tries all, keeps the best"
+    ],
+    [
+     "Subproblems",
+     "do not repeat",
+     "only one is left",
+     "repeat, so store them"
+    ],
+    [
+     "Example",
+     "merge sort",
+     "Huffman",
+     "0/1 knapsack"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "A first table: paths in a grid"
+  },
+  {
+   "t": "p",
+   "text": "You stand in the top left cell of a grid and may move only right or down. In how many ways can you reach each cell? The last move into cell (i, j) came from above or from the left. So P(i, j) = P(i−1, j) + P(i, j−1), and every cell in the first row and first column has 1 way. A blocked cell gets 0. Careful: if a blocked cell lies in the first row, all cells to the right of it in that row also get 0, and in the first column all cells below it. Without blocked cells the number is C(i+j, i), here C(5, 2) = 10."
+  },
+  {
+   "t": "cells",
+   "caption": "Number of paths for a 3 × 4 grid. The highlighted 10 is 4 (above) + 6 (left).",
+   "rows": [
+    {
+     "label": "i = 0",
+     "cells": [
+      {
+       "v": "1",
+       "top": "j=0"
+      },
+      {
+       "v": "1",
+       "top": "j=1"
+      },
+      {
+       "v": "1",
+       "top": "j=2"
+      },
+      {
+       "v": "1",
+       "top": "j=3"
+      }
+     ]
+    },
+    {
+     "label": "i = 1",
+     "cells": [
+      {
+       "v": "1"
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "3"
+      },
+      {
+       "v": "4"
+      }
+     ]
+    },
+    {
+     "label": "i = 2",
+     "cells": [
+      {
+       "v": "1"
+      },
+      {
+       "v": "3"
+      },
+      {
+       "v": "6"
+      },
+      {
+       "v": "10",
+       "hl": true
+      }
+     ]
+    }
+   ],
+   "tight": true
+  },
+  {
+   "t": "p",
+   "text": "**Which filling orders are correct?** Draw an arrow from each needed cell to the cell that needs it: here from above and from the left. An order is correct if every arrow starts at a cell that is already filled. Row by row works. Column by column works. Going by diagonals with i + j = 1, 2, 3, ... also works, because both needed cells lie on the diagonal before. Row by row from the **bottom** fails, because the cell above is not ready."
+  },
+  {
+   "t": "h",
+   "text": "0/1 knapsack"
+  },
+  {
+   "t": "p",
+   "text": "Items have weights and values, the bag holds W, and each item is taken whole or left. Greedy fails here, so we try both choices for each item. Let **K(i, w)** be the best value using only the first i items with capacity w. For item i there are two options: leave it, or take it, gain vᵢ and have w - wᵢ left for the earlier items."
+  },
+  {
+   "t": "formula",
+   "text": "K(i, w) = max( K(i-1, w), vᵢ + K(i-1, w - wᵢ) )",
+   "where": "K(0, w) = 0. If wᵢ > w, the item does not fit, so only the first term is used."
+  },
+  {
+   "t": "example",
+   "title": "Fill a knapsack table",
+   "problem": "W = 6. Items (weight, value): 1 (2, 3), 2 (3, 4), 3 (4, 6). Find the best value and the items.",
+   "steps": [
+    "Row 1: item 1 fits from w = 2, value 3.",
+    "Row 2, w = 5: max(3, 4 + K(1, 2)) = max(3, 7) = 7.",
+    "Row 3, w = 6: max(K(2, 6), 6 + K(2, 2)) = max(7, 6 + 3) = 9.",
+    "Go back to find the items. K(3, 6) = 9 differs from K(2, 6) = 7, so item 3 was taken. Capacity left: 2.",
+    "K(2, 2) = K(1, 2), so item 2 was not taken. K(1, 2) = 3 differs from K(0, 2) = 0, so item 1 was taken. Capacity left: 0, so the way back ends at K(0, 0)."
+   ],
+   "answer": "Value 9, with items 1 and 3"
+  },
+  {
+   "t": "cells",
+   "caption": "Knapsack table. Rows: items allowed. Index on top: capacity w. Highlighted cells are the ones you stand on while going back.",
+   "rows": [
+    {
+     "label": "i = 0",
+     "cells": [
+      {
+       "v": "0",
+       "top": "0",
+       "hl": true
+      },
+      {
+       "v": "0",
+       "top": "1",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "top": "2",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "top": "3",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "top": "4",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "top": "5",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "top": "6",
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "i = 1",
+     "cells": [
+      {
+       "v": "0",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "hl": false
+      },
+      {
+       "v": "3",
+       "hl": true
+      },
+      {
+       "v": "3",
+       "hl": false
+      },
+      {
+       "v": "3",
+       "hl": false
+      },
+      {
+       "v": "3",
+       "hl": false
+      },
+      {
+       "v": "3",
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "i = 2",
+     "cells": [
+      {
+       "v": "0",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "hl": false
+      },
+      {
+       "v": "3",
+       "hl": true
+      },
+      {
+       "v": "4",
+       "hl": false
+      },
+      {
+       "v": "4",
+       "hl": false
+      },
+      {
+       "v": "7",
+       "hl": false
+      },
+      {
+       "v": "7",
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "i = 3",
+     "cells": [
+      {
+       "v": "0",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "hl": false
+      },
+      {
+       "v": "3",
+       "hl": false
+      },
+      {
+       "v": "4",
+       "hl": false
+      },
+      {
+       "v": "6",
+       "hl": false
+      },
+      {
+       "v": "7",
+       "hl": false
+      },
+      {
+       "v": "9",
+       "hl": true
+      }
+     ]
+    }
+   ],
+   "tight": true
+  },
+  {
+   "t": "p",
+   "text": "There are (n+1)(W+1) cells and each takes constant time, so the time is **Θ(nW)**. This is not polynomial in the input size. W is written in about log₂ W bits, so one more bit can double W and double the time. Such a running time is called **pseudo-polynomial**."
+  },
+  {
+   "t": "p",
+   "text": "**One row is enough** if you only need the value. Keep an array K[0..W] and handle one item at a time. For the item with weight wᵢ and value vᵢ run w from **W down to wᵢ**:"
+  },
+  {
+   "t": "code",
+   "code": "for each item i:\n  for (w = W; w >= w_i; w--)\n    K[w] = max(K[w], v_i + K[w - w_i]);"
+  },
+  {
+   "t": "p",
+   "text": "The direction matters. Going down, K[w − wᵢ] is still the value **without** item i. Going up, it may already contain item i, so the item can be used again. For one item (weight 2, value 3) and W = 6, going down gives 3 and going up gives 9, which is the item taken three times. The upward loop solves the **unbounded knapsack**, where each item may be used any number of times."
+  },
+  {
+   "t": "p",
+   "text": "**Coin change** is of that second kind. The fewest coins for amount a: C(a) = 1 + the smallest C(a − c) over all coins c ≤ a, with C(0) = 0. If no coin fits, C(a) = ∞. For coins 1, 3, 4 the table is:"
+  },
+  {
+   "t": "cells",
+   "caption": "Fewest coins from the set 1, 3, 4. C(6) = 2 comes from C(3) + 1, so 3 + 3. Greedy would use 3 coins.",
+   "rows": [
+    {
+     "label": "C(a)",
+     "cells": [
+      {
+       "v": "0",
+       "top": "0"
+      },
+      {
+       "v": "1",
+       "top": "1"
+      },
+      {
+       "v": "2",
+       "top": "2"
+      },
+      {
+       "v": "1",
+       "top": "3"
+      },
+      {
+       "v": "1",
+       "top": "4"
+      },
+      {
+       "v": "2",
+       "top": "5"
+      },
+      {
+       "v": "2",
+       "top": "6",
+       "hl": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "With k kinds of coins and amount A the time is Θ(k·A), again pseudo-polynomial. If the question asks for the **number of ways**, add in place of taking the minimum, start with ways(0) = 1, and handle one coin at a time so that 1 + 3 and 3 + 1 are not counted twice. For amount 6 there are 4 ways: 3+3, 4+1+1, 3+1+1+1 and six 1s."
+  },
+  {
+   "t": "p",
+   "text": "**Subset sum** (can some of the numbers add to exactly T?) is the same idea with true/false cells: S(i, t) = S(i-1, t) or S(i-1, t - aᵢ). Use the second part only if aᵢ ≤ t. The base cases are S(0, 0) = true and S(0, t) = false for t > 0. The numbers must be non-negative. The time is Θ(nT)."
+  },
+  {
+   "t": "h",
+   "text": "Longest common subsequence (LCS)"
+  },
+  {
+   "t": "p",
+   "text": "A **subsequence** keeps the order of letters but may skip some. A **substring** may not skip. ONE is a subsequence of both STONE and LONGEST. Let L(i, j) be the LCS length of the first i letters of X and the first j letters of Y. Look at the last letters:"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "If they are equal, some best answer matches them with each other. Add 1 to the answer without both letters.",
+    "If they differ, they cannot be matched with each other. Both are last letters, so at least one of them stays unmatched. Drop one or the other and keep the better result."
+   ]
+  },
+  {
+   "t": "formula",
+   "text": "L(i, j) = L(i-1, j-1) + 1 if xᵢ = yⱼ, else max( L(i-1, j), L(i, j-1) )",
+   "where": "L(0, j) = L(i, 0) = 0"
+  },
+  {
+   "t": "cells",
+   "caption": "LCS table for X = STONE (rows) and Y = LONGEST (columns). Highlighted cells are the three matches used.",
+   "rows": [
+    {
+     "label": "–",
+     "cells": [
+      {
+       "v": "0",
+       "top": "–",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "top": "L",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "top": "O",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "top": "N",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "top": "G",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "top": "E",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "top": "S",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "top": "T",
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "S",
+     "cells": [
+      {
+       "v": "0",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "hl": false
+      },
+      {
+       "v": "1",
+       "hl": false
+      },
+      {
+       "v": "1",
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "T",
+     "cells": [
+      {
+       "v": "0",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "hl": false
+      },
+      {
+       "v": "1",
+       "hl": false
+      },
+      {
+       "v": "2",
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "O",
+     "cells": [
+      {
+       "v": "0",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "hl": false
+      },
+      {
+       "v": "1",
+       "hl": true
+      },
+      {
+       "v": "1",
+       "hl": false
+      },
+      {
+       "v": "1",
+       "hl": false
+      },
+      {
+       "v": "1",
+       "hl": false
+      },
+      {
+       "v": "1",
+       "hl": false
+      },
+      {
+       "v": "2",
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "N",
+     "cells": [
+      {
+       "v": "0",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "hl": false
+      },
+      {
+       "v": "1",
+       "hl": false
+      },
+      {
+       "v": "2",
+       "hl": true
+      },
+      {
+       "v": "2",
+       "hl": false
+      },
+      {
+       "v": "2",
+       "hl": false
+      },
+      {
+       "v": "2",
+       "hl": false
+      },
+      {
+       "v": "2",
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "E",
+     "cells": [
+      {
+       "v": "0",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "hl": false
+      },
+      {
+       "v": "1",
+       "hl": false
+      },
+      {
+       "v": "2",
+       "hl": false
+      },
+      {
+       "v": "2",
+       "hl": false
+      },
+      {
+       "v": "3",
+       "hl": true
+      },
+      {
+       "v": "3",
+       "hl": false
+      },
+      {
+       "v": "3",
+       "hl": false
+      }
+     ]
+    }
+   ],
+   "tight": true
+  },
+  {
+   "t": "p",
+   "text": "The last cell gives length 3. To find the letters, start there. If the two letters match, write the letter and move diagonally. Otherwise move to the larger neighbour, up or left. This gives E, N, O backwards: **ONE**."
+  },
+  {
+   "t": "p",
+   "text": "Time and space are Θ(mn). If you need only the length, two rows are enough, so space can be Θ(min(m, n)). When a question asks **how many** different LCSs exist, count different strings. Two paths in the table can give the same string."
+  },
+  {
+   "t": "example",
+   "title": "Count the different LCSs",
+   "problem": "X = ABCB and Y = BACB. Find the LCS length and the number of different longest common subsequences.",
+   "steps": [
+    "Both strings have length 4 and they are different, so length 4 is impossible.",
+    "Length 3: remove one letter from X. This gives BCB, ACB, ABB and ABC.",
+    "Test each in Y = B A C B by reading from left to right. BCB: yes. ACB: yes. ABB: after A there is only one B, no. ABC: after A and B nothing is left, no.",
+    "So the length is 3 and there are 2 different strings.",
+    "This is quick for short strings. For longer ones, get the length from the table first."
+   ],
+   "answer": "Length 3, two different LCSs: BCB and ACB"
+  },
+  {
+   "t": "p",
+   "text": "The **shortest common supersequence** is the shortest string that contains both X and Y as subsequences. Shared letters are written once, so its length is m + n - LCS. Here: 5 + 7 - 3 = 9."
+  },
+  {
+   "t": "h",
+   "text": "Matrix chain multiplication"
+  },
+  {
+   "t": "p",
+   "text": "Multiplying a p×q matrix by a q×r matrix takes p·q·r number multiplications. The product A₁A₂…Aₙ can be bracketed in many ways. The result is the same, but the cost is not. Let Aᵢ have size pᵢ₋₁ × pᵢ. The last multiplication splits the chain after some A_k. We do not know the best k, so we try every k."
+  },
+  {
+   "t": "formula",
+   "text": "m(i, j) = min over i ≤ k < j of  m(i, k) + m(k+1, j) + pᵢ₋₁ · p_k · pⱼ",
+   "where": "m(i, i) = 0. Fill by chain length: 2, then 3, and so on."
+  },
+  {
+   "t": "example",
+   "title": "Four matrices",
+   "problem": "Sizes: A₁ 5×10, A₂ 10×3, A₃ 3×8, A₄ 8×4. Find the least number of multiplications.",
+   "steps": [
+    "Dimensions p = 5, 10, 3, 8, 4.",
+    "Length 2: m(1,2) = 5·10·3 = 150, m(2,3) = 10·3·8 = 240, m(3,4) = 3·8·4 = 96.",
+    "m(1,3): k = 1 gives 0 + 240 + 5·10·8 = 640. k = 2 gives 150 + 0 + 5·3·8 = 270. Keep 270.",
+    "m(2,4): k = 2 gives 0 + 96 + 10·3·4 = 216. k = 3 gives 240 + 0 + 10·8·4 = 560. Keep 216.",
+    "m(1,4): k = 1 gives 0 + 216 + 5·10·4 = 416. k = 2 gives 150 + 96 + 5·3·4 = 306. k = 3 gives 270 + 0 + 5·8·4 = 430. Keep 306."
+   ],
+   "answer": "306, by (A₁A₂)(A₃A₄)"
+  },
+  {
+   "t": "cells",
+   "caption": "The table m(i, j). It is filled diagonal by diagonal, from the zeros to the top right corner.",
+   "rows": [
+    {
+     "label": "i = 1",
+     "cells": [
+      {
+       "v": "0",
+       "top": "j=1",
+       "hl": false
+      },
+      {
+       "v": "150",
+       "top": "j=2",
+       "hl": false
+      },
+      {
+       "v": "270",
+       "top": "j=3",
+       "hl": false
+      },
+      {
+       "v": "306",
+       "top": "j=4",
+       "hl": true
+      }
+     ]
+    },
+    {
+     "label": "i = 2",
+     "cells": [
+      {
+       "v": "",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "hl": false
+      },
+      {
+       "v": "240",
+       "hl": false
+      },
+      {
+       "v": "216",
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "i = 3",
+     "cells": [
+      {
+       "v": "",
+       "hl": false
+      },
+      {
+       "v": "",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "hl": false
+      },
+      {
+       "v": "96",
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "i = 4",
+     "cells": [
+      {
+       "v": "",
+       "hl": false
+      },
+      {
+       "v": "",
+       "hl": false
+      },
+      {
+       "v": "",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "hl": false
+      }
+     ]
+    }
+   ],
+   "tight": true
+  },
+  {
+   "t": "p",
+   "text": "There are about n²/2 cells and each tries up to n splits, so the time is **Θ(n³)** and the space Θ(n²). The number of ways to bracket n matrices is C(2n-2, n-1)/n: 1, 2, 5, 14 for n = 2, 3, 4, 5. The algorithm finds the best order only; it does not multiply the matrices."
+  },
+  {
+   "t": "note",
+   "title": "Shortcut",
+   "text": "A split at a very small inner dimension is usually good, because that number appears in many products. In the example the smallest is 3, and the best split was there. If exactly one dimension is 1 and it is inside the chain, splitting there is optimal. In all other cases it is only a guess, so confirm with the table."
+  },
+  {
+   "t": "h",
+   "text": "Other DPs you should recognise"
+  },
+  {
+   "t": "p",
+   "text": "**Edit distance** is the least number of insertions, deletions and replacements that turn X into Y. If the last letters match, E(i, j) = E(i-1, j-1). Otherwise E(i, j) = 1 + min(E(i-1, j), E(i, j-1), E(i-1, j-1)), for delete, insert and replace. The base cases are E(i, 0) = i and E(0, j) = j. CAT → CUTE needs 2: replace A by U and insert E."
+  },
+  {
+   "t": "p",
+   "text": "**Longest increasing subsequence (LIS)**: let best(i) be the longest one ending at position i. It is 1 + the largest best(j) for j < i with a smaller value, which takes O(n²) in total. A faster way keeps, for every length, the smallest possible last value. Each new number replaces the first stored value that is not smaller than it, found by binary search. If there is no such value, add the number at the end, and the longest length grows by 1. This takes O(n log n)."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Next number",
+    "Stored last values"
+   ],
+   "rows": [
+    [
+     "7",
+     "7"
+    ],
+    [
+     "2",
+     "2"
+    ],
+    [
+     "8",
+     "2, 8"
+    ],
+    [
+     "1",
+     "1, 8"
+    ],
+    [
+     "5",
+     "1, 5"
+    ],
+    [
+     "4",
+     "1, 4"
+    ],
+    [
+     "9",
+     "1, 4, 9"
+    ],
+    [
+     "6",
+     "1, 4, 6"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The final list has 3 values, so the LIS length is 3 (for example 2, 5, 9). Be careful: the stored list 1, 4, 6 happens to be a real subsequence here, but in general it need not be. If equal values are allowed (non-decreasing), replace the first stored value that is **larger**."
+  },
+  {
+   "t": "p",
+   "text": "A common use: if you may replace elements by any integers, the fewest replacements that make an array non-decreasing is n - (length of the longest non-decreasing subsequence). You keep those elements and give each other element the value of a kept neighbour. If the result must be strictly increasing, this does not always work, because there may be no integers left between two kept values."
+  },
+  {
+   "t": "p",
+   "text": "**Maximum subarray (Kadane’s method).** Find the largest sum of neighbouring items. Let e(i) be the best sum of a block that **ends** at item i. Either you extend the block before, or you start new: e(i) = max(aᵢ, e(i−1) + aᵢ). The answer is the largest e(i), not the last one."
+  },
+  {
+   "t": "cells",
+   "caption": "Kadane on 4, −9, 6, −1, 3, −8, 5, 2. The largest value is 8, from the block 6, −1, 3.",
+   "rows": [
+    {
+     "label": "a",
+     "cells": [
+      {
+       "v": "4"
+      },
+      {
+       "v": "−9"
+      },
+      {
+       "v": "6"
+      },
+      {
+       "v": "−1"
+      },
+      {
+       "v": "3"
+      },
+      {
+       "v": "−8"
+      },
+      {
+       "v": "5"
+      },
+      {
+       "v": "2"
+      }
+     ]
+    },
+    {
+     "label": "e",
+     "cells": [
+      {
+       "v": "4"
+      },
+      {
+       "v": "−5"
+      },
+      {
+       "v": "6"
+      },
+      {
+       "v": "5"
+      },
+      {
+       "v": "8",
+       "hl": true
+      },
+      {
+       "v": "0"
+      },
+      {
+       "v": "5"
+      },
+      {
+       "v": "7"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "One pass, so the time is Θ(n) and the extra space O(1). The usual divide and conquer method takes Θ(n log n) for the same task. If all items are negative, the answer is the largest single item, unless the question allows an empty block with sum 0."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Problem",
+    "Subproblems × work",
+    "Time"
+   ],
+   "rows": [
+    [
+     "0/1 knapsack",
+     "nW × 1",
+     "Θ(nW)"
+    ],
+    [
+     "LCS, edit distance",
+     "mn × 1",
+     "Θ(mn)"
+    ],
+    [
+     "Matrix chain",
+     "n² × n",
+     "Θ(n³)"
+    ],
+    [
+     "Optimal binary search tree",
+     "n² × n (try each root)",
+     "Θ(n³)"
+    ],
+    [
+     "Floyd-Warshall",
+     "V³ × 1",
+     "Θ(V³)"
+    ],
+    [
+     "Bellman-Ford",
+     "V rounds, all E edges each",
+     "O(VE)"
+    ],
+    [
+     "Travelling salesman (Held-Karp)",
+     "n·2ⁿ × n",
+     "O(n²·2ⁿ)"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "An **optimal binary search tree** puts keys that are searched often near the root. For keys i to j, try each key r as the root: cost(i, j) = (sum of the frequencies of keys i to j) + the least value of cost(i, r-1) + cost(r+1, j). An empty range costs 0. The sum is added because every key in the range goes one level deeper."
+  },
+  {
+   "t": "example",
+   "title": "A small optimal search tree",
+   "problem": "Three keys k₁ < k₂ < k₃ are searched 5, 1 and 3 times. A search costs the level of the key, with the root on level 1. Find the best tree.",
+   "steps": [
+    "One key: cost 5, 1, 3.",
+    "Keys 1–2: 6 + min(0 + 1, 5 + 0) = 7. Keys 2–3: 4 + min(0 + 3, 1 + 0) = 5.",
+    "Keys 1–3: the sum is 9. Root k₁: 9 + 0 + 5 = 14. Root k₂: 9 + 5 + 3 = 17. Root k₃: 9 + 7 + 0 = 16.",
+    "The best is root k₁, then k₃ below it, then k₂.",
+    "Check: 5·1 + 3·2 + 1·3 = 14."
+   ],
+   "answer": "14, with k₁ as the root. The balanced tree with root k₂ is worse here"
+  },
+  {
+   "t": "p",
+   "text": "Held-Karp stores, for each set of visited cities and each last city, the cheapest route. It is exponential but much better than trying all orders."
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**\"Is this filling order correct?\"** Take one general cell. List the cells it reads. Check that each one is filled earlier. Do not run the whole program.",
+    "**\"Find the value of a table cell\"** (LCS, knapsack, edit distance). Write the recurrence, fill the base row and column, then go row by row. Use a drawn table; mental filling causes most mistakes.",
+    "**Matrix chain, \"best order\" or \"which pairs are multiplied directly?\"** Guess with the smallest inner dimension, then check with the table m(i, j). To answer, write the brackets: a pair is multiplied directly only if two original neighbours stand in one bracket.",
+    "**\"Fewest changes to make the array sorted\".** n minus the length of the longest non-decreasing subsequence, if one change may replace an item by any integer. This can fail if the result must be strictly increasing.",
+    "**\"Number of LCSs\".** Count different strings, not different paths in the table.",
+    "**\"Time of this DP?\"** Number of cells × work for each cell. If a number such as W is in the result, call it pseudo-polynomial."
+   ]
+  },
+  {
+   "t": "summary",
+   "items": [
+    "Dynamic programming solves each different subproblem once and stores the answer; it needs optimal substructure and overlapping subproblems.",
+    "Top-down (memoisation) uses recursion with a table; bottom-up fills the table in an order in which every needed cell is ready.",
+    "Time = number of subproblems × work for each one.",
+    "0/1 knapsack: K(i, w) = max(K(i−1, w), vᵢ + K(i−1, w − wᵢ)); if wᵢ > w use only K(i−1, w). Time Θ(nW), which is pseudo-polynomial.",
+    "With one row, go from W down for 0/1 knapsack; going up allows an item to be used again (unbounded knapsack, coin change).",
+    "Edit distance is Θ(mn), subset sum Θ(nT), fewest coins Θ(k·A) and maximum subarray (Kadane) Θ(n).",
+    "LCS: equal last letters give L(i−1, j−1) + 1, else the larger of L(i−1, j) and L(i, j−1); time Θ(mn). The shortest common supersequence has length m + n − LCS.",
+    "Matrix chain: m(i, j) = min over k of m(i, k) + m(k+1, j) + pᵢ₋₁·p_k·pⱼ, time Θ(n³), space Θ(n²).",
+    "Longest increasing subsequence: O(n²) by simple DP or O(n log n) with binary search.",
+    "Fewest replacements to make an array non-decreasing = n − length of its longest non-decreasing subsequence.",
+    "Bellman-Ford O(VE), Floyd-Warshall Θ(V³), optimal binary search tree Θ(n³) (simple version) and Held-Karp O(n²·2ⁿ) are also DP.",
+    "Main traps: a subsequence may have gaps but a substring may not, and any filling order that respects the dependencies is correct, not only row by row."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Check yourself"
+  },
+  {
+   "t": "check",
+   "q": "Is Θ(nW) for knapsack a polynomial-time algorithm?",
+   "a": "No, it is pseudo-polynomial. It is polynomial in the value W, but W needs only about log₂ W bits of input, so the time is exponential in the length of W."
+  },
+  {
+   "t": "check",
+   "q": "A DP has n² cells, and each cell takes the minimum over up to n earlier cells. What is the time?",
+   "a": "O(n²) cells × O(n) work = O(n³)."
+  },
+  {
+   "t": "check",
+   "q": "Two strings have lengths 8 and 6 and an LCS of length 4. How long is the shortest common supersequence?",
+   "a": "8 + 6 - 4 = 10."
+  },
+  {
+   "t": "check",
+   "q": "Cell (i, j) needs (i+1, j) and (i, j-1). Can you fill rows from i = 1 up to n?",
+   "a": "No. Row i needs row i+1, which is not ready. Fill rows from n down to 1, and inside each row go from left to right."
+  }
+ ]
+}

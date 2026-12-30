@@ -1,0 +1,473 @@
+{
+ "id": "os-threads",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "The problem threads solve"
+  },
+  {
+   "t": "p",
+   "text": "Think of a word processor. It must read your typing, check spelling and save the file, all at the same time. You could use three processes. But processes have separate memory, so all three would need to send the document to each other. It is easier if three activities work inside **one** process, on the same data. Each such activity is a **thread**."
+  },
+  {
+   "t": "p",
+   "text": "A thread is one flow of execution inside a process. A process is the container that owns the memory and open files. A thread is the worker that runs instructions. Every process has at least one thread."
+  },
+  {
+   "t": "h",
+   "text": "What is shared and what is private"
+  },
+  {
+   "t": "p",
+   "text": "Ask what a worker needs to run on its own. It needs to know where it is in the code: the **program counter (PC)**. It needs its own **registers** for half-finished calculations. And it needs its own **stack**, because each thread calls its own functions, and the local variables and return addresses must not mix. Everything else belongs to the process and is shared."
+  },
+  {
+   "t": "cells",
+   "caption": "One process with three threads. The top row is shared by all. Each lower row is private to one thread.",
+   "rows": [
+    {
+     "label": "Shared",
+     "cells": [
+      {
+       "v": "Code",
+       "hl": true
+      },
+      {
+       "v": "Global data",
+       "hl": true
+      },
+      {
+       "v": "Heap",
+       "hl": true
+      },
+      {
+       "v": "Open files",
+       "hl": true
+      }
+     ]
+    },
+    {
+     "label": "T1 only",
+     "cells": [
+      {
+       "v": "PC"
+      },
+      {
+       "v": "Registers"
+      },
+      {
+       "v": "Stack 1"
+      },
+      {
+       "v": "Thread id"
+      }
+     ]
+    },
+    {
+     "label": "T2 only",
+     "cells": [
+      {
+       "v": "PC"
+      },
+      {
+       "v": "Registers"
+      },
+      {
+       "v": "Stack 2"
+      },
+      {
+       "v": "Thread id"
+      }
+     ]
+    },
+    {
+     "label": "T3 only",
+     "cells": [
+      {
+       "v": "PC"
+      },
+      {
+       "v": "Registers"
+      },
+      {
+       "v": "Stack 3"
+      },
+      {
+       "v": "Thread id"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Read the picture from the top. The address space, the page table and the signal handlers are also shared. There is one table of open files per process, not one per thread. So if T1 opens a file, T2 can use it. A `static` local variable is stored with the global data, so it is shared too. An exception is **thread-local storage**: a variable declared this way looks global, but each thread gets its own copy."
+  },
+  {
+   "t": "note",
+   "title": "Private does not mean protected",
+   "text": "All stacks of a process lie in the same address space. If T1 gives T2 a pointer to its local variable, T2 can read and change it. By default the hardware protects one process from another, but not one thread from another thread of the same process."
+  },
+  {
+   "t": "example",
+   "title": "Threads, then fork",
+   "problem": "Global g = 0. A process starts 2 threads. Each thread, holding a lock, does g = g + 5, and also adds 5 to its own local y (which starts at 0). After both threads end, main calls fork(). The child does g = g + 1 and prints g. The parent waits for the child, then prints g. Find y in each thread and the two printed values.",
+   "steps": [
+    "y is local, so it is on each thread's own stack. Each thread gets y = 5.",
+    "g is global, so both threads change the same g. The lock makes sure no update is lost: g = 0 + 5 + 5 = 10.",
+    "`fork()` copies the memory. The child has its own g = 10 and changes it to 11.",
+    "The parent's g is not touched, so it is still 10."
+   ],
+   "answer": "y = 5 in each thread; the child prints 11 and the parent prints 10"
+  },
+  {
+   "t": "p",
+   "text": "This example shows the main difference. Threads of one process share globals. Processes do not, even when one is a copy of the other."
+  },
+  {
+   "t": "h",
+   "text": "Why switching threads is cheap"
+  },
+  {
+   "t": "p",
+   "text": "To switch between two threads of the **same** process, the PC, stack pointer and other registers are saved and loaded. The address space does not change. So the page table base register stays the same, and the translation cache (TLB, translation look-aside buffer) stays valid. A switch between two processes must also change the address space, so it costs more. Creating a thread is also cheaper than creating a process, because there is no new address space to set up."
+  },
+  {
+   "t": "table",
+   "head": [
+    "To save or change",
+    "Same process, T1 → T2",
+    "Different process"
+   ],
+   "rows": [
+    [
+     "PC, stack pointer, registers",
+     "Yes",
+     "Yes"
+    ],
+    [
+     "Page table base register",
+     "No",
+     "Yes"
+    ],
+    [
+     "TLB flush",
+     "No",
+     "Yes, unless entries have a process tag"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "User-level and kernel-level threads"
+  },
+  {
+   "t": "p",
+   "text": "Who knows that the threads exist? There are two answers, and most theory questions are about them."
+  },
+  {
+   "t": "p",
+   "text": "**User-level threads** are managed by a library inside the process. The kernel sees only one normal process. Switching is just a jump inside the library, with no mode switch, so it is very fast. But there are two costs. First, the kernel gives one CPU to the process, so its threads cannot run in parallel on several CPUs. Second, if one thread makes a **blocking** system call (one that has to wait), the kernel blocks the whole process, including threads that could still run."
+  },
+  {
+   "t": "p",
+   "text": "**Kernel-level threads** are known to the kernel, and the kernel schedules each one. If one blocks, the others go on. They can run on different CPUs at the same time. The price is that creating and switching them needs the kernel, so it is slower than for user-level threads."
+  },
+  {
+   "t": "graph",
+   "caption": "Thread models. U = user thread, K = kernel thread. An arrow shows which kernel thread can run the user thread.",
+   "nodes": [
+    {
+     "id": "a1",
+     "label": "U1",
+     "x": 0,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "a2",
+     "label": "U2",
+     "x": 0.7,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "ka",
+     "label": "K",
+     "x": 0.35,
+     "y": 1.2,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "b1",
+     "label": "U1",
+     "x": 1.7,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "b2",
+     "label": "U2",
+     "x": 2.4,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "kb1",
+     "label": "K1",
+     "x": 1.7,
+     "y": 1.2,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "kb2",
+     "label": "K2",
+     "x": 2.4,
+     "y": 1.2,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "c1",
+     "label": "U1",
+     "x": 3.4,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "c2",
+     "label": "U2",
+     "x": 4.1,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "c3",
+     "label": "U3",
+     "x": 4.8,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "kc1",
+     "label": "K1",
+     "x": 3.75,
+     "y": 1.2,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "kc2",
+     "label": "K2",
+     "x": 4.45,
+     "y": 1.2,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "ta",
+     "label": "many-to-one",
+     "x": 0.35,
+     "y": 1.9,
+     "shape": "box"
+    },
+    {
+     "id": "tb",
+     "label": "one-to-one",
+     "x": 2.05,
+     "y": 1.9,
+     "shape": "box"
+    },
+    {
+     "id": "tc",
+     "label": "many-to-many",
+     "x": 4.1,
+     "y": 1.9,
+     "shape": "box"
+    }
+   ],
+   "edges": [
+    {
+     "from": "a1",
+     "to": "ka",
+     "label": "",
+     "curve": 0
+    },
+    {
+     "from": "a2",
+     "to": "ka",
+     "label": "",
+     "curve": 0
+    },
+    {
+     "from": "b1",
+     "to": "kb1",
+     "label": "",
+     "curve": 0
+    },
+    {
+     "from": "b2",
+     "to": "kb2",
+     "label": "",
+     "curve": 0
+    },
+    {
+     "from": "c1",
+     "to": "kc1",
+     "label": "",
+     "curve": 0
+    },
+    {
+     "from": "c2",
+     "to": "kc1",
+     "label": "",
+     "curve": 0
+    },
+    {
+     "from": "c2",
+     "to": "kc2",
+     "label": "",
+     "curve": 0
+    },
+    {
+     "from": "c3",
+     "to": "kc2",
+     "label": "",
+     "curve": 0
+    }
+   ]
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Many-to-one:** all user threads use one kernel thread. This is the pure user-level case, with both problems above.",
+    "**One-to-one:** each user thread has its own kernel thread. Real parallel work, but every thread costs kernel resources.",
+    "**Many-to-many:** many user threads share a smaller or equal number of kernel threads. It tries to combine the good sides, but it is harder to build."
+   ]
+  },
+  {
+   "t": "example",
+   "title": "One thread blocks",
+   "problem": "One CPU, one process with two threads. T1 needs 2 ms CPU, then 4 ms of blocking I/O, then 1 ms CPU. T2 needs 5 ms CPU. T1 starts first, and a running thread keeps the CPU until it blocks or ends. When does the process finish with (a) kernel-level threads and (b) many-to-one user-level threads?",
+   "steps": [
+    "(a) T1 runs 0 to 2, then its I/O runs 2 to 6.",
+    "The kernel can run T2 meanwhile: 2 to 7.",
+    "T1's I/O ended at 6, so T1 is ready. It runs 7 to 8. Finish at 8 ms.",
+    "(b) T1 runs 0 to 2 and makes a blocking call. The kernel blocks the whole process until 6.",
+    "Then T1 continues and runs 6 to 7, and T2 runs 7 to 12. Finish at 12 ms."
+   ],
+   "answer": "(a) 8 ms, (b) 12 ms"
+  },
+  {
+   "t": "gantt",
+   "caption": "The two cases on the CPU. With user-level threads the CPU has nothing to run during T1's I/O (highlighted).",
+   "unit": "ms",
+   "bars": [
+    {
+     "row": "Kernel-level",
+     "label": "T1",
+     "from": 0,
+     "to": 2
+    },
+    {
+     "row": "Kernel-level",
+     "label": "T2",
+     "from": 2,
+     "to": 7
+    },
+    {
+     "row": "Kernel-level",
+     "label": "T1",
+     "from": 7,
+     "to": 8
+    },
+    {
+     "row": "User-level",
+     "label": "T1",
+     "from": 0,
+     "to": 2
+    },
+    {
+     "row": "User-level",
+     "label": "all blocked",
+     "from": 2,
+     "to": 6,
+     "hl": true
+    },
+    {
+     "row": "User-level",
+     "label": "T1",
+     "from": 6,
+     "to": 7
+    },
+    {
+     "row": "User-level",
+     "label": "T2",
+     "from": 7,
+     "to": 12
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Compare the two rows. In the top row T2 fills the time of T1's I/O. In the bottom row this time is lost, because the kernel does not know that T2 exists."
+  },
+  {
+   "t": "h",
+   "text": "How much faster can threads make a program?"
+  },
+  {
+   "t": "p",
+   "text": "Suppose some part of the program cannot be split between threads, such as reading the input. Call this serial fraction S. Take the time on one core as 1. The serial part still takes S. The rest, 1 − S, is divided among N cores, so it takes (1 − S)/N. Speedup is old time divided by new time. This is **Amdahl's law**:"
+  },
+  {
+   "t": "formula",
+   "text": "speedup ≤ 1 / (S + (1 − S)/N)",
+   "where": "S = serial fraction of the work, N = number of cores. It is an upper limit because thread overhead is ignored. When N becomes very large, the limit is 1/S."
+  },
+  {
+   "t": "example",
+   "title": "Amdahl's law",
+   "problem": "20% of a program is serial. Find the best speedup with 4 cores, with 8 cores, and with unlimited cores.",
+   "steps": [
+    "S = 0.2, so 1 − S = 0.8.",
+    "4 cores: 1 / (0.2 + 0.8/4) = 1 / 0.4 = 2.5.",
+    "8 cores: 1 / (0.2 + 0.8/8) = 1 / 0.3 ≈ 3.33.",
+    "Unlimited cores: 1 / 0.2 = 5."
+   ],
+   "answer": "2.5, about 3.33, and at most 5"
+  },
+  {
+   "t": "p",
+   "text": "Notice that twice the cores did not give twice the speed. The serial part does not shrink."
+  },
+  {
+   "t": "note",
+   "title": "Common mistakes",
+   "text": "“All threads share one stack” is false: each has its own. “Each thread has its own open-file table” is false: the process has it. “Threads exist only in the kernel” is false: user-level threads exist."
+  },
+  {
+   "t": "check",
+   "q": "Two threads of one process run the same function. The function has an int local, a static int, and a pointer p to memory from malloc. What is shared?",
+   "a": "The local int is private (own stack). The static int is shared. The heap memory is shared: any thread that knows the address can use it. The pointer variable p itself is a local variable, so each thread has its own p."
+  },
+  {
+   "t": "check",
+   "q": "On a switch between two threads of the same process, which of these must be saved: PC, stack pointer, page table base register, general registers?",
+   "a": "PC, stack pointer and general registers. The page table base register is the same for both threads."
+  },
+  {
+   "t": "check",
+   "q": "A process has 6 user-level threads in the many-to-one model. The machine has 4 CPUs. How many of the threads can run at the same moment?",
+   "a": "Only 1. The kernel sees one schedulable unit, so it gives the process one CPU at a time."
+  },
+  {
+   "t": "check",
+   "q": "10% of a program is serial. What is the best speedup on 9 cores?",
+   "a": "1 / (0.1 + 0.9/9) = 1 / 0.2 = 5."
+  }
+ ]
+}

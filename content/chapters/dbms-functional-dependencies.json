@@ -1,0 +1,661 @@
+{
+ "id": "dbms-functional-dependencies",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "The problem: some facts decide other facts"
+  },
+  {
+   "t": "p",
+   "text": "Look at this table. It records which student takes which course, and who teaches it."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Roll",
+    "Name",
+    "Course",
+    "Teacher"
+   ],
+   "rows": [
+    [
+     "1",
+     "Asha",
+     "DB",
+     "Rao"
+    ],
+    [
+     "1",
+     "Asha",
+     "OS",
+     "Iyer"
+    ],
+    [
+     "2",
+     "Ravi",
+     "DB",
+     "Rao"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "If I tell you Roll = 1, you can tell me the name: Asha. It is Asha in every row with Roll = 1. We say **Roll decides Name**. But Roll = 1 does not decide Course, because student 1 takes two courses."
+  },
+  {
+   "t": "p",
+   "text": "Rules like this tell us two very useful things: which attributes identify a row (the **keys**), and which facts are stored again and again (this is what normal forms repair, in the next chapter)."
+  },
+  {
+   "t": "h",
+   "text": "Functional dependency (FD)"
+  },
+  {
+   "t": "p",
+   "text": "Let X and Y be sets of attributes. The **functional dependency** `X → Y` says: whenever two tuples (rows) have the same X value, they must also have the same Y value. Read it as “X decides Y”. X is the left side, Y is the right side."
+  },
+  {
+   "t": "graph",
+   "gapX": 170,
+   "gapY": 70,
+   "nodes": [
+    {
+     "id": "r",
+     "label": "Roll",
+     "x": 0,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "c",
+     "label": "Course",
+     "x": 0,
+     "y": 1,
+     "shape": "box"
+    },
+    {
+     "id": "n",
+     "label": "Name",
+     "x": 1,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "t",
+     "label": "Teacher",
+     "x": 1,
+     "y": 1,
+     "shape": "box"
+    }
+   ],
+   "edges": [
+    {
+     "from": "r",
+     "to": "n"
+    },
+    {
+     "from": "c",
+     "to": "t"
+    }
+   ],
+   "caption": "The FDs of the table: Roll → Name and Course → Teacher. There is no arrow between Roll and Course."
+  },
+  {
+   "t": "p",
+   "text": "It works like a function in maths: one input gives one output. Two different inputs may give the same output. So two students may both be named Asha, and Roll → Name is still fine."
+  },
+  {
+   "t": "p",
+   "text": "An FD is **trivial** if Y is a subset of X, for example `AB → A`. It is always true: if two rows agree on A and B, of course they agree on A. In this subject we write AB for the set {A, B}."
+  },
+  {
+   "t": "note",
+   "title": "An instance can only disprove",
+   "text": "An FD is a rule about the real world: it must hold for all data, today and later. A table you are shown (an **instance**) can break the rule, and then the FD is surely false. If the table does not break it, you only know that it holds **in this instance**. You never know it for all time."
+  },
+  {
+   "t": "example",
+   "title": "Which FDs does this instance allow?",
+   "problem": "r(A, B, C) has the rows (1,5,7), (1,5,8), (2,5,7), (3,6,8). Which of these are broken: A → B, B → A, A → C, C → B, AC → B?",
+   "steps": [
+    "**A → B**: look for equal A values. Rows 1 and 2 have A = 1, and both have B = 5. Not broken.",
+    "**B → A**: rows 1 and 3 have B = 5, but A is 1 and 2. Broken.",
+    "**A → C**: rows 1 and 2 have A = 1, but C is 7 and 8. Broken.",
+    "**C → B**: rows 2 and 4 have C = 8, but B is 5 and 6. Broken.",
+    "**AC → B**: no two rows have the same A and the same C. So nothing can break it."
+   ],
+   "answer": "B → A, A → C and C → B are broken. A → B and AC → B hold in this instance."
+  },
+  {
+   "t": "h",
+   "text": "Rules to get new FDs: Armstrong’s axioms"
+  },
+  {
+   "t": "p",
+   "text": "From some given FDs, others follow. Three basic rules, **Armstrong’s axioms**, are enough."
+  },
+  {
+   "t": "p",
+   "text": "The signs in this chapter: `∈` means \"is in\", `⊆` means \"is a subset of\", `∪` means \"put together\", and `⇔` means \"exactly when\". XZ is short for X ∪ Z."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Rule",
+    "What it says",
+    "Why it is true"
+   ],
+   "rows": [
+    [
+     "Reflexivity",
+     "If Y ⊆ X, then X → Y",
+     "Same X means the same parts of X"
+    ],
+    [
+     "Augmentation",
+     "If X → Y, then XZ → YZ",
+     "Same X gives same Y, and Z is the same on both sides"
+    ],
+    [
+     "Transitivity",
+     "If X → Y and Y → Z, then X → Z",
+     "Same X gives same Y, and same Y gives same Z"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "They are **sound** (they never give a wrong FD) and **complete** (every FD that follows can be reached with them). These rules are made from the basic three:"
+  },
+  {
+   "t": "p",
+   "text": "The set of **all** FDs that follow from F, trivial ones included, is written **F⁺** (the closure of F). It is usually far too long to write down. That is why we use the closure of an attribute set instead, in the next section."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Union:** X → Y and X → Z give X → YZ. Proof: augment X → Y with X to get X → XY. Augment X → Z with Y to get XY → YZ. By transitivity X → YZ. Only augmentation and transitivity were used.",
+    "**Decomposition:** X → YZ gives X → Y and X → Z. (YZ → Y by reflexivity, then transitivity.)",
+    "**Pseudo-transitivity:** X → Y and WY → Z give WX → Z. (Augment X → Y with W, then transitivity.)"
+   ]
+  },
+  {
+   "t": "note",
+   "title": "Split the right side, never the left",
+   "text": "`A → BC` is the same as `A → B` and `A → C`. But `AB → C` does **not** give `A → C`. Think of (Roll, Course) → Marks: you need both to know the marks. Roll alone gives many marks."
+  },
+  {
+   "t": "p",
+   "text": "Many questions give you short claims about FDs. Here X, Y, Z and W stand for any attributes:"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Claim",
+    "Always true?",
+    "Reason"
+   ],
+   "rows": [
+    [
+     "X → Y gives XZ → Y",
+     "yes",
+     "more on the left never hurts"
+    ],
+    [
+     "X → Y and Z → W give XZ → YW",
+     "yes",
+     "augment both, then transitivity"
+    ],
+    [
+     "XY → Z and X → Y give X → Z",
+     "yes",
+     "X gives Y, then XY gives Z"
+    ],
+    [
+     "XY → Z gives X → Z",
+     "**no**",
+     "you may need both parts"
+    ],
+    [
+     "X → Z and Y → Z give X → Y",
+     "**no**",
+     "two things can decide the same third thing"
+    ],
+    [
+     "X → Y and X → Z give Y → Z",
+     "**no**",
+     "two results of X need not decide each other"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Closure: everything that X decides"
+  },
+  {
+   "t": "p",
+   "text": "Using the axioms by hand is slow. The **closure** of X, written X⁺, is the set of all attributes that X decides. To find it:"
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "Start with result = X.",
+    "Find an FD whose **whole** left side is already in the result. Add its right side.",
+    "Repeat until a full pass over the FDs adds nothing."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Take R(A, B, C, D, E) with `A → B`, `BC → D`, `D → E`. We find (AC)⁺."
+  },
+  {
+   "t": "cells",
+   "rows": [
+    {
+     "label": "start",
+     "cells": [
+      {
+       "v": "A",
+       "top": "A",
+       "hl": true
+      },
+      {
+       "v": "·",
+       "top": "B"
+      },
+      {
+       "v": "C",
+       "top": "C",
+       "hl": true
+      },
+      {
+       "v": "·",
+       "top": "D"
+      },
+      {
+       "v": "·",
+       "top": "E"
+      }
+     ]
+    },
+    {
+     "label": "use A → B",
+     "cells": [
+      {
+       "v": "A"
+      },
+      {
+       "v": "B",
+       "hl": true
+      },
+      {
+       "v": "C"
+      },
+      {
+       "v": "·"
+      },
+      {
+       "v": "·"
+      }
+     ]
+    },
+    {
+     "label": "use BC → D",
+     "cells": [
+      {
+       "v": "A"
+      },
+      {
+       "v": "B"
+      },
+      {
+       "v": "C"
+      },
+      {
+       "v": "D",
+       "hl": true
+      },
+      {
+       "v": "·"
+      }
+     ]
+    },
+    {
+     "label": "use D → E",
+     "cells": [
+      {
+       "v": "A"
+      },
+      {
+       "v": "B"
+      },
+      {
+       "v": "C"
+      },
+      {
+       "v": "D"
+      },
+      {
+       "v": "E",
+       "hl": true
+      }
+     ]
+    }
+   ],
+   "caption": "The closure of AC grows row by row. The coloured cells are new in that step. In the end, AC decides everything."
+  },
+  {
+   "t": "p",
+   "text": "BC → D could not be used at the start, because B was not there yet. After A → B gave us B, it could. That is why you must repeat."
+  },
+  {
+   "t": "formula",
+   "text": "X → Y follows from F   ⇔   Y ⊆ X⁺ (closure computed with F)",
+   "where": "F is the given set of FDs. This test always works. It replaces any long proof with the axioms."
+  },
+  {
+   "t": "p",
+   "text": "Example: does `A → D` follow? A⁺ = AB. D is not in it, so no. Does `BC → E` follow? (BC)⁺ = BCDE, so yes."
+  },
+  {
+   "t": "h",
+   "text": "Superkeys, candidate keys and prime attributes"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Superkey:** a set X whose closure has all attributes. It identifies each row.",
+    "**Candidate key:** a superkey from which you cannot remove anything. It is a minimal superkey.",
+    "**Primary key:** the one candidate key that the designer picks.",
+    "**Prime attribute:** it is in **at least one** candidate key. Otherwise it is **non-prime**."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "“Minimal” does not mean “smallest”. One relation can have the candidate keys A and BC together."
+  },
+  {
+   "t": "p",
+   "text": "To find the candidate keys, first look at where each attribute appears in the FDs. Leave out trivial parts first: AB → AC says only AB → C."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Attribute appears",
+    "Then",
+    "Why"
+   ],
+   "rows": [
+    [
+     "On no right side",
+     "It is in **every** key",
+     "No FD can give it to you, so you must start with it"
+    ],
+    [
+     "Only on right sides",
+     "It is in **no** key",
+     "It never helps to get anything else, so it can be removed"
+    ],
+    [
+     "On both sides",
+     "It may be in a key",
+     "You have to test"
+    ]
+   ]
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "**Core** = all attributes that are on no right side (also those that appear nowhere).",
+    "Compute core⁺. If it has all attributes, the core is the **only** candidate key. Stop.",
+    "Otherwise add “both sides” attributes to the core, one at a time, then two at a time, and test the closure. Skip any set that contains a key you already have."
+   ]
+  },
+  {
+   "t": "example",
+   "title": "Core alone is the key",
+   "problem": "R(A, B, C, D, E, F) with A → B, BC → D, D → E, AF → C. Find all candidate keys.",
+   "steps": [
+    "Right sides: B, D, E, C. So A and F are on no right side. Core = AF.",
+    "(AF)⁺: start AF. A → B gives B. AF → C gives C. BC → D gives D. D → E gives E. Result: ABCDEF.",
+    "The core decides everything. Every key must contain AF, and AF is already enough. So there is no other key."
+   ],
+   "answer": "Only one candidate key: AF. Prime attributes: A, F."
+  },
+  {
+   "t": "example",
+   "title": "Several candidate keys",
+   "problem": "R(A, B, C, D, E) with AB → C, C → D, D → B, D → E. Find all candidate keys and the prime attributes.",
+   "steps": [
+    "Right sides: C, D, B, E. Only A is missing. Core = A, and A⁺ = A. Not enough.",
+    "E is only on a right side, so E is in no key. Test A with B, C and D.",
+    "(AB)⁺: C, then D, then E. All. AB is a key.",
+    "(AC)⁺: D, then B and E. All. AC is a key.",
+    "(AD)⁺: B and E, then AB → C. All. AD is a key.",
+    "Any other set with A must contain B, C or D, so it contains one of these keys. The only one left is AE, and (AE)⁺ = AE."
+   ],
+   "answer": "Candidate keys AB, AC, AD. Prime: A, B, C, D. Non-prime: E."
+  },
+  {
+   "t": "p",
+   "text": "There is a **replacement trick** to find more keys from one key. Say K is a key and some FD X → Y gives a part of K. Replace that part by X, and you have a superkey again. Remove what is extra, and you have a key. In the last example:"
+  },
+  {
+   "t": "graph",
+   "gapX": 215,
+   "gapY": 95,
+   "nodes": [
+    {
+     "id": "1",
+     "label": "key AB",
+     "x": 0,
+     "y": 0,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "2",
+     "label": "key AD",
+     "x": 1,
+     "y": 0,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "3",
+     "label": "key AC",
+     "x": 2,
+     "y": 0,
+     "shape": "box",
+     "hl": true
+    }
+   ],
+   "edges": [
+    {
+     "from": "1",
+     "to": "2",
+     "label": "D → B"
+    },
+    {
+     "from": "2",
+     "to": "3",
+     "label": "C → D"
+    },
+    {
+     "from": "3",
+     "to": "1",
+     "label": "AB → C",
+     "curve": -0.35
+    }
+   ],
+   "caption": "Each arrow replaces one attribute by something that decides it. In AB, B is replaced by D, because D → B. These are the only FDs whose right side is part of one of the keys. They lead to no other key, so all keys are found."
+  },
+  {
+   "t": "note",
+   "title": "Do not stop at the first key",
+   "text": "If you find only AB, you will call C and D non-prime. Then your normal form answer is also wrong. Stop early **only** when the core alone is a key."
+  },
+  {
+   "t": "h",
+   "text": "Counting superkeys"
+  },
+  {
+   "t": "p",
+   "text": "Let R have n attributes and exactly one candidate key with k attributes. A superkey must contain the key. Each of the other n − k attributes can be in or out: 2 choices each."
+  },
+  {
+   "t": "formula",
+   "text": "One key: 2^(n−k)      Two keys K₁, K₂: 2^(n−|K₁|) + 2^(n−|K₂|) − 2^(n−|K₁ ∪ K₂|)",
+   "where": "Exactly one, or exactly two, candidate keys. With two keys, sets that contain both keys were counted twice, so we subtract them once."
+  },
+  {
+   "t": "example",
+   "title": "Counting with two and with three keys",
+   "problem": "(a) R has 6 attributes A to F, and the candidate keys are A and BC. (b) R(A, B, C, D, E) has the candidate keys AB, AC, AD. How many superkeys in each?",
+   "steps": [
+    "(a) Contain A: 2⁵ = 32. Contain BC: 2⁴ = 16. Contain ABC: 2³ = 8.",
+    "32 + 16 − 8 = 40.",
+    "(b) Every superkey has A, and at least one of B, C, D.",
+    "Choices for B, C, D with at least one present: 2³ − 1 = 7. Choices for E: 2. So 7 × 2 = 14.",
+    "Check with inclusion-exclusion: each key 2³ = 8, each pair of keys (3 attributes together) 2² = 4, all three (ABCD) 2¹ = 2. So 3×8 − 3×4 + 2 = 14."
+   ],
+   "answer": "(a) 40, (b) 14"
+  },
+  {
+   "t": "h",
+   "text": "Counting dependencies"
+  },
+  {
+   "t": "p",
+   "text": "How many FDs X → Y can you write over n attributes? X can be any of 2ⁿ sets, and so can Y. That gives 2ⁿ × 2ⁿ, with trivial ones and empty sides included."
+  },
+  {
+   "t": "p",
+   "text": "Now let X and Y be non-empty and have nothing in common. Each attribute has 3 places: in X, in Y, or in neither. That is 3ⁿ ways. Take away the 2ⁿ ways with empty X and the 2ⁿ ways with empty Y. The case where both are empty was removed twice, so add 1."
+  },
+  {
+   "t": "p",
+   "text": "Read the question closely: what counts as an allowed pair? If empty sides or shared attributes are allowed, this formula does not fit."
+  },
+  {
+   "t": "formula",
+   "text": "3ⁿ − 2 × 2ⁿ + 1",
+   "where": "Number of pairs X → Y with X and Y non-empty and disjoint. For n = 3: 27 − 16 + 1 = 12."
+  },
+  {
+   "t": "h",
+   "text": "Equivalent sets and the minimal cover"
+  },
+  {
+   "t": "p",
+   "text": "Two sets of FDs F and G are **equivalent** if they say the same thing: every FD of F follows from G, **and** every FD of G follows from F. Test each one with a closure. Check both directions."
+  },
+  {
+   "t": "p",
+   "text": "A **minimal cover** (also called canonical cover) is an equivalent set with no waste. We need it to build 3NF tables. Steps:"
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "Split right sides, so that each FD has one attribute on the right.",
+    "Remove extra left attributes. In AB → C, B is extra if C ∈ A⁺. Here you use **all** the FDs, including AB → C itself.",
+    "Remove extra FDs. Leave out X → Y and compute X⁺ with the **other** FDs. If Y is still there, delete it for good. Test **one FD at a time**, and use the smaller set for the next test. If you test all of them against the full set and delete them together, you may delete too much."
+   ]
+  },
+  {
+   "t": "example",
+   "title": "Finding a minimal cover",
+   "problem": "F = {A → BC, B → C, AB → D, AC → D}.",
+   "steps": [
+    "Split: A → B, A → C, B → C, AB → D, AC → D.",
+    "Left sides: A⁺ = ABCD (A gives B and C, then AB gives D). D ∈ A⁺, so B is extra in AB → D, and C is extra in AC → D. Both become A → D.",
+    "Now we have A → B, A → C, B → C, A → D.",
+    "Without A → C: A⁺ = A, B, C (from B → C), D. C is still there, so A → C is extra. Delete it.",
+    "Without A → B: A⁺ = AD, no B. Keep. Without B → C: B⁺ = B. Keep. Without A → D: A⁺ = ABC. Keep."
+   ],
+   "answer": "{A → B, B → C, A → D}"
+  },
+  {
+   "t": "p",
+   "text": "The minimal cover **need not be unique**. If A, B and C all decide each other, both {A → B, B → C, C → A} and {A → C, C → B, B → A} are minimal covers. The order in which you remove FDs decides which one you get."
+  },
+  {
+   "t": "h",
+   "text": "Common mistakes"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "Reading AB → C as A → C or B → C. The left side cannot be split.",
+    "Thinking that AB → C and A → C give B → C. They do not.",
+    "Calling every superkey a candidate key. A candidate key must be minimal.",
+    "Forgetting an attribute that is in no FD at all. It is on no right side, so it is in every key.",
+    "Using an FD in a closure when only a part of its left side is present."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Does this FD follow?** Compute the closure of its left side and look for the right side. For four options you need at most four closures. This never fails.",
+    "**Find the keys or the prime attributes.** Core first (attributes on no right side). If core⁺ is everything, stop: one key. Otherwise add attributes one by one and test. The short way \"I found a key, done\" fails if there is more than one key.",
+    "**Count the superkeys.** Find **all** candidate keys. With one key use 2^(n−k). With two keys use the second formula. With three or more, add the single counts, subtract the counts for each pair, add the counts for each triple, and so on. Example: n = 5 with the keys AB, BC, CD. Single: 8 + 8 + 8. Pairs: ABC 4, ABCD 2, BCD 4. All three: ABCD 2. So 24 − 10 + 2 = 16.",
+    "**Count dependencies.** Give each attribute its possible places (left, right, both, neither), multiply, then subtract the forbidden cases.",
+    "**Which axioms are needed?** Write the short proof and see which rules you used. The proof of the union rule uses only augmentation and transitivity.",
+    "**A table with rows is given.** Look for two rows with the same left side and different right sides. If you find them, the FD is broken. If not, you may only say \"it holds in this instance\".",
+    "**Same set of FDs?** Test every FD of F with G, and every FD of G with F."
+   ]
+  },
+  {
+   "t": "summary",
+   "items": [
+    "X → Y means: two tuples with the same X always have the same Y. It is trivial if Y is inside X.",
+    "Armstrong’s axioms are reflexivity, augmentation and transitivity. They are sound and complete.",
+    "You may split or join right sides. You may never split a left side: AB → C does not give A → C.",
+    "The closure X⁺ is everything that X decides. Add right sides of FDs whose whole left side you already have, until nothing changes.",
+    "X → Y follows from F exactly when Y ⊆ X⁺.",
+    "A superkey has all attributes in its closure. A candidate key is a minimal superkey. A prime attribute is in at least one candidate key.",
+    "An attribute on no right side is in every key. An attribute only on right sides is in no key.",
+    "If the core (all attributes on no right side) decides everything, it is the only candidate key. Otherwise look for several keys.",
+    "One key of size k: 2^(n−k) superkeys. Two keys: add both and subtract the count for the union.",
+    "Non-empty, disjoint pairs X → Y over n attributes: 3ⁿ − 2 × 2ⁿ + 1.",
+    "Minimal cover: single right sides, no extra left attributes, no extra FDs. Remove one thing at a time. It need not be unique.",
+    "Main trap: an instance can disprove an FD but never prove it, and stopping at the first key makes prime attributes look non-prime."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Check yourself"
+  },
+  {
+   "t": "check",
+   "q": "R(A, B, C, D) with A → B, B → C, C → A. Find the candidate keys and the number of superkeys.",
+   "a": "D is on no right side, so it is in every key. D⁺ = D. A, B and C all decide each other, so AD, BD and CD each decide everything. **Three keys: AD, BD, CD.** A superkey has D and at least one of A, B, C: 2³ − 1 = **7**."
+  },
+  {
+   "t": "check",
+   "q": "Are F = {A → B, B → C} and G = {A → BC, B → C} equivalent?",
+   "a": "From F: A⁺ = ABC, so A → BC follows. B → C is in F. From G: A → BC gives A → B by decomposition, and B → C is in G. Both directions work, so **yes**."
+  },
+  {
+   "t": "check",
+   "q": "Are F = {A → B, A → C} and G = {A → B, B → C} equivalent?",
+   "a": "Does B → C follow from F? With F, B⁺ = B. No. So they are **not equivalent**, though everything in F follows from G."
+  },
+  {
+   "t": "check",
+   "q": "In a table, all values of A are different. What do you know about A → B?",
+   "a": "No two rows agree on A, so A → B holds **in this instance**. But you cannot say that it is a rule of the schema. A later row may break it."
+  }
+ ]
+}

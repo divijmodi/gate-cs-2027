@@ -1,0 +1,544 @@
+{
+ "id": "cn-tcp",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "The problem: a reliable pipe over an unreliable network"
+  },
+  {
+   "t": "p",
+   "text": "IP delivers packets on a best effort basis. A packet can be lost, come twice, or come after a later one. But when you download a file, you want every byte, once, in order. TCP (Transmission Control Protocol) builds this service on top of IP. It runs only in the two end hosts. Routers do not take part."
+  },
+  {
+   "t": "p",
+   "text": "TCP gives a program a **reliable, in order, full duplex byte stream**. Full duplex means that both sides can send at the same time. Byte stream means that TCP sees only a line of bytes. It does not remember that you wrote 100 bytes and then 200. The receiver may read them as 300 bytes at once. So TCP has **no message boundaries**. It also links exactly two ends, so there is no multicast."
+  },
+  {
+   "t": "p",
+   "text": "One host can have many connections. A connection is known by four values: **source IP, source port, destination IP, destination port**. If even one of them differs, it is another connection."
+  },
+  {
+   "t": "h",
+   "text": "The main idea: number every byte"
+  },
+  {
+   "t": "p",
+   "text": "TCP gives each byte a number. A piece of data that TCP sends is called a **segment**. Two fields do most of the work:"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Sequence number**: the number of the first data byte in this segment.",
+    "**Acknowledgement (ACK) number**: the number of the **next** byte that I expect. ACK 5301 means: I have everything up to byte 5300, send 5301 now."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The ACK is **cumulative**: it covers all earlier bytes. So if one ACK is lost, a later ACK repairs that. One segment can carry data in one direction and the ACK for the other direction. This is called piggybacking."
+  },
+  {
+   "t": "h",
+   "text": "The TCP header"
+  },
+  {
+   "t": "cells",
+   "caption": "The TCP header. Each row is 32 bits. The first five rows are always present: 5 × 4 = 20 bytes.",
+   "rows": [
+    {
+     "cells": [
+      {
+       "v": "Source port (16)",
+       "w": 16
+      },
+      {
+       "v": "Destination port (16)",
+       "w": 16
+      }
+     ]
+    },
+    {
+     "cells": [
+      {
+       "v": "Sequence number (32)",
+       "w": 32,
+       "hl": true
+      }
+     ]
+    },
+    {
+     "cells": [
+      {
+       "v": "Acknowledgement number (32)",
+       "w": 32,
+       "hl": true
+      }
+     ]
+    },
+    {
+     "cells": [
+      {
+       "v": "Offset\n(4)",
+       "w": 4
+      },
+      {
+       "v": "Res.\n(4)",
+       "w": 4
+      },
+      {
+       "v": "Flags\n(8)",
+       "w": 8
+      },
+      {
+       "v": "Window (16)",
+       "w": 16
+      }
+     ]
+    },
+    {
+     "cells": [
+      {
+       "v": "Checksum (16)",
+       "w": 16
+      },
+      {
+       "v": "Urgent pointer (16)",
+       "w": 16
+      }
+     ]
+    },
+    {
+     "cells": [
+      {
+       "v": "Options (0 to 40 bytes)",
+       "w": 32
+      }
+     ]
+    }
+   ],
+   "tight": true
+  },
+  {
+   "t": "p",
+   "text": "**Data Offset** is the header length, counted in words of 4 bytes. It has 4 bits, so its largest value is 15, and the largest header is 15 × 4 = 60 bytes. The smallest is 5 × 4 = 20 bytes. **Window** is the free buffer space of the sender of this segment. The **checksum** covers the header, the data and a pseudo header (source IP, destination IP, protocol, TCP length)."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Flag",
+    "Meaning when it is 1"
+   ],
+   "rows": [
+    [
+     "SYN",
+     "start: this is my first sequence number"
+    ],
+    [
+     "ACK",
+     "the acknowledgement number is valid"
+    ],
+    [
+     "FIN",
+     "I have no more data to send"
+    ],
+    [
+     "RST",
+     "reset: this connection is broken or does not exist"
+    ],
+    [
+     "PSH",
+     "give the data to the application without waiting"
+    ],
+    [
+     "URG",
+     "the urgent pointer is valid"
+    ]
+   ]
+  },
+  {
+   "t": "formula",
+   "text": "Data bytes = IP Total Length - 4 × IHL - 4 × Data Offset",
+   "where": "IHL is the header length field of IP, also in 4 byte words. TCP has no data length field, so the receiver subtracts both headers. For a packet that is not fragmented."
+  },
+  {
+   "t": "formula",
+   "text": "Next sequence number = seq + data bytes + (1 if SYN) + (1 if FIN)",
+   "where": "SYN and FIN each use one number, so that they can be acknowledged and sent again like data. A pure ACK uses none."
+  },
+  {
+   "t": "example",
+   "title": "Read a segment",
+   "problem": "A TCP segment has sequence number 7001 and Data Offset 8. It came in an IP packet with Total Length 620 and IHL 5. How many data bytes does it have, and what ACK number answers it? What changes if FIN is also set?",
+   "steps": [
+    "IP header = 5 × 4 = 20 bytes. TCP header = 8 × 4 = 32 bytes.",
+    "Data = 620 - 20 - 32 = 568 bytes, numbered 7001 to 7568.",
+    "ACK number = 7001 + 568 = 7569 (assuming that all earlier bytes have arrived).",
+    "With FIN, one more number is used: 7570."
+   ],
+   "answer": "568 bytes, ACK 7569 (7570 with FIN)"
+  },
+  {
+   "t": "h",
+   "text": "Opening: the three way handshake"
+  },
+  {
+   "t": "p",
+   "text": "Both sides must agree on two starting numbers, one for each direction. Each side sends its own number and needs an ACK for it. That would be four messages, but the server can put its ACK and its SYN in one segment. So three are enough."
+  },
+  {
+   "t": "p",
+   "text": "Why not two? With two messages, the server would never learn that the client got its number. Also, an old SYN that was delayed in the network could arrive and make the server open a connection that nobody wants. The third message proves that the client is really there now."
+  },
+  {
+   "t": "seq",
+   "caption": "A whole connection. The client starts at 5000 and the server at 9000. The client sends 300 bytes, the server sends 500 bytes, and then both close.",
+   "actors": [
+    "Client",
+    "Server"
+   ],
+   "msgs": [
+    {
+     "from": "Client",
+     "to": "Server",
+     "label": "SYN, seq 5000"
+    },
+    {
+     "from": "Server",
+     "to": "Client",
+     "label": "SYN + ACK, seq 9000, ack 5001"
+    },
+    {
+     "from": "Client",
+     "to": "Server",
+     "label": "ACK, seq 5001, ack 9001"
+    },
+    {
+     "from": "Client",
+     "to": "Server",
+     "label": "300 bytes, seq 5001, ack 9001",
+     "hl": true
+    },
+    {
+     "from": "Server",
+     "to": "Client",
+     "label": "500 bytes, seq 9001, ack 5301",
+     "hl": true
+    },
+    {
+     "from": "Client",
+     "to": "Server",
+     "label": "ACK, seq 5301, ack 9501"
+    },
+    {
+     "from": "Client",
+     "to": "Server",
+     "label": "FIN, seq 5301, ack 9501"
+    },
+    {
+     "from": "Server",
+     "to": "Client",
+     "label": "ACK, seq 9501, ack 5302"
+    },
+    {
+     "from": "Server",
+     "to": "Client",
+     "label": "FIN, seq 9501, ack 5302"
+    },
+    {
+     "from": "Client",
+     "to": "Server",
+     "label": "ACK, seq 5302, ack 9502"
+    }
+   ]
+  },
+  {
+   "t": "example",
+   "title": "Follow the numbers in the diagram",
+   "problem": "Explain every number in the exchange above.",
+   "steps": [
+    "The SYN uses number 5000, so the server expects 5001. The server SYN uses 9000, so the client expects 9001.",
+    "The third segment has only ACK set, not SYN. It uses no number, so the first data byte is also 5001.",
+    "300 bytes take 5001 to 5300. The server answers with ack 5301, and puts its own 500 bytes in the same segment.",
+    "Those 500 bytes take 9001 to 9500, so the client sends ack 9501.",
+    "The client FIN uses 5301, so the ACK is 5302. The server FIN uses 9501, so the ACK is 9502."
+   ],
+   "answer": "each ACK is the last number received plus 1"
+  },
+  {
+   "t": "p",
+   "text": "In a normal connection, the ACK flag is 0 only in the very first SYN. (Some RST segments also have ACK = 0.) The starting number (initial sequence number) is not simply 0. It is chosen so that it is hard to guess, and so that old segments of an earlier connection are not mistaken for new ones."
+  },
+  {
+   "t": "h",
+   "text": "Closing: each direction closes alone"
+  },
+  {
+   "t": "p",
+   "text": "A FIN means only \"I have no more data\". The other side may still send, and you still receive and acknowledge. This state is called half close. So a full close needs a FIN and an ACK in each direction, normally four segments. If the other side has nothing left, it can put its ACK and FIN together, and then three are enough. (The active closer then goes straight from FIN_WAIT_1 to TIME_WAIT. The diagram below leaves this shortcut out.) **Either side may close first**, and both may even start at the same time."
+  },
+  {
+   "t": "graph",
+   "caption": "TCP states while closing. Left and middle: the side that closes first (active closer). Right: the other side (passive closer). CLOSING is used when both send FIN at the same time.",
+   "nodes": [
+    {
+     "id": "e",
+     "label": "ESTABLISHED",
+     "x": 1,
+     "y": 0,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "f1",
+     "label": "FIN_WAIT_1",
+     "x": 0,
+     "y": 1,
+     "shape": "box"
+    },
+    {
+     "id": "c",
+     "label": "CLOSING",
+     "x": 1,
+     "y": 1,
+     "shape": "box"
+    },
+    {
+     "id": "cw",
+     "label": "CLOSE_WAIT",
+     "x": 2,
+     "y": 1,
+     "shape": "box"
+    },
+    {
+     "id": "f2",
+     "label": "FIN_WAIT_2",
+     "x": 0,
+     "y": 2,
+     "shape": "box"
+    },
+    {
+     "id": "tw",
+     "label": "TIME_WAIT",
+     "x": 1,
+     "y": 2,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "la",
+     "label": "LAST_ACK",
+     "x": 2,
+     "y": 2,
+     "shape": "box"
+    },
+    {
+     "id": "z",
+     "label": "CLOSED",
+     "x": 1.5,
+     "y": 3,
+     "shape": "box"
+    }
+   ],
+   "edges": [
+    {
+     "from": "e",
+     "to": "f1",
+     "label": "send FIN"
+    },
+    {
+     "from": "e",
+     "to": "cw",
+     "label": "get FIN, send ACK"
+    },
+    {
+     "from": "f1",
+     "to": "f2",
+     "label": "get ACK"
+    },
+    {
+     "from": "f1",
+     "to": "c",
+     "label": "get FIN"
+    },
+    {
+     "from": "c",
+     "to": "tw",
+     "label": "get ACK"
+    },
+    {
+     "from": "f2",
+     "to": "tw",
+     "label": "get FIN"
+    },
+    {
+     "from": "cw",
+     "to": "la",
+     "label": "send FIN"
+    },
+    {
+     "from": "la",
+     "to": "z",
+     "label": "get ACK"
+    },
+    {
+     "from": "tw",
+     "to": "z",
+     "label": "wait 2 × MSL"
+    }
+   ],
+   "gapX": 230,
+   "gapY": 100
+  },
+  {
+   "t": "p",
+   "text": "Why does the active closer wait in **TIME_WAIT**? MSL is the maximum segment lifetime, the longest time a segment can live in the network. The last ACK may be lost. Then the other side sends its FIN again, and somebody must be there to answer. The ACK can live for one MSL and the repeated FIN for one more, so the wait is **2 × MSL**. In this time, old segments of the connection also die, so they cannot confuse a new connection with the same four values."
+  },
+  {
+   "t": "p",
+   "text": "**RST** is not a polite close. If a segment arrives for a connection that the host does not know, for example after a crash and restart, the host answers with RST, not FIN. (Only a RST itself is never answered with a RST.)"
+  },
+  {
+   "t": "h",
+   "text": "Loss, and the flow control window"
+  },
+  {
+   "t": "seq",
+   "caption": "Four segments of 100 bytes. The second is lost. The receiver keeps the later ones and repeats ACK 101. After the resend, one ACK covers everything.",
+   "actors": [
+    "Sender",
+    "Receiver"
+   ],
+   "msgs": [
+    {
+     "from": "Sender",
+     "to": "Receiver",
+     "label": "bytes 1 - 100"
+    },
+    {
+     "from": "Receiver",
+     "to": "Sender",
+     "label": "ACK 101"
+    },
+    {
+     "from": "Sender",
+     "to": "Receiver",
+     "label": "bytes 101 - 200",
+     "lost": true
+    },
+    {
+     "from": "Sender",
+     "to": "Receiver",
+     "label": "bytes 201 - 300"
+    },
+    {
+     "from": "Receiver",
+     "to": "Sender",
+     "label": "ACK 101 (duplicate)"
+    },
+    {
+     "from": "Sender",
+     "to": "Receiver",
+     "label": "bytes 301 - 400"
+    },
+    {
+     "from": "Receiver",
+     "to": "Sender",
+     "label": "ACK 101 (duplicate)"
+    },
+    {
+     "from": "Sender",
+     "to": "Receiver",
+     "label": "timeout: resend 101 - 200",
+     "hl": true
+    },
+    {
+     "from": "Receiver",
+     "to": "Sender",
+     "label": "ACK 401"
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "**Flow control** protects the receiver. In every segment, the receiver puts its free buffer space in the Window field (rwnd). The sender may send only up to ACK number + window - 1. Example: the sender gets ACK 1001 with window 4000. It may send up to byte 5000. If it has already sent up to byte 2500, it may send 2500 more bytes now. The network needs its own protection. That is congestion control, in the next chapter."
+  },
+  {
+   "t": "h",
+   "text": "When to resend: the timer"
+  },
+  {
+   "t": "p",
+   "text": "The sender starts a timer. If no ACK comes in time, it sends again. How long should it wait? Too short gives useless copies. Too long wastes time. The round trip time (RTT) also changes all the time. So TCP keeps a smooth average (SRTT) and a measure of how much the samples jump (RTTVAR), and waits for the average plus a safety margin."
+  },
+  {
+   "t": "formula",
+   "text": "First sample R: SRTT = R, RTTVAR = R/2\nLater: RTTVAR = 3/4 × RTTVAR + 1/4 × |SRTT - R|\nThen: SRTT = 7/8 × SRTT + 1/8 × R\nRTO = SRTT + 4 × RTTVAR",
+   "where": "RFC 6298 values. RTO is the retransmission timeout. Compute RTTVAR first, because it uses the old SRTT. If the question gives other weights, use those. The RFC also doubles RTO after each timeout and has a minimum of 1 s, which exam sums usually ignore."
+  },
+  {
+   "t": "example",
+   "title": "Compute the timeout",
+   "problem": "The first RTT sample is 100 ms, the second is 140 ms and the third is 97 ms. Find RTO after each. Ignore the 1 s minimum. After the third, a segment times out. What is RTO now?",
+   "steps": [
+    "After 100: SRTT = 100, RTTVAR = 50, RTO = 100 + 4 × 50 = 300 ms.",
+    "After 140: RTTVAR = 0.75 × 50 + 0.25 × |100 - 140| = 37.5 + 10 = 47.5. SRTT = 87.5 + 17.5 = 105. RTO = 105 + 190 = 295 ms.",
+    "After 97: RTTVAR = 0.75 × 47.5 + 0.25 × |105 - 97| = 35.625 + 2 = 37.625. SRTT = 91.875 + 12.125 = 104. RTO = 104 + 150.5 = 254.5 ms.",
+    "A timeout doubles RTO (back off, because the network may be overloaded): 509 ms."
+   ],
+   "answer": "300, 295, 254.5 ms, and 509 ms after the timeout"
+  },
+  {
+   "t": "p",
+   "text": "**Karn rule**: never take an RTT sample from a segment that was sent twice. When the ACK comes, you cannot know which copy it answers."
+  },
+  {
+   "t": "h",
+   "text": "Sequence number wraparound"
+  },
+  {
+   "t": "p",
+   "text": "There are 32 bits for byte numbers, so after 2³² bytes the numbers start again from 0. This is dangerous if an old segment with the same number is still alive. So all bytes sent during one segment lifetime need different numbers."
+  },
+  {
+   "t": "formula",
+   "text": "n = ceil(log₂(B × T / 8))        wrap time = 2ⁿ × 8 / B",
+   "where": "B = bandwidth in bits per second, T = segment lifetime in seconds. Divide by 8 because TCP numbers bytes, not bits. The sender sends at full speed. For n = 32 and 1 Gbps the wrap time is about 34.4 s."
+  },
+  {
+   "t": "example",
+   "title": "How many sequence bits?",
+   "problem": "A byte numbered protocol runs at 2.5 Gbps. A segment can live for 30 s. What is the smallest size of the sequence number field? How long would 32 bits last?",
+   "steps": [
+    "Bytes sent in 30 s = 2.5 × 10⁹ × 30 / 8 = 9.375 × 10⁹.",
+    "2³³ ≈ 8.59 × 10⁹ is too small. 2³⁴ ≈ 17.18 × 10⁹ is enough.",
+    "With 32 bits: 2³² × 8 / (2.5 × 10⁹) ≈ 13.7 s, which is less than 30 s. So 32 bits are not safe here."
+   ],
+   "answer": "34 bits. 32 bits last only about 13.7 s"
+  },
+  {
+   "t": "note",
+   "title": "Traps",
+   "text": "The ACK number is the next byte expected, not the last byte received. The third handshake segment has SYN = 0. TIME_WAIT is on the side that closes first. A server can close first."
+  },
+  {
+   "t": "check",
+   "q": "A client sends SYN with seq 200. The server answers SYN + ACK with seq 700. The client then sends 50 bytes. What are seq and ack in that data segment, and what ACK does the server send?",
+   "a": "seq = 201, ack = 701. The bytes are 201 to 250, so the server sends ACK 251."
+  },
+  {
+   "t": "check",
+   "q": "The link is 400 Mbps and the segment lifetime is 90 s. Are 32 bit byte numbers enough?",
+   "a": "Bytes = 4 × 10⁸ × 90 / 8 = 4.5 × 10⁹. 2³² ≈ 4.29 × 10⁹ is a little smaller, so no. 33 bits are needed."
+  },
+  {
+   "t": "check",
+   "q": "Host A sent its FIN and got the ACK. Can B still send data to A?",
+   "a": "Yes. A is in FIN_WAIT_2. Only the direction A to B is closed. B can send until it sends its own FIN, and A will acknowledge."
+  },
+  {
+   "t": "check",
+   "q": "Which states does the passive closer go through?",
+   "a": "ESTABLISHED, then CLOSE_WAIT when the FIN arrives, then LAST_ACK when it sends its own FIN, then CLOSED when that FIN is acknowledged. It has no TIME_WAIT."
+  }
+ ]
+}

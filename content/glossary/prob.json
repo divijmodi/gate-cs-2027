@@ -1,0 +1,381 @@
+[
+ {
+  "term": "Experiment (probability)",
+  "meaning": "Something with an uncertain result, like rolling two dice.",
+  "topic": "prob-conditional"
+ },
+ {
+  "term": "Sample space",
+  "meaning": "The set of all possible results of an experiment.",
+  "topic": "prob-conditional"
+ },
+ {
+  "term": "Outcome",
+  "meaning": "One single possible result of an experiment.",
+  "topic": "prob-conditional"
+ },
+ {
+  "term": "Event",
+  "meaning": "Any set of outcomes you care about, for example \"the sum is 8\".",
+  "topic": "prob-conditional"
+ },
+ {
+  "term": "Fair coin or die",
+  "meaning": "A coin or die whose sides are all equally likely.",
+  "topic": "prob-conditional"
+ },
+ {
+  "term": "Uniformly at random",
+  "meaning": "Chosen so that every possible choice has the same probability.",
+  "topic": "prob-conditional"
+ },
+ {
+  "term": "Complement (Aᶜ)",
+  "meaning": "The event that A does not happen. Its probability is 1 − P(A).",
+  "topic": "prob-conditional"
+ },
+ {
+  "term": "P(A∩B)",
+  "meaning": "The probability that A and B both happen.",
+  "topic": "prob-conditional"
+ },
+ {
+  "term": "P(A∪B)",
+  "meaning": "The probability that at least one of A and B happens. It equals P(A) + P(B) − P(A∩B).",
+  "topic": "prob-conditional"
+ },
+ {
+  "term": "Conditional probability P(A|B)",
+  "meaning": "The probability of A when you already know that B happened. It equals P(A∩B)/P(B), and it needs P(B) > 0. The bar is read \"given\".",
+  "topic": "prob-conditional"
+ },
+ {
+  "term": "Mutually exclusive events",
+  "meaning": "Events that cannot happen together, so P(A∩B) = 0.",
+  "topic": "prob-conditional"
+ },
+ {
+  "term": "Independent events",
+  "meaning": "Events where knowing one does not change the chance of the other. The test is P(A∩B) = P(A)·P(B).",
+  "topic": "prob-conditional"
+ },
+ {
+  "term": "Pairwise independent",
+  "meaning": "Every two of the events are independent. This does not guarantee that all of them together are independent.",
+  "topic": "prob-conditional"
+ },
+ {
+  "term": "Mutually independent",
+  "meaning": "The product rule holds for every pair and also for every larger group of the events.",
+  "topic": "prob-conditional"
+ },
+ {
+  "term": "Chain rule (probability)",
+  "meaning": "P(A∩B) = P(A)·P(B|A): the first happens, then the second happens given the first.",
+  "topic": "prob-conditional"
+ },
+ {
+  "term": "Probability tree",
+  "meaning": "A drawing of an experiment in stages. You multiply along a path and add the end points you want.",
+  "topic": "prob-conditional"
+ },
+ {
+  "term": "Total probability",
+  "meaning": "A way to find P(E) by splitting into cases that do not overlap and cover everything: add P(case)·P(E|case).",
+  "topic": "prob-conditional"
+ },
+ {
+  "term": "Bayes theorem",
+  "meaning": "The rule that turns P(evidence | cause) into P(cause | evidence).",
+  "topic": "prob-conditional"
+ },
+ {
+  "term": "Prior",
+  "meaning": "The probability of a cause before you see the evidence.",
+  "topic": "prob-conditional"
+ },
+ {
+  "term": "Likelihood",
+  "meaning": "The probability of the evidence when a given cause is true.",
+  "topic": "prob-conditional"
+ },
+ {
+  "term": "Posterior",
+  "meaning": "The probability of a cause after you have seen the evidence.",
+  "topic": "prob-conditional"
+ },
+ {
+  "term": "With replacement",
+  "meaning": "The drawn item is put back, so the chances stay the same for the next draw.",
+  "topic": "prob-conditional"
+ },
+ {
+  "term": "Without replacement",
+  "meaning": "The drawn item is not put back, so the totals change for the next draw.",
+  "topic": "prob-conditional"
+ },
+ {
+  "term": "Birthday problem",
+  "meaning": "The question how likely it is that at least two of k random picks from n values are equal. The answer is 1 minus the chance that all are different.",
+  "topic": "prob-conditional"
+ },
+ {
+  "term": "Random variable",
+  "meaning": "A rule that gives a number to every outcome of an experiment, for example the number of heads.",
+  "topic": "prob-rv"
+ },
+ {
+  "term": "Probability distribution",
+  "meaning": "The full description of which values a random variable takes and how likely they are.",
+  "topic": "prob-rv"
+ },
+ {
+  "term": "Discrete random variable",
+  "meaning": "A random variable whose values can be listed one by one, such as 0, 1, 2, …",
+  "topic": "prob-rv"
+ },
+ {
+  "term": "Continuous random variable",
+  "meaning": "A random variable that can take any value in a range, such as a time. Each single exact value has probability 0.",
+  "topic": "prob-rv"
+ },
+ {
+  "term": "PMF",
+  "full": "Probability mass function",
+  "meaning": "The list of the values of a discrete random variable with their probabilities. They add to 1.",
+  "topic": "prob-rv"
+ },
+ {
+  "term": "PDF (probability)",
+  "full": "Probability density function",
+  "meaning": "A curve f(x) ≥ 0 with total area 1. The area under it over an interval is the probability of that interval.",
+  "topic": "prob-rv"
+ },
+ {
+  "term": "CDF",
+  "full": "Cumulative distribution function",
+  "meaning": "F(x) = P(X ≤ x), the total probability up to x. It goes from 0 to 1 and never goes down.",
+  "topic": "prob-rv"
+ },
+ {
+  "term": "Expected value E[X]",
+  "meaning": "The average of X over many repetitions: each value weighted by its probability. Also called the mean or expectation.",
+  "topic": "prob-rv"
+ },
+ {
+  "term": "Indicator variable",
+  "meaning": "A variable that is 1 if an event happens and 0 if not. Its mean is the probability of the event.",
+  "topic": "prob-rv"
+ },
+ {
+  "term": "Linearity of expectation",
+  "meaning": "E[X+Y] = E[X] + E[Y], even when X and Y are dependent.",
+  "topic": "prob-rv"
+ },
+ {
+  "term": "Joint distribution",
+  "meaning": "The probabilities of all pairs of values of two random variables.",
+  "topic": "prob-rv"
+ },
+ {
+  "term": "Marginal distribution",
+  "meaning": "The distribution of one variable alone. You get it by adding the rows or columns of the joint table.",
+  "topic": "prob-rv"
+ },
+ {
+  "term": "Covariance Cov(X,Y)",
+  "meaning": "E[XY] − E[X]E[Y]. It is positive if X and Y tend to be large together, and 0 if they are independent.",
+  "topic": "prob-rv"
+ },
+ {
+  "term": "i.i.d.",
+  "full": "Independent and identically distributed",
+  "meaning": "Random variables that do not influence each other and all follow the same distribution.",
+  "topic": "prob-rv"
+ },
+ {
+  "term": "Conditional expectation E[X|H]",
+  "meaning": "The mean of X when you know that H happened.",
+  "topic": "prob-rv"
+ },
+ {
+  "term": "Tail sum",
+  "meaning": "For values 0, 1, 2, … the mean equals P(X≥1) + P(X≥2) + P(X≥3) + …",
+  "topic": "prob-rv"
+ },
+ {
+  "term": "Geometric distribution",
+  "meaning": "The number of independent trials until the first success, with the successful trial counted. Its mean is 1/p.",
+  "topic": "prob-rv"
+ },
+ {
+  "term": "Parameter (of a distribution)",
+  "meaning": "A number that fixes which member of a family of distributions you have, such as n and p for the binomial.",
+  "topic": "prob-discrete"
+ },
+ {
+  "term": "Trial",
+  "meaning": "One repetition of an experiment that ends in success or failure.",
+  "topic": "prob-discrete"
+ },
+ {
+  "term": "Factorial n!",
+  "meaning": "n·(n−1)·…·1, the number of orders of n different items. 0! is 1.",
+  "topic": "prob-discrete"
+ },
+ {
+  "term": "C(n,k)",
+  "meaning": "The number of ways to choose k items out of n when order does not matter: n!/(k!(n−k)!).",
+  "topic": "prob-discrete"
+ },
+ {
+  "term": "Discrete uniform distribution",
+  "meaning": "Every number in a list such as 1 to n is equally likely, as with a fair die.",
+  "topic": "prob-discrete"
+ },
+ {
+  "term": "Binomial distribution",
+  "meaning": "The number of successes in n independent trials that all have success probability p. Mean np, variance np(1−p).",
+  "topic": "prob-discrete"
+ },
+ {
+  "term": "Poisson distribution",
+  "meaning": "The number of random events in a fixed time or space when you know only the average λ. Its mean and variance are both λ.",
+  "topic": "prob-discrete"
+ },
+ {
+  "term": "λ (lambda)",
+  "meaning": "The average number of events in the interval for a Poisson distribution, or the rate of events per unit time for an exponential distribution.",
+  "topic": "prob-discrete"
+ },
+ {
+  "term": "e (the number)",
+  "meaning": "The constant 2.71828…, the base of the natural logarithm.",
+  "topic": "prob-discrete"
+ },
+ {
+  "term": "Uniform distribution (continuous)",
+  "meaning": "Every point between a and b is equally likely. The probability is asked length divided by total length.",
+  "topic": "prob-continuous"
+ },
+ {
+  "term": "Normal distribution N(μ, σ²)",
+  "meaning": "The symmetric bell curve with mean μ and variance σ². Also called Gaussian.",
+  "topic": "prob-continuous"
+ },
+ {
+  "term": "Standard normal Z",
+  "meaning": "The normal distribution with mean 0 and standard deviation 1.",
+  "topic": "prob-continuous"
+ },
+ {
+  "term": "z-score",
+  "meaning": "How many standard deviations a value lies above or below the mean: (x − μ)/σ.",
+  "topic": "prob-continuous"
+ },
+ {
+  "term": "Φ(z)",
+  "meaning": "The probability that a standard normal variable is at most z. The values come from a table.",
+  "topic": "prob-continuous"
+ },
+ {
+  "term": "Exponential distribution",
+  "meaning": "The waiting time until the next event when events come at random at a constant rate λ. Its mean is 1/λ.",
+  "topic": "prob-continuous"
+ },
+ {
+  "term": "Rate (λ)",
+  "meaning": "The average number of events per unit of time. It is 1 divided by the mean waiting time.",
+  "topic": "prob-continuous"
+ },
+ {
+  "term": "Memoryless",
+  "meaning": "The time already waited does not change the chance of the remaining wait. Among continuous distributions only the exponential has this property.",
+  "topic": "prob-continuous"
+ },
+ {
+  "term": "Poisson process",
+  "meaning": "A stream of random independent events at a constant average rate. Counts are Poisson and gaps are exponential.",
+  "topic": "prob-continuous"
+ },
+ {
+  "term": "Central limit theorem",
+  "meaning": "The sum of a large number of independent variables with the same distribution (and a finite variance above 0) is approximately normal, even if each variable is not normal.",
+  "topic": "prob-continuous"
+ },
+ {
+  "term": "Mean (μ or x̄)",
+  "meaning": "The sum of the values divided by how many there are.",
+  "topic": "prob-stats"
+ },
+ {
+  "term": "Median",
+  "meaning": "The middle value after sorting. For a distribution, the point with half of the probability on each side.",
+  "topic": "prob-stats"
+ },
+ {
+  "term": "Mode",
+  "meaning": "The value that occurs most often. For a density, the point where the curve is highest.",
+  "topic": "prob-stats"
+ },
+ {
+  "term": "Range (statistics)",
+  "meaning": "The largest value minus the smallest value.",
+  "topic": "prob-stats"
+ },
+ {
+  "term": "Percentile",
+  "meaning": "The 90th percentile, for example, is a value with about 90% of the data at or below it.",
+  "topic": "prob-stats"
+ },
+ {
+  "term": "Quartiles",
+  "meaning": "The three values that cut sorted data into four parts of about equal size. The second quartile is the median. Books use slightly different rules for the other two.",
+  "topic": "prob-stats"
+ },
+ {
+  "term": "Variance (σ²)",
+  "meaning": "The average of the squared distances from the mean. It measures spread.",
+  "topic": "prob-stats"
+ },
+ {
+  "term": "Standard deviation (σ)",
+  "meaning": "The square root of the variance. It measures spread in the same unit as the data.",
+  "topic": "prob-stats"
+ },
+ {
+  "term": "Sample variance (s²)",
+  "meaning": "The variance estimated from a sample. You divide by n − 1 instead of n.",
+  "topic": "prob-stats"
+ },
+ {
+  "term": "Unbiased",
+  "meaning": "An estimate that is equal to the true value on average.",
+  "topic": "prob-stats"
+ },
+ {
+  "term": "Coefficient of variation",
+  "meaning": "Standard deviation divided by the mean. It compares spreads of data with different sizes.",
+  "topic": "prob-stats"
+ },
+ {
+  "term": "Frequency",
+  "meaning": "How many times a value occurs in the data.",
+  "topic": "prob-stats"
+ },
+ {
+  "term": "Grouped data",
+  "meaning": "Data given only as class intervals with frequencies, so that mean and median can only be estimated.",
+  "topic": "prob-stats"
+ },
+ {
+  "term": "Modal class",
+  "meaning": "In grouped data with equal class widths, the class with the highest frequency.",
+  "topic": "prob-stats"
+ },
+ {
+  "term": "Skewed distribution",
+  "meaning": "A distribution with a longer tail on one side. Right-skewed means a long tail to the right, and then usually mean > median > mode.",
+  "topic": "prob-stats"
+ }
+]

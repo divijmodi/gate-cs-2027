@@ -1,0 +1,780 @@
+{
+ "id": "cn-dns-http",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "The problem DNS solves"
+  },
+  {
+   "t": "p",
+   "text": "People remember names like `www.abc.edu`. Routers need IP addresses. Something must translate. One big list on one machine would not work: it would be too large, too busy, out of date, and a single failure would stop everybody. The **Domain Name System (DNS)** is the phone book of the Internet, cut into many small parts that are managed by different people. It is a **distributed, hierarchical database**."
+  },
+  {
+   "t": "h",
+   "text": "The DNS tree"
+  },
+  {
+   "t": "p",
+   "text": "Read a name from right to left. In `www.cs.abc.edu`, `edu` is the top level domain (TLD), `abc` is a part of it, and `cs` is a part of `abc`. Above all of them is the root. A **zone** is a part of the tree that one owner manages. The **authoritative server** of a zone holds the true records for it. The parent zone knows only which name servers handle each child."
+  },
+  {
+   "t": "p",
+   "text": "Two more words. A **domain** is a name together with everything below it, so the domain abc.edu contains cs.abc.edu and www.cs.abc.edu. A **zone** can be smaller: if cs.abc.edu is handed to its own server, it is still in the domain abc.edu but no longer in the zone abc.edu. Exam questions often say that each level has its own zone."
+  },
+  {
+   "t": "tree",
+   "caption": "A piece of the DNS tree. To find www.cs.abc.edu, follow the shaded path down from the root.",
+   "root": {
+    "label": "root",
+    "shape": "box",
+    "hl": true,
+    "children": [
+     {
+      "label": "com",
+      "shape": "box",
+      "children": [
+       {
+        "label": "shop",
+        "shape": "box"
+       }
+      ]
+     },
+     {
+      "label": "edu",
+      "shape": "box",
+      "hl": true,
+      "children": [
+       {
+        "label": "xyz",
+        "shape": "box"
+       },
+       {
+        "label": "abc",
+        "shape": "box",
+        "hl": true,
+        "children": [
+         {
+          "label": "mail",
+          "shape": "box"
+         },
+         {
+          "label": "cs",
+          "shape": "box",
+          "hl": true,
+          "children": [
+           {
+            "label": "www",
+            "shape": "box",
+            "hl": true
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "in",
+      "shape": "box"
+     }
+    ]
+   }
+  },
+  {
+   "t": "h",
+   "text": "Iterative and recursive queries"
+  },
+  {
+   "t": "p",
+   "text": "Your computer does not walk through the tree itself. It asks a **local resolver**, often run by your Internet provider. There are two styles of asking."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Recursive**: \"Find the full answer for me.\" The server that you ask does all the work and comes back with the address. Your host normally asks the local resolver in this way.",
+    "**Iterative**: \"Tell me what you know.\" The server replies with the address, or with \"I do not know, ask that server\". The resolver then asks the next one itself."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "A reply of the kind \"ask that server\" is called a **referral**. It carries the name of the next server (an NS record, see the table below) and usually its IP address too. Without the address, the resolver would have to look up that name first."
+  },
+  {
+   "t": "seq",
+   "caption": "The usual mix. The host asks recursively, the local resolver asks iteratively. Each server only points to the next one.",
+   "actors": [
+    "Host",
+    "Resolver",
+    "Root",
+    "edu server",
+    "abc.edu server"
+   ],
+   "msgs": [
+    {
+     "from": "Host",
+     "to": "Resolver",
+     "label": "www.abc.edu?"
+    },
+    {
+     "from": "Resolver",
+     "to": "Root",
+     "label": "www.abc.edu?"
+    },
+    {
+     "from": "Root",
+     "to": "Resolver",
+     "label": "ask edu server"
+    },
+    {
+     "from": "Resolver",
+     "to": "edu server",
+     "label": "www.abc.edu?"
+    },
+    {
+     "from": "edu server",
+     "to": "Resolver",
+     "label": "ask abc.edu server"
+    },
+    {
+     "from": "Resolver",
+     "to": "abc.edu server",
+     "label": "www.abc.edu?"
+    },
+    {
+     "from": "abc.edu server",
+     "to": "Resolver",
+     "label": "address (A record)",
+     "hl": true
+    },
+    {
+     "from": "Resolver",
+     "to": "Host",
+     "label": "address",
+     "hl": true
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "If all queries were recursive, the root would have to ask the edu server for you and keep your question open until the answer comes. That is too much work for a root server with millions of users. So root servers answer iteratively."
+  },
+  {
+   "t": "seq",
+   "caption": "All queries recursive. Each server asks the next one and waits. The number of messages is the same as before, 8, but the work is in the servers.",
+   "actors": [
+    "Host",
+    "Resolver",
+    "Root",
+    "edu server",
+    "abc.edu server"
+   ],
+   "msgs": [
+    {
+     "from": "Host",
+     "to": "Resolver",
+     "label": "www.abc.edu?"
+    },
+    {
+     "from": "Resolver",
+     "to": "Root",
+     "label": "www.abc.edu?"
+    },
+    {
+     "from": "Root",
+     "to": "edu server",
+     "label": "www.abc.edu?"
+    },
+    {
+     "from": "edu server",
+     "to": "abc.edu server",
+     "label": "www.abc.edu?"
+    },
+    {
+     "from": "abc.edu server",
+     "to": "edu server",
+     "label": "address",
+     "hl": true
+    },
+    {
+     "from": "edu server",
+     "to": "Root",
+     "label": "address",
+     "hl": true
+    },
+    {
+     "from": "Root",
+     "to": "Resolver",
+     "label": "address",
+     "hl": true
+    },
+    {
+     "from": "Resolver",
+     "to": "Host",
+     "label": "address",
+     "hl": true
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Every DNS server must be able to answer iteratively. Answering recursively is optional."
+  },
+  {
+   "t": "formula",
+   "text": "Iterative queries by the resolver with empty caches = 1 (root) + one for each zone below it on the path",
+   "where": "Valid if each level has its own zone and name server. The query from the host to the resolver is extra."
+  },
+  {
+   "t": "h",
+   "text": "Caching and record types"
+  },
+  {
+   "t": "p",
+   "text": "Asking the root every time would be slow. So the resolver **caches** (keeps) each answer. Every record carries a **TTL** (time to live) in seconds. After that time the copy is thrown away. (This TTL has nothing to do with the hop counter in the IP header.) A long TTL saves queries. A short TTL lets changes spread faster."
+  },
+  {
+   "t": "p",
+   "text": "Caches exist at several places: in the browser, in the operating system of your host, and in the resolver. If any of them has a fresh copy, the later steps are not needed."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Type",
+    "Gives"
+   ],
+   "rows": [
+    [
+     "A",
+     "IPv4 address of a name"
+    ],
+    [
+     "AAAA",
+     "IPv6 address of a name"
+    ],
+    [
+     "NS",
+     "name server of a zone"
+    ],
+    [
+     "CNAME",
+     "the real (canonical) name of an alias"
+    ],
+    [
+     "MX",
+     "mail server of a domain"
+    ],
+    [
+     "PTR",
+     "name for an address (reverse lookup)"
+    ],
+    [
+     "SOA",
+     "start of a zone: its basic data"
+    ]
+   ]
+  },
+  {
+   "t": "table",
+   "head": [
+    "Name",
+    "Type",
+    "Value"
+   ],
+   "rows": [
+    [
+     "abc.edu",
+     "NS",
+     "ns1.abc.edu"
+    ],
+    [
+     "ns1.abc.edu",
+     "A",
+     "20.1.1.5"
+    ],
+    [
+     "www.abc.edu",
+     "CNAME",
+     "web7.abc.edu"
+    ],
+    [
+     "web7.abc.edu",
+     "A",
+     "20.1.1.9"
+    ],
+    [
+     "abc.edu",
+     "MX",
+     "10 mail.abc.edu"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "This is a small made-up zone. Read it like this: the name www.abc.edu is only an alias, its real name is web7.abc.edu, and that name has the address 20.1.1.9. The number 10 in the MX record is a **preference**. If a domain has several mail servers, the one with the **lowest** number is tried first."
+  },
+  {
+   "t": "p",
+   "text": "DNS uses **port 53**. Normal queries use **UDP**: one small question, one small answer, no handshake needed. **TCP** is used for a zone transfer (copying all records of a zone to another server) and for answers that are too big for UDP. The basic UDP limit is 512 bytes."
+  },
+  {
+   "t": "example",
+   "title": "Count the queries",
+   "problem": "A host asks its resolver for www.cs.abc.edu. The zones root, edu, abc.edu and cs.abc.edu each have their own server. The resolver works iteratively. How many queries does the resolver send (a) with empty caches, (b) right after this, for ftp.cs.abc.edu, (c) for www.xyz.edu after that, if xyz.edu is one zone?",
+   "steps": [
+    "(a) It asks root, then edu, then abc.edu, then cs.abc.edu: 4 queries.",
+    "(b) The resolver has cached the name server of cs.abc.edu. It asks that server directly: 1 query.",
+    "(c) It knows the edu server from its cache, so it does not ask the root. It asks edu, then xyz.edu: 2 queries."
+   ],
+   "answer": "(a) 4, (b) 1, (c) 2"
+  },
+  {
+   "t": "example",
+   "title": "DNS time",
+   "problem": "All caches are empty. The RTT from the host to the resolver is 2 ms, from the resolver to the root server 30 ms, to the TLD server 40 ms and to the authoritative server 50 ms. The resolver works iteratively. How long until the host has the address? How long if the resolver has the answer in its cache?",
+   "steps": [
+    "The queries go one after the other, so the times add up.",
+    "Empty caches: 2 + 30 + 40 + 50 = 122 ms.",
+    "With a cached answer, only the first part is left: 2 ms."
+   ],
+   "answer": "122 ms, 2 ms"
+  },
+  {
+   "t": "p",
+   "text": "If a question says \"DNS has 3 levels, each query takes 1 RTT\", then it wants 3 RTT for the lookup. The short hop from the host to its own resolver is ignored unless a time is given."
+  },
+  {
+   "t": "h",
+   "text": "HTTP: asking for web objects"
+  },
+  {
+   "t": "p",
+   "text": "Now you have the address. **HTTP** (Hypertext Transfer Protocol) is the language in which a browser asks for things and a server replies. It is a request-response protocol on top of TCP. (Only the newest version, HTTP/3, does not use TCP. It uses QUIC, a transport protocol on top of UDP. Exam questions mean the TCP versions.) The port is 80, or 443 for HTTPS (HTTP with encryption). A web page is usually one base file plus several objects such as images. Each object needs its own request."
+  },
+  {
+   "t": "p",
+   "text": "The browser takes the parts of the request from the **URL** (uniform resource locator). In `http://www.abc.edu:8080/a/b.html`, `http` is the protocol, `www.abc.edu` the host, `8080` the port (left out if it is the default) and `/a/b.html` the path on that server."
+  },
+  {
+   "t": "code",
+   "code": "GET /index.html HTTP/1.1          HTTP/1.1 200 OK\nHost: www.abc.edu                 Content-Type: text/html\nConnection: keep-alive            Content-Length: 5000\n(empty line)                      (empty line)\n                                  ...5000 bytes of the page..."
+  },
+  {
+   "t": "p",
+   "text": "On the left is a request: method, path, version, then header lines. On the right is the response: version, status code, headers, an empty line and the body."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Method",
+    "Use"
+   ],
+   "rows": [
+    [
+     "GET",
+     "read an object"
+    ],
+    [
+     "HEAD",
+     "like GET, but only the headers come back"
+    ],
+    [
+     "POST",
+     "send data to be processed, such as a form"
+    ],
+    [
+     "PUT",
+     "store an object at this address"
+    ],
+    [
+     "DELETE",
+     "remove an object"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "A method is **safe** if it only reads: GET and HEAD. It is **idempotent** if doing it twice has the same intended effect on the server as doing it once: GET, HEAD, PUT and DELETE. POST is not idempotent. Sending an order form twice may give two orders."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Status",
+    "Class",
+    "Examples"
+   ],
+   "rows": [
+    [
+     "1xx",
+     "information",
+     "100 continue"
+    ],
+    [
+     "2xx",
+     "success",
+     "200 OK"
+    ],
+    [
+     "3xx",
+     "redirect",
+     "301 moved permanently, 302 found (temporary), 304 not modified"
+    ],
+    [
+     "4xx",
+     "client error",
+     "400 bad request, 403 forbidden, 404 not found"
+    ],
+    [
+     "5xx",
+     "server error",
+     "500 internal server error, 503 service unavailable"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "HTTP is **stateless**: the server does not have to remember earlier requests. This keeps servers simple. But a shop must know who you are. So the server sends a **cookie** (a small text) in its response, and the browser sends it back with each later request. The memory is in the cookie and in the server program. The protocol itself is still stateless."
+  },
+  {
+   "t": "seq",
+   "caption": "A cookie. The server gives an ID once, and the browser repeats it with each later request.",
+   "actors": [
+    "Browser",
+    "Web server"
+   ],
+   "msgs": [
+    {
+     "from": "Browser",
+     "to": "Web server",
+     "label": "GET /shop"
+    },
+    {
+     "from": "Web server",
+     "to": "Browser",
+     "label": "200 OK, Set-Cookie: id=57",
+     "hl": true
+    },
+    {
+     "from": "Browser",
+     "to": "Web server",
+     "label": "GET /cart, Cookie: id=57",
+     "hl": true
+    },
+    {
+     "from": "Web server",
+     "to": "Browser",
+     "label": "200 OK, your cart"
+    }
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Non-persistent and persistent connections"
+  },
+  {
+   "t": "p",
+   "text": "Every TCP connection costs 1 RTT (round trip time) for the handshake before the request can go. Then the request and the first bytes of the reply cost 1 more RTT. So one object on a new connection costs **2 RTT** plus its sending time."
+  },
+  {
+   "t": "seq",
+   "caption": "Page plus one image. With non-persistent HTTP, the second part begins with a new handshake. With persistent HTTP, that handshake (the thick arrows) is not needed.",
+   "actors": [
+    "Browser",
+    "Web server"
+   ],
+   "msgs": [
+    {
+     "from": "Browser",
+     "to": "Web server",
+     "label": "SYN"
+    },
+    {
+     "from": "Web server",
+     "to": "Browser",
+     "label": "SYN + ACK (1 RTT)"
+    },
+    {
+     "from": "Browser",
+     "to": "Web server",
+     "label": "ACK + GET page"
+    },
+    {
+     "from": "Web server",
+     "to": "Browser",
+     "label": "page (2 RTT)"
+    },
+    {
+     "from": "Browser",
+     "to": "Web server",
+     "label": "SYN, new connection",
+     "hl": true
+    },
+    {
+     "from": "Web server",
+     "to": "Browser",
+     "label": "SYN + ACK (3 RTT)",
+     "hl": true
+    },
+    {
+     "from": "Browser",
+     "to": "Web server",
+     "label": "ACK + GET image"
+    },
+    {
+     "from": "Web server",
+     "to": "Browser",
+     "label": "image (4 RTT)"
+    }
+   ]
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Non-persistent** (default in HTTP/1.0): the connection closes after one object. The browser may open several connections in parallel.",
+    "**Persistent** (default in HTTP/1.1): the connection stays open for more objects **from the same server**. A TCP connection has only two ends, so another server always needs another connection.",
+    "**Pipelining** (HTTP/1.1): send many requests without waiting for the replies. The server must answer in the same order."
+   ]
+  },
+  {
+   "t": "table",
+   "head": [
+    "Version",
+    "Main point"
+   ],
+   "rows": [
+    [
+     "HTTP/1.0",
+     "one object per connection by default"
+    ],
+    [
+     "HTTP/1.1",
+     "persistent by default, pipelining allowed, replies in order"
+    ],
+    [
+     "HTTP/2",
+     "one TCP connection, many replies mixed in small frames, compressed headers"
+    ],
+    [
+     "HTTP/3",
+     "like HTTP/2, but over QUIC and UDP instead of TCP"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Why were new versions needed? With pipelining, one large slow reply holds back all replies behind it. This is called **head-of-line blocking**. HTTP/2 mixes the replies, so a large one no longer blocks the others inside HTTP. But if one TCP segment is lost, TCP still holds back everything after it. HTTP/3 avoids this too, because in QUIC a loss mainly delays only the reply it belongs to. HTTP/2 and HTTP/3 are background. The past questions we found ask about non-persistent and persistent HTTP and HTTP/1.1."
+  },
+  {
+   "t": "p",
+   "text": "For one page and N small objects on one server, count RTTs. This ignores DNS and sending time:"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Type",
+    "Total time in RTT",
+    "Why"
+   ],
+   "rows": [
+    [
+     "Non-persistent, one by one",
+     "2(N + 1)",
+     "each of the N + 1 objects costs 2"
+    ],
+    [
+     "Non-persistent, k parallel",
+     "2 + 2 × ceil(N/k)",
+     "page first, then groups of k"
+    ],
+    [
+     "Persistent, no pipelining",
+     "2 + N",
+     "one handshake, then 1 per object"
+    ],
+    [
+     "Persistent, pipelining",
+     "3",
+     "handshake, page, all objects together"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Why does the page always come first and alone? The browser learns the names of the objects only when it reads the page. The number of TCP connections is N + 1 with non-persistent HTTP, and 1 with persistent HTTP to a single server."
+  },
+  {
+   "t": "example",
+   "title": "Compare the four types",
+   "problem": "A page has 8 small images on the same server. RTT is 40 ms. The IP address is known. Find the total time for each type. Use 3 parallel connections where needed.",
+   "steps": [
+    "One by one: 2 × (8 + 1) = 18 RTT = 720 ms.",
+    "3 parallel: the images need ceil(8/3) = 3 groups. 2 + 2 × 3 = 8 RTT = 320 ms.",
+    "Persistent without pipelining: 2 + 8 = 10 RTT = 400 ms.",
+    "Persistent with pipelining: 3 RTT = 120 ms."
+   ],
+   "answer": "720, 320, 400 and 120 ms"
+  },
+  {
+   "t": "p",
+   "text": "Notice that parallel non-persistent connections beat persistent without pipelining here. So \"persistent is always faster\" is wrong. Compute it."
+  },
+  {
+   "t": "p",
+   "text": "Parallel connections also have a limit. They save **RTTs**, but they share the same link. If the objects are large, the total sending time over that link does not get smaller."
+  },
+  {
+   "t": "example",
+   "title": "When the objects are not small",
+   "problem": "The page has 5000 bytes and 4 images of 50,000 bytes each, all on one server. The link has 10 Mbps and RTT is 100 ms. Ignore headers, DNS and TCP slow start. Find the time for non-persistent (one by one), persistent without pipelining, and persistent with pipelining.",
+   "steps": [
+    "Sending time of the page: 5000 × 8 / 10⁷ s = 4 ms. One image: 50,000 × 8 / 10⁷ s = 40 ms.",
+    "Page in all cases: 2 RTT + 4 = 204 ms.",
+    "Non-persistent: each image takes 200 + 40 = 240 ms. Total 204 + 4 × 240 = 1164 ms.",
+    "Persistent, no pipelining: each image takes 100 + 40 = 140 ms. Total 204 + 4 × 140 = 764 ms.",
+    "Pipelining: 1 RTT for all requests, then the 4 images one after the other: 204 + 100 + 160 = 464 ms."
+   ],
+   "answer": "1164 ms, 764 ms, 464 ms"
+  },
+  {
+   "t": "h",
+   "text": "Web caches and conditional GET"
+  },
+  {
+   "t": "p",
+   "text": "A browser or a proxy (a server in the middle that many users share) can keep copies of objects. This saves time and traffic. But a copy may be old. So the cache asks the server: \"Send it only if it has changed since this date.\" This is the **conditional GET**, with the header `If-Modified-Since`."
+  },
+  {
+   "t": "seq",
+   "caption": "Conditional GET. If the copy is still good, the reply 304 has no body, so it is very small.",
+   "actors": [
+    "Cache",
+    "Web server"
+   ],
+   "msgs": [
+    {
+     "from": "Cache",
+     "to": "Web server",
+     "label": "GET, If-Modified-Since: 1 June"
+    },
+    {
+     "from": "Web server",
+     "to": "Cache",
+     "label": "304 Not Modified (no body)",
+     "hl": true
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Newer servers can also give each version of an object a label, the **ETag**. The cache then asks with `If-None-Match` and that label. The idea and the reply 304 are the same."
+  },
+  {
+   "t": "formula",
+   "text": "Average time = h × T_hit + (1 - h) × T_miss",
+   "where": "h = hit rate, the part of the requests that the cache can answer. T_miss is the full time of a miss, including the look into the cache."
+  },
+  {
+   "t": "p",
+   "text": "Example: with a hit rate of 0.4, 10 ms for a hit and 210 ms for a miss, the average is 0.4 × 10 + 0.6 × 210 = 130 ms."
+  },
+  {
+   "t": "example",
+   "title": "What a cache does to the link",
+   "problem": "The users of a college send 20 requests per second. An average object has 100,000 bits. The link to the Internet has 5 Mbps. How busy is the link without a cache, and with a proxy cache in the college with hit rate 0.25?",
+   "steps": [
+    "Without cache: 20 × 100,000 = 2 × 10⁶ bits per second. 2 / 5 = 0.4.",
+    "With cache, only the misses use the link: 0.75 × 2 = 1.5 Mbps. 1.5 / 5 = 0.3."
+   ],
+   "answer": "40 % and 30 %"
+  },
+  {
+   "t": "h",
+   "text": "Everything together"
+  },
+  {
+   "t": "p",
+   "text": "You type a URL and all caches are empty. The order is: **DNS query → TCP SYN → HTTP GET for the page → HTTP GET for each object**. Each step needs the result of the one before: no SYN without an address, no GET without a connection, no object request without the page."
+  },
+  {
+   "t": "example",
+   "title": "Full page load with two servers",
+   "problem": "All caches are empty. The DNS lookup takes 3 RTT for server A. The page and 4 small images are on A. Another 3 small images are on server B, whose address is already in the DNS cache. HTTP is persistent with pipelining, all RTTs are equal, and sending times are ignored. How many RTTs in total, and how many TCP connections?",
+   "steps": [
+    "DNS for A: 3 RTT.",
+    "TCP to A and the page: 2 RTT. Now 5.",
+    "After reading the page, the browser works with A and B at the same time.",
+    "A: the connection is open, so all 4 images need 1 RTT.",
+    "B: a new TCP connection (1 RTT) and all 3 images (1 RTT): 2 RTT.",
+    "The slower part decides: 5 + 2 = 7 RTT."
+   ],
+   "answer": "7 RTT, 2 TCP connections"
+  },
+  {
+   "t": "note",
+   "title": "Traps",
+   "text": "DNS uses TCP too, not only UDP. Persistent does not mean parallel. A page with 5 images has 6 objects. Add DNS time only when the question says that the address is not known."
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "**Page time.** Write three parts: DNS (0 if the address is known), TCP + page (2 RTT), objects (from the table). Then add sending times if sizes are given.",
+    "**Order of events.** DNS, SYN, GET page, GET object. Each step needs the one before.",
+    "**Number of DNS queries.** Write the zones from the root down to the name and count them. Remove the ones whose server is already cached.",
+    "**Number of connections.** Non-persistent: N + 1. Persistent: one per server.",
+    "**True or false on HTTP/1.1.** Many objects or pages over one connection: yes, from the same server. From different servers: no. Next request before the earlier reply is complete: yes, by pipelining."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The RTT table fails when objects are large (add size / bandwidth), when objects are on several servers (new handshake for each), or when TCP slow start is part of the question. \"Parallel\" also needs the number k. Without k, assume that all objects can go at once only if the question says so."
+  },
+  {
+   "t": "summary",
+   "items": [
+    "DNS is a distributed, hierarchical database that turns names into IP addresses: root, top level domain, authoritative servers.",
+    "Recursive query: the asked server finds the full answer. Iterative query: it answers what it knows, often only the next server. Hosts ask recursively, resolvers ask iteratively.",
+    "With empty caches the resolver sends one query to the root and one to each zone below it on the path.",
+    "Records: A (IPv4), AAAA (IPv6), NS (name server), CNAME (alias to real name), MX (mail server), PTR (address to name), SOA (start of zone). Copies live for the TTL in seconds.",
+    "DNS uses port 53: UDP for normal queries, TCP for zone transfers and for answers too big for UDP.",
+    "HTTP is a stateless request-response protocol on TCP port 80 (HTTPS 443). Cookies let a server program remember a user.",
+    "A new TCP connection costs 1 RTT and each request with its reply 1 RTT, so a first object costs 2 RTT.",
+    "Page with N small objects: 2(N + 1) RTT one by one, 2 + 2 × ceil(N/k) with k parallel connections, 2 + N persistent, 3 persistent with pipelining.",
+    "HTTP/1.0 is non-persistent by default, HTTP/1.1 is persistent by default. One connection reaches one server only.",
+    "Conditional GET (If-Modified-Since) brings back 304 without a body if the cached copy is still good.",
+    "Average time with a cache = h × T_hit + (1 - h) × T_miss, where h is the hit rate.",
+    "Main traps: forgetting the page itself as an object, adding DNS time when the address is known, and thinking that DNS uses only UDP."
+   ]
+  },
+  {
+   "t": "check",
+   "q": "A page has 12 small objects on the same server. HTTP is non-persistent with 5 parallel connections, and DNS is cached. How many RTTs?",
+   "a": "2 for the page, and ceil(12/5) = 3 groups of 2 RTT each. Total 2 + 6 = 8 RTT."
+  },
+  {
+   "t": "check",
+   "q": "What is the difference between a recursive and an iterative query?",
+   "a": "With a recursive query, the asked server finds the full answer for you. With an iterative query, it replies with what it knows, perhaps only the name of the next server, and you ask that one yourself."
+  },
+  {
+   "t": "check",
+   "q": "Which status code tells a cache that its copy is still good, and why is that reply fast?",
+   "a": "304 Not Modified. It has no body, so only a few header bytes travel."
+  },
+  {
+   "t": "check",
+   "q": "A proxy has hit rate 0.7. A hit takes 20 ms and a miss 320 ms in total. What is the average?",
+   "a": "0.7 × 20 + 0.3 × 320 = 14 + 96 = 110 ms."
+  },
+  {
+   "t": "check",
+   "q": "Can HTTP/1.1 fetch objects from two different servers over one TCP connection?",
+   "a": "No. A TCP connection has exactly two ends. Each server needs its own connection."
+  }
+ ]
+}

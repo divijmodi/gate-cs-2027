@@ -1,0 +1,35 @@
+# Chapter check: COA part 2
+Chapters: coa-memory-performance, coa-cache-mapping, coa-io, coa-pipeline, coa-hazards, coa-secondary.
+
+## Chapter changes (before -> after)
+- coa-memory-performance: "**Conflict** miss: there is free space somewhere, but too many blocks fight for the same place. More ways (more places allowed for each block) reduce these." -> "**Conflict** miss: too many blocks fight for the same place, so a block is thrown out although a cache of the same size that lets blocks go anywhere would have kept it. More ways (more places allowed for each block) usually reduce these.". Reason: free space is not needed for a conflict miss; the standard test is a fully associative cache of the same size.
+- coa-memory-performance: "a faster CPU mostly waits faster." -> "a faster CPU spends a larger part of its time waiting.". Reason: the old sentence had no clear meaning and memory time does not change.
+- coa-memory-performance: "but every write is slow." -> "but every write takes a memory access, so it is slow. (A write buffer, a small waiting queue in front of memory, hides much of this wait.)". Reason: too absolute; write buffer is used in the formulas below but was never defined.
+- coa-cache-mapping: "which is why only small ones are built." -> "which is why it is normally used only for small caches.". Reason: too absolute.
+- coa-io: "It is simple and needs no extra hardware." -> "It is simple and needs no hardware beyond the I/O interface.". Reason: the interface with its status register is needed.
+- coa-pipeline: "A stall is a cycle in which no new instruction can move forward." -> "A stall cycle is a cycle in which an instruction must wait in its place. The instructions behind it wait too; the ones ahead of it go on.". Reason: instructions ahead of the stall do move on.
+- coa-pipeline: "“stall” = the instruction waits because EX is busy." -> "“stall” = the instruction waits because EX is busy. We draw the wait between IF and ID; many books show it as a longer ID. The total is the same.". Reason: the drawing convention was explained only in the next chapter.
+- coa-hazards: "In cycle 4 a load is in MEM and wants data. In the same cycle the fourth instruction wants to be fetched." -> "A load that starts in cycle 1 is in MEM in cycle 4 and wants data. In the same cycle the fourth instruction wants to be fetched.". Reason: the load must be the first instruction for this to be true.
+- coa-hazards: "A correct guess costs nothing. A wrong guess costs the full penalty." -> "A correct guess costs nothing (for a “taken” guess, the hardware must also already know the target address, for example from a small table of earlier branches). A wrong guess costs the full penalty.". Reason: a correct taken guess is free only if the target is known at fetch.
+- coa-hazards: "5-stage pipeline with full forwarding, use in EX." -> "5-stage pipeline with full forwarding, and the next instruction needs the loaded value in EX. (A store that needs it only in MEM, as the data to write, can avoid the stall if a path into MEM exists.)". Reason: same condition as the checked notes.
+- coa-secondary: "Each platter has two **surfaces** that can be used," -> "Each platter usually has two **surfaces** that can be used,". Reason: some platters use one side.
+- coa-secondary: "Sizes like 512 GB mean powers of 2 here: 2^39 bytes." -> "In GATE capacity questions, sizes like 512 GB have meant powers of 2: 2^39 bytes.". Reason: disk makers use powers of 10, so the scope must be stated.
+- coa-cache-mapping: added formula "Misses in one scan in order = ⌈N × element size / block size⌉" (N elements read one after another, array starts at a block boundary, cache empty at the start, element not bigger than a block. Above: ⌈1024 × 4 / 16⌉ = 256.). Reason: formula is in the notes but was missing.
+- coa-secondary: added formula "N random sectors: Time = N × (seek + half rotation + one sector time)" (Each sector needs its own seek. If the question gives the time to move the arm by one track, then seek = number of tracks crossed × that time.). Reason: formula is in the notes but was missing; seek per track is also needed for exam questions.
+- coa-secondary: disk diagram canvas 580 -> 640 px wide. Reason: the label "sector: smallest piece that is read" fitted when rendered, but with only about 20 px to spare; now safe with a wider font.
+
+## Changes in coa.json (before -> after)
+- "5-stage, split-cycle register file, d = distance in instructions (d = 1 is the next one)" -> "5-stage, split-cycle register file, operands read in ID, one dependence, d = distance in instructions (d = 1 is the next one). Do not add the stalls of several pairs: an earlier stall also delays later instructions, so draw the timing". Reason: valid for one pair only; simulated: LW, ADD, SUB, AND of the chapter needs 6 stalls without split cycle, adding pairs gives 7.
+- "5-stage, register read must wait for the cycle after WB" -> "5-stage, operands read in ID, register read must wait for the cycle after WB, one dependence (do not add several pairs)". Reason: same.
+- "device prepares a word in t_ready while earlier word is moved, t_transfer < t_ready" -> "device prepares the next word (t_ready) while the earlier word is moved, t_transfer < t_ready. If the device must wait during the transfer, use t_transfer / (t_ready + t_transfer)". Reason: one period is t_ready with overlap and t_ready + t_transfer without it.
+- "Fully associative: ways = number of lines, so block size is needed." -> "Fully associative: the formula still works with ways = number of lines, but you need the block size to find the lines. Quicker: tag = address bits − log2(block size).". Reason: the formula does not fail; only the step "block size is not needed" does.
+
+## What was checked
+- Every sentence read against general knowledge and the checked notes. The earlier corrections in verify_coa.md are reflected.
+- All worked examples, checks and tables recomputed in Node.js: cache traces (direct, 2-way, fully associative), array scans, write-back and write-through traffic, 5-stage pipeline timing with and without forwarding, dependences, both branch predictors, AMAT, I/O and disk numbers. No wrong answer was found.
+- All 28 diagrams rendered and looked at. Trace and mapping cells compared by script. Pipeline charts checked for gaps and for two instructions in one stage. The hand-made branch flush chart is right: target fetched in cycle 4, penalty 2. The disk drawing was not rendered again after its canvas was widened.
+- Looked up: conflict miss definition (search extracts of university lecture notes, e.g. https://web.eece.maine.edu/~vweaver/classes/ece571_2019f/ece571_lec09.pdf) and the CPU giving up the bus after the current bus cycle (search extract of https://www.ece.unb.ca/Courses/EE3232/n3chpbk.PDF). The pages themselves were not opened.
+
+## Not confirmed
+- Sizes and times in the memory hierarchy picture are rough values, and the caption says so. They were not looked up.
+- Other standard theory was judged from general knowledge, not looked up.

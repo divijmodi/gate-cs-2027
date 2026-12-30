@@ -1,0 +1,1515 @@
+{
+ "id": "algo",
+ "name": "Algorithms",
+ "sources": [
+  {
+   "title": "GATE CS 2022 question paper (official)",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf"
+  },
+  {
+   "title": "GATE CS 2023 question paper (official)",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf"
+  },
+  {
+   "title": "GATE CS 2026 Set 1 question paper (official)",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf"
+  },
+  {
+   "title": "GATE CS 2026 Set 2 question paper (official)",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf"
+  },
+  {
+   "title": "GATE CS 2025 Set 1 question paper (official)",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf"
+  },
+  {
+   "title": "GATE CS 2025 Set 2 question paper (official)",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2025/CS22025.pdf"
+  },
+  {
+   "title": "GATE CS 2024 Set 1 question paper (official)",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf"
+  },
+  {
+   "title": "GATE CS 2024 Set 2 question paper (official)",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf"
+  },
+  {
+   "title": "GATE CS 2026 Set 1 answer key (official)",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS1_Keys.pdf"
+  },
+  {
+   "title": "GATE CS 2026 Set 2 answer key (official)",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS2_Keys.pdf"
+  },
+  {
+   "title": "GATE CS 2025 Set 1 answer key (official)",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS1_Keys.pdf"
+  },
+  {
+   "title": "GATE CS 2025 Set 2 answer key (official)",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS2_Keys.pdf"
+  },
+  {
+   "title": "GATE CS 2024 Set 1 answer key (official)",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2024/CS1FinalAnswerKey.pdf"
+  },
+  {
+   "title": "GATE CS 2024 Set 2 answer key (official)",
+   "url": "https://gate2026.iitg.ac.in/doc/download/2024/CS2FinalAnswerKey.pdf"
+  },
+  {
+   "title": "GATE CS 2023 answer key (official)",
+   "url": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2023/CS_ANS_GATE2023.pdf"
+  },
+  {
+   "title": "GATE CS 2022 answer key (official)",
+   "url": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2022/cs_2022.pdf"
+  },
+  {
+   "title": "GATE CS 2021 Set 1 and Set 2 answer key (official)",
+   "url": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf"
+  },
+  {
+   "title": "GATE Overflow: GATE CSE 2021 Set 2 Question 26",
+   "url": "https://gateoverflow.in/357514/gate-cse-2021-set-2-question-26"
+  },
+  {
+   "title": "GATE Overflow: GATE CSE 2018 Question 31",
+   "url": "https://gateoverflow.in/204105/gate-cse-2018-question-31"
+  },
+  {
+   "title": "ExamSIDE: GATE CSE 2018 knapsack question",
+   "url": "https://questions.examside.com/past-years/gate/question/consider-the-weights-and-values-of-items-listed-below-note-2018-marks-2-sbb0x3em9p2dbqyq.htm"
+  },
+  {
+   "title": "GATE Overflow: GATE 2014 Set 2 Question 37",
+   "url": "https://gateoverflow.in/1996/gate2014-2-37"
+  },
+  {
+   "title": "Wikipedia: Master theorem",
+   "url": "https://en.wikipedia.org/wiki/Master_theorem_(analysis_of_algorithms)"
+  },
+  {
+   "title": "Princeton Algorithms, 4th ed.: cheat sheet",
+   "url": "https://algs4.cs.princeton.edu/cheatsheet/"
+  },
+  {
+   "title": "Wikipedia: Depth-first search",
+   "url": "https://en.wikipedia.org/wiki/Depth-first_search"
+  },
+  {
+   "title": "Wikipedia: Minimum spanning tree",
+   "url": "https://en.wikipedia.org/wiki/Minimum_spanning_tree"
+  },
+  {
+   "title": "Wikipedia: Shortest path problem",
+   "url": "https://en.wikipedia.org/wiki/Shortest_path_problem"
+  },
+  {
+   "title": "Wikipedia: Hash table",
+   "url": "https://en.wikipedia.org/wiki/Hash_table"
+  },
+  {
+   "title": "Wikipedia: Linear probing",
+   "url": "https://en.wikipedia.org/wiki/Linear_probing"
+  }
+ ],
+ "topics": [
+  {
+   "id": "algo-asymptotic",
+   "title": "Asymptotic notation, time and space complexity",
+   "syllabus": [
+    "Asymptotic worst case time and space complexity"
+   ],
+   "priority": "high",
+   "priorityWhy": "Asked in 2022, 2023, 2024 Set 1 and 2026 Set 2 directly, and used inside almost every algorithm question.",
+   "mustKnow": [
+    "f = O(g): f grows no faster than g (upper bound). f = Ω(g): lower bound. f = Θ(g): both.",
+    "f = o(g): f/g → 0 (strictly slower). f = ω(g): f/g → infinity (strictly faster).",
+    "Growth order: 1 < log log n < log n < (log n)^k < n^ε < n < n log n < n² < n³ < 2^n < 3^n < n! < n^n, for constants k > 1 and 0 < ε < 1.",
+    "log(n!) = Θ(n log n). 2^(log2 n) = n. a^(log_b n) = n^(log_b a).",
+    "The base of a log does not matter inside O (constant factor). The base of an exponential does matter: 2^(2n) = 4^n is not O(2^n).",
+    "\"Worst case\" is about which input is chosen. O, Ω, Θ are about bounds. You can use any of O, Ω, Θ for the worst case.",
+    "Harmonic sum 1 + 1/2 + ... + 1/n = Θ(log n).",
+    "Loop i = 1; i < n; i = 2i runs Θ(log n) times. Loop i = 2; i < n; i = i² runs Θ(log log n) times.",
+    "Geometric sum n + n/2 + n/4 + ... is less than 2n, so Θ(n).",
+    "Extra space of recursion = maximum depth × space per call.",
+    "Space: merge sort on an array O(n); heapsort O(1); quicksort stack O(n) worst case, O(log n) if the smaller part is always done first; BFS and DFS O(V) extra; Floyd-Warshall O(V²)."
+   ],
+   "formulas": [
+    {
+     "name": "Limit test",
+     "formula": "lim f/g = 0 → f = o(g); = constant c > 0 → f = Θ(g); = infinity → f = ω(g)",
+     "when": "the limit exists"
+    },
+    {
+     "name": "Common sums",
+     "formula": "1 + 2 + ... + n = n(n+1)/2; 1² + ... + n² = n(n+1)(2n+1)/6; 1 + 2 + 4 + ... + 2^k = 2^(k+1) - 1",
+     "when": "n, k non-negative integers"
+    },
+    {
+     "name": "Sum of n terms that grow like a power",
+     "formula": "1^k + 2^k + ... + n^k = Θ(n^(k+1))",
+     "when": "constant k > -1"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Compare two functions using logs",
+     "steps": [
+      "Take log2 of both functions.",
+      "If one log is larger by an amount that grows to infinity, that function grows faster."
+     ],
+     "validWhen": "Positive functions for large n. The DIFFERENCE of the logs must go to infinity.",
+     "failsWhen": "If the logs differ only by a constant, the functions are Θ of each other. If the logs are only Θ of each other (n and 2n), you cannot say the functions are equal: 2^n and 4^n differ."
+    },
+    {
+     "title": "Nested loops",
+     "steps": [
+      "Write the inner loop count as a function of the outer variable.",
+      "Add these counts, do not just multiply the maximum values.",
+      "Check for a geometric sum: then only the largest term matters."
+     ],
+     "validWhen": "Any loops with a clear count.",
+     "failsWhen": "Loops that depend on data values."
+    }
+   ],
+   "traps": [
+    "n/2 halving loop with an inner loop of n gives n log n -> it is n + n/2 + ... = Θ(n).",
+    "f = O(g) means they are equal in growth -> no, it is only an upper bound.",
+    "f(n) = O(g(n)) implies 2^f = O(2^g) -> false, for example f = 2n, g = n.",
+    "For any two functions one is O of the other -> false for functions that oscillate."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2026 Set 2, Q.24",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "Arrange by increasing growth: n^(1/3), log n, log(n!), 2^(log n). Base of log is 2.",
+     "solution": [
+      "2^(log2 n) = n.",
+      "log(n!) = Θ(n log n).",
+      "So log n < n^(1/3) < n < n log n."
+     ],
+     "answer": "A (log n, n^(1/3), 2^(log n), log(n!))",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf"
+    },
+    {
+     "ref": "GATE CS 2023, Q.54",
+     "type": "MSQ",
+     "marks": 2,
+     "idea": "Function 1: while n > 1 { loop n times doing x = x+1; n = n/2 }. Function 2: loop 100·n times doing x = x+1. f1 and f2 count the additions. Which are true: f1 is Θ(f2); f1 is o(f2); f1 is ω(f2); f1 is O(n)?",
+     "solution": [
+      "f1 = n + n/2 + n/4 + ... < 2n, so f1 = Θ(n).",
+      "f2 = 100n = Θ(n).",
+      "So f1 = Θ(f2) and f1 = O(n)."
+     ],
+     "answer": "A, D (f1 = Θ(f2) and f1 = O(n))",
+     "officialKey": "A;D",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf"
+    },
+    {
+     "ref": "GATE CS 2022, Q.11",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "Which statement holds for all positive functions f? (A) f(n²) = Θ(f(n)²) when f is a polynomial. (B) f(n²) = o(f(n)²). (C) f(n²) = O(f(n)²) when f is exponential. (D) f(n²) = Ω(f(n)²).",
+     "solution": [
+      "Polynomial of degree k: both sides are Θ(n^(2k)). True.",
+      "f = n breaks B.",
+      "f = 2^n: 2^(n²) against 2^(2n) breaks C.",
+      "f = log n: f(n²) = 2 log n, but f(n)² = (log n)², which is larger. This breaks D."
+     ],
+     "answer": "A (f(n²) = Θ(f(n)²) when f is a polynomial)",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf"
+    }
+   ]
+  },
+  {
+   "id": "algo-recurrences",
+   "title": "Recurrences and the Master theorem",
+   "syllabus": [
+    "Asymptotic worst case time and space complexity",
+    "Algorithm design techniques: divide-and-conquer"
+   ],
+   "priority": "high",
+   "priorityWhy": "A recurrence was solved in 2022 (Q.51) and in five of the six papers of 2024-2026 (2024 Set 1 and Set 2, 2025 Set 1, 2026 Set 1 and Set 2).",
+   "mustKnow": [
+    "Divide and conquer form: T(n) = a·T(n/b) + f(n), with constants a ≥ 1, b > 1.",
+    "Master theorem compares f(n) with n^(log_b a) (the number of leaves).",
+    "Leaves win → T = Θ(n^(log_b a)). Equal → multiply by one log. f wins → T = Θ(f), if the regularity condition holds.",
+    "The gap must be polynomial (a factor n^ε). For f = n/log n with a = b = 2 the basic theorem does not apply.",
+    "The theorem does not apply when a is not constant, when f is negative, or for T(n-1) type recurrences.",
+    "T(n) = T(n-1) + c → Θ(n). T(n) = T(n-1) + n → Θ(n²). T(n) = T(n-1) + log n → Θ(n log n).",
+    "T(n) = 2T(n-1) + c → Θ(2^n).",
+    "T(n) = T(n/2) + c → Θ(log n). T(n) = T(n/2) + n → Θ(n).",
+    "T(n) = 2T(n/2) + c → Θ(n). T(n) = 2T(n/2) + n → Θ(n log n).",
+    "T(n) = T(√n) + c → Θ(log log n).",
+    "T(n) = T(αn) + T(βn) + cn: if α + β < 1 then Θ(n); if α + β = 1 then Θ(n log n) (constants 0 < α, β < 1).",
+    "Linear recurrences: solve the characteristic equation. The starting values can remove the largest root, so check them."
+   ],
+   "formulas": [
+    {
+     "name": "Master case 1",
+     "formula": "f(n) = O(n^(log_b a - ε)) → T(n) = Θ(n^(log_b a))",
+     "when": "some constant ε > 0"
+    },
+    {
+     "name": "Master case 2",
+     "formula": "f(n) = Θ(n^(log_b a) · (log n)^k) → T(n) = Θ(n^(log_b a) · (log n)^(k+1))",
+     "when": "k ≥ 0 (also true for k > -1)"
+    },
+    {
+     "name": "Master case 3",
+     "formula": "f(n) = Ω(n^(log_b a + ε)) and a·f(n/b) ≤ c·f(n) with c < 1 → T(n) = Θ(f(n))",
+     "when": "large n; the second condition is the regularity condition"
+    },
+    {
+     "name": "Extended case, k = -1",
+     "formula": "f(n) = Θ(n^(log_b a) / log n) → T(n) = Θ(n^(log_b a) · log log n)",
+     "when": "a ≥ 1, b > 1 constants"
+    },
+    {
+     "name": "Subtract and multiply",
+     "formula": "T(n) = a·T(n-1) + f(n) → T(n)/a^n = T(0) + sum of f(i)/a^i for i = 1..n",
+     "when": "constant a > 0"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Master theorem in 10 seconds",
+     "steps": [
+      "Find p = log_b a.",
+      "Compare f(n) with n^p.",
+      "f smaller by n^ε: answer n^p. Same up to (log n)^k: answer n^p (log n)^(k+1). f larger by n^ε: answer f(n)."
+     ],
+     "validWhen": "a ≥ 1, b > 1 constant, k > -1, f positive. For ordinary f such as n^c (log n)^k with c > p the regularity condition is always true.",
+     "failsWhen": "f = n^p / log n (use the extended case), variable a, or f with oscillating parts."
+    },
+    {
+     "title": "Square root recurrences",
+     "steps": [
+      "Put n = 2^m, so √n = 2^(m/2).",
+      "Write S(m) = T(2^m). If there is a factor √n in front, divide by n first.",
+      "Solve S with the Master theorem and put m = log n back."
+     ],
+     "validWhen": "Recurrences with T(√n).",
+     "failsWhen": "Not needed for n/b forms."
+    },
+    {
+     "title": "Test options with small n",
+     "steps": [
+      "Calculate T(1), T(2), T(4), T(8) exactly.",
+      "For exact formulas remove the options that fail."
+     ],
+     "validWhen": "Options with exact values.",
+     "failsWhen": "Θ options: small n cannot separate log factors safely."
+    }
+   ],
+   "traps": [
+    "T(n) = 2T(n/2) + n/log n is Θ(n log n) or Θ(n) -> it is Θ(n log log n).",
+    "T(n) = 5T(n-1) - 6T(n-2) is always Θ(3^n) -> with T(0) = 1, T(1) = 2 the 3^n part is zero and T = 2^n.",
+    "Using the Master theorem on T(n-1) forms -> unroll or divide by a^n."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2026 Set 1, Q.17",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "T1(n) = 4T1(n/2) + T2(n) and T2(n) = 5T2(n/4) + Θ(log2 n), with value 1 for n ≤ 1. Find the order of T1.",
+     "solution": [
+      "T2: log_4 5 ≈ 1.16 and log n is smaller, so T2 = Θ(n^(log_4 5)).",
+      "T1: log_2 4 = 2, and T2 grows like n^1.16, which is smaller.",
+      "So T1 = Θ(n²)."
+     ],
+     "answer": "A (Θ(n²))",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf"
+    },
+    {
+     "ref": "GATE CS 2025 Set 1, Q.20",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "T(n) = 2T(n-1) + n·2^n for n > 0 and T(0) = 1. Find the order of T(n).",
+     "solution": [
+      "Divide by 2^n: S(n) = S(n-1) + n.",
+      "S(n) = 1 + n(n+1)/2 = Θ(n²).",
+      "T(n) = Θ(n²·2^n)."
+     ],
+     "answer": "A (Θ(n² 2^n))",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf"
+    },
+    {
+     "ref": "GATE CS 2024 Set 1, Q.42",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "T(n) = √n·T(√n) + n with T(1) = 1. Find the order of T(n).",
+     "solution": [
+      "Divide by n: S(n) = S(√n) + 1, where S(n) = T(n)/n.",
+      "Square root can be taken about log log n times.",
+      "T(n) = Θ(n log log n)."
+     ],
+     "answer": "A (Θ(n log log n))",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf"
+    },
+    {
+     "ref": "GATE CS 2024 Set 2, Q.15",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "T(0) = 1, T(1) = 2, T(n) = 5T(n-1) - 6T(n-2) for n ≥ 2. Find the order of T(n): 2^n, n·2^n, 3^n or n·3^n.",
+     "solution": [
+      "Roots of x² - 5x + 6 = 0 are 2 and 3, so T = A·2^n + B·3^n.",
+      "A + B = 1 and 2A + 3B = 2 give B = 0, A = 1.",
+      "T(n) = 2^n."
+     ],
+     "answer": "A (Θ(2^n))",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf"
+    },
+    {
+     "ref": "GATE CS 2026 Set 2, Q.25",
+     "type": "MSQ",
+     "marks": 1,
+     "idea": "Which recurrences (T(1) = 1) give Θ(n)? A: T(n-1) + 1. B: 2T(n/2) + 1. C: 2T(n/2) + n. D: T(n-1) + n.",
+     "solution": [
+      "A: adds 1 n times → Θ(n).",
+      "B: log_2 2 = 1 and f = 1 is smaller → Θ(n).",
+      "C: Θ(n log n). D: Θ(n²)."
+     ],
+     "answer": "A, B (T(n-1) + 1 and 2T(n/2) + 1)",
+     "officialKey": "A;B",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf"
+    }
+   ]
+  },
+  {
+   "id": "algo-searching",
+   "title": "Searching",
+   "syllabus": [
+    "Searching"
+   ],
+   "priority": "medium",
+   "priorityWhy": "Two direct questions in 2025 Set 2, one checking question in 2026 Set 2. The ideas are short to learn.",
+   "mustKnow": [
+    "Linear search: O(n) worst case. It works on unsorted data.",
+    "Binary search: O(log n) worst case. It needs sorted data with O(1) access by index.",
+    "Recursive binary search uses O(log n) stack; the loop version uses O(1) extra space.",
+    "Any comparison search in a sorted array needs Ω(log n) comparisons in the worst case.",
+    "Binary search also works on any yes/no condition that changes only once (first position where a condition is true).",
+    "Finding the maximum of n distinct unsorted elements needs n - 1 comparisons.",
+    "Finding both minimum and maximum needs ceil(3n/2) - 2 comparisons in the worst case (compare in pairs).",
+    "Finding the largest and second largest needs n + ceil(log2 n) - 2 comparisons in the worst case.",
+    "A peak of an array (an element not smaller than its neighbours) can be found in O(log n). This gives one peak, not always the maximum.",
+    "To find the first copy of a repeated key, save the position and continue in the left half after a match."
+   ],
+   "formulas": [
+    {
+     "name": "Binary search, worst case",
+     "formula": "floor(log2 n) + 1 middle elements checked",
+     "when": "sorted array, n ≥ 1, counting one three-way comparison per step"
+    },
+    {
+     "name": "Min and max together",
+     "formula": "ceil(3n/2) - 2 comparisons",
+     "when": "n ≥ 1, pair method, worst case"
+    },
+    {
+     "name": "Largest and second largest",
+     "formula": "n + ceil(log2 n) - 2 comparisons",
+     "when": "n ≥ 2, tournament method, worst case"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Think of the adversary",
+     "steps": [
+      "Ask: how many elements must be touched before the answer is certain?",
+      "If one untouched element can change the answer, more work is needed.",
+      "This gives a lower bound quickly."
+     ],
+     "validWhen": "Lower bound questions on unsorted data.",
+     "failsWhen": "It gives a lower bound only; also check that an algorithm reaches it."
+    }
+   ],
+   "traps": [
+    "Binary search on a linked list is O(log n) time -> reaching the middle costs O(n).",
+    "mid = (low + high)/2 is always safe -> low + high can overflow; use low + (high - low)/2.",
+    "\"NOT the largest\" needs the full maximum -> comparing any two elements is enough."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2025 Set 2, Q.20",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "An unordered list has n distinct integers. What is the minimum number of comparisons to find some integer that is NOT the largest?",
+     "solution": [
+      "Compare any two elements.",
+      "The smaller one cannot be the largest. So 1 comparison is enough.",
+      "With 0 comparisons nothing is known."
+     ],
+     "answer": "A (1)",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2025/CS22025.pdf"
+    },
+    {
+     "ref": "GATE CS 2026 Set 2, Q.38",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "Check whether the differences A[i+1] - A[i] of an integer array of size n are strictly increasing for all pairs i > j. Find the worst-case time of the fastest algorithm.",
+     "solution": [
+      "It is enough to compare each difference with the one just before it, because \"less than\" is transitive.",
+      "One pass: O(n).",
+      "Every element must be read, so it is Θ(n)."
+     ],
+     "answer": "A (Θ(n))",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf"
+    }
+   ]
+  },
+  {
+   "id": "algo-sorting",
+   "title": "Sorting",
+   "syllabus": [
+    "Sorting"
+   ],
+   "priority": "medium",
+   "priorityWhy": "Asked in 2025 Set 1 and 2026 Set 2 (direct tracing or counting). The comparison table also helps in many theory options.",
+   "mustKnow": [
+    "Bubble sort: swaps only neighbours. Worst Θ(n²). Best Θ(n) only with an early-stop flag.",
+    "Insertion sort: best Θ(n) on sorted input, worst Θ(n²). Time is Θ(n + number of inversions). Good for nearly sorted data.",
+    "Selection sort: always Θ(n²) comparisons, but at most n - 1 swaps.",
+    "Merge sort: Θ(n log n) in every case, stable, needs Θ(n) extra space for arrays.",
+    "Quicksort: average Θ(n log n), worst Θ(n²), in place, not stable in the usual version.",
+    "Quicksort with the first or last element as pivot is Θ(n²) on sorted or reverse sorted input. If all keys are equal, Lomuto partition also gives Θ(n²).",
+    "If quicksort always splits in a fixed ratio (even 1 : 99) it is Θ(n log n).",
+    "Heapsort: O(n log n) for every input (worst case Θ(n log n)), in place, not stable. If all keys are equal it takes only Θ(n).",
+    "Stable = equal keys keep their input order. Stable: bubble, insertion, merge, counting, radix (with a stable digit sort). Not stable: selection (usual array version), quick, heap.",
+    "Every comparison sort needs Ω(n log n) comparisons in the worst case.",
+    "Counting sort: Θ(n + k) for keys 0..k. Radix sort: Θ(d(n + k)) for d digits. These are not comparison sorts.",
+    "After pass i: bubble sort (moving large to the right) has the i largest at the end in final place; selection sort has the i smallest at the front in final place; insertion sort has the first i + 1 items sorted, but not final.",
+    "After one quicksort partition the pivot is in its final place, with smaller items to the left and larger items to the right (distinct keys; equal keys can be on either side)."
+   ],
+   "formulas": [
+    {
+     "name": "Inversions",
+     "formula": "maximum n(n-1)/2, reached by strictly decreasing input",
+     "when": "distinct keys"
+    },
+    {
+     "name": "Bubble sort swaps = insertion sort shifts",
+     "formula": "= number of inversions",
+     "when": "any input"
+    },
+    {
+     "name": "Merge two sorted lists",
+     "formula": "between min(m, n) and m + n - 1 comparisons",
+     "when": "lists of sizes m, n ≥ 1"
+    },
+    {
+     "name": "Merge sort worst comparisons",
+     "formula": "n·ceil(log2 n) - 2^ceil(log2 n) + 1",
+     "when": "top-down merge sort splitting in halves"
+    },
+    {
+     "name": "Lower bound",
+     "formula": "ceil(log2(n!)) comparisons",
+     "when": "comparison sorting, worst case"
+    },
+    {
+     "name": "Quicksort average comparisons",
+     "formula": "2(n + 1)·H_n - 4n ≈ 1.39 n log2 n, H_n = 1 + 1/2 + ... + 1/n",
+     "when": "distinct keys, random order, partition uses n - 1 comparisons"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Count inversions instead of simulating",
+     "steps": [
+      "For each element count the larger elements before it.",
+      "The total is the number of swaps in bubble sort and of shifts in insertion sort."
+     ],
+     "validWhen": "Bubble sort with neighbour swaps, insertion sort with shifts.",
+     "failsWhen": "Selection sort, quicksort and heapsort swaps are not equal to inversions."
+    },
+    {
+     "title": "Find a possible quicksort pivot",
+     "steps": [
+      "An element can be the pivot of the first partition only if all items to its left are smaller and all to its right are larger.",
+      "Check each element of the given array."
+     ],
+     "validWhen": "Array shown after exactly one partition, distinct keys.",
+     "failsWhen": "After two or more partitions more elements are in place."
+    }
+   ],
+   "traps": [
+    "The fastest sort for all inputs is quicksort -> its worst case is Θ(n²).",
+    "Merge sort is in place -> the normal array version needs Θ(n) extra space.",
+    "Heap sort is stable -> it is not.",
+    "The Ω(n log n) bound holds for counting sort -> it is only for comparison sorts."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2025 Set 1, Q.33",
+     "type": "NAT",
+     "marks": 1,
+     "idea": "A function does full bubble sort passes (swap neighbours if left > right) on 30 distinct integers given in descending order. How many swaps are done?",
+     "solution": [
+      "Every pair is an inversion.",
+      "Swaps = 30·29/2 = 435."
+     ],
+     "answer": "435",
+     "officialKey": "435 to 435",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf"
+    },
+    {
+     "ref": "GATE CS 2026 Set 2, Q.32",
+     "type": "NAT",
+     "marks": 1,
+     "idea": "Merge sort (increasing) runs on [10, 7, 8, 19, 41, 35, 25, 31] with 7 merges. A merge of sorted left part L and right part R is \"void\" if the output is just L followed by R. How many merges are void?",
+     "solution": [
+      "Pairs: (10,7) no, (8,19) void, (41,35) no, (25,31) void.",
+      "(7,10) with (8,19): 8 < 10, not void. (35,41) with (25,31): not void.",
+      "Last: (7,8,10,19) with (25,31,35,41): 19 < 25, void.",
+      "Total 3."
+     ],
+     "answer": "3",
+     "officialKey": "3 to 3",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf"
+    }
+   ]
+  },
+  {
+   "id": "algo-hashing",
+   "title": "Hashing",
+   "syllabus": [
+    "Hashing"
+   ],
+   "priority": "high",
+   "priorityWhy": "Hashing is in 5 of the 8 official papers of 2022-2026 (2022, 2023, 2025 Set 1, 2026 Set 1 and Set 2).",
+   "mustKnow": [
+    "Load factor α = n/m (n keys, m slots).",
+    "Chaining: each slot has a list. α can be more than 1. Average search Θ(1 + α), worst case Θ(n).",
+    "Open addressing: all keys are inside the table, so α ≤ 1. If a slot is full, probe the next slot of the sequence.",
+    "Linear probing: (h(k) + i) mod m. Problem: primary clustering (long filled runs).",
+    "Quadratic probing: (h(k) + c1·i + c2·i²) mod m. Problem: secondary clustering (keys with the same h follow the same path). It may not visit every slot.",
+    "Double hashing: (h1(k) + i·h2(k)) mod m. To visit all slots, h2(k) must be non-zero and have no common factor with m. A prime m makes this easy.",
+    "In open addressing a deleted slot needs a special \"deleted\" mark (or the later keys must be moved). If it is just emptied, later searches can stop too early.",
+    "Search in open addressing stops at the key, at an EMPTY slot, or after the whole probe sequence (m probes).",
+    "Universal hashing: pick the hash function at random from a good family. It protects against bad inputs chosen by an enemy.",
+    "Different probe sequences possible: linear m, quadratic m (fixed c1, c2), double hashing up to about m²."
+   ],
+   "formulas": [
+    {
+     "name": "Expected keys in one slot",
+     "formula": "n/m",
+     "when": "each key goes to each slot with equal chance"
+    },
+    {
+     "name": "Uniform probing, unsuccessful search or insert",
+     "formula": "about 1/(1 - α) probes",
+     "when": "α < 1; good model for double hashing"
+    },
+    {
+     "name": "Uniform probing, successful search",
+     "formula": "about (1/α)·ln(1/(1 - α)) probes",
+     "when": "0 < α < 1"
+    },
+    {
+     "name": "Linear probing, unsuccessful search",
+     "formula": "about ½(1 + 1/(1 - α)²) probes",
+     "when": "α < 1, large table, uniform hash"
+    },
+    {
+     "name": "Linear probing, successful search",
+     "formula": "about ½(1 + 1/(1 - α)) probes",
+     "when": "α < 1, large table, uniform hash"
+    },
+    {
+     "name": "Probability of no collision",
+     "formula": "m(m-1)...(m-n+1) / m^n",
+     "when": "n ≤ m keys, m slots, uniform and independent; if n > m the probability is 0"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Insert in blocks",
+     "steps": [
+      "Write the home slot h(k) for all keys first.",
+      "Place keys in the given order.",
+      "For linear probing just move right to the first free slot (wrap to 0 after the last)."
+     ],
+     "validWhen": "Open addressing with insertions only.",
+     "failsWhen": "If deletions are mixed in, keep a \"deleted\" mark."
+    },
+    {
+     "title": "Which insertion order is possible?",
+     "steps": [
+      "For each key not in its home slot, all slots from its home up to its place must be filled before it.",
+      "Turn this into \"x before y\" rules.",
+      "Remove options that break a rule."
+     ],
+     "validWhen": "Linear probing, insertions only.",
+     "failsWhen": "With deletions the final table does not show the whole history."
+    }
+   ],
+   "traps": [
+    "Using mod with the wrong number -> the hash may use a different number from the table size.",
+    "Double hashing: starting with i = 1 -> the first probe is i = 0, the slot h1(k).",
+    "α can be more than 1 in open addressing -> only in chaining.",
+    "Average O(1) means worst case O(1) -> the worst case is Θ(n)."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2026 Set 1, Q.24",
+     "type": "MSQ",
+     "marks": 1,
+     "idea": "A table T[0..10] uses linear probing with h(k) = (k + 7) mod 11. Insert 1, 13, 22, 15, 11, 24 in this order. Which of positions 0, 10, 2, 1 is empty at the end?",
+     "solution": [
+      "Home slots: 1→8, 13→9, 22→7, 15→0.",
+      "11→7 is full; 8, 9 full; goes to 10.",
+      "24→9 is full; 10, 0 full; goes to 1.",
+      "Filled: 7, 8, 9, 10, 0, 1. Position 2 is empty."
+     ],
+     "answer": "C (position 2)",
+     "officialKey": "C",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf"
+    },
+    {
+     "ref": "GATE CS 2025 Set 1, Q.65",
+     "type": "NAT",
+     "marks": 2,
+     "idea": "Double hashing with m = 11, h1(k) = k mod 11, h2(k) = 1 + (k mod 7), probe (h1 + i·h2) mod 11. Insert 63, 50, 25, 79, 67, 24. In which slot is 24 stored?",
+     "solution": [
+      "63→8, 50→6, 25→3, 79→2, 67→1.",
+      "24: h1 = 2 (full), h2 = 1 + 3 = 4.",
+      "i = 1: slot 6 (full). i = 2: slot 10 (free)."
+     ],
+     "answer": "10 (the official key accepts 10 to 11)",
+     "officialKey": "10 to 11",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf"
+    },
+    {
+     "ref": "GATE CS 2026 Set 2, Q.30",
+     "type": "NAT",
+     "marks": 1,
+     "idea": "Insert 5, 28, 19, 15, 26, 33, 12, 17, 10 in a table with h(k) = k mod 9 and chaining. Find the length of the longest chain.",
+     "solution": [
+      "Remainders: 5, 1, 1, 6, 8, 6, 3, 8, 1.",
+      "Slot 1 has 28, 19, 10."
+     ],
+     "answer": "3",
+     "officialKey": "3 to 3",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf"
+    },
+    {
+     "ref": "GATE CS 2023, Q.20",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "An enemy chooses the keys to cause as many collisions as possible. There are more keys than slots. Which method is best: division, multiplication, universal hashing, or a mix of the first two?",
+     "solution": [
+      "For any fixed function the enemy can choose keys that collide.",
+      "Universal hashing picks the function at random, so the enemy cannot plan for it."
+     ],
+     "answer": "C (universal hashing)",
+     "officialKey": "C",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf"
+    },
+    {
+     "ref": "GATE CS 2022, Q.16",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "n keys, m slots. Odd keys use h1 and even keys use h2; both are simple uniform hash functions. Find the expected number of keys in a slot.",
+     "solution": [
+      "Each key goes to a given slot with probability 1/m, whichever function is used.",
+      "Expected number = n·(1/m)."
+     ],
+     "answer": "B (n/m)",
+     "officialKey": "B",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf"
+    }
+   ]
+  },
+  {
+   "id": "algo-greedy",
+   "title": "Greedy method, Huffman coding, knapsack",
+   "syllabus": [
+    "Algorithm design techniques: greedy"
+   ],
+   "priority": "medium",
+   "priorityWhy": "Huffman coding came in 2021 Set 2 and greedy colouring in 2023. MST and Dijkstra (also greedy) are asked nearly every year and have their own topics.",
+   "mustKnow": [
+    "Greedy makes the best local choice and never changes it. It needs a proof: greedy choice property and optimal substructure.",
+    "Fractional knapsack: sort by value/weight and take the best first. Greedy is optimal. O(n log n).",
+    "0/1 knapsack: this greedy is NOT always optimal. Use dynamic programming.",
+    "Activity selection (most non-overlapping jobs): pick the one that finishes earliest. O(n log n).",
+    "Minimum number of rooms for all intervals = largest number of intervals that overlap at one time.",
+    "Unit-time jobs with deadlines and profits: take jobs by decreasing profit and put each in the latest free slot before its deadline.",
+    "Huffman: repeatedly join the two smallest frequencies. O(n log n) with a heap.",
+    "Huffman code is prefix-free and optimal. The Huffman tree is full: every internal node has 2 children. The two least frequent symbols can be placed as siblings at the deepest level.",
+    "Merging sorted files two at a time with least total cost uses the same idea as Huffman.",
+    "Greedy algorithms you know: Kruskal, Prim, Dijkstra, Huffman, fractional knapsack.",
+    "Coin change with greedy fails for some coin sets: coins 1, 3, 4 and amount 6 → greedy gives 4+1+1 (3 coins), best is 3+3 (2 coins)."
+   ],
+   "formulas": [
+    {
+     "name": "Huffman total bits",
+     "formula": "sum of (frequency × code length) = sum of the values of all internal nodes",
+     "when": "at least 2 symbols"
+    },
+    {
+     "name": "Average code length",
+     "formula": "sum of p_i × l_i",
+     "when": "p_i = probabilities"
+    },
+    {
+     "name": "Number of internal nodes",
+     "formula": "n - 1",
+     "when": "Huffman tree with n symbols"
+    },
+    {
+     "name": "Longest possible code",
+     "formula": "n - 1 bits",
+     "when": "n ≥ 2 symbols"
+    },
+    {
+     "name": "Kraft inequality",
+     "formula": "sum of 2^(-l_i) ≤ 1; equality for a Huffman code with n ≥ 2",
+     "when": "a binary prefix code with lengths l_i exists if and only if this holds"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Huffman cost without codes",
+     "steps": [
+      "Join the two smallest numbers and write down the sum.",
+      "Repeat until one number is left.",
+      "Total bits = sum of all numbers you wrote down."
+     ],
+     "validWhen": "Any set of 2 or more frequencies.",
+     "failsWhen": "If only one symbol exists, the sum is 0 but 1 bit is usually needed."
+    }
+   ],
+   "traps": [
+    "Huffman codes are unique -> the code words, and even the code lengths, can differ when there are ties, but the total cost is the same. Example: frequencies 1, 1, 2, 2 allow lengths 2, 2, 2, 2 or 3, 3, 2, 1; both cost 12.",
+    "Greedy by value/weight solves 0/1 knapsack -> only the fractional one.",
+    "Activity selection by shortest job or earliest start -> use earliest finish."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2021 Set 2, Q.26 (CS section)",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "Encode the string abbccddeee with binary codes. No code is a prefix of another. For letters of equal frequency, the letter that comes earlier in the dictionary must not have a longer code. Find the minimum length of the encoded string. Options: 21, 23, 25, 30.",
+     "solution": [
+      "Frequencies: a 1, b 2, c 2, d 2, e 3.",
+      "Huffman joins: 1+2 = 3, 2+2 = 4, 3+3 = 6, 4+6 = 10. Total = 3 + 4 + 6 + 10 = 23.",
+      "Lengths a 3, b 2, c 2, d 3, e 2 also follow the dictionary rule."
+     ],
+     "answer": "B (23)",
+     "officialKey": "B",
+     "keyVerified": true,
+     "source": "https://gateoverflow.in/357514/gate-cse-2021-set-2-question-26"
+    },
+    {
+     "ref": "GATE CS 2018, Q.48",
+     "type": "NAT",
+     "marks": 2,
+     "idea": "Items (weight, value): (10, 60), (7, 28), (4, 20), (2, 24). Capacity 11, items cannot be split. V_opt is the best value. V_greedy takes items in decreasing value/weight order and adds each one that fits. Find V_opt - V_greedy.",
+     "solution": [
+      "Ratios: 6, 4, 5, 12. Greedy takes item 4 (24), skips item 1, takes item 3 (20), skips item 2. V_greedy = 44.",
+      "Best: item 1 alone gives 60.",
+      "60 - 44 = 16."
+     ],
+     "answer": "16",
+     "officialKey": "",
+     "keyVerified": false,
+     "source": "https://questions.examside.com/past-years/gate/question/consider-the-weights-and-values-of-items-listed-below-note-2018-marks-2-sbb0x3em9p2dbqyq.htm"
+    },
+    {
+     "ref": "GATE CS 2023, Q.55",
+     "type": "MSQ",
+     "marks": 2,
+     "idea": "Vertices v1..vn of a simple graph are coloured in order. Each gets the smallest colour number not used by a neighbour already coloured. Δ is the maximum degree. Which are true: A proper colouring; B at most Δ + 1 colours; C at most Δ colours; D exactly the chromatic number?",
+     "solution": [
+      "A vertex never gets a colour of a coloured neighbour, so A is true.",
+      "At most Δ neighbours block at most Δ colours, so one of 1..Δ+1 is free. B is true.",
+      "A triangle needs 3 = Δ + 1 colours, so C is false.",
+      "The result depends on the vertex order, so D is false."
+     ],
+     "answer": "A, B (proper colouring; at most Δ + 1 colours)",
+     "officialKey": "A;B",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf"
+    }
+   ]
+  },
+  {
+   "id": "algo-dp",
+   "title": "Dynamic programming",
+   "syllabus": [
+    "Algorithm design techniques: dynamic programming"
+   ],
+   "priority": "medium",
+   "priorityWhy": "Table filling was asked in 2026 Set 2 and an array DP in 2024 Set 2. Matrix chain, LCS and knapsack came in earlier years (2014, 2018).",
+   "mustKnow": [
+    "Use DP when there is optimal substructure and the same subproblems repeat.",
+    "Top-down (memoisation) solves only needed subproblems. Bottom-up fills a table in an order where needed cells are ready.",
+    "Time = number of subproblems × work for each one.",
+    "0/1 knapsack: Θ(nW) time. This is pseudo-polynomial, because W is a number, not the input size.",
+    "LCS of strings of length m and n: Θ(mn) time and Θ(mn) space; Θ(min(m, n)) space if only the length is needed.",
+    "Matrix chain: Θ(n³) time, Θ(n²) space. It finds the order; it does not multiply the matrices.",
+    "Longest increasing subsequence: O(n²) by simple DP, O(n log n) with binary search.",
+    "Edit distance: Θ(mn). Subset sum: Θ(n × sum). Optimal binary search tree: Θ(n³) by simple DP.",
+    "Bellman-Ford and Floyd-Warshall are DP algorithms.",
+    "Travelling salesman by DP (Held-Karp): O(n²·2^n).",
+    "A bottom-up order is correct if each cell is computed after all cells it uses."
+   ],
+   "formulas": [
+    {
+     "name": "0/1 knapsack",
+     "formula": "K(i, w) = max( K(i-1, w), v_i + K(i-1, w - w_i) ); only the first term if w_i > w",
+     "when": "each item used at most once; K(0, w) = 0"
+    },
+    {
+     "name": "LCS",
+     "formula": "L(i, j) = L(i-1, j-1) + 1 if x_i = y_j, else max( L(i-1, j), L(i, j-1) )",
+     "when": "L(0, j) = L(i, 0) = 0"
+    },
+    {
+     "name": "Matrix chain",
+     "formula": "m(i, j) = min over i ≤ k < j of m(i, k) + m(k+1, j) + p_(i-1)·p_k·p_j",
+     "when": "matrix A_i is p_(i-1) × p_i; m(i, i) = 0"
+    },
+    {
+     "name": "Number of ways to bracket n matrices",
+     "formula": "C(2n-2, n-1)/n",
+     "when": "n ≥ 1"
+    },
+    {
+     "name": "Edit distance",
+     "formula": "E(i, j) = E(i-1, j-1) if x_i = y_j, else 1 + min( E(i-1, j), E(i, j-1), E(i-1, j-1) )",
+     "when": "insert, delete, replace cost 1 each; E(i, 0) = i, E(0, j) = j"
+    },
+    {
+     "name": "Shortest common supersequence",
+     "formula": "length = m + n - LCS",
+     "when": "two strings"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Matrix chain by hand",
+     "steps": [
+      "Write dimensions p0, p1, ..., pn.",
+      "A very small dimension (like 1) inside the chain should usually stay to the end: split the chain there.",
+      "Compare the cost with 1-2 other splits, or fill the table."
+     ],
+     "validWhen": "A guess to get a good order quickly. If exactly one dimension is 1 and it is an inner one, splitting there is optimal.",
+     "failsWhen": "If two or more dimensions are 1, or the smallest is not 1, it is only a guess. Always confirm with the table."
+    },
+    {
+     "title": "Few changes to make an array sorted",
+     "steps": [
+      "Find the longest non-decreasing subsequence (length L).",
+      "Answer = n - L."
+     ],
+     "validWhen": "Elements can be replaced by any integer and the result must be non-decreasing.",
+     "failsWhen": "If the result must be strictly increasing with integers, there must be room between kept values."
+    }
+   ],
+   "traps": [
+    "0/1 knapsack is polynomial -> Θ(nW) is pseudo-polynomial.",
+    "Subsequence = substring -> a subsequence may have gaps.",
+    "Counting the same subsequence twice because it can be formed in two ways -> count distinct strings.",
+    "DP always needs row by row filling -> any order that respects the dependencies works, for example diagonals."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2026 Set 2, Q.39",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "M[0][j] = M[i][0] = 1 and M[i][j] = 2M[i-1][j] + 3M[i][j-1] for 1 ≤ i, j ≤ n. Algorithm 1 fills row by row. Algorithm 2 runs s = 2 to 2n and fills the cells with i + j = s. All cells start as 1. Which algorithm is correct?",
+     "solution": [
+      "Cell (i, j) needs (i-1, j) and (i, j-1).",
+      "Row by row: both are ready.",
+      "By diagonals: both are on diagonal s - 1, so they are ready."
+     ],
+     "answer": "A (both)",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf"
+    },
+    {
+     "ref": "GATE CS 2024 Set 2, Q.35",
+     "type": "NAT",
+     "marks": 1,
+     "idea": "The distance of an integer array is the minimum number of elements that must be replaced (by any integers) to make it sorted in non-decreasing order. Find it for [2, 5, 3, 1, 4, 2, 6].",
+     "solution": [
+      "Keep the longest non-decreasing subsequence: 2, 3, 4, 6 (length 4).",
+      "Replace the other 7 - 4 = 3 elements."
+     ],
+     "answer": "3",
+     "officialKey": "3 to 3",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf"
+    },
+    {
+     "ref": "GATE CS 2018, Q.31",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "F1 to F5 have sizes 2×25, 25×3, 3×16, 16×1, 1×1000. A pair is \"explicitly computed\" if two original neighbour matrices are multiplied directly. Which pairs are explicitly computed in the best bracketing? Options: F1F2 and F3F4 only; F2F3 only; F3F4 only; F1F2 and F4F5 only.",
+     "solution": [
+      "The dimension 1 before F5 is best kept for the end.",
+      "F3F4 = 48, F2(F3F4) = 75, F1(...) = 50, then times F5 = 2000. Total 2173.",
+      "The table gives the same minimum: ((F1(F2(F3F4)))F5)."
+     ],
+     "answer": "C (F3F4 only)",
+     "officialKey": "",
+     "keyVerified": false,
+     "source": "https://gateoverflow.in/204105/gate-cse-2018-question-31"
+    },
+    {
+     "ref": "GATE CS 2014 Set 2, Q.37",
+     "type": "NAT",
+     "marks": 2,
+     "idea": "A = qpqrr and B = pqprqrp. x = length of the longest common subsequence, y = number of such longest common subsequences. Find x + 10y.",
+     "solution": [
+      "All of A (length 5) is not a subsequence of B.",
+      "Length 4 works for qpqr, qprr and pqrr. So x = 4, y = 3.",
+      "4 + 30 = 34."
+     ],
+     "answer": "34",
+     "officialKey": "",
+     "keyVerified": false,
+     "source": "https://gateoverflow.in/1996/gate2014-2-37"
+    }
+   ]
+  },
+  {
+   "id": "algo-divide-conquer",
+   "title": "Divide and conquer",
+   "syllabus": [
+    "Algorithm design techniques: divide-and-conquer"
+   ],
+   "priority": "medium",
+   "priorityWhy": "Mostly asked through recurrences, merge sort and binary search. A direct design question came in 2025 Set 2.",
+   "mustKnow": [
+    "Three steps: divide into smaller independent problems, solve them by recursion, combine the results.",
+    "Difference from DP: in divide and conquer the subproblems do not repeat.",
+    "Binary search: T(n) = T(n/2) + 1 → Θ(log n).",
+    "Merge sort: T(n) = 2T(n/2) + n → Θ(n log n).",
+    "Quicksort: best T(n) = 2T(n/2) + n; worst T(n) = T(n-1) + n = Θ(n²).",
+    "Strassen: 7 multiplications of half-size matrices: T(n) = 7T(n/2) + Θ(n²) → Θ(n^(log2 7)) ≈ Θ(n^2.81). The simple method with 8 gives Θ(n³).",
+    "Karatsuba multiplication: 3 half-size products: T(n) = 3T(n/2) + Θ(n) → Θ(n^(log2 3)) ≈ Θ(n^1.585).",
+    "Closest pair of points in a plane: Θ(n log n).",
+    "Counting inversions with merge sort: Θ(n log n).",
+    "Selection (k-th smallest): quickselect is Θ(n) on average and Θ(n²) worst; median of medians is Θ(n) worst case.",
+    "If the median is found in Θ(n) and used as pivot, quicksort is Θ(n log n) in the worst case.",
+    "Fast power x^n: Θ(log n) multiplications."
+   ],
+   "formulas": [
+    {
+     "name": "General form",
+     "formula": "T(n) = a·T(n/b) + D(n) + C(n)",
+     "when": "a subproblems of size n/b, D = divide cost, C = combine cost"
+    },
+    {
+     "name": "Median of medians",
+     "formula": "T(n) ≤ T(n/5) + T(7n/10 + c) + O(n) → Θ(n)",
+     "when": "groups of 5; works because 1/5 + 7/10 < 1"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Can we throw away a constant fraction?",
+     "steps": [
+      "Ask: after O(1) work, can a fixed fraction of the input be dropped?",
+      "If yes, the answer is Θ(log n).",
+      "If the work before dropping is Θ(size), the answer is Θ(n)."
+     ],
+     "validWhen": "One subproblem of size at most c·n with constant c < 1.",
+     "failsWhen": "If both parts must still be searched."
+    }
+   ],
+   "traps": [
+    "Two half problems always give n log n -> it depends on the combine cost: 2T(n/2) + 1 is Θ(n).",
+    "Strassen reduces the number of additions -> it reduces multiplications (7, not 8) and uses more additions."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2025 Set 2, Q.41",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "A bitonic array of n distinct elements first increases and then decreases. What is the best worst-case order of comparisons to search for a given element: Θ(n), Θ(1), Θ((log n)²) or Θ(log n)?",
+     "solution": [
+      "Find the peak by comparing A[mid] with A[mid+1]: O(log n).",
+      "Binary search the increasing part and the decreasing part: O(log n) each.",
+      "Total Θ(log n). Even a sorted array needs that many."
+     ],
+     "answer": "D (Θ(log n))",
+     "officialKey": "D",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2025/CS22025.pdf"
+    }
+   ]
+  },
+  {
+   "id": "algo-traversal",
+   "title": "Graph traversals: BFS and DFS",
+   "syllabus": [
+    "Graph traversals"
+   ],
+   "priority": "high",
+   "priorityWhy": "BFS or DFS questions are in 5 of the 8 official papers of 2022-2026 (2023, 2024 Set 1, 2025 Set 1 and Set 2, 2026 Set 1).",
+   "mustKnow": [
+    "BFS uses a queue. DFS uses a stack or recursion.",
+    "Time: Θ(V + E) with adjacency lists, Θ(V²) with a matrix. Extra space Θ(V).",
+    "BFS from s gives shortest paths by NUMBER OF EDGES. DFS does not.",
+    "DFS on a directed graph gives tree, back, forward and cross edges.",
+    "DFS on an undirected graph gives only tree and back edges.",
+    "BFS on an undirected graph: non-tree edges join vertices whose levels differ by at most 1. BFS on a directed graph has no forward edges.",
+    "With discovery time d and finish time f, the intervals [d, f] of two vertices are either separate or one is inside the other. They never partly overlap.",
+    "Edge u → v: tree or forward if d[u] < d[v] < f[v] < f[u]; back if d[v] < d[u] < f[u] < f[v]; cross if d[v] < f[v] < d[u] < f[u].",
+    "A directed graph has a cycle if and only if DFS finds a back edge.",
+    "Topological order exists only for a DAG. Order by decreasing finish time, or remove vertices of in-degree 0 again and again. Θ(V + E).",
+    "In a DAG, every edge u → v has f[u] > f[v].",
+    "Strongly connected components: Kosaraju (two DFS passes) or Tarjan (one pass), Θ(V + E). The graph of components is a DAG.",
+    "Both BFS and DFS can find connected components, check for a cycle and test if a graph is bipartite.",
+    "A graph is bipartite (2-colourable) if and only if it has no odd cycle.",
+    "In an undirected graph, all bridges and cut vertices can be found by one DFS in Θ(V + E). A DFS root is a cut vertex if and only if it has 2 or more children."
+   ],
+   "formulas": [
+    {
+     "name": "Trees in the DFS forest",
+     "formula": "number of components = V - (tree edges)",
+     "when": "undirected graph"
+    },
+    {
+     "name": "Height of a BFS tree",
+     "formula": "ceil(D/2) ≤ height ≤ D",
+     "when": "connected undirected graph, D = diameter in edges"
+    },
+    {
+     "name": "Tree diameter by two BFS",
+     "formula": "BFS from any vertex to the farthest u; BFS from u to the farthest z; diameter = dist(u, z)",
+     "when": "works for trees; for general graphs it may give a smaller value"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Check a BFS order",
+     "steps": [
+      "Write the queue: visited vertices enter in order.",
+      "The neighbours of an earlier vertex must all come before the new neighbours of a later vertex."
+     ],
+     "validWhen": "Any graph, start vertex known.",
+     "failsWhen": "Neighbours of one vertex can be in any order unless the question fixes it."
+    },
+    {
+     "title": "Check a DFS order",
+     "steps": [
+      "After visiting u, the next vertex must be an unvisited neighbour of the most recent vertex that still has one.",
+      "If the option jumps while the current vertex still has an unvisited neighbour, it is wrong."
+     ],
+     "validWhen": "Any graph with DFS that visits neighbours recursively.",
+     "failsWhen": "A stack version that marks vertices when PUSHED may give a different order."
+    },
+    {
+     "title": "Name the edge by intervals",
+     "steps": [
+      "Write d/f for both vertices.",
+      "v inside u: tree or forward. u inside v: back. Separate intervals: cross (v finished first)."
+     ],
+     "validWhen": "DFS on a directed graph.",
+     "failsWhen": "Does not apply to BFS trees."
+    }
+   ],
+   "traps": [
+    "BFS finds shortest paths in weighted graphs -> only if all weights are equal and positive.",
+    "DFS on an undirected graph has cross edges -> never.",
+    "A graph with a cross edge has a cycle -> only back edges prove a cycle.",
+    "A topological order is unique -> only if there is a path that visits all vertices."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2026 Set 1, Q.50",
+     "type": "MSQ",
+     "marks": 2,
+     "idea": "DFS runs on a directed acyclic graph with discovery times d and finish times f. For an edge (u, v), which order can NEVER happen? A: d[u]<d[v]<f[v]<f[u]. B: d[v]<d[u]<f[u]<f[v]. C: d[v]<f[v]<d[u]<f[u]. D: d[u]<d[v]<f[u]<f[v].",
+     "solution": [
+      "A is a tree or forward edge. C is a cross edge. Both can happen.",
+      "B is a back edge, which means a cycle. Not possible in a DAG.",
+      "D is a partial overlap, which is never possible in DFS."
+     ],
+     "answer": "B, D (d[v]<d[u]<f[u]<f[v] and d[u]<d[v]<f[u]<f[v])",
+     "officialKey": "B;D",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf"
+    },
+    {
+     "ref": "GATE CS 2024 Set 1, Q.45",
+     "type": "MSQ",
+     "marks": 2,
+     "idea": "T is a DFS spanning tree of a directed graph G rooted at r. T is also a BFS tree from r. Which are always true: A no back edges; B no cross edges; C no forward edges; D the only edges are tree edges?",
+     "solution": [
+      "A forward edge (not a tree edge) would jump down 2 or more levels.",
+      "Then BFS would reach that vertex earlier, so T would not be a BFS tree.",
+      "Back and cross edges do not make any path shorter, so they can exist."
+     ],
+     "answer": "C (no forward edges)",
+     "officialKey": "C",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf"
+    },
+    {
+     "ref": "GATE CS 2025 Set 1, Q.43",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "An undirected unweighted graph has 100 vertices and the largest shortest-path distance between two vertices is 30. What is always true about the height of any BFS tree? Options: exactly 15, exactly 30, at least 15, at least 30.",
+     "solution": [
+      "Let the root be r and the height h. Any two vertices are at distance at most 2h.",
+      "30 ≤ 2h, so h ≥ 15.",
+      "h can be 15 (root in the middle) or up to 30 (root at an end)."
+     ],
+     "answer": "C (at least 15)",
+     "officialKey": "C",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf"
+    },
+    {
+     "ref": "GATE CS 2025 Set 2, Q.29",
+     "type": "MSQ",
+     "marks": 1,
+     "idea": "For BFS and DFS on an undirected simple graph, which are true? A: a DFS tree is a shortest path tree. B: every non-tree edge for a DFS tree is a forward/back edge. C: for a non-tree edge (u, v) of a BFS tree, the distances of u and v from the source differ by at most 1. D: both can find connected components.",
+     "solution": [
+      "A is false: in a triangle DFS gives a path with depth 2.",
+      "B is true: no cross edges in an undirected graph.",
+      "C is true: otherwise BFS would have found one of them earlier.",
+      "D is true."
+     ],
+     "answer": "B, C, D (all except \"a DFS tree is a shortest path tree\")",
+     "officialKey": "B;C;D",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2025/CS22025.pdf"
+    },
+    {
+     "ref": "GATE CS 2023, Q.56",
+     "type": "NAT",
+     "marks": 2,
+     "idea": "Vertices are all subsets of {1, 2, 3}. Two different subsets are joined if one contains the other. How many different BFS visiting orders start from the empty set?",
+     "solution": [
+      "The empty set is contained in all 7 other subsets, so all 7 are its neighbours.",
+      "They can be visited in any order: 7! = 5040."
+     ],
+     "answer": "5040",
+     "officialKey": "5040 to 5040",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf"
+    }
+   ]
+  },
+  {
+   "id": "algo-mst",
+   "title": "Minimum spanning trees",
+   "syllabus": [
+    "Minimum spanning trees"
+   ],
+   "priority": "high",
+   "priorityWhy": "Spanning tree questions are in 7 of the 8 official papers of 2022-2026 (all except 2023). This is one of the safest topics to prepare.",
+   "mustKnow": [
+    "A spanning tree of a connected graph with V vertices has V - 1 edges.",
+    "Cut property: for any cut, a lightest edge that crosses it is in some MST. If it is the only lightest one, it is in EVERY MST.",
+    "Cycle property: an edge that is strictly the heaviest in some cycle is in NO MST.",
+    "If all edge weights are different, the MST is unique. The reverse is not true: a graph with equal weights can still have one MST.",
+    "All MSTs of a graph have the same sorted list of weights.",
+    "With different weights: the smallest and second smallest edges are always in the MST (simple graph, at least 3 vertices). The third smallest may not be, because it can close a triangle.",
+    "With different weights: for each vertex, the lightest edge at that vertex is in the MST. The heaviest edge at a vertex can also be in the MST (for example a bridge).",
+    "Kruskal: sort edges, add an edge if it joins two different components. O(E log E) = O(E log V).",
+    "Prim: grow one tree from a start vertex. O(V²) with a matrix; O((V + E) log V) with a binary heap; O(E + V log V) with a Fibonacci heap.",
+    "While Prim runs the chosen edges always form one tree. In Kruskal they can form a forest.",
+    "Adding the same constant to all weights, or applying any strictly increasing function to them, does not change which trees are MSTs.",
+    "MST works with negative weights too.",
+    "The path between two vertices in an MST has the smallest possible maximum edge (bottleneck). It need not be the shortest path.",
+    "Union-find with union by rank and path compression is almost O(1) amortised per operation.",
+    "With positive weights: for any two vertices, the distance inside an MST is never smaller than the shortest distance in the graph (every tree path is also a path of the graph)."
+   ],
+   "formulas": [
+    {
+     "name": "Spanning trees of the complete graph K_n",
+     "formula": "n^(n-2)",
+     "when": "labelled vertices, n ≥ 1"
+    },
+    {
+     "name": "Spanning trees of K_(m,n)",
+     "formula": "m^(n-1) · n^(m-1)",
+     "when": "labelled complete bipartite graph"
+    },
+    {
+     "name": "Spanning trees of a cycle C_n",
+     "formula": "n",
+     "when": "n ≥ 3"
+    },
+    {
+     "name": "Matrix tree theorem",
+     "formula": "number = any cofactor of (degree matrix - adjacency matrix)",
+     "when": "undirected graph without self-loops"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Count MSTs by weight groups",
+     "steps": [
+      "Process equal weights together, smallest first (Kruskal).",
+      "For each weight, treat the components formed so far as single vertices.",
+      "Count the ways to choose edges of this weight that connect as much as possible.",
+      "Multiply the counts."
+     ],
+     "validWhen": "Any connected weighted graph.",
+     "failsWhen": "Parallel edges of the same weight between two components are different choices; count each one."
+    },
+    {
+     "title": "Is edge (u, v) with weight w in the MST?",
+     "steps": [
+      "Look only at edges with weight less than w.",
+      "If u and v are already connected by them: not in any MST.",
+      "Else look at edges with weight at most w, without this edge. If u and v are still not connected: it is in every MST.",
+      "Otherwise it is in some but not all MSTs."
+     ],
+     "validWhen": "Any connected graph, equal weights allowed.",
+     "failsWhen": "Do not use for shortest path trees."
+    }
+   ],
+   "traps": [
+    "The lightest edge of every cycle is in the MST -> false.",
+    "The MST gives shortest paths -> false.",
+    "Equal weights mean many MSTs -> not always.",
+    "Adding a constant keeps shortest paths too -> it keeps MSTs only."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2026 Set 1, Q.49",
+     "type": "MSQ",
+     "marks": 2,
+     "idea": "A simple undirected graph has different edge weights. Which are true about its MST? A: the heaviest edge of every cycle is in no MST. B: the lightest edge of every cycle is in every MST. C: the heaviest edge at every vertex is in no MST. D: the lightest edge at every vertex is in every MST.",
+     "solution": [
+      "A is the cycle property.",
+      "D is the cut property with the cut {v} against the rest.",
+      "B is false: the lightest edge of one cycle can be the heaviest edge of another cycle, and then it is in no MST.",
+      "C is false: a bridge can be the heaviest edge and must be used."
+     ],
+     "answer": "A, D (heaviest edge of a cycle is in no MST; lightest edge at a vertex is in every MST)",
+     "officialKey": "A;D",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf"
+    },
+    {
+     "ref": "GATE CS 2024 Set 2, Q.59",
+     "type": "NAT",
+     "marks": 2,
+     "idea": "Graph on a, b, c, d, e, f, g. Weight 1: ab, af, cd, de. Weight 2: gb, ga, gf, gc, gd, ge. Weight 3: bc, fe. Find the number of different MSTs.",
+     "solution": [
+      "Weight 1 edges join {b, a, f} and {c, d, e}. All 4 are always used.",
+      "g joins {a, b, f} by one of 3 edges of weight 2.",
+      "g joins {c, d, e} by one of 3 edges of weight 2.",
+      "3 × 3 = 9."
+     ],
+     "answer": "9",
+     "officialKey": "9 to 9",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf"
+    },
+    {
+     "ref": "GATE CS 2025 Set 1, Q.64",
+     "type": "NAT",
+     "marks": 2,
+     "idea": "Vertices A, B, C, D. Weights: AB 7, AC 3, AD 6, BD 1, CD 8, BC x. Find the largest integer x for which edge BC is in every MST.",
+     "solution": [
+      "Without BC, the best route from B to C is B-D-A-C with maximum edge 6.",
+      "BC is in every MST only if x < 6.",
+      "So x = 5."
+     ],
+     "answer": "5",
+     "officialKey": "5 to 5",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf"
+    },
+    {
+     "ref": "GATE CS 2022, Q.49",
+     "type": "MSQ",
+     "marks": 2,
+     "idea": "A simple undirected weighted graph has all different weights. Which are true? A: the second smallest edge is always in the MST. B: at least one of the third and fourth smallest edges is in the MST. C: for any cut, the lightest crossing edge is in every MST. D: there can be several MSTs.",
+     "solution": [
+      "A: two edges cannot close a cycle in a simple graph.",
+      "B: if the third closes a triangle with the first two, the fourth cannot close another cycle with them.",
+      "C is the cut property. D is false because the weights are different."
+     ],
+     "answer": "A, B, C (all except \"several MSTs\")",
+     "officialKey": "A;B;C",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf"
+    },
+    {
+     "ref": "GATE CS 2024 Set 2, Q.51",
+     "type": "MSQ",
+     "marks": 2,
+     "idea": "G is connected with positive integer weights, and every spanning tree has even total weight. Which are always true? A: all edges of G are even. B: all edges of G are even or all are odd. C: in each cycle all edges are even. D: in each cycle all edges are even or all are odd.",
+     "solution": [
+      "Exchange one edge of a cycle for another: the total stays even, so the two edges have the same parity. D is true.",
+      "A and C fail: a triangle with all weights 1 has spanning trees of weight 2.",
+      "B fails: an odd cycle part can be joined with even bridges."
+     ],
+     "answer": "D (in each cycle all edges are even or all are odd)",
+     "officialKey": "D",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf"
+    }
+   ]
+  },
+  {
+   "id": "algo-shortest-paths",
+   "title": "Shortest paths",
+   "syllabus": [
+    "Shortest paths"
+   ],
+   "priority": "high",
+   "priorityWhy": "Used in all four papers of 2025 and 2026 (in 2025 Set 1 through BFS distances).",
+   "mustKnow": [
+    "Unweighted graph: BFS, Θ(V + E).",
+    "Non-negative weights: Dijkstra. O(V²) with an array; O((V + E) log V) with a binary heap; O(E + V log V) with a Fibonacci heap.",
+    "Dijkstra can give wrong answers when there is a negative edge, even if there is no negative cycle.",
+    "Any weights: Bellman-Ford, O(VE). Relax all edges V - 1 times. If one more round still improves a distance, a negative cycle can be reached from the source.",
+    "Directed acyclic graph: relax edges in topological order, Θ(V + E). Negative weights are allowed. The longest path in a DAG is found in the same way.",
+    "All pairs: Floyd-Warshall, Θ(V³) time and Θ(V²) space. Negative edges are allowed but no negative cycle. A negative value on the diagonal at the end shows a negative cycle.",
+    "After k rounds of Bellman-Ford, every vertex that has a shortest path with at most k edges has its final distance. Other vertices may also be final already.",
+    "Every part of a shortest path is itself a shortest path.",
+    "If there is no negative cycle, there is always a shortest path with at most V - 1 edges.",
+    "Multiplying all weights by a positive constant keeps shortest paths. Adding a constant to all weights may change them, because paths have different numbers of edges.",
+    "In an undirected graph one negative edge already gives a negative closed walk (go and come back).",
+    "Dijkstra takes out vertices in non-decreasing order of final distance."
+   ],
+   "formulas": [
+    {
+     "name": "Relaxation",
+     "formula": "if d[u] + w(u, v) < d[v] then d[v] = d[u] + w(u, v)",
+     "when": "edge u → v"
+    },
+    {
+     "name": "Floyd-Warshall",
+     "formula": "D_k(i, j) = min( D_(k-1)(i, j), D_(k-1)(i, k) + D_(k-1)(k, j) )",
+     "when": "k is the outermost loop"
+    },
+    {
+     "name": "Triangle inequality",
+     "formula": "δ(s, v) ≤ δ(s, u) + w(u, v)",
+     "when": "every edge u → v, no negative cycle reachable from s"
+    },
+    {
+     "name": "Cost change after adding c to each edge",
+     "formula": "new cost = old cost + c × (number of edges)",
+     "when": "per path"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Choose the algorithm",
+     "steps": [
+      "All weights equal and positive → BFS.",
+      "DAG → topological order.",
+      "No negative weights → Dijkstra.",
+      "Negative weights → Bellman-Ford. All pairs → Floyd-Warshall."
+     ],
+     "validWhen": "Single source, except the last one.",
+     "failsWhen": "If a negative cycle can be reached, shortest walks do not exist."
+    },
+    {
+     "title": "Dijkstra by table",
+     "steps": [
+      "One column per vertex. In each step fix the smallest open value.",
+      "Update only the neighbours of the fixed vertex.",
+      "Never change a fixed vertex."
+     ],
+     "validWhen": "Non-negative weights.",
+     "failsWhen": "With negative edges the answer may be wrong. If the question asks for the output of the algorithm, follow the steps exactly."
+    }
+   ],
+   "traps": [
+    "Adding a constant removes negative edges safely for Dijkstra -> wrong, it favours paths with fewer edges.",
+    "Dijkstra gives an MST -> no, it gives a shortest path tree.",
+    "Bellman-Ford finds any negative cycle in the graph -> only one that can be reached from the source.",
+    "Floyd-Warshall with k as the inner loop -> k must be the outermost loop."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2025 Set 2, Q.37",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "All edge weights of an undirected graph are positive. A positive constant is added to every edge. What happens to minimum spanning trees (MSTs) and shortest paths (SPs)? Options: A both stay; B only SPs stay; C MSTs stay but SPs need not; D neither need stay.",
+     "solution": [
+      "Every spanning tree has V - 1 edges, so all change by the same amount. MSTs stay MSTs.",
+      "Paths have different numbers of edges. Example: s-a-t with 1 + 1 against s-t with 3. Add 2: 6 against 5.",
+      "So SPs need not stay SPs."
+     ],
+     "answer": "C (MSTs stay MSTs, but SPs need not stay SPs)",
+     "officialKey": "C",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2025/CS22025.pdf"
+    },
+    {
+     "ref": "GATE CS 2026 Set 2, Q.37",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "A weighted directed acyclic graph has m edges and n vertices. What is the worst-case time of the fastest algorithm for shortest path lengths from s to all reachable vertices?",
+     "solution": [
+      "Topological sort: Θ(m + n).",
+      "Relax each edge once in this order: Θ(m + n)."
+     ],
+     "answer": "A (Θ(m + n))",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf"
+    },
+    {
+     "ref": "GATE CS 2026 Set 1, Q.41",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "In an undirected graph with integer weights, d_k(u) is the smallest weight of a path from s to u with at most k edges (infinity if none). S1: d_(k+1)(u) ≤ d_k(u) always. S2: if (u, v) is on a shortest path from s to v, then d_k(u) ≤ d_k(v) for every k. Which are true?",
+     "solution": [
+      "S1 is true: paths with at most k edges are also allowed for k + 1.",
+      "S2 is false. Take s-x 1, x-u 1, u-v 1 and s-v 10. The shortest path to v goes through u.",
+      "For k = 1: d_1(u) = infinity but d_1(v) = 10."
+     ],
+     "answer": "A (only S1)",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf"
+    }
+   ]
+  }
+ ],
+ "unverified": [
+  "The official GATE 2014 key was not opened. For 2018 only a copy of the key on Google Drive (linked by gatecse.in) was read, not one on an official site; it agrees (Q.31: C, Q.48: 16). For these three questions keyVerified stays false; the answers were recomputed with a script.",
+  "The CLRS book itself was not opened."
+ ]
+}

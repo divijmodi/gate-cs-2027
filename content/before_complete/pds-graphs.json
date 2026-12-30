@@ -1,0 +1,545 @@
+{
+ "id": "pds-graphs",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "The problem: things and their connections"
+  },
+  {
+   "t": "p",
+   "text": "Cities and roads, web pages and links, people and friendships: all of these are things with connections between them. A tree is too strict for them, because a road map has loops and no top. A **graph** allows any connections."
+  },
+  {
+   "t": "p",
+   "text": "A graph has a set V of **vertices** (the things) and a set E of **edges** (the connections). We also write V and E for the numbers of vertices and edges."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Undirected**: an edge works both ways. **Directed**: an edge u → v goes only from u to v.",
+    "**Degree** of a vertex: number of edges at it. In a directed graph, **in-degree** counts arrows coming in and **out-degree** counts arrows going out.",
+    "**Simple graph**: no edge from a vertex to itself (self-loop) and no repeated edge.",
+    "**Path**: a way along edges with no vertex repeated. A **walk** may repeat vertices and edges. **Cycle**: a walk that ends where it started, with no other vertex and no edge repeated.",
+    "**Connected** (undirected): there is a path between every two vertices. If not, the graph falls into parts called **connected components**.",
+    "**Weighted**: each edge has a number, such as a distance."
+   ]
+  },
+  {
+   "t": "graph",
+   "nodes": [
+    {
+     "id": "0",
+     "label": "0",
+     "x": 0,
+     "y": 0
+    },
+    {
+     "id": "1",
+     "label": "1",
+     "x": 1.4,
+     "y": 0
+    },
+    {
+     "id": "2",
+     "label": "2",
+     "x": 0,
+     "y": 1.2
+    },
+    {
+     "id": "3",
+     "label": "3",
+     "x": 2.8,
+     "y": 0
+    },
+    {
+     "id": "4",
+     "label": "4",
+     "x": 4.2,
+     "y": 0
+    }
+   ],
+   "edges": [
+    {
+     "from": "0",
+     "to": "1",
+     "dir": false
+    },
+    {
+     "from": "0",
+     "to": "2",
+     "dir": false
+    },
+    {
+     "from": "1",
+     "to": "2",
+     "dir": false
+    },
+    {
+     "from": "1",
+     "to": "3",
+     "dir": false
+    },
+    {
+     "from": "3",
+     "to": "4",
+     "dir": false
+    }
+   ],
+   "caption": "Undirected graph G1 with 5 vertices and 5 edges. The degrees of 0, 1, 2, 3, 4 are 2, 3, 2, 2, 1."
+  },
+  {
+   "t": "h",
+   "text": "Storing a graph: adjacency matrix"
+  },
+  {
+   "t": "p",
+   "text": "Make a V × V table A. Put A[i][j] = 1 if there is an edge from i to j, else 0. For a weighted graph, store the weight instead of 1, and a special value (such as ∞) where there is no edge."
+  },
+  {
+   "t": "cells",
+   "tight": true,
+   "rows": [
+    {
+     "label": "0",
+     "cells": [
+      {
+       "v": "0",
+       "top": "0"
+      },
+      {
+       "v": "1",
+       "top": "1"
+      },
+      {
+       "v": "1",
+       "top": "2"
+      },
+      {
+       "v": "0",
+       "top": "3"
+      },
+      {
+       "v": "0",
+       "top": "4"
+      }
+     ]
+    },
+    {
+     "label": "1",
+     "cells": [
+      {
+       "v": "1"
+      },
+      {
+       "v": "0"
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "1",
+       "hl": true
+      },
+      {
+       "v": "0"
+      }
+     ]
+    },
+    {
+     "label": "2",
+     "cells": [
+      {
+       "v": "1"
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "0"
+      },
+      {
+       "v": "0"
+      },
+      {
+       "v": "0"
+      }
+     ]
+    },
+    {
+     "label": "3",
+     "cells": [
+      {
+       "v": "0"
+      },
+      {
+       "v": "1",
+       "hl": true
+      },
+      {
+       "v": "0"
+      },
+      {
+       "v": "0"
+      },
+      {
+       "v": "1"
+      }
+     ]
+    },
+    {
+     "label": "4",
+     "cells": [
+      {
+       "v": "0"
+      },
+      {
+       "v": "0"
+      },
+      {
+       "v": "0"
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "0"
+      }
+     ]
+    }
+   ],
+   "caption": "Adjacency matrix of G1. Each undirected edge gives two 1s, so there are 2·5 = 10 ones. The highlighted cells are the edge 1-3."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Edge check is O(1)**: look at one cell.",
+    "**Listing the neighbours of u is Θ(V)**: you must read the whole row, even if u has only one neighbour.",
+    "**Space is Θ(V²)**, also when there are few edges.",
+    "For an undirected graph the matrix is **symmetric** (A[i][j] = A[j][i]). With no self-loops the diagonal is 0."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Storing a graph: adjacency list"
+  },
+  {
+   "t": "p",
+   "text": "For each vertex keep a linked list of its neighbours. Only edges that exist take space."
+  },
+  {
+   "t": "cells",
+   "rows": [
+    {
+     "label": "0 →",
+     "cells": [
+      {
+       "v": "1"
+      },
+      {
+       "v": "2"
+      }
+     ]
+    },
+    {
+     "label": "1 →",
+     "cells": [
+      {
+       "v": "0"
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "3",
+       "hl": true
+      }
+     ]
+    },
+    {
+     "label": "2 →",
+     "cells": [
+      {
+       "v": "0"
+      },
+      {
+       "v": "1"
+      }
+     ]
+    },
+    {
+     "label": "3 →",
+     "cells": [
+      {
+       "v": "1",
+       "hl": true
+      },
+      {
+       "v": "4"
+      }
+     ]
+    },
+    {
+     "label": "4 →",
+     "cells": [
+      {
+       "v": "3"
+      }
+     ]
+    }
+   ],
+   "caption": "Adjacency lists of G1. The edge 1-3 is stored twice: 3 is in the list of 1, and 1 is in the list of 3."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Space is Θ(V + E)**: V list heads, plus 2E nodes (undirected) or E nodes (directed).",
+    "**Listing the neighbours of u is O(degree of u)**.",
+    "**Edge check is O(degree)**: walk along the list."
+   ]
+  },
+  {
+   "t": "code",
+   "code": "#define V 5\nstruct edge { int to; struct edge *next; };\nstruct edge *adj[V];                   /* one list head per vertex */\n\nvoid addArc(int u, int v) {            /* u -> v, O(1) */\n    struct edge *e = malloc(sizeof *e);\n    e->to = v;\n    e->next = adj[u];                  /* insert at the head */\n    adj[u] = e;\n}\nvoid addUndirected(int u, int v) { addArc(u, v); addArc(v, u); }"
+  },
+  {
+   "t": "p",
+   "text": "New edges go in at the head of the list, so this code stores neighbours in reverse order of insertion. The order does not change the graph. But it can change the order in which breadth-first search (BFS) and depth-first search (DFS) visit the vertices. These two ways to visit a whole graph are taught in the Algorithms subject."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Task",
+    "Matrix",
+    "List"
+   ],
+   "rows": [
+    [
+     "Space",
+     "Θ(V²)",
+     "Θ(V + E)"
+    ],
+    [
+     "Is there an edge u → v?",
+     "O(1)",
+     "O(degree of u)"
+    ],
+    [
+     "All neighbours of u",
+     "Θ(V)",
+     "O(degree of u)"
+    ],
+    [
+     "Scan all edges (BFS, DFS)",
+     "Θ(V²)",
+     "Θ(V + E)"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "**Which one to use?** A graph is **sparse** if E is much smaller than V², and **dense** if E is close to V². Use lists for sparse graphs and a matrix for dense graphs."
+  },
+  {
+   "t": "p",
+   "text": "**Why BFS and DFS depend on the storage.** They visit each vertex once and look at all its neighbours once. With lists, the total length of all lists is 2E or E, so the time is Θ(V + E). With a matrix, V rows of length V are read: Θ(V²). So \"DFS is always O(V + E)\" is wrong. This simple rule is not for algorithms that scan the edges many times, such as Bellman-Ford."
+  },
+  {
+   "t": "example",
+   "title": "compare the memory",
+   "problem": "An undirected graph has 1000 vertices and 5000 edges. A matrix cell takes 1 byte. A list node has a 4-byte integer and a 4-byte pointer, and each list head is a 4-byte pointer. Compare the space.",
+   "steps": [
+    "Matrix: 1000 · 1000 · 1 = 1,000,000 bytes.",
+    "List heads: 1000 · 4 = 4000 bytes.",
+    "List nodes: each edge is stored twice, so 2 · 5000 = 10,000 nodes of 8 bytes = 80,000 bytes.",
+    "Lists: 4000 + 80,000 = 84,000 bytes. That is about 12 times less."
+   ],
+   "answer": "Matrix 1,000,000 bytes, lists 84,000 bytes"
+  },
+  {
+   "t": "h",
+   "text": "In-degree and out-degree"
+  },
+  {
+   "t": "graph",
+   "nodes": [
+    {
+     "id": "0",
+     "label": "0",
+     "x": 0,
+     "y": 0
+    },
+    {
+     "id": "1",
+     "label": "1",
+     "x": 1.6,
+     "y": 0
+    },
+    {
+     "id": "2",
+     "label": "2",
+     "x": 0,
+     "y": 1.3
+    },
+    {
+     "id": "3",
+     "label": "3",
+     "x": 1.6,
+     "y": 1.3
+    },
+    {
+     "id": "4",
+     "label": "4",
+     "x": 3.2,
+     "y": 1.3
+    }
+   ],
+   "edges": [
+    {
+     "from": "0",
+     "to": "1"
+    },
+    {
+     "from": "0",
+     "to": "2"
+    },
+    {
+     "from": "1",
+     "to": "3"
+    },
+    {
+     "from": "2",
+     "to": "1"
+    },
+    {
+     "from": "3",
+     "to": "2"
+    },
+    {
+     "from": "3",
+     "to": "4"
+    }
+   ],
+   "caption": "Directed graph G2 with 6 edges."
+  },
+  {
+   "t": "p",
+   "text": "In a matrix with A[i][j] = 1 for i → j, the 1s in **row** i are the arrows leaving i (out-degree). The 1s in **column** j are the arrows entering j (in-degree)."
+  },
+  {
+   "t": "p",
+   "text": "With lists, the out-degree is the length of the list. The in-degree is harder, because the arrows into v are spread over all the lists. But you can find **all** in-degrees together in one scan, in Θ(V + E):"
+  },
+  {
+   "t": "code",
+   "code": "void inDegrees(int in[]) {\n    for (int v = 0; v < V; v++) in[v] = 0;\n    for (int u = 0; u < V; u++)\n        for (struct edge *e = adj[u]; e != NULL; e = e->next)\n            in[e->to]++;               /* one arc ends at e->to */\n}"
+  },
+  {
+   "t": "p",
+   "text": "For G2, vertices 0 to 4 have in-degrees 0, 2, 2, 1, 1 and out-degrees 2, 1, 1, 2, 0. Both add up to 6, the number of edges."
+  },
+  {
+   "t": "h",
+   "text": "Counting facts, with reasons"
+  },
+  {
+   "t": "formula",
+   "text": "undirected: sum of degrees = 2E     directed: sum of in-degrees = sum of out-degrees = E",
+   "where": "Each undirected edge has two ends, so it is counted twice. (A self-loop adds 2 to the degree of its vertex.) Each arrow has one start and one end."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Maximum edges** of a simple graph: V(V - 1)/2 undirected (choose 2 vertices), V(V - 1) directed (each pair both ways).",
+    "**Connected graph**: at least V - 1 edges. Start with V separate parts. Each edge can join at most two parts into one, so V - 1 joins are needed.",
+    "**Tree** (connected, no cycle): exactly V - 1 edges.",
+    "**Forest** (no cycle) with t trees: each tree has one edge less than its vertices, so E = V - t."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "**Maximum edges when the graph is not connected.** Split the vertices into two groups with no edge between them. If one group has k vertices, the k(V - k) edges between the groups are missing. This number is smallest for k = 1, when one group is a single vertex. Then the other V - 1 vertices can all be connected to each other:"
+  },
+  {
+   "t": "formula",
+   "text": "maximum edges, disconnected = (V - 1)(V - 2)/2",
+   "where": "Simple undirected graph, V ≥ 2. With one more edge the graph must be connected."
+  },
+  {
+   "t": "note",
+   "title": "Two false statements",
+   "text": "\"A graph with V - 1 edges is a tree\": false. A triangle plus one separate vertex has V = 4 and E = 3. You also need \"connected\" or \"no cycle\". \"Every vertex has degree at least 1, so the graph is connected\": false. Think of two separate edges."
+  },
+  {
+   "t": "h",
+   "text": "Powers of the adjacency matrix"
+  },
+  {
+   "t": "formula",
+   "text": "(A^k)[i][j] = number of walks of length k from i to j",
+   "where": "A is the 0/1 adjacency matrix, directed or undirected. The length is the number of edges."
+  },
+  {
+   "t": "p",
+   "text": "**Why?** Take k = 2. (A²)[i][j] = Σ A[i][m]·A[m][j] over all m. A term is 1 only if the edges i → m and m → j both exist. So the sum counts the possible middle vertices. For larger k, a walk is a walk of length k - 1 plus one more edge, and the same argument repeats."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Diagonal of A²** (simple undirected graph): the walks i → m → i go to a neighbour and back. So (A²)[i][i] = degree of i.",
+    "**Triangles**: a walk of length 3 from i back to i goes around a triangle. Each triangle is counted 6 times: 3 starting vertices and 2 directions. The **trace** is the sum of the diagonal, so triangles = trace(A³)/6."
+   ]
+  },
+  {
+   "t": "example",
+   "title": "read A² and A³ without full multiplication",
+   "problem": "For G1 find (A²)[1][1], (A²)[0][3], and the trace of A³.",
+   "steps": [
+    "(A²)[1][1] is the degree of vertex 1, which is 3.",
+    "(A²)[0][3]: 2-step walks from 0 to 3. Common neighbours of 0 (which are 1, 2) and 3 (which are 1, 4): only 1. So the value is 1.",
+    "G1 has one triangle: 0, 1, 2. So trace(A³) = 6 · 1 = 6."
+   ],
+   "answer": "3, 1 and 6"
+  },
+  {
+   "t": "example",
+   "title": "remove one edge",
+   "problem": "A simple undirected graph has 5 vertices, and every pair is joined except one pair. Find the number of edges, the number of triangles, and trace(A³).",
+   "steps": [
+    "All pairs: 5·4/2 = 10 edges. One is missing, so 9.",
+    "All triangles in the full graph: C(5, 3) = 10.",
+    "The missing edge would be in a triangle with each of the 3 other vertices. So 3 triangles are lost: 10 - 3 = 7.",
+    "trace(A³) = 6 · 7 = 42."
+   ],
+   "answer": "9 edges, 7 triangles, trace 42"
+  },
+  {
+   "t": "h",
+   "text": "Check yourself"
+  },
+  {
+   "t": "check",
+   "q": "A simple undirected graph has 10 vertices. What is the smallest number of edges that forces it to be connected?",
+   "a": "A disconnected graph can have up to 9·8/2 = 36 edges. So 37 edges force it to be connected."
+  },
+  {
+   "t": "check",
+   "q": "A forest has 20 vertices and 17 edges. How many trees does it have?",
+   "a": "t = V - E = 20 - 17 = 3."
+  },
+  {
+   "t": "check",
+   "q": "A directed graph is stored as adjacency lists. How long does it take to find the in-degree of one vertex v?",
+   "a": "Θ(V + E) in the worst case. An arrow into v can be in any list, so all lists must be scanned."
+  },
+  {
+   "t": "check",
+   "q": "Can a simple undirected graph have 7 vertices, all with degree 3?",
+   "a": "No. The sum of the degrees would be 21, which is odd. It must be 2E, an even number."
+  }
+ ]
+}

@@ -1,0 +1,725 @@
+[
+ {
+  "term": "Matrix",
+  "meaning": "A rectangular grid of numbers. An m×n matrix has m rows and n columns.",
+  "topic": "la-matrices"
+ },
+ {
+  "term": "aᵢⱼ",
+  "meaning": "The entry of matrix A in row i and column j.",
+  "topic": "la-matrices"
+ },
+ {
+  "term": "Square matrix",
+  "meaning": "A matrix with as many rows as columns.",
+  "topic": "la-matrices"
+ },
+ {
+  "term": "Diagonal of a matrix",
+  "meaning": "The entries a₁₁, a₂₂, ... from the top left to the bottom right.",
+  "topic": "la-matrices"
+ },
+ {
+  "term": "Column vector",
+  "meaning": "A matrix with only one column.",
+  "topic": "la-matrices"
+ },
+ {
+  "term": "Transpose (Aᵀ)",
+  "meaning": "The matrix you get by turning the rows of A into columns.",
+  "topic": "la-matrices"
+ },
+ {
+  "term": "Trace (tr)",
+  "meaning": "The sum of the diagonal entries of a square matrix.",
+  "topic": "la-matrices"
+ },
+ {
+  "term": "Identity matrix (I)",
+  "meaning": "The square matrix with 1s on the diagonal and 0s elsewhere. Multiplying by it changes nothing.",
+  "topic": "la-matrices"
+ },
+ {
+  "term": "Inverse (A⁻¹)",
+  "meaning": "The matrix that undoes A: A·A⁻¹ = I. It exists only for square matrices with determinant not 0.",
+  "topic": "la-matrices"
+ },
+ {
+  "term": "Invertible (non-singular)",
+  "meaning": "Having an inverse. The same as determinant not 0.",
+  "topic": "la-matrices"
+ },
+ {
+  "term": "Singular",
+  "meaning": "A square matrix with determinant 0. It has no inverse.",
+  "topic": "la-matrices"
+ },
+ {
+  "term": "Determinant (det)",
+  "meaning": "One number computed from a square matrix. Its size tells how much the matrix scales area or volume.",
+  "topic": "la-matrices"
+ },
+ {
+  "term": "Minor",
+  "meaning": "The determinant that is left after deleting one row and one column.",
+  "topic": "la-matrices"
+ },
+ {
+  "term": "Cofactor",
+  "meaning": "A minor with its sign + or − from the chessboard pattern.",
+  "topic": "la-matrices"
+ },
+ {
+  "term": "Adjoint (adj)",
+  "meaning": "The transpose of the matrix of cofactors. A·adj(A) = det(A)·I.",
+  "topic": "la-matrices"
+ },
+ {
+  "term": "Triangular matrix",
+  "meaning": "A square matrix with only zeros above the diagonal (lower) or below it (upper).",
+  "topic": "la-matrices"
+ },
+ {
+  "term": "Row operation",
+  "meaning": "Swapping two rows, multiplying a row by a non-zero number, or adding a multiple of one row to another.",
+  "topic": "la-matrices"
+ },
+ {
+  "term": "Gauss-Jordan method",
+  "meaning": "Finding A⁻¹ by row operations on [A | I] until the left half is I.",
+  "topic": "la-matrices"
+ },
+ {
+  "term": "Rank",
+  "meaning": "The number of independent rows of a matrix, which equals the number of independent columns.",
+  "topic": "la-matrices"
+ },
+ {
+  "term": "Full rank",
+  "meaning": "The largest rank possible for the size: the smaller of the number of rows and columns.",
+  "topic": "la-matrices"
+ },
+ {
+  "term": "Echelon form",
+  "meaning": "Staircase shape: each row starts further to the right than the row above, and zero rows are at the bottom.",
+  "topic": "la-matrices"
+ },
+ {
+  "term": "Pivot",
+  "meaning": "The first non-zero entry of a row in echelon form.",
+  "topic": "la-matrices"
+ },
+ {
+  "term": "Symmetric matrix",
+  "meaning": "A matrix with Aᵀ = A, a mirror image across the diagonal.",
+  "topic": "la-matrices"
+ },
+ {
+  "term": "Skew-symmetric matrix",
+  "meaning": "A matrix with Aᵀ = −A. Its diagonal is all 0.",
+  "topic": "la-matrices"
+ },
+ {
+  "term": "Orthogonal matrix",
+  "meaning": "A real square matrix with AᵀA = I, so its inverse is its transpose.",
+  "topic": "la-matrices"
+ },
+ {
+  "term": "Idempotent matrix",
+  "meaning": "A matrix with A² = A.",
+  "topic": "la-matrices"
+ },
+ {
+  "term": "Involutory matrix",
+  "meaning": "A matrix with A² = I. It is its own inverse.",
+  "topic": "la-matrices"
+ },
+ {
+  "term": "Nilpotent matrix",
+  "meaning": "A square matrix with some power equal to the zero matrix.",
+  "topic": "la-matrices"
+ },
+ {
+  "term": "Vandermonde determinant",
+  "meaning": "The determinant with rows (1, a, a²), (1, b, b²), ... For size 3 it is (b − a)(c − a)(c − b).",
+  "topic": "la-matrices"
+ },
+ {
+  "term": "System of linear equations",
+  "meaning": "Several equations that must hold at the same time, with unknowns only multiplied by numbers and added.",
+  "topic": "la-systems"
+ },
+ {
+  "term": "Augmented matrix",
+  "meaning": "The coefficient matrix A with the right side b added as one more column.",
+  "topic": "la-systems"
+ },
+ {
+  "term": "Gaussian elimination",
+  "meaning": "Using row operations to reach echelon form, so that the system is easy to solve.",
+  "topic": "la-systems"
+ },
+ {
+  "term": "Back substitution",
+  "meaning": "Solving a staircase system from the last equation up to the first.",
+  "topic": "la-systems"
+ },
+ {
+  "term": "Consistent system",
+  "meaning": "A system with at least one solution. Without any solution it is inconsistent.",
+  "topic": "la-systems"
+ },
+ {
+  "term": "Free variable",
+  "meaning": "An unknown without a pivot. You may choose any value for it.",
+  "topic": "la-systems"
+ },
+ {
+  "term": "Homogeneous system",
+  "meaning": "A system Ax = 0, where all right sides are 0. It always has the solution x = 0.",
+  "topic": "la-systems"
+ },
+ {
+  "term": "Trivial solution",
+  "meaning": "The solution x = 0 of a homogeneous system.",
+  "topic": "la-systems"
+ },
+ {
+  "term": "Null space",
+  "meaning": "The set of all vectors x with Ax = 0.",
+  "topic": "la-systems"
+ },
+ {
+  "term": "Nullity",
+  "meaning": "The dimension of the null space, which equals the number of free unknowns.",
+  "topic": "la-systems"
+ },
+ {
+  "term": "Rank-nullity theorem",
+  "meaning": "rank(A) + nullity(A) = number of columns of A.",
+  "topic": "la-systems"
+ },
+ {
+  "term": "Particular solution",
+  "meaning": "Any one solution of Ax = b. All others are this one plus a null space vector.",
+  "topic": "la-systems"
+ },
+ {
+  "term": "ℝⁿ",
+  "meaning": "The set of all vectors with n real entries. ℝ² is the plane.",
+  "topic": "la-systems"
+ },
+ {
+  "term": "Linear combination",
+  "meaning": "A sum of vectors, each multiplied by a number, such as 3v₁ − 2v₂.",
+  "topic": "la-systems"
+ },
+ {
+  "term": "Linearly independent",
+  "meaning": "No vector of the group can be built from the others.",
+  "topic": "la-systems"
+ },
+ {
+  "term": "Span",
+  "meaning": "The set of all linear combinations of some vectors.",
+  "topic": "la-systems"
+ },
+ {
+  "term": "Subspace",
+  "meaning": "A set of vectors that contains 0 and is closed under adding and scaling.",
+  "topic": "la-systems"
+ },
+ {
+  "term": "Basis",
+  "meaning": "Independent vectors that span a space. Every vector of the space is a mix of them in exactly one way.",
+  "topic": "la-systems"
+ },
+ {
+  "term": "Dimension",
+  "meaning": "The number of vectors in a basis.",
+  "topic": "la-systems"
+ },
+ {
+  "term": "Column space",
+  "meaning": "The span of the columns of a matrix. Its dimension is the rank.",
+  "topic": "la-systems"
+ },
+ {
+  "term": "Cramer’s rule",
+  "meaning": "Formula for one unknown: xᵢ = det(Aᵢ)/det(A), where column i of A is replaced by b.",
+  "topic": "la-systems"
+ },
+ {
+  "term": "Eigenvalue (λ, lambda)",
+  "meaning": "A number λ with Av = λv for some vector v that is not 0.",
+  "topic": "la-eigen"
+ },
+ {
+  "term": "Eigenvector",
+  "meaning": "A non-zero vector whose direction A does not turn: Av = λv. For negative λ it is reversed, and for λ = 0 it becomes 0.",
+  "topic": "la-eigen"
+ },
+ {
+  "term": "Characteristic equation",
+  "meaning": "det(A − λI) = 0. Its roots are the eigenvalues.",
+  "topic": "la-eigen"
+ },
+ {
+  "term": "Characteristic polynomial",
+  "meaning": "The expression det(A − λI), of degree n for an n×n matrix.",
+  "topic": "la-eigen"
+ },
+ {
+  "term": "Principal minor",
+  "meaning": "The determinant left when you keep the same rows and columns.",
+  "topic": "la-eigen"
+ },
+ {
+  "term": "Similar matrices",
+  "meaning": "A and P⁻¹AP. They have the same eigenvalues, trace, determinant and rank.",
+  "topic": "la-eigen"
+ },
+ {
+  "term": "Diagonalisable",
+  "meaning": "Can be written as A = PDP⁻¹ with D diagonal. This needs n independent eigenvectors.",
+  "topic": "la-eigen"
+ },
+ {
+  "term": "Algebraic multiplicity",
+  "meaning": "How often an eigenvalue repeats as a root of the characteristic equation.",
+  "topic": "la-eigen"
+ },
+ {
+  "term": "Geometric multiplicity",
+  "meaning": "How many independent eigenvectors an eigenvalue has: n − rank(A − λI).",
+  "topic": "la-eigen"
+ },
+ {
+  "term": "Cayley-Hamilton theorem",
+  "meaning": "Every square matrix satisfies its own characteristic equation.",
+  "topic": "la-eigen"
+ },
+ {
+  "term": "Complex number",
+  "meaning": "A number p + qi, where i² = −1. It is purely imaginary if p = 0 and q ≠ 0.",
+  "topic": "la-eigen"
+ },
+ {
+  "term": "Conjugate",
+  "meaning": "The conjugate of p + qi is p − qi. Complex eigenvalues of a real matrix come in such pairs.",
+  "topic": "la-eigen"
+ },
+ {
+  "term": "Adjacency matrix",
+  "meaning": "The matrix of a graph with 1 where two vertices are joined and 0 elsewhere.",
+  "topic": "la-eigen"
+ },
+ {
+  "term": "LU decomposition",
+  "meaning": "Writing a square matrix as A = LU with L lower and U upper triangular.",
+  "topic": "la-lu"
+ },
+ {
+  "term": "Doolittle form",
+  "meaning": "LU decomposition with 1s on the diagonal of L.",
+  "topic": "la-lu"
+ },
+ {
+  "term": "Crout form",
+  "meaning": "LU decomposition with 1s on the diagonal of U.",
+  "topic": "la-lu"
+ },
+ {
+  "term": "LDU form",
+  "meaning": "A = LDU, where L and U have 1s on their diagonals and D holds the pivots.",
+  "topic": "la-lu"
+ },
+ {
+  "term": "Multiplier",
+  "meaning": "The number m in the step Rᵢ ← Rᵢ − m·Rⱼ. It goes into place (i, j) of L.",
+  "topic": "la-lu"
+ },
+ {
+  "term": "Forward substitution",
+  "meaning": "Solving Ly = b from the first equation down.",
+  "topic": "la-lu"
+ },
+ {
+  "term": "Leading principal minor",
+  "meaning": "The determinant of a top-left k×k block of a matrix.",
+  "topic": "la-lu"
+ },
+ {
+  "term": "Permutation matrix (P)",
+  "meaning": "The identity matrix with its rows reordered. PA is A with its rows reordered in the same way.",
+  "topic": "la-lu"
+ },
+ {
+  "term": "Partial pivoting",
+  "meaning": "Swapping rows so that the largest entry of the column, by size, becomes the pivot.",
+  "topic": "la-lu"
+ },
+ {
+  "term": "Positive definite",
+  "meaning": "A symmetric matrix with only positive eigenvalues.",
+  "topic": "la-eigen"
+ },
+ {
+  "term": "Cholesky decomposition",
+  "meaning": "A = LLᵀ for a symmetric positive definite matrix.",
+  "topic": "la-lu"
+ },
+ {
+  "term": "Limit",
+  "meaning": "The value that f(x) gets as close to as you like when x comes close to a, without being equal to a.",
+  "topic": "calc-limits"
+ },
+ {
+  "term": "x → a⁺, x → a⁻",
+  "meaning": "x comes close to a from the right (+) or from the left (−).",
+  "topic": "calc-limits"
+ },
+ {
+  "term": "Indeterminate form",
+  "meaning": "A form such as 0/0 or 1^∞ whose value is not decided until you work more.",
+  "topic": "calc-limits"
+ },
+ {
+  "term": "Squeeze theorem",
+  "meaning": "If f is trapped between two functions with the same limit, f has that limit too.",
+  "topic": "calc-limits"
+ },
+ {
+  "term": "L’Hôpital’s rule",
+  "meaning": "For 0/0 or ∞/∞: lim f/g = lim f′/g′, if the second limit exists or is ±∞.",
+  "topic": "calc-limits"
+ },
+ {
+  "term": "Series (Taylor series at 0)",
+  "meaning": "A function written as a sum of powers of x, such as eˣ = 1 + x + x²/2 + ...",
+  "topic": "calc-limits"
+ },
+ {
+  "term": "Rationalise",
+  "meaning": "Remove a root by multiplying top and bottom by the expression with the other sign.",
+  "topic": "calc-limits"
+ },
+ {
+  "term": "e",
+  "meaning": "The number 2.71828..., the base of the natural logarithm.",
+  "topic": "calc-limits"
+ },
+ {
+  "term": "ln",
+  "meaning": "The logarithm to base e.",
+  "topic": "calc-limits"
+ },
+ {
+  "term": "Radian",
+  "meaning": "Unit of angle: the arc length on a circle of radius 1. π radians = 180°.",
+  "topic": "calc-limits"
+ },
+ {
+  "term": "Continuous",
+  "meaning": "No break at the point: left limit = right limit = value.",
+  "topic": "calc-limits"
+ },
+ {
+  "term": "Removable discontinuity",
+  "meaning": "The limit exists, but the value is missing or different.",
+  "topic": "calc-limits"
+ },
+ {
+  "term": "Jump discontinuity",
+  "meaning": "The left and right limits are finite but different.",
+  "topic": "calc-limits"
+ },
+ {
+  "term": "Infinite discontinuity",
+  "meaning": "The function grows without bound on at least one side.",
+  "topic": "calc-limits"
+ },
+ {
+  "term": "Floor ⌊x⌋",
+  "meaning": "The largest whole number that is at most x.",
+  "topic": "calc-limits"
+ },
+ {
+  "term": "Derivative (f′)",
+  "meaning": "The slope of the graph at a point: the limit of (f(a + h) − f(a))/h as h → 0.",
+  "topic": "calc-limits"
+ },
+ {
+  "term": "Second derivative (f″)",
+  "meaning": "The derivative of f′. It tells how the slope changes.",
+  "topic": "calc-limits"
+ },
+ {
+  "term": "Differentiable",
+  "meaning": "Having a finite derivative at the point. This always implies continuous.",
+  "topic": "calc-limits"
+ },
+ {
+  "term": "Corner",
+  "meaning": "A point where the left slope and the right slope are finite but different.",
+  "topic": "calc-limits"
+ },
+ {
+  "term": "Vertical tangent",
+  "meaning": "A point where the slope becomes infinite, such as the cube root of x at 0.",
+  "topic": "calc-limits"
+ },
+ {
+  "term": "Piecewise function",
+  "meaning": "A function given by different formulas on different parts.",
+  "topic": "calc-limits"
+ },
+ {
+  "term": "Chain rule",
+  "meaning": "(f(g(x)))′ = f′(g(x))·g′(x).",
+  "topic": "calc-limits"
+ },
+ {
+  "term": "Critical point",
+  "meaning": "A point of the domain where f′ = 0 or f′ does not exist.",
+  "topic": "calc-maxmin"
+ },
+ {
+  "term": "Extremum",
+  "meaning": "A maximum or a minimum. The plural is extrema.",
+  "topic": "calc-maxmin"
+ },
+ {
+  "term": "Local maximum",
+  "meaning": "A value at least as big as all values nearby.",
+  "topic": "calc-maxmin"
+ },
+ {
+  "term": "Local minimum",
+  "meaning": "A value at most as big as all values nearby.",
+  "topic": "calc-maxmin"
+ },
+ {
+  "term": "Absolute (global) maximum",
+  "meaning": "The largest value on the whole set in question. The absolute minimum is the smallest.",
+  "topic": "calc-maxmin"
+ },
+ {
+  "term": "Sign chart",
+  "meaning": "A line with the critical points and the sign of f′ in each part between them.",
+  "topic": "calc-maxmin"
+ },
+ {
+  "term": "First derivative test",
+  "meaning": "f′ from + to − means maximum, − to + means minimum, for f continuous at the point.",
+  "topic": "calc-maxmin"
+ },
+ {
+  "term": "Second derivative test",
+  "meaning": "At f′(c) = 0: f″(c) < 0 means maximum, f″(c) > 0 means minimum, 0 means no conclusion.",
+  "topic": "calc-maxmin"
+ },
+ {
+  "term": "Convex",
+  "meaning": "Bending upward like a cup: f″ ≥ 0.",
+  "topic": "calc-maxmin"
+ },
+ {
+  "term": "Concave",
+  "meaning": "Bending downward like a hill: f″ ≤ 0.",
+  "topic": "calc-maxmin"
+ },
+ {
+  "term": "Inflection point",
+  "meaning": "A point where the bending changes direction, so f″ changes sign.",
+  "topic": "calc-maxmin"
+ },
+ {
+  "term": "Closed interval [a, b]",
+  "meaning": "All numbers from a to b with both ends. The open interval (a, b) is without the ends.",
+  "topic": "calc-maxmin"
+ },
+ {
+  "term": "AM ≥ GM",
+  "full": "Arithmetic mean ≥ geometric mean",
+  "meaning": "(a + b)/2 ≥ √(ab) for a, b ≥ 0, with equality when a = b.",
+  "topic": "calc-maxmin"
+ },
+ {
+  "term": "Discriminant",
+  "meaning": "b² − 4ac for ax² + bx + c. Positive: two real roots. Zero: one. Negative: none.",
+  "topic": "calc-maxmin"
+ },
+ {
+  "term": "MVT",
+  "full": "Mean value theorem",
+  "meaning": "For a suitable function, some tangent inside the interval is parallel to the chord.",
+  "topic": "calc-mvt"
+ },
+ {
+  "term": "Lagrange’s theorem",
+  "meaning": "The usual mean value theorem: f′(c) = (f(b) − f(a))/(b − a) for some c in (a, b).",
+  "topic": "calc-mvt"
+ },
+ {
+  "term": "Rolle’s theorem",
+  "meaning": "The mean value theorem with equal ends f(a) = f(b): some c has slope 0.",
+  "topic": "calc-mvt"
+ },
+ {
+  "term": "Cauchy’s mean value theorem",
+  "meaning": "A version for two functions f and g that uses one common point c.",
+  "topic": "calc-mvt"
+ },
+ {
+  "term": "Chord",
+  "meaning": "The straight line that joins two points of a curve.",
+  "topic": "calc-mvt"
+ },
+ {
+  "term": "Tangent",
+  "meaning": "The straight line that touches a curve at a point and has the same slope there.",
+  "topic": "calc-mvt"
+ },
+ {
+  "term": "IVT",
+  "full": "Intermediate value theorem",
+  "meaning": "A continuous function on [a, b] takes every value between f(a) and f(b).",
+  "topic": "calc-mvt"
+ },
+ {
+  "term": "Bisection method",
+  "meaning": "Finding a root by halving an interval and keeping the half with the sign change.",
+  "topic": "calc-mvt"
+ },
+ {
+  "term": "Fixed point",
+  "meaning": "A point c with f(c) = c.",
+  "topic": "calc-mvt"
+ },
+ {
+  "term": "Root (zero) of a function",
+  "meaning": "A number x with f(x) = 0.",
+  "topic": "calc-mvt"
+ },
+ {
+  "term": "Definite integral",
+  "meaning": "∫ₐᵇ f(x)dx: the signed area under f from a to b. It is a number.",
+  "topic": "calc-integration"
+ },
+ {
+  "term": "Indefinite integral",
+  "meaning": "∫f(x)dx = F(x) + C: all functions whose derivative is f.",
+  "topic": "calc-integration"
+ },
+ {
+  "term": "Antiderivative (F)",
+  "meaning": "A function whose derivative is f.",
+  "topic": "calc-integration"
+ },
+ {
+  "term": "Constant of integration (C)",
+  "meaning": "The free constant in an indefinite integral, because constants have derivative 0.",
+  "topic": "calc-integration"
+ },
+ {
+  "term": "Limits of integration",
+  "meaning": "The ends a and b of a definite integral.",
+  "topic": "calc-integration"
+ },
+ {
+  "term": "Integrable",
+  "meaning": "The strip sums settle to one value. All continuous functions on [a, b] are integrable.",
+  "topic": "calc-integration"
+ },
+ {
+  "term": "Fundamental theorem of calculus",
+  "meaning": "Integration and differentiation undo each other: for continuous f, ∫ₐᵇ f(x)dx = F(b) − F(a) when F′ = f.",
+  "topic": "calc-integration"
+ },
+ {
+  "term": "Substitution",
+  "meaning": "Replacing an inner expression by u, with du = g′(x)dx and new limits.",
+  "topic": "calc-integration"
+ },
+ {
+  "term": "Integration by parts",
+  "meaning": "∫u dv = uv − ∫v du, the product rule backwards.",
+  "topic": "calc-integration"
+ },
+ {
+  "term": "Partial fractions",
+  "meaning": "Splitting a fraction into simpler ones with one factor below each.",
+  "topic": "calc-integration"
+ },
+ {
+  "term": "Odd function",
+  "meaning": "f(−x) = −f(x), such as x³. If it is integrable, its integral from −a to a is 0.",
+  "topic": "calc-integration"
+ },
+ {
+  "term": "Even function",
+  "meaning": "f(−x) = f(x), such as x².",
+  "topic": "calc-integration"
+ },
+ {
+  "term": "Mirror rule (King rule)",
+  "meaning": "∫ₐᵇ f(x)dx = ∫ₐᵇ f(a + b − x)dx.",
+  "topic": "calc-integration"
+ },
+ {
+  "term": "Leibniz rule",
+  "meaning": "How to differentiate an integral whose limits contain x: f(v)·v′ − f(u)·u′.",
+  "topic": "calc-integration"
+ },
+ {
+  "term": "Improper integral",
+  "meaning": "An integral with an infinite limit or an unbounded function, defined by a limit.",
+  "topic": "calc-integration"
+ },
+ {
+  "term": "Converge",
+  "meaning": "Settle to a finite number. The opposite is diverge.",
+  "topic": "calc-integration"
+ },
+ {
+  "term": "Average value of f",
+  "meaning": "The integral over [a, b] divided by b − a.",
+  "topic": "calc-integration"
+ },
+ {
+  "term": "Periodic function",
+  "meaning": "A function that repeats after a fixed length T, such as sin x with T = 2π.",
+  "topic": "calc-integration"
+ },
+ {
+  "term": "Wallis formula",
+  "meaning": "A quick product for ∫ from 0 to π/2 of sinⁿx dx or cosⁿx dx.",
+  "topic": "calc-integration"
+ },
+ {
+  "term": "Double integral",
+  "meaning": "An integral inside another integral, for functions of two variables.",
+  "topic": "calc-integration"
+ },
+ {
+  "term": "Σ (sigma)",
+  "meaning": "Add up the terms that follow.",
+  "topic": "la-lu"
+ },
+ {
+  "term": "Dot product (v·w)",
+  "meaning": "Multiply matching entries of two vectors and add. It is 0 exactly when the vectors are perpendicular.",
+  "topic": "la-eigen"
+ },
+ {
+  "term": "Riemann sum",
+  "meaning": "A sum of strip areas, height times width, that approaches the definite integral as the strips get thinner.",
+  "topic": "calc-integration"
+ },
+ {
+  "term": "Oscillating discontinuity",
+  "meaning": "The function keeps swinging near the point and has no limit there, such as sin(1/x) at 0.",
+  "topic": "calc-limits"
+ }
+]

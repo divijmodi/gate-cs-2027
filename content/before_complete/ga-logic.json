@@ -1,0 +1,386 @@
+{
+ "id": "ga-logic",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "Two ways to reason"
+  },
+  {
+   "t": "p",
+   "text": "Logic asks one question: **if these statements are true, what else is true?** You are not asked whether the statements are true in real life. Accept them, then see what follows."
+  },
+  {
+   "t": "p",
+   "text": "**Deduction** goes from a rule to a sure result. \"All metals conduct electricity. Copper is a metal. So copper conducts electricity.\" If the first two lines are true, the third **must** be true. The given lines are called **premises**, and the result is the **conclusion**."
+  },
+  {
+   "t": "p",
+   "text": "**Induction** goes from examples to a rule. \"Every crow I have seen is black, so all crows are black.\" This is likely but not certain. A single white crow would break it. Such an example is called a **counterexample**."
+  },
+  {
+   "t": "table",
+   "head": [
+    "",
+    "Deduction",
+    "Induction"
+   ],
+   "rows": [
+    [
+     "Direction",
+     "rule → case",
+     "cases → rule"
+    ],
+    [
+     "Strength",
+     "certain",
+     "likely"
+    ],
+    [
+     "Typical question",
+     "\"What must be true?\"",
+     "\"What comes next?\""
+    ],
+    [
+     "How it fails",
+     "a false premise or a wrong step",
+     "one counterexample"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "How badly can induction fail? Put n = 0, 1, 2, 3, ... in n² + n + 41. You get 41, 43, 47, 53, ... and the first 40 values (n = 0 to 39) are all prime. It looks like a law. But n = 40 gives 1681 = 41 × 41, which is not prime. So in a pattern question choose the simplest rule that fits **all** the examples, but never treat a pattern as a proof."
+  },
+  {
+   "t": "h",
+   "text": "If P then Q"
+  },
+  {
+   "t": "p",
+   "text": "Most GATE logic questions are built on one sentence: \"If P then Q\", written **P → Q**. It is a promise with one meaning only: **P never happens without Q**. Take \"If a phone is on charge, its light is on.\" Only one situation breaks the promise: on charge, but light off."
+  },
+  {
+   "t": "table",
+   "head": [
+    "On charge (P)",
+    "Light on (Q)",
+    "Is the promise kept?"
+   ],
+   "rows": [
+    [
+     "yes",
+     "yes",
+     "yes"
+    ],
+    [
+     "yes",
+     "no",
+     "**no, broken**"
+    ],
+    [
+     "no",
+     "yes",
+     "yes (the light may have another cause)"
+    ],
+    [
+     "no",
+     "no",
+     "yes"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Look at the third row. The light may be on for another reason, such as a new message. So \"light on\" does not prove \"on charge\". This single row explains why three similar sentences are not all equal."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Name",
+    "Form",
+    "Example",
+    "Follows from P → Q?"
+   ],
+   "rows": [
+    [
+     "Contrapositive",
+     "not Q → not P",
+     "Light off, so not on charge",
+     "**Yes, always**"
+    ],
+    [
+     "Converse",
+     "Q → P",
+     "Light on, so on charge",
+     "No"
+    ],
+    [
+     "Inverse",
+     "not P → not Q",
+     "Not on charge, so light off",
+     "No"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Why is the contrapositive safe? The light is off. If the phone were on charge, the light would be on. It is not, so the phone cannot be on charge."
+  },
+  {
+   "t": "graph",
+   "caption": "From P you may go to Q. From \"not Q\" you may go to \"not P\". The dashed moves are not allowed.",
+   "nodes": [
+    {
+     "id": "p",
+     "label": "P: on charge",
+     "x": 0,
+     "y": 0,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "q",
+     "label": "Q: light on",
+     "x": 2.6,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "nq",
+     "label": "not Q: light off",
+     "x": 0,
+     "y": 1.3,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "np",
+     "label": "not P: not on charge",
+     "x": 2.6,
+     "y": 1.3,
+     "shape": "box"
+    }
+   ],
+   "edges": [
+    {
+     "from": "p",
+     "to": "q",
+     "label": "sure",
+     "hl": true,
+     "curve": -0.18
+    },
+    {
+     "from": "q",
+     "to": "p",
+     "label": "not sure",
+     "dash": true,
+     "curve": -0.18
+    },
+    {
+     "from": "nq",
+     "to": "np",
+     "label": "sure",
+     "hl": true,
+     "curve": -0.18
+    },
+    {
+     "from": "np",
+     "to": "nq",
+     "label": "not sure",
+     "dash": true,
+     "curve": -0.18
+    }
+   ]
+  },
+  {
+   "t": "formula",
+   "text": "(P → Q) is the same as (not Q → not P)",
+   "where": "P and Q are any statements. Always valid."
+  },
+  {
+   "t": "formula",
+   "text": "P → Q and Q → R together give P → R",
+   "where": "The chain rule. Always valid. The end of the first must be the start of the second."
+  },
+  {
+   "t": "p",
+   "text": "English hides the arrow in different words. Learn to translate them."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Sentence",
+    "Arrow",
+    "Think"
+   ],
+   "rows": [
+    [
+     "Q if P; Q when P",
+     "P → Q",
+     "the \"if\" part starts the arrow"
+    ],
+    [
+     "P **only if** Q",
+     "P → Q",
+     "Q is needed for P"
+    ],
+    [
+     "P **unless** Q",
+     "not Q → P",
+     "read \"unless\" as \"if not\""
+    ],
+    [
+     "P **if and only if** Q",
+     "both ways",
+     "P and Q go together"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "\"You can vote **only if** you are 18\" means vote → at least 18. It does not say that every 18-year-old can vote, because another condition, such as being on the voter list, may also be needed."
+  },
+  {
+   "t": "example",
+   "title": "Converse or contrapositive?",
+   "problem": "\"If a file is encrypted, it has a key.\" Which must be true? (A) If a file has a key, it is encrypted. (B) If a file has no key, it is not encrypted. (C) If a file is not encrypted, it has no key.",
+   "steps": [
+    "Write the arrow: encrypted → key.",
+    "A is key → encrypted. That is the converse. Not sure.",
+    "C is not encrypted → no key. That is the inverse. Not sure.",
+    "B is no key → not encrypted. That is the contrapositive. Sure."
+   ],
+   "answer": "(B)"
+  },
+  {
+   "t": "h",
+   "text": "All, no, some"
+  },
+  {
+   "t": "p",
+   "text": "The other group of questions uses **all, no** and **some**. Draw each class of things as a circle. A dot means \"at least one thing is here\"."
+  },
+  {
+   "t": "svg",
+   "caption": "The four basic statements. A dot marks a place where at least one item surely exists.",
+   "svg": "<svg viewBox='0 0 690 185' width='690' height='185'><circle cx='80' cy='78' r='64' class='ed'/><circle cx='80' cy='96' r='30' class='ed'/><text x='80' y='101' text-anchor='middle'>A</text><text x='80' y='43' text-anchor='middle'>B</text><circle cx='211' cy='78' r='35' class='ed'/><circle cx='291' cy='78' r='35' class='ed'/><text x='211' y='83' text-anchor='middle'>A</text><text x='291' y='83' text-anchor='middle'>B</text><circle cx='400' cy='78' r='47' class='ed'/><circle cx='452' cy='78' r='47' class='ed'/><circle cx='426' cy='78' r='5' class='ah'/><text x='378' y='83' text-anchor='middle'>A</text><text x='474' y='83' text-anchor='middle'>B</text><circle cx='573' cy='78' r='47' class='ed'/><circle cx='625' cy='78' r='47' class='ed'/><circle cx='554' cy='92' r='5' class='ah'/><text x='554' y='70' text-anchor='middle'>A</text><text x='647' y='83' text-anchor='middle'>B</text><text x='80' y='170' text-anchor='middle'>All A are B</text><text x='251' y='170' text-anchor='middle'>No A is B</text><text x='426' y='170' text-anchor='middle'>Some A are B</text><text x='599' y='170' text-anchor='middle'>Some A are not B</text></svg>"
+  },
+  {
+   "t": "p",
+   "text": "In logic, **some means at least one**. It may even be all. If all students passed, then \"some students passed\" is still true, as long as there is at least one student."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "\"No A is B\" can be turned round: no B is A. \"Some A are B\" can be turned round too: some B are A.",
+    "\"All A are B\" can **not** be turned round to \"all B are A\". It gives only \"some B are A\", and only if at least one A exists.",
+    "The exact opposite of \"All A are B\" is \"Some A are not B\". The exact opposite of \"No A is B\" is \"Some A are B\". In each pair, one is true and the other is false.",
+    "\"All A are B\" and \"No A is B\" cannot both be true if A has a member. But both can be **false**: some A are B and some are not."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "A problem with two or more such statements and possible conclusions is called a **syllogism**. The method is to try to **break** each conclusion. Draw the premises, but keep all freedom they allow. If any legal drawing makes the conclusion false, the conclusion does not follow."
+  },
+  {
+   "t": "example",
+   "title": "Two premises",
+   "problem": "All routers are devices. Some devices are wireless. I: Some routers are wireless. II: Some wireless things are devices. Which must follow?",
+   "steps": [
+    "Draw the circle Routers inside Devices.",
+    "\"Some devices are wireless\" puts a dot in Devices, but does not say whether it lies inside Routers. Put it outside.",
+    "Now the premises hold and no router needs to be wireless. So I is broken.",
+    "II is \"Some devices are wireless\" turned round. That is always allowed. So II follows."
+   ],
+   "answer": "Only II"
+  },
+  {
+   "t": "example",
+   "title": "Three premises",
+   "problem": "All coders are readers. No reader is a sleeper. Some musicians are sleepers. I: No coder is a sleeper. II: Some musicians are not readers. III: Some musicians are not coders. IV: No musician is a coder. Which follow?",
+   "steps": [
+    "Coders lie inside Readers, and Readers do not touch Sleepers. So coders cannot touch Sleepers. I follows.",
+    "Some musician is a sleeper: put a dot there. No sleeper is a reader, so this musician is not a reader. II follows.",
+    "The same musician is not a reader, so he cannot be a coder, because every coder is a reader. III follows.",
+    "IV speaks about **every** musician. Another musician may well be a coder; no premise forbids it. IV does not follow."
+   ],
+   "answer": "I, II and III"
+  },
+  {
+   "t": "svg",
+   "caption": "The three premises. The dot is a musician who is a sleeper. Other musicians may be anywhere, even among coders, and that breaks conclusion IV.",
+   "svg": "<svg viewBox='0 0 520 200' width='520' height='200'><circle cx='110' cy='98' r='90' class='ed'/><circle cx='110' cy='122' r='42' class='ed'/><text x='110' y='127' text-anchor='middle'>Coders</text><text x='110' y='50' text-anchor='middle'>Readers</text><circle cx='330' cy='98' r='72' class='ed'/><circle cx='440' cy='98' r='72' class='ed'/><circle cx='385' cy='98' r='5' class='ah'/><text x='310' y='103' text-anchor='middle'>Sleepers</text><text x='460' y='103' text-anchor='middle'>Musicians</text></svg>"
+  },
+  {
+   "t": "p",
+   "text": "**Two \"some\" statements never join.** \"Some poets are teachers\" and \"some teachers are singers\" tell you nothing about poets and singers. The two dots may be different people."
+  },
+  {
+   "t": "h",
+   "text": "Conclusions from percentages and language"
+  },
+  {
+   "t": "p",
+   "text": "\"80% of the students passed, and 70% of those who passed are girls.\" The second figure is a part **of the first group**, so multiply: 0.80 × 0.70 = 0.56. So 56% of all students are girls who passed. That is more than half."
+  },
+  {
+   "t": "p",
+   "text": "Now a different case: \"70% of the people drink tea and 60% drink coffee.\" Both are parts of the **whole**, so you cannot multiply. But 70 + 60 = 130 is 30 more than 100. So **at least** 30% drink both. Fewer is impossible, because then there would be more than 100% of the people."
+  },
+  {
+   "t": "p",
+   "text": "Language can also carry a fact. \"Even if I **had known**, I would not have come\" uses an unreal condition. It tells you that the speaker did **not** know. It does not tell you the reason for not coming."
+  },
+  {
+   "t": "h",
+   "text": "Who is telling the truth?"
+  },
+  {
+   "t": "p",
+   "text": "Do not guess. Assume each case in turn and count the true statements. Keep the case that matches the rule."
+  },
+  {
+   "t": "example",
+   "title": "Exactly one statement is true",
+   "problem": "One of A, B, C broke a window. A says \"B did it.\" B says \"I did not do it.\" C says \"I did not do it.\" Exactly one of the three statements is true. Who did it?",
+   "steps": [
+    "Suppose A did it: A's statement is false, B's is true, C's is true. Two are true. Not allowed.",
+    "Suppose B did it: A true, B false, C true. Two are true. Not allowed.",
+    "Suppose C did it: A false, B true, C false. Exactly one is true. It fits.",
+    "A quicker look: A and B say opposite things, so exactly one of them is true. That uses up the one truth, so C must be lying."
+   ],
+   "answer": "C"
+  },
+  {
+   "t": "note",
+   "title": "Common traps",
+   "text": "Moving backwards along the arrow (\"the light is on, so it is charging\"). Using real-life knowledge in place of the given statements. Reading \"some\" as \"some but not all\". In a \"**may** be true\" question, one good example is enough. In a \"**must** be true\" question, one bad example kills the option."
+  },
+  {
+   "t": "check",
+   "q": "\"If the server is down, the site does not load.\" The site does not load. Is the server down?",
+   "a": "Not certain. That is the converse. The site may fail for another reason, such as a broken network cable. What is certain: if the site loads, the server is not down."
+  },
+  {
+   "t": "check",
+   "q": "\"You get the refund only if you have the bill.\" Which is certain: (i) everyone with a bill gets the refund, (ii) a person who got the refund had the bill?",
+   "a": "(ii). The arrow is refund → bill. Statement (i) is the converse."
+  },
+  {
+   "t": "check",
+   "q": "No phone is a toy. All phones are gadgets. There is at least one phone. Does \"Some gadgets are not toys\" follow?",
+   "a": "Yes. Take one phone. It is a gadget, and it is not a toy. So at least one gadget is not a toy."
+  },
+  {
+   "t": "check",
+   "q": "What is the exact opposite of \"All the lights are on\"?",
+   "a": "\"At least one light is not on.\" It is not \"all the lights are off\", because both of those can be false together."
+  },
+  {
+   "t": "check",
+   "q": "X says: \"Y and I are both liars.\" Each person either always lies or always tells the truth. What are X and Y?",
+   "a": "X is a liar and Y tells the truth. If X were truthful, his sentence would make him a liar, which is impossible. So X lies and the sentence is false. Since X is a liar, the false part must be about Y, so Y is truthful."
+  }
+ ]
+}

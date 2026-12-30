@@ -1,0 +1,529 @@
+{
+ "id": "algo-recurrences",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "What is a recurrence?"
+  },
+  {
+   "t": "p",
+   "text": "When a function calls itself, you cannot count its steps with a simple loop count. Its time depends on its own time for smaller inputs. A **recurrence** writes exactly that: it gives T(n) using T of smaller values, plus the work done outside the recursive calls."
+  },
+  {
+   "t": "code",
+   "code": "sort(A, n):              // T(n)\n  if n == 1 return       // constant\n  sort(left half)        // T(n/2)\n  sort(right half)       // T(n/2)\n  merge both halves      // about n steps"
+  },
+  {
+   "t": "p",
+   "text": "So merge sort gives T(n) = 2T(n/2) + n, with T(1) = constant. **Solving** the recurrence means finding T(n) without T on the right side, usually as a Θ bound. For Θ answers we ignore rounding (n/2 may not be an integer) and we do not care which constant T(1) is, except in the linear recurrences near the end of this chapter."
+  },
+  {
+   "t": "example",
+   "title": "From code to recurrence",
+   "problem": "A function f(n) runs a loop of n steps, then calls f(n/2) three times, then does a constant amount of work. For n ≤ 1 it returns. Write and solve the recurrence.",
+   "steps": [
+    "Three calls of size n/2 give 3T(n/2).",
+    "The loop and the constant work give n + c = Θ(n).",
+    "T(n) = 3T(n/2) + Θ(n).",
+    "Here n^(log₂ 3) ≈ n^1.585 grows faster than n by a power of n, so the leaves win (Master case 1, explained below)."
+   ],
+   "answer": "T(n) = Θ(n^(log₂ 3)) ≈ Θ(n^1.585)"
+  },
+  {
+   "t": "h",
+   "text": "Method 1: unroll it"
+  },
+  {
+   "t": "p",
+   "text": "Replace T on the right side again and again until you see the sum. Example: T(n) = T(n−1) + n = T(n−2) + (n−1) + n = ... = T(0) + 1 + 2 + ... + n = Θ(n²)."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Recurrence",
+    "What you add up",
+    "Answer"
+   ],
+   "rows": [
+    [
+     "T(n−1) + c",
+     "c, n times",
+     "Θ(n)"
+    ],
+    [
+     "T(n−1) + n",
+     "1 + 2 + ... + n",
+     "Θ(n²)"
+    ],
+    [
+     "T(n−1) + log n",
+     "log 1 + ... + log n = log(n!)",
+     "Θ(n log n)"
+    ],
+    [
+     "T(n/2) + c",
+     "c, log n times",
+     "Θ(log n)"
+    ],
+    [
+     "T(n/2) + n",
+     "n + n/2 + n/4 + ... < 2n",
+     "Θ(n)"
+    ],
+    [
+     "T(√n) + c",
+     "c, log log n times",
+     "Θ(log log n)"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Method 2: draw the recursion tree"
+  },
+  {
+   "t": "p",
+   "text": "When there is more than one recursive call, draw a tree. Each node shows the **extra work of that one call** (not the total). Then add each level, and add the levels."
+  },
+  {
+   "t": "tree",
+   "root": {
+    "label": "8",
+    "children": [
+     {
+      "label": "4",
+      "children": [
+       {
+        "label": "2",
+        "children": [
+         {
+          "label": "1",
+          "hl": true
+         },
+         {
+          "label": "1",
+          "hl": true
+         }
+        ],
+        "hl": false
+       },
+       {
+        "label": "2",
+        "children": [
+         {
+          "label": "1",
+          "hl": true
+         },
+         {
+          "label": "1",
+          "hl": true
+         }
+        ],
+        "hl": false
+       }
+      ],
+      "hl": false
+     },
+     {
+      "label": "4",
+      "children": [
+       {
+        "label": "2",
+        "children": [
+         {
+          "label": "1",
+          "hl": true
+         },
+         {
+          "label": "1",
+          "hl": true
+         }
+        ],
+        "hl": false
+       },
+       {
+        "label": "2",
+        "children": [
+         {
+          "label": "1",
+          "hl": true
+         },
+         {
+          "label": "1",
+          "hl": true
+         }
+        ],
+        "hl": false
+       }
+      ],
+      "hl": false
+     }
+    ],
+    "hl": false
+   },
+   "caption": "Recursion tree of T(n) = 2T(n/2) + n for n = 8, T(1) = 1. Each level adds up to 8: 8, then 4+4, then 2·4, then 1·8. The highlighted leaves are the base cases."
+  },
+  {
+   "t": "p",
+   "text": "There are log₂ 8 + 1 = 4 levels and each costs 8, so T(8) = 32. In general there are log₂ n + 1 levels of cost n: T(n) = n log₂ n + n = Θ(n log n)."
+  },
+  {
+   "t": "p",
+   "text": "Now the general shape T(n) = a·T(n/b) + f(n). Here a = number of calls, b = how many times smaller each one is, f(n) = work outside the calls. At level i there are a^i nodes of size n/b^i, so the level costs a^i·f(n/b^i). The size reaches 1 after log_b n levels. The number of leaves is a^(log_b n) = **n^(log_b a)**. This number is the key to the Master theorem."
+  },
+  {
+   "t": "h",
+   "text": "Method 3: the Master theorem"
+  },
+  {
+   "t": "p",
+   "text": "Look at the cost of each level from top to bottom. Only three things can happen in normal questions: the levels grow, stay equal, or shrink."
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox=\"0 0 740 255\" width=\"740\" height=\"255\"><text x=\"10\" y=\"20\">Case 1: leaves win</text><text x=\"10\" y=\"42\" class=\"el\">4T(n/2) + n</text><rect x=\"10\" y=\"58\" width=\"9\" height=\"24\" class=\"nd\"/><text x=\"27\" y=\"75\" class=\"el\">16</text><rect x=\"10\" y=\"90\" width=\"19\" height=\"24\" class=\"nd\"/><text x=\"37\" y=\"107\" class=\"el\">32</text><rect x=\"10\" y=\"122\" width=\"38\" height=\"24\" class=\"nd\"/><text x=\"56\" y=\"139\" class=\"el\">64</text><rect x=\"10\" y=\"154\" width=\"75\" height=\"24\" class=\"nd\"/><text x=\"93\" y=\"171\" class=\"el\">128</text><rect x=\"10\" y=\"186\" width=\"150\" height=\"24\" class=\"hl\"/><text x=\"168\" y=\"203\" class=\"el\">256</text><text x=\"10\" y=\"240\">total 496</text><text x=\"250\" y=\"20\">Case 2: all equal</text><text x=\"250\" y=\"42\" class=\"el\">2T(n/2) + n</text><rect x=\"250\" y=\"58\" width=\"90\" height=\"24\" class=\"hl\"/><text x=\"348\" y=\"75\" class=\"el\">16</text><rect x=\"250\" y=\"90\" width=\"90\" height=\"24\" class=\"hl\"/><text x=\"348\" y=\"107\" class=\"el\">16</text><rect x=\"250\" y=\"122\" width=\"90\" height=\"24\" class=\"hl\"/><text x=\"348\" y=\"139\" class=\"el\">16</text><rect x=\"250\" y=\"154\" width=\"90\" height=\"24\" class=\"hl\"/><text x=\"348\" y=\"171\" class=\"el\">16</text><rect x=\"250\" y=\"186\" width=\"90\" height=\"24\" class=\"hl\"/><text x=\"348\" y=\"203\" class=\"el\">16</text><text x=\"250\" y=\"240\">total 80</text><text x=\"490\" y=\"20\">Case 3: root wins</text><text x=\"490\" y=\"42\" class=\"el\">2T(n/2) + n²</text><rect x=\"490\" y=\"58\" width=\"150\" height=\"24\" class=\"hl\"/><text x=\"648\" y=\"75\" class=\"el\">256</text><rect x=\"490\" y=\"90\" width=\"75\" height=\"24\" class=\"nd\"/><text x=\"573\" y=\"107\" class=\"el\">128</text><rect x=\"490\" y=\"122\" width=\"38\" height=\"24\" class=\"nd\"/><text x=\"536\" y=\"139\" class=\"el\">64</text><rect x=\"490\" y=\"154\" width=\"19\" height=\"24\" class=\"nd\"/><text x=\"517\" y=\"171\" class=\"el\">32</text><rect x=\"490\" y=\"186\" width=\"9\" height=\"24\" class=\"nd\"/><text x=\"507\" y=\"203\" class=\"el\">16</text><text x=\"490\" y=\"240\">total 496</text></svg>",
+   "caption": "Cost of each tree level for n = 16 (top bar = root level, bottom bar = leaves, T(1) = 1). Highlighted bars decide the answer. Case 2 is drawn in a larger scale than the other two."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Case 1, levels grow:** it is a growing geometric sum, so the last level decides. The answer is the number of leaves, n^(log_b a).",
+    "**Case 2, levels are equal:** the answer is (cost of one level) × (number of levels). That is where the extra log comes from.",
+    "**Case 3, levels shrink:** a shrinking geometric sum, so the first level decides. The answer is f(n)."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Let p = log_b a. The theorem compares f(n) with n^p:"
+  },
+  {
+   "t": "formula",
+   "text": "Case 1: f(n) = O(n^(p−ε))  →  T(n) = Θ(n^p)\nCase 2: f(n) = Θ(n^p · (log n)^k)  →  T(n) = Θ(n^p · (log n)^(k+1))\nCase 3: f(n) = Ω(n^(p+ε)) and a·f(n/b) ≤ c·f(n)  →  T(n) = Θ(f(n))",
+   "where": "p = log_b a; a ≥ 1 and b > 1 are constants; f(n) is positive for large n; ε > 0 is some constant; k > −1 in case 2 (k = 0 is the plain case); c < 1 and n large in case 3."
+  },
+  {
+   "t": "p",
+   "text": "The condition in case 3 is called the **regularity condition**. It says that the second level costs at most a fraction c of the first level, so the levels really shrink. For normal functions like n^c or n^c·(log n)^k with c > p it is always true."
+  },
+  {
+   "t": "p",
+   "text": "**10-second method:** (1) find p = log_b a; (2) compare f with n^p; (3) smaller by a power of n → n^p; same up to (log n)^k → one more log; larger by a power of n → f(n)."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Recurrence",
+    "n^p",
+    "Compare",
+    "Answer"
+   ],
+   "rows": [
+    [
+     "8T(n/2) + n²",
+     "n³",
+     "f smaller",
+     "Θ(n³)"
+    ],
+    [
+     "16T(n/4) + n",
+     "n²",
+     "f smaller",
+     "Θ(n²)"
+    ],
+    [
+     "2T(n/2) + c",
+     "n",
+     "f smaller",
+     "Θ(n)"
+    ],
+    [
+     "2T(n/4) + √n",
+     "√n",
+     "equal, k = 0",
+     "Θ(√n log n)"
+    ],
+    [
+     "2T(n/2) + n log n",
+     "n",
+     "equal, k = 1",
+     "Θ(n (log n)²)"
+    ],
+    [
+     "3T(n/4) + n log n",
+     "n^0.79",
+     "f larger",
+     "Θ(n log n)"
+    ],
+    [
+     "4T(n/2) + n³",
+     "n²",
+     "f larger",
+     "Θ(n³)"
+    ]
+   ]
+  },
+  {
+   "t": "example",
+   "title": "Case 2 with a log inside",
+   "problem": "Solve T(n) = 9T(n/3) + n² log n.",
+   "steps": [
+    "a = 9, b = 3, so p = log₃ 9 = 2 and n^p = n².",
+    "f(n) = n²·(log n)¹. It equals n^p times a log power, with k = 1.",
+    "It is not case 3: log n is larger than a constant, but it is not as large as n^ε for any ε > 0.",
+    "Case 2 gives n²·(log n)^(1+1)."
+   ],
+   "answer": "Θ(n² (log n)²)"
+  },
+  {
+   "t": "h",
+   "text": "When the Master theorem does not apply"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "The gap between f and n^p is **less than a power of n** and does not fit case 2. Example: f = n/log n with n^p = n.",
+    "a is not a constant, as in T(n) = n·T(n/2) + 1.",
+    "f is negative, or jumps up and down so that regularity fails.",
+    "The size goes down by subtraction, as in T(n−1). Use unrolling or the next method."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "**The special case f = n^p / log n.** Take T(n) = 2T(n/2) + n/log n. Level i has 2^i nodes, and each costs (n/2^i)/(log n − i). So level i costs n/(log n − i). Adding all levels gives n·(1/1 + 1/2 + ... + 1/log n). This is a harmonic sum with log n terms, so it is about log(log n)."
+  },
+  {
+   "t": "formula",
+   "text": "f(n) = Θ(n^p / log n)  →  T(n) = Θ(n^p · log log n)",
+   "where": "p = log_b a, with constants a ≥ 1, b > 1. This is the k = −1 case."
+  },
+  {
+   "t": "h",
+   "text": "Uneven splits"
+  },
+  {
+   "t": "p",
+   "text": "Take T(n) = T(n/3) + T(2n/3) + n. The two parts have different sizes, so the Master theorem does not fit. Draw the tree."
+  },
+  {
+   "t": "tree",
+   "gap": 40,
+   "root": {
+    "label": "27",
+    "children": [
+     {
+      "label": "9",
+      "children": [
+       {
+        "label": "3"
+       },
+       {
+        "label": "6"
+       }
+      ]
+     },
+     {
+      "label": "18",
+      "children": [
+       {
+        "label": "6"
+       },
+       {
+        "label": "12"
+       }
+      ]
+     }
+    ]
+   },
+   "caption": "First three levels of T(n) = T(n/3) + T(2n/3) + n for n = 27. Every full level adds up to 27 because 1/3 + 2/3 = 1."
+  },
+  {
+   "t": "p",
+   "text": "Each full level costs n. The shortest path has log₃ n levels and the longest has log₁.₅ n levels. Both are Θ(log n), so T(n) = Θ(n log n). If the parts add up to **less** than 1, for example T(n/4) + T(n/2) + n, the levels shrink like n, 0.75n, 0.75²n, ... and the sum is Θ(n)."
+  },
+  {
+   "t": "formula",
+   "text": "T(n) = T(αn) + T(βn) + cn:   α + β < 1 → Θ(n)      α + β = 1 → Θ(n log n)",
+   "where": "Constants 0 < α, β < 1 and c > 0."
+  },
+  {
+   "t": "h",
+   "text": "Square roots: change the variable"
+  },
+  {
+   "t": "p",
+   "text": "With T(√n), the size n does not halve. But its **exponent** does."
+  },
+  {
+   "t": "cells",
+   "rows": [
+    {
+     "label": "n",
+     "cells": [
+      {
+       "v": "65536"
+      },
+      {
+       "v": "256"
+      },
+      {
+       "v": "16"
+      },
+      {
+       "v": "4"
+      },
+      {
+       "v": "2"
+      }
+     ]
+    },
+    {
+     "label": "m = log₂ n",
+     "cells": [
+      {
+       "v": "16",
+       "hl": true
+      },
+      {
+       "v": "8",
+       "hl": true
+      },
+      {
+       "v": "4",
+       "hl": true
+      },
+      {
+       "v": "2",
+       "hl": true
+      },
+      {
+       "v": "1",
+       "hl": true
+      }
+     ]
+    }
+   ],
+   "caption": "Taking square roots starting from 65536 = 2¹⁶. The value drops very fast, while the exponent m = log₂ n is simply halved. It takes 4 = log₂ log₂ 65536 steps to reach 2."
+  },
+  {
+   "t": "p",
+   "text": "So put n = 2^m. Then √n = 2^(m/2). Define S(m) = T(2^m). The recurrence becomes a normal one in m. If a factor √n stands in front of T(√n), first divide the whole equation by n."
+  },
+  {
+   "t": "example",
+   "title": "A square root recurrence",
+   "problem": "Solve T(n) = 2T(√n) + log₂ n.",
+   "steps": [
+    "Put n = 2^m: T(2^m) = 2T(2^(m/2)) + m.",
+    "With S(m) = T(2^m): S(m) = 2S(m/2) + m.",
+    "This is the merge sort recurrence: S(m) = Θ(m log m).",
+    "Go back with m = log n."
+   ],
+   "answer": "Θ(log n · log log n)"
+  },
+  {
+   "t": "h",
+   "text": "Recurrences with T(n−1)"
+  },
+  {
+   "t": "p",
+   "text": "For T(n) = a·T(n−1) + f(n), divide by a^n. The left side becomes S(n) = T(n)/a^n, and S(n) = S(n−1) + f(n)/a^n. That is a plain sum."
+  },
+  {
+   "t": "formula",
+   "text": "T(n)/a^n = T(0) + Σ f(i)/a^i, for i = 1 to n",
+   "where": "Constant a > 0."
+  },
+  {
+   "t": "p",
+   "text": "Example: T(n) = 2T(n−1) + c. The sum c/2 + c/4 + c/8 + ... stays below c, so T(n)/2ⁿ is about constant and T(n) = Θ(2ⁿ). The tree view says the same: the number of calls doubles at each of n levels."
+  },
+  {
+   "t": "example",
+   "title": "Divide by a^n",
+   "problem": "Solve T(n) = 3T(n−1) + 2ⁿ, T(0) = 1.",
+   "steps": [
+    "Divide by 3ⁿ: S(n) = S(n−1) + (2/3)ⁿ, S(0) = 1.",
+    "S(n) = 1 + 2/3 + (2/3)² + ... + (2/3)ⁿ. This is geometric and less than 3.",
+    "Exactly: S(n) = 3 − 2·(2/3)ⁿ, so T(n) = 3^(n+1) − 2^(n+1).",
+    "Check: T(1) = 3·1 + 2 = 5, and 9 − 4 = 5."
+   ],
+   "answer": "Θ(3ⁿ)"
+  },
+  {
+   "t": "h",
+   "text": "Linear recurrences and the characteristic equation"
+  },
+  {
+   "t": "p",
+   "text": "In T(n) = c₁T(n−1) + c₂T(n−2) there is no extra work term. Try T(n) = xⁿ. Dividing by x^(n−2) gives **x² = c₁x + c₂**, the characteristic equation. Each root r gives a solution rⁿ, and any mix A·r₁ⁿ + B·r₂ⁿ is also a solution. The starting values fix A and B. If both roots are the same r, use (A + B·n)·rⁿ."
+  },
+  {
+   "t": "example",
+   "title": "Two roots",
+   "problem": "T(n) = T(n−1) + 6T(n−2), T(0) = 2, T(1) = 1. Find T(n).",
+   "steps": [
+    "x² = x + 6 → x² − x − 6 = 0 → roots 3 and −2.",
+    "T(n) = A·3ⁿ + B·(−2)ⁿ.",
+    "T(0): A + B = 2. T(1): 3A − 2B = 1. So A = 1, B = 1.",
+    "Check: the recurrence gives T(2) = 1 + 12 = 13, and 3² + (−2)² = 13."
+   ],
+   "answer": "T(n) = 3ⁿ + (−2)ⁿ = Θ(3ⁿ)"
+  },
+  {
+   "t": "note",
+   "title": "Always find A and B",
+   "text": "The root with the largest absolute value wins (between 2 and −3 it is −3), but only if its coefficient is not zero. If the starting values make it zero, the other root decides the growth."
+  },
+  {
+   "t": "p",
+   "text": "The call count of recursive Fibonacci, T(n) = T(n−1) + T(n−2) + c, grows with the root of x² = x + 1, which is φ ≈ 1.618. So it is Θ(φⁿ). Here T(n) + c obeys the plain Fibonacci rule, so the constant c changes nothing in the growth."
+  },
+  {
+   "t": "h",
+   "text": "Checking a guess (substitution method)"
+  },
+  {
+   "t": "p",
+   "text": "You can also guess the answer and prove it by induction. For T(n) = 2T(n/2) + n guess T(n) ≤ c·n·log₂ n. Then T(n) ≤ 2·c·(n/2)·(log₂ n − 1) + n = c·n·log₂ n − c·n + n, which is at most c·n·log₂ n when c ≥ 1. Also check a starting value. At n = 1 the guess says T(1) ≤ 0, which is false, so start at n = 2: with T(1) = 1, T(2) = 4 ≤ c·2·1 needs c ≥ 2. So c = 2 works for all n ≥ 2 that are powers of 2. Done."
+  },
+  {
+   "t": "p",
+   "text": "Trap: if you guess T(n) ≤ c·n you get c·n + n. This is **not** ≤ c·n, so the proof fails. You may not say \"it is still O(n)\". The constant c must stay the same."
+  },
+  {
+   "t": "p",
+   "text": "In the exam, for **exact** options, compute T(1), T(2), T(4) and remove options that fail. Do not do this for Θ options, because small n cannot show the difference between n and n log n safely."
+  },
+  {
+   "t": "h",
+   "text": "Check yourself"
+  },
+  {
+   "t": "check",
+   "q": "T(n) = 3T(n/2) + n, T(1) = 1, n a power of 2. Find T(8).",
+   "a": "T(2) = 3·1 + 2 = 5. T(4) = 3·5 + 4 = 19. T(8) = 3·19 + 8 = 65."
+  },
+  {
+   "t": "check",
+   "q": "Solve T(n) = T(n/2) + n and T(n) = 2T(n/2) + n. Why is one Θ(n) and the other Θ(n log n)?",
+   "a": "In the first, there is one node per level and the levels cost n, n/2, n/4, ...: a shrinking sum, Θ(n). In the second, the number of nodes doubles while the size halves, so every one of the log n levels costs n: Θ(n log n)."
+  },
+  {
+   "t": "check",
+   "q": "T(n) = 4T(n−1) − 4T(n−2), T(0) = 1, T(1) = 4. Find T(n).",
+   "a": "x² − 4x + 4 = 0 has the double root 2. T(n) = (A + Bn)·2ⁿ. T(0) = A = 1. T(1) = 2(1 + B) = 4 gives B = 1. So T(n) = (n + 1)·2ⁿ = Θ(n·2ⁿ). Check: T(2) = 16 − 4 = 12 = 3·4."
+  },
+  {
+   "t": "check",
+   "q": "Can the Master theorem solve T(n) = 4T(n/2) + n²·log n? And T(n) = 4T(n/2) + n²/log n?",
+   "a": "p = 2 in both. The first is case 2 with k = 1: Θ(n² (log n)²). The second is not covered by the basic theorem. The special k = −1 case gives Θ(n² log log n)."
+  },
+  {
+   "t": "check",
+   "q": "T(n) = T(n/5) + T(7n/10) + n. Find the order.",
+   "a": "1/5 + 7/10 = 9/10 < 1, so level costs shrink like n, 0.9n, 0.81n, ... and the sum is at most 10n. T(n) = Θ(n)."
+  }
+ ]
+}

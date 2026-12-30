@@ -1,0 +1,1102 @@
+[
+ {
+  "term": "ER model",
+  "full": "Entity-Relationship model",
+  "meaning": "A picture of the things you store (entities), their properties and how they are connected. You draw it before you make tables.",
+  "topic": "dbms-er-model"
+ },
+ {
+  "term": "Entity / entity set",
+  "meaning": "An entity is one thing, such as one student. An entity set is a group of similar entities and is drawn as a rectangle.",
+  "topic": "dbms-er-model"
+ },
+ {
+  "term": "Attribute (ER)",
+  "meaning": "A property of an entity, such as a name. It is drawn as an oval.",
+  "topic": "dbms-er-model"
+ },
+ {
+  "term": "Composite attribute",
+  "meaning": "An attribute with parts, such as an address with city and pin. It becomes several columns.",
+  "topic": "dbms-er-model"
+ },
+ {
+  "term": "Multi-valued attribute",
+  "meaning": "An attribute that can have several values for one entity, such as phones. It needs its own table.",
+  "topic": "dbms-er-model"
+ },
+ {
+  "term": "Derived attribute",
+  "meaning": "An attribute that can be calculated from other data, such as age from the date of birth. It is normally not stored.",
+  "topic": "dbms-er-model"
+ },
+ {
+  "term": "Relationship set",
+  "meaning": "All connections of one kind between entity sets, such as \"student majors in department\". It is drawn as a diamond.",
+  "topic": "dbms-er-model"
+ },
+ {
+  "term": "Degree of a relationship",
+  "meaning": "The number of entity sets that take part: unary 1, binary 2, ternary 3.",
+  "topic": "dbms-er-model"
+ },
+ {
+  "term": "Role",
+  "meaning": "The name of the part that an entity plays in a relationship. You need it when the same entity set takes part twice, such as mentor and mentee.",
+  "topic": "dbms-er-model"
+ },
+ {
+  "term": "Mapping cardinality",
+  "meaning": "How many partners one entity can have at most: 1:1, 1:N, N:1 or M:N.",
+  "topic": "dbms-er-model"
+ },
+ {
+  "term": "Total participation",
+  "meaning": "Every entity of the set takes part in the relationship at least once. It is drawn as a double line.",
+  "topic": "dbms-er-model"
+ },
+ {
+  "term": "Partial participation",
+  "meaning": "Some entities of the set may not take part in the relationship. It is drawn as a single line.",
+  "topic": "dbms-er-model"
+ },
+ {
+  "term": "Weak entity set",
+  "meaning": "An entity set without a key of its own. It is identified by its owner's key plus its partial key.",
+  "topic": "dbms-er-model"
+ },
+ {
+  "term": "Identifying relationship",
+  "meaning": "The relationship that connects a weak entity set to its owner. It is drawn as a double diamond.",
+  "topic": "dbms-er-model"
+ },
+ {
+  "term": "Partial key (discriminator)",
+  "meaning": "The attribute that separates the weak entities of the same owner. It has a dashed underline.",
+  "topic": "dbms-er-model"
+ },
+ {
+  "term": "Specialisation / generalisation",
+  "meaning": "Splitting an entity set into special kinds, or joining similar sets into one higher set. Both give the same ISA picture.",
+  "topic": "dbms-er-model"
+ },
+ {
+  "term": "ISA",
+  "meaning": "The \"is a\" link between a lower and a higher entity set: a student is a person. The lower set inherits all attributes.",
+  "topic": "dbms-er-model"
+ },
+ {
+  "term": "Disjoint / overlapping",
+  "meaning": "In an ISA, disjoint means an entity is in at most one lower set. Overlapping means it may be in several.",
+  "topic": "dbms-er-model"
+ },
+ {
+  "term": "Aggregation",
+  "meaning": "Treating a whole relationship as one entity, so that another relationship can connect to it.",
+  "topic": "dbms-er-model"
+ },
+ {
+  "term": "Relation",
+  "meaning": "A set of tuples with the same attributes, shown as a table. As a set it has no duplicates and no order.",
+  "topic": "dbms-relational-model"
+ },
+ {
+  "term": "Tuple",
+  "meaning": "One row of a relation.",
+  "topic": "dbms-relational-model"
+ },
+ {
+  "term": "Domain",
+  "meaning": "The set of allowed values of an attribute.",
+  "topic": "dbms-relational-model"
+ },
+ {
+  "term": "Degree (arity) of a relation",
+  "meaning": "The number of attributes (columns).",
+  "topic": "dbms-relational-model"
+ },
+ {
+  "term": "Cardinality of a relation",
+  "meaning": "The number of tuples (rows).",
+  "topic": "dbms-relational-model"
+ },
+ {
+  "term": "Schema",
+  "meaning": "The design of a relation: its name and its attributes.",
+  "topic": "dbms-relational-model"
+ },
+ {
+  "term": "Instance",
+  "meaning": "The rows that a relation has at one moment.",
+  "topic": "dbms-relational-model"
+ },
+ {
+  "term": "NULL",
+  "meaning": "A mark for \"no value\": unknown or not applicable. It is not zero and not an empty text.",
+  "topic": "dbms-relational-model"
+ },
+ {
+  "term": "Primary key",
+  "meaning": "The candidate key that the designer chooses to identify the rows. It can never be NULL.",
+  "topic": "dbms-relational-model"
+ },
+ {
+  "term": "Alternate key",
+  "meaning": "A candidate key that was not chosen as the primary key.",
+  "topic": "dbms-relational-model"
+ },
+ {
+  "term": "Foreign key",
+  "meaning": "Attributes that refer to a key of a table, maybe the same table. The value must exist there or be NULL.",
+  "topic": "dbms-relational-model"
+ },
+ {
+  "term": "Entity integrity",
+  "meaning": "The rule that no attribute of a primary key is NULL.",
+  "topic": "dbms-relational-model"
+ },
+ {
+  "term": "Referential integrity",
+  "meaning": "The rule that every foreign key value is NULL or matches an existing key value.",
+  "topic": "dbms-relational-model"
+ },
+ {
+  "term": "Referencing / referenced table",
+  "meaning": "The referencing (child) table has the foreign key. The referenced (parent) table has the key it points to.",
+  "topic": "dbms-relational-model"
+ },
+ {
+  "term": "CHECK constraint",
+  "meaning": "A condition that each row must not make false. If it is unknown because of a NULL, the row is accepted.",
+  "topic": "dbms-relational-model"
+ },
+ {
+  "term": "UNIQUE",
+  "meaning": "A rule that no value repeats in a column. Unlike a primary key, the column may still contain NULL.",
+  "topic": "dbms-relational-model"
+ },
+ {
+  "term": "ON DELETE CASCADE",
+  "meaning": "When a parent row is deleted, all child rows that point to it are deleted too.",
+  "topic": "dbms-relational-model"
+ },
+ {
+  "term": "RESTRICT / NO ACTION",
+  "meaning": "The delete or update of a parent row is refused while child rows still point to it.",
+  "topic": "dbms-relational-model"
+ },
+ {
+  "term": "View",
+  "meaning": "A virtual table that is defined by a stored query. It normally stores no rows.",
+  "topic": "dbms-relational-model"
+ },
+ {
+  "term": "Physical data independence",
+  "meaning": "You can change how data is stored without changing the tables of the logical schema.",
+  "topic": "dbms-relational-model"
+ },
+ {
+  "term": "Logical data independence",
+  "meaning": "You can change the tables without changing the views and programs. It is harder to reach.",
+  "topic": "dbms-relational-model"
+ },
+ {
+  "term": "External / logical / physical level",
+  "meaning": "The three levels of a database: views for users, all relations, and files with indexes.",
+  "topic": "dbms-relational-model"
+ },
+ {
+  "term": "Relational algebra",
+  "meaning": "A set of operations on relations. Each one takes relations and gives back a relation, so you can chain them.",
+  "topic": "dbms-relational-algebra"
+ },
+ {
+  "term": "Procedural / non-procedural",
+  "meaning": "Procedural means you say the steps (algebra). Non-procedural means you only describe the result (calculus).",
+  "topic": "dbms-relational-algebra"
+ },
+ {
+  "term": "σ (selection)",
+  "meaning": "Keeps the rows that pass a condition.",
+  "topic": "dbms-relational-algebra"
+ },
+ {
+  "term": "π (projection)",
+  "meaning": "Keeps some columns and removes duplicate rows.",
+  "topic": "dbms-relational-algebra"
+ },
+ {
+  "term": "ρ (rename)",
+  "meaning": "Gives a relation or its columns a new name. You need it to use one table twice.",
+  "topic": "dbms-relational-algebra"
+ },
+ {
+  "term": "∪, ∩, −",
+  "meaning": "Union (in one or both), intersection (in both) and difference (in the first but not in the second) of two relations.",
+  "topic": "dbms-relational-algebra"
+ },
+ {
+  "term": "Union-compatible",
+  "meaning": "Two relations with the same number of attributes and matching domains. This is needed for union, intersection and difference.",
+  "topic": "dbms-relational-algebra"
+ },
+ {
+  "term": "× (Cartesian product)",
+  "meaning": "Pairs every tuple of one relation with every tuple of the other. The size is m times n.",
+  "topic": "dbms-relational-algebra"
+ },
+ {
+  "term": "⋈ (join)",
+  "meaning": "A product from which only the matching pairs are kept.",
+  "topic": "dbms-relational-algebra"
+ },
+ {
+  "term": "Theta join / equi-join",
+  "meaning": "A theta join uses any condition to match the pairs. An equi-join uses only equality.",
+  "topic": "dbms-relational-algebra"
+ },
+ {
+  "term": "Natural join",
+  "meaning": "A join with equality on all attributes that have the same name. Each common column appears once.",
+  "topic": "dbms-relational-algebra"
+ },
+ {
+  "term": "Outer join (⟕, ⟖, ⟗)",
+  "meaning": "A join that also keeps tuples without a partner from the left, the right or both sides, and fills with NULL.",
+  "topic": "dbms-relational-algebra"
+ },
+ {
+  "term": "⋉ (semijoin)",
+  "meaning": "The tuples of the first relation that have a partner in the second.",
+  "topic": "dbms-relational-algebra"
+ },
+ {
+  "term": "▷ (antijoin)",
+  "meaning": "The tuples of the first relation that have no partner in the second.",
+  "topic": "dbms-relational-algebra"
+ },
+ {
+  "term": "÷ (division)",
+  "meaning": "Finds the values that are paired with every value of a second relation. It answers \"for all\" questions.",
+  "topic": "dbms-relational-algebra"
+ },
+ {
+  "term": "Monotonic operation",
+  "meaning": "An operation whose result never loses a tuple when you add input tuples.",
+  "topic": "dbms-relational-algebra"
+ },
+ {
+  "term": "TRC",
+  "full": "Tuple relational calculus",
+  "meaning": "A language that describes the wanted tuples by a condition: { t | P(t) }.",
+  "topic": "dbms-tuple-calculus"
+ },
+ {
+  "term": "DRC",
+  "full": "Domain relational calculus",
+  "meaning": "A calculus in which each variable stands for one value and not for a whole row.",
+  "topic": "dbms-tuple-calculus"
+ },
+ {
+  "term": "∃ (there exists)",
+  "meaning": "At least one value makes the statement true. It goes together with \"and\".",
+  "topic": "dbms-tuple-calculus"
+ },
+ {
+  "term": "∀ (for all)",
+  "meaning": "Every value makes the statement true. It goes together with \"implies\". Over an empty set it is true.",
+  "topic": "dbms-tuple-calculus"
+ },
+ {
+  "term": "→ (implies)",
+  "meaning": "P → Q means \"if P then Q\". It is false only when P is true and Q is false. (Between attribute sets the same arrow means a functional dependency.)",
+  "topic": "dbms-tuple-calculus"
+ },
+ {
+  "term": "∧, ∨, ¬",
+  "meaning": "The signs for \"and\", \"or\" and \"not\".",
+  "topic": "dbms-tuple-calculus"
+ },
+ {
+  "term": "∈",
+  "meaning": "The sign for \"is in\", for example t ∈ R: t is a tuple of R.",
+  "topic": "dbms-tuple-calculus"
+ },
+ {
+  "term": "Free variable",
+  "meaning": "The variable before the bar in { t | ... }. It carries the answer.",
+  "topic": "dbms-tuple-calculus"
+ },
+ {
+  "term": "Bound variable",
+  "meaning": "A variable that belongs to ∃ or ∀. It is only a helper.",
+  "topic": "dbms-tuple-calculus"
+ },
+ {
+  "term": "Safe expression",
+  "meaning": "A calculus expression whose result uses only values from the relations or constants in it, so it is never infinite.",
+  "topic": "dbms-tuple-calculus"
+ },
+ {
+  "term": "SQL",
+  "full": "Structured Query Language",
+  "meaning": "The standard language for asking and changing data in a relational database.",
+  "topic": "dbms-sql"
+ },
+ {
+  "term": "DDL",
+  "full": "Data definition language",
+  "meaning": "The part of SQL that changes the design: CREATE, ALTER and DROP.",
+  "topic": "dbms-sql"
+ },
+ {
+  "term": "DML",
+  "full": "Data manipulation language",
+  "meaning": "The part of SQL that works on rows: SELECT, INSERT, UPDATE and DELETE.",
+  "topic": "dbms-sql"
+ },
+ {
+  "term": "UNKNOWN (three-valued logic)",
+  "meaning": "The third truth value of SQL. A comparison with NULL gives it, and WHERE does not keep such a row.",
+  "topic": "dbms-sql"
+ },
+ {
+  "term": "DISTINCT",
+  "meaning": "Removes duplicate rows from the result of a SELECT.",
+  "topic": "dbms-sql"
+ },
+ {
+  "term": "Aggregate function",
+  "meaning": "A function that makes one value from many rows: COUNT, SUM, AVG, MIN, MAX. All except COUNT(*) skip NULL.",
+  "topic": "dbms-sql"
+ },
+ {
+  "term": "GROUP BY",
+  "meaning": "Puts rows with equal values into one group. Each group gives one output row.",
+  "topic": "dbms-sql"
+ },
+ {
+  "term": "HAVING",
+  "meaning": "Filters groups after grouping. WHERE filters rows before grouping.",
+  "topic": "dbms-sql"
+ },
+ {
+  "term": "Subquery",
+  "meaning": "A query inside another query.",
+  "topic": "dbms-sql"
+ },
+ {
+  "term": "Correlated subquery",
+  "meaning": "A subquery that uses a column of the outer query. Think of it as running again for each outer row.",
+  "topic": "dbms-sql"
+ },
+ {
+  "term": "Scalar subquery",
+  "meaning": "A subquery used as one single value. It must return at most one row, and no row counts as NULL.",
+  "topic": "dbms-sql"
+ },
+ {
+  "term": "Derived table",
+  "meaning": "A subquery in FROM that is used like a temporary table.",
+  "topic": "dbms-sql"
+ },
+ {
+  "term": "IN / NOT IN",
+  "meaning": "Tests if a value is in a list or is different from all values of it. With a NULL in the list, NOT IN is never TRUE.",
+  "topic": "dbms-sql"
+ },
+ {
+  "term": "ANY (SOME) / ALL",
+  "meaning": "Compares a value with a list. ANY needs one value that fits, ALL needs every value to fit.",
+  "topic": "dbms-sql"
+ },
+ {
+  "term": "EXISTS",
+  "meaning": "TRUE if the subquery returns at least one row. It is never UNKNOWN.",
+  "topic": "dbms-sql"
+ },
+ {
+  "term": "UNION ALL",
+  "meaning": "Puts two results together and keeps all duplicates. UNION removes them.",
+  "topic": "dbms-sql"
+ },
+ {
+  "term": "EXCEPT (MINUS)",
+  "meaning": "The rows of the first query that are not in the second one, without duplicates.",
+  "topic": "dbms-sql"
+ },
+ {
+  "term": "INTERSECT ALL / EXCEPT ALL",
+  "meaning": "Forms that keep duplicates. For m and n copies, INTERSECT ALL keeps the smaller number, and EXCEPT ALL keeps m minus n (at least 0).",
+  "topic": "dbms-sql"
+ },
+ {
+  "term": "LIKE, %, _",
+  "meaning": "LIKE compares text with a pattern. % stands for any number of characters, _ for exactly one.",
+  "topic": "dbms-sql"
+ },
+ {
+  "term": "FD (X → Y)",
+  "full": "Functional dependency",
+  "meaning": "Two rows with the same X always have the same Y. We say that X decides Y.",
+  "topic": "dbms-functional-dependencies"
+ },
+ {
+  "term": "Trivial dependency",
+  "meaning": "A dependency whose right side is already inside its left side. It is always true.",
+  "topic": "dbms-functional-dependencies"
+ },
+ {
+  "term": "Armstrong's axioms",
+  "meaning": "Three rules to get new dependencies: reflexivity, augmentation and transitivity. They are enough for everything.",
+  "topic": "dbms-functional-dependencies"
+ },
+ {
+  "term": "Reflexivity",
+  "meaning": "The axiom that X decides each part of itself.",
+  "topic": "dbms-functional-dependencies"
+ },
+ {
+  "term": "Augmentation",
+  "meaning": "The axiom that you may add the same attributes to both sides of a dependency.",
+  "topic": "dbms-functional-dependencies"
+ },
+ {
+  "term": "Transitivity",
+  "meaning": "The axiom that X → Y and Y → Z give X → Z.",
+  "topic": "dbms-functional-dependencies"
+ },
+ {
+  "term": "Pseudo-transitivity",
+  "meaning": "The rule that X → Y and WY → Z give WX → Z.",
+  "topic": "dbms-functional-dependencies"
+ },
+ {
+  "term": "Sound and complete",
+  "meaning": "Sound: the rules never give a wrong result. Complete: they can reach every correct one.",
+  "topic": "dbms-functional-dependencies"
+ },
+ {
+  "term": "X⁺ (attribute closure)",
+  "meaning": "All attributes that X decides, directly or in several steps.",
+  "topic": "dbms-functional-dependencies"
+ },
+ {
+  "term": "F⁺ (closure of F)",
+  "meaning": "All functional dependencies that follow from the set F.",
+  "topic": "dbms-functional-dependencies"
+ },
+ {
+  "term": "Superkey",
+  "meaning": "A set of attributes that decides all attributes, so it identifies each row.",
+  "topic": "dbms-functional-dependencies"
+ },
+ {
+  "term": "Candidate key",
+  "meaning": "A superkey from which you cannot remove any attribute.",
+  "topic": "dbms-functional-dependencies"
+ },
+ {
+  "term": "Prime attribute",
+  "meaning": "An attribute that is in at least one candidate key. All others are non-prime.",
+  "topic": "dbms-functional-dependencies"
+ },
+ {
+  "term": "Core",
+  "meaning": "The attributes that are on no right side of a dependency. They are in every candidate key.",
+  "topic": "dbms-functional-dependencies"
+ },
+ {
+  "term": "Minimal cover (canonical cover)",
+  "meaning": "An equivalent set of dependencies with single right sides and nothing extra.",
+  "topic": "dbms-functional-dependencies"
+ },
+ {
+  "term": "Equivalent sets of FDs",
+  "meaning": "Two sets from which exactly the same dependencies follow.",
+  "topic": "dbms-functional-dependencies"
+ },
+ {
+  "term": "⊆ (subset)",
+  "meaning": "X ⊆ Y means that everything in X is also in Y.",
+  "topic": "dbms-functional-dependencies"
+ },
+ {
+  "term": "Normalisation",
+  "meaning": "Splitting a table into smaller ones, so that each fact is stored only once.",
+  "topic": "dbms-normal-forms"
+ },
+ {
+  "term": "Redundancy",
+  "meaning": "The same fact is stored more than once.",
+  "topic": "dbms-normal-forms"
+ },
+ {
+  "term": "Anomaly",
+  "meaning": "A problem caused by redundancy when you insert, delete or update rows.",
+  "topic": "dbms-normal-forms"
+ },
+ {
+  "term": "1NF",
+  "full": "First normal form",
+  "meaning": "Every cell has one single value.",
+  "topic": "dbms-normal-forms"
+ },
+ {
+  "term": "2NF",
+  "full": "Second normal form",
+  "meaning": "1NF, and no proper part of a candidate key decides a non-prime attribute.",
+  "topic": "dbms-normal-forms"
+ },
+ {
+  "term": "3NF",
+  "full": "Third normal form",
+  "meaning": "For every non-trivial X → A, X is a superkey or A is prime.",
+  "topic": "dbms-normal-forms"
+ },
+ {
+  "term": "BCNF",
+  "full": "Boyce-Codd normal form",
+  "meaning": "For every non-trivial X → Y, X is a superkey.",
+  "topic": "dbms-normal-forms"
+ },
+ {
+  "term": "4NF",
+  "full": "Fourth normal form",
+  "meaning": "For every non-trivial multivalued dependency X ↠ Y, X is a superkey.",
+  "topic": "dbms-normal-forms"
+ },
+ {
+  "term": "Partial dependency",
+  "meaning": "A proper part of a candidate key decides a non-prime attribute. It breaks 2NF.",
+  "topic": "dbms-normal-forms"
+ },
+ {
+  "term": "Full dependency",
+  "meaning": "A non-prime attribute needs the whole candidate key, not only a part of it.",
+  "topic": "dbms-normal-forms"
+ },
+ {
+  "term": "Transitive dependency",
+  "meaning": "A non-prime attribute depends on the key through a middle attribute that is not a key. It breaks 3NF.",
+  "topic": "dbms-normal-forms"
+ },
+ {
+  "term": "MVD (X ↠ Y)",
+  "full": "Multivalued dependency",
+  "meaning": "The set of Y values depends only on X and not on the other attributes.",
+  "topic": "dbms-normal-forms"
+ },
+ {
+  "term": "Decomposition",
+  "meaning": "Splitting one relation into several smaller ones that together have all its attributes.",
+  "topic": "dbms-normal-forms"
+ },
+ {
+  "term": "Lossless join",
+  "meaning": "After the split, joining the parts gives back exactly the original rows, with nothing extra.",
+  "topic": "dbms-normal-forms"
+ },
+ {
+  "term": "Lossy decomposition",
+  "meaning": "A split after which the join gives extra rows, so you no longer know which rows were real.",
+  "topic": "dbms-normal-forms"
+ },
+ {
+  "term": "Dependency preserving",
+  "meaning": "All given dependencies can be checked inside the small tables, without a join.",
+  "topic": "dbms-normal-forms"
+ },
+ {
+  "term": "Chase",
+  "meaning": "A table test that shows if a split into any number of parts is lossless.",
+  "topic": "dbms-normal-forms"
+ },
+ {
+  "term": "3NF synthesis",
+  "meaning": "A method that builds 3NF tables from a minimal cover. It is lossless and preserves the dependencies.",
+  "topic": "dbms-normal-forms"
+ },
+ {
+  "term": "Block",
+  "meaning": "The fixed piece in which the disk is read and written. The cost of a database operation is counted in blocks.",
+  "topic": "dbms-file-organization"
+ },
+ {
+  "term": "Blocking factor",
+  "meaning": "The number of records that fit in one block.",
+  "topic": "dbms-file-organization"
+ },
+ {
+  "term": "Spanned / unspanned records",
+  "meaning": "Spanned records may cross from one block to the next. Unspanned records may not.",
+  "topic": "dbms-file-organization"
+ },
+ {
+  "term": "Heap file",
+  "meaning": "A file with records in any order. Inserting is cheap, searching needs a scan.",
+  "topic": "dbms-file-organization"
+ },
+ {
+  "term": "Sorted file",
+  "meaning": "A file with records in the order of a field. It allows binary search and quick range queries.",
+  "topic": "dbms-file-organization"
+ },
+ {
+  "term": "Hash file",
+  "meaning": "A file in which a hash function of the key gives the bucket of a record.",
+  "topic": "dbms-file-organization"
+ },
+ {
+  "term": "Bucket",
+  "meaning": "One or more blocks that hold the records with the same hash result.",
+  "topic": "dbms-file-organization"
+ },
+ {
+  "term": "Overflow block",
+  "meaning": "An extra block that is chained to a full bucket.",
+  "topic": "dbms-file-organization"
+ },
+ {
+  "term": "Static hashing",
+  "meaning": "Hashing with a fixed number of buckets. It becomes slow when the file grows a lot.",
+  "topic": "dbms-file-organization"
+ },
+ {
+  "term": "Extendable hashing",
+  "meaning": "Hashing with a directory of pointers. A full bucket is split, and the directory doubles when needed. (Background only.)",
+  "topic": "dbms-file-organization"
+ },
+ {
+  "term": "Linear hashing",
+  "meaning": "Hashing without a directory. Buckets are split one after another in a fixed order. (Background only.)",
+  "topic": "dbms-file-organization"
+ },
+ {
+  "term": "Index",
+  "meaning": "A small file of pairs (search key, pointer) that leads you to the right block.",
+  "topic": "dbms-file-organization"
+ },
+ {
+  "term": "Search key",
+  "meaning": "The attribute by which you search with an index. It need not be a key of the table.",
+  "topic": "dbms-file-organization"
+ },
+ {
+  "term": "Dense index",
+  "meaning": "An index with an entry for every search-key value.",
+  "topic": "dbms-file-organization"
+ },
+ {
+  "term": "Sparse index",
+  "meaning": "An index with entries for only some values, usually one per block. The file must be sorted on this field.",
+  "topic": "dbms-file-organization"
+ },
+ {
+  "term": "Primary index",
+  "meaning": "An index on the key by which the file is sorted. It has one entry per block.",
+  "topic": "dbms-file-organization"
+ },
+ {
+  "term": "Clustering index",
+  "meaning": "An index on a non-key field by which the file is sorted. It has one entry per different value.",
+  "topic": "dbms-file-organization"
+ },
+ {
+  "term": "Secondary index",
+  "meaning": "An index on a field by which the file is not sorted. It must be dense.",
+  "topic": "dbms-file-organization"
+ },
+ {
+  "term": "Unclustered index",
+  "meaning": "An index whose order is different from the order of the records in the file. Reading many records through it is slow.",
+  "topic": "dbms-file-organization"
+ },
+ {
+  "term": "Fan-out",
+  "meaning": "The number of index entries, or child pointers, in one block.",
+  "topic": "dbms-file-organization"
+ },
+ {
+  "term": "Multilevel index",
+  "meaning": "An index on an index, repeated until the top level is one block.",
+  "topic": "dbms-file-organization"
+ },
+ {
+  "term": "Block pointer / record pointer",
+  "meaning": "A block pointer is the address of a block. A record pointer is the address of one record.",
+  "topic": "dbms-file-organization"
+ },
+ {
+  "term": "⌈x⌉ / ⌊x⌋",
+  "meaning": "Ceiling and floor: x rounded up and x rounded down to a whole number.",
+  "topic": "dbms-file-organization"
+ },
+ {
+  "term": "B tree",
+  "meaning": "A balanced search tree on disk in which every key appears once and every node has record pointers.",
+  "topic": "dbms-btree-bplus"
+ },
+ {
+  "term": "B+ tree",
+  "meaning": "A balanced search tree on disk with all record pointers in the leaves, which are linked. Inner keys are only guides.",
+  "topic": "dbms-btree-bplus"
+ },
+ {
+  "term": "Order p",
+  "meaning": "In this chapter: the largest number of child pointers in a node. Books differ, so read the definition in the question.",
+  "topic": "dbms-btree-bplus"
+ },
+ {
+  "term": "Balanced tree",
+  "meaning": "A tree with all leaves at the same level.",
+  "topic": "dbms-btree-bplus"
+ },
+ {
+  "term": "Internal node",
+  "meaning": "A node that is not a leaf. In a B+ tree it has only keys and child pointers.",
+  "topic": "dbms-btree-bplus"
+ },
+ {
+  "term": "Leaf",
+  "meaning": "A node at the lowest level. In a B+ tree it has the keys with record pointers and a link to the next leaf.",
+  "topic": "dbms-btree-bplus"
+ },
+ {
+  "term": "Split",
+  "meaning": "Dividing a node with too many keys into two nodes and sending one key up.",
+  "topic": "dbms-btree-bplus"
+ },
+ {
+  "term": "Borrow (redistribution)",
+  "meaning": "A node with too few keys takes one from a neighbour that has more than the minimum.",
+  "topic": "dbms-btree-bplus"
+ },
+ {
+  "term": "Merge",
+  "meaning": "Two neighbour nodes become one because both have few keys.",
+  "topic": "dbms-btree-bplus"
+ },
+ {
+  "term": "Predecessor / successor",
+  "meaning": "The largest key before a key, and the smallest key after it.",
+  "topic": "dbms-btree-bplus"
+ },
+ {
+  "term": "Range search",
+  "meaning": "A search for all keys between two values.",
+  "topic": "dbms-btree-bplus"
+ },
+ {
+  "term": "Bulk loading",
+  "meaning": "Building a B+ tree from sorted entries level by level, starting with the leaves.",
+  "topic": "dbms-btree-bplus"
+ },
+ {
+  "term": "Transaction",
+  "meaning": "A group of operations that belong together as one unit of work.",
+  "topic": "dbms-transactions"
+ },
+ {
+  "term": "ACID",
+  "full": "Atomicity, consistency, isolation, durability",
+  "meaning": "The four promises that a database gives for transactions.",
+  "topic": "dbms-transactions"
+ },
+ {
+  "term": "Atomicity",
+  "meaning": "A transaction happens completely or not at all.",
+  "topic": "dbms-transactions"
+ },
+ {
+  "term": "Consistency",
+  "meaning": "A transaction takes a correct database to a correct database.",
+  "topic": "dbms-transactions"
+ },
+ {
+  "term": "Isolation",
+  "meaning": "Transactions do not see the half-done work of each other.",
+  "topic": "dbms-transactions"
+ },
+ {
+  "term": "Durability",
+  "meaning": "After the commit, the effect stays even after a crash.",
+  "topic": "dbms-transactions"
+ },
+ {
+  "term": "Commit / abort",
+  "meaning": "Commit ends a transaction with success. Abort gives up and undoes all its changes.",
+  "topic": "dbms-transactions"
+ },
+ {
+  "term": "Rollback",
+  "meaning": "Undoing the changes of a transaction.",
+  "topic": "dbms-transactions"
+ },
+ {
+  "term": "Schedule",
+  "meaning": "The order in which the operations of several transactions run.",
+  "topic": "dbms-transactions"
+ },
+ {
+  "term": "Serial schedule",
+  "meaning": "A schedule in which each transaction finishes before the next one starts.",
+  "topic": "dbms-transactions"
+ },
+ {
+  "term": "Serialisable",
+  "meaning": "A schedule with the same effect as some serial schedule.",
+  "topic": "dbms-transactions"
+ },
+ {
+  "term": "Conflicting operations",
+  "meaning": "Two operations of different transactions on the same item, at least one of them a write.",
+  "topic": "dbms-transactions"
+ },
+ {
+  "term": "Conflict equivalent",
+  "meaning": "Two schedules with the same operations in which every conflicting pair is in the same order.",
+  "topic": "dbms-transactions"
+ },
+ {
+  "term": "Conflict serialisable",
+  "meaning": "The conflicts are in the same order as in some serial schedule. The precedence graph has no cycle.",
+  "topic": "dbms-transactions"
+ },
+ {
+  "term": "Precedence graph",
+  "meaning": "A graph with one node per transaction and an edge Ti → Tj if a conflicting operation of Ti comes first.",
+  "topic": "dbms-transactions"
+ },
+ {
+  "term": "Topological order",
+  "meaning": "An order of the nodes of a graph that respects every edge. It exists only if there is no cycle.",
+  "topic": "dbms-transactions"
+ },
+ {
+  "term": "View serialisable",
+  "meaning": "Some serial schedule has the same initial reads, the same reads-from pairs and the same final writes.",
+  "topic": "dbms-transactions"
+ },
+ {
+  "term": "View equivalent",
+  "meaning": "Two schedules with the same initial reads, the same reads-from pairs and the same final writes.",
+  "topic": "dbms-transactions"
+ },
+ {
+  "term": "Reads from",
+  "meaning": "Tj reads from Ti if Tj reads a value that Ti was the last to write.",
+  "topic": "dbms-transactions"
+ },
+ {
+  "term": "Blind write",
+  "meaning": "A write of an item that the transaction has not read before.",
+  "topic": "dbms-transactions"
+ },
+ {
+  "term": "Dirty read",
+  "meaning": "Reading a value that was written by a transaction that has not committed yet.",
+  "topic": "dbms-transactions"
+ },
+ {
+  "term": "Lost update",
+  "meaning": "One transaction overwrites the change of another without having seen it.",
+  "topic": "dbms-transactions"
+ },
+ {
+  "term": "Unrepeatable read",
+  "meaning": "Reading an item twice in one transaction and getting two different values.",
+  "topic": "dbms-transactions"
+ },
+ {
+  "term": "Phantom",
+  "meaning": "New rows appear when the same query runs again, because another transaction inserted them.",
+  "topic": "dbms-transactions"
+ },
+ {
+  "term": "Recoverable schedule",
+  "meaning": "If Tj reads from Ti, then Ti commits before Tj commits.",
+  "topic": "dbms-transactions"
+ },
+ {
+  "term": "Cascading rollback",
+  "meaning": "One abort forces the rollback of others that have read its values.",
+  "topic": "dbms-transactions"
+ },
+ {
+  "term": "Cascadeless schedule",
+  "meaning": "Transactions read only values of committed transactions, so there is no cascading rollback.",
+  "topic": "dbms-transactions"
+ },
+ {
+  "term": "Strict schedule",
+  "meaning": "Nobody reads or writes an item until its last writer has committed or aborted.",
+  "topic": "dbms-transactions"
+ },
+ {
+  "term": "Compensating transaction",
+  "meaning": "A new transaction that reverses the effect of a committed one.",
+  "topic": "dbms-transactions"
+ },
+ {
+  "term": "Isolation level",
+  "meaning": "A setting that says which reading problems are allowed, from read uncommitted to serialisable.",
+  "topic": "dbms-transactions"
+ },
+ {
+  "term": "NP-complete",
+  "meaning": "A class of problems for which nobody knows a method that is always fast. The view test belongs to it.",
+  "topic": "dbms-transactions"
+ },
+ {
+  "term": "Concurrency control",
+  "meaning": "The rules by which a database lets transactions run at the same time without spoiling each other.",
+  "topic": "dbms-concurrency-control"
+ },
+ {
+  "term": "S lock",
+  "full": "Shared lock",
+  "meaning": "A lock for reading. Several transactions can hold it on the same item.",
+  "topic": "dbms-concurrency-control"
+ },
+ {
+  "term": "X lock",
+  "full": "Exclusive lock",
+  "meaning": "A lock for reading and writing. Only one transaction can hold it.",
+  "topic": "dbms-concurrency-control"
+ },
+ {
+  "term": "2PL",
+  "full": "Two-phase locking",
+  "meaning": "After a transaction has released its first lock, it may not take a new one.",
+  "topic": "dbms-concurrency-control"
+ },
+ {
+  "term": "Growing / shrinking phase",
+  "meaning": "In 2PL, first only locks are taken (growing), then locks are only released (shrinking).",
+  "topic": "dbms-concurrency-control"
+ },
+ {
+  "term": "Lock point",
+  "meaning": "The moment when a transaction has its last lock. The order of the lock points is a serial order.",
+  "topic": "dbms-concurrency-control"
+ },
+ {
+  "term": "Strict 2PL",
+  "meaning": "2PL in which X locks are held until commit or abort. It stops cascading rollback, but not deadlock.",
+  "topic": "dbms-concurrency-control"
+ },
+ {
+  "term": "Rigorous 2PL",
+  "meaning": "2PL in which all locks are held until commit or abort.",
+  "topic": "dbms-concurrency-control"
+ },
+ {
+  "term": "Conservative (static) 2PL",
+  "meaning": "2PL in which all locks are taken before the start. It has no deadlock.",
+  "topic": "dbms-concurrency-control"
+ },
+ {
+  "term": "Lock conversion",
+  "meaning": "Changing S to X (upgrade) in the growing phase or X to S (downgrade) in the shrinking phase.",
+  "topic": "dbms-concurrency-control"
+ },
+ {
+  "term": "Deadlock",
+  "meaning": "Transactions wait for each other in a circle, so none can go on.",
+  "topic": "dbms-concurrency-control"
+ },
+ {
+  "term": "Wait-for graph",
+  "meaning": "A graph with an edge Ti → Tj if Ti waits for a lock of Tj. A cycle means deadlock.",
+  "topic": "dbms-concurrency-control"
+ },
+ {
+  "term": "Starvation",
+  "meaning": "One transaction never gets its turn, although others go on.",
+  "topic": "dbms-concurrency-control"
+ },
+ {
+  "term": "Wait-die",
+  "meaning": "An older transaction waits for a younger one. A younger one that asks an older one is rolled back.",
+  "topic": "dbms-concurrency-control"
+ },
+ {
+  "term": "Wound-wait",
+  "meaning": "An older transaction rolls back the younger holder of a lock. A younger one that asks an older one waits.",
+  "topic": "dbms-concurrency-control"
+ },
+ {
+  "term": "Timestamp",
+  "meaning": "A number given at the start of a transaction. A smaller number means older.",
+  "topic": "dbms-concurrency-control"
+ },
+ {
+  "term": "R-TS / W-TS",
+  "full": "Read timestamp / write timestamp",
+  "meaning": "The largest timestamp of a transaction that has read, or written, an item.",
+  "topic": "dbms-concurrency-control"
+ },
+ {
+  "term": "Timestamp ordering",
+  "meaning": "A protocol without locks. An operation that comes too late for the timestamp order causes a rollback.",
+  "topic": "dbms-concurrency-control"
+ },
+ {
+  "term": "Thomas write rule",
+  "meaning": "A write that is too old is skipped, if no younger transaction has read the item.",
+  "topic": "dbms-concurrency-control"
+ },
+ {
+  "term": "Validation (optimistic) protocol",
+  "meaning": "Transactions run freely on private copies and are checked for conflicts only at the end.",
+  "topic": "dbms-concurrency-control"
+ },
+ {
+  "term": "Tree protocol",
+  "meaning": "A locking protocol for items in a tree. After the first lock you may lock a node only if you hold its parent.",
+  "topic": "dbms-concurrency-control"
+ },
+ {
+  "term": "Multiple granularity",
+  "meaning": "Locks of different sizes: on the database, on a table or on a row.",
+  "topic": "dbms-concurrency-control"
+ },
+ {
+  "term": "IS / IX / SIX",
+  "full": "Intention shared / intention exclusive / shared with intention exclusive",
+  "meaning": "Locks on a larger unit which say that the transaction has or wants locks further down.",
+  "topic": "dbms-concurrency-control"
+ },
+ {
+  "term": "Log",
+  "meaning": "A file on disk that lists every change with its old and new value.",
+  "topic": "dbms-concurrency-control"
+ },
+ {
+  "term": "WAL",
+  "full": "Write-ahead logging",
+  "meaning": "The log record must be on disk before the changed data is.",
+  "topic": "dbms-concurrency-control"
+ },
+ {
+  "term": "Undo / redo",
+  "meaning": "Undo puts old values back for transactions without a commit. Redo writes the new values again for committed ones.",
+  "topic": "dbms-concurrency-control"
+ },
+ {
+  "term": "Deferred / immediate update",
+  "meaning": "Deferred: nothing is written to the database before the commit. Immediate: changes may be written earlier.",
+  "topic": "dbms-concurrency-control"
+ },
+ {
+  "term": "Checkpoint",
+  "meaning": "A moment when all changed data is written to disk, so that recovery need not read the whole log.",
+  "topic": "dbms-concurrency-control"
+ },
+ {
+  "term": "Idempotent",
+  "meaning": "Doing it twice gives the same result as doing it once.",
+  "topic": "dbms-concurrency-control"
+ }
+]

@@ -1,0 +1,646 @@
+{
+ "id": "compiler-sdt",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "A tree is not yet a meaning"
+  },
+  {
+   "t": "p",
+   "text": "The parser gives a tree. It shows that `2 + 3 * 4` is a sum of 2 and a product. But the compiler needs more: the value or type of each part, the code for it, error messages. **Syntax-directed translation** does this work by following the grammar: every rule of the grammar gets small calculations that say what to do when this rule is used."
+  },
+  {
+   "t": "p",
+   "text": "Two terms first. An **attribute** is a piece of information stored at a node of the parse tree, such as a value, a type or a piece of code. We write X.a for attribute a of symbol X. A **semantic rule** says how to compute an attribute."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**SDD** (syntax-directed definition) = grammar + attributes + semantic rules. It says **what** to compute, and the order is left open.",
+    "**SDT scheme** (syntax-directed translation scheme) = grammar with program pieces `{ … }` written inside the right sides. It also says **when** each piece runs."
+   ]
+  },
+  {
+   "t": "table",
+   "head": [
+    "Rule",
+    "Semantic rule"
+   ],
+   "rows": [
+    [
+     "E → E₁ + T",
+     "E.val = E₁.val + T.val"
+    ],
+    [
+     "E → T",
+     "E.val = T.val"
+    ],
+    [
+     "T → T₁ * F",
+     "T.val = T₁.val × F.val"
+    ],
+    [
+     "T → F",
+     "T.val = F.val"
+    ],
+    [
+     "F → digit",
+     "F.val = digit.lexval"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The small numbers only tell equal names apart: in E → E₁ + T both are the variable E. `lexval` is the value that the lexer gives with the token. A parse tree with the attribute values written in is called an **annotated parse tree**:"
+  },
+  {
+   "t": "tree",
+   "caption": "Annotated parse tree for 2 + 3 * 4. Values go from the leaves up to the root.",
+   "root": {
+    "label": "E = 14",
+    "shape": "box",
+    "children": [
+     {
+      "label": "E = 2",
+      "shape": "box",
+      "children": [
+       {
+        "label": "T = 2",
+        "shape": "box",
+        "children": [
+         {
+          "label": "F = 2",
+          "shape": "box",
+          "children": [
+           {
+            "label": "2"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "+"
+     },
+     {
+      "label": "T = 12",
+      "shape": "box",
+      "children": [
+       {
+        "label": "T = 3",
+        "shape": "box",
+        "children": [
+         {
+          "label": "F = 3",
+          "shape": "box",
+          "children": [
+           {
+            "label": "3"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "label": "*"
+       },
+       {
+        "label": "F = 4",
+        "shape": "box",
+        "children": [
+         {
+          "label": "4"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "t": "h",
+   "text": "Two directions: synthesized and inherited"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "A **synthesized** attribute of a node is computed from its children (or from other attributes of the node itself). Information goes **up**. In a rule A → XY, A.s = … is synthesized.",
+    "An **inherited** attribute of a node is computed from its parent, its brothers and sisters (siblings), or itself. Information goes **down or sideways**. In a rule A → XY, X.i = … or Y.i = … is inherited."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Quick test: look at the left side of the \"=\". Does the attribute belong to the head of the grammar rule? Synthesized. To a symbol of the right side? Inherited. The name (.val, .type, .i) tells you nothing. Terminals have only synthesized attributes; the lexer gives them."
+  },
+  {
+   "t": "p",
+   "text": "Why do we need inherited attributes? Take `int a, b;`. The word int is far away from b. The type must travel to b from the left:"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Rule",
+    "Semantic rules"
+   ],
+   "rows": [
+    [
+     "D → T id R",
+     "R.t = T.type;  enter(id, T.type)"
+    ],
+    [
+     "T → int",
+     "T.type = integer"
+    ],
+    [
+     "R → , id R₁",
+     "R₁.t = R.t;  enter(id, R.t)"
+    ],
+    [
+     "R → ;",
+     "(nothing)"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "`enter` writes the type of a name into the symbol table. T.type is synthesized. R.t is inherited: it belongs to a symbol on the right side."
+  },
+  {
+   "t": "graph",
+   "caption": "How the type flows for int a, b; . An arrow from x to y means y needs x. Dashed lines are the parse tree.",
+   "nodes": [
+    {
+     "id": "D",
+     "label": "D",
+     "x": 1.5,
+     "y": 0
+    },
+    {
+     "id": "T",
+     "label": "T.type",
+     "x": 0,
+     "y": 1,
+     "shape": "box"
+    },
+    {
+     "id": "a",
+     "label": "a",
+     "x": 1.5,
+     "y": 1
+    },
+    {
+     "id": "R",
+     "label": "R.t",
+     "x": 3,
+     "y": 1,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "b",
+     "label": "b",
+     "x": 3,
+     "y": 2
+    },
+    {
+     "id": "R1",
+     "label": "R₁.t",
+     "x": 4.5,
+     "y": 2,
+     "shape": "box",
+     "hl": true
+    }
+   ],
+   "edges": [
+    {
+     "from": "D",
+     "to": "T",
+     "label": "",
+     "dir": false,
+     "dash": true
+    },
+    {
+     "from": "D",
+     "to": "a",
+     "label": "",
+     "dir": false,
+     "dash": true
+    },
+    {
+     "from": "D",
+     "to": "R",
+     "label": "",
+     "dir": false,
+     "dash": true
+    },
+    {
+     "from": "R",
+     "to": "b",
+     "label": "",
+     "hl": true
+    },
+    {
+     "from": "T",
+     "to": "a",
+     "label": "",
+     "hl": true
+    },
+    {
+     "from": "T",
+     "to": "R",
+     "label": "",
+     "hl": true,
+     "curve": 0.45
+    },
+    {
+     "from": "R",
+     "to": "R1",
+     "label": "",
+     "hl": true
+    }
+   ]
+  },
+  {
+   "t": "h",
+   "text": "In which order? The dependency graph"
+  },
+  {
+   "t": "p",
+   "text": "An attribute can be computed only after everything it needs. Draw a node for each attribute and an arrow from x to y if y uses x. This is the **dependency graph**. Any order in which all arrows go forward (a **topological order**) is correct. If the graph has a **cycle**, no order exists. Example of a cycle: A → B with A.s = B.i and B.i = A.s + 1."
+  },
+  {
+   "t": "p",
+   "text": "To build this graph for every program would be slow. So we use two classes of SDDs for which the order is known in advance."
+  },
+  {
+   "t": "h",
+   "text": "S-attributed and L-attributed"
+  },
+  {
+   "t": "p",
+   "text": "An SDD is **S-attributed** if it has only synthesized attributes. Then every node needs only its children, so any bottom-up order works."
+  },
+  {
+   "t": "p",
+   "text": "An SDD is **L-attributed** if information never goes from right to left between brothers. Exactly: for a rule A → X₁X₂…Xₙ, an inherited attribute of Xⱼ may use only"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "inherited attributes of the head A,",
+    "any attributes of the symbols to its **left**, X₁ … Xⱼ₋₁,",
+    "attributes of Xⱼ itself, if that makes no cycle."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Synthesized attributes are allowed too, so **every S-attributed SDD is also L-attributed**. The reverse is false. Why may Xⱼ not use a **synthesized** attribute of A? Because that value is ready only after all children, also Xⱼ, are finished."
+  },
+  {
+   "t": "p",
+   "text": "L-attributed SDDs can always be computed in **one walk** through the tree, depth first, from left to right: when you go down into a node, compute its inherited attributes; when you come back up, compute its synthesized ones. At the moment you go into Xⱼ, all it needs is ready."
+  },
+  {
+   "t": "example",
+   "title": "Classify four rules",
+   "problem": "For A → BC, with .i and .s as names only: (1) B.i = A.i; C.i = B.s; A.s = C.s. (2) B.i = C.s; A.s = B.s. (3) A.s = B.s × C.s. (4) C.i = A.s; A.s = B.s. Which are S-attributed, which L-attributed? In (1), (2) and (4) take A.i as inherited and all .s as synthesized.",
+   "steps": [
+    "(1) B.i and C.i belong to right-side symbols: inherited, so not S-attributed. B.i uses the head's inherited attribute, C.i uses the left brother. L-attributed.",
+    "(2) B.i uses C.s, a brother to the **right**. Not L-attributed, not S-attributed.",
+    "(3) Only the head gets a value. S-attributed, so also L-attributed.",
+    "(4) C.i uses a synthesized attribute of the head. Not L-attributed by the definition, although an order exists here (B.s, A.s, C.i)."
+   ],
+   "answer": "(1) only L; (2) neither; (3) both; (4) neither"
+  },
+  {
+   "t": "h",
+   "text": "Computing while parsing"
+  },
+  {
+   "t": "p",
+   "text": "An S-attributed SDD fits an **LR parser** perfectly. Keep the values on a stack beside the states. When the parser reduces by E → E + T, the values of E, + and T are on top. Take them off, compute, and push the result for the new E."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Value stack before",
+    "Reduction",
+    "Value stack after"
+   ],
+   "rows": [
+    [
+     "2",
+     "F → digit, T → F, E → T",
+     "2"
+    ],
+    [
+     "2 + 3",
+     "F → digit, T → F",
+     "2 + 3"
+    ],
+    [
+     "2 + 3 * 4",
+     "F → digit",
+     "2 + 3 * 4"
+    ],
+    [
+     "2 + 3 * 4",
+     "T → T * F",
+     "2 + 12"
+    ],
+    [
+     "2 + 12",
+     "E → E + T",
+     "14"
+    ]
+   ]
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Bottom-up**: every S-attributed SDD on an LR grammar can be computed during the parse.",
+    "**Top-down**: every L-attributed SDD on an LL(1) grammar can be computed during the parse. In recursive descent, inherited attributes are the parameters of the procedures and synthesized attributes are the return values.",
+    "An L-attributed SDD on an **LR** grammar can **not always** be computed bottom-up: the parser does not yet know which rule it is in when the inherited value is needed."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "An **attribute grammar** is an SDD whose rules have no side effects: they only compute values. Printing and writing to the symbol table are side effects."
+  },
+  {
+   "t": "h",
+   "text": "Actions inside rules"
+  },
+  {
+   "t": "p",
+   "text": "In an SDT scheme the position of `{ … }` matters: the action runs when everything to its left has been processed. If all actions stand at the **end** of their rules, the scheme is called **postfix**, and an LR parser runs each action at the moment of the reduction."
+  },
+  {
+   "t": "code",
+   "code": "E → E + T   { print(\"+\") }\nE → E - T   { print(\"-\") }\nE → T\nT → T * F   { print(\"*\") }\nT → F\nF → digit   { print(digit.lexval) }"
+  },
+  {
+   "t": "example",
+   "title": "Infix to postfix",
+   "problem": "What does this scheme print for 7 - 3 + 2 * 4?",
+   "steps": [
+    "Follow the reductions in order. F → 7: print 7.",
+    "F → 3: print 3. Then E → E - T: print -.",
+    "F → 2: print 2. F → 4: print 4. T → T * F: print *.",
+    "E → E + T: print +."
+   ],
+   "answer": "7 3 - 2 4 * +. This is **postfix** form: each operator comes after its two operands."
+  },
+  {
+   "t": "p",
+   "text": "If an action stands in the middle, draw it as an extra leaf of the tree and walk depth first, left to right. Take S → a {print 1} S {print 2} | b {print 3} and the input a a b:"
+  },
+  {
+   "t": "tree",
+   "caption": "Actions as leaves (highlighted). The walk meets them in the order 1, 1, 3, 2, 2.",
+   "root": {
+    "label": "S",
+    "children": [
+     {
+      "label": "a"
+     },
+     {
+      "label": "1",
+      "shape": "box",
+      "hl": true
+     },
+     {
+      "label": "S",
+      "children": [
+       {
+        "label": "a"
+       },
+       {
+        "label": "1",
+        "shape": "box",
+        "hl": true
+       },
+       {
+        "label": "S",
+        "children": [
+         {
+          "label": "b"
+         },
+         {
+          "label": "3",
+          "shape": "box",
+          "hl": true
+         }
+        ]
+       },
+       {
+        "label": "2",
+        "shape": "box",
+        "hl": true
+       }
+      ]
+     },
+     {
+      "label": "2",
+      "shape": "box",
+      "hl": true
+     }
+    ]
+   }
+  },
+  {
+   "t": "p",
+   "text": "A bottom-up parser cannot run an action in the middle of a rule directly. The trick is a **marker**: a new variable M with the rule M → ε and the action at its end. This can add conflicts to an LR grammar."
+  },
+  {
+   "t": "h",
+   "text": "When left recursion is removed"
+  },
+  {
+   "t": "p",
+   "text": "A top-down parser cannot use E → E - T. After the repair the grammar is E → T R, R → - T R | ε. The minus signs now hang on the right, but the result must still be grouped from the left. An inherited attribute carries the result so far:"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Rule",
+    "Semantic rules"
+   ],
+   "rows": [
+    [
+     "E → T R",
+     "R.i = T.val;  E.val = R.s"
+    ],
+    [
+     "R → - T R₁",
+     "R₁.i = R.i - T.val;  R.s = R₁.s"
+    ],
+    [
+     "R → ε",
+     "R.s = R.i"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "For 8 - 3 - 2: R.i = 8, then 8 - 3 = 5, then 5 - 2 = 3. At R → ε the value turns around and is passed up: 3. Correct, because (8 - 3) - 2 = 3. The wrong grouping 8 - (3 - 2) would give 7."
+  },
+  {
+   "t": "h",
+   "text": "Reading precedence from the grammar"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "An operator that is **farther** from the start symbol (deeper in the grammar) is done **first**: it binds tighter.",
+    "**Left recursive** rule (T → T * F): groups from the left. **Right recursive** rule (T → F & T): groups from the right."
+   ]
+  },
+  {
+   "t": "example",
+   "title": "Strange operator signs",
+   "problem": "E → E₁ # T {E₁.val - T.val} | T;  T → F & T₁ {F.val - T₁.val} | F;  F → num. Find the value of 20 # 9 & 4 & 1 # 3.",
+   "steps": [
+    "Both signs mean minus here. Never use the meaning you know from C.",
+    "& is deeper, so it is done first. It is right recursive: 9 & (4 & 1) = 9 - (4 - 1) = 6.",
+    "# is left recursive: (20 # 6) # 3 = (20 - 6) - 3 = 11."
+   ],
+   "answer": "11"
+  },
+  {
+   "t": "h",
+   "text": "Useful patterns"
+  },
+  {
+   "t": "p",
+   "text": "**Value of a binary number.** If you read bits from the left, each new bit doubles what you had:"
+  },
+  {
+   "t": "formula",
+   "text": "I → I₁ B:  I.val = 2 × I₁.val + B.val        I → B:  I.val = B.val",
+   "where": "B.val is 0 or 1. Highest bit first. For 101: 1, then 2×1+0 = 2, then 2×2+1 = 5."
+  },
+  {
+   "t": "p",
+   "text": "**Value of the bits after the point.** Here the rule is right recursive. The first bit is worth 1/2, and everything after it is half as much as it would be alone:"
+  },
+  {
+   "t": "formula",
+   "text": "F → B F₁:  F.val = (B.val + F₁.val) / 2        F → B:  F.val = B.val / 2",
+   "where": "For .11: the last bit gives 0.5, then (1 + 0.5)/2 = 0.75. So 101.11 = 5.75. Compute from the last bit back to the first."
+  },
+  {
+   "t": "example",
+   "title": "An ε-rule that starts the count",
+   "problem": "S → ( S₁ ) S₂ {S.d = max(S₁.d + 1, S₂.d); S.c = S₁.c + S₂.c + 1} | ε {S.d = 0; S.c = 0}. Find S.d and S.c for ( ( ) ( ) ) ( ).",
+   "steps": [
+    "Empty S: d = 0, c = 0.",
+    "A single pair ( ): d = max(0 + 1, 0) = 1, c = 1.",
+    "( ) ( ): S₁ is empty and S₂ is ( ): d = max(1, 1) = 1, c = 0 + 1 + 1 = 2.",
+    "The whole: S₁ = ( ) ( ), S₂ = ( ): d = max(1 + 1, 1) = 2, c = 2 + 1 + 1 = 4.",
+    "So d is the greatest depth and c the number of pairs."
+   ],
+   "answer": "S.d = 2, S.c = 4"
+  },
+  {
+   "t": "p",
+   "text": "**Building a tree.** Most compilers use the SDD to build an **abstract syntax tree** (AST, or just syntax tree): E.node = Node(\"+\", E₁.node, T.node). It is the parse tree without the helper variables and brackets: inner nodes are operators, leaves are operands. Compare the picture at the beginning: its AST has only 5 nodes."
+  },
+  {
+   "t": "tree",
+   "caption": "The AST of 2 + 3 * 4: 5 nodes. The parse tree above has 13.",
+   "root": {
+    "label": "+",
+    "children": [
+     {
+      "label": "2"
+     },
+     {
+      "label": "*",
+      "children": [
+       {
+        "label": "3"
+       },
+       {
+        "label": "4"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**\"Find the value / the output.\"** If all rules only combine values of children: write brackets by precedence and associativity and compute with the meaning **given in the rules**. If rules print, count or use inherited attributes: draw the tree and walk it. Always look what the ε-rule gives; it may not be 0.",
+    "**\"S-attributed? L-attributed?\"** For each \"=\" look at the left side. Head → synthesized. Right-side symbol → inherited; then S-attributed is out, and you check what stands on its right side: head's inherited or left brothers → fine; right brother or head's synthesized → not L-attributed. One bad rule is enough.",
+    "**\"Only synthesized / only inherited attributes?\"** List every attribute, also the small ones such as T.type. An L-attributed SDD usually has both kinds.",
+    "**\"Do two SDDs do the same?\"** Compare the languages of the grammars with short strings first, then trace one string with two or three names through both.",
+    "**Statements about evaluation.** S-attributed + LR parser: yes. L-attributed + LL(1): yes. L-attributed + LR: not always. L-attributed in one depth-first walk: always."
+   ]
+  },
+  {
+   "t": "note",
+   "title": "When the short way fails",
+   "text": "The bracket method is wrong as soon as an action has a side effect or an attribute comes from above. Then only the walk through the tree gives the right order."
+  },
+  {
+   "t": "summary",
+   "items": [
+    "An SDD is a grammar with attributes and semantic rules. An SDT scheme has actions placed inside the right sides, so it also fixes the time.",
+    "Synthesized attributes come from the children and go up. Inherited attributes come from the parent or siblings.",
+    "Test: attribute of the head on the left of \"=\" → synthesized; attribute of a right-side symbol → inherited.",
+    "S-attributed = only synthesized attributes; it can be computed bottom-up during LR parsing.",
+    "L-attributed = inherited attributes use only the head's inherited attributes and symbols to the left. One depth-first, left-to-right walk is enough.",
+    "Every S-attributed SDD is L-attributed, not the reverse. An L-attributed SDD on an LR grammar cannot always be computed bottom-up.",
+    "A dependency graph with a cycle has no evaluation order. Without a cycle any topological order works.",
+    "Actions at the end of rules run in the order of the reductions; for actions in the middle, treat them as leaves and walk depth first.",
+    "Deeper in the grammar means higher precedence. Left recursion groups from the left, right recursion from the right.",
+    "Binary: I.val = 2 × I₁.val + B.val before the point, F.val = (B.val + F₁.val)/2 after it.",
+    "Main trap: using the usual meaning of a sign, or 0 for an ε-rule, without reading the given rules."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Check yourself"
+  },
+  {
+   "t": "check",
+   "q": "What does the infix-to-postfix scheme print for 9 - 5 * 2 - 1?",
+   "a": "9 5 2 * - 1 -. The product is reduced before the first minus; the second minus comes last because - groups from the left."
+  },
+  {
+   "t": "check",
+   "q": "With the rules for # and & above, what is 15 # 8 & 3 # 2?",
+   "a": "8 & 3 = 8 - 3 = 5. Then 15 - 5 = 10 and 10 - 2 = 8."
+  },
+  {
+   "t": "check",
+   "q": "Rule A → B C D with C.i = B.s + A.i and D.i = C.i. Is it L-attributed?",
+   "a": "Yes. C.i uses a left brother and an inherited attribute of the head. D.i uses an attribute of C, which is to the left of D."
+  },
+  {
+   "t": "check",
+   "q": "Find the value of the fraction bits .101 with F → B F₁ | B.",
+   "a": "Last bit: 1/2 = 0.5. Next bit 0: (0 + 0.5)/2 = 0.25. First bit 1: (1 + 0.25)/2 = 0.625."
+  },
+  {
+   "t": "check",
+   "q": "Why can every S-attributed SDD be computed during LR parsing?",
+   "a": "An attribute needs only the values of the children. At the reduction A → α all symbols of α, with their values, are on top of the stack, so the value of A can be computed at once."
+  }
+ ]
+}

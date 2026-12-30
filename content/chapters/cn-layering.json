@@ -1,0 +1,543 @@
+{
+ "id": "cn-layering",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "Why networks are built in layers"
+  },
+  {
+   "t": "p",
+   "text": "Sending a web page from one computer to another needs many different jobs. Bits must become signals. Errors must be found. A path must be chosen. Data must reach the right program. Writing one huge program for all of this would be very hard, and every small change could break something else."
+  },
+  {
+   "t": "p",
+   "text": "**Layering** splits the work into a stack of smaller parts. Each layer does one kind of job. It **uses the service of the layer below** and **gives a service to the layer above**. It is like the post: you write a letter and give it to the post office. You do not care if it travels by train or by truck."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Layer",
+    "Its job",
+    "Name of the data unit",
+    "Address it uses"
+   ],
+   "rows": [
+    [
+     "Application",
+     "What the user program needs (web, mail)",
+     "message",
+     "names"
+    ],
+    [
+     "Transport",
+     "Process to process delivery",
+     "segment",
+     "port number"
+    ],
+    [
+     "Network (IP)",
+     "Host to host, across many networks. Routing is here",
+     "packet or datagram",
+     "IP address"
+    ],
+    [
+     "Link",
+     "One node to the next node on one link",
+     "frame",
+     "MAC address"
+    ],
+    [
+     "Physical",
+     "Turns bits into signals",
+     "bits",
+     "none"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "A **MAC address** is the hardware address of a network card. It is used only inside one local network. **IP** (Internet Protocol) is the network layer protocol. **TCP** and **UDP** are the two main transport protocols. **Ethernet** is the most common wired link. IP is often called the narrow middle of an hourglass: many applications sit above it and many link types sit below it, but all of them meet at IP."
+  },
+  {
+   "t": "h",
+   "text": "The OSI names"
+  },
+  {
+   "t": "p",
+   "text": "Exam questions often use the names of the **OSI model** (Open Systems Interconnection), a reference model with **seven** layers. The Internet model above does the same work with fewer layers. The three top OSI layers become one application layer. OSI is not named in the 2027 syllabus, but a layering question can still use its words, so learn this table."
+  },
+  {
+   "t": "table",
+   "head": [
+    "OSI layer",
+    "Main words to look for",
+    "Internet model"
+   ],
+   "rows": [
+    [
+     "7 Application",
+     "services for the user program",
+     "Application"
+    ],
+    [
+     "6 Presentation",
+     "data format, encryption, compression",
+     "Application"
+    ],
+    [
+     "5 Session",
+     "start, keep and restart a dialogue",
+     "Application"
+    ],
+    [
+     "4 Transport",
+     "end to end, ports, segments",
+     "Transport"
+    ],
+    [
+     "3 Network",
+     "routing, logical (IP) addresses, packets",
+     "Network"
+    ],
+    [
+     "2 Data link",
+     "framing, MAC address, errors on one link",
+     "Link"
+    ],
+    [
+     "1 Physical",
+     "bits, signals, voltage, cable",
+     "Physical"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "**Framing** means marking where one frame begins and ends in the stream of bits. Some books say that the transport layer is \"host to host\" and others say \"process to process\". Both mean **end to end**: only the two end machines take part, not the routers. The network layer also brings packets from host to host, but its special job is **routing**. So when you must match layers with jobs, give routing to the network layer first. Then \"host to host\" is left for transport."
+  },
+  {
+   "t": "h",
+   "text": "Two kinds of interface"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Service interface**: the operations a layer offers to the layer above it **on the same machine**. Example: transport tells the application \"send these bytes\".",
+    "**Peer interface**, or **protocol**: the message format and the rules shared with the **same layer on the other machine**."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Peers do not talk directly. The data goes down one stack, over the link, and up the other stack. Only the physical layer really sends signals. In the diagram, dashed lines are the peer conversations and solid arrows are the real path."
+  },
+  {
+   "t": "p",
+   "text": "A service can be of two kinds. **Connection oriented**: the two sides first set up a connection, like a phone call, and close it at the end (TCP). **Connectionless**: each message is sent alone, like a letter, with no set up (IP, UDP, Ethernet). A service can also be **reliable** (lost data is sent again) or **best effort** (no promise). These are properties of one layer. A reliable layer such as TCP can sit on top of an unreliable one such as IP, because it repairs the losses itself."
+  },
+  {
+   "t": "graph",
+   "caption": "Real path (solid) and peer conversations (dashed). The router opens the data only up to the network layer, so transport and application talk end to end.",
+   "nodes": [
+    {
+     "id": "a5",
+     "label": "Application",
+     "x": 0,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "a4",
+     "label": "Transport",
+     "x": 0,
+     "y": 1,
+     "shape": "box"
+    },
+    {
+     "id": "a3",
+     "label": "Network",
+     "x": 0,
+     "y": 2,
+     "shape": "box"
+    },
+    {
+     "id": "a2",
+     "label": "Link + Physical",
+     "x": 0,
+     "y": 3,
+     "shape": "box"
+    },
+    {
+     "id": "r3",
+     "label": "Network",
+     "x": 2,
+     "y": 2,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "r2",
+     "label": "Link + Physical",
+     "x": 2,
+     "y": 3,
+     "shape": "box"
+    },
+    {
+     "id": "b5",
+     "label": "Application",
+     "x": 4,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "b4",
+     "label": "Transport",
+     "x": 4,
+     "y": 1,
+     "shape": "box"
+    },
+    {
+     "id": "b3",
+     "label": "Network",
+     "x": 4,
+     "y": 2,
+     "shape": "box"
+    },
+    {
+     "id": "b2",
+     "label": "Link + Physical",
+     "x": 4,
+     "y": 3,
+     "shape": "box"
+    },
+    {
+     "id": "ha",
+     "label": "Host A",
+     "x": 0,
+     "y": 4,
+     "shape": "box"
+    },
+    {
+     "id": "hr",
+     "label": "Router",
+     "x": 2,
+     "y": 4,
+     "shape": "box"
+    },
+    {
+     "id": "hb",
+     "label": "Host B",
+     "x": 4,
+     "y": 4,
+     "shape": "box"
+    }
+   ],
+   "edges": [
+    {
+     "from": "a5",
+     "to": "a4",
+     "label": ""
+    },
+    {
+     "from": "a4",
+     "to": "a3",
+     "label": ""
+    },
+    {
+     "from": "a3",
+     "to": "a2",
+     "label": ""
+    },
+    {
+     "from": "a2",
+     "to": "r2",
+     "label": "frame 1"
+    },
+    {
+     "from": "r2",
+     "to": "r3",
+     "label": "",
+     "curve": 0.25
+    },
+    {
+     "from": "r3",
+     "to": "r2",
+     "label": "",
+     "curve": 0.25
+    },
+    {
+     "from": "r2",
+     "to": "b2",
+     "label": "frame 2"
+    },
+    {
+     "from": "b2",
+     "to": "b3",
+     "label": ""
+    },
+    {
+     "from": "b3",
+     "to": "b4",
+     "label": ""
+    },
+    {
+     "from": "b4",
+     "to": "b5",
+     "label": ""
+    },
+    {
+     "from": "a5",
+     "to": "b5",
+     "label": "peers: messages",
+     "dash": true,
+     "dir": false
+    },
+    {
+     "from": "a4",
+     "to": "b4",
+     "label": "peers: segments",
+     "dash": true,
+     "dir": false
+    },
+    {
+     "from": "a3",
+     "to": "r3",
+     "label": "packet",
+     "dash": true,
+     "dir": false
+    },
+    {
+     "from": "r3",
+     "to": "b3",
+     "label": "packet",
+     "dash": true,
+     "dir": false
+    }
+   ],
+   "gapY": 70,
+   "gapX": 125
+  },
+  {
+   "t": "h",
+   "text": "Encapsulation: every layer adds a header"
+  },
+  {
+   "t": "p",
+   "text": "Going down, each layer puts its own **header** (control information) in front of the data from above. The link layer also adds a **trailer** at the end, for error detection. This wrapping is called **encapsulation**. A layer treats everything from above as plain data and does not look inside. The receiver removes the headers in the reverse order, like opening envelopes."
+  },
+  {
+   "t": "cells",
+   "tight": false,
+   "caption": "Going down the stack. The highlighted cell is what the layer adds. On Ethernet (Eth) the link trailer is a 4 byte CRC, a check value for finding errors.",
+   "rows": [
+    {
+     "label": "Application",
+     "cells": [
+      {
+       "v": "data",
+       "w": 4
+      }
+     ]
+    },
+    {
+     "label": "Transport",
+     "cells": [
+      {
+       "v": "TCP",
+       "w": 1,
+       "hl": true
+      },
+      {
+       "v": "data",
+       "w": 4
+      }
+     ]
+    },
+    {
+     "label": "Network",
+     "cells": [
+      {
+       "v": "IP",
+       "w": 1,
+       "hl": true
+      },
+      {
+       "v": "TCP",
+       "w": 1
+      },
+      {
+       "v": "data",
+       "w": 4
+      }
+     ]
+    },
+    {
+     "label": "Link",
+     "cells": [
+      {
+       "v": "Eth",
+       "w": 1,
+       "hl": true
+      },
+      {
+       "v": "IP",
+       "w": 1
+      },
+      {
+       "v": "TCP",
+       "w": 1
+      },
+      {
+       "v": "data",
+       "w": 4
+      },
+      {
+       "v": "CRC",
+       "w": 1,
+       "hl": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "How does the receiver know who gets the data next? Each header has a **multiplexing key**: the Type field of Ethernet names the network protocol, the Protocol field of IP names the transport protocol, and the port number of TCP or UDP names the process."
+  },
+  {
+   "t": "p",
+   "text": "Putting data of many users into one lower layer is **multiplexing**. Sorting it out again at the receiver is **demultiplexing**. For example, a frame arrives. Type = 0x0800 says \"IPv4\". The IP header says Protocol = 6, so TCP gets the data. The TCP header says destination port 80, so the web server program gets it. (0x marks a hexadecimal number, that is, a number in base 16.)"
+  },
+  {
+   "t": "h",
+   "text": "What each device does"
+  },
+  {
+   "t": "p",
+   "text": "A **hub or repeater** works at layer 1: it only repeats signals. A **switch or bridge** works at layer 2: it reads MAC addresses. A **router** works at layer 3: it reads IP addresses. A router removes the old link header and builds a **new** one for the next link. So the MAC addresses change at every router, but the source and destination IP addresses stay the same (unless NAT, network address translation, is used, which rewrites IP addresses). A switch is transparent: you never send a frame \"to the MAC of the switch\" to reach another host."
+  },
+  {
+   "t": "example",
+   "title": "Addresses across one router",
+   "problem": "Host A sends a packet to host B. A router R is between them. Its card on the side of A is R1 and on the side of B is R2. Write the addresses in the frame on each link.",
+   "steps": [
+    "B is not on the link of A. So A gives the frame to the router: destination MAC = MAC of R1.",
+    "The destination IP is the final target from the start: IP of B.",
+    "R removes the frame, reads IP of B, and makes a new frame: source MAC = MAC of R2, destination MAC = MAC of B.",
+    "The IP addresses are not touched."
+   ],
+   "answer": "Link 1: MAC A → MAC R1. Link 2: MAC R2 → MAC B. On both links: IP A → IP B"
+  },
+  {
+   "t": "h",
+   "text": "Count how often a packet meets each layer"
+  },
+  {
+   "t": "p",
+   "text": "An end host works with all layers. A router works only up to the network layer. It takes the packet in through one link and sends it out through another, so it uses the link layer **twice** (in and out) and the network layer **once**. A hub or a switch does not use the network layer at all."
+  },
+  {
+   "t": "formula",
+   "text": "With k routers on the path:   network layer visits = k + 2     link layer visits = 2k + 2",
+   "where": "The 2 stands for the two end hosts, which use each layer once. Each router adds 1 network visit and 2 link visits. No switches are counted."
+  },
+  {
+   "t": "example",
+   "title": "Count the visits",
+   "problem": "A packet goes from host S to host D through 3 routers. How many times is it handled by the network layer, by the link layer and by the transport layer?",
+   "steps": [
+    "Network: S, R1, R2, R3, D. That is 3 + 2 = 5.",
+    "Link: S once, D once, each router twice: 2 + 3 × 2 = 8.",
+    "Transport: only the two ends, so 2."
+   ],
+   "answer": "5 times, 8 times and 2 times"
+  },
+  {
+   "t": "h",
+   "text": "The cost of layers"
+  },
+  {
+   "t": "p",
+   "text": "The gain is freedom: you can change one layer without changing the others. The cost is extra header bytes and some repeated work. For example, error checking is done at the link layer, in the IP header, and again in transport."
+  },
+  {
+   "t": "formula",
+   "text": "Efficiency = useful data / (useful data + all headers and trailers)",
+   "where": "Counted in bytes on one link, with no loss."
+  },
+  {
+   "t": "example",
+   "title": "Header overhead",
+   "problem": "An application sends 100 bytes. TCP adds 20 bytes, IP adds 20, and Ethernet adds 18 (header + CRC). What part of the frame is useful? Repeat for 1460 bytes.",
+   "steps": [
+    "Extra bytes = 20 + 20 + 18 = 58.",
+    "For 100 bytes: 100 / (100 + 58) = 100/158 = 0.6329.",
+    "For 1460 bytes: 1460 / (1460 + 58) = 1460/1518 = 0.9618.",
+    "The headers have a fixed size, so bigger data makes them matter less."
+   ],
+   "answer": "63.29% and 96.18%"
+  },
+  {
+   "t": "example",
+   "title": "A message cut into pieces",
+   "problem": "A program sends 2500 bytes. TCP puts at most 1000 bytes in one segment. Headers are 20 (TCP), 20 (IP) and 18 (Ethernet with CRC). How many bytes go on the link?",
+   "steps": [
+    "Pieces: 1000 + 1000 + 500, so 3 segments.",
+    "Every piece gets all headers: 3 × (20 + 20 + 18) = 174 bytes.",
+    "Total = 2500 + 174 = 2674 bytes. Efficiency = 2500/2674 = 0.9349.",
+    "Common mistake: adding the headers only once."
+   ],
+   "answer": "2674 bytes, efficiency 93.49%"
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "p",
+   "text": "Questions here are short and mostly theory. One was asked in 2025 (Set 1): match layers with their jobs."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Match layer and job.** Look for the key word: routing or IP address → network. Port, process, end to end → transport. Frame, MAC address, one link → data link. Signal, voltage → physical. Encryption or format → presentation. Fix the sure pairs first and get the last one by elimination.",
+    "**Which address is where?** IP addresses name the two end hosts on every link. MAC addresses name the two ends of the **current** hop. This fails only if NAT is used, because NAT rewrites IP addresses.",
+    "**How far does a device look?** Hub 1, switch 2, router 3, end host all layers.",
+    "**Count visits.** Network k + 2, link 2k + 2 for k routers.",
+    "**Overhead.** First find the number of pieces, then add all headers to each piece.",
+    "**True or false about error checks.** Error checking is not the job of one layer only. The link layer checks each frame, IP checks its own header, and TCP and UDP check from end to end."
+   ]
+  },
+  {
+   "t": "summary",
+   "items": [
+    "Layering cuts the network job into parts. Each layer uses the service of the layer below and serves the layer above.",
+    "A service interface is between two layers in one machine. A protocol (peer interface) is between the same layers of two machines.",
+    "Internet layers from the top: application (message), transport (segment), network (packet), link (frame), physical (bits). OSI adds presentation and session below application.",
+    "Link = one hop with MAC addresses. Network = routing with IP addresses. Transport = end to end, process to process, with port numbers.",
+    "Encapsulation: each layer adds its header going down, and the link layer also adds a trailer. The receiver removes them in reverse order.",
+    "The Type field, the Protocol field and the port number tell the receiver who gets the data next.",
+    "Hub works at layer 1, switch at layer 2, router at layer 3. A router makes a new link header, so MAC addresses change at each router and IP addresses do not (without NAT).",
+    "A path with k routers has k + 2 network layer visits and 2k + 2 link layer visits.",
+    "Efficiency = data / (data + all headers and trailers). Every piece of a message pays for all headers.",
+    "Main trap: transport does not do routing, and a frame is never addressed to a switch on the way."
+   ]
+  },
+  {
+   "t": "check",
+   "q": "A switch and a router are both on the path of a packet. Which one changes the MAC addresses in the frame?",
+   "a": "Only the router. It ends one link and starts another, so it makes a new link header. A switch forwards the same frame without changing its addresses."
+  },
+  {
+   "t": "check",
+   "q": "Which layer gives data to the right process, and which one finds the path across networks?",
+   "a": "Transport gives data to the right process, using port numbers. The network layer finds the path, using IP addresses. \"Transport does routing\" is a common wrong option."
+  },
+  {
+   "t": "check",
+   "q": "Is the TCP header read by a normal router on the path?",
+   "a": "No. A normal router works up to the network layer. The TCP header is just data inside the IP packet. TCP is a conversation between the two end hosts."
+  }
+ ]
+}

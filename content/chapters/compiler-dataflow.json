@@ -1,0 +1,589 @@
+{
+ "id": "compiler-dataflow",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "What the compiler wants to know"
+  },
+  {
+   "t": "p",
+   "text": "A processor has only a few registers, the fastest storage places. A program may have hundreds of variables. Which values must stay in registers at a given moment, and which can be forgotten? A value can be forgotten if nobody will read it again. To answer such questions for a whole procedure, with all its branches and loops, the compiler uses **data flow analysis**."
+  },
+  {
+   "t": "p",
+   "text": "The procedure is drawn as a **flow graph**. Each node is a **basic block**: instructions that always run together from top to bottom. An arrow from X to Y means Y may run right after X. Then Y is a **successor** of X, and X is a **predecessor** of Y. A **point** is a place between two instructions."
+  },
+  {
+   "t": "p",
+   "text": "For each block B the analysis finds two sets: **IN[B]**, the facts that hold at its start, and **OUT[B]**, the facts that hold at its end."
+  },
+  {
+   "t": "h",
+   "text": "Live variables"
+  },
+  {
+   "t": "p",
+   "text": "A variable v is **live** at a point if there is **some** path from this point to a use (a read) of v, with no assignment to v before that read. Otherwise v is **dead** there. In short: live means \"the present value may still be needed\"."
+  },
+  {
+   "t": "p",
+   "text": "The question is about the future, so information must travel **against** the arrows, from the reads back to earlier points. Liveness is a **backward** analysis."
+  },
+  {
+   "t": "p",
+   "text": "Start with one statement S, for example `x = y + z`. **USE(S)** = {y, z}, the variables it reads. **DEF(S)** = {x}, the variable it writes. If we know what is live after S, what is live before it?"
+  },
+  {
+   "t": "formula",
+   "text": "IN(S) = USE(S) ∪ (OUT(S) − DEF(S))",
+   "where": "∪ = union, − = remove. x is about to be overwritten, so its old value is not needed: remove x. y and z are read: add them. Remove first, then add. So in x = x + 1, x is live before the statement."
+  },
+  {
+   "t": "p",
+   "text": "If statement S2 comes directly after S1 in a block, the end of S1 and the start of S2 are the same point. So **OUT(S1) = IN(S2)**."
+  },
+  {
+   "t": "example",
+   "title": "Walk back through one block",
+   "problem": "Only x is needed after this block. Find the live variables at every point.  1: a = x + y   2: b = a * 2   3: a = b − x   4: c = a + b   5: x = c * 2",
+   "steps": [
+    "After 5: {x}.",
+    "Before 5: remove x, add c: {c}.",
+    "Before 4: remove c, add a, b: {a, b}.",
+    "Before 3: remove a, add b, x: {b, x}.",
+    "Before 2: remove b, add a: {a, x}.",
+    "Before 1: remove a, add x, y: {x, y}."
+   ],
+   "answer": "Live before lines 1 to 5: {x,y}, {a,x}, {b,x}, {a,b}, {c}"
+  },
+  {
+   "t": "gantt",
+   "unit": "line number",
+   "caption": "Live ranges of the example. 0 is the start of the block, 1 is the point after line 1, and so on. A bar runs from the write to the last read of that value. a and x each have two separate ranges: the old value dies before the new one is written.",
+   "bars": [
+    {
+     "row": "x",
+     "label": "start value",
+     "from": 0,
+     "to": 3
+    },
+    {
+     "row": "x",
+     "label": "new",
+     "from": 5,
+     "to": 6,
+     "hl": true
+    },
+    {
+     "row": "y",
+     "label": "y",
+     "from": 0,
+     "to": 1
+    },
+    {
+     "row": "a",
+     "label": "1st a",
+     "from": 1,
+     "to": 2
+    },
+    {
+     "row": "a",
+     "label": "2nd a",
+     "from": 3,
+     "to": 4,
+     "hl": true
+    },
+    {
+     "row": "b",
+     "label": "b",
+     "from": 2,
+     "to": 4
+    },
+    {
+     "row": "c",
+     "label": "c",
+     "from": 4,
+     "to": 5
+    }
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Whole blocks and the liveness equations"
+  },
+  {
+   "t": "p",
+   "text": "For a block we shorten the work with two sets:"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**USE[B]**: variables that are read in B **before** any write to them in B.",
+    "**DEF[B]**: variables that are written in B."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "For `x = x + 1; y = x` we get USE = {x} (the first x is read before any write) and DEF = {x, y}. A variable can be in both sets. That is no problem, because the equation adds USE at the end."
+  },
+  {
+   "t": "formula",
+   "text": "OUT[B] = ∪ IN[S] over all successors S of B\nIN[B] = USE[B] ∪ (OUT[B] − DEF[B])",
+   "where": "OUT of a block that leaves the program is ∅, unless the question says that some variables are needed later."
+  },
+  {
+   "t": "p",
+   "text": "**Why union?** Live means that **some** path needs the value. If any one successor needs it, it must be kept. The operation used where paths join is called the **meet** of the analysis. For liveness the meet is ∪."
+  },
+  {
+   "t": "p",
+   "text": "With a loop, the equations go round in a circle: IN of the loop start depends on OUT of the loop end, and the other way. The solution is to repeat. Start with all sets empty. Compute all blocks again and again until nothing changes. The sets only grow, and there are finitely many variables, so it must stop. The final sets do not depend on the order in which you visit the blocks. The order changes only the number of rounds. For a backward analysis it is quickest to begin with the last block."
+  },
+  {
+   "t": "example",
+   "title": "Liveness in a loop",
+   "problem": "B1: s = 0; i = 1.  B2: if i > n goto B6.  B3: t = i * k; s = s + t; if t <= m goto B5.  B4: s = s − m.  B5: i = i + 1; goto B2.  B6: r = s * 2; print r.  Find the live variables at the end of every block.",
+   "steps": [
+    "USE/DEF: B1 ∅ / {s,i}. B2 {i,n} / ∅. B3 {i,k,m,s} / {s,t}. B4 {m,s} / {s}. B5 {i} / {i}. B6 {s} / {r}.",
+    "In B3, t is written before it is read, so t is not in USE. s is read before it is written, so it is.",
+    "Round 1, from B6 back to B1. B6: IN = {s}. B5: its successor B2 is still empty, so OUT = ∅ and IN = {i}.",
+    "B4: OUT = {i}, IN = {i,m,s}. B3: OUT = IN[B4] ∪ IN[B5] = {i,m,s}, IN = {i,k,m,s}.",
+    "B2: OUT = IN[B3] ∪ IN[B6] = {i,k,m,s}, IN = {i,k,m,n,s}. B1: OUT = {i,k,m,n,s}, IN = {k,m,n}.",
+    "Round 2. Now IN[B2] is known, so B5: OUT = {i,k,m,n,s}. This flows on: B4, B3 and B2 all get OUT = {i,k,m,n,s}.",
+    "Round 3 changes nothing. Stop."
+   ],
+   "answer": "OUT[B1] = OUT[B2] = OUT[B3] = OUT[B4] = OUT[B5] = {i, k, m, n, s};  OUT[B6] = ∅"
+  },
+  {
+   "t": "graph",
+   "caption": "Flow graph of the example. The highlighted arrow is the back edge. It carries the needs of the loop start to the loop end.",
+   "nodes": [
+    {
+     "id": "B1",
+     "label": "B1\ns = 0\ni = 1",
+     "x": 0,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "B2",
+     "label": "B2\nif i > n",
+     "x": 0,
+     "y": 1.15,
+     "shape": "box"
+    },
+    {
+     "id": "B6",
+     "label": "B6\nr = s * 2\nprint r",
+     "x": 1.9,
+     "y": 1.15,
+     "shape": "box"
+    },
+    {
+     "id": "B3",
+     "label": "B3\nt = i * k\ns = s + t\nif t <= m",
+     "x": 0,
+     "y": 2.45,
+     "shape": "box"
+    },
+    {
+     "id": "B4",
+     "label": "B4\ns = s − m",
+     "x": 1.7,
+     "y": 3.2,
+     "shape": "box"
+    },
+    {
+     "id": "B5",
+     "label": "B5\ni = i + 1",
+     "x": 0,
+     "y": 4.1,
+     "shape": "box"
+    }
+   ],
+   "edges": [
+    {
+     "from": "B1",
+     "to": "B2",
+     "label": "",
+     "dir": true
+    },
+    {
+     "from": "B2",
+     "to": "B6",
+     "label": "true",
+     "dir": true
+    },
+    {
+     "from": "B2",
+     "to": "B3",
+     "label": "false",
+     "dir": true
+    },
+    {
+     "from": "B3",
+     "to": "B4",
+     "label": "false",
+     "dir": true
+    },
+    {
+     "from": "B3",
+     "to": "B5",
+     "label": "true",
+     "dir": true
+    },
+    {
+     "from": "B4",
+     "to": "B5",
+     "label": "",
+     "dir": true
+    },
+    {
+     "from": "B5",
+     "to": "B2",
+     "label": "",
+     "dir": true,
+     "curve": -1.35,
+     "hl": true
+    }
+   ]
+  },
+  {
+   "t": "table",
+   "head": [
+    "Block",
+    "OUT, round 1",
+    "OUT, round 2 (final)",
+    "IN, final"
+   ],
+   "rows": [
+    [
+     "B1",
+     "i,k,m,n,s",
+     "i,k,m,n,s",
+     "k,m,n"
+    ],
+    [
+     "B2",
+     "i,k,m,s",
+     "i,k,m,n,s",
+     "i,k,m,n,s"
+    ],
+    [
+     "B3",
+     "i,m,s",
+     "i,k,m,n,s",
+     "i,k,m,n,s"
+    ],
+    [
+     "B4",
+     "i",
+     "i,k,m,n,s",
+     "i,k,m,n,s"
+    ],
+    [
+     "B5",
+     "∅",
+     "i,k,m,n,s",
+     "i,k,m,n,s"
+    ],
+    [
+     "B6",
+     "∅",
+     "∅",
+     "s"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Look at n. It is read only in B2, yet it is live at the end of B5, because the loop goes back to B2. If you forget the back edge, you lose exactly such variables. Also look at t: it is never live at the end of any block. And IN[B1] = {k, m, n} shows which values must come from outside. If one of them were a local variable without a start value, the compiler could warn \"may be used uninitialised\"."
+  },
+  {
+   "t": "h",
+   "text": "What liveness is used for"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Register allocation** (deciding which variable gets which register): two variables can share a register if they are never live at the same time. If both are live at one point, they normally need two registers.",
+    "**Dead code elimination**: if x is dead right after `x = ...`, and the right side has no side effect, the assignment is useless."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The needs can be drawn as an **interference graph**: one node per variable, and a line between two variables that are live at the same point. Giving registers is then colouring this graph: joined variables need different colours (registers). For code without jumps, the smallest number of registers that keeps everything in registers is the largest number of variables live at one point. (This holds if a result may use the register of an operand that dies in the same instruction, and if every computed value is used.)"
+  },
+  {
+   "t": "example",
+   "title": "How many registers?",
+   "problem": "t1 = a + b;  t2 = c − d;  t3 = t1 * t2;  t4 = t1 + c;  t5 = t3 − t4.  a, b, c, d are in registers at the start; only t5 is needed at the end. The result may use the register of an operand that dies there. How many registers are enough, without storing to memory?",
+   "steps": [
+    "After line 5: {t5}. Before 5: {t3, t4}.",
+    "Before 4: remove t4, add t1, c: {c, t1, t3}.",
+    "Before 3: remove t3, add t1, t2: {c, t1, t2}.",
+    "Before 2: remove t2, add c, d: {c, d, t1}.",
+    "Before 1: remove t1, add a, b: {a, b, c, d}.",
+    "The largest set has 4 variables."
+   ],
+   "answer": "4 registers (needed at the start; after line 1 at most 3 are live)"
+  },
+  {
+   "t": "graph",
+   "caption": "Interference graph of the example from the end of line 1 on. Lines join variables that are live together. Three registers R1, R2, R3 are enough here.",
+   "gapX": 115,
+   "gapY": 80,
+   "nodes": [
+    {
+     "id": "c",
+     "label": "c: R1",
+     "x": 1,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "d",
+     "label": "d: R3",
+     "x": 0,
+     "y": 1,
+     "shape": "box"
+    },
+    {
+     "id": "t1",
+     "label": "t1: R2",
+     "x": 1,
+     "y": 2,
+     "shape": "box"
+    },
+    {
+     "id": "t2",
+     "label": "t2: R3",
+     "x": 2,
+     "y": 1,
+     "shape": "box"
+    },
+    {
+     "id": "t3",
+     "label": "t3: R3",
+     "x": 3.1,
+     "y": 1,
+     "shape": "box"
+    },
+    {
+     "id": "t4",
+     "label": "t4: R1",
+     "x": 4.2,
+     "y": 1,
+     "shape": "box"
+    }
+   ],
+   "edges": [
+    {
+     "from": "c",
+     "to": "d",
+     "label": "",
+     "dir": false
+    },
+    {
+     "from": "c",
+     "to": "t1",
+     "label": "",
+     "dir": false
+    },
+    {
+     "from": "d",
+     "to": "t1",
+     "label": "",
+     "dir": false
+    },
+    {
+     "from": "c",
+     "to": "t2",
+     "label": "",
+     "dir": false
+    },
+    {
+     "from": "t1",
+     "to": "t2",
+     "label": "",
+     "dir": false
+    },
+    {
+     "from": "c",
+     "to": "t3",
+     "label": "",
+     "dir": false
+    },
+    {
+     "from": "t1",
+     "to": "t3",
+     "label": "",
+     "dir": false
+    },
+    {
+     "from": "t3",
+     "to": "t4",
+     "label": "",
+     "dir": false
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "No line joins two boxes with the same register, so the colouring is valid. d, t2 and t3 follow one another in R3. When t4 is written, c is dead, so t4 can take over R1. t5 is not drawn: it is live alone, so any register will do. c, d and t1 are all joined to each other, so 2 registers would not be enough."
+  },
+  {
+   "t": "h",
+   "text": "Reaching definitions"
+  },
+  {
+   "t": "p",
+   "text": "A **definition** is an assignment to a variable. Definition d of variable v **reaches** a point if there is **some** path from d to that point with no other assignment to v on the way. This tells you where a value may come from. The list of definitions that may reach a use is called its **use-definition chain**."
+  },
+  {
+   "t": "p",
+   "text": "This is about the past, so it is a **forward** analysis. \"Some path\" again gives union."
+  },
+  {
+   "t": "formula",
+   "text": "IN[B] = ∪ OUT[P] over all predecessors P\nOUT[B] = GEN[B] ∪ (IN[B] − KILL[B])",
+   "where": "GEN[B] = definitions in B that reach the end of B (the last one for each variable). KILL[B] = all other definitions of the variables assigned in B. OUT of the entry is ∅; all sets start empty."
+  },
+  {
+   "t": "example",
+   "title": "Definitions around a loop",
+   "problem": "B1: d1: x = 5; d2: y = 1.  B2: test x > 1, true to B3, false to B4.  B3: d3: y = x * y; d4: x = x − 1; back to B2.  B4: d5: z = y.  Which definitions of y may reach B4?",
+   "steps": [
+    "GEN/KILL: B1 {d1,d2} / {d3,d4}. B2 ∅ / ∅. B3 {d3,d4} / {d1,d2}. B4 {d5} / ∅.",
+    "Round 1: IN[B2] = OUT[B1] ∪ OUT[B3] = {d1,d2} ∪ ∅ = {d1,d2}. OUT[B3] = {d3,d4}.",
+    "Round 2: IN[B2] = {d1,d2} ∪ {d3,d4} = {d1,d2,d3,d4}. The same set goes to B3 and B4.",
+    "Round 3 changes nothing.",
+    "Definitions of y in IN[B4]: d2 (loop runs 0 times) and d3 (loop ran)."
+   ],
+   "answer": "d2 and d3"
+  },
+  {
+   "t": "h",
+   "text": "Four analyses, one pattern"
+  },
+  {
+   "t": "p",
+   "text": "**Available expressions** (used for common subexpressions) and **very busy expressions** follow the same pattern. An expression is **very busy** (also called **anticipated**) at a point if on **every** path from there it is computed before any operand changes. If a + b is computed in both branches after a test, it is very busy at the end of the test block. The compiler may compute it once before the branch, which makes the code smaller."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Analysis",
+    "Direction",
+    "Meet",
+    "Start value of the sets"
+   ],
+   "rows": [
+    [
+     "Live variables",
+     "backward",
+     "∪",
+     "empty"
+    ],
+    [
+     "Reaching definitions",
+     "forward",
+     "∪",
+     "empty"
+    ],
+    [
+     "Available expressions",
+     "forward",
+     "∩",
+     "full (entry: ∅)"
+    ],
+    [
+     "Very busy expressions",
+     "backward",
+     "∩",
+     "full (exit: ∅)"
+    ]
+   ]
+  },
+  {
+   "t": "note",
+   "title": "Two questions give you the row",
+   "text": "Is the fact about the **past** (already computed, already assigned)? Then it is forward. About the **future** (will be used, will be computed)? Then backward. Is **some** path enough? Then the meet is union and sets start empty. Must **all** paths agree? Then intersection, and sets start full."
+  },
+  {
+   "t": "formula",
+   "text": "forward:  IN[B] = meet of OUT[predecessors],  OUT[B] = GEN[B] ∪ (IN[B] − KILL[B])\nbackward: OUT[B] = meet of IN[successors],  IN[B] = GEN[B] ∪ (OUT[B] − KILL[B])",
+   "where": "For liveness GEN is called USE and KILL is called DEF. For very busy expressions GEN[B] = expressions computed in B before any of their operands is changed in B."
+  },
+  {
+   "t": "p",
+   "text": "**Why do the starting values differ?** With union we want the **smallest** solution: only facts that some real path produces. So we start empty and add. With intersection we want the **largest** solution: every fact that no path destroys. So we start full and remove. All four problems have the GEN/KILL form. For such problems the round-by-round method gives exactly the result of checking every path of the graph. (It treats every path as possible, even one that the program could never really take. So the answer is safe.)"
+  },
+  {
+   "t": "p",
+   "text": "Constant propagation is also a forward data flow analysis, but it keeps a value per variable, not a set of the GEN/KILL form."
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Live variables at the end of each block, four options.** Do not compute everything. Find a variable on which the options differ, and test it: start at the end of that block, follow the arrows forward. If some path meets a read of v before a write, v is live. If every path meets a write first or ends, v is dead. Cross out options and repeat.",
+    "**All sets needed (numerical or multiple-select).** Write USE and DEF, start with the last block, go round until nothing changes. Use the one-variable test as a check.",
+    "**Relations between IN and OUT.** OUT of a statement equals IN of the next one in the block. OUT of a block is the union over its successors. For a statement, IN = USE ∪ (OUT − DEF).",
+    "**Which optimisation uses this analysis?** Liveness: register allocation and dead code. Available expressions: common subexpressions. Very busy: moving code before a branch.",
+    "**Direction and meet.** Use the two questions from the note above.",
+    "The one-variable test fails if you stop after one path that says \"dead\". You need all paths for \"dead\", but only one for \"live\". In a loop, follow the back edge too."
+   ]
+  },
+  {
+   "t": "summary",
+   "items": [
+    "Data flow analysis computes facts IN[B] and OUT[B] for each block of the flow graph.",
+    "v is live at a point if some path from there reads v before any write to v.",
+    "Liveness is backward with union: OUT[B] = ∪ IN[successors], IN[B] = USE[B] ∪ (OUT[B] − DEF[B]).",
+    "USE[B] holds variables read before any write in B; DEF[B] holds variables written in B. In x = x + 1, x is in both.",
+    "Inside a block, OUT(S1) = IN(S2) when S2 follows S1.",
+    "Repeat until no set changes. The visiting order changes the speed, not the final answer.",
+    "Reaching definitions: forward, union. Available expressions: forward, intersection. Very busy expressions: backward, intersection.",
+    "\"Some path\" gives union and empty start sets; \"all paths\" gives intersection and full start sets. Past means forward, future means backward.",
+    "Liveness is used for register allocation and dead code elimination. Two variables live at the same time normally need two registers.",
+    "Main trap: ignoring the back edge. A variable read at the loop start is live at the loop end, unless the loop writes it first."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Check yourself"
+  },
+  {
+   "t": "check",
+   "q": "Block: p = a + b; q = p * c; p = q − a; r = p + q. Only r is needed later. Which variables are live before each line?",
+   "a": "Before line 4: {p, q}. Before 3: {a, q}. Before 2: {a, c, p}. Before 1: {a, b, c}."
+  },
+  {
+   "t": "check",
+   "q": "B1: x = 1. B2: y = x + z, then to B3 or B4. B3: x = y * 2, back to B2. B4: w = y. Nothing is needed after B4. What is live at the end of B1, B2, B3?",
+   "a": "OUT[B1] = {x, z}. OUT[B2] = {y, z}: B3 and B4 read y; z is needed when the loop returns to B2; x is dead because B3 writes it before anyone reads it. OUT[B3] = {x, z}."
+  },
+  {
+   "t": "check",
+   "q": "v is written in block B. Can v be live at the start of B?",
+   "a": "Yes, if B reads v before it writes v, as in v = v + 1."
+  },
+  {
+   "t": "check",
+   "q": "Is reaching definitions forward or backward, and which meet does it use? Say why.",
+   "a": "Forward, because it asks about assignments in the past. Union, because one path from the definition is enough."
+  },
+  {
+   "t": "check",
+   "q": "After x = a * b the variable x is not in the live set. What may the compiler do?",
+   "a": "Remove the assignment. Its value is never read, and a * b has no side effect."
+  }
+ ]
+}

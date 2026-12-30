@@ -1,0 +1,382 @@
+{
+ "id": "os-io-scheduling",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "Why the disk needs a scheduler"
+  },
+  {
+   "t": "p",
+   "text": "A CPU works in nanoseconds. A magnetic hard disk needs several milliseconds for one read, because parts of it must physically move. That is a gap of about a million times. While one request is being served, other processes add more requests to a queue. The operating system may choose the order in which the queue is served. A good order moves the disk arm less, so everybody waits less. Choosing this order is **disk scheduling**, the main part of I/O scheduling."
+  },
+  {
+   "t": "h",
+   "text": "What is inside a hard disk"
+  },
+  {
+   "t": "p",
+   "text": "A disk has round plates called platters. Each side of a platter is a **surface**, and each surface has its own read/write **head**. A surface is divided into rings called **tracks**. A track is divided into **sectors**, the smallest unit that can be read. All heads are fixed to one arm and move together. So when the arm stands at track 37, every head stands at track 37 of its own surface. This set of tracks with the same number is a **cylinder**."
+  },
+  {
+   "t": "p",
+   "text": "This gives a useful fact. Changing from one surface to another in the same cylinder needs no arm movement. It is only an electronic switch. Changing the cylinder does need arm movement."
+  },
+  {
+   "t": "formula",
+   "text": "Capacity = surfaces × tracks per surface × sectors per track × bytes per sector",
+   "where": "Valid when every track has the same number of sectors. Number of cylinders = tracks per surface."
+  },
+  {
+   "t": "p",
+   "text": "To number the sectors, fill a whole cylinder first, because that avoids arm movement. For cylinder c, surface s and sector r (all counted from 0), the sector number is `(c × surfaces + s) × sectors per track + r`. You are only counting how many full tracks come before this one."
+  },
+  {
+   "t": "p",
+   "text": "To go back from a sector number, divide twice. For number 77156 with 8 surfaces and 256 sectors per track: sector r = 77156 mod 256 = 100, and 77156 div 256 = 301 full tracks. Then surface s = 301 mod 8 = 5, and cylinder c = 301 div 8 = 37. The capacity formula also works backwards: **cylinders = capacity / (surfaces × sectors per track × bytes per sector)**. For example, 64 GB with 16 surfaces, 512 sectors per track and 1024 bytes per sector gives 2³⁶ / 2²³ = 2¹³ = 8192 cylinders."
+  },
+  {
+   "t": "h",
+   "text": "The three parts of disk time"
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "**Seek time**: the arm moves to the right track.",
+    "**Rotational delay**: the disk turns until the wanted sector is under the head.",
+    "**Transfer time**: the sector passes under the head and its bits are read."
+   ]
+  },
+  {
+   "t": "gantt",
+   "unit": "ms",
+   "bars": [
+    {
+     "row": "Disk",
+     "label": "seek",
+     "from": 0,
+     "to": 4
+    },
+    {
+     "row": "Disk",
+     "label": "wait for sector",
+     "from": 4,
+     "to": 7
+    },
+    {
+     "row": "Disk",
+     "label": "transfer",
+     "from": 7,
+     "to": 13,
+     "hl": true
+    }
+   ],
+   "caption": "Reading one full track: seek 4 ms, half a rotation 3 ms, then one full rotation 6 ms. Only the highlighted part delivers data."
+  },
+  {
+   "t": "p",
+   "text": "RPM means rotations per minute. One minute has 60 seconds, so one rotation takes 60/RPM seconds, or 60000/RPM milliseconds. When you arrive at a track, the wanted sector may be just coming (wait almost 0) or may have just passed (wait almost a full rotation). All positions are equally likely, so the average wait is **half** a rotation. In one full rotation the whole track passes under the head, so reading part of a track takes the same part of one rotation."
+  },
+  {
+   "t": "formula",
+   "text": "Access time = seek + (1/2) × rotation time + (bytes read / bytes per track) × rotation time",
+   "where": "Rotation time = 60/RPM seconds. Random sector position, one surface read at a time. Add controller overhead if the question gives it."
+  },
+  {
+   "t": "formula",
+   "text": "transfer rate = bytes per track / rotation time",
+   "where": "One surface is read at a time. Example: 256 sectors × 512 bytes = 128 KB per track at 12000 RPM (5 ms) gives 128 KB / 5 ms = 25 MB per second, with 1 MB = 2²⁰ bytes."
+  },
+  {
+   "t": "note",
+   "title": "Trap",
+   "text": "If the question says it takes, for example, 1 ms to move by one track, multiply by the number of tracks moved. If it gives an **average seek time**, use that number directly."
+  },
+  {
+   "t": "example",
+   "title": "random reads against one sequential read",
+   "problem": "A disk turns at 10000 RPM. Average seek is 4 ms. A track has 300 sectors. Find the time to read 300 sectors (a) placed randomly on the disk, (b) filling one complete track.",
+   "steps": [
+    "Rotation = 60000/10000 = 6 ms. Half a rotation = 3 ms.",
+    "One sector passes in 6/300 = 0.02 ms.",
+    "(a) Every random sector needs its own seek and its own wait: 4 + 3 + 0.02 = 7.02 ms. For 300 sectors: 300 × 7.02 = 2106 ms.",
+    "(b) One seek, one average wait, one full turn: 4 + 3 + 6 = 13 ms.",
+    "If the question says reading may start from any sector of the track, the 3 ms wait in (b) is dropped."
+   ],
+   "answer": "(a) 2106 ms, (b) 13 ms"
+  },
+  {
+   "t": "p",
+   "text": "The same amount of data took about 160 times longer when it was scattered. Transfer is cheap. Movement is costly. That is why the order of requests matters."
+  },
+  {
+   "t": "example",
+   "title": "random sectors on given tracks",
+   "problem": "A disk turns at 12000 RPM and has 200 sectors per track. The arm needs 0.5 ms per track. The head is at track 20. Read 4 random sectors from each of tracks 30, 26 and 40, in this order. Find the total time.",
+   "steps": [
+    "Seek only when the track changes: 10 + 4 + 14 = 28 tracks × 0.5 = 14 ms.",
+    "Rotation = 60000/12000 = 5 ms, half = 2.5 ms, one sector = 5/200 = 0.025 ms.",
+    "Each of the 12 random sectors needs its own half rotation and transfer: 12 × 2.525 = 30.3 ms.",
+    "Total = 14 + 30.3."
+   ],
+   "answer": "44.3 ms"
+  },
+  {
+   "t": "note",
+   "title": "One seek or many?",
+   "text": "Sectors on the **same** track share one seek, but each random sector still has its own rotational delay. Sectors that lie next to each other share the delay too."
+  },
+  {
+   "t": "example",
+   "title": "capacity and sector number",
+   "problem": "A disk has 8 surfaces, 1024 tracks per surface, 256 sectors per track and 512 bytes per sector. Find the capacity, and the number of the sector at cylinder 37, surface 5, sector 100 (all counted from 0).",
+   "steps": [
+    "Use powers of 2: 2³ × 2¹⁰ × 2⁸ × 2⁹ = 2³⁰ bytes = 1 GB.",
+    "Full tracks before this one: 37 × 8 + 5 = 301.",
+    "Sectors before this one: 301 × 256 + 100 = 77056 + 100 = 77156."
+   ],
+   "answer": "1 GB, sector number 77156"
+  },
+  {
+   "t": "h",
+   "text": "The scheduling algorithms"
+  },
+  {
+   "t": "p",
+   "text": "We use one queue for all of them. Cylinders are 0 to 199. The head is at **70**. The requests arrive in this order: **120, 35, 180, 62, 90, 10, 150**. We compare total head movement, which means the number of cylinders crossed. Always sort the requests on a number line first: 10, 35, 62, [70], 90, 120, 150, 180."
+  },
+  {
+   "t": "p",
+   "text": "**FCFS (first come, first served)** follows the arrival order: 70 → 120 → 35 → 180 → 62 → 90 → 10 → 150. Movement is 50 + 85 + 145 + 118 + 28 + 80 + 140 = 646. It is fair, but the arm swings wildly."
+  },
+  {
+   "t": "p",
+   "text": "**SSTF (shortest seek time first)** goes to the nearest pending request each time: 70 → 62 → 35 → 10 → 90 → 120 → 150 → 180. Movement is 60 + 170 = 230. At each step compare only the nearest request on the left and the nearest on the right, measured from the **new** head position. SSTF has two weak points. If new requests keep coming near the head, a far request may wait forever; this is **starvation**. Also, it is greedy, so it does not always give the smallest total."
+  },
+  {
+   "t": "p",
+   "text": "**SCAN (elevator)** works like a lift. The head keeps one direction, serves everything on its way, goes to the **last cylinder of the disk**, then turns back. **LOOK** is the same, but it looks ahead and turns at the **last request**."
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox=\"0 0 610 622\" width=\"610\" height=\"622\"><text x=\"40\" y=\"30\" text-anchor=\"start\">SCAN: 318 cylinders</text><path d=\"M40 52L557.4 52\" class=\"ed\"/><path d=\"M40 47v10\" class=\"ed\"/><path d=\"M170 47v10\" class=\"ed\"/><path d=\"M300 47v10\" class=\"ed\"/><path d=\"M430 47v10\" class=\"ed\"/><path d=\"M557.4 47v10\" class=\"ed\"/><path d=\"M222 82L274 110\" class=\"ed\"/><path d=\"M274 110L352 138\" class=\"ed\"/><path d=\"M352 138L430 166\" class=\"ed\"/><path d=\"M430 166L508 194\" class=\"ed\"/><path d=\"M508 194L557.4 222\" class=\"ed\"/><path d=\"M557.4 222L201.2 250\" class=\"ed\"/><path d=\"M201.2 250L131 278\" class=\"ed\"/><path d=\"M131 278L66 306\" class=\"ed\"/><circle cx=\"222\" cy=\"82\" r=\"4.5\" class=\"ah\"/><text x=\"210\" y=\"87\" text-anchor=\"end\" class=\"el\">70</text><circle cx=\"274\" cy=\"110\" r=\"4.5\" class=\"ah\"/><text x=\"286\" y=\"109\" text-anchor=\"start\" class=\"el\">90</text><circle cx=\"352\" cy=\"138\" r=\"4.5\" class=\"ah\"/><text x=\"364\" y=\"137\" text-anchor=\"start\" class=\"el\">120</text><circle cx=\"430\" cy=\"166\" r=\"4.5\" class=\"ah\"/><text x=\"442\" y=\"165\" text-anchor=\"start\" class=\"el\">150</text><circle cx=\"508\" cy=\"194\" r=\"4.5\" class=\"ah\"/><text x=\"520\" y=\"193\" text-anchor=\"start\" class=\"el\">180</text><circle cx=\"557.4\" cy=\"222\" r=\"4.5\" class=\"ah\"/><text x=\"569.4\" y=\"227\" text-anchor=\"start\" class=\"el\">199</text><circle cx=\"201.2\" cy=\"250\" r=\"4.5\" class=\"ah\"/><text x=\"189.2\" y=\"249\" text-anchor=\"end\" class=\"el\">62</text><circle cx=\"131\" cy=\"278\" r=\"4.5\" class=\"ah\"/><text x=\"119\" y=\"277\" text-anchor=\"end\" class=\"el\">35</text><circle cx=\"66\" cy=\"306\" r=\"4.5\" class=\"ah\"/><text x=\"54\" y=\"311\" text-anchor=\"end\" class=\"el\">10</text><text x=\"40\" y=\"350\" text-anchor=\"start\">LOOK: 280 cylinders</text><path d=\"M40 372L557.4 372\" class=\"ed\"/><path d=\"M40 367v10\" class=\"ed\"/><path d=\"M170 367v10\" class=\"ed\"/><path d=\"M300 367v10\" class=\"ed\"/><path d=\"M430 367v10\" class=\"ed\"/><path d=\"M557.4 367v10\" class=\"ed\"/><path d=\"M222 402L274 430\" class=\"ed\"/><path d=\"M274 430L352 458\" class=\"ed\"/><path d=\"M352 458L430 486\" class=\"ed\"/><path d=\"M430 486L508 514\" class=\"ed\"/><path d=\"M508 514L201.2 542\" class=\"ed\"/><path d=\"M201.2 542L131 570\" class=\"ed\"/><path d=\"M131 570L66 598\" class=\"ed\"/><circle cx=\"222\" cy=\"402\" r=\"4.5\" class=\"ah\"/><text x=\"210\" y=\"407\" text-anchor=\"end\" class=\"el\">70</text><circle cx=\"274\" cy=\"430\" r=\"4.5\" class=\"ah\"/><text x=\"286\" y=\"429\" text-anchor=\"start\" class=\"el\">90</text><circle cx=\"352\" cy=\"458\" r=\"4.5\" class=\"ah\"/><text x=\"364\" y=\"457\" text-anchor=\"start\" class=\"el\">120</text><circle cx=\"430\" cy=\"486\" r=\"4.5\" class=\"ah\"/><text x=\"442\" y=\"485\" text-anchor=\"start\" class=\"el\">150</text><circle cx=\"508\" cy=\"514\" r=\"4.5\" class=\"ah\"/><text x=\"520\" y=\"519\" text-anchor=\"start\" class=\"el\">180</text><circle cx=\"201.2\" cy=\"542\" r=\"4.5\" class=\"ah\"/><text x=\"189.2\" y=\"541\" text-anchor=\"end\" class=\"el\">62</text><circle cx=\"131\" cy=\"570\" r=\"4.5\" class=\"ah\"/><text x=\"119\" y=\"569\" text-anchor=\"end\" class=\"el\">35</text><circle cx=\"66\" cy=\"598\" r=\"4.5\" class=\"ah\"/><text x=\"54\" y=\"603\" text-anchor=\"end\" class=\"el\">10</text></svg>",
+   "caption": "Head movement for SCAN and LOOK, first moving up. Cylinders grow to the right (marks at 0, 50, 100, 150, 199) and time goes down. SCAN touches 199 although nobody asked for it."
+  },
+  {
+   "t": "p",
+   "text": "Now think about SCAN near an end. After turning at 199, the head goes over cylinders that it served a moment ago, while requests at the other end have waited longest. **C-SCAN (circular SCAN)** repairs this. It serves in one direction only. At the end of the disk it jumps to the other end without serving, and starts again. **C-LOOK** jumps from the last request on one side to the first request on the other side. The waiting time becomes more uniform, but total movement is often larger."
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox=\"0 0 610 650\" width=\"610\" height=\"650\"><text x=\"40\" y=\"30\" text-anchor=\"start\">C-SCAN: 390 cylinders</text><path d=\"M40 52L557.4 52\" class=\"ed\"/><path d=\"M40 47v10\" class=\"ed\"/><path d=\"M170 47v10\" class=\"ed\"/><path d=\"M300 47v10\" class=\"ed\"/><path d=\"M430 47v10\" class=\"ed\"/><path d=\"M557.4 47v10\" class=\"ed\"/><path d=\"M222 82L274 110\" class=\"ed\"/><path d=\"M274 110L352 138\" class=\"ed\"/><path d=\"M352 138L430 166\" class=\"ed\"/><path d=\"M430 166L508 194\" class=\"ed\"/><path d=\"M508 194L557.4 222\" class=\"ed\"/><path d=\"M557.4 222L40 250\" class=\"ed da\"/><path d=\"M40 250L66 278\" class=\"ed\"/><path d=\"M66 278L131 306\" class=\"ed\"/><path d=\"M131 306L201.2 334\" class=\"ed\"/><circle cx=\"222\" cy=\"82\" r=\"4.5\" class=\"ah\"/><text x=\"210\" y=\"87\" text-anchor=\"end\" class=\"el\">70</text><circle cx=\"274\" cy=\"110\" r=\"4.5\" class=\"ah\"/><text x=\"286\" y=\"109\" text-anchor=\"start\" class=\"el\">90</text><circle cx=\"352\" cy=\"138\" r=\"4.5\" class=\"ah\"/><text x=\"364\" y=\"137\" text-anchor=\"start\" class=\"el\">120</text><circle cx=\"430\" cy=\"166\" r=\"4.5\" class=\"ah\"/><text x=\"442\" y=\"165\" text-anchor=\"start\" class=\"el\">150</text><circle cx=\"508\" cy=\"194\" r=\"4.5\" class=\"ah\"/><text x=\"520\" y=\"193\" text-anchor=\"start\" class=\"el\">180</text><circle cx=\"557.4\" cy=\"222\" r=\"4.5\" class=\"ah\"/><text x=\"569.4\" y=\"227\" text-anchor=\"start\" class=\"el\">199</text><circle cx=\"40\" cy=\"250\" r=\"4.5\" class=\"ah\"/><text x=\"28\" y=\"255\" text-anchor=\"end\" class=\"el\">0</text><circle cx=\"66\" cy=\"278\" r=\"4.5\" class=\"ah\"/><text x=\"78\" y=\"277\" text-anchor=\"start\" class=\"el\">10</text><circle cx=\"131\" cy=\"306\" r=\"4.5\" class=\"ah\"/><text x=\"143\" y=\"305\" text-anchor=\"start\" class=\"el\">35</text><circle cx=\"201.2\" cy=\"334\" r=\"4.5\" class=\"ah\"/><text x=\"213.2\" y=\"339\" text-anchor=\"start\" class=\"el\">62</text><text x=\"40\" y=\"378\" text-anchor=\"start\">C-LOOK: 332 cylinders (the jump is 180 to 10)</text><path d=\"M40 400L557.4 400\" class=\"ed\"/><path d=\"M40 395v10\" class=\"ed\"/><path d=\"M170 395v10\" class=\"ed\"/><path d=\"M300 395v10\" class=\"ed\"/><path d=\"M430 395v10\" class=\"ed\"/><path d=\"M557.4 395v10\" class=\"ed\"/><path d=\"M222 430L274 458\" class=\"ed\"/><path d=\"M274 458L352 486\" class=\"ed\"/><path d=\"M352 486L430 514\" class=\"ed\"/><path d=\"M430 514L508 542\" class=\"ed\"/><path d=\"M508 542L66 570\" class=\"ed da\"/><path d=\"M66 570L131 598\" class=\"ed\"/><path d=\"M131 598L201.2 626\" class=\"ed\"/><circle cx=\"222\" cy=\"430\" r=\"4.5\" class=\"ah\"/><text x=\"210\" y=\"435\" text-anchor=\"end\" class=\"el\">70</text><circle cx=\"274\" cy=\"458\" r=\"4.5\" class=\"ah\"/><text x=\"286\" y=\"457\" text-anchor=\"start\" class=\"el\">90</text><circle cx=\"352\" cy=\"486\" r=\"4.5\" class=\"ah\"/><text x=\"364\" y=\"485\" text-anchor=\"start\" class=\"el\">120</text><circle cx=\"430\" cy=\"514\" r=\"4.5\" class=\"ah\"/><text x=\"442\" y=\"513\" text-anchor=\"start\" class=\"el\">150</text><circle cx=\"508\" cy=\"542\" r=\"4.5\" class=\"ah\"/><text x=\"520\" y=\"547\" text-anchor=\"start\" class=\"el\">180</text><circle cx=\"66\" cy=\"570\" r=\"4.5\" class=\"ah\"/><text x=\"54\" y=\"575\" text-anchor=\"end\" class=\"el\">10</text><circle cx=\"131\" cy=\"598\" r=\"4.5\" class=\"ah\"/><text x=\"143\" y=\"597\" text-anchor=\"start\" class=\"el\">35</text><circle cx=\"201.2\" cy=\"626\" r=\"4.5\" class=\"ah\"/><text x=\"213.2\" y=\"631\" text-anchor=\"start\" class=\"el\">62</text></svg>",
+   "caption": "C-SCAN and C-LOOK, serving only while moving up. The dashed lines are the empty jumps: 199 to 0 in C-SCAN, 180 to 10 in C-LOOK. Both totals include the jump."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Algorithm",
+    "Turns at",
+    "Movement here",
+    "Remember"
+   ],
+   "rows": [
+    [
+     "FCFS",
+     "no plan",
+     "646",
+     "fair, long movement"
+    ],
+    [
+     "SSTF",
+     "no plan",
+     "230",
+     "can starve, not always optimal"
+    ],
+    [
+     "SCAN (up first)",
+     "disk end",
+     "318",
+     "elevator"
+    ],
+    [
+     "LOOK (up first)",
+     "last request",
+     "280",
+     "SCAN without the empty part"
+    ],
+    [
+     "C-SCAN (up)",
+     "disk end, then jump",
+     "390",
+     "uniform waiting"
+    ],
+    [
+     "C-LOOK (up)",
+     "last request, then jump",
+     "332",
+     "uniform waiting, less travel"
+    ]
+   ]
+  },
+  {
+   "t": "note",
+   "title": "Read the wording",
+   "text": "Count the return jump in C-SCAN and C-LOOK unless the question tells you to ignore it. Check whether SCAN or LOOK is written, and which direction the head is moving."
+  },
+  {
+   "t": "p",
+   "text": "All these methods are about moving an arm. A solid-state drive (SSD) has no moving parts, so it has no seek time and no rotational delay. There the order of requests by position matters much less."
+  },
+  {
+   "t": "h",
+   "text": "A short way to get the total"
+  },
+  {
+   "t": "p",
+   "text": "You do not need to add every step. In a sweep, all steps in one direction join into one straight distance. Let H be the head, L the lowest request, U the highest request, and max the last cylinder."
+  },
+  {
+   "t": "table",
+   "head": [
+    "First direction",
+    "LOOK",
+    "SCAN"
+   ],
+   "rows": [
+    [
+     "Down",
+     "(H − L) + (U − L)",
+     "H + U (it touches cylinder 0)"
+    ],
+    [
+     "Up",
+     "(U − H) + (U − L)",
+     "(max − H) + (max − L)"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Check with our queue, going up. LOOK: 110 + 170 = 280. SCAN: 129 + 189 = 318. Both match. These forms need requests on both sides of the head. If all requests are on one side and the head moves towards them, LOOK is just one straight trip."
+  },
+  {
+   "t": "p",
+   "text": "For the circular versions there are three straight pieces: the sweep, the jump and the second sweep. Going up, the second sweep ends at l, the largest request **below** the head."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Going up",
+    "Sweep",
+    "Jump",
+    "Second sweep"
+   ],
+   "rows": [
+    [
+     "C-SCAN",
+     "max − H",
+     "max",
+     "l"
+    ],
+    [
+     "C-LOOK",
+     "U − H",
+     "U − L",
+     "l − L"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "In our queue l = 62. C-SCAN: 129 + 199 + 62 = 390. C-LOOK: 110 + 170 + 52 = 332. If a question says the return jump is not counted, drop the middle piece: 191 and 162."
+  },
+  {
+   "t": "example",
+   "title": "SSTF is not always the best",
+   "problem": "The head is at 50. Requests are 45, 56 and 20. Compare SSTF with LOOK moving up first.",
+   "steps": [
+    "From 50: distance to 45 is 5, to 56 is 6. SSTF picks 45.",
+    "From 45: distance to 56 is 11, to 20 is 25. SSTF picks 56, then 20.",
+    "SSTF total = 5 + 11 + 36 = 52.",
+    "LOOK going up: 50 → 56 → 45 → 20 = 6 + 11 + 25 = 42."
+   ],
+   "answer": "SSTF moves 52 cylinders, LOOK only 42, so SSTF is not optimal."
+  },
+  {
+   "t": "h",
+   "text": "How the CPU and devices work together"
+  },
+  {
+   "t": "p",
+   "text": "A device is run by a small electronic unit, the **device controller**. It has registers for commands, status and data. The part of the kernel that knows one kind of controller is the **device driver**. Your program calls `read`, the kernel passes the request to the driver, the driver writes commands into the controller, and the device does the work."
+  },
+  {
+   "t": "p",
+   "text": "There are three ways to run an I/O operation. They differ in how much CPU work is wasted."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Polling**: the CPU asks the device again and again, are you ready? It is simple, but the CPU is busy while waiting.",
+    "**Interrupt-driven I/O**: the CPU starts the device and does other work. The device sends an interrupt when it is ready. The CPU still moves each piece of data itself.",
+    "**DMA (direct memory access)**: a DMA controller moves the whole block between device and memory. The CPU is interrupted once at the end. This is best for bulk data such as disk blocks."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The kernel also hides the speed difference in three ways. A **buffer** is memory that holds data while it moves between two sides of different speed. A **cache** keeps a fast **copy** of data that may be used again. **Spooling** stores whole jobs for a device that can serve only one job at a time, such as a printer, and feeds them one by one."
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "**Time to read sectors.** Compute rotation = 60000/RPM ms, half of it, and the time of one sector. Then ask: how many seeks, how many rotational waits, how many sector transfers? Multiply and add. For N sectors spread over the whole disk: N × (seek + half + one sector).",
+    "**Number of cylinders, capacity or sector address.** Write every size as a power of 2 and subtract exponents. A cylinder contains one track of every surface.",
+    "**Total head movement.** Sort the requests, mark the head, and use the short formulas. They need requests on both sides of the head. If all requests lie on one side, LOOK makes one straight trip to the farthest request.",
+    "**SSTF order questions.** Write the full order first and only then judge each statement. Measure every distance from the new head position.",
+    "**Seek time from movement.** Total seek time = cylinders crossed × time per cylinder, if the question gives a time per cylinder. If each seek also has a fixed start time, add it once for every seek."
+   ]
+  },
+  {
+   "t": "summary",
+   "items": [
+    "Disk access time = seek time + rotational delay + transfer time.",
+    "One rotation takes 60/RPM seconds. The average rotational delay is half a rotation.",
+    "Transfer time = (bytes read / bytes per track) × rotation time.",
+    "Capacity = surfaces × tracks per surface × sectors per track × bytes per sector. A cylinder is the same track on all surfaces, and moving between its surfaces needs no seek.",
+    "Random sectors each need a rotational delay, and a new seek when the track changes. Neighbouring sectors on one track share one seek and one delay.",
+    "FCFS serves in arrival order. SSTF serves the nearest request, can starve far requests and is not always optimal.",
+    "SCAN goes to the last cylinder and turns back. LOOK turns at the last request.",
+    "C-SCAN and C-LOOK serve in one direction and jump back, which gives more uniform waiting. Count the jump unless the question says not to.",
+    "With requests on both sides, going up first: LOOK = (U − H) + (U − L), SCAN = (max − H) + (max − L), where H is the head, L and U the lowest and highest request.",
+    "Polling keeps the CPU busy. Interrupts free it while the device works. DMA moves whole blocks and interrupts once at the end.",
+    "Main trap: SCAN touches the disk end even if no request is there."
+   ]
+  },
+  {
+   "t": "check",
+   "q": "The head is at 90 and moving down. Cylinders are 0 to 199. Requests: 30, 140, 60, 170, 110. Find the movement for SCAN and LOOK.",
+   "a": "LOOK: down to 30, then up to 170. (90 − 30) + (170 − 30) = 60 + 140 = 200. SCAN: down to 0, then up to 170. 90 + 170 = 260."
+  },
+  {
+   "t": "check",
+   "q": "Use the same data with C-LOOK serving only while moving down. Count the jump.",
+   "a": "Order: 90 → 60 → 30, jump to 170, then 140 → 110. Movement: 60 + 140 + 60 = 260."
+  },
+  {
+   "t": "check",
+   "q": "A disk turns at 12000 RPM, average seek is 3 ms, and a track has 512 sectors. How long does it take to read 64 sectors that lie next to each other on one track?",
+   "a": "Rotation = 60000/12000 = 5 ms. Average wait = 2.5 ms. Transfer = (64/512) × 5 = 0.625 ms. Total = 3 + 2.5 + 0.625 = 6.125 ms."
+  },
+  {
+   "t": "check",
+   "q": "Which disk scheduling algorithm can starve a request, and why do C-SCAN and C-LOOK give more uniform waiting?",
+   "a": "SSTF can starve, because near requests that keep arriving always win. C-SCAN and C-LOOK always serve in one direction and restart from the other side, so every region waits about one round. In SCAN, regions near an end are visited twice close together and then not for a long time."
+  }
+ ]
+}

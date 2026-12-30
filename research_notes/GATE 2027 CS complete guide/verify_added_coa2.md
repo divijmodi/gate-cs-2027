@@ -1,0 +1,74 @@
+# Check of added text: COA part 2
+Every new block of the six chapters and all 139 dictionary entries read. Own simulators (cache, write policy, two-array and matrix scans, 5-stage pipeline, predictors, finish table, index search, disk) reproduced every new number; no wrong number found. No old blocks had been removed or changed. New tables, code, formulas and diagrams rendered and compared with the text. content/coa.json not changed.
+
+## Changes
+- content/chapters/coa-memory-performance.json
+  - before: the words are spread over several banks, all banks
+  - after: the words are spread over several **banks** (separate parts of the memory that can work side by side), all banks
+  - why: "banks" was used without a meaning
+- content/chapters/coa-memory-performance.json
+  - before: Write-through writes memory on every write; write-back writes memory only when a dirty block leaves: T = T_c + (1 − h)(1 + d)·T_block.
+  - after: Write-through writes memory on every write: T = f_r·T_read + f_w·T_m, if there is no write buffer, cache and memory are written together and a write miss loads no block. | new item: Write-back writes memory only when a dirty block leaves: T = T_c + (1 − h)(1 + d)·T_block, for hierarchical access with write-allocate and no write buffer; d = share of replaced blocks that are dirty.
+  - why: write-through formula was missing and the write-back formula had no conditions
+- content/chapters/coa-cache-mapping.json
+  - before: Tag = A − log₂(cache size) + log₂ K, so doubling the ways adds 1 tag bit.
+  - after: Tag = A − log₂(cache size) + log₂ K, so doubling the ways of a cache of the same size adds 1 tag bit.
+  - why: only true for equal cache size
+- content/chapters/coa-cache-mapping.json
+  - before: Compulsory misses = number of different blocks used. Reading N elements in order gives ⌈N × element size / block size⌉ misses.
+  - after: Cache empty at the start: compulsory misses = number of different blocks used. Reading N elements in order from the start of a block gives ⌈N × element size / block size⌉ misses.
+  - why: needs an empty cache and a start at a block boundary
+- content/chapters/coa-cache-mapping.json
+  - before: LRU needs ⌈log₂(K!)⌉ bits per set.
+  - after: LRU needs at least ⌈log₂(K!)⌉ bits per set.
+  - why: it is a lower bound
+- content/chapters/coa-io.json
+  - before: so that a second request cannot come while the PC is being saved.
+  - after: so that a second request must wait while the PC is being saved. (The request can still come; the CPU just does not accept it yet.)
+  - why: a request can still arrive; it is only not accepted
+- content/chapters/coa-io.json
+  - before: a circuit that outputs the number of the highest active input) gives the vector
+  - after: a circuit that outputs the number of the active input with the highest priority) gives the number used to build the vector
+  - why: "highest" could be read as highest number; it means highest priority, and the encoder output is only part of the vector
+- content/chapters/coa-io.json
+  - before: the CPU only gives address, count and direction, and gets one interrupt at the end.
+  - after: the CPU only gives address, count and direction, and gets one interrupt at the end. Set-ups needed = ⌈data / 2^c⌉ for a c-bit count register.
+  - why: count register rule was missing from the summary
+- content/chapters/coa-io.json
+  - before: Cycle stealing rate = f × fraction stolen × bytes per cycle (× 8 for bits).
+  - after: Cycle stealing: rate = f × fraction stolen × bytes per cycle (× 8 for bits). Share of time the CPU loses = t_transfer / t_ready, if the device prepares the next word during the transfer.
+  - why: t_transfer / t_ready was missing from the summary
+- content/chapters/coa-pipeline.json
+  - before: S = n·k / (k + n − 1) for equal stages; the limit is k.
+  - after: S = n·k / (k + n − 1) for equal stages, no latch delay and no stalls; the limit is k.
+  - why: conditions were missing
+- content/chapters/coa-pipeline.json
+  - before: Only splitting the slowest stage makes the clock faster.
+  - after: Only splitting the slowest stage can make the clock faster. If two stages are equally slow, both must be split.
+  - why: false when two stages tie for slowest (14, 14 -> 7, 7, 14: clock unchanged)
+- content/chapters/coa-hazards.json
+  - before: If both match, the EX/MEM value is used, because it is newer.
+  - after: If both match, the EX/MEM value is used, because it is newer. One exception: a load that is only in EX/MEM has an address there, not its data yet. That case comes next.
+  - why: for a load, the EX/MEM latch holds the address, not the data
+- content/chapters/coa-hazards.json
+  - before: On a loop that is run many times, a 1-bit predictor is wrong twice per run; a 2-bit counter only once.
+  - after: On a loop (2 turns or more) that is run many times, a 1-bit predictor is wrong twice per run; a 2-bit counter, once it is past its start, only once.
+  - why: not true for the first runs or for a 1-turn loop
+- content/glossary/coa2.json
+  - before: A circuit that outputs the number of the highest active input.
+  - after: A circuit that outputs the number of the active input with the highest priority.
+  - why: highest priority, not highest number
+- content/glossary/coa2.json
+  - before: Two instructions use the same register or memory place, so their order matters.
+  - after: Two instructions use the same register or memory place and at least one of them writes it, so their order matters.
+  - why: RAR also uses the same register but is no dependence
+
+## Points the writer had not looked up
+- Renaming removes WAR and WAW: Tarrataca, slides after Stallings ch. 16 (PDF text read). Superpipelining (stages split into smaller parts): same slides.
+- BTB gives prediction and target address; VLIW is scheduled by the compiler: Berkeley CS252 F96 Lecture 5 (PDF text read).
+- Delay slot runs whether or not the branch is taken: Alaska CS301 notes, Wikipedia "Delay slot" (search extracts). The MIPS "likely" branches are an exception outside this chapter.
+- Interrupt enable switched off on acceptance, mask register, priority encoder, daisy chain: IIIT Allahabad slides Lec_12_IO (PDF text read). ISR re-enabling for nesting: TI C28x notes; interrupt latency: Microsoft and arXiv 2311.08320 (search extracts).
+- Memory-mapped and isolated I/O: Mustansiriyah and UMBC lecture notes (search extracts).
+- SSD without seek and rotation: Washington CSE451, UCSD CSE120 (search extracts).
+- VIPT limit, 32 KB / 8-way / 4 KB pages: IIT Kanpur CS422, ANU COMP3710 (search extracts).
+- Inclusive L2 with write-back L1 is allowed: Wikipedia "Cache inclusion policy" (page read); CMU 15-418 (search extract). Old GATE 2008 question on this: GATE Overflow accepts "L2 at least as large as L1" only; a Scribd key says L1 write-through too. The official key was not found.

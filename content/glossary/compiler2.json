@@ -1,0 +1,388 @@
+[
+ {
+  "term": "Intermediate code",
+  "meaning": "A simple language between the source program and machine code. The compiler translates into it first and improves it there.",
+  "topic": "compiler-icg"
+ },
+ {
+  "term": "IR",
+  "full": "Intermediate representation",
+  "meaning": "Any form in which the compiler holds the whole program between source and machine code: tree, DAG, postfix, three-address code or flow graph.",
+  "topic": "compiler-icg"
+ },
+ {
+  "term": "Front end",
+  "meaning": "The part of a compiler that depends on the source language: lexical analysis, parsing, semantic checks and intermediate code generation.",
+  "topic": "compiler-icg"
+ },
+ {
+  "term": "Back end",
+  "meaning": "The part of a compiler that depends on the target machine and writes the final code.",
+  "topic": "compiler-icg"
+ },
+ {
+  "term": "AST",
+  "full": "Abstract syntax tree",
+  "meaning": "A tree of the program with operators as inner nodes and operands as leaves, without brackets and other grammar details.",
+  "topic": "compiler-icg"
+ },
+ {
+  "term": "Postfix",
+  "meaning": "A way to write expressions with the operator after its operands, such as a b +. It needs no brackets.",
+  "topic": "compiler-icg"
+ },
+ {
+  "term": "3AC",
+  "full": "Three-address code",
+  "meaning": "Intermediate code in which each instruction has at most one operator on the right side, such as t1 = a + b.",
+  "topic": "compiler-icg"
+ },
+ {
+  "term": "Temporary",
+  "meaning": "A variable name made by the compiler (t1, t2, ...) to hold a partial result.",
+  "topic": "compiler-icg"
+ },
+ {
+  "term": "Quadruple",
+  "meaning": "One instruction stored as four fields: operator, argument 1, argument 2, result. Easy to move, because results have names.",
+  "topic": "compiler-icg"
+ },
+ {
+  "term": "Triple",
+  "meaning": "One instruction stored as three fields: operator and two arguments. Its result is named by its position, so moving it is hard.",
+  "topic": "compiler-icg"
+ },
+ {
+  "term": "Indirect triples",
+  "meaning": "Triples plus a separate list of pointers to them. The list is reordered, not the triples.",
+  "topic": "compiler-icg"
+ },
+ {
+  "term": "Row-major order",
+  "meaning": "A 2-D array is stored row after row. C uses it.",
+  "topic": "compiler-icg"
+ },
+ {
+  "term": "Column-major order",
+  "meaning": "A 2-D array is stored column after column. Fortran uses it.",
+  "topic": "compiler-icg"
+ },
+ {
+  "term": "Short circuit evaluation",
+  "meaning": "The second part of a condition is tested only if the first part has not decided the answer: in B1 || B2 only if B1 is false, in B1 && B2 only if B1 is true.",
+  "topic": "compiler-icg"
+ },
+ {
+  "term": "Basic block",
+  "meaning": "A longest run of instructions that is entered only at its first instruction and left only at its last.",
+  "topic": "compiler-icg"
+ },
+ {
+  "term": "Leader",
+  "meaning": "The first instruction of a basic block: line 1, any jump target, or any line right after a jump.",
+  "topic": "compiler-icg"
+ },
+ {
+  "term": "CFG (control flow graph)",
+  "full": "Control flow graph",
+  "meaning": "A drawing of the program with basic blocks as nodes and arrows showing which block can run next. In parsing, CFG means context-free grammar.",
+  "topic": "compiler-icg"
+ },
+ {
+  "term": "Fall through",
+  "meaning": "Going on to the next line because no jump was taken.",
+  "topic": "compiler-icg"
+ },
+ {
+  "term": "Backpatching",
+  "meaning": "Writing jumps with empty targets, keeping them in lists, and filling the targets in later. It allows code generation in one pass.",
+  "topic": "compiler-icg"
+ },
+ {
+  "term": "truelist / falselist",
+  "meaning": "Lists of unfinished jumps to take when a condition is true / false.",
+  "topic": "compiler-icg"
+ },
+ {
+  "term": "nextlist",
+  "meaning": "The list of unfinished jumps that must go to the code after a statement.",
+  "topic": "compiler-icg"
+ },
+ {
+  "term": "Marker (M)",
+  "meaning": "An empty grammar symbol that records the number of the next instruction during backpatching.",
+  "topic": "compiler-icg"
+ },
+ {
+  "term": "SSA",
+  "full": "Static single assignment",
+  "meaning": "A form of code in which every variable is assigned only once in the program text; each new assignment gets a new version number.",
+  "topic": "compiler-icg"
+ },
+ {
+  "term": "φ-function",
+  "meaning": "In SSA, a special function at a join of paths that picks the version of a variable from the path that was taken. φ is read \"phi\".",
+  "topic": "compiler-icg"
+ },
+ {
+  "term": "Optimisation",
+  "meaning": "A change that makes the code faster or smaller without changing its result.",
+  "topic": "compiler-local-opt"
+ },
+ {
+  "term": "Local optimisation",
+  "meaning": "Improvement inside one basic block.",
+  "topic": "compiler-local-opt"
+ },
+ {
+  "term": "Global optimisation",
+  "meaning": "Improvement across the basic blocks of one procedure.",
+  "topic": "compiler-local-opt"
+ },
+ {
+  "term": "Peephole optimisation",
+  "meaning": "Improvement that looks at a small window of a few neighbouring instructions at a time.",
+  "topic": "compiler-local-opt"
+ },
+ {
+  "term": "CSE",
+  "full": "Common subexpression elimination",
+  "meaning": "Reusing a value that was already computed instead of computing the same expression again.",
+  "topic": "compiler-local-opt"
+ },
+ {
+  "term": "Copy propagation",
+  "meaning": "After x = y, using y in place of x while neither of them changes.",
+  "topic": "compiler-local-opt"
+ },
+ {
+  "term": "Dead code elimination",
+  "meaning": "Removing an assignment whose value is never used later and that has no side effect.",
+  "topic": "compiler-local-opt"
+ },
+ {
+  "term": "Strength reduction",
+  "meaning": "Replacing a costly operation by a cheaper one, such as x * 2 by x + x.",
+  "topic": "compiler-local-opt"
+ },
+ {
+  "term": "Algebraic simplification",
+  "meaning": "Using rules of arithmetic to simplify code, such as x + 0 = x.",
+  "topic": "compiler-local-opt"
+ },
+ {
+  "term": "Side effect",
+  "meaning": "Anything an instruction does besides storing its result, such as printing.",
+  "topic": "compiler-local-opt"
+ },
+ {
+  "term": "DAG",
+  "full": "Directed acyclic graph",
+  "meaning": "A graph with arrows and no cycles. For a basic block, equal subexpressions share one node.",
+  "topic": "compiler-local-opt"
+ },
+ {
+  "term": "Value numbering",
+  "meaning": "Giving each value a number and looking up (operator, number, number) in a table to find repeated computations.",
+  "topic": "compiler-local-opt"
+ },
+ {
+  "term": "Available expression",
+  "meaning": "An expression computed on every path to a point, with no later change of its operands.",
+  "topic": "compiler-local-opt"
+ },
+ {
+  "term": "GEN",
+  "meaning": "The facts that a block itself creates and that still hold at its end.",
+  "topic": "compiler-local-opt"
+ },
+ {
+  "term": "KILL",
+  "meaning": "The facts that a block destroys, for example expressions whose operand it assigns.",
+  "topic": "compiler-local-opt"
+ },
+ {
+  "term": "Partially redundant",
+  "meaning": "Computed earlier on some paths to a point, but not on all of them.",
+  "topic": "compiler-local-opt"
+ },
+ {
+  "term": "Loop-invariant code motion",
+  "meaning": "Moving a computation whose value does not change in a loop to the place before the loop.",
+  "topic": "compiler-local-opt"
+ },
+ {
+  "term": "Constant propagation",
+  "meaning": "Replacing the use of a variable by its value when that value is surely one known constant.",
+  "topic": "compiler-constprop"
+ },
+ {
+  "term": "Constant folding",
+  "meaning": "Computing an operation on constants at compile time, such as 3 * 4 → 12.",
+  "topic": "compiler-constprop"
+ },
+ {
+  "term": "UNDEF",
+  "full": "Undefined",
+  "meaning": "In constant propagation: no assignment of the variable has been seen yet.",
+  "topic": "compiler-constprop"
+ },
+ {
+  "term": "NAC",
+  "full": "Not a constant",
+  "meaning": "In constant propagation: the variable may have different or unknown values at this point.",
+  "topic": "compiler-constprop"
+ },
+ {
+  "term": "Meet (∧)",
+  "meaning": "The operation that combines facts where paths of the flow graph join.",
+  "topic": "compiler-constprop"
+ },
+ {
+  "term": "Transfer function",
+  "meaning": "The rule that turns the facts before a statement or block into the facts after it.",
+  "topic": "compiler-constprop"
+ },
+ {
+  "term": "Lattice",
+  "meaning": "An ordered set of values used by an analysis; here UNDEF on top, all constants in the middle, NAC at the bottom.",
+  "topic": "compiler-constprop"
+ },
+ {
+  "term": "Monotone",
+  "meaning": "A less certain input never gives a more certain output. Together with a limited number of steps down, it makes sure that the method is safe and stops.",
+  "topic": "compiler-constprop"
+ },
+ {
+  "term": "Distributive",
+  "meaning": "Joining first and then applying the function gives the same as applying it on each path and then joining.",
+  "topic": "compiler-constprop"
+ },
+ {
+  "term": "MOP",
+  "full": "Meet over all paths",
+  "meaning": "The ideal result of a data flow analysis: compute along every path separately, then combine.",
+  "topic": "compiler-constprop"
+ },
+ {
+  "term": "MFP",
+  "full": "Maximum fixed point",
+  "meaning": "The result of repeating the data flow equations until nothing changes. It is equal to MOP or less precise.",
+  "topic": "compiler-constprop"
+ },
+ {
+  "term": "Safe (conservative)",
+  "meaning": "An analysis that may say \"not sure\" too often, but never claims something false.",
+  "topic": "compiler-constprop"
+ },
+ {
+  "term": "Unreachable code",
+  "meaning": "Code that no execution can reach, such as a branch whose condition is always false.",
+  "topic": "compiler-constprop"
+ },
+ {
+  "term": "Back edge",
+  "meaning": "An arrow of the flow graph from the end of a loop back to its start.",
+  "topic": "compiler-constprop"
+ },
+ {
+  "term": "Data flow analysis",
+  "meaning": "A method that computes facts at the start and end of every basic block by moving them along the arrows of the flow graph until nothing changes.",
+  "topic": "compiler-dataflow"
+ },
+ {
+  "term": "IN[B] / OUT[B]",
+  "meaning": "The facts that hold at the start / at the end of block B.",
+  "topic": "compiler-dataflow"
+ },
+ {
+  "term": "Successor / predecessor",
+  "meaning": "If an arrow goes from X to Y, then Y is a successor of X and X is a predecessor of Y.",
+  "topic": "compiler-dataflow"
+ },
+ {
+  "term": "Live variable",
+  "meaning": "A variable whose present value may still be read later on some path before it is overwritten.",
+  "topic": "compiler-dataflow"
+ },
+ {
+  "term": "Dead variable",
+  "meaning": "A variable whose present value will not be read on any path before it is overwritten or the code ends.",
+  "topic": "compiler-dataflow"
+ },
+ {
+  "term": "USE[B]",
+  "meaning": "Variables read in block B before any write to them in B.",
+  "topic": "compiler-dataflow"
+ },
+ {
+  "term": "DEF[B]",
+  "meaning": "Variables written in block B.",
+  "topic": "compiler-dataflow"
+ },
+ {
+  "term": "Forward analysis",
+  "meaning": "Facts travel in the direction of the program: OUT is computed from IN.",
+  "topic": "compiler-dataflow"
+ },
+ {
+  "term": "Backward analysis",
+  "meaning": "Facts travel against the direction of the program: IN is computed from OUT.",
+  "topic": "compiler-dataflow"
+ },
+ {
+  "term": "Definition",
+  "meaning": "An assignment to a variable.",
+  "topic": "compiler-dataflow"
+ },
+ {
+  "term": "Reaching definition",
+  "meaning": "An assignment that may still give the variable its value at a point, because some path leads there without another assignment.",
+  "topic": "compiler-dataflow"
+ },
+ {
+  "term": "Use-definition chain",
+  "meaning": "For one use of a variable, the list of assignments that may have given it its value.",
+  "topic": "compiler-dataflow"
+ },
+ {
+  "term": "Very busy expression",
+  "meaning": "An expression that is computed on every path from a point before any of its operands changes. Also called anticipated expression.",
+  "topic": "compiler-dataflow"
+ },
+ {
+  "term": "Register allocation",
+  "meaning": "Deciding which variables are kept in the few fast registers of the processor.",
+  "topic": "compiler-dataflow"
+ },
+ {
+  "term": "Interference graph",
+  "meaning": "A graph with a line between two variables that are live at the same time, so they need different registers.",
+  "topic": "compiler-dataflow"
+ },
+ {
+  "term": "Live range",
+  "meaning": "The stretch of code in which one value of a variable is live.",
+  "topic": "compiler-dataflow"
+ },
+ {
+  "term": "makelist / merge / backpatch",
+  "meaning": "The three helpers of backpatching: make a list with one unfinished jump, join lists, and write a target into every jump of a list.",
+  "topic": "compiler-icg"
+ },
+ {
+  "term": "Redundant expression",
+  "meaning": "An expression whose value was already computed on every path to this point, with no operand changed since. It need not be computed again.",
+  "topic": "compiler-local-opt"
+ },
+ {
+  "term": "Commutative",
+  "meaning": "The order of the two operands does not matter: a + b = b + a. True for + and *, not for − and /.",
+  "topic": "compiler-local-opt"
+ },
+ {
+  "term": "Point (program)",
+  "meaning": "A place between two instructions, where facts such as \"x is live\" are stated.",
+  "topic": "compiler-dataflow"
+ }
+]

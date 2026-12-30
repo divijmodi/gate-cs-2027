@@ -1,0 +1,1008 @@
+{
+ "id": "pds-c-basics",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "What these questions test"
+  },
+  {
+   "t": "p",
+   "text": "A typical GATE question shows a short C program and asks what it prints. You do not need to write clever code. You need to do exactly what the machine does, one step at a time. Most wrong answers come from a few small rules: integer division, precedence, short circuit, and fall-through in `switch`. This chapter explains each one and why it works that way."
+  },
+  {
+   "t": "h",
+   "text": "The shape of a C program"
+  },
+  {
+   "t": "p",
+   "text": "Every C program starts running at the function `main`. The line `#include <stdio.h>` brings in the declarations of library functions such as `printf` (print) and `scanf` (read). Each statement ends with `;`. Curly brackets `{ }` make several statements into one block. Text between `/*` and `*/`, or after `//`, is a comment and is ignored. `return 0;` ends main and reports success."
+  },
+  {
+   "t": "p",
+   "text": "The **compiler** first checks and translates the whole program. A **compile error** means the program is rejected and nothing runs. A **run-time error** means it started and then failed, for example by dividing an integer by 0. (Officially this division is undefined behaviour, a term explained below. On most machines the program is stopped.) Exam options often list both, so keep them apart."
+  },
+  {
+   "t": "h",
+   "text": "Values and types"
+  },
+  {
+   "t": "p",
+   "text": "A **variable** is a named place in memory. Its **type** says how many bytes it uses and how to read those bits. `char` is always 1 byte. `int` is 4 bytes on the machines GATE questions usually assume, but the C standard does not fix this, so use the size given in the question. If no size is given, this guide assumes a 4-byte `int` and 8-bit bytes."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Type",
+    "Usual bytes",
+    "Usual range"
+   ],
+   "rows": [
+    [
+     "`char`",
+     "1",
+     "-128 to 127, or 0 to 255 (the compiler chooses)"
+    ],
+    [
+     "`unsigned char`",
+     "1",
+     "0 to 255"
+    ],
+    [
+     "`short`",
+     "2",
+     "-32768 to 32767"
+    ],
+    [
+     "`int`",
+     "4",
+     "-2147483648 to 2147483647"
+    ],
+    [
+     "`unsigned int`",
+     "4",
+     "0 to 4294967295"
+    ],
+    [
+     "`long long`",
+     "8",
+     "about ±9.2 × 10¹⁸"
+    ],
+    [
+     "`float` / `double`",
+     "4 / 8",
+     "fractions, about 6 / 15 correct decimal digits"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "How numbers are written in code: `31` is decimal. `0x1F` is hexadecimal (base 16) and also means 31. A number that starts with 0 is **octal** (base 8), so `012` means 10, not 12. `2.5` is a `double` and `2.5f` is a `float`."
+  },
+  {
+   "t": "p",
+   "text": "A `char` is really a small integer. It stores a character code. In ASCII, the usual code table, `'0'` is 48, `'A'` is 65 and `'a'` is 97. The letters are in order, so `'A' + 2` is 67, the code of `C`. The digits are in order too, so `'7' - '0'` is 7."
+  },
+  {
+   "t": "p",
+   "text": "Before C does arithmetic, a `char` is turned into an `int`. This is called **integer promotion**. So `'A' + 2` has type `int`. Whether you see `67` or `C` depends only on the print format: `%d` prints the number and `%c` prints the character."
+  },
+  {
+   "t": "h",
+   "text": "Reading printf and scanf"
+  },
+  {
+   "t": "p",
+   "text": "The first argument of `printf` is a pattern. It is printed as it is, but each `%` code is replaced by the next argument."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Code",
+    "Prints"
+   ],
+   "rows": [
+    [
+     "`%d` / `%u`",
+     "signed / unsigned integer in decimal"
+    ],
+    [
+     "`%c`",
+     "the character with this code"
+    ],
+    [
+     "`%s`",
+     "a string, up to its end mark `\\0`"
+    ],
+    [
+     "`%f`, `%.2f`",
+     "a `double`, with 6 or with 2 digits after the point"
+    ],
+    [
+     "`%x` / `%o`",
+     "an integer in hexadecimal / octal"
+    ],
+    [
+     "`%p`",
+     "an address"
+    ],
+    [
+     "`%%`",
+     "one percent sign"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "`\\n` in a string is one character: new line. `\\t` is a tab. `printf` also **returns** a value: the number of characters it printed. `scanf(\"%d\", &x)` needs the **address** of x, because it must change x. It returns how many items it stored, or the negative value `EOF` if the input ended before the first one."
+  },
+  {
+   "t": "code",
+   "code": "#include <stdio.h>\nint main(void) {\n    int k = printf(\"GATE\\n\");\n    printf(\"%d|%x|%o|%.2f\\n\", k, 31, 31, 2.5);\n    return 0;\n}"
+  },
+  {
+   "t": "p",
+   "text": "The output is `GATE` and then `5|1f|37|2.50`. The value of k is 5 because `\\n` also counts."
+  },
+  {
+   "t": "p",
+   "text": "The operator `sizeof` gives a size in bytes. `sizeof(char)` is always 1. A small surprise: in C the constant `'a'` has type `int`, so `sizeof('a')` equals `sizeof(int)`. And `sizeof` normally looks only at the type; it does not run the expression. After `sizeof(i++)`, i is unchanged. (The one exception is an array whose length is a variable.)"
+  },
+  {
+   "t": "code",
+   "code": "#include <stdio.h>\nint main(void) {\n    char c = 'A';\n    unsigned int u = 1;\n    int s = -1;\n    printf(\"%d %c\\n\", c + 2, c + 2);\n    printf(\"%d %d\\n\", 7 / 2, -7 / 2);\n    printf(\"%d %d\\n\", 7 % 2, -7 % 2);\n    printf(\"%.1f\\n\", 7 / 2.0);\n    printf(\"%d\\n\", s < u);\n    return 0;\n}"
+  },
+  {
+   "t": "p",
+   "text": "The output is `67 C`, then `3 -3`, then `1 -1`, then `3.5`, then `0`. The next two sections explain the last four lines."
+  },
+  {
+   "t": "h",
+   "text": "Integer division and remainder"
+  },
+  {
+   "t": "p",
+   "text": "If both operands are integers, `/` gives an integer. The fraction is thrown away, so the result moves towards zero: 3.5 becomes 3, and -3.5 becomes -3 (not -4). If at least one operand is `double`, you get normal division."
+  },
+  {
+   "t": "p",
+   "text": "The remainder must repair what division threw away. C promises that quotient × divisor + remainder gives back the original number. From this you get the remainder of a negative number without memorising a new rule."
+  },
+  {
+   "t": "formula",
+   "text": "a % b = a - (a / b) * b",
+   "where": "a / b is cut towards zero (C99 and later), and b is not 0. Example: -7 % 2 = -7 - (-3)*2 = -1. The remainder has the sign of a, or is 0."
+  },
+  {
+   "t": "h",
+   "text": "Mixed types and casts"
+  },
+  {
+   "t": "p",
+   "text": "If one operand is a `double`, the other one is converted to `double` first. If you store a `double` in an `int`, the fraction is dropped (the rest must fit in the `int`, otherwise the behaviour is undefined). If you store a too large integer in a smaller **signed** type, the result is implementation-defined: the compiler chooses. Usually the extra high bits are cut, so 200 stored in an 8-bit `signed char` becomes 200 - 256 = -56. A **cast** such as `(double)x` converts a value by hand. It is applied before `/`: `(double)7 / 2` is 3.5. But in `(double)(7 / 2)` the integer division is already done, so the result is 3.0."
+  },
+  {
+   "t": "p",
+   "text": "Most decimal fractions, such as 0.1, cannot be stored exactly in binary. A `float` stores fewer digits than a `double`. So after `float g = 0.1f;` the test `g == 0.1` is false on the usual machines, while `0.5f == 0.5` is true, because 0.5 is exactly 1/2."
+  },
+  {
+   "t": "h",
+   "text": "Signed and unsigned numbers"
+  },
+  {
+   "t": "p",
+   "text": "A **signed** `int` can be negative. An `unsigned int` cannot. With w bits, an unsigned number runs from 0 to 2ʷ - 1, and it wraps around like a car meter: after the largest value comes 0. So unsigned arithmetic is arithmetic modulo 2ʷ."
+  },
+  {
+   "t": "p",
+   "text": "When a signed `int` meets an `unsigned int` in one operation, the signed value is converted to unsigned. -1 becomes 2ʷ - 1, the largest value. That is why `s < u` was 0 above: with 32 bits it compared 4294967295 with 1."
+  },
+  {
+   "t": "cells",
+   "caption": "The same 8 bits, read in two ways (8 bits to keep it small). All ones means -1 if signed, but 255 if unsigned.",
+   "rows": [
+    {
+     "label": "bits",
+     "cells": [
+      {
+       "v": "1"
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "1"
+      }
+     ]
+    },
+    {
+     "label": "signed (two's complement)",
+     "cells": [
+      {
+       "hl": true,
+       "v": "-1",
+       "w": 8
+      }
+     ]
+    },
+    {
+     "label": "unsigned",
+     "cells": [
+      {
+       "hl": true,
+       "v": "255",
+       "w": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "**How is a negative number stored?** Almost all machines use **two's complement**. With w bits and x > 0, -x is stored as the pattern of 2ʷ - x. To get it by hand: write x, flip every bit, add 1. For 5 in 8 bits: 00000101 → 11111010 → 11111011, which is -5 (and 251 if read as unsigned). The leftmost bit is 1 for every negative number."
+  },
+  {
+   "t": "formula",
+   "text": "~x = -x - 1;   range of a signed w-bit number: -2ʷ⁻¹ to 2ʷ⁻¹ - 1",
+   "where": "`~` flips every bit. Since -x is \"flip and add 1\", flip alone gives one less. Example: ~5 = -6. Valid for two's complement."
+  },
+  {
+   "t": "note",
+   "title": "Overflow",
+   "text": "Unsigned overflow is defined: it wraps. **Signed overflow is undefined behaviour**: the C standard gives no result at all, so do not assume that it wraps too."
+  },
+  {
+   "t": "h",
+   "text": "Precedence: where the brackets go"
+  },
+  {
+   "t": "p",
+   "text": "In `2 + 3 * 4` you multiply first because `*` has higher **precedence**. Precedence means: which operator takes its operands first when there are no brackets. When two operators have equal precedence, **associativity** decides. Left-to-right means `10 - 4 - 3` is `(10 - 4) - 3`. Right-to-left means `a = b = 5` is `a = (b = 5)`."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Level",
+    "Operators",
+    "Grouping"
+   ],
+   "rows": [
+    [
+     "1 (highest)",
+     "`()` `[]` `.` `->` `x++` `x--`",
+     "left to right"
+    ],
+    [
+     "2",
+     "`++x` `--x` `!` `~` `-x` `*p` `&x` `sizeof` `(cast)`",
+     "right to left"
+    ],
+    [
+     "3",
+     "`*` `/` `%`",
+     "left to right"
+    ],
+    [
+     "4",
+     "`+` `-`",
+     "left to right"
+    ],
+    [
+     "5",
+     "`<<` `>>`",
+     "left to right"
+    ],
+    [
+     "6",
+     "`<` `<=` `>` `>=`",
+     "left to right"
+    ],
+    [
+     "7",
+     "`==` `!=`",
+     "left to right"
+    ],
+    [
+     "8, 9, 10",
+     "`&` then `^` then `|`",
+     "left to right"
+    ],
+    [
+     "11, 12",
+     "`&&` then `||`",
+     "left to right"
+    ],
+    [
+     "13",
+     "`?:`",
+     "right to left"
+    ],
+    [
+     "14",
+     "`=` `+=` `-=` and the others",
+     "right to left"
+    ],
+    [
+     "15 (lowest)",
+     "`,`",
+     "left to right"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "A way to remember the middle: arithmetic, shift, compare, bit operations, logic, choose, assign. The surprise is that `==` is **higher** than `&` and `|`. So `1 | 2 == 2` means `1 | (2 == 2)`."
+  },
+  {
+   "t": "tree",
+   "caption": "How C groups 1 | 2 == 2. The | needs the value of == first, so the comparison is done before the OR. 2 == 2 gives 1, then 1 | 1 gives 1.",
+   "root": {
+    "label": "|",
+    "shape": "box",
+    "children": [
+     {
+      "label": "1",
+      "shape": "box",
+      "_w": 46.6
+     },
+     {
+      "label": "==",
+      "shape": "box",
+      "hl": true,
+      "children": [
+       {
+        "label": "2",
+        "shape": "box",
+        "_w": 46.6
+       },
+       {
+        "label": "2",
+        "shape": "box",
+        "_w": 46.6
+       }
+      ],
+      "_w": 93.2
+     }
+    ],
+    "_w": 139.8
+   }
+  },
+  {
+   "t": "p",
+   "text": "Two more cases that look innocent. `1 << 2 + 1` is `1 << 3`, which is 8, because `+` is higher than `<<`. And `3 > 2 > 1` is `(3 > 2) > 1`, which is `1 > 1`, which is 0. A comparison gives 1 for true and 0 for false; it does not chain as in mathematics."
+  },
+  {
+   "t": "h",
+   "text": "Precedence is not the order of running"
+  },
+  {
+   "t": "p",
+   "text": "Precedence only places the brackets. It does not say which operand is calculated first. In `f() + g() * h()` the product is formed before the sum, but C may still call `f`, `g` and `h` in any order. The same is true for the arguments of a function call. If a question says \"evaluate arguments right to left\", follow that statement."
+  },
+  {
+   "t": "p",
+   "text": "Only four operators fix the order in which their operands are run: `&&`, `||`, `?:` and the comma operator. The comma operator runs its left side, throws that value away, and gives the value of its right side: `int a = (1, 2, 3);` stores 3. Commas between function arguments are **not** the comma operator, so they fix no order."
+  },
+  {
+   "t": "p",
+   "text": "Now see why `i = i++ + 1` is a problem. It changes `i` twice: once by `++`, once by `=`. Nothing in C says which change comes last. This is **undefined behaviour**: every output is allowed, so there is no right answer to calculate. The same applies to `a[i] = i++` and `f(++i, ++i)`. The rule: do not change a variable twice, or change it and separately read it, unless something fixes the order."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Term",
+    "Meaning",
+    "Example"
+   ],
+   "rows": [
+    [
+     "Undefined",
+     "anything may happen; no answer exists",
+     "signed overflow, index outside an array, `i = i++ + 1`"
+    ],
+    [
+     "Unspecified",
+     "one of several allowed results; the compiler need not say which",
+     "order of evaluating function arguments"
+    ],
+    [
+     "Implementation-defined",
+     "the compiler chooses, and must document the choice",
+     "size of `int`, `>>` on a negative number"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Exam options often mix up these three terms. Only the first one means that the program has no meaning at all."
+  },
+  {
+   "t": "h",
+   "text": "Increment, and short circuit"
+  },
+  {
+   "t": "p",
+   "text": "`x++` gives the old value and then adds 1. `++x` adds 1 and gives the new value. If the statement is only `x++;` there is no difference."
+  },
+  {
+   "t": "p",
+   "text": "`&&` (and) looks at the left side first. If it is false, the whole result is already false, so the right side is **not run at all**. `||` (or) stops when the left side is true. This is called **short circuit**. It matters when the skipped part would have changed something."
+  },
+  {
+   "t": "graph",
+   "caption": "Short circuit for A && B. If A is 0, the path goes straight to the result 0 and B never runs. For || swap the two labels, and the early result is 1.",
+   "nodes": [
+    {
+     "id": "a",
+     "label": "run A",
+     "x": 0,
+     "y": 0.5,
+     "shape": "box"
+    },
+    {
+     "id": "b",
+     "label": "run B",
+     "x": 1.7,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "z",
+     "label": "result 0\nB is skipped",
+     "x": 1.7,
+     "y": 1.1,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "r",
+     "label": "result is\nB != 0",
+     "x": 3.4,
+     "y": 0,
+     "shape": "box"
+    }
+   ],
+   "edges": [
+    {
+     "from": "a",
+     "to": "b",
+     "label": "A not 0"
+    },
+    {
+     "from": "a",
+     "to": "z",
+     "label": "A is 0"
+    },
+    {
+     "from": "b",
+     "to": "r",
+     "label": ""
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The **ternary operator** `?:` chooses between two values. `t ? a : b` tests t; if it is true the value is a, otherwise b. Only the chosen one is run. It groups from the right: `x > 0 ? 1 : x < 0 ? -1 : 0` means `x > 0 ? 1 : (x < 0 ? -1 : 0)`."
+  },
+  {
+   "t": "example",
+   "title": "Follow the skipped parts (easy)",
+   "problem": "Start with i = 0 and x = 5. Run `y = i++ && ++x;` then `y = i++ || ++x;` then `y = --i && x++;`. Find i, x and y after each line.",
+   "steps": [
+    "Line 1: `i++` gives the old value 0 and i becomes 1. The left side is false, so `++x` is skipped. i = 1, x = 5, y = 0.",
+    "Line 2: `i++` gives 1 and i becomes 2. The left side is true, so `||` skips `++x`. i = 2, x = 5, y = 1.",
+    "Line 3: `--i` makes i = 1 and gives 1. True, so `&&` must run the right side. `x++` gives 5 (not 0, so true) and x becomes 6. y = 1, not 5, because `&&` always gives 0 or 1."
+   ],
+   "answer": "i = 1, x = 6, y = 1"
+  },
+  {
+   "t": "h",
+   "text": "Assignment is a value"
+  },
+  {
+   "t": "p",
+   "text": "`x = 5` stores 5, and the whole expression also has the value 5. That is why `a = b = 5` works. It is also why `if (x = 0)` compiles: it stores 0 and then tests 0, so the condition is false. `if (x = 5)` is always true. To compare, write `==`."
+  },
+  {
+   "t": "p",
+   "text": "`x += 4` is a short form of `x = x + 4`, and the same pattern works for `-= *= /= %= <<= &=` and others. The right side is calculated as a whole first: with x = 3, `x *= 2 + 3` gives 3 · 5 = 15. The left side of `=` must be a place in memory (an **lvalue**), so `5 = x` or `a + b = c` is a compile error."
+  },
+  {
+   "t": "h",
+   "text": "Working on bits"
+  },
+  {
+   "t": "p",
+   "text": "The **bitwise** operators work on each bit position separately. `&` gives 1 only if both bits are 1. `|` gives 1 if at least one is 1. `^` (XOR) gives 1 if the bits are different. `~` flips every bit."
+  },
+  {
+   "t": "cells",
+   "caption": "12 and 10 in binary, one column per bit. Read each column alone: only the 8 column has two ones, so 12 & 10 = 8.",
+   "rows": [
+    {
+     "label": "12",
+     "cells": [
+      {
+       "v": "1",
+       "top": "8"
+      },
+      {
+       "v": "1",
+       "top": "4"
+      },
+      {
+       "v": "0",
+       "top": "2"
+      },
+      {
+       "v": "0",
+       "top": "1"
+      }
+     ]
+    },
+    {
+     "label": "10",
+     "cells": [
+      {
+       "v": "1"
+      },
+      {
+       "v": "0"
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "0"
+      }
+     ]
+    },
+    {
+     "label": "12 & 10 = 8",
+     "cells": [
+      {
+       "hl": true,
+       "v": "1"
+      },
+      {
+       "v": "0"
+      },
+      {
+       "v": "0"
+      },
+      {
+       "v": "0"
+      }
+     ]
+    },
+    {
+     "label": "12 | 10 = 14",
+     "cells": [
+      {
+       "hl": true,
+       "v": "1"
+      },
+      {
+       "hl": true,
+       "v": "1"
+      },
+      {
+       "hl": true,
+       "v": "1"
+      },
+      {
+       "v": "0"
+      }
+     ]
+    },
+    {
+     "label": "12 ^ 10 = 6",
+     "cells": [
+      {
+       "v": "0"
+      },
+      {
+       "hl": true,
+       "v": "1"
+      },
+      {
+       "hl": true,
+       "v": "1"
+      },
+      {
+       "v": "0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "`x << k` moves the bits k places left. Each place doubles the number, so for a non-negative x the result is x · 2ᵏ, as long as it still fits in the type. `x >> k` for a non-negative x is x / 2ᵏ with the fraction dropped. For a negative x, `>>` is implementation-defined. Shifting by a negative count, or by the full width of the type or more, is undefined. Do not mix up `&` with `&&`: `12 & 3` is 0 (no common bit), but `12 && 3` is 1 (both are non-zero)."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Goal",
+    "Write",
+    "Why"
+   ],
+   "rows": [
+    [
+     "set bit k of x to 1",
+     "`x | (1 << k)`",
+     "OR with 1 gives 1"
+    ],
+    [
+     "clear bit k to 0",
+     "`x & ~(1 << k)`",
+     "AND with 0 gives 0"
+    ],
+    [
+     "flip bit k",
+     "`x ^ (1 << k)`",
+     "XOR with 1 flips"
+    ],
+    [
+     "read bit k",
+     "`(x >> k) & 1`",
+     "move it to the end, hide the rest"
+    ],
+    [
+     "x mod 2ᵏ (x ≥ 0)",
+     "`x & ((1 << k) - 1)`",
+     "keeps the last k bits"
+    ],
+    [
+     "is x > 0 a power of 2?",
+     "`(x & (x - 1)) == 0`",
+     "it has only one 1 bit"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "In the table k counts from 0 at the right end. With a 4-byte `int`, `1 << k` is safe for k from 0 to 30; for bit 31 write `1u << 31`. Two facts about XOR are used often: `x ^ x` is 0 and `x ^ 0` is x. So if you XOR a list in which every number appears twice except one, the pairs vanish and the single number is left."
+  },
+  {
+   "t": "example",
+   "title": "Characters and bits together (medium)",
+   "problem": "`char a = 'C', b = 'j';` with codes 67 and 106. What does `printf(\"%c %c %c\", (a & b) + 5, (a | b) - 10, (a ^ b) + '(')` print? The code of `(` is 40.",
+   "steps": [
+    "Write both codes in binary by subtracting powers of 2. 67 = 64 + 2 + 1 = 1000011. 106 = 64 + 32 + 8 + 2 = 1101010.",
+    "AND: 1000010 = 66. 66 + 5 = 71. Since 'A' is 65, 71 is 'G'.",
+    "OR: 1101011 = 107. 107 - 10 = 97 = 'a'.",
+    "XOR: 0101001 = 41. 41 + 40 = 81 = 'Q'.",
+    "Quick check: AND + XOR = OR, 66 + 41 = 107. This is always true, because OR is made of the common bits and the different bits."
+   ],
+   "answer": "G a Q"
+  },
+  {
+   "t": "example",
+   "title": "A bit loop (medium)",
+   "problem": "n = 44 and c = 0. The loop is `while (n) { n = n & (n - 1); c++; }`. What is c at the end, and what does the loop count?",
+   "steps": [
+    "44 is 101100 and 43 is 101011. The AND is 101000 = 40. The lowest 1 has disappeared.",
+    "Why: subtracting 1 turns the lowest 1 into 0 and the zeros after it into ones. The higher bits stay. The AND keeps only the higher bits.",
+    "40 & 39 = 32, and 32 & 31 = 0. That is 3 rounds.",
+    "Each round removes exactly one 1, so the loop counts the ones in the binary form."
+   ],
+   "answer": "c = 3 (the number of 1 bits in 44)"
+  },
+  {
+   "t": "h",
+   "text": "Loops and jumps"
+  },
+  {
+   "t": "p",
+   "text": "`while` tests first, so its body may run zero times. `do ... while` tests at the end, so its body runs at least once. A `for (init; test; update)` runs `init` once, and then repeats test, body, update."
+  },
+  {
+   "t": "graph",
+   "caption": "The path through a for loop. continue goes to the update step, not directly to the test. break leaves the loop without the update.",
+   "nodes": [
+    {
+     "id": "i",
+     "label": "init",
+     "x": 0,
+     "y": 1,
+     "shape": "box"
+    },
+    {
+     "id": "c",
+     "label": "test",
+     "x": 1.3,
+     "y": 1,
+     "shape": "box"
+    },
+    {
+     "id": "b",
+     "label": "body",
+     "x": 3.6,
+     "y": 1,
+     "shape": "box"
+    },
+    {
+     "id": "u",
+     "label": "update",
+     "x": 2.45,
+     "y": 0,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "e",
+     "label": "after loop",
+     "x": 2.45,
+     "y": 2,
+     "shape": "box"
+    }
+   ],
+   "edges": [
+    {
+     "from": "i",
+     "to": "c",
+     "label": ""
+    },
+    {
+     "from": "c",
+     "to": "b",
+     "label": "true"
+    },
+    {
+     "from": "b",
+     "to": "u",
+     "label": "end or continue"
+    },
+    {
+     "from": "u",
+     "to": "c",
+     "label": ""
+    },
+    {
+     "from": "c",
+     "to": "e",
+     "label": "false"
+    },
+    {
+     "from": "b",
+     "to": "e",
+     "label": "break"
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Both jumps affect only the **nearest** loop. But `break` also belongs to `switch`, while `continue` does not. So inside a `switch` that is inside a loop, `break` leaves the switch, and `continue` starts the next round of the loop."
+  },
+  {
+   "t": "p",
+   "text": "A `switch` jumps to the matching `case` and then simply keeps going down, through the other cases, until a `break` or the end of the `switch`. This is **fall-through**. The `case` lines are only entry labels, not separate blocks. `default` is the entry when nothing matches, and it may be written anywhere."
+  },
+  {
+   "t": "code",
+   "code": "#include <stdio.h>\nint main(void) {\n    int i, s = 0;\n    for (i = 0; i < 6; i++) {\n        switch (i % 4) {\n            case 0:  s += 1;\n            case 1:  s += 2; break;\n            default: s += 10;\n            case 3:  continue;\n        }\n        s += 100;\n    }\n    printf(\"%d\\n\", s);\n    return 0;\n}"
+  },
+  {
+   "t": "example",
+   "title": "switch inside a loop (GATE level)",
+   "problem": "What does the program above print?",
+   "steps": [
+    "i = 0: `i % 4` is 0. Enter at case 0: s = 1, fall through: s = 3, `break` leaves the switch only. Then s += 100 gives 103.",
+    "i = 1: enter at case 1: s = 105, break, then 205.",
+    "i = 2: no case 2, so enter at default: s = 215. Fall through to case 3: `continue` skips `s += 100`.",
+    "i = 3: case 3: `continue`. s stays 215.",
+    "i = 4: the same as i = 0, add 103: s = 318.",
+    "i = 5: the same as i = 1, add 102: s = 420. Then i = 6 and the loop ends."
+   ],
+   "answer": "420"
+  },
+  {
+   "t": "h",
+   "text": "Two traps in the layout"
+  },
+  {
+   "t": "p",
+   "text": "C ignores indentation. An `else` belongs to the **nearest** `if` above it that has no `else` yet (the **dangling else** rule). And without `{ }`, an `if` or a loop controls only **one** statement. A single `;` is also a statement (an empty one)."
+  },
+  {
+   "t": "code",
+   "code": "#include <stdio.h>\nvoid t(int a, int b) {\n    if (a)\n        if (b) printf(\"X\");\n    else printf(\"Y\");       /* belongs to if (b) */\n        printf(\"Z\");        /* always runs */\n    printf(\" \");\n}\nint main(void) {\n    int i;\n    t(1, 1); t(1, 0); t(0, 1);\n    for (i = 0; i < 5; i++);   /* empty body */\n        printf(\"%d\", i);       /* runs once  */\n    return 0;\n}"
+  },
+  {
+   "t": "p",
+   "text": "The output is `XZ YZ Z 5`. For t(0, 1) nothing of the inner `if ... else` runs, although the `else` stands under the first `if`. The loop with `;` only counts, and then 5 is printed once."
+  },
+  {
+   "t": "h",
+   "text": "How many times does a loop run?"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Loop",
+    "Rounds"
+   ],
+   "rows": [
+    [
+     "`for (i = a; i < b; i++)`",
+     "b - a (0 if b ≤ a)"
+    ],
+    [
+     "`for (i = a; i <= b; i++)`",
+     "b - a + 1 (0 if b < a)"
+    ],
+    [
+     "`for (i = a; i < b; i += s)`",
+     "(b - a)/s, rounded up (0 if b ≤ a; s > 0)"
+    ],
+    [
+     "`for (i = 1; i < n; i *= 2)`",
+     "log₂ n, rounded up (n ≥ 1)"
+    ],
+    [
+     "i from 1 to n, and inside it j from i to n",
+     "n + (n-1) + ... + 1 = n(n+1)/2"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "For example, `for (i = 2; i < 100; i += 7)` runs 98/7 = 14 times, and doubling from 1 while i < 100 runs 7 times (1, 2, 4, ..., 64). These rows hold when the body does not change i. After the loop, i holds the first value that **failed** the test."
+  },
+  {
+   "t": "h",
+   "text": "The trace table"
+  },
+  {
+   "t": "p",
+   "text": "Do not trace in your head. Make one column for each variable and write a new row only when something changes. After two or three rounds, look for one of two things. If all variables return to an earlier state and there is no input, the loop is **infinite**. If you recognise a pattern, jump to the answer."
+  },
+  {
+   "t": "p",
+   "text": "Here are two patterns worth knowing. `r = r * 10 + n % 10; n = n / 10;` repeated until n is 0 **reverses the digits** of n: `n % 10` takes the last digit and `n / 10` removes it. And repeated subtraction of the smaller number from the larger finds the **gcd**, the greatest common divisor."
+  },
+  {
+   "t": "formula",
+   "text": "while (x != y) { if (x > y) x = x - y; else y = y - x; }   ends with x = y = gcd of the two starting values",
+   "where": "x and y must be positive integers. If exactly one of them is 0, the loop never stops, because subtracting 0 changes nothing."
+  },
+  {
+   "t": "p",
+   "text": "Why is it the gcd? If d divides both x and y, then d also divides x - y. If d divides y and x - y, it also divides x. So the pair has the same common divisors after every step. When both are equal to g, their greatest common divisor is g itself."
+  },
+  {
+   "t": "cells",
+   "caption": "Trace for x = 48 and y = 18. The highlighted value is the one that changed. The loop stops at 6, and gcd(48, 18) = 6.",
+   "unit": 52,
+   "rows": [
+    {
+     "label": "x",
+     "cells": [
+      {
+       "v": "48",
+       "top": "start"
+      },
+      {
+       "hl": true,
+       "v": "30",
+       "top": "1"
+      },
+      {
+       "hl": true,
+       "v": "12",
+       "top": "2"
+      },
+      {
+       "v": "12",
+       "top": "3"
+      },
+      {
+       "hl": true,
+       "v": "6",
+       "top": "4"
+      }
+     ]
+    },
+    {
+     "label": "y",
+     "cells": [
+      {
+       "v": "18"
+      },
+      {
+       "v": "18"
+      },
+      {
+       "v": "18"
+      },
+      {
+       "hl": true,
+       "v": "6"
+      },
+      {
+       "v": "6"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**\"What is printed?\" with a loop**: make the trace table for 3 rounds. Then look for a repeated state (infinite loop), a gcd, a digit reversal or a sum. Fails if you guess the pattern after one round only.",
+    "**A long expression**: put in the brackets with the precedence table, highest first. Then calculate. Cross out what `&&`, `||` or `?:` skips. If one variable is changed twice with no fixed order, stop: the answer is \"undefined\".",
+    "**Characters with %c**: use codes, not letters. Calculate the number, then turn it back with 'A' = 65 or 'a' = 97.",
+    "**Bit operators**: write both numbers in binary, one under the other. Check with OR = AND + XOR.",
+    "**Functions as arguments**: arguments are run before the function body. Use the order given in the question. If none is given and the calls print something, more than one output is possible.",
+    "**\"Infinite loop?\"**: ask which statement moves the loop variable towards the end. Integer division is the usual reason why it never moves: 1/12 is 0.",
+    "**Unsigned in a comparison or a countdown**: `for (unsigned i = 5; i >= 0; i--)` never ends, because an unsigned number is always ≥ 0."
+   ]
+  },
+  {
+   "t": "summary",
+   "items": [
+    "Integer division drops the fraction towards zero, and `a % b = a - (a / b) * b`, so -7 / 2 = -3 and -7 % 2 = -1.",
+    "Precedence from high to low: postfix, unary, `* / %`, `+ -`, shifts, `< >`, `== !=`, `&`, `^`, `|`, `&&`, `||`, `?:`, assignment, comma.",
+    "Unary operators, `?:` and assignment group from the right; everything else groups from the left.",
+    "Precedence places brackets only. Just `&&`, `||`, `?:` and the comma operator fix which operand runs first.",
+    "`&&` skips its right side when the left is 0; `||` skips it when the left is not 0.",
+    "Changing a variable twice without a fixed order, as in `i = i++ + 1`, is undefined behaviour, and so is signed overflow.",
+    "When an `int` meets an `unsigned int`, it becomes unsigned, so `-1 < 1u` is false. Unsigned arithmetic wraps modulo 2ʷ.",
+    "A `char` is a small integer: 'A' is 65, 'a' is 97, '0' is 48, and `%c` or `%d` decides what you see.",
+    "Two's complement: -x is \"flip all bits and add 1\", so ~x = -x - 1.",
+    "`x = 5` is an expression with value 5, so `if (x = 5)` is always true.",
+    "`break` leaves the nearest loop or switch; `continue` starts the next round of the nearest loop (in a `for`, the update still runs); a `case` falls through until `break`.",
+    "Trace with a table. Repeated subtraction of the smaller from the larger of two positive numbers ends at their gcd."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Check yourself"
+  },
+  {
+   "t": "check",
+   "q": "x = 10. Find `x / 4 * 4`, `x % 4 << 1` and `1 + x > 10 == 1`.",
+   "a": "`x / 4 * 4` groups from the left: 10/4 = 2, times 4 = 8. `x % 4 << 1` is (10 % 4) << 1 = 2 << 1 = 4. The last is ((1 + x) > 10) == 1: 11 > 10 is 1, and 1 == 1 is 1. Answers: 8, 4, 1."
+  },
+  {
+   "t": "check",
+   "q": "`for (k = 0, n = 0; k < 10; k++) { if (k % 2) continue; if (k == 6) break; n += k; }` What are n and k after the loop?",
+   "a": "Odd k are skipped, but the update `k++` still runs. n gets 0 + 2 + 4 = 6. At k = 6, `break` leaves without the update. So n = 6 and k = 6."
+  },
+  {
+   "t": "check",
+   "q": "An `unsigned char` has 8 bits and holds 250. What does it hold after `c += 10`?",
+   "a": "250 + 10 = 260. Only 8 bits can be stored, so the value is 260 mod 256 = 4."
+  },
+  {
+   "t": "check",
+   "q": "A student says: \"`*` is higher than `+`, so in `f() + g() * h()` the function f is called last.\" Is this right?",
+   "a": "No. Precedence says that the product g()*h() is one operand of `+`. It does not fix when each function is called. f may be called first, last or in the middle."
+  },
+  {
+   "t": "check",
+   "q": "What does `if (a = 3) printf(\"yes\"); else printf(\"no\");` print when a was 0 before?",
+   "a": "`a = 3` stores 3 and has the value 3. That is not 0, so it is true. It prints yes, and a is now 3."
+  }
+ ]
+}

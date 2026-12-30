@@ -1,0 +1,645 @@
+{
+ "id": "cn-routing",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "The problem: which way to go?"
+  },
+  {
+   "t": "p",
+   "text": "A router has several links. For every packet it looks in its **forwarding table**: for this destination, use this next hop. Somebody must fill in this table, and repair it when a link fails. This is the job of a **routing protocol**. Each link has a **cost** (for example 1 per hop, or a value based on speed). We want the path with the smallest total cost."
+  },
+  {
+   "t": "p",
+   "text": "There are two families. They differ in **what** a router tells and **whom** it tells:"
+  },
+  {
+   "t": "table",
+   "head": [
+    "",
+    "Distance vector (DV)",
+    "Link state (LS)"
+   ],
+   "rows": [
+    [
+     "Tells what",
+     "its whole distance table",
+     "only its own links"
+    ],
+    [
+     "Tells whom",
+     "only its neighbours",
+     "all routers, by flooding"
+    ],
+    [
+     "Computes with",
+     "Bellman-Ford idea",
+     "Dijkstra on the full map"
+    ],
+    [
+     "Knows",
+     "distance and next hop only",
+     "the full topology"
+    ],
+    [
+     "After a failure",
+     "can be slow (count to infinity)",
+     "fast"
+    ],
+    [
+     "Needs",
+     "little memory",
+     "more memory and computing"
+    ],
+    [
+     "Example",
+     "RIP",
+     "OSPF"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Easy to remember: DV tells **everything it believes to its neighbours**. LS tells **a little it knows for sure to everybody**."
+  },
+  {
+   "t": "h",
+   "text": "Distance vector: trust your neighbours"
+  },
+  {
+   "t": "p",
+   "text": "You are at x and want to reach y. Your first step must go to some neighbour v. It costs c(x,v) to reach v, and v says it needs Dv(y) from there. So the way through v costs c(x,v) + Dv(y). Try all neighbours and take the best. This is the **Bellman-Ford** equation:"
+  },
+  {
+   "t": "formula",
+   "text": "Dx(y) = min over neighbours v of [ c(x,v) + Dv(y) ]",
+   "where": "c(x,v) = cost of the link to neighbour v, Dv(y) = the distance to y that v told us. The v with the minimum is the next hop."
+  },
+  {
+   "t": "example",
+   "title": "One table update",
+   "problem": "Router R has neighbours A (cost 4), B (cost 3) and C (cost 6). They send these distances. A: to B 2, to P 5, to Q 12. B: to A 2, to C 2, to P 8, to Q 9. C: to B 2, to P 2, to Q 8. Find the new distances from R to C, P and Q.",
+   "steps": [
+    "To P: by A 4 + 5 = 9, by B 3 + 8 = 11, by C 6 + 2 = 8. Best 8 by C.",
+    "To Q: by A 4 + 12 = 16, by B 3 + 9 = 12, by C 6 + 8 = 14. Best 12 by B.",
+    "To C: direct 6, by B 3 + 2 = 5. Best 5 by B.",
+    "The direct link to a neighbour is not always the best way to it. Check neighbours too."
+   ],
+   "answer": "C: 5 by B. P: 8 by C. Q: 12 by B"
+  },
+  {
+   "t": "p",
+   "text": "Nobody sees the whole map, but good information spreads one hop per exchange. Follow a complete run:"
+  },
+  {
+   "t": "graph",
+   "caption": "Four routers with link costs.",
+   "nodes": [
+    {
+     "id": "a",
+     "label": "A",
+     "x": 0,
+     "y": 1,
+     "shape": "circle"
+    },
+    {
+     "id": "b",
+     "label": "B",
+     "x": 1.6,
+     "y": 0,
+     "shape": "circle"
+    },
+    {
+     "id": "c",
+     "label": "C",
+     "x": 1.6,
+     "y": 2,
+     "shape": "circle"
+    },
+    {
+     "id": "d",
+     "label": "D",
+     "x": 3.2,
+     "y": 1,
+     "shape": "circle"
+    }
+   ],
+   "edges": [
+    {
+     "from": "a",
+     "to": "b",
+     "label": "2",
+     "dir": false
+    },
+    {
+     "from": "a",
+     "to": "c",
+     "label": "7",
+     "dir": false
+    },
+    {
+     "from": "b",
+     "to": "c",
+     "label": "3",
+     "dir": false
+    },
+    {
+     "from": "b",
+     "to": "d",
+     "label": "8",
+     "dir": false
+    },
+    {
+     "from": "c",
+     "to": "d",
+     "label": "1",
+     "dir": false
+    }
+   ]
+  },
+  {
+   "t": "example",
+   "title": "A complete distance vector run",
+   "problem": "In the network above all routers exchange tables at the same time. Find all distances after each round.",
+   "steps": [
+    "Start: each router knows only its direct links. A does not know D (∞).",
+    "Round 1, A: to C = min(direct 7, by B 2 + 3) = 5. To D = min(by B 2 + 8, by C 7 + 1) = 8.",
+    "Round 1, B: to D = min(direct 8, by C 3 + 1) = 4.",
+    "Round 1, C: to A = min(7, by B 3 + 2) = 5. D: to A = min(by B 8 + 2, by C 1 + 7) = 8, and to B = min(8, by C 1 + 3) = 4.",
+    "Round 2, A: to D = by B 2 + 4 = 6, better than 8. D: to A = by C 1 + 5 = 6.",
+    "Round 3 changes nothing. The tables have **converged**."
+   ],
+   "answer": "A to D is 6, by next hop B. Everything is final after 2 rounds"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Pair",
+    "Start",
+    "Round 1",
+    "Round 2"
+   ],
+   "rows": [
+    [
+     "A - B",
+     "2",
+     "2",
+     "2"
+    ],
+    [
+     "A - C",
+     "7",
+     "5",
+     "5"
+    ],
+    [
+     "A - D",
+     "∞",
+     "8",
+     "6"
+    ],
+    [
+     "B - C",
+     "3",
+     "3",
+     "3"
+    ],
+    [
+     "B - D",
+     "8",
+     "4",
+     "4"
+    ],
+    [
+     "C - D",
+     "1",
+     "1",
+     "1"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Why 2 rounds? A best path among n routers has at most n - 1 links. The start tables cover 1 link, and each round adds one more. So at most **n - 2 rounds** are needed. This holds if all exchange together, costs are positive, and nothing fails."
+  },
+  {
+   "t": "p",
+   "text": "One rule is easy to forget. If your **current next hop** tells you a larger distance, you must accept it, even if it is worse. Your old value came from it and is no longer true."
+  },
+  {
+   "t": "h",
+   "text": "Count to infinity: bad news travels slowly"
+  },
+  {
+   "t": "p",
+   "text": "Take a line A - B - C with all costs 1. A reaches C at distance 2 through B. Now the link B - C breaks. B looks for another way. A says \"I can reach C with 2\". B does not know that this way goes through B itself! So B believes it can go through A with cost 3. (This starts only if the old message of A reaches B before the bad news of B reaches A. If A hears the bad news first, A also drops the route and there is no loop.)"
+  },
+  {
+   "t": "graph",
+   "caption": "After the failure, A points to B and B points to A for destination C. Packets for C run in a circle.",
+   "nodes": [
+    {
+     "id": "a",
+     "label": "A",
+     "x": 0,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "b",
+     "label": "B",
+     "x": 2,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "c",
+     "label": "C",
+     "x": 4,
+     "y": 0,
+     "shape": "box"
+    }
+   ],
+   "edges": [
+    {
+     "from": "a",
+     "to": "b",
+     "label": "to C",
+     "hl": true,
+     "curve": -0.35
+    },
+    {
+     "from": "b",
+     "to": "a",
+     "label": "to C",
+     "hl": true,
+     "curve": -0.35
+    },
+    {
+     "from": "b",
+     "to": "c",
+     "label": "broken",
+     "dash": true,
+     "dir": false
+    }
+   ]
+  },
+  {
+   "t": "table",
+   "head": [
+    "Step",
+    "Update",
+    "Distance to C"
+   ],
+   "rows": [
+    [
+     "1",
+     "B uses A: 2 + 1",
+     "B = 3"
+    ],
+    [
+     "2",
+     "A uses B: 3 + 1",
+     "A = 4"
+    ],
+    [
+     "3",
+     "B uses A: 4 + 1",
+     "B = 5"
+    ],
+    [
+     "4",
+     "A uses B: 5 + 1",
+     "A = 6"
+    ],
+    [
+     "...",
+     "each update adds 1",
+     "..."
+    ],
+    [
+     "14",
+     "A uses B: 15 + 1",
+     "A = 16 = infinity"
+    ],
+    [
+     "15",
+     "B hears 16",
+     "B = 16 = infinity"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The distance climbs until it reaches the number that means \"infinity\". This is why RIP uses a small infinity: **16**. Good news, such as a new short link, travels fast, one hop per exchange."
+  },
+  {
+   "t": "p",
+   "text": "Two repairs:"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Split horizon**: do not tell a neighbour about a route that you learned from it. A uses B to reach C, so A says nothing about C to B.",
+    "**Poison reverse**: do tell it, but with distance infinity. So A tells B \"C: infinity\"."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Both stop loops of **two** routers. They can fail with **three or more**. Take a triangle A, B, C with all costs 1, and D connected to C. A and B reach D through C at distance 2. The link C - D breaks and C tells A and B \"infinity\", but the message to B is lost. A drops the route. B still believes 2 and may tell A, because B learned the route from C, not from A. Then A = 3 through B. A may tell C, so C = 4 through A. C may tell B. C is the next hop of B, so B must accept: B = 5. Then A = 6, C = 7, B = 8, and so on around the triangle until all reach 16. Every router follows split horizon, but the count still climbs. Poison reverse does not help here either."
+  },
+  {
+   "t": "p",
+   "text": "DV sends updates at regular times (**periodic**) and also at once when something changes (**triggered**). Triggered updates make bad news faster but do not remove the problem fully."
+  },
+  {
+   "t": "h",
+   "text": "Link state: everybody gets the full map"
+  },
+  {
+   "t": "p",
+   "text": "Each router makes a small message about its own links, the **link state packet** (LSP). It contains the router ID, the list of neighbours with link costs, a **sequence number**, and an **age** (time to live). Every router sends it on to all others by **reliable flooding**. Reliable means that each neighbour confirms the LSP, and it is sent again if no ACK (confirmation) comes. Flooding means: when you get a new LSP, store it and send it on all links except the one it came from. If you have seen it before, do not send it again. A higher sequence number means newer, and the newer one wins. The age removes old LSPs, for example from a dead router."
+  },
+  {
+   "t": "graph",
+   "caption": "Flooding of the LSP of X. The numbers show the order of sending. Dashed: Y and Z also send it to each other, but both have already seen it, so it stops there. W may also send the copy it got first on to the other side. That one stops too.",
+   "nodes": [
+    {
+     "id": "x",
+     "label": "X",
+     "x": 0,
+     "y": 1,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "y",
+     "label": "Y",
+     "x": 1.7,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "z",
+     "label": "Z",
+     "x": 1.7,
+     "y": 2,
+     "shape": "box"
+    },
+    {
+     "id": "w",
+     "label": "W",
+     "x": 3.4,
+     "y": 1,
+     "shape": "box"
+    }
+   ],
+   "edges": [
+    {
+     "from": "x",
+     "to": "y",
+     "label": "1"
+    },
+    {
+     "from": "x",
+     "to": "z",
+     "label": "1"
+    },
+    {
+     "from": "y",
+     "to": "w",
+     "label": "2"
+    },
+    {
+     "from": "z",
+     "to": "w",
+     "label": "2"
+    },
+    {
+     "from": "y",
+     "to": "z",
+     "label": "",
+     "dash": true,
+     "curve": 0.2
+    },
+    {
+     "from": "z",
+     "to": "y",
+     "label": "",
+     "dash": true,
+     "curve": 0.2
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "When a router has the LSPs of all, it has the full map. It runs **Dijkstra**: always take the nearest router that is not final yet, make it final, and check if its neighbours can be reached more cheaply through it. This is safe because costs are positive: any other way to the nearest one would first go through something at least as far. The work is O(n²) with a simple array, or O(E log n) with a heap (n routers, E links)."
+  },
+  {
+   "t": "graph",
+   "caption": "Network for the Dijkstra example. Highlighted links form the shortest path tree from S.",
+   "nodes": [
+    {
+     "id": "s",
+     "label": "S",
+     "x": 0,
+     "y": 1,
+     "shape": "circle",
+     "hl": true
+    },
+    {
+     "id": "a",
+     "label": "A",
+     "x": 1.6,
+     "y": 0,
+     "shape": "circle"
+    },
+    {
+     "id": "b",
+     "label": "B",
+     "x": 1.6,
+     "y": 2,
+     "shape": "circle"
+    },
+    {
+     "id": "c",
+     "label": "C",
+     "x": 3.4,
+     "y": 0,
+     "shape": "circle"
+    },
+    {
+     "id": "d",
+     "label": "D",
+     "x": 3.4,
+     "y": 2,
+     "shape": "circle"
+    },
+    {
+     "id": "e",
+     "label": "E",
+     "x": 5,
+     "y": 1,
+     "shape": "circle"
+    }
+   ],
+   "edges": [
+    {
+     "from": "s",
+     "to": "a",
+     "label": "4",
+     "dir": false
+    },
+    {
+     "from": "s",
+     "to": "b",
+     "label": "1",
+     "dir": false,
+     "hl": true
+    },
+    {
+     "from": "a",
+     "to": "b",
+     "label": "2",
+     "dir": false,
+     "hl": true
+    },
+    {
+     "from": "a",
+     "to": "c",
+     "label": "5",
+     "dir": false,
+     "hl": true
+    },
+    {
+     "from": "b",
+     "to": "c",
+     "label": "8",
+     "dir": false
+    },
+    {
+     "from": "b",
+     "to": "d",
+     "label": "10",
+     "dir": false
+    },
+    {
+     "from": "c",
+     "to": "d",
+     "label": "2",
+     "dir": false,
+     "hl": true
+    },
+    {
+     "from": "c",
+     "to": "e",
+     "label": "6",
+     "dir": false
+    },
+    {
+     "from": "d",
+     "to": "e",
+     "label": "3",
+     "dir": false,
+     "hl": true
+    }
+   ]
+  },
+  {
+   "t": "example",
+   "title": "Dijkstra from S",
+   "problem": "Run Dijkstra from S on the network above. Give all distances and the next hop for E.",
+   "steps": [
+    "Start: S = 0. Neighbours: A = 4, B = 1.",
+    "Take B (1). A = min(4, 1 + 2) = 3. C = 1 + 8 = 9. D = 1 + 10 = 11.",
+    "Take A (3). C = min(9, 3 + 5) = 8.",
+    "Take C (8). D = min(11, 8 + 2) = 10. E = 8 + 6 = 14.",
+    "Take D (10). E = min(14, 10 + 3) = 13.",
+    "Take E (13). Done.",
+    "Path to E backwards: E, D, C, A, B, S. The first step from S is B."
+   ],
+   "answer": "A 3, B 1, C 8, D 10, E 13. Next hop for E is B"
+  },
+  {
+   "t": "h",
+   "text": "Which links are never used?"
+  },
+  {
+   "t": "p",
+   "text": "A favourite question. For each link, compare its cost with the shortest distance between its two ends. If the link costs **more**, there is a cheaper way around it, so no shortest path uses it. If they are **equal**, it can be on a shortest path, but with a tie routers may also choose the other one."
+  },
+  {
+   "t": "p",
+   "text": "In the Dijkstra network: S - A costs 4 but the distance is 3. B - C costs 8 but the distance is 7. B - D costs 10, distance 9. C - E costs 6, distance 5. So these four links never carry data. They are used again only if another link fails."
+  },
+  {
+   "t": "h",
+   "text": "The real protocols"
+  },
+  {
+   "t": "table",
+   "head": [
+    "",
+    "RIP",
+    "OSPF",
+    "BGP"
+   ],
+   "rows": [
+    [
+     "Family",
+     "distance vector",
+     "link state",
+     "path vector (between organisations)"
+    ],
+    [
+     "Used",
+     "inside one organisation",
+     "inside one organisation",
+     "between organisations"
+    ],
+    [
+     "Runs on",
+     "UDP port 520",
+     "IP, protocol number 89",
+     "TCP port 179"
+    ],
+    [
+     "Notes",
+     "hop count, max 15, 16 = infinity, updates every 30 s",
+     "areas, authentication, equal cost paths",
+     "not a shortest path by cost, follows policy"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "**Intra-domain** means inside one organisation, and **inter-domain** means between organisations. The names: RIP = Routing Information Protocol, OSPF = Open Shortest Path First, BGP = Border Gateway Protocol. **Path vector** means that each route carries the list of organisations it passes. A router that finds its own organisation in the list rejects the route, so loops are avoided. OSPF **areas** are a hierarchy: a large network is cut into parts, so that the full map stays small inside each part."
+  },
+  {
+   "t": "check",
+   "q": "Which protocol family sends small messages to all routers, and which sends large tables to neighbours?",
+   "a": "Link state sends small messages about its own links to all. Distance vector sends its whole table to neighbours only."
+  },
+  {
+   "t": "check",
+   "q": "x reaches y at cost 7 through v, and the link to v costs 2. Now v says its distance to y is 9. No other neighbour offers less than 12. What does x do?",
+   "a": "v is the current next hop, so x must accept the change: 2 + 9 = 11. This is still less than 12, so x keeps v with cost 11."
+  },
+  {
+   "t": "check",
+   "q": "A network has 6 routers. How many DV rounds are enough after the start tables hold the direct links?",
+   "a": "At most n - 2 = 4 rounds, if all exchange together, costs are positive and nothing fails."
+  },
+  {
+   "t": "check",
+   "q": "Is RIP carried directly in IP?",
+   "a": "No. RIP uses UDP port 520. OSPF is carried directly in IP with protocol number 89."
+  },
+  {
+   "t": "check",
+   "q": "A link X - Y costs 5. The shortest distance from X to Y is 5 too. Can you say that the link is never used?",
+   "a": "No. It is on a shortest path. Only when the link costs more than the distance is it surely unused."
+  }
+ ]
+}

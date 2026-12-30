@@ -1,0 +1,128 @@
+{
+ "id": "coa-secondary",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "Why learn disk timing?"
+  },
+  {
+   "t": "p",
+   "text": "The last level of the memory hierarchy is secondary storage. It is big, cheap and keeps data without power, but a hard disk is slow because parts must physically **move**. The 2027 syllabus does not name secondary storage, but it is part of the hierarchy, and disk numericals came in 2024 and 2026. A few formulas are enough."
+  },
+  {
+   "t": "h",
+   "text": "Parts of a disk"
+  },
+  {
+   "t": "p",
+   "text": "A disk has one or more round plates called **platters**. Each platter usually has two **surfaces** that can be used, and each surface has its own read/write head. A surface is divided into rings called **tracks**, and each track into **sectors** (often 512 B or 4 KB). The tracks with the same number on all surfaces form a **cylinder**. All heads move together, so a whole cylinder can be read without moving the arm."
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox=\"0 0 640 300\" width=\"640\" height=\"300\"><circle cx=\"150\" cy=\"150\" r=\"125\" class=\"nd\"/><circle cx=\"150\" cy=\"150\" r=\"95\" class=\"nd\"/><circle cx=\"150\" cy=\"150\" r=\"65\" class=\"nd\"/><circle cx=\"150\" cy=\"150\" r=\"35\" class=\"nd\"/><circle cx=\"150\" cy=\"150\" r=\"5\" class=\"ah\"/><path d=\"M263.3 97.2A125 125 0 0 1 274.5 160.9L244.6 158.3A95 95 0 0 0 236.1 109.9Z\" class=\"hl\"/><path d=\"M330 268L238 214\" class=\"ed eh\"/><circle cx=\"238\" cy=\"214\" r=\"6\" class=\"ah\"/><circle cx=\"330\" cy=\"268\" r=\"8\" class=\"nd\"/><path d=\"M275 127L340 90\" class=\"ed\"/><text x=\"348\" y=\"95\">sector: smallest piece that is read</text><path d=\"M273 165L340 150\" class=\"ed\"/><text x=\"348\" y=\"155\">track: one full ring</text><path d=\"M246 214L340 210\" class=\"ed\"/><text x=\"348\" y=\"215\">read/write head</text><text x=\"348\" y=\"273\">arm: moves in and out (seek)</text></svg>",
+   "caption": "One surface seen from above. The arm moves the head to the right ring. Then the head waits until the turning disk brings the sector under it."
+  },
+  {
+   "t": "formula",
+   "text": "Capacity = cylinders × surfaces × sectors per track × bytes per sector",
+   "where": "Same number of sectors on every track. In GATE capacity questions, sizes like 512 GB have meant powers of 2: 2^39 bytes."
+  },
+  {
+   "t": "h",
+   "text": "Time to read one sector"
+  },
+  {
+   "t": "p",
+   "text": "Three things happen one after the other."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Seek time**: the arm moves the head to the right track.",
+    "**Rotational latency**: wait until the sector comes under the head. In the best case 0, in the worst case one full rotation. So the average is **half a rotation**.",
+    "**Transfer time**: the sector passes under the head and is read."
+   ]
+  },
+  {
+   "t": "gantt",
+   "unit": "ms",
+   "bars": [
+    {
+     "row": "One sector",
+     "label": "Seek",
+     "from": 0,
+     "to": 4
+    },
+    {
+     "row": "One sector",
+     "label": "Latency",
+     "from": 4,
+     "to": 6.5
+    }
+   ],
+   "caption": "Reading one sector: seek 4 ms, then average latency 2.5 ms. The transfer takes only 0.02 ms more, too short to draw. Almost all the time goes into moving and waiting."
+  },
+  {
+   "t": "formula",
+   "text": "Access time = seek + rotational latency + transfer time (+ controller delay, if given)",
+   "where": "For one sector, or for one unbroken run of sectors on a track."
+  },
+  {
+   "t": "formula",
+   "text": "One rotation = 60 / RPM seconds = 60000 / RPM ms      Average latency = half of that",
+   "where": "RPM = rotations per minute, constant speed, random start position. 6000 RPM: 10 ms. 7200: 8.33 ms. 15000: 4 ms."
+  },
+  {
+   "t": "formula",
+   "text": "Transfer time of one sector = rotation time / sectors per track",
+   "where": "One head reads at a time. In one rotation, all sectors of the track pass under the head. Do not halve this one."
+  },
+  {
+   "t": "h",
+   "text": "Random or sequential?"
+  },
+  {
+   "t": "p",
+   "text": "If N sectors are at random places on the disk, each one needs its own seek and its own latency. If they lie one after another on one track, you pay seek and latency only once. If they are random sectors of the **same track**, you seek once but wait for each sector."
+  },
+  {
+   "t": "formula",
+   "text": "N random sectors: Time = N × (seek + half rotation + one sector time)",
+   "where": "Each sector needs its own seek. If the question gives the time to move the arm by one track, then seek = number of tracks crossed × that time."
+  },
+  {
+   "t": "example",
+   "title": "Random against sequential",
+   "problem": "A disk turns at 12000 RPM, has an average seek time of 4 ms and 250 sectors per track. Find the time to read 100 sectors (a) at random places, (b) one after another on one track.",
+   "steps": [
+    "One rotation = 60000 / 12000 = 5 ms. Average latency = 2.5 ms.",
+    "One sector passes in 5 / 250 = 0.02 ms.",
+    "(a) Each sector: 4 + 2.5 + 0.02 = 6.52 ms. For 100: 652 ms.",
+    "(b) One seek, one latency, 100 transfers: 4 + 2.5 + 100 × 0.02 = 8.5 ms.",
+    "Sequential reading is about 77 times faster."
+   ],
+   "answer": "(a) 652 ms (b) 8.5 ms"
+  },
+  {
+   "t": "note",
+   "title": "Common mistakes",
+   "text": "Using a full rotation as the average latency. Halving the transfer time. Adding a seek for each sector when all are on one track."
+  },
+  {
+   "t": "check",
+   "q": "A disk has 1024 cylinders, 8 surfaces, 256 sectors per track and 512 B per sector. What is its capacity?",
+   "a": "2^10 × 2^3 × 2^8 × 2^9 = 2^30 bytes = 1 GB."
+  },
+  {
+   "t": "check",
+   "q": "10 random sectors, all on one track, are read from the disk of the example. The seek to that track takes 4 ms. What is the total time?",
+   "a": "One seek and 10 times (latency + transfer): 4 + 10 × (2.5 + 0.02) = 4 + 25.2 = 29.2 ms."
+  },
+  {
+   "t": "check",
+   "q": "How fast does data come off a track at 6000 RPM with 200 sectors of 512 B?",
+   "a": "One rotation = 10 ms = 0.01 s and reads 200 × 512 = 102400 B. Rate = 102400 / 0.01 = 10,240,000 bytes per second, about 10.24 MB/s (10⁶)."
+  }
+ ]
+}

@@ -1,0 +1,1316 @@
+[
+ {
+  "term": "Operating system",
+  "full": "OS",
+  "meaning": "The software that controls the hardware and shares it between programs.",
+  "topic": "os-processes"
+ },
+ {
+  "term": "Kernel",
+  "meaning": "The trusted core of the operating system. It runs in kernel mode and controls the hardware.",
+  "topic": "os-processes"
+ },
+ {
+  "term": "User mode",
+  "meaning": "The CPU mode for normal programs. Dangerous instructions are forbidden in it.",
+  "topic": "os-processes"
+ },
+ {
+  "term": "Kernel mode",
+  "meaning": "The CPU mode in which every instruction is allowed. Only the kernel runs in it.",
+  "topic": "os-processes"
+ },
+ {
+  "term": "Privileged instruction",
+  "meaning": "An instruction that only kernel mode may run, such as starting I/O or disabling interrupts.",
+  "topic": "os-processes"
+ },
+ {
+  "term": "System call",
+  "meaning": "A request from a program to the kernel, for example to read a file or to create a process.",
+  "topic": "os-processes"
+ },
+ {
+  "term": "Trap",
+  "meaning": "A switch from user mode to the kernel caused by the running program. A system call uses a trap instruction.",
+  "topic": "os-processes"
+ },
+ {
+  "term": "Exception",
+  "meaning": "An event caused by the current instruction, such as a page fault or divide by zero, that makes the CPU enter the kernel.",
+  "topic": "os-processes"
+ },
+ {
+  "term": "Interrupt",
+  "meaning": "A signal from a device or timer that makes the CPU stop the current work and run a kernel routine.",
+  "topic": "os-processes"
+ },
+ {
+  "term": "Interrupt vector",
+  "meaning": "A table with the addresses of the kernel routines for interrupts and exceptions.",
+  "topic": "os-processes"
+ },
+ {
+  "term": "Handler",
+  "meaning": "The kernel routine that deals with one kind of system call, exception or interrupt.",
+  "topic": "os-processes"
+ },
+ {
+  "term": "Process",
+  "meaning": "A program while it is running, with its own memory, registers and open files.",
+  "topic": "os-processes"
+ },
+ {
+  "term": "Address space",
+  "meaning": "All memory addresses that a process may use: its code, data, heap and stack.",
+  "topic": "os-processes"
+ },
+ {
+  "term": "Heap (memory)",
+  "meaning": "The part of a process's memory from which malloc takes space. It grows while the program runs.",
+  "topic": "os-processes"
+ },
+ {
+  "term": "Stack (memory)",
+  "meaning": "The part of memory that holds local variables and return addresses of function calls.",
+  "topic": "os-processes"
+ },
+ {
+  "term": "PCB",
+  "full": "Process control block",
+  "meaning": "The kernel's record of one process: state, saved registers, memory data and open files.",
+  "topic": "os-processes"
+ },
+ {
+  "term": "PID",
+  "full": "Process identifier",
+  "meaning": "The number that identifies a process.",
+  "topic": "os-processes"
+ },
+ {
+  "term": "PC",
+  "full": "Program counter",
+  "meaning": "The register that holds the address of the next instruction.",
+  "topic": "os-processes"
+ },
+ {
+  "term": "Ready state",
+  "meaning": "The process could run, but it is waiting for the CPU.",
+  "topic": "os-processes"
+ },
+ {
+  "term": "Waiting state",
+  "meaning": "The process cannot run because it waits for an event such as the end of I/O. Also called blocked.",
+  "topic": "os-processes"
+ },
+ {
+  "term": "Ready queue",
+  "meaning": "The list of all processes that are ready and wait only for the CPU.",
+  "topic": "os-processes"
+ },
+ {
+  "term": "Suspended state",
+  "meaning": "The process is swapped out to disk. It must come back to memory before it can run.",
+  "topic": "os-processes"
+ },
+ {
+  "term": "Dispatcher",
+  "meaning": "The kernel part that performs the switch to the process chosen by the scheduler.",
+  "topic": "os-processes"
+ },
+ {
+  "term": "Long-term scheduler",
+  "meaning": "Decides which new jobs enter memory. It controls the degree of multiprogramming.",
+  "topic": "os-processes"
+ },
+ {
+  "term": "Medium-term scheduler",
+  "meaning": "Moves processes out to disk and back into memory.",
+  "topic": "os-processes"
+ },
+ {
+  "term": "Short-term scheduler",
+  "meaning": "Picks which ready process gets the CPU next.",
+  "topic": "os-processes"
+ },
+ {
+  "term": "Degree of multiprogramming",
+  "meaning": "The number of processes that are in memory at the same time.",
+  "topic": "os-processes"
+ },
+ {
+  "term": "Context switch",
+  "meaning": "Saving the state of one process and loading the state of another, so that the CPU changes its process.",
+  "topic": "os-processes"
+ },
+ {
+  "term": "Mode switch",
+  "meaning": "A change between user mode and kernel mode. The process can stay the same.",
+  "topic": "os-processes"
+ },
+ {
+  "term": "fork()",
+  "meaning": "A UNIX system call that creates a copy of the calling process. It returns 0 in the child and the child's PID in the parent.",
+  "topic": "os-processes"
+ },
+ {
+  "term": "exec()",
+  "meaning": "A system call that replaces the program of the current process with a new one. The PID stays the same.",
+  "topic": "os-processes"
+ },
+ {
+  "term": "wait() (process)",
+  "meaning": "A system call that blocks the parent until one of its children ends.",
+  "topic": "os-processes"
+ },
+ {
+  "term": "Copy-on-write",
+  "meaning": "Parent and child share memory pages after fork, and a page is copied only when one of them writes to it.",
+  "topic": "os-processes"
+ },
+ {
+  "term": "Zombie process",
+  "meaning": "A process that has ended, but whose parent has not yet collected its exit status with wait.",
+  "topic": "os-processes"
+ },
+ {
+  "term": "Orphan process",
+  "meaning": "A running process whose parent has already ended. The init process adopts it.",
+  "topic": "os-processes"
+ },
+ {
+  "term": "Init",
+  "meaning": "The first user process of a UNIX system. It adopts orphans and collects their exit status.",
+  "topic": "os-processes"
+ },
+ {
+  "term": "CPU-bound process",
+  "meaning": "A process that mostly computes and seldom waits for I/O.",
+  "topic": "os-processes"
+ },
+ {
+  "term": "I/O-bound process",
+  "meaning": "A process that mostly waits for input and output and uses the CPU only for short times.",
+  "topic": "os-processes"
+ },
+ {
+  "term": "I/O",
+  "full": "Input/output",
+  "meaning": "Moving data between the computer and devices such as the disk, keyboard or network.",
+  "topic": "os-processes"
+ },
+ {
+  "term": "Thread",
+  "meaning": "One flow of execution inside a process. Threads of a process share its memory but have their own stack and registers.",
+  "topic": "os-threads"
+ },
+ {
+  "term": "User-level thread",
+  "meaning": "A thread managed by a library in the process. The kernel does not know about it.",
+  "topic": "os-threads"
+ },
+ {
+  "term": "Kernel-level thread",
+  "meaning": "A thread that the kernel knows and schedules itself.",
+  "topic": "os-threads"
+ },
+ {
+  "term": "Many-to-one model",
+  "meaning": "All user threads of a process run on one kernel thread, so only one can run at a time.",
+  "topic": "os-threads"
+ },
+ {
+  "term": "One-to-one model",
+  "meaning": "Every user thread has its own kernel thread.",
+  "topic": "os-threads"
+ },
+ {
+  "term": "Many-to-many model",
+  "meaning": "Many user threads share a smaller or equal number of kernel threads.",
+  "topic": "os-threads"
+ },
+ {
+  "term": "Thread-local storage",
+  "meaning": "A variable that looks global, but each thread has its own copy.",
+  "topic": "os-threads"
+ },
+ {
+  "term": "POSIX",
+  "full": "Portable Operating System Interface",
+  "meaning": "A standard that fixes the names and behaviour of UNIX system calls and thread functions.",
+  "topic": "os-threads"
+ },
+ {
+  "term": "join",
+  "meaning": "An operation that makes one thread wait until another thread has ended.",
+  "topic": "os-threads"
+ },
+ {
+  "term": "Concurrency",
+  "meaning": "Several activities are in progress during the same period, perhaps by taking turns on one CPU.",
+  "topic": "os-threads"
+ },
+ {
+  "term": "Parallelism",
+  "meaning": "Several activities really run at the same instant on different CPUs.",
+  "topic": "os-threads"
+ },
+ {
+  "term": "Core",
+  "meaning": "One CPU inside a processor chip.",
+  "topic": "os-threads"
+ },
+ {
+  "term": "Amdahl's law",
+  "meaning": "The speedup on N cores is at most 1/(S + (1 − S)/N), where S is the part of the work that cannot be split.",
+  "topic": "os-threads"
+ },
+ {
+  "term": "Blocking call",
+  "meaning": "A call that makes the caller wait until the operation can be completed.",
+  "topic": "os-threads"
+ },
+ {
+  "term": "IPC",
+  "full": "Inter-process communication",
+  "meaning": "The ways in which processes exchange data and signals.",
+  "topic": "os-ipc"
+ },
+ {
+  "term": "Shared memory",
+  "meaning": "A memory region that several processes can use directly after the kernel has set it up.",
+  "topic": "os-ipc"
+ },
+ {
+  "term": "Message passing",
+  "meaning": "Processes exchange data with send and receive, and the kernel carries the messages.",
+  "topic": "os-ipc"
+ },
+ {
+  "term": "Mailbox",
+  "meaning": "A place in the kernel to which messages are sent and from which they are received. Also called a port.",
+  "topic": "os-ipc"
+ },
+ {
+  "term": "Rendezvous",
+  "meaning": "Sender and receiver both block until they meet, so the message is handed over directly.",
+  "topic": "os-ipc"
+ },
+ {
+  "term": "Circular buffer",
+  "meaning": "An array used as a queue. After the last slot the index goes back to 0.",
+  "topic": "os-ipc"
+ },
+ {
+  "term": "Pipe",
+  "meaning": "A one-way stream of bytes between related processes, with a write end and a read end.",
+  "topic": "os-ipc"
+ },
+ {
+  "term": "Named pipe",
+  "meaning": "A pipe with a name in the file system, so unrelated processes can use it. Also called a FIFO.",
+  "topic": "os-ipc"
+ },
+ {
+  "term": "Signal (UNIX)",
+  "meaning": "A small notification sent to a process, for example to stop it.",
+  "topic": "os-ipc"
+ },
+ {
+  "term": "SIGPIPE",
+  "meaning": "The signal that a process gets when it writes to a pipe that has no open read end.",
+  "topic": "os-ipc"
+ },
+ {
+  "term": "Socket",
+  "meaning": "An end point for communication, often between two computers.",
+  "topic": "os-ipc"
+ },
+ {
+  "term": "Race condition",
+  "meaning": "The result depends on the order in which processes or threads execute their steps.",
+  "topic": "os-sync"
+ },
+ {
+  "term": "Lost update",
+  "meaning": "Two processes read the same old value, so one of the two changes is overwritten.",
+  "topic": "os-sync"
+ },
+ {
+  "term": "Atomic operation",
+  "meaning": "An operation that happens completely in one step. Nobody can interrupt it or see it half done.",
+  "topic": "os-sync"
+ },
+ {
+  "term": "Critical section",
+  "meaning": "The part of the code that uses shared data and must not be run by two processes together.",
+  "topic": "os-sync"
+ },
+ {
+  "term": "Mutual exclusion",
+  "meaning": "At most one process is in the critical section, or uses a resource, at a time.",
+  "topic": "os-sync"
+ },
+ {
+  "term": "Progress",
+  "meaning": "If the critical section is free and someone wants it, the choice of the next process is not delayed for ever.",
+  "topic": "os-sync"
+ },
+ {
+  "term": "Bounded waiting",
+  "meaning": "There is a limit on how many times others can enter before a waiting process gets its turn.",
+  "topic": "os-sync"
+ },
+ {
+  "term": "Peterson's solution",
+  "meaning": "A software method for two processes with two flags and a turn variable. It satisfies all three critical section conditions.",
+  "topic": "os-sync"
+ },
+ {
+  "term": "Bakery algorithm",
+  "meaning": "Lamport's critical section method for n processes. Each takes a ticket and the lowest ticket goes first.",
+  "topic": "os-sync"
+ },
+ {
+  "term": "Test-and-set",
+  "meaning": "An atomic instruction that returns the old value of a variable and sets it to 1.",
+  "topic": "os-sync"
+ },
+ {
+  "term": "CAS",
+  "full": "Compare-and-swap",
+  "meaning": "An atomic instruction that changes a variable only if it has the expected old value. The usual textbook form returns the old value.",
+  "topic": "os-sync"
+ },
+ {
+  "term": "Fetch-and-add",
+  "meaning": "An atomic instruction that returns the old value of a variable and adds a number to it.",
+  "topic": "os-sync"
+ },
+ {
+  "term": "Busy waiting",
+  "meaning": "A process checks a condition again and again in a loop and wastes CPU time.",
+  "topic": "os-sync"
+ },
+ {
+  "term": "Spinlock",
+  "meaning": "A lock whose waiting processes use busy waiting.",
+  "topic": "os-sync"
+ },
+ {
+  "term": "Semaphore",
+  "meaning": "An integer that is changed only by the atomic operations wait and signal. It counts free permits.",
+  "topic": "os-sync"
+ },
+ {
+  "term": "P and V",
+  "meaning": "Other names for the semaphore operations: P is wait (down) and V is signal (up).",
+  "topic": "os-sync"
+ },
+ {
+  "term": "Binary semaphore",
+  "meaning": "A semaphore whose value is only 0 or 1.",
+  "topic": "os-sync"
+ },
+ {
+  "term": "Counting semaphore",
+  "meaning": "A semaphore that can have any value from 0 upwards. It is used for several equal resources.",
+  "topic": "os-sync"
+ },
+ {
+  "term": "Strong semaphore",
+  "meaning": "A semaphore whose sleeping processes are woken in first-in first-out order.",
+  "topic": "os-sync"
+ },
+ {
+  "term": "Mutex",
+  "meaning": "A lock with an owner. The thread that locked it should unlock it.",
+  "topic": "os-sync"
+ },
+ {
+  "term": "Barrier",
+  "meaning": "A meeting point in the code. No thread goes on until all have arrived.",
+  "topic": "os-sync"
+ },
+ {
+  "term": "Producer-consumer problem",
+  "meaning": "One process fills a buffer and another empties it. They must not use the buffer together or run over its limits.",
+  "topic": "os-sync"
+ },
+ {
+  "term": "Readers-writers problem",
+  "meaning": "Many readers may use data together, but a writer must be alone.",
+  "topic": "os-sync"
+ },
+ {
+  "term": "Dining philosophers problem",
+  "meaning": "Five philosophers need two shared forks each. It shows how deadlock arises and how it can be avoided.",
+  "topic": "os-sync"
+ },
+ {
+  "term": "Monitor",
+  "meaning": "A language unit with shared data and procedures in which only one process can be active at a time.",
+  "topic": "os-sync"
+ },
+ {
+  "term": "Condition variable",
+  "meaning": "A variable inside a monitor on which a process can sleep until another one signals it.",
+  "topic": "os-sync"
+ },
+ {
+  "term": "Hoare monitor",
+  "meaning": "A monitor in which the woken process runs at once after a signal.",
+  "topic": "os-sync"
+ },
+ {
+  "term": "Mesa monitor",
+  "meaning": "A monitor in which the woken process only becomes ready, so it must check its condition again.",
+  "topic": "os-sync"
+ },
+ {
+  "term": "Priority inversion",
+  "meaning": "A high-priority process waits for a lock held by a low-priority one, while a medium-priority process keeps the CPU.",
+  "topic": "os-sync"
+ },
+ {
+  "term": "Priority inheritance",
+  "meaning": "The holder of a lock temporarily gets the priority of the highest process that waits for the lock.",
+  "topic": "os-sync"
+ },
+ {
+  "term": "Deadlock",
+  "meaning": "A set of processes in which each waits for something that only another process in the set can release.",
+  "topic": "os-deadlock"
+ },
+ {
+  "term": "Instance (resource)",
+  "meaning": "One of several equal units of a resource type, for example one of three printers.",
+  "topic": "os-deadlock"
+ },
+ {
+  "term": "Hold and wait",
+  "meaning": "A process keeps its resources while it waits for more. One of the four deadlock conditions.",
+  "topic": "os-deadlock"
+ },
+ {
+  "term": "No preemption (deadlock)",
+  "meaning": "A resource cannot be taken away by force. One of the four deadlock conditions.",
+  "topic": "os-deadlock"
+ },
+ {
+  "term": "Circular wait",
+  "meaning": "Processes wait for each other in a circle. One of the four deadlock conditions.",
+  "topic": "os-deadlock"
+ },
+ {
+  "term": "Resource allocation graph",
+  "meaning": "A picture of which process holds and which process wants each resource.",
+  "topic": "os-deadlock"
+ },
+ {
+  "term": "Request edge",
+  "meaning": "An arrow from a process to a resource that it is waiting for.",
+  "topic": "os-deadlock"
+ },
+ {
+  "term": "Assignment edge",
+  "meaning": "An arrow from a resource to the process that holds it.",
+  "topic": "os-deadlock"
+ },
+ {
+  "term": "Claim edge",
+  "meaning": "A dashed arrow from a process to a resource that it may request in the future.",
+  "topic": "os-deadlock"
+ },
+ {
+  "term": "Wait-for graph",
+  "meaning": "A graph that shows only which process waits for which other process.",
+  "topic": "os-deadlock"
+ },
+ {
+  "term": "Deadlock prevention",
+  "meaning": "Rules that make one of the four deadlock conditions impossible.",
+  "topic": "os-deadlock"
+ },
+ {
+  "term": "Deadlock avoidance",
+  "meaning": "Checking each request and granting it only if the system stays in a safe state.",
+  "topic": "os-deadlock"
+ },
+ {
+  "term": "Deadlock detection",
+  "meaning": "Letting deadlocks happen, and looking for them with a wait-for graph or a table of current requests.",
+  "topic": "os-deadlock"
+ },
+ {
+  "term": "Banker's algorithm",
+  "meaning": "The avoidance method that grants a request only if all processes could still finish in some order.",
+  "topic": "os-deadlock"
+ },
+ {
+  "term": "Safe state",
+  "meaning": "A state in which some order lets every process get its full need and finish.",
+  "topic": "os-deadlock"
+ },
+ {
+  "term": "Safe sequence",
+  "meaning": "An order in which all processes can get their need and finish.",
+  "topic": "os-deadlock"
+ },
+ {
+  "term": "Unsafe state",
+  "meaning": "A state without a safe sequence. A deadlock may happen, but it need not.",
+  "topic": "os-deadlock"
+ },
+ {
+  "term": "Need matrix",
+  "meaning": "Maximum minus allocation: what each process may still ask for.",
+  "topic": "os-deadlock"
+ },
+ {
+  "term": "Livelock",
+  "meaning": "Processes keep changing state but no useful work is done.",
+  "topic": "os-deadlock"
+ },
+ {
+  "term": "Starvation",
+  "meaning": "A process waits for ever while others keep going on.",
+  "topic": "os-deadlock"
+ },
+ {
+  "term": "Ostrich method",
+  "meaning": "Ignoring the deadlock problem because it is rare.",
+  "topic": "os-deadlock"
+ },
+ {
+  "term": "Roll back",
+  "meaning": "Taking a process back to an earlier saved point.",
+  "topic": "os-deadlock"
+ },
+ {
+  "term": "CPU burst",
+  "meaning": "A period in which a process only computes, between two I/O operations.",
+  "topic": "os-cpu-scheduling"
+ },
+ {
+  "term": "TAT",
+  "full": "Turnaround time",
+  "meaning": "Completion time minus arrival time: the whole time in the system.",
+  "topic": "os-cpu-scheduling"
+ },
+ {
+  "term": "WT",
+  "full": "Waiting time",
+  "meaning": "The time a process spends in the ready queue: turnaround time minus CPU and I/O time.",
+  "topic": "os-cpu-scheduling"
+ },
+ {
+  "term": "RT",
+  "full": "Response time",
+  "meaning": "The time from arrival until the process gets the CPU for the first time.",
+  "topic": "os-cpu-scheduling"
+ },
+ {
+  "term": "Throughput",
+  "meaning": "The number of processes that are finished per unit of time.",
+  "topic": "os-cpu-scheduling"
+ },
+ {
+  "term": "CPU utilisation",
+  "meaning": "The part of the total time in which the CPU is busy.",
+  "topic": "os-cpu-scheduling"
+ },
+ {
+  "term": "Preemptive scheduling",
+  "meaning": "The OS can take the CPU away from a running process.",
+  "topic": "os-cpu-scheduling"
+ },
+ {
+  "term": "Gantt chart",
+  "meaning": "A time bar that shows which process runs at which time.",
+  "topic": "os-cpu-scheduling"
+ },
+ {
+  "term": "FCFS",
+  "full": "First come, first served",
+  "meaning": "Requests or processes are served in the order of arrival.",
+  "topic": "os-cpu-scheduling"
+ },
+ {
+  "term": "Convoy effect",
+  "meaning": "Many short processes wait behind one long process.",
+  "topic": "os-cpu-scheduling"
+ },
+ {
+  "term": "SJF",
+  "full": "Shortest job first",
+  "meaning": "The arrived process with the smallest CPU burst runs next, without preemption.",
+  "topic": "os-cpu-scheduling"
+ },
+ {
+  "term": "SRTF",
+  "full": "Shortest remaining time first",
+  "meaning": "The preemptive form of SJF. The process with the least time left runs.",
+  "topic": "os-cpu-scheduling"
+ },
+ {
+  "term": "LJF",
+  "full": "Longest job first",
+  "meaning": "The arrived process with the largest CPU burst runs next, without preemption.",
+  "topic": "os-cpu-scheduling"
+ },
+ {
+  "term": "LRTF",
+  "full": "Longest remaining time first",
+  "meaning": "The process with the most time left runs. It is preemptive.",
+  "topic": "os-cpu-scheduling"
+ },
+ {
+  "term": "RR",
+  "full": "Round robin",
+  "meaning": "Each ready process runs for at most one time quantum and then goes to the back of the queue.",
+  "topic": "os-cpu-scheduling"
+ },
+ {
+  "term": "Time quantum",
+  "meaning": "The longest time a process may run in round robin before the CPU is taken away. Also called time slice.",
+  "topic": "os-cpu-scheduling"
+ },
+ {
+  "term": "Dispatch latency",
+  "meaning": "The time needed to stop one process and start the next.",
+  "topic": "os-cpu-scheduling"
+ },
+ {
+  "term": "Priority scheduling",
+  "meaning": "The ready process with the highest priority runs.",
+  "topic": "os-cpu-scheduling"
+ },
+ {
+  "term": "Aging (scheduling)",
+  "meaning": "Slowly raising the priority of a waiting process so that it does not starve.",
+  "topic": "os-cpu-scheduling"
+ },
+ {
+  "term": "HRRN",
+  "full": "Highest response ratio next",
+  "meaning": "The process with the largest (waiting + burst)/burst runs next, without preemption.",
+  "topic": "os-cpu-scheduling"
+ },
+ {
+  "term": "Multilevel queue",
+  "meaning": "The ready processes are split into fixed groups, each with its own queue and algorithm.",
+  "topic": "os-cpu-scheduling"
+ },
+ {
+  "term": "Multilevel feedback queue",
+  "meaning": "Several queues between which a process can move, for example down after using its whole quantum.",
+  "topic": "os-cpu-scheduling"
+ },
+ {
+  "term": "Exponential average",
+  "meaning": "A guess of the next CPU burst from the last burst and the last guess.",
+  "topic": "os-cpu-scheduling"
+ },
+ {
+  "term": "Platter",
+  "meaning": "One round plate of a hard disk.",
+  "topic": "os-io-scheduling"
+ },
+ {
+  "term": "Track",
+  "meaning": "One ring on a disk surface.",
+  "topic": "os-io-scheduling"
+ },
+ {
+  "term": "Sector",
+  "meaning": "A piece of a track, the smallest unit that a disk reads or writes.",
+  "topic": "os-io-scheduling"
+ },
+ {
+  "term": "Cylinder",
+  "meaning": "All tracks with the same number on all surfaces of a disk.",
+  "topic": "os-io-scheduling"
+ },
+ {
+  "term": "RPM",
+  "full": "Rotations per minute",
+  "meaning": "The turning speed of a disk. One rotation takes 60/RPM seconds.",
+  "topic": "os-io-scheduling"
+ },
+ {
+  "term": "Seek time",
+  "meaning": "The time the disk arm needs to move to the right track.",
+  "topic": "os-io-scheduling"
+ },
+ {
+  "term": "Rotational delay",
+  "meaning": "The time until the wanted sector turns under the head. On average it is half a rotation.",
+  "topic": "os-io-scheduling"
+ },
+ {
+  "term": "Transfer time",
+  "meaning": "The time in which the wanted bytes pass under the head.",
+  "topic": "os-io-scheduling"
+ },
+ {
+  "term": "SSTF",
+  "full": "Shortest seek time first",
+  "meaning": "The disk request nearest to the head is served next.",
+  "topic": "os-io-scheduling"
+ },
+ {
+  "term": "SCAN",
+  "meaning": "The disk head moves to the end of the disk, serves requests on the way, and then turns back. Also called the elevator algorithm.",
+  "topic": "os-io-scheduling"
+ },
+ {
+  "term": "LOOK",
+  "meaning": "Like SCAN, but the head turns at the last request and not at the disk end.",
+  "topic": "os-io-scheduling"
+ },
+ {
+  "term": "C-SCAN",
+  "full": "Circular SCAN",
+  "meaning": "The head serves in one direction only, then jumps back to the other end of the disk.",
+  "topic": "os-io-scheduling"
+ },
+ {
+  "term": "C-LOOK",
+  "full": "Circular LOOK",
+  "meaning": "Like C-SCAN, but it jumps from the last request on one side to the first on the other.",
+  "topic": "os-io-scheduling"
+ },
+ {
+  "term": "Polling",
+  "meaning": "The CPU asks a device again and again whether it is ready.",
+  "topic": "os-io-scheduling"
+ },
+ {
+  "term": "DMA",
+  "full": "Direct memory access",
+  "meaning": "A controller moves a whole block between device and memory without the CPU, and interrupts once at the end.",
+  "topic": "os-io-scheduling"
+ },
+ {
+  "term": "Device controller",
+  "meaning": "The electronic unit that runs a device and has registers for commands, status and data.",
+  "topic": "os-io-scheduling"
+ },
+ {
+  "term": "Device driver",
+  "meaning": "The part of the kernel that knows how to use one kind of device controller.",
+  "topic": "os-io-scheduling"
+ },
+ {
+  "term": "Buffering",
+  "meaning": "Keeping data in memory while it moves between two sides of different speed.",
+  "topic": "os-io-scheduling"
+ },
+ {
+  "term": "Spooling",
+  "meaning": "Storing whole jobs for a device that can do only one job at a time, such as a printer.",
+  "topic": "os-io-scheduling"
+ },
+ {
+  "term": "SSD",
+  "full": "Solid-state drive",
+  "meaning": "A storage device without moving parts, so it has no seek time and no rotational delay.",
+  "topic": "os-io-scheduling"
+ },
+ {
+  "term": "KB, MB, GB",
+  "full": "Kilobyte, megabyte, gigabyte",
+  "meaning": "Memory sizes. In these chapters 1 KB = 2¹⁰ bytes, 1 MB = 2²⁰ bytes and 1 GB = 2³⁰ bytes.",
+  "topic": "os-contiguous-memory"
+ },
+ {
+  "term": "RAM",
+  "full": "Random access memory",
+  "meaning": "The main memory of the computer.",
+  "topic": "os-contiguous-memory"
+ },
+ {
+  "term": "Logical address",
+  "meaning": "The address that the CPU makes while running a program. Also called virtual address.",
+  "topic": "os-contiguous-memory"
+ },
+ {
+  "term": "Physical address",
+  "meaning": "The real place in the memory chip.",
+  "topic": "os-contiguous-memory"
+ },
+ {
+  "term": "Address binding",
+  "meaning": "Connecting the addresses of a program to physical addresses. It can happen at compile, load or run time.",
+  "topic": "os-contiguous-memory"
+ },
+ {
+  "term": "MMU",
+  "full": "Memory management unit",
+  "meaning": "The hardware that converts logical addresses into physical ones and checks protection.",
+  "topic": "os-contiguous-memory"
+ },
+ {
+  "term": "Base register",
+  "meaning": "The register that holds the start address of a process in memory.",
+  "topic": "os-contiguous-memory"
+ },
+ {
+  "term": "Limit register",
+  "meaning": "The register that holds the size of a process. A logical address must be smaller than it.",
+  "topic": "os-contiguous-memory"
+ },
+ {
+  "term": "Contiguous allocation (memory)",
+  "meaning": "Each process gets one continuous block of memory.",
+  "topic": "os-contiguous-memory"
+ },
+ {
+  "term": "Internal fragmentation",
+  "meaning": "Unused space inside an allocated block.",
+  "topic": "os-contiguous-memory"
+ },
+ {
+  "term": "External fragmentation",
+  "meaning": "Enough memory is free in total, but it is broken into pieces that are too small.",
+  "topic": "os-contiguous-memory"
+ },
+ {
+  "term": "50-percent rule",
+  "meaning": "An estimate for first fit: for N allocated blocks, about N/2 more are lost in holes.",
+  "topic": "os-contiguous-memory"
+ },
+ {
+  "term": "Hole",
+  "meaning": "A free piece of memory between allocated blocks.",
+  "topic": "os-contiguous-memory"
+ },
+ {
+  "term": "Compaction",
+  "meaning": "Moving all processes together so that the holes join into one.",
+  "topic": "os-contiguous-memory"
+ },
+ {
+  "term": "First fit",
+  "meaning": "Take the first hole that is large enough.",
+  "topic": "os-contiguous-memory"
+ },
+ {
+  "term": "Best fit",
+  "meaning": "Take the smallest hole that is large enough.",
+  "topic": "os-contiguous-memory"
+ },
+ {
+  "term": "Worst fit",
+  "meaning": "Take the largest hole.",
+  "topic": "os-contiguous-memory"
+ },
+ {
+  "term": "Next fit",
+  "meaning": "Like first fit, but the search starts where the last one ended.",
+  "topic": "os-contiguous-memory"
+ },
+ {
+  "term": "Swapping",
+  "meaning": "Copying a whole process to disk and bringing it back later.",
+  "topic": "os-contiguous-memory"
+ },
+ {
+  "term": "Dynamic loading",
+  "meaning": "A routine is loaded into memory only when it is first called.",
+  "topic": "os-contiguous-memory"
+ },
+ {
+  "term": "Dynamic linking",
+  "meaning": "Library code is connected at run time, so many programs can share one copy in memory.",
+  "topic": "os-contiguous-memory"
+ },
+ {
+  "term": "Segmentation",
+  "meaning": "Dividing a program into logical parts of different size, such as code and stack.",
+  "topic": "os-contiguous-memory"
+ },
+ {
+  "term": "Segment table",
+  "meaning": "A table that holds the base and the limit of every segment.",
+  "topic": "os-contiguous-memory"
+ },
+ {
+  "term": "Buddy system",
+  "meaning": "Memory is given in blocks of size 2 to the power k. Two free halves of the same block are joined again.",
+  "topic": "os-contiguous-memory"
+ },
+ {
+  "term": "XOR",
+  "full": "Exclusive or",
+  "meaning": "A bit operation: the result is 1 if the two bits are different.",
+  "topic": "os-contiguous-memory"
+ },
+ {
+  "term": "Paging",
+  "meaning": "Dividing memory into equal pieces so that a process does not need one continuous block.",
+  "topic": "os-paging"
+ },
+ {
+  "term": "Page",
+  "meaning": "A fixed-size block of the logical address space of a process.",
+  "topic": "os-paging"
+ },
+ {
+  "term": "Frame",
+  "meaning": "A block of physical memory with the same size as a page.",
+  "topic": "os-paging"
+ },
+ {
+  "term": "Page table",
+  "meaning": "The table of a process that tells which frame holds each page.",
+  "topic": "os-paging"
+ },
+ {
+  "term": "Offset",
+  "meaning": "The distance of an address from the start of its page. Translation does not change it.",
+  "topic": "os-paging"
+ },
+ {
+  "term": "PTE",
+  "full": "Page table entry",
+  "meaning": "One row of a page table: frame number and control bits.",
+  "topic": "os-paging"
+ },
+ {
+  "term": "Valid bit",
+  "meaning": "Tells whether the page is in memory and may be used.",
+  "topic": "os-paging"
+ },
+ {
+  "term": "Dirty bit",
+  "meaning": "Tells that a page was written after it was loaded. Also called the modified bit.",
+  "topic": "os-paging"
+ },
+ {
+  "term": "Reference bit",
+  "meaning": "Tells that a page was used recently.",
+  "topic": "os-paging"
+ },
+ {
+  "term": "PTBR",
+  "full": "Page table base register",
+  "meaning": "The register with the physical address of the current page table.",
+  "topic": "os-paging"
+ },
+ {
+  "term": "Multi-level page table",
+  "meaning": "A page table that is itself cut into pages, so that unused parts need not exist.",
+  "topic": "os-paging"
+ },
+ {
+  "term": "Inverted page table",
+  "meaning": "One table for the whole system with one entry per physical frame.",
+  "topic": "os-paging"
+ },
+ {
+  "term": "Hashed page table",
+  "meaning": "A page table in which the page number is hashed to find a short list of (page, frame) pairs.",
+  "topic": "os-paging"
+ },
+ {
+  "term": "TLB",
+  "full": "Translation lookaside buffer",
+  "meaning": "A small, fast cache in the CPU that keeps recent page-to-frame translations.",
+  "topic": "os-paging"
+ },
+ {
+  "term": "Hit ratio",
+  "meaning": "The part of all searches in which the item is found in the cache or TLB.",
+  "topic": "os-paging"
+ },
+ {
+  "term": "TLB reach",
+  "meaning": "The amount of memory that the TLB entries cover: number of entries × page size.",
+  "topic": "os-paging"
+ },
+ {
+  "term": "ASID",
+  "full": "Address space identifier",
+  "meaning": "A process tag in a TLB entry, so the TLB need not be emptied at a process switch.",
+  "topic": "os-paging"
+ },
+ {
+  "term": "Reentrant code",
+  "meaning": "Code that never changes itself, so several processes can share it.",
+  "topic": "os-paging"
+ },
+ {
+  "term": "Word-addressable memory",
+  "meaning": "Each address names a word of several bytes and not a single byte.",
+  "topic": "os-paging"
+ },
+ {
+  "term": "Virtual memory",
+  "meaning": "The process sees a large memory, although only a part of its pages is in physical memory.",
+  "topic": "os-virtual-memory"
+ },
+ {
+  "term": "Demand paging",
+  "meaning": "A page is loaded only when it is used for the first time.",
+  "topic": "os-virtual-memory"
+ },
+ {
+  "term": "Pure demand paging",
+  "meaning": "Demand paging in which a process starts with no page in memory.",
+  "topic": "os-virtual-memory"
+ },
+ {
+  "term": "Prepaging",
+  "meaning": "Loading pages before they are asked for.",
+  "topic": "os-virtual-memory"
+ },
+ {
+  "term": "Page fault",
+  "meaning": "The trap raised when a process uses a page that is not in memory.",
+  "topic": "os-virtual-memory"
+ },
+ {
+  "term": "Page fault service time",
+  "meaning": "The time the OS needs to handle a page fault, mostly disk time.",
+  "topic": "os-virtual-memory"
+ },
+ {
+  "term": "Swap space",
+  "meaning": "The part of the disk that keeps pages that are not in memory. Also called backing store.",
+  "topic": "os-virtual-memory"
+ },
+ {
+  "term": "Locality of reference",
+  "meaning": "Programs use the same or nearby addresses again within a short time.",
+  "topic": "os-virtual-memory"
+ },
+ {
+  "term": "Temporal locality",
+  "meaning": "An item that was just used is likely to be used again soon.",
+  "topic": "os-virtual-memory"
+ },
+ {
+  "term": "Spatial locality",
+  "meaning": "Items near a used item are likely to be used soon.",
+  "topic": "os-virtual-memory"
+ },
+ {
+  "term": "Reference string",
+  "meaning": "The list of pages that a process uses, in order.",
+  "topic": "os-virtual-memory"
+ },
+ {
+  "term": "Victim page",
+  "meaning": "The page chosen to leave memory.",
+  "topic": "os-virtual-memory"
+ },
+ {
+  "term": "FIFO",
+  "full": "First in, first out",
+  "meaning": "What came first leaves first. In page replacement, the page loaded earliest is removed.",
+  "topic": "os-virtual-memory"
+ },
+ {
+  "term": "OPT",
+  "full": "Optimal page replacement",
+  "meaning": "Removes the page whose next use is farthest in the future. It gives the fewest faults.",
+  "topic": "os-virtual-memory"
+ },
+ {
+  "term": "LRU",
+  "full": "Least recently used",
+  "meaning": "Removes the page that was not used for the longest time.",
+  "topic": "os-virtual-memory"
+ },
+ {
+  "term": "LFU",
+  "full": "Least frequently used",
+  "meaning": "Removes the page with the smallest number of uses.",
+  "topic": "os-virtual-memory"
+ },
+ {
+  "term": "MFU",
+  "full": "Most frequently used",
+  "meaning": "Removes the page with the largest number of uses.",
+  "topic": "os-virtual-memory"
+ },
+ {
+  "term": "Clock algorithm",
+  "meaning": "FIFO with a second chance: a page with reference bit 1 is skipped and its bit is set to 0.",
+  "topic": "os-virtual-memory"
+ },
+ {
+  "term": "Aging (page replacement)",
+  "meaning": "An approximation of LRU: reference bits are shifted into a number for each page, and the smallest number is removed.",
+  "topic": "os-virtual-memory"
+ },
+ {
+  "term": "Belady's anomaly",
+  "meaning": "More frames give more page faults. It can happen with FIFO.",
+  "topic": "os-virtual-memory"
+ },
+ {
+  "term": "Stack property",
+  "meaning": "The pages held with f frames are always also held with f + 1 frames. Such algorithms never show Belady's anomaly.",
+  "topic": "os-virtual-memory"
+ },
+ {
+  "term": "Working set",
+  "meaning": "The set of different pages that a process used in its last D references.",
+  "topic": "os-virtual-memory"
+ },
+ {
+  "term": "Thrashing",
+  "meaning": "The system spends more time moving pages than working, because processes have too few frames.",
+  "topic": "os-virtual-memory"
+ },
+ {
+  "term": "Page fault frequency",
+  "meaning": "A control method that gives a process more frames when it faults too often and fewer when it faults seldom.",
+  "topic": "os-virtual-memory"
+ },
+ {
+  "term": "Local replacement",
+  "meaning": "A process may remove only its own pages.",
+  "topic": "os-virtual-memory"
+ },
+ {
+  "term": "Global replacement",
+  "meaning": "A process may take a frame from any process.",
+  "topic": "os-virtual-memory"
+ },
+ {
+  "term": "Row-major order",
+  "meaning": "A matrix is stored row after row, as in C.",
+  "topic": "os-virtual-memory"
+ },
+ {
+  "term": "File system",
+  "meaning": "The part of the OS that maps file names to disk blocks and manages free space and permissions.",
+  "topic": "os-file-systems"
+ },
+ {
+  "term": "Block (disk)",
+  "meaning": "The smallest unit of disk space that a file system gives to a file.",
+  "topic": "os-file-systems"
+ },
+ {
+  "term": "FCB",
+  "full": "File control block",
+  "meaning": "The record with all data about a file, such as size, owner and block addresses.",
+  "topic": "os-file-systems"
+ },
+ {
+  "term": "Inode",
+  "meaning": "The file control block of UNIX. It does not contain the file name.",
+  "topic": "os-file-systems"
+ },
+ {
+  "term": "Directory",
+  "meaning": "A table that connects file names with inode numbers.",
+  "topic": "os-file-systems"
+ },
+ {
+  "term": "Superblock",
+  "meaning": "The disk block that describes the file system: block size, number of blocks and where its parts begin.",
+  "topic": "os-file-systems"
+ },
+ {
+  "term": "Boot block",
+  "meaning": "The disk block that holds code to start the operating system.",
+  "topic": "os-file-systems"
+ },
+ {
+  "term": "Partition (disk)",
+  "meaning": "A part of a disk that is used like a separate disk.",
+  "topic": "os-file-systems"
+ },
+ {
+  "term": "Mounting",
+  "meaning": "Connecting a file system to a directory of the main directory tree.",
+  "topic": "os-file-systems"
+ },
+ {
+  "term": "File descriptor",
+  "meaning": "A small number that open returns. The program uses it to name the open file.",
+  "topic": "os-file-systems"
+ },
+ {
+  "term": "File offset",
+  "meaning": "The current position for reading or writing in an open file.",
+  "topic": "os-file-systems"
+ },
+ {
+  "term": "Open file table",
+  "meaning": "The kernel table with one entry for each open call, holding the offset, the mode and a count.",
+  "topic": "os-file-systems"
+ },
+ {
+  "term": "Linked allocation",
+  "meaning": "Each block of a file stores a pointer to the next block.",
+  "topic": "os-file-systems"
+ },
+ {
+  "term": "FAT",
+  "full": "File allocation table",
+  "meaning": "A table that holds, for each disk block, the number of the next block of the file.",
+  "topic": "os-file-systems"
+ },
+ {
+  "term": "Indexed allocation",
+  "meaning": "An index block holds the numbers of all blocks of a file.",
+  "topic": "os-file-systems"
+ },
+ {
+  "term": "Index block",
+  "meaning": "A disk block that is an array of the block numbers of one file.",
+  "topic": "os-file-systems"
+ },
+ {
+  "term": "Direct pointer",
+  "meaning": "An address in the inode that leads straight to a data block.",
+  "topic": "os-file-systems"
+ },
+ {
+  "term": "Indirect pointer",
+  "meaning": "An address that leads to a block full of further block addresses.",
+  "topic": "os-file-systems"
+ },
+ {
+  "term": "Bitmap",
+  "meaning": "A free-space map with one bit for each disk block.",
+  "topic": "os-file-systems"
+ },
+ {
+  "term": "Hard link",
+  "meaning": "Another directory entry for the same inode.",
+  "topic": "os-file-systems"
+ },
+ {
+  "term": "Soft link",
+  "meaning": "A small file that contains the path of another file. Also called a symbolic link.",
+  "topic": "os-file-systems"
+ },
+ {
+  "term": "Dangling link",
+  "meaning": "A soft link whose target no longer exists.",
+  "topic": "os-file-systems"
+ },
+ {
+  "term": "Link count",
+  "meaning": "The number of names (hard links) that an inode has.",
+  "topic": "os-file-systems"
+ },
+ {
+  "term": "Journaling",
+  "meaning": "Writing changes to a log first, so that the file system can be repaired quickly after a crash.",
+  "topic": "os-file-systems"
+ },
+ {
+  "term": "Permission bits",
+  "meaning": "Nine bits in the inode that say who may read, write and execute the file.",
+  "topic": "os-file-systems"
+ }
+]

@@ -1,0 +1,1252 @@
+{
+ "id": "coa-hazards",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "The problem: instructions get in each other's way"
+  },
+  {
+   "t": "p",
+   "text": "A pipeline runs best when a new instruction starts in every cycle. That works only if instructions do not disturb each other. In real programs one instruction needs the result of the one before it, or two need the same hardware, or a branch changes what comes next. A **hazard** is a situation where the next instruction cannot safely go on in the next cycle."
+  },
+  {
+   "t": "p",
+   "text": "The simplest cure is a **stall** (also called a bubble): make the instruction wait. It is always correct, but each stall costs a cycle. So we look for better cures."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Hazard",
+    "Cause",
+    "Main cures"
+   ],
+   "rows": [
+    [
+     "Structural",
+     "Two instructions need the same hardware in the same cycle",
+     "More hardware; stall"
+    ],
+    [
+     "Data",
+     "A value is needed before it is ready",
+     "Forwarding; reordering; stall"
+    ],
+    [
+     "Control",
+     "After a branch, the next address is not known yet",
+     "Prediction; deciding early; delay slot; stall or flush"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "We use the 5 stages IF, ID, EX, MEM, WB. Registers are read in **ID** and written in **WB**, unless we say otherwise."
+  },
+  {
+   "t": "h",
+   "text": "Structural hazards"
+  },
+  {
+   "t": "p",
+   "text": "Suppose there is **one** memory for both instructions and data, and it can serve only one request per cycle. A load that starts in cycle 1 is in MEM in cycle 4 and wants data. In the same cycle the fourth instruction wants to be fetched. One must wait."
+  },
+  {
+   "t": "gantt",
+   "unit": "clock cycles",
+   "bars": [
+    {
+     "row": "LW",
+     "label": "IF",
+     "from": 0,
+     "to": 1
+    },
+    {
+     "row": "LW",
+     "label": "ID",
+     "from": 1,
+     "to": 2
+    },
+    {
+     "row": "LW",
+     "label": "EX",
+     "from": 2,
+     "to": 3
+    },
+    {
+     "row": "LW",
+     "label": "MEM",
+     "from": 3,
+     "to": 4
+    },
+    {
+     "row": "LW",
+     "label": "WB",
+     "from": 4,
+     "to": 5
+    },
+    {
+     "row": "ADD",
+     "label": "IF",
+     "from": 1,
+     "to": 2
+    },
+    {
+     "row": "ADD",
+     "label": "ID",
+     "from": 2,
+     "to": 3
+    },
+    {
+     "row": "ADD",
+     "label": "EX",
+     "from": 3,
+     "to": 4
+    },
+    {
+     "row": "ADD",
+     "label": "MEM",
+     "from": 4,
+     "to": 5
+    },
+    {
+     "row": "ADD",
+     "label": "WB",
+     "from": 5,
+     "to": 6
+    },
+    {
+     "row": "SUB",
+     "label": "IF",
+     "from": 2,
+     "to": 3
+    },
+    {
+     "row": "SUB",
+     "label": "ID",
+     "from": 3,
+     "to": 4
+    },
+    {
+     "row": "SUB",
+     "label": "EX",
+     "from": 4,
+     "to": 5
+    },
+    {
+     "row": "SUB",
+     "label": "MEM",
+     "from": 5,
+     "to": 6
+    },
+    {
+     "row": "SUB",
+     "label": "WB",
+     "from": 6,
+     "to": 7
+    },
+    {
+     "row": "AND",
+     "label": "IF",
+     "from": 4,
+     "to": 5
+    },
+    {
+     "row": "AND",
+     "label": "ID",
+     "from": 5,
+     "to": 6
+    },
+    {
+     "row": "AND",
+     "label": "EX",
+     "from": 6,
+     "to": 7
+    },
+    {
+     "row": "AND",
+     "label": "MEM",
+     "from": 7,
+     "to": 8
+    },
+    {
+     "row": "AND",
+     "label": "WB",
+     "from": 8,
+     "to": 9
+    }
+   ],
+   "caption": "One shared memory. LW uses memory in cycle 4 (from 3 to 4), so AND cannot be fetched then. Its IF moves to cycle 5. The 4 instructions need 9 cycles in place of 8."
+  },
+  {
+   "t": "p",
+   "text": "The cure is separate instruction and data memories, in practice separate I-cache and D-cache. With one shared memory and no other stalls, each load or store costs about one extra cycle: if 30% of instructions are loads or stores, CPI is about 1.3. Another structural hazard is a slow unit, such as a multiplier that stays in EX for several cycles."
+  },
+  {
+   "t": "h",
+   "text": "Dependences between instructions"
+  },
+  {
+   "t": "p",
+   "text": "Take two instructions, first and later, that name the same register. There are four cases."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Name",
+    "First, then later",
+    "Kind"
+   ],
+   "rows": [
+    [
+     "RAW: read after write",
+     "First writes R, later reads R",
+     "True dependence: a value really flows"
+    ],
+    [
+     "WAR: write after read",
+     "First reads R, later writes R",
+     "Anti-dependence: only the name is shared"
+    ],
+    [
+     "WAW: write after write",
+     "Both write R",
+     "Output dependence: only the name is shared"
+    ],
+    [
+     "RAR: read after read",
+     "Both read R",
+     "No dependence at all, never a hazard"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Only RAW passes a real value. WAR and WAW exist because the program reused a register name. If the later instruction used another register, the problem would be gone. Hardware can do this: it is called **register renaming**, and it removes WAR and WAW but not RAW."
+  },
+  {
+   "t": "p",
+   "text": "A small example of renaming, with the first register as destination:"
+  },
+  {
+   "t": "code",
+   "code": "Before                 After renaming\nI1: MUL R1,R2,R3       MUL R1,R2,R3\nI2: ADD R4,R1,R5       ADD R4,R1,R5\nI3: SUB R1,R6,R7       SUB P1,R6,R7\nI4: OR  R8,R1,R4       OR  R8,P1,R4"
+  },
+  {
+   "t": "p",
+   "text": "I3 wrote R1 again: WAW with I1 and WAR with I2. After I3 gets a free register P1, and the readers of **its** value (I4) use P1 too, both are gone. The RAW pairs I1→I2, I2→I4 and I3→I4 stay, because real values flow there. Processors with **out-of-order execution** (a later instruction may run first if its values are ready) use this trick."
+  },
+  {
+   "t": "note",
+   "title": "Dependence or hazard?",
+   "text": "A **dependence** is a property of the program. A **hazard** depends on the pipeline. In the simple in-order 5-stage pipeline, all reads happen early (ID) and all writes happen in order (WB). So a later write can never pass an earlier read or write, and only RAW can cause trouble. WAR and WAW matter when instructions run out of order, or when they take paths of different length."
+  },
+  {
+   "t": "example",
+   "title": "Find every dependence",
+   "problem": "The first register is the destination. I1: ADD R1,R2,R3. I2: SUB R4,R1,R5. I3: MUL R2,R4,R6. I4: ADD R4,R7,R8. I5: OR R9,R4,R1. List the RAW, WAR and WAW dependences.",
+   "steps": [
+    "Take R1: written by I1, read by I2 and I5. RAW I1→I2 and I1→I5.",
+    "Take R2: read by I1, written by I3. WAR I1→I3.",
+    "Take R4: written by I2, read by I3: RAW I2→I3. Written again by I4: WAW I2→I4. I3 reads R4 before I4 writes it: WAR I3→I4.",
+    "I5 reads R4. The **last** writer before it is I4, so RAW I4→I5. It is not I2→I5, because I4 has replaced that value."
+   ],
+   "answer": "RAW: I1→I2, I2→I3, I1→I5, I4→I5. WAR: I1→I3, I3→I4. WAW: I2→I4"
+  },
+  {
+   "t": "graph",
+   "gapX": 165,
+   "nodes": [
+    {
+     "id": "1",
+     "label": "I1: ADD R1",
+     "x": 0,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "2",
+     "label": "I2: SUB R4",
+     "x": 1.2,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "3",
+     "label": "I3: MUL R2",
+     "x": 2.4,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "4",
+     "label": "I4: ADD R4",
+     "x": 0,
+     "y": 1.2,
+     "shape": "box"
+    },
+    {
+     "id": "5",
+     "label": "I5: OR R9",
+     "x": 1.2,
+     "y": 1.2,
+     "shape": "box"
+    }
+   ],
+   "edges": [
+    {
+     "from": "1",
+     "to": "2",
+     "label": "R1"
+    },
+    {
+     "from": "2",
+     "to": "3",
+     "label": "R4"
+    },
+    {
+     "from": "1",
+     "to": "5",
+     "label": "R1"
+    },
+    {
+     "from": "4",
+     "to": "5",
+     "label": "R4"
+    }
+   ],
+   "caption": "The true (RAW) dependences of the example. An arrow means: this value flows from here to there. The two uses of R4 are separate values, which is why renaming can split them."
+  },
+  {
+   "t": "h",
+   "text": "RAW without forwarding: count the stalls"
+  },
+  {
+   "t": "p",
+   "text": "An ALU instruction writes its register in WB, its 5th cycle. The next instruction wants to read in ID, only one cycle behind. It must wait for the value. How long depends on one detail of the register file."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Split cycle**: write in the first half of the cycle, read in the second half. Then the reader's ID may be in the **same** cycle as the writer's WB.",
+    "**No split**: the reader's ID must be in the cycle **after** WB. One more stall."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Let d be the distance: d = 1 for the very next instruction, d = 2 if one instruction is in between, and so on."
+  },
+  {
+   "t": "formula",
+   "text": "Stalls = max(0, 3 − d)",
+   "where": "No forwarding, split-cycle register file, operands read in ID. For d = 1, 2, 3: 2, 1, 0 stalls."
+  },
+  {
+   "t": "formula",
+   "text": "Stalls = max(0, 4 − d)",
+   "where": "No forwarding, no split cycle, operands read in ID. For d = 1, 2, 3, 4: 3, 2, 1, 0 stalls."
+  },
+  {
+   "t": "p",
+   "text": "Why 3 − d? The writer's WB is 3 cycles after its own ID. The reader's ID naturally comes d cycles after the writer's ID. The gap is 3 − d. These formulas are for **one** dependence. Stalls of an earlier instruction also delay the later ones, so do not just add them up for every pair. Draw the timing."
+  },
+  {
+   "t": "p",
+   "text": "If the hardware cannot stall by itself, the compiler must fill the gap with **NOPs** (instructions that do nothing). For one dependence the number of NOPs is the same as the number of stalls."
+  },
+  {
+   "t": "gantt",
+   "unit": "clock cycles",
+   "bars": [
+    {
+     "row": "LW R1",
+     "label": "IF",
+     "from": 0,
+     "to": 1
+    },
+    {
+     "row": "LW R1",
+     "label": "ID",
+     "from": 1,
+     "to": 2
+    },
+    {
+     "row": "LW R1",
+     "label": "EX",
+     "from": 2,
+     "to": 3
+    },
+    {
+     "row": "LW R1",
+     "label": "MEM",
+     "from": 3,
+     "to": 4
+    },
+    {
+     "row": "LW R1",
+     "label": "WB",
+     "from": 4,
+     "to": 5
+    },
+    {
+     "row": "ADD R3",
+     "label": "IF",
+     "from": 1,
+     "to": 2
+    },
+    {
+     "row": "ADD R3",
+     "label": "stall",
+     "from": 2,
+     "to": 4,
+     "hl": true
+    },
+    {
+     "row": "ADD R3",
+     "label": "ID",
+     "from": 4,
+     "to": 5
+    },
+    {
+     "row": "ADD R3",
+     "label": "EX",
+     "from": 5,
+     "to": 6
+    },
+    {
+     "row": "ADD R3",
+     "label": "MEM",
+     "from": 6,
+     "to": 7
+    },
+    {
+     "row": "ADD R3",
+     "label": "WB",
+     "from": 7,
+     "to": 8
+    },
+    {
+     "row": "SUB R5",
+     "label": "IF",
+     "from": 4,
+     "to": 5
+    },
+    {
+     "row": "SUB R5",
+     "label": "stall",
+     "from": 5,
+     "to": 7,
+     "hl": true
+    },
+    {
+     "row": "SUB R5",
+     "label": "ID",
+     "from": 7,
+     "to": 8
+    },
+    {
+     "row": "SUB R5",
+     "label": "EX",
+     "from": 8,
+     "to": 9
+    },
+    {
+     "row": "SUB R5",
+     "label": "MEM",
+     "from": 9,
+     "to": 10
+    },
+    {
+     "row": "SUB R5",
+     "label": "WB",
+     "from": 10,
+     "to": 11
+    },
+    {
+     "row": "AND R8",
+     "label": "IF",
+     "from": 7,
+     "to": 8
+    },
+    {
+     "row": "AND R8",
+     "label": "ID",
+     "from": 8,
+     "to": 9
+    },
+    {
+     "row": "AND R8",
+     "label": "EX",
+     "from": 9,
+     "to": 10
+    },
+    {
+     "row": "AND R8",
+     "label": "MEM",
+     "from": 10,
+     "to": 11
+    },
+    {
+     "row": "AND R8",
+     "label": "WB",
+     "from": 11,
+     "to": 12
+    }
+   ],
+   "caption": "No forwarding, split cycle. LW R1,0(R2); ADD R3,R1,R4; SUB R5,R3,R6; AND R8,R1,R9. ADD waits until LW is in WB (cycle 5). SUB waits until ADD is in WB (cycle 8). 12 cycles. We draw the wait between IF and ID; many books draw it as a repeated ID. The total is the same."
+  },
+  {
+   "t": "h",
+   "text": "Forwarding: take the value early"
+  },
+  {
+   "t": "p",
+   "text": "The result of an ALU instruction exists already at the end of EX. It only has not been written to the register yet. So why wait for WB? **Forwarding** (or bypassing) sends it directly from the latch after EX, or from the latch after MEM, back to the input of EX."
+  },
+  {
+   "t": "graph",
+   "gapX": 150,
+   "gapY": 95,
+   "nodes": [
+    {
+     "id": "x",
+     "label": "ALU\n(EX stage)",
+     "x": 0,
+     "y": 0,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "l1",
+     "label": "EX/MEM\nlatch",
+     "x": 1.2,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "m",
+     "label": "Data\nmemory",
+     "x": 2.4,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "l2",
+     "label": "MEM/WB\nlatch",
+     "x": 3.6,
+     "y": 0,
+     "shape": "box"
+    }
+   ],
+   "edges": [
+    {
+     "from": "x",
+     "to": "l1"
+    },
+    {
+     "from": "l1",
+     "to": "m"
+    },
+    {
+     "from": "m",
+     "to": "l2"
+    },
+    {
+     "from": "l1",
+     "to": "x",
+     "label": "ALU result",
+     "curve": 1.05,
+     "hl": true
+    },
+    {
+     "from": "l2",
+     "to": "x",
+     "label": "load data or older ALU result",
+     "curve": -0.36,
+     "hl": true
+    }
+   ],
+   "caption": "The two forwarding paths into the ALU. They need extra hardware: MUXes at the ALU inputs, comparators to see when register numbers match, and wires."
+  },
+  {
+   "t": "p",
+   "text": "How does the hardware know when to forward? It compares register numbers. If the instruction ahead (now in the EX/MEM latch) writes a register, and that register is a source of the instruction now in EX, the ALU takes the value from that latch. The same test is done with the MEM/WB latch. If both match, the EX/MEM value is used, because it is newer. One exception: a load that is only in EX/MEM has an address there, not its data yet. That case comes next."
+  },
+  {
+   "t": "p",
+   "text": "With full forwarding, an ALU result reaches the very next instruction with **no stall**. But look at a **load**. Its data comes out of memory only at the end of MEM. The next instruction wants it at the start of EX, which is the same cycle as that MEM. The value cannot travel back in time. One stall is left. This is the **load-use hazard**."
+  },
+  {
+   "t": "gantt",
+   "unit": "clock cycles",
+   "bars": [
+    {
+     "row": "LW R1",
+     "label": "IF",
+     "from": 0,
+     "to": 1
+    },
+    {
+     "row": "LW R1",
+     "label": "ID",
+     "from": 1,
+     "to": 2
+    },
+    {
+     "row": "LW R1",
+     "label": "EX",
+     "from": 2,
+     "to": 3
+    },
+    {
+     "row": "LW R1",
+     "label": "MEM",
+     "from": 3,
+     "to": 4
+    },
+    {
+     "row": "LW R1",
+     "label": "WB",
+     "from": 4,
+     "to": 5
+    },
+    {
+     "row": "ADD R3",
+     "label": "IF",
+     "from": 1,
+     "to": 2
+    },
+    {
+     "row": "ADD R3",
+     "label": "stall",
+     "from": 2,
+     "to": 3,
+     "hl": true
+    },
+    {
+     "row": "ADD R3",
+     "label": "ID",
+     "from": 3,
+     "to": 4
+    },
+    {
+     "row": "ADD R3",
+     "label": "EX",
+     "from": 4,
+     "to": 5
+    },
+    {
+     "row": "ADD R3",
+     "label": "MEM",
+     "from": 5,
+     "to": 6
+    },
+    {
+     "row": "ADD R3",
+     "label": "WB",
+     "from": 6,
+     "to": 7
+    },
+    {
+     "row": "SUB R5",
+     "label": "IF",
+     "from": 3,
+     "to": 4
+    },
+    {
+     "row": "SUB R5",
+     "label": "ID",
+     "from": 4,
+     "to": 5
+    },
+    {
+     "row": "SUB R5",
+     "label": "EX",
+     "from": 5,
+     "to": 6
+    },
+    {
+     "row": "SUB R5",
+     "label": "MEM",
+     "from": 6,
+     "to": 7
+    },
+    {
+     "row": "SUB R5",
+     "label": "WB",
+     "from": 7,
+     "to": 8
+    },
+    {
+     "row": "AND R8",
+     "label": "IF",
+     "from": 4,
+     "to": 5
+    },
+    {
+     "row": "AND R8",
+     "label": "ID",
+     "from": 5,
+     "to": 6
+    },
+    {
+     "row": "AND R8",
+     "label": "EX",
+     "from": 6,
+     "to": 7
+    },
+    {
+     "row": "AND R8",
+     "label": "MEM",
+     "from": 7,
+     "to": 8
+    },
+    {
+     "row": "AND R8",
+     "label": "WB",
+     "from": 8,
+     "to": 9
+    }
+   ],
+   "caption": "The same code with forwarding (EX/MEM → EX and MEM/WB → EX). ADD still waits 1 cycle for the loaded R1. SUB gets R3 straight from the ALU with no stall. AND needs no stall. 9 cycles."
+  },
+  {
+   "t": "example",
+   "title": "One program, three machines",
+   "problem": "For the four instructions in the diagrams, find the total cycles with (a) no forwarding and split cycle, (b) no forwarding and no split cycle, (c) forwarding.",
+   "steps": [
+    "With no stalls: 5 + 4 − 1 = 8 cycles.",
+    "(a) ADD needs R1 from the instruction just before it: 2 stalls. SUB needs R3 from just before it: 2 stalls. AND needs R1 from LW, distance 3: 0 stalls. Total 8 + 4 = 12.",
+    "(b) ADD 3 stalls, SUB 3 stalls. AND: distance 3 would need 1 stall alone, but the earlier stalls have already delayed it far enough: 0. Total 8 + 6 = 14.",
+    "(c) Only the load-use pair LW–ADD: 1 stall. Total 9."
+   ],
+   "answer": "(a) 12 (b) 14 (c) 9"
+  },
+  {
+   "t": "formula",
+   "text": "Load-use part of CPI = fraction of loads × fraction of those followed at once by a use × 1",
+   "where": "5-stage pipeline with full forwarding, and the next instruction needs the loaded value in EX. (A store that needs it only in MEM, as the data to write, can avoid the stall if a path into MEM exists.)"
+  },
+  {
+   "t": "note",
+   "title": "Where are the operands read?",
+   "text": "Some questions say that operands are read in **EX**, not in ID. Then find the EX cycle directly. With forwarding, the dependent EX starts one cycle after the last EX cycle of an ALU producer, or one cycle after MEM of a load. Without forwarding (and no split cycle), the dependent EX starts one cycle after the producer's WB. Do not use the 2-stall rule blindly."
+  },
+  {
+   "t": "example",
+   "title": "Operands read in EX, slow multiplication",
+   "problem": "5 stages. Registers are read in EX, and a value written in WB can be read only in the next cycle. MUL needs 2 cycles in EX, all else 1. Code: LW R1,0(R9); MUL R2,R1,R3; ADD R4,R2,R5. Find the cycles (a) with forwarding, (b) without.",
+   "steps": [
+    "LW: IF 1, ID 2, EX 3, MEM 4, WB 5.",
+    "(a) The loaded value is ready after MEM (cycle 4), so MUL has EX in cycles 5 and 6. Its result goes straight to ADD: EX 7, MEM 8, WB 9.",
+    "(b) MUL waits for the WB of LW (cycle 5): EX 6 and 7, MEM 8, WB 9. ADD waits for that WB: EX 10, MEM 11, WB 12.",
+    "Speedup from forwarding = 12 / 9 = 1.33."
+   ],
+   "answer": "(a) 9 cycles (b) 12 cycles"
+  },
+  {
+   "t": "gantt",
+   "unit": "clock cycles",
+   "bars": [
+    {
+     "row": "LW R1",
+     "label": "IF",
+     "from": 0,
+     "to": 1
+    },
+    {
+     "row": "LW R1",
+     "label": "ID",
+     "from": 1,
+     "to": 2
+    },
+    {
+     "row": "LW R1",
+     "label": "EX",
+     "from": 2,
+     "to": 3
+    },
+    {
+     "row": "LW R1",
+     "label": "MEM",
+     "from": 3,
+     "to": 4
+    },
+    {
+     "row": "LW R1",
+     "label": "WB",
+     "from": 4,
+     "to": 5
+    },
+    {
+     "row": "MUL R2",
+     "label": "IF",
+     "from": 1,
+     "to": 2
+    },
+    {
+     "row": "MUL R2",
+     "label": "ID",
+     "from": 2,
+     "to": 3
+    },
+    {
+     "row": "MUL R2",
+     "label": "stall",
+     "from": 3,
+     "to": 5,
+     "hl": true
+    },
+    {
+     "row": "MUL R2",
+     "label": "EX",
+     "from": 5,
+     "to": 7
+    },
+    {
+     "row": "MUL R2",
+     "label": "MEM",
+     "from": 7,
+     "to": 8
+    },
+    {
+     "row": "MUL R2",
+     "label": "WB",
+     "from": 8,
+     "to": 9
+    },
+    {
+     "row": "ADD R4",
+     "label": "IF",
+     "from": 2,
+     "to": 3
+    },
+    {
+     "row": "ADD R4",
+     "label": "stall",
+     "from": 3,
+     "to": 5,
+     "hl": true
+    },
+    {
+     "row": "ADD R4",
+     "label": "ID",
+     "from": 5,
+     "to": 6
+    },
+    {
+     "row": "ADD R4",
+     "label": "stall",
+     "from": 6,
+     "to": 9,
+     "hl": true
+    },
+    {
+     "row": "ADD R4",
+     "label": "EX",
+     "from": 9,
+     "to": 10
+    },
+    {
+     "row": "ADD R4",
+     "label": "MEM",
+     "from": 10,
+     "to": 11
+    },
+    {
+     "row": "ADD R4",
+     "label": "WB",
+     "from": 11,
+     "to": 12
+    }
+   ],
+   "caption": "Case (b), without forwarding. The wait is drawn between ID and EX here, because the registers are read in EX. ADD also waits before ID, because MUL is still there. Each EX starts one cycle after the WB of the instruction it depends on."
+  },
+  {
+   "t": "h",
+   "text": "The compiler can help: reordering"
+  },
+  {
+   "t": "p",
+   "text": "If a useful independent instruction is placed between a load and its use, the stall disappears. The answer of the program must not change, so no dependence may be broken."
+  },
+  {
+   "t": "example",
+   "title": "Reorder to remove stalls",
+   "problem": "Pipeline with forwarding. Code: LW R1,a; LW R2,b; ADD R5,R1,R2; LW R3,c; LW R4,d; SUB R6,R3,R4. Count the cycles, then reorder and count again.",
+   "steps": [
+    "ADD uses R2, loaded just before: 1 stall. SUB uses R4, loaded just before: 1 stall.",
+    "Cycles = 5 + 6 − 1 + 2 = 12.",
+    "Move all loads first: LW R1; LW R2; LW R3; LW R4; ADD R5,R1,R2; SUB R6,R3,R4. No load depends on ADD, so this is safe.",
+    "Now ADD is 3 places after LW R2, and SUB is 2 places after LW R4. No stall.",
+    "Cycles = 5 + 6 − 1 = 10."
+   ],
+   "answer": "12 cycles before, 10 cycles after"
+  },
+  {
+   "t": "h",
+   "text": "Control hazards: branches"
+  },
+  {
+   "t": "p",
+   "text": "A branch such as `BEQ` (branch if equal) decides where to go next. But the pipeline has already fetched the instructions after it. If the branch is **taken** (it jumps), those are the wrong ones and must be thrown away: the pipeline is **flushed**."
+  },
+  {
+   "t": "gantt",
+   "unit": "clock cycles",
+   "bars": [
+    {
+     "row": "BEQ",
+     "label": "IF",
+     "from": 0,
+     "to": 1
+    },
+    {
+     "row": "BEQ",
+     "label": "ID",
+     "from": 1,
+     "to": 2
+    },
+    {
+     "row": "BEQ",
+     "label": "EX",
+     "from": 2,
+     "to": 3
+    },
+    {
+     "row": "BEQ",
+     "label": "MEM",
+     "from": 3,
+     "to": 4
+    },
+    {
+     "row": "BEQ",
+     "label": "WB",
+     "from": 4,
+     "to": 5
+    },
+    {
+     "row": "next 1",
+     "label": "IF",
+     "from": 1,
+     "to": 2
+    },
+    {
+     "row": "next 1",
+     "label": "ID",
+     "from": 2,
+     "to": 3
+    },
+    {
+     "row": "next 1",
+     "label": "flushed",
+     "from": 3,
+     "to": 5,
+     "hl": true
+    },
+    {
+     "row": "next 2",
+     "label": "IF",
+     "from": 2,
+     "to": 3
+    },
+    {
+     "row": "next 2",
+     "label": "flushed",
+     "from": 3,
+     "to": 5,
+     "hl": true
+    },
+    {
+     "row": "target",
+     "label": "IF",
+     "from": 3,
+     "to": 4
+    },
+    {
+     "row": "target",
+     "label": "ID",
+     "from": 4,
+     "to": 5
+    },
+    {
+     "row": "target",
+     "label": "EX",
+     "from": 5,
+     "to": 6
+    },
+    {
+     "row": "target",
+     "label": "MEM",
+     "from": 6,
+     "to": 7
+    },
+    {
+     "row": "target",
+     "label": "WB",
+     "from": 7,
+     "to": 8
+    }
+   ],
+   "caption": "The branch is decided at the end of EX, stage 3. The two instructions fetched after it are wrong and are flushed. The right one is fetched in cycle 4. Penalty = 2 cycles."
+  },
+  {
+   "t": "formula",
+   "text": "Branch penalty = r − 1 cycles",
+   "where": "The branch is decided at the end of stage r (IF is stage 1), and the right instruction is fetched in the next cycle."
+  },
+  {
+   "t": "p",
+   "text": "Decided in ID: penalty 1. In EX: 2. In MEM: 3. So deciding earlier is one cure. The others:"
+  },
+  {
+   "t": "p",
+   "text": "Deciding early has a catch. If the branch compares its registers already in **ID**, it needs the values one stage sooner. Even with forwarding into ID, a branch right after the ALU instruction that computes its register waits **1** cycle, and a branch right after the load of its register waits **2** cycles."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Always stall**: wait after every branch. Every branch costs the full penalty.",
+    "**Predict**: guess and go on. A correct guess costs nothing (for a “taken” guess, the hardware must also already know the target address, for example from a small table of earlier branches). A wrong guess costs the full penalty. The simplest guess is “not taken”: just continue in order.",
+    "**Delay slot** (delayed branch): the rule is that the instruction after the branch **always** runs. The compiler puts a useful instruction there, or a NOP (an instruction that does nothing)."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Here is a delay slot being filled. The ADD does not change R4 or R5, and it must run on both paths, so it can move behind the branch:"
+  },
+  {
+   "t": "code",
+   "code": "Before                 After\nADD R1,R2,R3           BEQ R4,R5,L\nBEQ R4,R5,L            ADD R1,R2,R3   (delay slot, always runs)\nNOP   (delay slot)"
+  },
+  {
+   "t": "p",
+   "text": "Predictions are of two kinds. **Static** prediction uses a fixed rule, for example “never taken”, or “backward branches are taken” (they usually close a loop) and “forward branches are not”. **Dynamic** prediction uses what the branch did before; the next section shows how. The small table that remembers the target addresses of earlier branches is the **branch target buffer (BTB)**."
+  },
+  {
+   "t": "formula",
+   "text": "CPI = 1 + b × penalty",
+   "where": "Always stall. b = fraction of instructions that are branches. No other stalls."
+  },
+  {
+   "t": "formula",
+   "text": "CPI = 1 + b × (wrong guess rate) × penalty",
+   "where": "With prediction; a correct guess costs 0. For “predict not taken”, the wrong guess rate = fraction of branches that are taken."
+  },
+  {
+   "t": "formula",
+   "text": "Total cycles = k + (instructions really executed) − 1 + data stalls + (wrongly guessed branches × penalty)",
+   "where": "One instruction started per cycle. Count the instructions on the path really taken, not all lines of the program."
+  },
+  {
+   "t": "example",
+   "title": "Counting cycles with a taken branch",
+   "problem": "A program has instructions I1 to I10. I4 is a branch to I8, and it is taken. The 5-stage pipeline guesses “not taken” and decides branches at the end of EX. No other stalls. How many cycles are needed? And how many if I4 is not taken?",
+   "steps": [
+    "Path when taken: I1, I2, I3, I4, I8, I9, I10 = 7 instructions.",
+    "Penalty = 3 − 1 = 2 (I5 and I6 are fetched and flushed).",
+    "Cycles = 5 + 7 − 1 + 2 = 13.",
+    "Not taken: all 10 run and the guess was right: 5 + 10 − 1 = 14."
+   ],
+   "answer": "13 cycles if taken, 14 if not"
+  },
+  {
+   "t": "example",
+   "title": "Three ways to handle branches",
+   "problem": "20% of instructions are branches. They are decided at the end of EX. 60% of branches are taken. Also, 25% of instructions are loads and 40% of these are followed at once by a use (forwarding is on). Find the CPI with (a) always stall, (b) predict not taken, (c) a predictor that is 90% correct. Then find the speedup of (c) over (a).",
+   "steps": [
+    "Branch penalty = 3 − 1 = 2 cycles.",
+    "Load-use part = 0.25 × 0.4 × 1 = 0.1 in all cases.",
+    "(a) 1 + 0.2 × 2 + 0.1 = 1.5.",
+    "(b) 1 + 0.2 × 0.6 × 2 + 0.1 = 1 + 0.24 + 0.1 = 1.34.",
+    "(c) 1 + 0.2 × 0.1 × 2 + 0.1 = 1 + 0.04 + 0.1 = 1.14.",
+    "Same clock, so speedup = 1.5 / 1.14 = 1.32."
+   ],
+   "answer": "1.5, 1.34, 1.14; speedup 1.32"
+  },
+  {
+   "t": "h",
+   "text": "Remembering the past: 1-bit and 2-bit predictors"
+  },
+  {
+   "t": "p",
+   "text": "A **1-bit predictor** remembers what the branch did last time, and guesses the same. A loop branch is taken many times and then not taken once, at the end. The 1-bit predictor is wrong at the end, and then wrong **again** at the first turn of the next run."
+  },
+  {
+   "t": "p",
+   "text": "A **2-bit saturating counter** is more patient. It counts from 0 to 3: up when taken, down when not taken, and it stays at the ends. States 2 and 3 guess taken; 0 and 1 guess not taken. From a strong state it needs **two** wrong guesses in a row before the guess changes."
+  },
+  {
+   "t": "graph",
+   "gapX": 175,
+   "nodes": [
+    {
+     "id": "0",
+     "label": "0\nstrong N",
+     "x": 0,
+     "y": 0
+    },
+    {
+     "id": "1",
+     "label": "1\nweak N",
+     "x": 1,
+     "y": 0
+    },
+    {
+     "id": "2",
+     "label": "2\nweak T",
+     "x": 2,
+     "y": 0,
+     "hl": true
+    },
+    {
+     "id": "3",
+     "label": "3\nstrong T",
+     "x": 3,
+     "y": 0,
+     "hl": true
+    }
+   ],
+   "edges": [
+    {
+     "from": "0",
+     "to": "0",
+     "label": "N"
+    },
+    {
+     "from": "3",
+     "to": "3",
+     "label": "T"
+    },
+    {
+     "from": "0",
+     "to": "1",
+     "label": "T",
+     "curve": 0.35
+    },
+    {
+     "from": "1",
+     "to": "0",
+     "label": "N",
+     "curve": 0.35
+    },
+    {
+     "from": "1",
+     "to": "2",
+     "label": "T",
+     "curve": 0.35
+    },
+    {
+     "from": "2",
+     "to": "1",
+     "label": "N",
+     "curve": 0.35
+    },
+    {
+     "from": "2",
+     "to": "3",
+     "label": "T",
+     "curve": 0.35
+    },
+    {
+     "from": "3",
+     "to": "2",
+     "label": "N",
+     "curve": 0.35
+    }
+   ],
+   "caption": "2-bit saturating counter. T = the branch was taken, N = not taken. Highlighted states guess “taken”."
+  },
+  {
+   "t": "p",
+   "text": "Try it: a branch goes T T T N, and this repeats 3 times (12 branches). Start with the guess “taken” (state 3 for the 2-bit counter). The 1-bit predictor is wrong at branches 4, 5, 8, 9, 12: 5 times. The 2-bit one is wrong at 4, 8, 12: only 3 times."
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "table",
+   "head": [
+    "The question gives or asks",
+    "Safe steps",
+    "When the short way fails"
+   ],
+   "rows": [
+    [
+     "List or judge the dependences",
+     "Go register by register. For each read, find the LAST writer before it",
+     "A write in between ends the old value"
+    ],
+    [
+     "Total cycles of a short code",
+     "Write IF, ID, EX, MEM, WB with cycle numbers for each instruction, top to bottom",
+     "The formulas 3 − d and 4 − d are for a single pair only"
+    ],
+    [
+     "With and without forwarding",
+     "Settle first: where are registers read, is the register file split-cycle, how long is each EX",
+     "“2 stalls” is wrong if registers are read in EX"
+    ],
+    [
+     "CPI or speedup with branches",
+     "CPI = 1 + share of branches × share that pay × penalty, then divide the CPIs",
+     "Different clocks: compare CPI × clock period"
+    ],
+    [
+     "True or false on forwarding",
+     "Load-use and branch stalls stay; MUXes and comparators are needed",
+     "A store that uses the loaded value only in MEM may need no stall"
+    ]
+   ]
+  },
+  {
+   "t": "note",
+   "title": "Common mistakes",
+   "text": "“Forwarding removes all stalls”: no, load-use and branch stalls remain. Calling a dependence by the wrong name: always ask who writes and who reads **first**. Linking a read to an old writer when another instruction has written the register in between. Using 2 stalls without checking the split cycle and the stage where registers are read."
+  },
+  {
+   "t": "summary",
+   "items": [
+    "Structural hazard: two instructions want the same hardware. Data hazard: a value is not ready. Control hazard: the next address is not known.",
+    "RAW is a true dependence. WAR and WAW share only a name, and renaming removes them. RAR is never a hazard.",
+    "In a simple in-order 5-stage pipeline only RAW causes data hazards.",
+    "Without forwarding, one dependence at distance d costs max(0, 3 − d) stalls with a split-cycle register file, max(0, 4 − d) without it (registers read in ID).",
+    "Forwarding sends a result from the EX/MEM or MEM/WB latch to the ALU input; it needs MUXes and comparators.",
+    "Even with full forwarding, a load followed at once by a use in EX costs 1 stall.",
+    "A branch decided at the end of stage r costs r − 1 cycles.",
+    "CPI = 1 + b × penalty if every branch stalls; CPI = 1 + b × (wrong guess rate) × penalty with prediction.",
+    "The instruction in a delay slot always runs.",
+    "On a loop (2 turns or more) that is run many times, a 1-bit predictor is wrong twice per run; a 2-bit counter, once it is past its start, only once.",
+    "Total cycles = k + n − 1 + stalls. For several dependences draw the timing; do not add the formulas.",
+    "Always link a read to the last write of that register before it."
+   ]
+  },
+  {
+   "t": "check",
+   "q": "ADD R1,R2,R3 is followed by SUB R4,R5,R6 and then OR R7,R1,R8. How many stalls does OR need (a) with no forwarding and split cycle, (b) with no forwarding and no split cycle, (c) with forwarding?",
+   "a": "The distance is 2. (a) 3 − 2 = 1. (b) 4 − 2 = 2. (c) 0."
+  },
+  {
+   "t": "check",
+   "q": "I1: MUL R3,R1,R2. I2: ADD R1,R4,R5. Which dependence is this, and can it cause a hazard in the simple in-order 5-stage pipeline?",
+   "a": "I1 reads R1 and I2 later writes R1: WAR. No hazard: I1 reads R1 in ID, long before I2 writes in WB."
+  },
+  {
+   "t": "check",
+   "q": "A 7-stage pipeline decides branches at the end of stage 5. 15% of instructions are branches and the predictor is 80% correct. What is the CPI if there are no other stalls?",
+   "a": "Penalty = 5 − 1 = 4. CPI = 1 + 0.15 × 0.2 × 4 = 1.12."
+  },
+  {
+   "t": "check",
+   "q": "Why can forwarding not remove the stall between LW R1,0(R2) and an ADD that uses R1 right after it?",
+   "a": "The loaded value is ready only at the end of the MEM cycle of LW. Without a stall the ADD would be in EX during that same cycle and would need the value at its start. So ADD must wait 1 cycle."
+  },
+  {
+   "t": "check",
+   "q": "Loops of 10 turns: the branch is T nine times and then N. The loop is run many times. How many wrong guesses per run, on average, with a 1-bit and with a 2-bit saturating predictor?",
+   "a": "1-bit: 2 per run (the exit, and the first turn of the next run), so 80% correct. 2-bit: 1 per run (only the exit), so 90% correct."
+  }
+ ]
+}

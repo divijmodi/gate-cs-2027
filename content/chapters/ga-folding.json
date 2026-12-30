@@ -1,0 +1,396 @@
+{
+ "id": "ga-folding",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "One idea: a fold is a mirror"
+  },
+  {
+   "t": "p",
+   "text": "A paper is folded, a piece is cut out, and the paper is opened. Where are the holes? People try to imagine this and get lost. There is a safe way. When you fold, one part of the paper lands on the other part. Each point lands on its **mirror point** across the fold line. So when you open the paper, every hole appears again on the other side of the fold line, as a mirror image."
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox=\"0 0 570 185\" width=\"570\" height=\"185\" role=\"img\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"ah\"/></marker></defs><rect x=\"20\" y=\"40\" width=\"104\" height=\"104\" class=\"nd\"/><path d=\"M72 40L72 144\" class=\"ed da\"/><path d=\"M39.5 92L101.25 92\" class=\"ed eh\" marker-end=\"url(#ar)\"/><rect x=\"212\" y=\"40\" width=\"52\" height=\"104\" class=\"nd\"/><rect x=\"160\" y=\"40\" width=\"52\" height=\"104\" class=\"rg\"/><path d=\"M212 92L264 92\" class=\"ed da\"/><path d=\"M238 59.5L238 121.25\" class=\"ed eh\" marker-end=\"url(#ar)\"/><rect x=\"300\" y=\"40\" width=\"104\" height=\"104\" class=\"ed da\"/><rect x=\"352\" y=\"92\" width=\"52\" height=\"52\" class=\"nd\"/><polygon points=\"365,105 384.5,105 365,118\" class=\"hl\"/><rect x=\"440\" y=\"40\" width=\"104\" height=\"104\" class=\"nd\"/><path d=\"M492 40L492 144\" class=\"ed da\"/><path d=\"M440 92L544 92\" class=\"ed da\"/><polygon points=\"505,105 524.5,105 505,118\" class=\"hl\"/><polygon points=\"505,79 524.5,79 505,66\" class=\"hl\"/><polygon points=\"479,105 459.5,105 479,118\" class=\"hl\"/><polygon points=\"479,79 459.5,79 479,66\" class=\"hl\"/><text x=\"72\" y=\"167\" text-anchor=\"middle\" class=\"el\">1: fold right</text><text x=\"212\" y=\"167\" text-anchor=\"middle\" class=\"el\">2: fold down</text><text x=\"352\" y=\"167\" text-anchor=\"middle\" class=\"el\">3: cut</text><text x=\"492\" y=\"167\" text-anchor=\"middle\" class=\"el\">4: open</text><text x=\"186\" y=\"27\" text-anchor=\"middle\" class=\"el\">empty</text><text x=\"378\" y=\"27\" text-anchor=\"middle\" class=\"el\">4 layers</text></svg>",
+   "caption": "Folding and cutting. Step 1: the left half goes over the right half. Step 2: the top half goes over the bottom half. Step 3: a triangle is cut through all 4 layers. Step 4: the open sheet. The triangles are mirror images in the two fold lines."
+  },
+  {
+   "t": "p",
+   "text": "Two folds were made in step 1 and step 2. To open the paper you must undo the **last fold first**. So mirror the triangle across the horizontal line first (2 triangles), then mirror both across the vertical line (4 triangles). Look at the direction: the triangles are mirrored, not just moved. This is the detail on which wrong options are built."
+  },
+  {
+   "t": "note",
+   "title": "Method",
+   "text": "1. Draw the final folded shape with its cuts. 2. Mirror everything across the last fold line. 3. Mirror everything across the fold line before it. 4. Go on until the sheet is open. 5. Count the holes before you check their positions."
+  },
+  {
+   "t": "h",
+   "text": "How many holes?"
+  },
+  {
+   "t": "p",
+   "text": "If each fold doubles all the paper, the number of layers is 2, 4, 8, ... A hole that goes through all layers and does not touch a fold gives one hole per layer."
+  },
+  {
+   "t": "formula",
+   "text": "layers after n folds = 2ⁿ",
+   "where": "every fold doubles ALL the layers"
+  },
+  {
+   "t": "example",
+   "title": "Two round holes",
+   "problem": "A square sheet is folded right half over left half, then bottom half over top half. Two round holes are punched in the folded quarter. How many holes are in the open sheet, and where?",
+   "steps": [
+    "Two full folds: 4 layers. 2 holes × 4 layers = 8 holes.",
+    "Put the sheet on a 16 × 16 grid, (0, 0) at the top left, y downwards. Say the holes are at (2, 3) and (6, 6).",
+    "Undo the last fold (line y = 8): y becomes 16 − y. New holes: (2, 13) and (6, 10).",
+    "Undo the first fold (line x = 8): x becomes 16 − x. New holes: (14, 3), (10, 6), (14, 13), (10, 10).",
+    "Holes near a fold line stay near it, so the four holes that come from (6, 6) form a small square in the middle, and the four that come from (2, 3) form a larger rectangle outside."
+   ],
+   "answer": "8 holes, as in the picture"
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox=\"0 0 420 235\" width=\"420\" height=\"235\" role=\"img\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"ah\"/></marker></defs><rect x=\"20\" y=\"30\" width=\"176\" height=\"176\" class=\"ed da\"/><rect x=\"20\" y=\"30\" width=\"88\" height=\"88\" class=\"nd\"/><circle cx=\"42\" cy=\"63\" r=\"7\" class=\"hl\"/><circle cx=\"86\" cy=\"96\" r=\"7\" class=\"hl\"/><text x=\"108\" y=\"229\" text-anchor=\"middle\" class=\"el\">folded</text><rect x=\"225\" y=\"30\" width=\"176\" height=\"176\" class=\"nd\"/><path d=\"M313 30L313 206\" class=\"ed da\"/><path d=\"M225 118L401 118\" class=\"ed da\"/><circle cx=\"247\" cy=\"63\" r=\"7\" class=\"hl\"/><circle cx=\"379\" cy=\"63\" r=\"7\" class=\"hl\"/><circle cx=\"247\" cy=\"173\" r=\"7\" class=\"hl\"/><circle cx=\"379\" cy=\"173\" r=\"7\" class=\"hl\"/><circle cx=\"291\" cy=\"96\" r=\"7\" class=\"hl\"/><circle cx=\"335\" cy=\"96\" r=\"7\" class=\"hl\"/><circle cx=\"291\" cy=\"140\" r=\"7\" class=\"hl\"/><circle cx=\"335\" cy=\"140\" r=\"7\" class=\"hl\"/><text x=\"313\" y=\"229\" text-anchor=\"middle\" class=\"el\">open</text></svg>",
+   "caption": "Left: the folded quarter lies at the top left (its right and bottom edges are the folds) with two round holes. Right: the open sheet with 8 holes."
+  },
+  {
+   "t": "p",
+   "text": "**The question backwards.** Sometimes the open sheet is given and you must find the cut in the folded paper. Then look only at the part of the open sheet that stayed in its place, and check that the other parts are mirror images of it. If the first fold was exactly in half, the open picture must be symmetric about that fold line. If the sheet was folded in half and in half again so that the folds cross at the centre, it must be symmetric about both lines. Remove every option that is not. For a fold that covers only a part of the sheet, compare only the parts that lay on each other."
+  },
+  {
+   "t": "h",
+   "text": "Cuts on an edge"
+  },
+  {
+   "t": "p",
+   "text": "Always ask: is this edge **folded** or **open**? On a folded edge the paper continues on the other side, so a half shape opens into a full shape."
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox=\"0 0 400 250\" width=\"400\" height=\"250\" role=\"img\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"ah\"/></marker></defs><rect x=\"25\" y=\"50\" width=\"120\" height=\"120\" class=\"nd\"/><polygon points=\"25,50 70,50 25,95\" class=\"hl\"/><polygon points=\"25,110 55,125 25,140\" class=\"hl\"/><polygon points=\"145,80 115,95 145,110\" class=\"hl\"/><text x=\"85\" y=\"41\" text-anchor=\"middle\" class=\"el\">folded edge</text><text x=\"40\" y=\"69\" text-anchor=\"middle\" class=\"th\">1</text><text x=\"65\" y=\"130\" text-anchor=\"middle\" class=\"el\">2</text><text x=\"105\" y=\"100\" text-anchor=\"middle\" class=\"el\">3</text><text x=\"85\" y=\"200\" text-anchor=\"middle\" class=\"el\">folded sheet</text><rect x=\"210\" y=\"40\" width=\"160\" height=\"160\" class=\"nd\"/><polygon points=\"290,120 320,120 290,150\" class=\"hl\"/><polygon points=\"290,120 320,120 290,90\" class=\"hl\"/><polygon points=\"290,120 260,120 290,150\" class=\"hl\"/><polygon points=\"290,120 260,120 290,90\" class=\"hl\"/><polygon points=\"290,160 310,170 290,180\" class=\"hl\"/><polygon points=\"290,80 310,70 290,60\" class=\"hl\"/><polygon points=\"290,160 270,170 290,180\" class=\"hl\"/><polygon points=\"290,80 270,70 290,60\" class=\"hl\"/><polygon points=\"370,140 350,150 370,160\" class=\"hl\"/><polygon points=\"370,100 350,90 370,80\" class=\"hl\"/><polygon points=\"210,140 230,150 210,160\" class=\"hl\"/><polygon points=\"210,100 230,90 210,80\" class=\"hl\"/><path d=\"M290 40L290 200\" class=\"ed da\"/><path d=\"M210 120L370 120\" class=\"ed da\"/><text x=\"290\" y=\"225\" text-anchor=\"middle\" class=\"el\">open sheet</text></svg>",
+   "caption": "Left: the folded quarter with three cuts. Its left and top edges are folded, its right and bottom edges are open. Right: the open sheet."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "Cut 1 is at the closed corner where both folds meet. This corner is the **centre** of the sheet. The 4 layers open into one single hole in the middle, a square standing on its corner.",
+    "Cut 2 is on a folded edge. Here the triangle opens into a four-sided shape that is symmetric about the fold line. But a cut on a fold does not always give ONE shape: with 4 layers there are 2 copies, because each hole uses only two of the layers.",
+    "Cut 3 is on an open edge. It stays a notch in the border. There are 4 of them, one per layer."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "So a cut on a fold gives fewer holes than 2ⁿ. Do not count it twice."
+  },
+  {
+   "t": "h",
+   "text": "Diagonal folds"
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox=\"0 0 400 205\" width=\"400\" height=\"205\" role=\"img\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"ah\"/></marker></defs><polygon points=\"20,25 164,25 164,169\" class=\"nd\"/><polygon points=\"20,25 20,169 164,169\" class=\"ed da\"/><polygon points=\"110,52 137,52 137,70\" class=\"hl\"/><text x=\"92\" y=\"195\" text-anchor=\"middle\" class=\"el\">folded</text><rect x=\"220\" y=\"25\" width=\"144\" height=\"144\" class=\"nd\"/><path d=\"M220 25L364 169\" class=\"ed da\"/><polygon points=\"310,52 337,52 337,70\" class=\"hl\"/><polygon points=\"247,115 247,142 265,142\" class=\"hl\"/><text x=\"292\" y=\"195\" text-anchor=\"middle\" class=\"el\">open</text></svg>",
+   "caption": "Fold along the diagonal, cut a small triangle, open. In the open sheet the row and column positions of the two triangles are exchanged."
+  },
+  {
+   "t": "p",
+   "text": "For a fold along the diagonal of a square, the mirror exchanges the two directions: a hole 3 cm from the top edge and 10 cm from the left edge gets a partner 10 cm from the top and 3 cm from the left. In coordinates: (x, y) → (y, x)."
+  },
+  {
+   "t": "p",
+   "text": "**Two diagonal folds.** Fold a square along one diagonal, then fold the triangle in half. You get a small right triangle. Its two short edges are **folded**, and its long edge is one whole **side of the sheet**. The tip with the right angle is the centre of the sheet."
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox=\"0 0 430 215\" width=\"430\" height=\"215\" role=\"img\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"ah\"/></marker></defs><polygon points=\"22,22 178,22 100,100\" class=\"nd\"/><polygon points=\"54.5,54.5 74,54.5 74,74\" class=\"hl\"/><circle cx=\"113\" cy=\"48\" r=\"6\" class=\"hl\"/><text x=\"100\" y=\"132\" text-anchor=\"middle\" class=\"el\">folded</text><rect x=\"250\" y=\"22\" width=\"156\" height=\"156\" class=\"nd\"/><path d=\"M250 22L406 178\" class=\"ed da\"/><path d=\"M406 22L250 178\" class=\"ed da\"/><rect x=\"282.5\" y=\"54.5\" width=\"19.5\" height=\"19.5\" class=\"hl\"/><rect x=\"354\" y=\"126\" width=\"19.5\" height=\"19.5\" class=\"hl\"/><circle cx=\"341\" cy=\"48\" r=\"6\" class=\"hl\"/><circle cx=\"276\" cy=\"113\" r=\"6\" class=\"hl\"/><circle cx=\"380\" cy=\"87\" r=\"6\" class=\"hl\"/><circle cx=\"315\" cy=\"152\" r=\"6\" class=\"hl\"/><text x=\"328\" y=\"204\" text-anchor=\"middle\" class=\"el\">open</text></svg>",
+   "caption": "Left: the small triangle after two diagonal folds, with a round hole inside and a cut on the left folded edge. Right: the open sheet with the two fold lines."
+  },
+  {
+   "t": "example",
+   "title": "Open two diagonal folds",
+   "problem": "A 12 × 12 sheet is folded as in the figure: the corners are (0, 0) top left and (12, 12) bottom right, y downwards. A round hole is at (7, 2). A small triangle with corners (2.5, 2.5), (4, 2.5), (4, 4) is cut on the folded edge. What do you see after opening?",
+   "steps": [
+    "There are 4 layers. The round hole touches no fold, so it gives 4 holes.",
+    "The last fold was along the line from the top right to the bottom left corner. Its mirror sends (x, y) to (12 − y, 12 − x): (7, 2) → (10, 5).",
+    "The first fold was along the other diagonal: (x, y) → (y, x). So (7, 2) → (2, 7) and (10, 5) → (5, 10).",
+    "The small triangle has its longest side ON the first diagonal. Mirrored there, it becomes a full square from (2.5, 2.5) to (4, 4).",
+    "The other mirror makes one copy of this square, from (8, 8) to (9.5, 9.5). So there are 2 squares, not 4."
+   ],
+   "answer": "4 round holes at (7, 2), (10, 5), (2, 7), (5, 10) and 2 square holes on one diagonal"
+  },
+  {
+   "t": "h",
+   "text": "Folds that cover only a part"
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox=\"0 0 520 205\" width=\"520\" height=\"205\" role=\"img\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"ah\"/></marker></defs><rect x=\"20\" y=\"30\" width=\"264\" height=\"34\" class=\"nd\"/><path d=\"M86 22L86 72\" class=\"ed da\"/><circle cx=\"53\" cy=\"47\" r=\"7\" class=\"hl\"/><circle cx=\"119\" cy=\"47\" r=\"7\" class=\"hl\"/><circle cx=\"218\" cy=\"47\" r=\"7\" class=\"hl\"/><text x=\"298\" y=\"52\" text-anchor=\"start\" class=\"el\">open: 3 holes</text><rect x=\"86\" y=\"110\" width=\"198\" height=\"34\" class=\"nd\"/><rect x=\"86\" y=\"110\" width=\"66\" height=\"34\" class=\"nd\"/><circle cx=\"119\" cy=\"127\" r=\"7\" class=\"hl\"/><circle cx=\"218\" cy=\"127\" r=\"7\" class=\"hl\"/><text x=\"119\" y=\"165\" text-anchor=\"middle\" class=\"el\">A</text><text x=\"218\" y=\"165\" text-anchor=\"middle\" class=\"el\">B</text><text x=\"20\" y=\"187\" text-anchor=\"middle\" class=\"el\">0</text><text x=\"86\" y=\"187\" text-anchor=\"middle\" class=\"el\">3</text><text x=\"152\" y=\"187\" text-anchor=\"middle\" class=\"el\">6</text><text x=\"284\" y=\"187\" text-anchor=\"middle\" class=\"el\">12</text><text x=\"298\" y=\"132\" text-anchor=\"start\" class=\"el\">folded</text></svg>",
+   "caption": "A strip of 12 cm. The first 3 cm are folded over. Now there are 2 layers from 3 to 6 and only 1 layer from 6 to 12. Hole A goes through 2 layers, hole B through 1."
+  },
+  {
+   "t": "p",
+   "text": "Here the rule 2ⁿ fails, because the paper is not doubled everywhere. Count the layers **at the place of the hole**. Hole A gives 2 holes at 4.5 cm and 1.5 cm (both are 1.5 cm from the fold line at 3 cm). Hole B gives 1 hole."
+  },
+  {
+   "t": "p",
+   "text": "A **zigzag fold** into three equal parts gives 3 layers, not 2 or 4. Take the 12 cm strip and fold it at 4 cm and at 8 cm in opposite directions. A hole 1 cm from the left edge appears at 1 cm, then mirrored at the 4 cm line at 7 cm, then this one mirrored at the 8 cm line at 9 cm. The distances to the fold lines, 3, 3 and then 1, 1, show that each step is a mirror."
+  },
+  {
+   "t": "h",
+   "text": "Size after folding"
+  },
+  {
+   "t": "p",
+   "text": "Folding on the middle line halves the side that is folded. The other side stays. If the question says “always across the longer side”, check after **each** fold which side is longer now."
+  },
+  {
+   "t": "example",
+   "title": "Fold the longer side",
+   "problem": "A 32 cm × 20 cm sheet is folded in half 4 times, each time halving the side that is longer at that moment. What is the perimeter at the end?",
+   "steps": [
+    "32 × 20 → halve 32: 16 × 20.",
+    "Now 20 is longer: 16 × 10.",
+    "Now 16 is longer: 8 × 10.",
+    "Now 10 is longer: 8 × 5.",
+    "Perimeter = 2(8 + 5)."
+   ],
+   "answer": "26 cm"
+  },
+  {
+   "t": "h",
+   "text": "Cube nets"
+  },
+  {
+   "t": "p",
+   "text": "A **net** is the flat shape that folds into a solid. A cube net has 6 squares."
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox=\"0 0 470 190\" width=\"470\" height=\"190\" role=\"img\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"ah\"/></marker></defs><rect x=\"66\" y=\"20\" width=\"46\" height=\"46\" class=\"hl\"/><text x=\"89\" y=\"48\" text-anchor=\"middle\" class=\"th\">T</text><rect x=\"20\" y=\"66\" width=\"46\" height=\"46\" class=\"nd\"/><text x=\"43\" y=\"94\" text-anchor=\"middle\" class=\"\">L</text><rect x=\"66\" y=\"66\" width=\"46\" height=\"46\" class=\"hl\"/><text x=\"89\" y=\"94\" text-anchor=\"middle\" class=\"th\">F</text><rect x=\"112\" y=\"66\" width=\"46\" height=\"46\" class=\"hl\"/><text x=\"135\" y=\"94\" text-anchor=\"middle\" class=\"th\">R</text><rect x=\"158\" y=\"66\" width=\"46\" height=\"46\" class=\"nd\"/><text x=\"181\" y=\"94\" text-anchor=\"middle\" class=\"\">B</text><rect x=\"66\" y=\"112\" width=\"46\" height=\"46\" class=\"nd\"/><text x=\"89\" y=\"140\" text-anchor=\"middle\" class=\"\">D</text><rect x=\"290\" y=\"65\" width=\"90\" height=\"90\" class=\"hl\"/><polygon points=\"290,65 326,29 416,29 380,65\" class=\"hl\"/><polygon points=\"380,65 416,29 416,119 380,155\" class=\"hl\"/><text x=\"335\" y=\"115\" text-anchor=\"middle\" class=\"th\">F</text><text x=\"353\" y=\"52\" text-anchor=\"middle\" class=\"th\">T</text><text x=\"398\" y=\"97\" text-anchor=\"middle\" class=\"th\">R</text></svg>",
+   "caption": "Left: a cross-shaped net. Right: the finished cube with the front F, the top T and the right side R visible. The printed side is outside."
+  },
+  {
+   "t": "p",
+   "text": "The key question is: which faces are **opposite**? In a straight row, two squares with exactly one square between them become opposite faces. In the cross: L and R (F is between), F and B (R is between), T and D (F is between). Opposite faces can never be seen at the same time. So any option that shows two opposite faces together is wrong."
+  },
+  {
+   "t": "p",
+   "text": "If two options remain, use the **corner test**. Three faces meet at a corner. In the net, look at the point where T, F and R come together and read clockwise: T, R, F. On the cube, looking at that corner from outside, the clockwise order must also be T, R, F. If it is T, F, R, the option is a mirror image. Also check the direction of arrows and letters."
+  },
+  {
+   "t": "p",
+   "text": "Some nets have no long row. Then fold in your mind, one square at a time, and give each square a name such as bottom, left or front."
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox=\"0 0 260 190\" width=\"260\" height=\"190\" role=\"img\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"ah\"/></marker></defs><rect x=\"30\" y=\"20\" width=\"46\" height=\"46\" class=\"nd\"/><text x=\"53\" y=\"48\" text-anchor=\"middle\" class=\"\">P</text><rect x=\"76\" y=\"20\" width=\"46\" height=\"46\" class=\"nd\"/><text x=\"99\" y=\"48\" text-anchor=\"middle\" class=\"\">Q</text><rect x=\"76\" y=\"66\" width=\"46\" height=\"46\" class=\"nd\"/><text x=\"99\" y=\"94\" text-anchor=\"middle\" class=\"\">R</text><rect x=\"122\" y=\"66\" width=\"46\" height=\"46\" class=\"nd\"/><text x=\"145\" y=\"94\" text-anchor=\"middle\" class=\"\">S</text><rect x=\"122\" y=\"112\" width=\"46\" height=\"46\" class=\"nd\"/><text x=\"145\" y=\"140\" text-anchor=\"middle\" class=\"\">T</text><rect x=\"168\" y=\"112\" width=\"46\" height=\"46\" class=\"nd\"/><text x=\"191\" y=\"140\" text-anchor=\"middle\" class=\"\">U</text></svg>",
+   "caption": "A staircase net with faces P, Q, R, S, T, U."
+  },
+  {
+   "t": "example",
+   "title": "Opposite faces in a staircase net",
+   "problem": "In the staircase net above, find the three pairs of opposite faces.",
+   "steps": [
+    "Let Q be the bottom. P is joined to its left side, so P becomes the left wall. R is joined to its lower side in the picture, so R becomes the front wall.",
+    "S is joined to the right side of R, so it goes round the corner and becomes the right wall. P (left) and S (right) are opposite.",
+    "On the front wall, moving down in the net means moving up on the cube, because R stands on the front edge of Q. So T, which is below S in the net, becomes the top. Q (bottom) and T (top) are opposite.",
+    "U is the last one and must be the back wall. R (front) and U (back) are opposite."
+   ],
+   "answer": "P–S, Q–T and R–U"
+  },
+  {
+   "t": "p",
+   "text": "There is a short rule in this result. In a Z shape made of 4 squares (P, Q, R, S), the two ends are opposite. It works again for Q, R, S, T and for R, S, T, U."
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox=\"0 0 560 275\" width=\"560\" height=\"275\" role=\"img\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"ah\"/></marker></defs><rect x=\"63\" y=\"14\" width=\"17\" height=\"17\" class=\"nd\"/><rect x=\"12\" y=\"31\" width=\"17\" height=\"17\" class=\"nd\"/><rect x=\"29\" y=\"31\" width=\"17\" height=\"17\" class=\"nd\"/><rect x=\"46\" y=\"31\" width=\"17\" height=\"17\" class=\"nd\"/><rect x=\"63\" y=\"31\" width=\"17\" height=\"17\" class=\"nd\"/><rect x=\"46\" y=\"48\" width=\"17\" height=\"17\" class=\"nd\"/><rect x=\"184\" y=\"14\" width=\"17\" height=\"17\" class=\"nd\"/><rect x=\"150\" y=\"31\" width=\"17\" height=\"17\" class=\"nd\"/><rect x=\"167\" y=\"31\" width=\"17\" height=\"17\" class=\"nd\"/><rect x=\"184\" y=\"31\" width=\"17\" height=\"17\" class=\"nd\"/><rect x=\"201\" y=\"31\" width=\"17\" height=\"17\" class=\"nd\"/><rect x=\"184\" y=\"48\" width=\"17\" height=\"17\" class=\"nd\"/><rect x=\"305\" y=\"14\" width=\"17\" height=\"17\" class=\"nd\"/><rect x=\"288\" y=\"31\" width=\"17\" height=\"17\" class=\"nd\"/><rect x=\"305\" y=\"31\" width=\"17\" height=\"17\" class=\"nd\"/><rect x=\"322\" y=\"31\" width=\"17\" height=\"17\" class=\"nd\"/><rect x=\"339\" y=\"31\" width=\"17\" height=\"17\" class=\"nd\"/><rect x=\"322\" y=\"48\" width=\"17\" height=\"17\" class=\"nd\"/><rect x=\"477\" y=\"14\" width=\"17\" height=\"17\" class=\"nd\"/><rect x=\"426\" y=\"31\" width=\"17\" height=\"17\" class=\"nd\"/><rect x=\"443\" y=\"31\" width=\"17\" height=\"17\" class=\"nd\"/><rect x=\"460\" y=\"31\" width=\"17\" height=\"17\" class=\"nd\"/><rect x=\"477\" y=\"31\" width=\"17\" height=\"17\" class=\"nd\"/><rect x=\"443\" y=\"48\" width=\"17\" height=\"17\" class=\"nd\"/><rect x=\"63\" y=\"102\" width=\"17\" height=\"17\" class=\"nd\"/><rect x=\"12\" y=\"119\" width=\"17\" height=\"17\" class=\"nd\"/><rect x=\"29\" y=\"119\" width=\"17\" height=\"17\" class=\"nd\"/><rect x=\"46\" y=\"119\" width=\"17\" height=\"17\" class=\"nd\"/><rect x=\"63\" y=\"119\" width=\"17\" height=\"17\" class=\"nd\"/><rect x=\"63\" y=\"136\" width=\"17\" height=\"17\" class=\"nd\"/><rect x=\"201\" y=\"102\" width=\"17\" height=\"17\" class=\"nd\"/><rect x=\"150\" y=\"119\" width=\"17\" height=\"17\" class=\"nd\"/><rect x=\"167\" y=\"119\" width=\"17\" height=\"17\" class=\"nd\"/><rect x=\"184\" y=\"119\" width=\"17\" height=\"17\" class=\"nd\"/><rect x=\"201\" y=\"119\" width=\"17\" height=\"17\" class=\"nd\"/><rect x=\"150\" y=\"136\" width=\"17\" height=\"17\" class=\"nd\"/><rect x=\"305\" y=\"102\" width=\"17\" height=\"17\" class=\"nd\"/><rect x=\"288\" y=\"119\" width=\"17\" height=\"17\" class=\"nd\"/><rect x=\"305\" y=\"119\" width=\"17\" height=\"17\" class=\"nd\"/><rect x=\"322\" y=\"119\" width=\"17\" height=\"17\" class=\"nd\"/><rect x=\"322\" y=\"136\" width=\"17\" height=\"17\" class=\"nd\"/><rect x=\"339\" y=\"136\" width=\"17\" height=\"17\" class=\"nd\"/><rect x=\"460\" y=\"102\" width=\"17\" height=\"17\" class=\"nd\"/><rect x=\"426\" y=\"119\" width=\"17\" height=\"17\" class=\"nd\"/><rect x=\"443\" y=\"119\" width=\"17\" height=\"17\" class=\"nd\"/><rect x=\"460\" y=\"119\" width=\"17\" height=\"17\" class=\"nd\"/><rect x=\"460\" y=\"136\" width=\"17\" height=\"17\" class=\"nd\"/><rect x=\"477\" y=\"136\" width=\"17\" height=\"17\" class=\"nd\"/><rect x=\"12\" y=\"190\" width=\"17\" height=\"17\" class=\"nd\"/><rect x=\"12\" y=\"207\" width=\"17\" height=\"17\" class=\"nd\"/><rect x=\"29\" y=\"207\" width=\"17\" height=\"17\" class=\"nd\"/><rect x=\"46\" y=\"207\" width=\"17\" height=\"17\" class=\"nd\"/><rect x=\"46\" y=\"224\" width=\"17\" height=\"17\" class=\"nd\"/><rect x=\"63\" y=\"224\" width=\"17\" height=\"17\" class=\"nd\"/><rect x=\"150\" y=\"190\" width=\"17\" height=\"17\" class=\"nd\"/><rect x=\"167\" y=\"190\" width=\"17\" height=\"17\" class=\"nd\"/><rect x=\"184\" y=\"190\" width=\"17\" height=\"17\" class=\"nd\"/><rect x=\"184\" y=\"207\" width=\"17\" height=\"17\" class=\"nd\"/><rect x=\"201\" y=\"207\" width=\"17\" height=\"17\" class=\"nd\"/><rect x=\"218\" y=\"207\" width=\"17\" height=\"17\" class=\"nd\"/><rect x=\"288\" y=\"190\" width=\"17\" height=\"17\" class=\"nd\"/><rect x=\"305\" y=\"190\" width=\"17\" height=\"17\" class=\"nd\"/><rect x=\"305\" y=\"207\" width=\"17\" height=\"17\" class=\"nd\"/><rect x=\"322\" y=\"207\" width=\"17\" height=\"17\" class=\"nd\"/><rect x=\"322\" y=\"224\" width=\"17\" height=\"17\" class=\"nd\"/><rect x=\"339\" y=\"224\" width=\"17\" height=\"17\" class=\"nd\"/></svg>",
+   "caption": "All 11 nets of a cube, up to turning and flipping. They were found by testing all 35 shapes made of 6 joined squares."
+  },
+  {
+   "t": "p",
+   "text": "**Is this shape a net at all?** Quick tests: it needs 6 squares, no 2 × 2 block (four squares around one point cannot be folded) and never 5 squares in a row (the fifth would lie on the first). These tests remove many shapes, but not all. If a shape passes, name the walls one by one as above. It is a net only if all six names are different. Example: a row of four with **two** squares on the same long side has two lids and no bottom."
+  },
+  {
+   "t": "h",
+   "text": "Dice"
+  },
+  {
+   "t": "p",
+   "text": "On a standard die the opposite faces add to 7: 1–6, 2–5, 3–4. But use this only if the question says “standard” or shows it. Otherwise find the neighbours. Each face has 4 neighbours and only 1 opposite face."
+  },
+  {
+   "t": "example",
+   "title": "Two views of one die",
+   "problem": "In one view a die shows 1, 2 and 3. In another view the same die shows 1, 4 and 5. The faces carry the numbers 1 to 6. Which number is opposite 1?",
+   "steps": [
+    "Faces that are seen together touch each other, so they are not opposite.",
+    "From the first view: 2 and 3 are neighbours of 1.",
+    "From the second view: 4 and 5 are neighbours of 1.",
+    "That is all four neighbours. Only 6 is left."
+   ],
+   "answer": "6"
+  },
+  {
+   "t": "h",
+   "text": "Cutting solids"
+  },
+  {
+   "t": "p",
+   "text": "Cut a block with planes parallel to its faces: a cuts in one direction give a + 1 slices, and so on. The slices of the three directions cross each other, so you multiply."
+  },
+  {
+   "t": "formula",
+   "text": "pieces = (a + 1)(b + 1)(c + 1)",
+   "where": "a, b, c cuts in the three directions, the pieces are not moved between the cuts"
+  },
+  {
+   "t": "example",
+   "title": "Fewest cuts",
+   "problem": "What is the smallest number of straight cuts that divides a cube into 36 equal boxes, if the pieces are not moved between cuts?",
+   "steps": [
+    "Write 36 as a product of three numbers that are close to each other: 3 · 3 · 4.",
+    "Cuts: (3 − 1) + (3 − 1) + (4 − 1) = 2 + 2 + 3.",
+    "Compare: 2 · 3 · 6 needs 1 + 2 + 5 = 8, and 1 · 6 · 6 needs 0 + 5 + 5 = 10. Close factors are best."
+   ],
+   "answer": "7 cuts"
+  },
+  {
+   "t": "p",
+   "text": "For a flat disc and n straight cuts, the largest number of pieces is n(n + 1)/2 + 1. Reason: cut number n can cross all n − 1 earlier cuts, so it passes through n pieces and adds n new ones."
+  },
+  {
+   "t": "p",
+   "text": "**If the pieces may be put on top of each other** between the cuts, one cut can halve all pieces at once. After n cuts there are at most 2ⁿ pieces. Cutting a cube into 64 = 4 · 4 · 4 small cubes needs 3 + 3 + 3 = 9 cuts without moving pieces, but only 6 with stacking: cut in half, stack, cut again, for each of the three directions. For 27 = 3 · 3 · 3 stacking does not help. The small cube in the middle has 6 new faces, and one cut can make only one of them. So 6 cuts are needed in any case."
+  },
+  {
+   "t": "h",
+   "text": "The painted cube"
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox=\"0 0 455 260\" width=\"455\" height=\"260\" role=\"img\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"ah\"/></marker></defs><polygon points=\"150,21 172.52,34 150,47 127.48,34\" class=\"nd\"/><text x=\"150\" y=\"39\" text-anchor=\"middle\" class=\"el\">3</text><polygon points=\"240.07,177 217.55,190 217.55,164 240.07,151\" class=\"nd\"/><text x=\"228.81\" y=\"175.5\" text-anchor=\"middle\" class=\"el\">3</text><polygon points=\"59.93,177 82.45,190 82.45,164 59.93,151\" class=\"nd\"/><text x=\"71.19\" y=\"175.5\" text-anchor=\"middle\" class=\"el\">3</text><polygon points=\"127.48,34 150,47 127.48,60 104.97,47\" class=\"nd\"/><text x=\"127.48\" y=\"52\" text-anchor=\"middle\" class=\"el\">2</text><polygon points=\"240.07,151 217.55,164 217.55,138 240.07,125\" class=\"nd\"/><text x=\"228.81\" y=\"149.5\" text-anchor=\"middle\" class=\"el\">2</text><polygon points=\"59.93,151 82.45,164 82.45,138 59.93,125\" class=\"nd\"/><text x=\"71.19\" y=\"149.5\" text-anchor=\"middle\" class=\"el\">2</text><polygon points=\"104.97,47 127.48,60 104.97,73 82.45,60\" class=\"nd\"/><text x=\"104.97\" y=\"65\" text-anchor=\"middle\" class=\"el\">2</text><polygon points=\"240.07,125 217.55,138 217.55,112 240.07,99\" class=\"nd\"/><text x=\"228.81\" y=\"123.5\" text-anchor=\"middle\" class=\"el\">2</text><polygon points=\"59.93,125 82.45,138 82.45,112 59.93,99\" class=\"nd\"/><text x=\"71.19\" y=\"123.5\" text-anchor=\"middle\" class=\"el\">2</text><polygon points=\"82.45,60 104.97,73 82.45,86 59.93,73\" class=\"nd\"/><text x=\"82.45\" y=\"78\" text-anchor=\"middle\" class=\"el\">3</text><polygon points=\"240.07,99 217.55,112 217.55,86 240.07,73\" class=\"nd\"/><text x=\"228.81\" y=\"97.5\" text-anchor=\"middle\" class=\"el\">3</text><polygon points=\"59.93,99 82.45,112 82.45,86 59.93,73\" class=\"nd\"/><text x=\"71.19\" y=\"97.5\" text-anchor=\"middle\" class=\"el\">3</text><polygon points=\"172.52,34 195.03,47 172.52,60 150,47\" class=\"nd\"/><text x=\"172.52\" y=\"52\" text-anchor=\"middle\" class=\"el\">2</text><polygon points=\"217.55,190 195.03,203 195.03,177 217.55,164\" class=\"nd\"/><text x=\"206.29\" y=\"188.5\" text-anchor=\"middle\" class=\"el\">2</text><polygon points=\"82.45,190 104.97,203 104.97,177 82.45,164\" class=\"nd\"/><text x=\"93.71\" y=\"188.5\" text-anchor=\"middle\" class=\"el\">2</text><polygon points=\"150,47 172.52,60 150,73 127.48,60\" class=\"hl\"/><text x=\"150\" y=\"65\" text-anchor=\"middle\" class=\"th\">1</text><polygon points=\"217.55,164 195.03,177 195.03,151 217.55,138\" class=\"hl\"/><text x=\"206.29\" y=\"162.5\" text-anchor=\"middle\" class=\"th\">1</text><polygon points=\"82.45,164 104.97,177 104.97,151 82.45,138\" class=\"hl\"/><text x=\"93.71\" y=\"162.5\" text-anchor=\"middle\" class=\"th\">1</text><polygon points=\"127.48,60 150,73 127.48,86 104.97,73\" class=\"hl\"/><text x=\"127.48\" y=\"78\" text-anchor=\"middle\" class=\"th\">1</text><polygon points=\"217.55,138 195.03,151 195.03,125 217.55,112\" class=\"hl\"/><text x=\"206.29\" y=\"136.5\" text-anchor=\"middle\" class=\"th\">1</text><polygon points=\"82.45,138 104.97,151 104.97,125 82.45,112\" class=\"hl\"/><text x=\"93.71\" y=\"136.5\" text-anchor=\"middle\" class=\"th\">1</text><polygon points=\"104.97,73 127.48,86 104.97,99 82.45,86\" class=\"nd\"/><text x=\"104.97\" y=\"91\" text-anchor=\"middle\" class=\"el\">2</text><polygon points=\"217.55,112 195.03,125 195.03,99 217.55,86\" class=\"nd\"/><text x=\"206.29\" y=\"110.5\" text-anchor=\"middle\" class=\"el\">2</text><polygon points=\"82.45,112 104.97,125 104.97,99 82.45,86\" class=\"nd\"/><text x=\"93.71\" y=\"110.5\" text-anchor=\"middle\" class=\"el\">2</text><polygon points=\"195.03,47 217.55,60 195.03,73 172.52,60\" class=\"nd\"/><text x=\"195.03\" y=\"65\" text-anchor=\"middle\" class=\"el\">2</text><polygon points=\"195.03,203 172.52,216 172.52,190 195.03,177\" class=\"nd\"/><text x=\"183.77\" y=\"201.5\" text-anchor=\"middle\" class=\"el\">2</text><polygon points=\"104.97,203 127.48,216 127.48,190 104.97,177\" class=\"nd\"/><text x=\"116.23\" y=\"201.5\" text-anchor=\"middle\" class=\"el\">2</text><polygon points=\"172.52,60 195.03,73 172.52,86 150,73\" class=\"hl\"/><text x=\"172.52\" y=\"78\" text-anchor=\"middle\" class=\"th\">1</text><polygon points=\"195.03,177 172.52,190 172.52,164 195.03,151\" class=\"hl\"/><text x=\"183.77\" y=\"175.5\" text-anchor=\"middle\" class=\"th\">1</text><polygon points=\"104.97,177 127.48,190 127.48,164 104.97,151\" class=\"hl\"/><text x=\"116.23\" y=\"175.5\" text-anchor=\"middle\" class=\"th\">1</text><polygon points=\"150,73 172.52,86 150,99 127.48,86\" class=\"hl\"/><text x=\"150\" y=\"91\" text-anchor=\"middle\" class=\"th\">1</text><polygon points=\"195.03,151 172.52,164 172.52,138 195.03,125\" class=\"hl\"/><text x=\"183.77\" y=\"149.5\" text-anchor=\"middle\" class=\"th\">1</text><polygon points=\"104.97,151 127.48,164 127.48,138 104.97,125\" class=\"hl\"/><text x=\"116.23\" y=\"149.5\" text-anchor=\"middle\" class=\"th\">1</text><polygon points=\"127.48,86 150,99 127.48,112 104.97,99\" class=\"nd\"/><text x=\"127.48\" y=\"104\" text-anchor=\"middle\" class=\"el\">2</text><polygon points=\"195.03,125 172.52,138 172.52,112 195.03,99\" class=\"nd\"/><text x=\"183.77\" y=\"123.5\" text-anchor=\"middle\" class=\"el\">2</text><polygon points=\"104.97,125 127.48,138 127.48,112 104.97,99\" class=\"nd\"/><text x=\"116.23\" y=\"123.5\" text-anchor=\"middle\" class=\"el\">2</text><polygon points=\"217.55,60 240.07,73 217.55,86 195.03,73\" class=\"nd\"/><text x=\"217.55\" y=\"78\" text-anchor=\"middle\" class=\"el\">3</text><polygon points=\"172.52,216 150,229 150,203 172.52,190\" class=\"nd\"/><text x=\"161.26\" y=\"214.5\" text-anchor=\"middle\" class=\"el\">3</text><polygon points=\"127.48,216 150,229 150,203 127.48,190\" class=\"nd\"/><text x=\"138.74\" y=\"214.5\" text-anchor=\"middle\" class=\"el\">3</text><polygon points=\"195.03,73 217.55,86 195.03,99 172.52,86\" class=\"nd\"/><text x=\"195.03\" y=\"91\" text-anchor=\"middle\" class=\"el\">2</text><polygon points=\"172.52,190 150,203 150,177 172.52,164\" class=\"nd\"/><text x=\"161.26\" y=\"188.5\" text-anchor=\"middle\" class=\"el\">2</text><polygon points=\"127.48,190 150,203 150,177 127.48,164\" class=\"nd\"/><text x=\"138.74\" y=\"188.5\" text-anchor=\"middle\" class=\"el\">2</text><polygon points=\"172.52,86 195.03,99 172.52,112 150,99\" class=\"nd\"/><text x=\"172.52\" y=\"104\" text-anchor=\"middle\" class=\"el\">2</text><polygon points=\"172.52,164 150,177 150,151 172.52,138\" class=\"nd\"/><text x=\"161.26\" y=\"162.5\" text-anchor=\"middle\" class=\"el\">2</text><polygon points=\"127.48,164 150,177 150,151 127.48,138\" class=\"nd\"/><text x=\"138.74\" y=\"162.5\" text-anchor=\"middle\" class=\"el\">2</text><polygon points=\"150,99 172.52,112 150,125 127.48,112\" class=\"nd\"/><text x=\"150\" y=\"117\" text-anchor=\"middle\" class=\"el\">3</text><polygon points=\"172.52,138 150,151 150,125 172.52,112\" class=\"nd\"/><text x=\"161.26\" y=\"136.5\" text-anchor=\"middle\" class=\"el\">3</text><polygon points=\"127.48,138 150,151 150,125 127.48,112\" class=\"nd\"/><text x=\"138.74\" y=\"136.5\" text-anchor=\"middle\" class=\"el\">3</text><text x=\"285\" y=\"65\" text-anchor=\"start\" class=\"el\">3 painted: 8 corners</text><text x=\"285\" y=\"82\" text-anchor=\"start\" class=\"el\">2 painted: 24</text><text x=\"285\" y=\"99\" text-anchor=\"start\" class=\"el\">1 painted: 24</text><text x=\"285\" y=\"116\" text-anchor=\"start\" class=\"el\">0 painted: 8 inside</text></svg>",
+   "caption": "A painted cube cut into 4 × 4 × 4. The number on each small square is the number of painted faces of that small cube. Highlighted: the cubes with exactly one painted face, 2 × 2 on every side."
+  },
+  {
+   "t": "p",
+   "text": "A cube is painted on all outer faces and cut into n × n × n small cubes. A corner cube has 3 painted faces. A cube on an edge, but not at a corner, has 2. A cube inside a face has 1. Take away the outer layer and a cube of side n − 2 is left: those have none."
+  },
+  {
+   "t": "formula",
+   "text": "3 faces: 8        2 faces: 12(n − 2)        1 face: 6(n − 2)²        none: (n − 2)³",
+   "where": "n ≥ 2. A cube has 8 corners, 12 edges and 6 faces."
+  },
+  {
+   "t": "p",
+   "text": "For a **box** the same idea works, only the numbers of the three directions differ."
+  },
+  {
+   "t": "example",
+   "title": "A painted box",
+   "problem": "A box of 4 × 5 × 6 cm is painted outside and cut into cubes of 1 cm. How many cubes have 0, 1, 2 and 3 painted faces?",
+   "steps": [
+    "Total: 4 × 5 × 6 = 120.",
+    "None: remove one layer on every side: (4 − 2)(5 − 2)(6 − 2) = 2 · 3 · 4 = 24.",
+    "Three: the 8 corners.",
+    "Two: on the edges without the corners. There are 4 edges of each length: 4 × (2 + 3 + 4) = 36.",
+    "One: inside the faces: 2 × (2·3 + 3·4 + 2·4) = 2 × 26 = 52.",
+    "Check: 24 + 52 + 36 + 8 = 120."
+   ],
+   "answer": "24, 52, 36 and 8"
+  },
+  {
+   "t": "p",
+   "text": "**Cut a small cube out of a corner** of a big cube: the surface area stays the same. Three small squares disappear and three new ones of the same size appear inside the notch. The volume, of course, gets smaller."
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Question type",
+    "Shortest safe way",
+    "When it fails"
+   ],
+   "rows": [
+    [
+     "Fold, cut, open",
+     "count the layers and the holes first, then the direction of slanted cuts",
+     "a hole on a fold, or a fold that covers only a part"
+    ],
+    [
+     "Size after folding the longer side",
+     "write both sides after EVERY fold",
+     "never"
+    ],
+    [
+     "Which cube comes from this net",
+     "mark opposite pairs, remove options that show a pair, then the corner test",
+     "same symbols on several faces: use the direction of the symbols"
+    ],
+    [
+     "Fewest cuts",
+     "three factors as close as possible, add (factor − 1)",
+     "the pieces may be stacked"
+    ],
+    [
+     "Painted cube",
+     "corner 8, edge 12(n − 2), face 6(n − 2)², inside (n − 2)³",
+     "not all faces are painted, or it is a box: count each kind yourself"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "For “fold, cut, open” these three questions remove nearly all wrong options: Is the **number** of holes right? Do the cuts on the open edge lie at the border of the sheet? Is each slanted cut **mirrored**, not only moved? In the test hall you may also fold a corner of your rough sheet and mark the cuts with a pen."
+  },
+  {
+   "t": "summary",
+   "items": [
+    "A fold is a mirror. Open the paper in the reverse order and mirror all holes across each fold line.",
+    "n folds that double all layers give 2ⁿ layers, and a hole away from the folds appears 2ⁿ times. With partial folds count the layers at the hole.",
+    "A cut on a folded edge opens into one symmetric shape per pair of layers; a cut on an open edge stays at the border.",
+    "Folded in half twice with crossing folds: the closed corner is the centre of the sheet.",
+    "“Fold the longer side”: compare the two sides again after every fold.",
+    "Cube net: in a straight row, squares with exactly one square between them are opposite; opposite faces are never seen together. There are 11 nets.",
+    "Two options left: read three faces at a corner clockwise on the net and on the cube.",
+    "Standard die: opposite faces add to 7. Otherwise find the four neighbours; the last number is opposite.",
+    "Straight cuts without moving pieces: (a + 1)(b + 1)(c + 1) pieces; choose close factors for the fewest cuts.",
+    "Painted n × n × n cube (n ≥ 2): 8 corners with 3 faces, 12(n − 2) with 2, 6(n − 2)² with 1, (n − 2)³ with none."
+   ]
+  },
+  {
+   "t": "check",
+   "q": "A sheet is folded in half 3 times, and one hole is punched away from all folds. How many holes are there after opening?",
+   "a": "8 layers, so 8 holes."
+  },
+  {
+   "t": "check",
+   "q": "A painted cube is cut into 125 equal cubes. How many small cubes have exactly 2 painted faces, and how many have none?",
+   "a": "n = 5. Two faces: 12 × 3 = 36. None: 3³ = 27."
+  },
+  {
+   "t": "check",
+   "q": "In a net, four squares A, B, C, D stand in a row. Which pairs are opposite on the cube?",
+   "a": "A and C (B is between), B and D (C is between)."
+  },
+  {
+   "t": "check",
+   "q": "A square paper is folded twice into a quarter. The closed corner is cut off with a straight slanting cut at 45°. How many holes appear and what shape?",
+   "a": "One hole in the centre. Four equal right triangles meet there, so it is a square standing on its corner."
+  },
+  {
+   "t": "check",
+   "q": "What is the largest number of pieces of a pizza with 5 straight cuts, without moving the pieces?",
+   "a": "5 × 6/2 + 1 = 16."
+  },
+  {
+   "t": "check",
+   "q": "A square is folded along one diagonal and then in half again. A tiny triangle is cut off at the tip with the right angle. Where is the hole in the open sheet?",
+   "a": "That tip is where both folds meet, so it is the centre of the sheet. All 4 layers open into one hole in the middle."
+  }
+ ]
+}

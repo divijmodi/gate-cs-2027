@@ -1,0 +1,334 @@
+{
+ "id": "cn-old-link",
+ "blocks": [
+  {
+   "t": "p",
+   "text": "This topic comes from the older syllabus. The GATE 2027 syllabus does not name it, so read it once and do not spend much time here."
+  },
+  {
+   "t": "h",
+   "text": "Framing: where does a frame begin and end?"
+  },
+  {
+   "t": "p",
+   "text": "The physical layer delivers only a stream of bits. The receiver must know which bits form one frame. There are three classic ways."
+  },
+  {
+   "t": "p",
+   "text": "A **frame** is the unit of data that one machine sends to its neighbour on the same link. The **data link layer** makes frames, and the **physical layer** below it turns the bits into signals."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Byte count**: the header says how long the frame is. If the count is damaged, the receiver loses its place.",
+    "**Byte stuffing**: a special flag byte marks both ends. If the data contains a flag or an escape byte (ESC), the sender puts an ESC in front of it. The receiver removes it.",
+    "**Bit stuffing**: the flag is the bit pattern 01111110, which has six 1s in a row. The data must never look like this. So **after every five 1s in the data, the sender adds a 0**. The receiver removes the 0 after five 1s."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Many protocols combine these. Ethernet does something else: each frame begins with a fixed preamble (a known bit pattern), and a short silence follows each frame."
+  },
+  {
+   "t": "p",
+   "text": "Note that the sender adds the 0 after five 1s always, even if the next bit is a 0 already. Otherwise the receiver could not know whether that 0 is real or added."
+  },
+  {
+   "t": "example",
+   "title": "Bit stuffing",
+   "problem": "Stuff the data 0111111011111100 (flag 01111110). How many bits are added?",
+   "steps": [
+    "Go from left to right and count 1s in a row.",
+    "0 11111 → five 1s, so add 0. The count starts again.",
+    "Next come 1 and 0, then 11111 → five 1s again, so add 0.",
+    "Next come 1, 0, 0. Finished.",
+    "Result: 0 11111 **0** 1 0 11111 **0** 1 0 0."
+   ],
+   "answer": "011111010111110100, 2 bits added (16 → 18 bits)"
+  },
+  {
+   "t": "p",
+   "text": "The receiver works in the opposite direction. After five 1s it looks at the next bit. If that bit is **0**, it was added, so throw it away. If it is **1**, this cannot be data. Look at one more bit: 0 means that the flag 01111110 is complete, and 1 means an error."
+  },
+  {
+   "t": "example",
+   "title": "Bit unstuffing",
+   "problem": "The bits between two flags are 0111110101111100011. What was the original data?",
+   "steps": [
+    "0, then 11111. The next bit is 0: remove it.",
+    "Go on with 1, 0, then 11111. The next bit is 0: remove it.",
+    "Then 0, 0, 1, 1 are data.",
+    "Result: 0 11111 1 0 11111 0011."
+   ],
+   "answer": "01111110111110011 (19 → 17 bits)"
+  },
+  {
+   "t": "p",
+   "text": "Byte stuffing in the same way: the data A, FLAG, B, ESC, C is sent as A, ESC, FLAG, B, ESC, ESC, C, between two real flags."
+  },
+  {
+   "t": "cells",
+   "caption": "Byte stuffing. The shaded bytes are added by the sender. The receiver removes each ESC and keeps the byte after it.",
+   "rows": [
+    {
+     "label": "Data",
+     "cells": [
+      {
+       "v": "A"
+      },
+      {
+       "v": "FLAG"
+      },
+      {
+       "v": "B"
+      },
+      {
+       "v": "ESC"
+      },
+      {
+       "v": "C"
+      }
+     ]
+    },
+    {
+     "label": "Sent",
+     "cells": [
+      {
+       "v": "FLAG",
+       "hl": true
+      },
+      {
+       "v": "A"
+      },
+      {
+       "v": "ESC",
+       "hl": true
+      },
+      {
+       "v": "FLAG"
+      },
+      {
+       "v": "B"
+      },
+      {
+       "v": "ESC",
+       "hl": true
+      },
+      {
+       "v": "ESC"
+      },
+      {
+       "v": "C"
+      },
+      {
+       "v": "FLAG",
+       "hl": true
+      }
+     ]
+    }
+   ],
+   "unit": 62
+  },
+  {
+   "t": "p",
+   "text": "In the worst case every data byte is a flag or an ESC, and the data doubles in size. In bit stuffing the worst case is much smaller: one added bit for five data bits."
+  },
+  {
+   "t": "h",
+   "text": "Learning bridges and switches"
+  },
+  {
+   "t": "p",
+   "text": "A **LAN** (local area network) joins machines in one building or room. Every network card has a **MAC address**, a fixed hardware address, and each frame names the MAC addresses of its sender and receiver."
+  },
+  {
+   "t": "p",
+   "text": "A bridge (a switch is a bridge with many ports) joins LANs. It should send a frame only where it is needed. Nobody types in a table. The bridge **learns** from the frames it sees. For each frame it does two steps:"
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "**Learn from the source**: \"address X came in on port p, so X is behind port p.\" Write this down, with a time limit.",
+    "**Forward by the destination**: known on another port → send only there. Known on the same port → drop the frame, it is already there. Unknown or broadcast → send on all ports except the one it came from (flooding)."
+   ]
+  },
+  {
+   "t": "example",
+   "title": "Fill a learning table",
+   "problem": "A switch with an empty table has A on port 1, B on port 2 and C on port 3. The frames are A → B, then B → A, then C → A. What does it do with each?",
+   "steps": [
+    "A → B: learn A on port 1. B is unknown, so flood to ports 2 and 3.",
+    "B → A: learn B on port 2. A is known, so send only to port 1.",
+    "C → A: learn C on port 3. Send only to port 1."
+   ],
+   "answer": "flood to 2 and 3, then port 1, then port 1. Table: A-1, B-2, C-3"
+  },
+  {
+   "t": "p",
+   "text": "Three details. If A moves to another port, its next frame corrects the table, because learning always writes the newest port. If a machine sends nothing for some time, its entry is deleted, and frames to it are flooded again. And because the bridge sends frames only where they are needed, two pairs of machines on different ports can talk at the same time. A **hub** cannot do this: it repeats every signal on all other ports."
+  },
+  {
+   "t": "h",
+   "text": "Loops and the spanning tree"
+  },
+  {
+   "t": "p",
+   "text": "People add extra bridges as a backup, and this makes loops. A flooded frame then goes around forever, because an Ethernet frame has no hop limit. So bridges run the **spanning tree algorithm**. It blocks some ports until exactly one path is left between any two LANs."
+  },
+  {
+   "t": "graph",
+   "caption": "Three bridges and three LANs form a loop. B1 is the root. The dashed port of B3 is blocked.",
+   "nodes": [
+    {
+     "id": "b1",
+     "label": "B1 (root)",
+     "x": 1.5,
+     "y": 0,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "x",
+     "label": "LAN X",
+     "x": 0,
+     "y": 1,
+     "shape": "box"
+    },
+    {
+     "id": "y",
+     "label": "LAN Y",
+     "x": 3,
+     "y": 1,
+     "shape": "box"
+    },
+    {
+     "id": "b2",
+     "label": "B2",
+     "x": 0,
+     "y": 2,
+     "shape": "box"
+    },
+    {
+     "id": "b3",
+     "label": "B3",
+     "x": 3,
+     "y": 2,
+     "shape": "box"
+    },
+    {
+     "id": "z",
+     "label": "LAN Z",
+     "x": 1.5,
+     "y": 3,
+     "shape": "box"
+    }
+   ],
+   "edges": [
+    {
+     "from": "b1",
+     "to": "x",
+     "dir": false
+    },
+    {
+     "from": "b1",
+     "to": "y",
+     "dir": false
+    },
+    {
+     "from": "x",
+     "to": "b2",
+     "dir": false
+    },
+    {
+     "from": "y",
+     "to": "b3",
+     "dir": false
+    },
+    {
+     "from": "b2",
+     "to": "z",
+     "dir": false
+    },
+    {
+     "from": "b3",
+     "to": "z",
+     "dir": false,
+     "dash": true,
+     "label": "blocked"
+    }
+   ],
+   "gapY": 75
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "The bridge with the smallest ID becomes the root. Here it is B1.",
+    "Each other bridge keeps the port with its shortest path to the root.",
+    "For each LAN, the bridge closest to the root becomes the **designated** bridge. On a tie, the smaller ID wins. For LAN Z, B2 and B3 are equally close, so B2 wins.",
+    "All other ports are blocked. So the port of B3 to LAN Z is blocked."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "How do the bridges know all this? They send each other small messages called **BPDUs** (bridge protocol data units). Each says: \"I think the root is X, and I am at distance d from it.\" Every bridge believes the best message it has heard: smaller root ID first, then smaller distance, then smaller ID of the sender. In real networks the bridge ID is a priority number followed by the MAC address. A blocked port carries no data, but it still listens to BPDUs. If a link breaks, the tree is computed again and a blocked port can open."
+  },
+  {
+   "t": "example",
+   "title": "Four bridges",
+   "problem": "Four bridges join three LANs. LAN P has B1, B2 and B3. LAN Q has B2 and B4. LAN R has B3 and B4. Every LAN has distance 1. Find the root, the port of each bridge towards the root, the designated bridges and the blocked port.",
+   "steps": [
+    "Smallest ID: B1 is the root.",
+    "B2 and B3 reach B1 over P with distance 1. So their root ports are on P.",
+    "B4 has distance 2 by Q (through B2) and by R (through B3). Tie: B2 is smaller than B3, so the root port of B4 is on Q.",
+    "Designated bridges: P → B1 (distance 0). Q → B2 (distance 1 is less than 2). R → B3 (1 is less than 2).",
+    "The port of B4 on R is neither a root port nor designated, so it is blocked."
+   ],
+   "answer": "root B1. Designated: B1 for P, B2 for Q, B3 for R. Blocked: B4 on R"
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Stuffing:** go bit by bit and count 1s. The added 0 sets the count back to zero. Count only 1s of the data stream, and add the 0 even at the very end if the data ends with five 1s.",
+    "**Learning table:** for each frame, first write (source, port), then look up the destination.",
+    "**Spanning tree:** root, then root ports, then one designated bridge per LAN, then block the rest.",
+    "**Why a spanning tree?** To avoid loops. It is not made to find the shortest paths or to reduce collisions."
+   ]
+  },
+  {
+   "t": "summary",
+   "items": [
+    "Framing tells the receiver where a frame begins and ends: byte count, byte stuffing or bit stuffing.",
+    "Bit stuffing with flag 01111110: add a 0 after every five 1s in the data. The receiver removes the 0 after five 1s.",
+    "Byte stuffing: put ESC in front of every flag or ESC byte in the data.",
+    "A learning bridge writes down the source address and the port of each frame.",
+    "It forwards by the destination: known port → only there, same port → drop, unknown or broadcast → all ports except the incoming one.",
+    "Loops of bridges let frames go around forever, because Ethernet frames have no hop limit.",
+    "The spanning tree algorithm blocks ports until exactly one path is left between any two LANs.",
+    "The smallest bridge ID is the root. Each bridge keeps its shortest path to the root, each LAN has one designated bridge, and ties go to the smaller ID."
+   ]
+  },
+  {
+   "t": "check",
+   "q": "Stuff 1111111111 (ten 1s).",
+   "a": "A 0 after each group of five: 111110111110."
+  },
+  {
+   "t": "check",
+   "q": "Does a bridge learn from the source or the destination address?",
+   "a": "From the source. The frame proves that the source is behind that port. It says nothing about where the destination is."
+  },
+  {
+   "t": "check",
+   "q": "Why is a loop of bridges worse than a loop of IP routers?",
+   "a": "An IP packet has a TTL that drops at each router, so it dies in the end. An Ethernet frame has no such counter and can go around forever."
+  }
+ ]
+}

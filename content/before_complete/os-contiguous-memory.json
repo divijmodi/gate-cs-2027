@@ -1,0 +1,470 @@
+{
+ "id": "os-contiguous-memory",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "The problem: many programs, one memory"
+  },
+  {
+   "t": "p",
+   "text": "Several processes stay in main memory (RAM) at the same time. The operating system must answer three questions. Where does each process go? How do we stop one process from touching the memory of another? What do we do when free memory is broken into small useless pieces? This chapter covers the simple answer, where each process gets one continuous block. This is **contiguous allocation**. Its weak points explain why paging was invented."
+  },
+  {
+   "t": "h",
+   "text": "Logical and physical addresses"
+  },
+  {
+   "t": "p",
+   "text": "A program is written as if its memory starts at 0. An address made by the CPU while running the program is a **logical address** (also called virtual address). The place in the real RAM chip is the **physical address**. Connecting the two is called **address binding**. It can happen at three times."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Compile time**: the final location is known early. If it changes, you must compile again.",
+    "**Load time**: the loader fixes all addresses when the program is loaded. After that the program cannot be moved.",
+    "**Run time**: every address is converted at the moment it is used. The process can be moved while it is alive. This needs hardware, the **MMU** (memory management unit)."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The simplest MMU has two registers. The **base** register holds where the process starts. The **limit** register holds its size. The hardware first checks the address against the limit. This gives protection. Then it adds the base. This gives relocation."
+  },
+  {
+   "t": "graph",
+   "gapX": 130,
+   "nodes": [
+    {
+     "id": "c",
+     "label": "CPU",
+     "x": 0,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "k",
+     "label": "address\n< limit ?",
+     "x": 1.4,
+     "y": 0,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "a",
+     "label": "add base",
+     "x": 2.9,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "m",
+     "label": "memory",
+     "x": 4.4,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "t",
+     "label": "trap to OS",
+     "x": 1.4,
+     "y": 1.1,
+     "shape": "box"
+    }
+   ],
+   "edges": [
+    {
+     "from": "c",
+     "to": "k",
+     "label": "346"
+    },
+    {
+     "from": "k",
+     "to": "a",
+     "label": "yes"
+    },
+    {
+     "from": "a",
+     "to": "m",
+     "label": "4346"
+    },
+    {
+     "from": "k",
+     "to": "t",
+     "label": "no"
+    }
+   ],
+   "caption": "Base and limit check with base 4000 and limit 1000. Logical 346 passes the check and becomes physical 4346. Logical 1000 or more causes a trap."
+  },
+  {
+   "t": "formula",
+   "text": "physical address = base + logical address, only if logical address < limit",
+   "where": "For one contiguous block. Valid logical addresses are 0 to limit − 1, so an address equal to the limit is already illegal."
+  },
+  {
+   "t": "h",
+   "text": "Fixed partitions and internal fragmentation"
+  },
+  {
+   "t": "p",
+   "text": "The oldest method cuts memory into partitions whose sizes never change. One partition holds one process. If a 60 KB process sits in a 64 KB partition, 4 KB is wasted. Nobody else can use it, because the partition is taken. Waste **inside** an allocated block is **internal fragmentation**. For example, processes of 60, 120, 200 and 300 KB in partitions of 64, 128, 256 and 512 KB waste 4 + 8 + 56 + 212 = 280 KB."
+  },
+  {
+   "t": "h",
+   "text": "Variable partitions and external fragmentation"
+  },
+  {
+   "t": "p",
+   "text": "A better idea is to give each process exactly the size it needs. At first there is almost no waste. But processes finish in a random order and leave free gaps called **holes**. After some time, the total free space may be enough for a new process, but it is in separate pieces. This is **external fragmentation**."
+  },
+  {
+   "t": "cells",
+   "tight": false,
+   "rows": [
+    {
+     "label": "before",
+     "cells": [
+      {
+       "v": "P1\n80",
+       "w": 8
+      },
+      {
+       "v": "hole\n40",
+       "hl": true,
+       "w": 4
+      },
+      {
+       "v": "P3\n60",
+       "w": 6
+      },
+      {
+       "v": "hole\n30",
+       "hl": true,
+       "w": 3
+      },
+      {
+       "v": "P5\n70",
+       "w": 7
+      },
+      {
+       "v": "hole\n50",
+       "hl": true,
+       "w": 5
+      }
+     ]
+    },
+    {
+     "label": "after",
+     "cells": [
+      {
+       "v": "P1\n80",
+       "w": 8
+      },
+      {
+       "v": "P3\n60",
+       "w": 6
+      },
+      {
+       "v": "P5\n70",
+       "w": 7
+      },
+      {
+       "v": "hole\n120",
+       "w": 12,
+       "hl": true
+      }
+     ]
+    }
+   ],
+   "caption": "Free memory is 40 + 30 + 50 = 120 KB in total, but a 60 KB process cannot be loaded. After compaction there is one 120 KB hole."
+  },
+  {
+   "t": "p",
+   "text": "**Compaction** slides all processes to one side so that the holes join. It removes external fragmentation, but copying memory takes time. It works only with run-time binding: after moving a process, the OS just changes its base register. When a process ends, the OS also joins its space with any free hole next to it."
+  },
+  {
+   "t": "h",
+   "text": "Which hole should we choose?"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**First fit**: take the first hole that is big enough. Searching stops early, so it is fast.",
+    "**Next fit**: like first fit, but start from the place where the last search ended.",
+    "**Best fit**: take the smallest hole that is big enough. The leftover is as small as possible, often too small to use.",
+    "**Worst fit**: take the largest hole. The leftover is large, but big holes are soon used up."
+   ]
+  },
+  {
+   "t": "example",
+   "title": "one request list, four strategies",
+   "problem": "Holes in memory order are 25, 60, 18, 45 and 32 KB. Requests come in this order: 30, 18, 40, 24 KB. Use variable partitions without compaction. Where does each request go?",
+   "steps": [
+    "**First fit**: 30 → hole 60 (leaves 30). 18 → hole 25 (leaves 7). 40 → hole 45 (leaves 5). 24 → the 30 left from the 60 hole (leaves 6). All fit.",
+    "**Best fit**: 30 → hole 32 (leaves 2). 18 → hole 18 (exact, the hole disappears). 40 → hole 45 (leaves 5). 24 → hole 25 (leaves 1). All fit, and the 60 KB hole is untouched.",
+    "**Worst fit**: 30 → hole 60 (leaves 30). 18 → hole 45, now the largest (leaves 27). For 40, the holes are 25, 30, 18, 27, 32. None is big enough, so it must wait. 24 → hole 32 (leaves 8).",
+    "**Next fit**: 30 → hole 60 (leaves 30). 18 → continue from the same place, the 30 left (leaves 12). 40 → hole 45 (leaves 5). 24 → hole 32 (leaves 8). All fit."
+   ],
+   "answer": "First, best and next fit place all four. Worst fit cannot place the 40 KB request."
+  },
+  {
+   "t": "note",
+   "title": "Rules for hole questions",
+   "text": "Write the holes in memory order. After each allocation replace the hole by (hole − process). Count the new small holes. A hole of size 0 does not exist. In **fixed** partitions the leftover is not a new hole; it is lost inside the partition."
+  },
+  {
+   "t": "p",
+   "text": "Best fit is not always the winner. The result depends on the request order, so always simulate."
+  },
+  {
+   "t": "h",
+   "text": "Segmentation: divide by meaning"
+  },
+  {
+   "t": "p",
+   "text": "A program is not one lump. It has code, a stack, a heap and global data. **Segmentation** gives each such logical part its own block, a **segment**, with its own size. Each segment is contiguous, but different segments can be anywhere. A logical address is now a pair: (segment number, offset). The **segment table** stores a base and a limit for each segment, so translation is the base-limit check done per segment."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Segment",
+    "Meaning",
+    "Base",
+    "Limit"
+   ],
+   "rows": [
+    [
+     "0",
+     "code",
+     "1400",
+     "600"
+    ],
+    [
+     "1",
+     "stack",
+     "5200",
+     "250"
+    ],
+    [
+     "2",
+     "data",
+     "3000",
+     "900"
+    ]
+   ]
+  },
+  {
+   "t": "cells",
+   "tight": false,
+   "rows": [
+    {
+     "label": "memory",
+     "cells": [
+      {
+       "v": "free",
+       "w": 3,
+       "top": "0"
+      },
+      {
+       "v": "seg 0\ncode",
+       "w": 3,
+       "top": "1400",
+       "hl": true
+      },
+      {
+       "v": "free",
+       "w": 3,
+       "top": "2000"
+      },
+      {
+       "v": "seg 2\ndata",
+       "w": 4,
+       "top": "3000",
+       "hl": true
+      },
+      {
+       "v": "free",
+       "w": 4,
+       "top": "3900"
+      },
+      {
+       "v": "seg 1\nstack",
+       "w": 3,
+       "top": "5200",
+       "hl": true
+      },
+      {
+       "v": "free",
+       "w": 2,
+       "top": "5450"
+      }
+     ]
+    }
+   ],
+   "caption": "Where the three segments are placed in physical memory. The start address is above each block. Segment order in memory need not follow the numbers."
+  },
+  {
+   "t": "example",
+   "title": "segment translation",
+   "problem": "Use the table above. Translate (0, 599), (1, 250) and (2, 45).",
+   "steps": [
+    "(0, 599): 599 < 600 is true. Physical = 1400 + 599 = 1999.",
+    "(1, 250): 250 < 250 is false. The last legal offset is 249, so the hardware traps.",
+    "(2, 45): 45 < 900 is true. Physical = 3000 + 45 = 3045."
+   ],
+   "answer": "1999, trap, 3045"
+  },
+  {
+   "t": "p",
+   "text": "Segments have different sizes, so segmentation suffers from external fragmentation. It has no internal fragmentation, because each segment gets exactly its size. It makes sharing and protection natural: a code segment can be marked read-only and shared by many processes."
+  },
+  {
+   "t": "p",
+   "text": "The two ideas can be combined. In **segmentation with paging**, each segment is itself cut into pages of equal size (paging is explained at the end of this chapter). Then a segment does not need one continuous piece of memory, so external fragmentation disappears. The price is some internal fragmentation in the last page of each segment, and more table lookups."
+  },
+  {
+   "t": "h",
+   "text": "The buddy system"
+  },
+  {
+   "t": "p",
+   "text": "The **buddy system** is a middle path that makes joining holes fast. Block sizes are powers of 2 only. For a request, take the smallest power of 2 that is large enough. If only a larger block is free, cut it into two equal halves, called **buddies**, and repeat. When a block and its buddy are both free, join them again."
+  },
+  {
+   "t": "tree",
+   "root": {
+    "label": "1024",
+    "shape": "box",
+    "children": [
+     {
+      "label": "512",
+      "shape": "box",
+      "children": [
+       {
+        "label": "256",
+        "shape": "box",
+        "children": [
+         {
+          "label": "128: A",
+          "shape": "box",
+          "hl": true
+         },
+         {
+          "label": "128",
+          "shape": "box",
+          "children": [
+           {
+            "label": "64: C",
+            "shape": "box",
+            "hl": true
+           },
+           {
+            "label": "64 free",
+            "shape": "box"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "label": "256: B",
+        "shape": "box",
+        "hl": true
+       }
+      ]
+     },
+     {
+      "label": "512 free",
+      "shape": "box"
+     }
+    ]
+   },
+   "caption": "Buddy allocation in 1024 KB after requests A = 100, B = 240, C = 64 KB. Highlighted leaves are allocated."
+  },
+  {
+   "t": "example",
+   "title": "buddy allocation",
+   "problem": "A free block of 1024 KB serves requests A = 100 KB, B = 240 KB, C = 64 KB in this order. Find the internal fragmentation. Can a request of 520 KB then be served? What joins when A and C are freed?",
+   "steps": [
+    "A needs 128. Split 1024 → 512 + 512, then 256 + 256, then 128 + 128. A takes the first 128.",
+    "B needs 256. The second 256 block is free, so B takes it.",
+    "C needs 64. Split the free 128 into 64 + 64. C takes the first.",
+    "Internal waste: (128 − 100) + (256 − 240) + (64 − 64) = 28 + 16 + 0 = 44 KB.",
+    "Free space is 64 + 512 = 576 KB. But 520 needs a 1024 block. It fails although 576 > 520. So the space is also externally fragmented.",
+    "Free C: it joins its free 64 buddy to make 128. Free A: 128 + 128 makes 256. Its buddy holds B, so joining stops."
+   ],
+   "answer": "44 KB internal waste; 520 KB cannot be served; A and C become one free 256 KB block"
+  },
+  {
+   "t": "p",
+   "text": "So the buddy system can have **both** kinds of fragmentation."
+  },
+  {
+   "t": "h",
+   "text": "The step towards paging"
+  },
+  {
+   "t": "p",
+   "text": "External fragmentation comes from asking for one continuous block of any size. **Paging** drops this demand. Memory is cut into equal frames, and a process into equal pages, and any page can go in any frame. A free frame is always useful, so there is no external fragmentation. Only the last page may be partly empty. Its filled part can be anything from almost nothing to a full page, so the average internal waste is about half a page per process."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Method",
+    "Internal",
+    "External"
+   ],
+   "rows": [
+    [
+     "Fixed partitions",
+     "yes",
+     "not the usual problem*"
+    ],
+    [
+     "Variable partitions",
+     "no",
+     "yes"
+    ],
+    [
+     "Segmentation",
+     "no",
+     "yes"
+    ],
+    [
+     "Paging",
+     "yes, last page",
+     "no"
+    ],
+    [
+     "Buddy system",
+     "yes",
+     "yes"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "*With fixed partitions, a free partition can still be too small for a waiting process. Some books call this external fragmentation too. The main problem to name is internal fragmentation."
+  },
+  {
+   "t": "check",
+   "q": "A base register holds 7000 and the limit register holds 1200. What happens with logical addresses 1199 and 1200?",
+   "a": "1199 < 1200, so the physical address is 7000 + 1199 = 8199. 1200 is not less than 1200, so the hardware traps to the operating system."
+  },
+  {
+   "t": "check",
+   "q": "Holes are 14, 9, 22 and 6 KB. Requests of 9 KB and then 12 KB come under best fit. Which holes remain?",
+   "a": "9 KB goes exactly into the 9 KB hole, which disappears. 12 KB goes into the 14 KB hole and leaves 2 KB. Remaining holes: 2, 22 and 6 KB."
+  },
+  {
+   "t": "check",
+   "q": "Page size is 2048 bytes and a process has 17000 bytes. How much internal fragmentation is there?",
+   "a": "It needs ceil(17000/2048) = 9 pages = 18432 bytes. Waste = 18432 − 17000 = 1432 bytes, all in the last page."
+  },
+  {
+   "t": "check",
+   "q": "Why does compaction need run-time address binding?",
+   "a": "Compaction moves a living process to a new place. With compile-time or load-time binding, the old physical addresses are already written into the program and would now be wrong. With run-time binding the MMU adds the base at each access, so changing the base register is enough."
+  }
+ ]
+}

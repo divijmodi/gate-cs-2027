@@ -1,0 +1,675 @@
+{
+ "id": "compiler-lexical",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "What a compiler has to do"
+  },
+  {
+   "t": "p",
+   "text": "You write `area = width * height + 5;`. The processor cannot read this line. It understands only machine instructions such as \"load this register\" or \"add these two\". A **compiler** is a program that reads a whole program in one language (the **source program**) and writes an equal program in another language (the **target program**), usually machine code or assembly code. It also reports errors."
+  },
+  {
+   "t": "p",
+   "text": "An **interpreter** is different: it does not produce a target program. It reads the source and carries out its actions directly. Compiled code usually runs faster. An interpreter can start at once and can give errors close to the statement that is running."
+  },
+  {
+   "t": "p",
+   "text": "A compiler has helpers before and after it:"
+  },
+  {
+   "t": "graph",
+   "caption": "From source file to running program. The compiler is one box in this chain.",
+   "nodes": [
+    {
+     "id": "a",
+     "label": "Preprocessor",
+     "x": 0,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "b",
+     "label": "Compiler",
+     "x": 1.3,
+     "y": 0,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "c",
+     "label": "Assembler",
+     "x": 2.5,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "d",
+     "label": "Linker",
+     "x": 3.6,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "e",
+     "label": "Loader",
+     "x": 4.6,
+     "y": 0,
+     "shape": "box"
+    }
+   ],
+   "edges": [
+    {
+     "from": "a",
+     "to": "b",
+     "label": ""
+    },
+    {
+     "from": "b",
+     "to": "c",
+     "label": ""
+    },
+    {
+     "from": "c",
+     "to": "d",
+     "label": ""
+    },
+    {
+     "from": "d",
+     "to": "e",
+     "label": ""
+    }
+   ]
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Preprocessor**: handles lines such as `#include` and `#define` before the compiler sees the text.",
+    "**Assembler**: turns assembly code into machine code (an object file).",
+    "**Linker**: joins object files and libraries into one program and fills in addresses between them.",
+    "**Loader**: puts the program into memory and starts it."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "The six phases"
+  },
+  {
+   "t": "p",
+   "text": "Translating in one jump is too hard, so a compiler works in steps called **phases**. Each phase takes one form of the program and gives a simpler or more useful form to the next phase."
+  },
+  {
+   "t": "graph",
+   "gapX": 115,
+   "caption": "The phases in order: follow the arrows. All of them can use the symbol table and report errors.",
+   "nodes": [
+    {
+     "id": "1",
+     "label": "Lexical\nanalysis",
+     "x": 0,
+     "y": 0,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "2",
+     "label": "Syntax\nanalysis",
+     "x": 1.4,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "3",
+     "label": "Semantic\nanalysis",
+     "x": 2.8,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "4",
+     "label": "Intermediate\ncode",
+     "x": 4.2,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "5",
+     "label": "Code\noptimisation",
+     "x": 4.2,
+     "y": 1.3,
+     "shape": "box"
+    },
+    {
+     "id": "6",
+     "label": "Code\ngeneration",
+     "x": 2.8,
+     "y": 1.3,
+     "shape": "box"
+    },
+    {
+     "id": "s",
+     "label": "Symbol table,\nerror handler",
+     "x": 0.7,
+     "y": 1.3,
+     "shape": "box"
+    }
+   ],
+   "edges": [
+    {
+     "from": "1",
+     "to": "2",
+     "label": ""
+    },
+    {
+     "from": "2",
+     "to": "3",
+     "label": ""
+    },
+    {
+     "from": "3",
+     "to": "4",
+     "label": ""
+    },
+    {
+     "from": "4",
+     "to": "5",
+     "label": ""
+    },
+    {
+     "from": "5",
+     "to": "6",
+     "label": ""
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Let us push `area = width * height + 5;` through all of them. Suppose the variables are of type float."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Phase",
+    "Takes",
+    "Gives, for our line"
+   ],
+   "rows": [
+    [
+     "Lexical analysis (**lexer**, scanner)",
+     "characters",
+     "tokens: `id₁ = id₂ * id₃ + 5 ;`"
+    ],
+    [
+     "Syntax analysis (**parser**)",
+     "tokens",
+     "a tree: `=` at the top, `+` below it, `*` below `+`"
+    ],
+    [
+     "Semantic analysis",
+     "tree",
+     "the same tree, checked. 5 is an integer, so a node inttofloat(5) is added"
+    ],
+    [
+     "Intermediate code generation",
+     "checked tree",
+     "t1 = id₂ * id₃;  t2 = inttofloat(5);  t3 = t1 + t2;  id₁ = t3"
+    ],
+    [
+     "Code optimisation",
+     "intermediate code",
+     "t1 = id₂ * id₃;  id₁ = t1 + 5.0"
+    ],
+    [
+     "Code generation",
+     "intermediate code",
+     "machine instructions: load, multiply, add, store"
+    ]
+   ]
+  },
+  {
+   "t": "tree",
+   "caption": "The syntax tree of area = width * height + 5. The multiplication is lower, so it is done first.",
+   "root": {
+    "label": "=",
+    "children": [
+     {
+      "label": "id₁"
+     },
+     {
+      "label": "+",
+      "children": [
+       {
+        "label": "*",
+        "children": [
+         {
+          "label": "id₂"
+         },
+         {
+          "label": "id₃"
+         }
+        ]
+       },
+       {
+        "label": "5"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "t": "p",
+   "text": "Here `id₁` means \"the identifier stored in entry 1 of the symbol table\". In the table above the optimiser changed the integer 5 to 5.0 once, during compilation, so the running program does not have to do it. This is called constant folding."
+  },
+  {
+   "t": "h",
+   "text": "Front end and back end"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "The **front end** is the part that depends mainly on the source language: lexical, syntax and semantic analysis and the making of intermediate code. It does not depend on the target machine.",
+    "The **back end** depends mainly on the target machine: code generation and machine-dependent optimisation. It does not depend on the source language."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Why split? With a shared intermediate code between them, m languages and n machines need m front ends and n back ends, together m + n parts. Without it you need m × n complete compilers. For 4 languages and 5 machines that is 9 parts and not 20 compilers."
+  },
+  {
+   "t": "p",
+   "text": "A **pass** is one reading of the whole program (or of its intermediate form). Several phases can work together in one pass, so the number of phases and the number of passes are not the same thing."
+  },
+  {
+   "t": "h",
+   "text": "The symbol table"
+  },
+  {
+   "t": "p",
+   "text": "The compiler must remember what it learns about each name. The **symbol table** stores for every identifier its name, type, scope (the part of the program where it is valid), size or address, and for functions the parameters and return type."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "It starts to be filled during lexical analysis, when identifiers are first seen. Later phases add the type, scope and address.",
+    "**All phases can use it.** Semantic analysis reads types from it. Code generation reads addresses. So it is still needed after parsing.",
+    "It can be a list (simple, search takes O(n) time for n names), a binary search tree (O(log n) if balanced) or a **hash table** (O(1) on average, the usual choice).",
+    "For nested blocks the compiler often keeps one table for each scope and searches from the inner one outward."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Token, lexeme and pattern"
+  },
+  {
+   "t": "p",
+   "text": "The lexer is the only phase that reads single characters. It groups them into words. Three terms are easy to mix up:"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Term",
+    "Meaning",
+    "Example"
+   ],
+   "rows": [
+    [
+     "**Lexeme**",
+     "the actual characters in the program",
+     "`height`"
+    ],
+    [
+     "**Token**",
+     "the class the lexeme belongs to, with an optional value",
+     "id, number, relop, if"
+    ],
+    [
+     "**Pattern**",
+     "the rule that says which strings belong to the class",
+     "letter followed by letters or digits"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The lexer gives the parser a pair **(token name, attribute)**. For an identifier the attribute is usually a pointer to its entry in the symbol table. For a number it is the value. The parser works only with the token name. For grammar rules it does not matter whether the name is `height` or `width`."
+  },
+  {
+   "t": "seq",
+   "actors": [
+    "Source text",
+    "Lexer",
+    "Parser"
+   ],
+   "msgs": [
+    {
+     "from": "Parser",
+     "to": "Lexer",
+     "label": "get next token"
+    },
+    {
+     "from": "Source text",
+     "to": "Lexer",
+     "label": "characters"
+    },
+    {
+     "from": "Lexer",
+     "to": "Parser",
+     "label": "(id, entry 1)"
+    },
+    {
+     "from": "Parser",
+     "to": "Lexer",
+     "label": "get next token"
+    },
+    {
+     "from": "Lexer",
+     "to": "Parser",
+     "label": "(=)"
+    }
+   ],
+   "caption": "The parser asks, the lexer answers. Usually there is no separate file of tokens; each token is made when it is needed."
+  },
+  {
+   "t": "p",
+   "text": "The lexer also does small cleaning jobs: it removes white space (blanks, tabs, new lines) and comments, and it counts line numbers so that error messages can show the line. It reads the file in large blocks into a **buffer**, because asking the disk for one character at a time would be very slow."
+  },
+  {
+   "t": "h",
+   "text": "From patterns to a machine"
+  },
+  {
+   "t": "p",
+   "text": "Patterns are written as **regular expressions**. `[a-z]` means one letter from a to z, `|` means \"or\", `*` means zero or more times, `+` means one or more times, and ε is the empty string."
+  },
+  {
+   "t": "code",
+   "code": "letter → [A-Za-z]\ndigit  → [0-9]\nid     → letter ( letter | digit )*\nnumber → digit+\nrelop  → < | <="
+  },
+  {
+   "t": "p",
+   "text": "A tool such as **lex** (or flex) turns these into a program in steps: regular expressions → **NFA** (nondeterministic finite automaton: it may have several choices for one input) → **DFA** (deterministic: never more than one choice, so it is fast) → smallest DFA → table. A finite automaton is a machine with states that moves on each character. If it stops in an accepting state (double circle), the string matches."
+  },
+  {
+   "t": "graph",
+   "caption": "One DFA for all three patterns. State 1 accepts id, state 2 number, states 3 and 4 relop.",
+   "nodes": [
+    {
+     "id": "0",
+     "label": "0",
+     "x": 0,
+     "y": 1,
+     "start": true
+    },
+    {
+     "id": "1",
+     "label": "1",
+     "x": 1.6,
+     "y": 0,
+     "double": true
+    },
+    {
+     "id": "2",
+     "label": "2",
+     "x": 1.6,
+     "y": 1.1,
+     "double": true
+    },
+    {
+     "id": "3",
+     "label": "3",
+     "x": 1.6,
+     "y": 2.2,
+     "double": true
+    },
+    {
+     "id": "4",
+     "label": "4",
+     "x": 3.2,
+     "y": 2.2,
+     "double": true
+    }
+   ],
+   "edges": [
+    {
+     "from": "0",
+     "to": "1",
+     "label": "letter"
+    },
+    {
+     "from": "1",
+     "to": "1",
+     "label": "letter, digit"
+    },
+    {
+     "from": "0",
+     "to": "2",
+     "label": "digit"
+    },
+    {
+     "from": "2",
+     "to": "2",
+     "label": "digit"
+    },
+    {
+     "from": "0",
+     "to": "3",
+     "label": "<"
+    },
+    {
+     "from": "3",
+     "to": "4",
+     "label": "="
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Run it on `k9<=42`. From 0, `k` goes to 1 and `9` stays in 1. The next character `<` has no arrow from 1, so the token ends: id `k9`. Start again at 0: `<` goes to 3, `=` goes to 4, then `4` has no arrow: relop `<=`. Start again: `42` ends in state 2: number. Three tokens."
+  },
+  {
+   "t": "p",
+   "text": "An NFA with n states can need up to 2ⁿ DFA states, but for normal token rules the DFA stays small. The DFA then reads each character with one table lookup."
+  },
+  {
+   "t": "note",
+   "title": "What a lexer cannot do",
+   "text": "A finite automaton has a fixed number of states, so it cannot count without limit. It cannot check that brackets are balanced or that every `{` has its `}`. That is the job of the parser, which has a stack."
+  },
+  {
+   "t": "h",
+   "text": "Two rules that settle every doubt"
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "**Longest match** (also \"maximal munch\"): take the longest piece of input, starting here, that matches some pattern. So `<=` is one token, not `<` and `=`. And `iffy` is one identifier, not the keyword `if` plus `fy`.",
+    "**First rule wins**: if two patterns match the same longest piece, take the one written first. So the rule for `if` must be written before the rule for id. Many hand-written lexers do it another way: they put all keywords in the symbol table first and look up each identifier there."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "To find the longest match the machine keeps running as long as it can, and remembers the **last accepting state** it passed. When it gets stuck, it goes back to that point and gives the unused characters back to the input."
+  },
+  {
+   "t": "example",
+   "title": "Longest match with a step back",
+   "problem": "Token patterns are T1 = `ab`, T2 = `abcd`, T3 = `c`. Split the input `abcabcd`.",
+   "steps": [
+    "Read a, b: T1 matches. Keep going, because T2 is still possible.",
+    "Read c: \"abc\" matches nothing, but T2 is still possible. Read a: \"abca\" fits no pattern. Stuck.",
+    "Go back to the last match: T1 = `ab`. The characters c and a return to the input.",
+    "Now the rest is `cabcd`. c matches T3, and nothing longer starts with c. Token `c`.",
+    "The rest is `abcd`: \"ab\" matches T1, but \"abcd\" is longer and matches T2. Token `abcd`."
+   ],
+   "answer": "3 tokens: ab (T1), c (T3), abcd (T2)"
+  },
+  {
+   "t": "p",
+   "text": "With the input `abcabd` the same lexer gives `ab`, `c`, `ab` and then fails at `d`, because no pattern starts with d. This is a lexical error. The lexer never goes back to try another way to split the earlier part."
+  },
+  {
+   "t": "h",
+   "text": "Counting tokens in C code"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "Each keyword, identifier, number, string literal and character literal is one token. `\"%d %d\"` with its quotes is **one** token, whatever is inside.",
+    "Each operator is one token: `++`, `--`, `<=`, `>=`, `==`, `!=`, `&&`, `||`, `+=`, `->` are one each.",
+    "Each `( ) { } [ ] ; ,` is one token.",
+    "White space and comments give no tokens. But a space can end a token: `a b` is two tokens, `ab` is one.",
+    "`3.5` is one number token."
+   ]
+  },
+  {
+   "t": "example",
+   "title": "Count the tokens",
+   "problem": "`while (count <= 100) { sum += count++; /* add */ }`",
+   "steps": [
+    "while, (, count, <=, 100, ) → 6 tokens.",
+    "{ → 7.",
+    "sum, +=, count, ++, ; → 12. Here `+=` and `++` are one token each.",
+    "The comment gives nothing.",
+    "} → 13."
+   ],
+   "answer": "13 tokens"
+  },
+  {
+   "t": "example",
+   "title": "Three minus signs",
+   "problem": "How does a C lexer split `x = a---b;` and how many tokens are there?",
+   "steps": [
+    "After a, the longest operator that matches is `--`.",
+    "Then one `-` is left.",
+    "Tokens: x, =, a, --, -, b, ;"
+   ],
+   "answer": "7 tokens. The meaning is (a--) - b."
+  },
+  {
+   "t": "h",
+   "text": "Which phase finds which error?"
+  },
+  {
+   "t": "p",
+   "text": "Ask three questions in this order."
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "Is there a piece of text that cannot be made into any token? **Lexical error.** Examples: a string whose closing quote is missing, a character such as `@` that C does not use there.",
+    "Are all tokens fine, but their order breaks the grammar? **Syntax error.** Examples: missing `;`, missing `)`, `x = * 5;`.",
+    "Is the structure fine, but the meaning or the type wrong? **Semantic error.** Examples: a variable that was never declared, a wrong number of arguments, an integer pointer that gets the address of a string."
+   ]
+  },
+  {
+   "t": "table",
+   "head": [
+    "Code (C)",
+    "Phase that reports it",
+    "Why"
+   ],
+   "rows": [
+    [
+     "`int x = 10`  (no semicolon)",
+     "Syntax",
+     "the tokens are fine, `;` is missing"
+    ],
+    [
+     "`fi (x == 1) y = 2;`",
+     "not lexical",
+     "`fi` is a correct identifier for the lexer. The parser finds the problem after `)`"
+    ],
+    [
+     "`y = x + 1;`  (x not declared)",
+     "Semantic",
+     "the grammar allows any identifier here"
+    ],
+    [
+     "`char *p = \"abc;`",
+     "Lexical",
+     "the string never ends"
+    ],
+    [
+     "`Integer k;`",
+     "not lexical",
+     "`Integer` is an identifier, not a known type name"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Errors such as division by a variable that is 0 appear only when the program runs. No phase can find them all."
+  },
+  {
+   "t": "p",
+   "text": "A lexer can **recover** from an error so that more errors can be found in one run. The simplest way is **panic mode**: delete characters until a correct token can start. It can also delete, insert, replace or swap one character."
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Count the tokens.** Write the token rules of the question next to you. Go left to right, mark the end of each longest token, count. Danger: using C rules when the question gives its own rules. With \"number = digits\" and \"id = letter then letters or digits\", the text `9k` is two tokens; in a language that forbids it, it would be an error.",
+    "**Name the phase.** Use the three questions above, for each line alone. Danger: calling an unclosed string a syntax error.",
+    "**Match phase with output.** Lexer → tokens. Parser → parse tree. Intermediate code generator → abstract syntax tree or three-address code. Optimiser → constant folding and similar changes.",
+    "**True or false on the symbol table.** Any sentence that limits it to one phase, or ends its life after parsing, is false.",
+    "**Front end or back end.** Ask: does this part change when I change the language, or when I change the machine?",
+    "**Which automaton accepts identifiers?** Test it with the strings ε (must fail), `a`, `a1`, `ab1c` (must pass) and `1a` (must fail). This is enough to drop the usual wrong choices, but check the arrows of the last one as well."
+   ]
+  },
+  {
+   "t": "summary",
+   "items": [
+    "A compiler works in phases: lexical, syntax, semantic analysis, intermediate code generation, code optimisation, code generation.",
+    "The front end depends on the source language, the back end on the target machine.",
+    "The lexer turns characters into tokens and removes white space and comments. The parser turns tokens into a tree.",
+    "Lexeme = the actual text, token = its class, pattern = the rule, written as a regular expression.",
+    "Token rules become an NFA, then a DFA. A finite automaton cannot check balanced brackets.",
+    "Longest match comes first. If the lengths are equal, the rule written first wins.",
+    "The symbol table stores name, type, scope and address. All phases can use it, also after parsing.",
+    "A string literal is one token, and `++`, `<=`, `==` are one token each.",
+    "No token possible → lexical error. Wrong order of tokens → syntax error. Wrong type or undeclared name → semantic error.",
+    "A misspelled keyword such as `fi` is a correct identifier for the lexer."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Check yourself"
+  },
+  {
+   "t": "check",
+   "q": "How many tokens are in `printf(\"%d %d\", a, b[i]);`?",
+   "a": "printf ( \"%d %d\" , a , b [ i ] ) ; Count: 1 printf, 2 (, 3 the string, 4 comma, 5 a, 6 comma, 7 b, 8 [, 9 i, 10 ], 11 ), 12 semicolon. Answer 12."
+  },
+  {
+   "t": "check",
+   "q": "The rule for id is written before the rule for the keyword `if`. What happens to the input `if`?",
+   "a": "Both match 2 characters. The first rule wins, so `if` becomes an identifier and the keyword is never found. Keyword rules must come first."
+  },
+  {
+   "t": "check",
+   "q": "Which phase reports `int a[3]; a = 5.2 + ;`?",
+   "a": "The parser: after `+` an operand must follow, but `;` comes. It is a syntax error. The type problem of assigning to an array would be semantic, but the syntax error stands in the way."
+  },
+  {
+   "t": "check",
+   "q": "Why can the back end be reused for a new language?",
+   "a": "It works on intermediate code and does not depend on the source language. A new front end that gives the same intermediate code is enough."
+  },
+  {
+   "t": "check",
+   "q": "Can a lexer check that every `(` has a matching `)`?",
+   "a": "No. Its finite automaton has a fixed number of states and cannot count without limit. The parser does it with a stack."
+  }
+ ]
+}

@@ -1,0 +1,833 @@
+{
+ "id": "os-cpu-scheduling",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "Why the CPU needs a schedule"
+  },
+  {
+   "t": "p",
+   "text": "Several processes are ready, but one CPU can run only one at a time. The **short-term scheduler** must choose. A process normally alternates between a **CPU burst** (computing) and an **I/O burst** (waiting for input or output). While one waits for I/O, the CPU should work for another."
+  },
+  {
+   "t": "p",
+   "text": "A scheduler tries to keep the CPU busy, to finish many processes per second (**throughput**), and to keep waiting short. These goals fight each other, so there are several algorithms."
+  },
+  {
+   "t": "p",
+   "text": "The scheduler is **non-preemptive** if a running process keeps the CPU until its burst ends. It is **preemptive** if the OS can take the CPU away. Taking it away after a time limit needs hardware: a timer that sends an interrupt."
+  },
+  {
+   "t": "h",
+   "text": "Four times you must be able to compute"
+  },
+  {
+   "t": "formula",
+   "text": "turnaround time (TAT) = completion − arrival\nwaiting time (WT) = TAT − CPU burst\nresponse time (RT) = first time on CPU − arrival",
+   "where": "WT in this form is valid when the process does no I/O. With I/O, also subtract the I/O time."
+  },
+  {
+   "t": "p",
+   "text": "Turnaround is the whole time the process spends in the system. During that time it is either running or waiting in the ready queue. That is why waiting = turnaround − burst. Response time counts only until the first run."
+  },
+  {
+   "t": "p",
+   "text": "We use the same four processes for every algorithm, so you can compare them. **Process set S** (times in ms):"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Process",
+    "Arrival",
+    "Burst"
+   ],
+   "rows": [
+    [
+     "P1",
+     "0",
+     "6"
+    ],
+    [
+     "P2",
+     "1",
+     "4"
+    ],
+    [
+     "P3",
+     "2",
+     "1"
+    ],
+    [
+     "P4",
+     "4",
+     "3"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "FCFS: first come, first served"
+  },
+  {
+   "t": "p",
+   "text": "The process that arrived first runs first, and it is non-preemptive. It works like a queue in a shop."
+  },
+  {
+   "t": "gantt",
+   "caption": "FCFS on set S. P3 needs only 1 ms, but it must wait for P1 and P2.",
+   "unit": "ms",
+   "bars": [
+    {
+     "row": "CPU",
+     "label": "P1",
+     "from": 0,
+     "to": 6
+    },
+    {
+     "row": "CPU",
+     "label": "P2",
+     "from": 6,
+     "to": 10
+    },
+    {
+     "row": "CPU",
+     "label": "P3",
+     "from": 10,
+     "to": 11
+    },
+    {
+     "row": "CPU",
+     "label": "P4",
+     "from": 11,
+     "to": 14
+    }
+   ]
+  },
+  {
+   "t": "example",
+   "title": "FCFS averages",
+   "problem": "Find the average turnaround and waiting time of set S with FCFS.",
+   "steps": [
+    "Read the completion times from the chart: P1 6, P2 10, P3 11, P4 14.",
+    "TAT = completion − arrival: 6, 9, 9, 10. Sum 34, average 34/4 = 8.5.",
+    "WT = TAT − burst: 0, 5, 8, 7. Sum 20, average 20/4 = 5."
+   ],
+   "answer": "average TAT 8.5 ms, average WT 5 ms"
+  },
+  {
+   "t": "note",
+   "title": "Faster way to the average",
+   "text": "You need only the sums. Average TAT = (sum of completions − sum of arrivals)/n = (41 − 7)/4 = 8.5. Average WT = average TAT − (sum of bursts)/n = 8.5 − 14/4 = 5."
+  },
+  {
+   "t": "p",
+   "text": "FCFS is simple and nobody starves, if every job is finite. Its weakness is the **convoy effect**: short jobs get stuck behind a long one. Take bursts 20, 2, 3, all arriving at 0. In this order the average wait is (0 + 20 + 22)/3 = 14. In the order 2, 3, 20 it is (0 + 2 + 5)/3 ≈ 2.33."
+  },
+  {
+   "t": "h",
+   "text": "SJF: shortest job first"
+  },
+  {
+   "t": "p",
+   "text": "The convoy example shows the idea: run short jobs first. When the CPU becomes free, SJF picks the smallest burst **among the processes that have already arrived**. It is non-preemptive."
+  },
+  {
+   "t": "gantt",
+   "caption": "SJF on set S. At time 6 all others have arrived, so the order is by burst: 1, 3, 4.",
+   "unit": "ms",
+   "bars": [
+    {
+     "row": "CPU",
+     "label": "P1",
+     "from": 0,
+     "to": 6
+    },
+    {
+     "row": "CPU",
+     "label": "P3",
+     "from": 6,
+     "to": 7
+    },
+    {
+     "row": "CPU",
+     "label": "P4",
+     "from": 7,
+     "to": 10
+    },
+    {
+     "row": "CPU",
+     "label": "P2",
+     "from": 10,
+     "to": 14
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "At time 0 only P1 is there, so it runs for its full 6 ms. Do not start with P3 just because it is shortest: it has not arrived yet. Completions are P1 6, P2 14, P3 7, P4 10. The waits are 0, 9, 4, 3, and the average is 16/4 = 4 ms."
+  },
+  {
+   "t": "p",
+   "text": "Why is SJF best when all jobs arrive together? Suppose a long job runs just before a short one. Swap them. The short job starts earlier by the long burst, and the long job starts later by the short burst. The total wait goes down. Keep swapping until the jobs are sorted. For sorted bursts b₁ ≤ b₂ ≤ … ≤ bₙ:"
+  },
+  {
+   "t": "formula",
+   "text": "total waiting = (n − 1)·b₁ + (n − 2)·b₂ + … + 1·bₙ₋₁",
+   "where": "All jobs arrive at time 0, one CPU, non-preemptive. Everybody after job k waits for job k, so b₁ is counted n − 1 times."
+  },
+  {
+   "t": "h",
+   "text": "SRTF: shortest remaining time first"
+  },
+  {
+   "t": "p",
+   "text": "SRTF is preemptive SJF. At **every arrival** it compares the remaining time of the running process with the new one. When a process ends, it compares all the ready ones. The smallest remaining time gets the CPU."
+  },
+  {
+   "t": "gantt",
+   "caption": "SRTF on set S. P1 is stopped at time 1 and comes back only at time 9.",
+   "unit": "ms",
+   "bars": [
+    {
+     "row": "CPU",
+     "label": "P1",
+     "from": 0,
+     "to": 1
+    },
+    {
+     "row": "CPU",
+     "label": "P2",
+     "from": 1,
+     "to": 2
+    },
+    {
+     "row": "CPU",
+     "label": "P3",
+     "from": 2,
+     "to": 3
+    },
+    {
+     "row": "CPU",
+     "label": "P2",
+     "from": 3,
+     "to": 6
+    },
+    {
+     "row": "CPU",
+     "label": "P4",
+     "from": 6,
+     "to": 9
+    },
+    {
+     "row": "CPU",
+     "label": "P1",
+     "from": 9,
+     "to": 14
+    }
+   ]
+  },
+  {
+   "t": "table",
+   "head": [
+    "Time",
+    "What happened",
+    "Remaining times",
+    "Choice"
+   ],
+   "rows": [
+    [
+     "0",
+     "P1 arrives",
+     "P1 6",
+     "P1"
+    ],
+    [
+     "1",
+     "P2 arrives",
+     "P1 5, P2 4",
+     "P2"
+    ],
+    [
+     "2",
+     "P3 arrives",
+     "P1 5, P2 3, P3 1",
+     "P3"
+    ],
+    [
+     "3",
+     "P3 ends",
+     "P1 5, P2 3",
+     "P2"
+    ],
+    [
+     "4",
+     "P4 arrives",
+     "P1 5, P2 2, P4 3",
+     "P2 stays"
+    ],
+    [
+     "6",
+     "P2 ends",
+     "P1 5, P4 3",
+     "P4"
+    ],
+    [
+     "9",
+     "P4 ends",
+     "P1 5",
+     "P1"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "You need to stop only at arrivals and completions. Nothing can change between them. Completions are P1 14, P2 6, P3 3, P4 9. The waits are 8, 1, 0, 2, and the average is 11/4 = 2.75 ms. No other method on one CPU has a smaller average wait, if bursts are known and switching is free. If two remaining times are equal, let the running process continue, unless the question gives another rule."
+  },
+  {
+   "t": "p",
+   "text": "SJF and SRTF have two problems. A long job can **starve** if short jobs keep arriving. And the OS does not know the next burst. It can only guess from the past, with an **exponential average**:"
+  },
+  {
+   "t": "formula",
+   "text": "next guess = a × (last burst) + (1 − a) × (last guess)",
+   "where": "0 ≤ a ≤ 1. A large a trusts the most recent burst. Example: a = 0.5, first guess 10, bursts 6, 4, 8 → the guesses become 8, 6, 7."
+  },
+  {
+   "t": "h",
+   "text": "Round robin (RR)"
+  },
+  {
+   "t": "p",
+   "text": "SRTF is good for averages, but interactive users want everyone to get a turn soon. Round robin keeps the ready processes in a FIFO queue (first in, first out). The first one runs for at most one **time quantum** q. If it is not finished, it goes to the back of the queue."
+  },
+  {
+   "t": "p",
+   "text": "One detail changes answers. What if a new process arrives at the same moment a quantum ends? The usual rule is: **the new arrival enters the queue first, then the stopped process**. Follow the question if it says something else."
+  },
+  {
+   "t": "gantt",
+   "caption": "Round robin on set S with q = 2.",
+   "unit": "ms",
+   "bars": [
+    {
+     "row": "CPU",
+     "label": "P1",
+     "from": 0,
+     "to": 2
+    },
+    {
+     "row": "CPU",
+     "label": "P2",
+     "from": 2,
+     "to": 4
+    },
+    {
+     "row": "CPU",
+     "label": "P3",
+     "from": 4,
+     "to": 5
+    },
+    {
+     "row": "CPU",
+     "label": "P1",
+     "from": 5,
+     "to": 7
+    },
+    {
+     "row": "CPU",
+     "label": "P4",
+     "from": 7,
+     "to": 9
+    },
+    {
+     "row": "CPU",
+     "label": "P2",
+     "from": 9,
+     "to": 11
+    },
+    {
+     "row": "CPU",
+     "label": "P1",
+     "from": 11,
+     "to": 13
+    },
+    {
+     "row": "CPU",
+     "label": "P4",
+     "from": 13,
+     "to": 14
+    }
+   ]
+  },
+  {
+   "t": "table",
+   "head": [
+    "Time",
+    "Queue (remaining time), front first",
+    "Runs"
+   ],
+   "rows": [
+    [
+     "0",
+     "P1(6)",
+     "P1 for 2"
+    ],
+    [
+     "2",
+     "P2(4), P3(1), P1(4)",
+     "P2 for 2"
+    ],
+    [
+     "4",
+     "P3(1), P1(4), P4(3), P2(2)",
+     "P3 for 1"
+    ],
+    [
+     "5",
+     "P1(4), P4(3), P2(2)",
+     "P1 for 2"
+    ],
+    [
+     "7",
+     "P4(3), P2(2), P1(2)",
+     "P4 for 2"
+    ],
+    [
+     "9",
+     "P2(2), P1(2), P4(1)",
+     "P2 for 2"
+    ],
+    [
+     "11",
+     "P1(2), P4(1)",
+     "P1 for 2"
+    ],
+    [
+     "13",
+     "P4(1)",
+     "P4 for 1"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "At time 2, P3 arrives just as P1's quantum ends, so P3 stands before P1. At time 4, P4 stands before P2 for the same reason. P3 needs only 1 ms, so it leaves early and the next quantum starts at time 5, not 6. Always write this queue. Most round robin mistakes come from guessing it."
+  },
+  {
+   "t": "p",
+   "text": "Completions are P1 13, P2 11, P3 5, P4 14. The waits are 7, 6, 2, 7, and the average is 22/4 = 5.5 ms. That is worse than SRTF, but the average response time is only 1.5 ms."
+  },
+  {
+   "t": "p",
+   "text": "How big should q be? If q is larger than every burst, nobody is stopped, and RR becomes FCFS. If q is very small, most time goes into switching. If each switch costs s, then every q of useful work costs q + s:"
+  },
+  {
+   "t": "formula",
+   "text": "CPU efficiency = q / (q + s)          longest wait between two turns = (n − 1)·q",
+   "where": "Efficiency: every quantum is fully used. Longest wait: n ready processes and switch time ignored."
+  },
+  {
+   "t": "example",
+   "title": "Choosing the quantum",
+   "problem": "There are 6 ready processes, q = 20 ms, and a switch costs s = 5 ms. Find the CPU efficiency, and the time between the end of one turn and the start of the next for a process, (a) ignoring and (b) including switches.",
+   "steps": [
+    "Efficiency = 20 / (20 + 5) = 0.8 = 80%.",
+    "(a) The other 5 processes run once each: 5 × 20 = 100 ms.",
+    "(b) There is a switch after my turn and after each of the 5 others: 6 switches.",
+    "So 100 + 6 × 5 = 130 ms."
+   ],
+   "answer": "80%; (a) 100 ms, (b) 130 ms"
+  },
+  {
+   "t": "h",
+   "text": "Priority scheduling"
+  },
+  {
+   "t": "p",
+   "text": "Each process has a priority number, and the ready process with the highest priority runs. Check whether a **small or a large number** means high priority. Books and questions differ. It can be preemptive or non-preemptive. SJF is really priority scheduling where the priority is the burst."
+  },
+  {
+   "t": "p",
+   "text": "The danger is starvation of low-priority processes. The cure is **aging**: the priority of a process slowly rises while it waits, so at some point it must run."
+  },
+  {
+   "t": "example",
+   "title": "Preemptive priority",
+   "problem": "(arrival, burst, priority): P1 (0,5,3), P2 (1,3,1), P3 (2,4,4), P4 (3,2,2). A smaller number is a higher priority. Find the average waiting time.",
+   "steps": [
+    "Time 0: only P1. It runs.",
+    "Time 1: P2 has priority 1, better than 3. P1 stops with 4 left. P2 runs 1 to 4, and the arrivals of P3 and P4 do not beat it.",
+    "Time 4: P4 (2) beats P1 (3) and P3 (4). P4 runs 4 to 6.",
+    "Time 6: P1 runs its last 4 ms, 6 to 10. Then P3 runs 10 to 14.",
+    "TAT: P1 10, P2 3, P3 12, P4 3. WT: 5, 0, 8, 1. Sum 14."
+   ],
+   "answer": "14/4 = 3.5 ms"
+  },
+  {
+   "t": "gantt",
+   "caption": "Preemptive priority example. P1 is stopped at time 1 and continues at time 6.",
+   "unit": "ms",
+   "bars": [
+    {
+     "row": "CPU",
+     "label": "P1",
+     "from": 0,
+     "to": 1
+    },
+    {
+     "row": "CPU",
+     "label": "P2",
+     "from": 1,
+     "to": 4
+    },
+    {
+     "row": "CPU",
+     "label": "P4",
+     "from": 4,
+     "to": 6
+    },
+    {
+     "row": "CPU",
+     "label": "P1",
+     "from": 6,
+     "to": 10
+    },
+    {
+     "row": "CPU",
+     "label": "P3",
+     "from": 10,
+     "to": 14
+    }
+   ]
+  },
+  {
+   "t": "h",
+   "text": "HRRN: highest response ratio next"
+  },
+  {
+   "t": "p",
+   "text": "HRRN wants to favour short jobs without starving long ones. It is non-preemptive. When the CPU is free, it computes this ratio for each ready process, and the largest one wins:"
+  },
+  {
+   "t": "formula",
+   "text": "response ratio = (waiting time + burst) / burst",
+   "where": "Computed at the moment when the CPU becomes free. It is 1 when a job arrives and grows while the job waits."
+  },
+  {
+   "t": "p",
+   "text": "A short burst makes the ratio grow fast. But a long job's ratio also keeps growing, so it runs in the end. For set S at time 6: P2 has waited 5, ratio (5 + 4)/4 = 2.25. P3 has waited 4, ratio (4 + 1)/1 = 5. P4 has waited 2, ratio (2 + 3)/3 ≈ 1.67. P3 runs. At time 7: P2 has (6 + 4)/4 = 2.5 and P4 has (3 + 3)/3 = 2. So P2 runs before P4, although P4 is shorter. SJF would do the opposite."
+  },
+  {
+   "t": "h",
+   "text": "Several queues"
+  },
+  {
+   "t": "p",
+   "text": "A **multilevel queue** puts processes in fixed groups, for example system, interactive and batch. Each group has its own queue and its own algorithm. A process never changes its queue. The OS must also choose between the queues. Often a higher queue always goes first, or each queue gets a fixed share of the CPU time."
+  },
+  {
+   "t": "p",
+   "text": "A **multilevel feedback queue** lets processes move. A new process starts at the top with a small quantum. If it uses its full quantum, it is probably a long CPU job, so it moves down. So short jobs finish quickly without the OS knowing the burst in advance. Moving old processes up again is a form of aging."
+  },
+  {
+   "t": "graph",
+   "caption": "A multilevel feedback queue. A process that uses its whole quantum moves down one level.",
+   "nodes": [
+    {
+     "id": "n",
+     "label": "New process",
+     "x": 0,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "a",
+     "label": "Queue 0: RR, q = 4",
+     "x": 2,
+     "y": 0,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "b",
+     "label": "Queue 1: RR, q = 8",
+     "x": 2,
+     "y": 1,
+     "shape": "box"
+    },
+    {
+     "id": "c",
+     "label": "Queue 2: FCFS",
+     "x": 2,
+     "y": 2,
+     "shape": "box"
+    },
+    {
+     "id": "cpu",
+     "label": "CPU",
+     "x": 4,
+     "y": 1,
+     "shape": "box"
+    }
+   ],
+   "edges": [
+    {
+     "from": "n",
+     "to": "a",
+     "label": "",
+     "curve": 0
+    },
+    {
+     "from": "a",
+     "to": "b",
+     "label": "not finished",
+     "curve": 0
+    },
+    {
+     "from": "b",
+     "to": "c",
+     "label": "not finished",
+     "curve": 0
+    },
+    {
+     "from": "a",
+     "to": "cpu",
+     "label": "1st choice",
+     "curve": 0
+    },
+    {
+     "from": "b",
+     "to": "cpu",
+     "label": "2nd",
+     "curve": 0
+    },
+    {
+     "from": "c",
+     "to": "cpu",
+     "label": "last choice",
+     "curve": 0
+    }
+   ]
+  },
+  {
+   "t": "h",
+   "text": "When processes also do I/O"
+  },
+  {
+   "t": "p",
+   "text": "Real questions often give bursts such as CPU, I/O, CPU. Draw one row for the CPU and one for I/O. A process that does I/O is not in the ready queue, so this time is not waiting time."
+  },
+  {
+   "t": "example",
+   "title": "CPU and I/O bursts",
+   "problem": "Three processes arrive at 0. CPU, I/O, CPU bursts: P1 2, 4, 2. P2 3, 3, 2. P3 4, 2, 1. Preemptive priority: P1 highest, then P2, then P3. Every process has its own I/O device. Find completion times, CPU idle time and P2's waiting time.",
+   "steps": [
+    "P1 runs 0 to 2, then does I/O 2 to 6.",
+    "P2 runs 2 to 5, then does I/O 5 to 8.",
+    "P3 runs from 5. At 6, P1 is back and takes the CPU. P3 has 3 left.",
+    "P1 runs 6 to 8 and ends. At 8, P2 is back and runs 8 to 10 and ends.",
+    "P3 runs 10 to 13, then does I/O 13 to 15. Nobody else is left, so the CPU is idle.",
+    "P3 runs 15 to 16 and ends.",
+    "P2's waiting time = 10 − 5 (CPU) − 3 (I/O) = 2."
+   ],
+   "answer": "P1 ends at 8, P2 at 10, P3 at 16; CPU idle for 2 ms of 16 (12.5%); P2 waits 2 ms"
+  },
+  {
+   "t": "gantt",
+   "caption": "The I/O example. The CPU is idle only when every remaining process is doing I/O.",
+   "unit": "ms",
+   "bars": [
+    {
+     "row": "CPU",
+     "label": "P1",
+     "from": 0,
+     "to": 2
+    },
+    {
+     "row": "CPU",
+     "label": "P2",
+     "from": 2,
+     "to": 5
+    },
+    {
+     "row": "CPU",
+     "label": "P3",
+     "from": 5,
+     "to": 6
+    },
+    {
+     "row": "CPU",
+     "label": "P1",
+     "from": 6,
+     "to": 8
+    },
+    {
+     "row": "CPU",
+     "label": "P2",
+     "from": 8,
+     "to": 10
+    },
+    {
+     "row": "CPU",
+     "label": "P3",
+     "from": 10,
+     "to": 13
+    },
+    {
+     "row": "CPU",
+     "label": "idle",
+     "from": 13,
+     "to": 15,
+     "hl": true
+    },
+    {
+     "row": "CPU",
+     "label": "P3",
+     "from": 15,
+     "to": 16
+    },
+    {
+     "row": "P1 I/O",
+     "label": "I/O",
+     "from": 2,
+     "to": 6
+    },
+    {
+     "row": "P2 I/O",
+     "label": "I/O",
+     "from": 5,
+     "to": 8
+    },
+    {
+     "row": "P3 I/O",
+     "label": "I/O",
+     "from": 13,
+     "to": 15
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "This also shows why we keep many processes in memory. If each one waits for I/O a fraction p of the time, and they are independent, all n wait together with probability pⁿ. So the CPU is busy for a fraction **1 − pⁿ**. With p = 0.8, four processes give 1 − 0.8⁴ ≈ 0.59, but one gives only 0.2."
+  },
+  {
+   "t": "h",
+   "text": "Comparison on the same set"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Algorithm",
+    "Average TAT",
+    "Average WT",
+    "Average RT"
+   ],
+   "rows": [
+    [
+     "FCFS",
+     "8.5",
+     "5",
+     "5"
+    ],
+    [
+     "SJF",
+     "7.5",
+     "4",
+     "4"
+    ],
+    [
+     "SRTF",
+     "6.25",
+     "2.75",
+     "0.5"
+    ],
+    [
+     "RR, q = 2",
+     "9",
+     "5.5",
+     "1.5"
+    ],
+    [
+     "HRRN",
+     "7.75",
+     "4.25",
+     "4.25"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The numbers are for set S only, but the pattern is typical. SRTF has the best average wait. RR has a poor average wait but a quick first response."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Algorithm",
+    "Preemptive?",
+    "Starvation?"
+   ],
+   "rows": [
+    [
+     "FCFS",
+     "Never",
+     "No"
+    ],
+    [
+     "SJF",
+     "No",
+     "Yes, long jobs"
+    ],
+    [
+     "SRTF",
+     "Yes",
+     "Yes, long jobs"
+    ],
+    [
+     "Round robin",
+     "Yes",
+     "No"
+    ],
+    [
+     "Priority",
+     "Either",
+     "Yes, without aging"
+    ],
+    [
+     "HRRN",
+     "No",
+     "No"
+    ]
+   ]
+  },
+  {
+   "t": "note",
+   "title": "Before you write the answer",
+   "text": "Did you subtract the arrival time? Did you run only jobs that had arrived? Is a small number high or low priority? In RR, if the same process continues because the queue is empty, no process switch happens."
+  },
+  {
+   "t": "check",
+   "q": "Bursts 5, 1, 3, 2 all arrive at 0. What is the average waiting time with SJF?",
+   "a": "Sorted: 1, 2, 3, 5. Total = 3 × 1 + 2 × 2 + 1 × 3 = 10. Average 10/4 = 2.5."
+  },
+  {
+   "t": "check",
+   "q": "The sum of completion times of 5 jobs is 60, the sum of arrivals is 10, and the sum of bursts is 25. There is no I/O. Find the average TAT and WT.",
+   "a": "Average TAT = (60 − 10)/5 = 10. Average WT = 10 − 25/5 = 5."
+  },
+  {
+   "t": "check",
+   "q": "In round robin, q is larger than the longest burst. Which algorithm does it behave like?",
+   "a": "FCFS. No process is ever stopped by the timer."
+  },
+  {
+   "t": "check",
+   "q": "At time 20 the CPU is free. X arrived at 8 with burst 6. Y arrived at 15 with burst 2. Which runs next under HRRN?",
+   "a": "X: (12 + 6)/6 = 3. Y: (5 + 2)/2 = 3.5. Y runs."
+  },
+  {
+   "t": "check",
+   "q": "In the SRTF table, why does P2 continue at time 4 when P4 arrives?",
+   "a": "P2 has 2 ms left and P4 needs 3 ms. SRTF compares remaining time, not the original burst."
+  }
+ ]
+}

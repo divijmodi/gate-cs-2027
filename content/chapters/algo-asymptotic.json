@@ -1,0 +1,647 @@
+{
+ "id": "algo-asymptotic",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "The problem: which program is faster?"
+  },
+  {
+   "t": "p",
+   "text": "You have two programs that do the same job. You could run both and look at a clock. But the answer changes with the computer, the language and the input. We want to compare the **methods**, not the machines."
+  },
+  {
+   "t": "p",
+   "text": "So we count **steps**. A step is one simple operation: an addition, a comparison, an array access, an assignment. We write the number of steps as a function of the **input size n** (for example, the number of items in an array). Then we ask only one question: how fast does this function grow when n becomes large?"
+  },
+  {
+   "t": "p",
+   "text": "Before we start, here are the symbols used on this page:"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**log₂ n** is the power you must give to 2 to get n. log₂ 8 = 3 because 2³ = 8. It is also the number of times you can halve n before you reach 1: 8 → 4 → 2 → 1 (exact when n is a power of 2, rounded otherwise). When no base is written in algorithm questions, read log as base 2.",
+    "**log log n** means the log of the log. log₂ log₂ 65536 = log₂ 16 = 4.",
+    "**Log rules:** log(ab) = log a + log b, log(a/b) = log a − log b, log(a^k) = k·log a.",
+    "**⌈x⌉** (ceiling) rounds up and **⌊x⌋** (floor) rounds down: ⌈3.2⌉ = 4, ⌊3.2⌋ = 3.",
+    "**n!** (n factorial) = 1·2·3·...·n, so 4! = 24. **√n** = n^(1/2).",
+    "**Σ** means \"add all of these\". **∞** means infinity. **x → ∞** means that x grows without any limit. **ε** (epsilon) stands for a small positive constant."
+   ]
+  },
+  {
+   "t": "table",
+   "head": [
+    "n",
+    "log₂ n",
+    "n log₂ n",
+    "n²",
+    "2ⁿ"
+   ],
+   "rows": [
+    [
+     "10",
+     "3.3",
+     "33",
+     "100",
+     "1024"
+    ],
+    [
+     "100",
+     "6.6",
+     "664",
+     "10,000",
+     "about 10³⁰"
+    ],
+    [
+     "1000",
+     "10",
+     "9966",
+     "1,000,000",
+     "about 10³⁰¹"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Suppose a computer does 10⁸ steps per second and n = 10⁶. A method with n log₂ n steps needs about 0.2 seconds. A method with n² steps needs about 2.8 hours. No faster computer closes a gap like this for all n. That is why growth matters more than constant factors."
+  },
+  {
+   "t": "h",
+   "text": "Big-O, Ω and Θ: bounds with a constant"
+  },
+  {
+   "t": "p",
+   "text": "Take f(n) = n² + 6n + 8. For large n the n² part is far bigger than the rest. We want to say \"f grows like n²\" and be exact about it. We do this by trapping f between two copies of n²."
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox=\"0 0 660 340\" width=\"660\" height=\"340\"><path d=\"M50 20V290H500\" class=\"ed\"/><path d=\"M298 290V206\" class=\"ed da\"/><path d=\"M50.0 290.0L65.5 289.7L81.0 288.7L96.5 287.0L112.0 284.8L127.5 281.8L143.0 278.2L158.5 273.9L174.0 269.0L189.5 263.4L205.0 257.2L220.5 250.3L236.0 242.8L251.5 234.5L267.0 225.7L282.5 216.2L298.0 206.0L313.5 195.2L329.0 183.7L344.5 171.5L360.0 158.8L375.5 145.3L391.0 131.2L406.5 116.4L422.0 101.0L437.5 84.9L453.0 68.2L468.5 50.8L484.0 32.8\" class=\"ed\"/><path d=\"M50.0 276.0L65.5 273.3L81.0 270.3L96.5 267.1L112.0 263.8L127.5 260.1L143.0 256.3L158.5 252.3L174.0 248.0L189.5 243.5L205.0 238.8L220.5 233.9L236.0 228.8L251.5 223.4L267.0 217.8L282.5 212.0L298.0 206.0L313.5 199.8L329.0 193.3L344.5 186.6L360.0 179.8L375.5 172.6L391.0 165.3L406.5 157.8L422.0 150.0L437.5 142.0L453.0 133.8L468.5 125.4L484.0 116.8\" class=\"ed eh\"/><path d=\"M50.0 290.0L65.5 289.9L81.0 289.6L96.5 289.0L112.0 288.3L127.5 287.3L143.0 286.1L158.5 284.6L174.0 283.0L189.5 281.1L205.0 279.1L220.5 276.8L236.0 274.3L251.5 271.5L267.0 268.6L282.5 265.4L298.0 262.0L313.5 258.4L329.0 254.6L344.5 250.5L360.0 246.3L375.5 241.8L391.0 237.1L406.5 232.1L422.0 227.0L437.5 221.6L453.0 216.1L468.5 210.3L484.0 204.3\" class=\"ed\"/><circle cx=\"298\" cy=\"206\" r=\"5\" class=\"ah\"/><text x=\"50\" y=\"310\" text-anchor=\"middle\" class=\"el\">0</text><text x=\"112\" y=\"310\" text-anchor=\"middle\" class=\"el\">1</text><text x=\"174\" y=\"310\" text-anchor=\"middle\" class=\"el\">2</text><text x=\"236\" y=\"310\" text-anchor=\"middle\" class=\"el\">3</text><text x=\"298\" y=\"310\" text-anchor=\"middle\" class=\"el\">4</text><text x=\"360\" y=\"310\" text-anchor=\"middle\" class=\"el\">5</text><text x=\"422\" y=\"310\" text-anchor=\"middle\" class=\"el\">6</text><text x=\"484\" y=\"310\" text-anchor=\"middle\" class=\"el\">7</text><text x=\"494\" y=\"37.75\">3·n² (upper)</text><text x=\"494\" y=\"121.75\">f(n) = n² + 6n + 8</text><text x=\"494\" y=\"209.25\">1·n² (lower)</text><text x=\"298\" y=\"332\" text-anchor=\"middle\">n₀ = 4</text><text x=\"60\" y=\"22\" class=\"el\">steps</text><text x=\"530\" y=\"310\" class=\"el\">n</text></svg>",
+   "caption": "The red curve f(n) = n² + 6n + 8 lies above n² always. From n = 4 onwards it also lies below 3n². So f is trapped between 1·n² and 3·n² for every n ≥ 4."
+  },
+  {
+   "t": "p",
+   "text": "Read the picture from n = 4 to the right. At n = 4, f(4) = 16 + 24 + 8 = 48 and 3·4² = 48, so the curves meet. After that 3n² stays on top. The part before n = 4 is ignored, because we care only about large n."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**f = O(g)** (\"big O\", upper bound): there are constants c > 0 and n₀ such that f(n) ≤ c·g(n) for all n ≥ n₀. In words: f grows **no faster** than g.",
+    "**f = Ω(g)** (\"omega\", lower bound): f(n) ≥ c·g(n) for all n ≥ n₀, for some c > 0. f grows **no slower** than g.",
+    "**f = Θ(g)** (\"theta\", both): f = O(g) and f = Ω(g). They grow at the **same rate**. In the picture c₁ = 1, c₂ = 3, n₀ = 4 prove f = Θ(n²).",
+    "**f = o(g)** (\"little o\"): f/g → 0. f grows **strictly slower**. Example: n = o(n²).",
+    "**f = ω(g)** (\"little omega\"): f/g → ∞. f grows **strictly faster**. Example: n² = ω(n)."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Think of them as ≤, ≥, =, < and > for growth. But the \"=\" sign in f = O(g) is not a real equality. n = O(n²) is true, and n² = O(n) is false. O is only an upper bound, so it may be loose."
+  },
+  {
+   "t": "formula",
+   "text": "lim f/g = 0 → f = o(g)      lim f/g = c > 0 → f = Θ(g)      lim f/g = ∞ → f = ω(g)",
+   "where": "Limit as n → ∞. Valid when the limit exists. If f = o(g) then also f = O(g); if f = ω(g) then also f = Ω(g)."
+  },
+  {
+   "t": "p",
+   "text": "Why it works: if f/g gets close to a constant c, then for large n it stays between c/2 and 2c. Those are your two constants for Θ."
+  },
+  {
+   "t": "example",
+   "title": "Proving Θ from the definition",
+   "problem": "Show that f(n) = 5n² + 3n + 20 is Θ(n²). Find c₁, c₂ and the smallest integer n₀ for c₁ = 5, c₂ = 6.",
+   "steps": [
+    "Lower bound: 5n² + 3n + 20 ≥ 5n² for every n ≥ 0, so c₁ = 5 works.",
+    "Upper bound: we need 5n² + 3n + 20 ≤ 6n², which is the same as 3n + 20 ≤ n².",
+    "n = 6: 3·6 + 20 = 38, but n² = 36. Not enough.",
+    "n = 7: 3·7 + 20 = 41 and n² = 49. True, and n² grows faster than 3n + 20 after this."
+   ],
+   "answer": "f = Θ(n²) with c₁ = 5, c₂ = 6, n₀ = 7"
+  },
+  {
+   "t": "p",
+   "text": "You do not go back to the definition every time. These rules follow from it and are used all the time:"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Drop constant factors and smaller terms.** 7n³ + 100n² + 5 = Θ(n³).",
+    "**Product:** if f₁ = O(g₁) and f₂ = O(g₂), then f₁·f₂ = O(g₁·g₂). A loop of n rounds with a body of log n steps costs n·log n.",
+    "**Chain (transitive):** if f = O(g) and g = O(h), then f = O(h). The same holds for Ω, Θ, o and ω.",
+    "**Turning around:** f = O(g) means exactly the same as g = Ω(f). f = o(g) means the same as g = ω(f). Θ works in both directions: f = Θ(g) gives g = Θ(f).",
+    "**Strict excludes equal:** if f = o(g), then f is O(g) but it is not Θ(g)."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Worst case is not the same as big-O"
+  },
+  {
+   "t": "p",
+   "text": "Two different ideas are often mixed. **Worst case, best case, average case** say **which input** of size n you look at. **O, Ω, Θ** say **what kind of bound** you give for a function. First pick the input, then you have a function of n, then you bound it."
+  },
+  {
+   "t": "p",
+   "text": "Linear search looks at items one by one. Its worst case is n steps (the key is last or missing). You may say the worst case is Θ(n), or O(n), or Ω(n). All are correct. Its best case is 1 step, Θ(1). So it is wrong to say \"linear search takes Θ(n) on every input\", but right to say \"it is O(n) on every input\"."
+  },
+  {
+   "t": "p",
+   "text": "Two more words you will meet. The **average case** is the mean number of steps over all inputs of size n. It needs an assumption about how likely each input is. The **amortised cost** looks at a long sequence of operations: total cost in the worst case, divided by the number of operations. Example: an array that is full is copied to an array of double size. While you add n items, the copies move 1 + 2 + 4 + ... < 2n items in total. So all n additions together cost less than 3n steps, which is Θ(1) amortised for each, although a single unlucky addition costs Θ(n)."
+  },
+  {
+   "t": "h",
+   "text": "The growth order you must know"
+  },
+  {
+   "t": "formula",
+   "text": "1 < log log n < log n < (log n)²  < √n < n < n log n < n² < n³ < 2ⁿ < 3ⁿ < n! < nⁿ",
+   "where": "< here means \"grows strictly slower\" (little o). In general every constant power (log n)^k is below every n^ε with ε > 0, and every constant power n^k is below every c^n with c > 1."
+  },
+  {
+   "t": "p",
+   "text": "**Why is any power of log below any power of n?** Put n = 2^m. Then (log n)^k = m^k and n^ε = 2^(εm). This is a polynomial in m against an exponential in m, and the exponential wins, however small ε is."
+  },
+  {
+   "t": "p",
+   "text": "**Why 2ⁿ < n! < nⁿ?** All three are products of n numbers. In 2ⁿ every factor is 2. In n! the factors are 1, 2, 3, ..., n, and most of them are much larger than 2, so n!/2ⁿ → ∞ (already 4! = 24 > 2⁴ = 16). In nⁿ every factor is n. The quotient n!/nⁿ = (1/n)·(2/n)·...·(n/n) is at most 1/n, so it goes to 0."
+  },
+  {
+   "t": "p",
+   "text": "**Useful log facts**, each with the reason:"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "2^(log₂ n) = n, because log₂ n is by definition the power of 2 that gives n.",
+    "a^(log_b n) = n^(log_b a). Take log_b of both sides: both give (log_b n)·(log_b a). Example: 4^(log₂ n) = n².",
+    "The base of a log does not matter in O: log_a n = log_b n / log_b a, only a constant factor.",
+    "The base of an exponential **does** matter: 2^(2n) = 4ⁿ, and 4ⁿ/2ⁿ = 2ⁿ → ∞. So 4ⁿ is not O(2ⁿ). But 2^(n+1) = 2·2ⁿ is O(2ⁿ).",
+    "log(n!) = Θ(n log n). Upper bound: log(n!) = log 1 + ... + log n ≤ n log n. Lower bound: the biggest n/2 terms are each at least log(n/2), so the sum is at least (n/2)·log(n/2)."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Shortcut: compare the logs"
+  },
+  {
+   "t": "p",
+   "text": "When functions have strange powers, take log₂ of both and look at the **difference** of the logs. If the difference goes to infinity, the one with the bigger log grows strictly faster. If the difference stays between two constants, they are Θ of each other."
+  },
+  {
+   "t": "note",
+   "title": "Do not drop constants after taking logs",
+   "text": "log of 2ⁿ is n and log of 4ⁿ is 2n. These logs are Θ of each other, but 4ⁿ grows strictly faster than 2ⁿ. Their difference is n, which goes to infinity. Always use the difference."
+  },
+  {
+   "t": "example",
+   "title": "Ordering unusual functions",
+   "problem": "Arrange by increasing growth: (log n)^(log n), n³, 2^(√(log n)), (log n)⁵. All logs have base 2.",
+   "steps": [
+    "Write L = log₂ n and take log₂ of each function.",
+    "(log n)^(log n) → L·log L.   n³ → 3L.   2^(√(log n)) → √L.   (log n)⁵ → 5·log L.",
+    "For large L: 5 log L < √L < 3L < L log L, and each gap grows to infinity.",
+    "So the functions are in the same order."
+   ],
+   "answer": "(log n)⁵, 2^(√(log n)), n³, (log n)^(log n)"
+  },
+  {
+   "t": "h",
+   "text": "Is a statement true for every function f?"
+  },
+  {
+   "t": "p",
+   "text": "Some questions give a rule about **any** positive function f and ask if it always holds. One counterexample is enough to kill it. So test the rule with four standard functions, one from each family: a log, n, a power, and an exponential."
+  },
+  {
+   "t": "table",
+   "head": [
+    "f(n)",
+    "f(2n)",
+    "f(n²)",
+    "f(n)²"
+   ],
+   "rows": [
+    [
+     "log₂ n",
+     "log₂ n + 1",
+     "2·log₂ n",
+     "(log₂ n)²"
+    ],
+    [
+     "n",
+     "2n",
+     "n²",
+     "n²"
+    ],
+    [
+     "n²",
+     "4n²",
+     "n⁴",
+     "n⁴"
+    ],
+    [
+     "2ⁿ",
+     "4ⁿ",
+     "2^(n²)",
+     "4ⁿ"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Read the table. \"f(2n) = Θ(f(n))\" is true in the first three rows and false for 2ⁿ, so it is not a general rule. Now compare the last two columns. For log n, f(n²) is smaller than f(n)². For powers they are equal. For 2ⁿ, f(n²) is far larger. So no single one of O, Ω, o or Θ holds between them for all f. If the four functions do not break a rule, try to prove it from the definition, and also think of functions that jump up and down and of functions that get smaller, such as 1/n. Example: \"f = O(f²)\" passes all four tests, but it fails for f(n) = 1/n, because f² = 1/n² is much smaller than f."
+  },
+  {
+   "t": "h",
+   "text": "Counting loops"
+  },
+  {
+   "t": "p",
+   "text": "To find the time of a loop, count how often the body runs. Three patterns cover most questions."
+  },
+  {
+   "t": "p",
+   "text": "**Pattern 1: the variable is multiplied.** In `for (i=1; i<n; i=2*i)` the variable goes 1, 2, 4, 8, ... After k rounds i = 2^k. It stops when 2^k ≥ n, so k = ⌈log₂ n⌉. This is Θ(log n). For n = 16 the values used are 1, 2, 4, 8: four rounds."
+  },
+  {
+   "t": "p",
+   "text": "**Pattern 2: the variable is squared.** In `for (i=2; i<n; i=i*i)` the **exponent** doubles each time: 2¹, 2², 2⁴, 2⁸. So the exponent needs about log₂(log₂ n) doublings to reach log₂ n. This is Θ(log log n)."
+  },
+  {
+   "t": "cells",
+   "rows": [
+    {
+     "label": "i = 2i",
+     "cells": [
+      {
+       "v": "1"
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "4"
+      },
+      {
+       "v": "8"
+      },
+      {
+       "v": "16",
+       "hl": true
+      }
+     ]
+    },
+    {
+     "label": "i = i²",
+     "cells": [
+      {
+       "v": "2"
+      },
+      {
+       "v": "4"
+      },
+      {
+       "v": "16"
+      },
+      {
+       "v": "256"
+      },
+      {
+       "v": "65536",
+       "hl": true
+      }
+     ]
+    }
+   ],
+   "caption": "Both loops do four rounds, but the doubling loop only reaches n = 16 and the squaring loop reaches n = 65536. The highlighted value is where the loop stops."
+  },
+  {
+   "t": "p",
+   "text": "**Pattern 3: nested loops.** Do not just multiply the maximum values. Write the inner count for each outer value, then **add**."
+  },
+  {
+   "t": "code",
+   "code": "while (n > 1) {\n  for (j = 0; j < n; j++) x++;   // n steps now\n  n = n / 2;\n}"
+  },
+  {
+   "t": "p",
+   "text": "The outer loop runs log n times and the inner loop at most n times, so O(n log n) is a true upper bound. But it is not tight. The inner work is n, then n/2, then n/4, ... Look at the bars:"
+  },
+  {
+   "t": "cells",
+   "unit": 26,
+   "rows": [
+    {
+     "label": "round 1",
+     "cells": [
+      {
+       "v": "16",
+       "w": 16,
+       "hl": true
+      }
+     ]
+    },
+    {
+     "label": "round 2",
+     "cells": [
+      {
+       "v": "8",
+       "w": 8
+      }
+     ]
+    },
+    {
+     "label": "round 3",
+     "cells": [
+      {
+       "v": "4",
+       "w": 4
+      }
+     ]
+    },
+    {
+     "label": "round 4",
+     "cells": [
+      {
+       "v": "2",
+       "w": 2
+      }
+     ]
+    }
+   ],
+   "caption": "Work done in each round when n = 16, drawn to scale. The first bar is 16 long. All the later bars together are shorter than the first bar."
+  },
+  {
+   "t": "p",
+   "text": "n + n/2 + n/4 + ... is a **geometric sum**. It is always less than 2n, because each bar is half of the one before and the rest can never fill more than one extra n. So the time is Θ(n). In a geometric sum only the largest term matters."
+  },
+  {
+   "t": "p",
+   "text": "Sums you need:"
+  },
+  {
+   "t": "formula",
+   "text": "1 + 2 + ... + n = n(n+1)/2 = Θ(n²)\n1² + 2² + ... + n² = n(n+1)(2n+1)/6 = Θ(n³)\n1^k + 2^k + ... + n^k = Θ(n^(k+1))\n1 + 2 + 4 + ... + 2^k = 2^(k+1) − 1\n1 + 1/2 + 1/3 + ... + 1/n = Θ(log n)",
+   "where": "The third line holds for constant k > −1. The last one is the harmonic sum."
+  },
+  {
+   "t": "p",
+   "text": "Why is the harmonic sum Θ(log n)? Group the terms: 1, then (1/2 + 1/3), then (1/4 + ... + 1/7), and so on. Each group starts at 1/2^j and has 2^j terms, so each full group is at most 1 and more than 1/2. There are about log₂ n groups."
+  },
+  {
+   "t": "example",
+   "title": "A loop with step i",
+   "problem": "How many times does x++ run, in Θ form? `for (i=1; i<=n; i++) for (j=1; j<=n; j=j+i) x++;`",
+   "steps": [
+    "For a fixed i, j takes the values 1, 1+i, 1+2i, ... up to n. That is ⌈n/i⌉ rounds.",
+    "Add over all i: ⌈n/1⌉ + ⌈n/2⌉ + ... + ⌈n/n⌉.",
+    "Without the rounding this is n·(1 + 1/2 + ... + 1/n) = n·Θ(log n). Rounding adds at most 1 per term, at most n in total.",
+    "Check with n = 8: 8+4+3+2+2+2+2+1 = 24."
+   ],
+   "answer": "Θ(n log n). The answer n² from \"two nested loops\" is wrong"
+  },
+  {
+   "t": "p",
+   "text": "Here are more loops that look alike but differ. The column on the right gives the exact count for n = 100, so you can check yourself:"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Loop",
+    "Rounds of the innermost body",
+    "Order",
+    "n = 100"
+   ],
+   "rows": [
+    [
+     "for (i=n; i>0; i=i/2)",
+     "⌊log₂ n⌋ + 1",
+     "Θ(log n)",
+     "7"
+    ],
+    [
+     "for (i=1; i*i<=n; i++)",
+     "⌊√n⌋",
+     "Θ(√n)",
+     "10"
+    ],
+    [
+     "for (i=1, s=1; s<=n; i++, s=s+i)",
+     "largest k with k(k+1)/2 ≤ n",
+     "Θ(√n)",
+     "13"
+    ],
+    [
+     "for (i=n; i>2; i=√i)",
+     "about log₂ log₂ n",
+     "Θ(log log n)",
+     "3"
+    ],
+    [
+     "i from 1 to n, j from 1 to i",
+     "n(n+1)/2",
+     "Θ(n²)",
+     "5050"
+    ],
+    [
+     "i from 1 to n, j from 1 to i, k from 1 to j",
+     "n(n+1)(n+2)/6",
+     "Θ(n³)",
+     "171,700"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "In the third loop, s takes the values 1, 3, 6, 10, ... After k rounds s is about k²/2, so it passes n when k is about √(2n). The loop variable grows by adding, but s grows faster. Always ask: **which value is tested, and how does it grow?**"
+  },
+  {
+   "t": "h",
+   "text": "Space complexity"
+  },
+  {
+   "t": "p",
+   "text": "**Space complexity** is the memory needed, as a function of n. Questions usually mean **extra** (auxiliary) space, which does not count the input itself. A few variables are O(1). An extra array of n items is O(n)."
+  },
+  {
+   "t": "p",
+   "text": "For recursion, each call that has not returned yet keeps a frame on the stack. So what matters is how many calls are **alive at the same time**, not how many calls happen in total."
+  },
+  {
+   "t": "tree",
+   "root": {
+    "label": "f(4)",
+    "children": [
+     {
+      "label": "f(3)",
+      "children": [
+       {
+        "label": "f(2)",
+        "children": [
+         {
+          "label": "f(1)",
+          "hl": true
+         },
+         {
+          "label": "f(0)"
+         }
+        ],
+        "hl": true
+       },
+       {
+        "label": "f(1)"
+       }
+      ],
+      "hl": true
+     },
+     {
+      "label": "f(2)",
+      "children": [
+       {
+        "label": "f(1)"
+       },
+       {
+        "label": "f(0)"
+       }
+      ]
+     }
+    ],
+    "hl": true
+   },
+   "caption": "Calls made by a recursive Fibonacci function f with f(4) at the top. There are 9 calls in total, but at most 4 are alive together, for example the highlighted path f(4), f(3), f(2), f(1)."
+  },
+  {
+   "t": "formula",
+   "text": "extra space of recursion = maximum depth × space per call",
+   "where": "When every call uses about the same space. If the calls use different space, add the space along the most expensive root-to-leaf path."
+  },
+  {
+   "t": "p",
+   "text": "So the simple recursive Fibonacci takes exponential time but only O(n) space."
+  },
+  {
+   "t": "example",
+   "title": "Recursion that also makes an array",
+   "problem": "A function g(n) makes a local array of n items, fills it, then calls g(n/2) twice, one after the other. The array is freed when the call returns. Find the time and the extra space. g(1) makes no more calls.",
+   "steps": [
+    "Time: T(n) = 2T(n/2) + n. There are log n + 1 levels and each level costs n in total. So T(n) = Θ(n log n).",
+    "Space: when the first g(n/2) returns, its array is freed. Then the second one starts. So the two never use memory together.",
+    "Along one path of calls the arrays are n + n/2 + n/4 + ... + 1 < 2n.",
+    "Check with n = 16: all arrays ever made have 80 items in total, but at most 16+8+4+2+1 = 31 exist together."
+   ],
+   "answer": "Time Θ(n log n), extra space Θ(n)"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Algorithm",
+    "Extra space",
+    "Reason"
+   ],
+   "rows": [
+    [
+     "Merge sort (array)",
+     "O(n)",
+     "temporary array for merging"
+    ],
+    [
+     "Heapsort",
+     "O(1)",
+     "works inside the array (loop version of heapify)"
+    ],
+    [
+     "Quicksort",
+     "O(n) worst",
+     "stack depth can be n; it is O(log n) if you recurse on the smaller part and loop on the larger"
+    ],
+    [
+     "BFS, DFS",
+     "O(V)",
+     "queue or stack, and visited marks; V = number of vertices"
+    ],
+    [
+     "Floyd-Warshall",
+     "O(V²)",
+     "one distance matrix, overwritten"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Traps"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "f = O(g) does not mean equal growth. It is only \"no faster than\".",
+    "f = O(g) does **not** give 2^f = O(2^g). Take f = 2n and g = n: 2n = O(n), but 4ⁿ is not O(2ⁿ).",
+    "Two functions may not be comparable. Let g(n) = n² for even n and 1 for odd n. Then n is not O(g) (odd n break it) and n is not Ω(g) (even n break it).",
+    "f + g = Θ(max(f, g)) for positive functions. So for code blocks placed one after the other, keep the largest."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**\"Arrange these functions by growth.\"** First simplify: 2^(log₂ n) = n, 4^(log₂ n) = n², log(n!) → n log n. Then use the growth order. If a function has a variable in the base and in the power, take log₂ of all of them and look at the differences. This fails if you drop constant factors after taking logs: 2ⁿ and 4ⁿ would look equal.",
+    "**\"Here is some code; which statements about f1 and f2 are true?\"** Write each count as a sum, find its Θ, then test every option. If both have the same order, then Θ, O and Ω are all true, and o and ω are both false. A looser upper bound is also true: Θ(n) is also O(n²).",
+    "**\"Which statement holds for all functions f?\"** Try log n, n, n² and 2ⁿ, and also 1/n if f may get smaller. One failure removes the option, but passing the tests is not a proof. Read the words \"when f is a polynomial\" or \"when f is exponential\" with care: then you test only that family.",
+    "**\"What is the time of this loop?\"** Ask how the tested value changes: + constant → n rounds, × constant → log n, squared → log log n. For nested loops, add the inner counts. Multiplying is right only when the inner count is the same in every round.",
+    "**\"What is the extra space?\"** For recursion, take the chain of open calls that uses the most memory (often the deepest one) and add the space of the calls on it. The total number of calls does not matter."
+   ]
+  },
+  {
+   "t": "summary",
+   "items": [
+    "We count basic steps as a function of the input size n and compare how fast the functions grow, ignoring constant factors.",
+    "f = O(g) means f grows no faster than g, f = Ω(g) means no slower, and f = Θ(g) means both, so the same rate.",
+    "f = o(g) means f/g → 0 (strictly slower), and f = ω(g) means f/g → ∞ (strictly faster).",
+    "Growth order: 1 < log log n < log n < (log n)² < √n < n < n log n < n² < n³ < 2ⁿ < 3ⁿ < n! < nⁿ.",
+    "Useful facts: log(n!) = Θ(n log n), 2^(log₂ n) = n, a^(log_b n) = n^(log_b a). The base of a log does not matter in O, but the base of an exponential does.",
+    "To compare strange functions, take logs and look at the difference of the logs; if it goes to ∞, the one with the larger log grows strictly faster.",
+    "Loops: doubling i gives Θ(log n), squaring i gives Θ(log log n), and for nested loops you add the inner counts.",
+    "n + n/2 + n/4 + ... < 2n, so it is Θ(n), and 1 + 1/2 + ... + 1/n = Θ(log n).",
+    "Worst case says which input you look at; O, Ω and Θ say which kind of bound you give. Any of the three can be used for the worst case.",
+    "Extra space of recursion = maximum depth × space per call if all calls use about the same space; otherwise add the space along the most expensive chain of open calls. The total number of calls does not matter.",
+    "Main traps: O is only an upper bound, f = O(g) does not give 2^f = O(2^g), and a halving loop with n steps inside is n log n only if the inner count does not shrink."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Check yourself"
+  },
+  {
+   "t": "check",
+   "q": "Is n^(0.01) or (log n)^100 larger for very large n?",
+   "a": "n^(0.01). Every constant power of log n grows slower than every positive power of n. With n = 2^m we compare 2^(0.01m) with m^100, and the exponential wins (only for very large m)."
+  },
+  {
+   "t": "check",
+   "q": "How many times does x++ run? for (i=1; i<=n; i=2*i) for (j=1; j<=i; j++) x++; Take n = 64, then give Θ.",
+   "a": "The inner loop runs i times: 1 + 2 + 4 + ... + 64 = 127. In general it is a geometric sum below 2n, so Θ(n)."
+  },
+  {
+   "t": "check",
+   "q": "Same question for: for (i=n; i>=1; i=i/2) for (j=1; j<=n; j++) x++; with n = 64 and integer division.",
+   "a": "Now the inner loop always runs n times. i takes 64, 32, 16, 8, 4, 2, 1, which is 7 values. 7·64 = 448. In general Θ(n log n). Compare with the previous one: here the inner count does not shrink."
+  },
+  {
+   "t": "check",
+   "q": "True or false: \"The worst case of insertion sort is Ω(n²), so insertion sort takes at least about n² steps on every input.\"",
+   "a": "False. The first part is true: the worst-case function is Ω(n²). But that speaks only about the worst input of each size. On sorted input insertion sort takes Θ(n) steps."
+  },
+  {
+   "t": "check",
+   "q": "Is log(n²) = Θ(log n)? Is (log n)² = Θ(log n)?",
+   "a": "log(n²) = 2 log n, so yes. (log n)² / log n = log n → ∞, so no: (log n)² grows strictly faster."
+  }
+ ]
+}

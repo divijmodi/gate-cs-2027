@@ -1,0 +1,1048 @@
+{
+ "id": "disc-graph-connectivity",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "Why graphs?"
+  },
+  {
+   "t": "p",
+   "text": "Cities joined by roads, computers joined by cables, people who know each other. In all of these there are **things** and **links between pairs of things**. A graph keeps only that. The things are **vertices** and the links are **edges**. Once a problem is a graph, the same rules answer it every time."
+  },
+  {
+   "t": "graph",
+   "nodes": [
+    {
+     "id": "A",
+     "label": "A",
+     "x": 0,
+     "y": 0
+    },
+    {
+     "id": "B",
+     "label": "B",
+     "x": 0,
+     "y": 1
+    },
+    {
+     "id": "C",
+     "label": "C",
+     "x": 1,
+     "y": 0.5
+    },
+    {
+     "id": "D",
+     "label": "D",
+     "x": 2,
+     "y": 0.5
+    },
+    {
+     "id": "E",
+     "label": "E",
+     "x": 3,
+     "y": 0
+    },
+    {
+     "id": "F",
+     "label": "F",
+     "x": 3,
+     "y": 1
+    }
+   ],
+   "edges": [
+    {
+     "from": "A",
+     "to": "B",
+     "dir": false
+    },
+    {
+     "from": "A",
+     "to": "C",
+     "dir": false
+    },
+    {
+     "from": "B",
+     "to": "C",
+     "dir": false
+    },
+    {
+     "from": "C",
+     "to": "D",
+     "dir": false,
+     "hl": true
+    },
+    {
+     "from": "D",
+     "to": "E",
+     "dir": false
+    },
+    {
+     "from": "D",
+     "to": "F",
+     "dir": false
+    },
+    {
+     "from": "E",
+     "to": "F",
+     "dir": false
+    }
+   ],
+   "caption": "The main graph of this chapter: 6 vertices, 7 edges. The highlighted edge C–D is the only link between the two halves."
+  },
+  {
+   "t": "p",
+   "text": "Words you need, using this picture:"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Simple graph**: no loops, and at most one edge between two vertices. **Undirected**: edges have no arrow. Always read which kind the question gives you: many rules below need a simple graph.",
+    "**Degree** of a vertex = number of edges at it. Here deg(A) = 2 and deg(C) = 3.",
+    "**Walk**: move along edges, repeats allowed. **Path**: no vertex repeats. **Cycle**: a path that comes back to its start, with at least 3 vertices.",
+    "**Connected**: there is a path between every two vertices. A **component** is one maximal connected piece.",
+    "**Kₙ**: complete graph, every pair joined. **Cₙ**: a cycle on n vertices. **K₍ₘ,ₙ₎**: two groups of sizes m and n, with every edge between the groups and none inside."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Degrees: the handshake rule"
+  },
+  {
+   "t": "formula",
+   "text": "Σ deg(v) = 2E",
+   "where": "E = number of edges. True for every undirected graph."
+  },
+  {
+   "t": "p",
+   "text": "Why? Each edge has two ends, so it is counted once at each end. In our graph the degrees are 2, 2, 3, 3, 2, 2. The sum is 14 = 2 × 7. Three quick results follow:"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "The number of odd-degree vertices is **even**. Otherwise the sum would be odd.",
+    "A simple graph has at most n(n−1)/2 edges: one per pair. Each pair is either joined or not, so there are 2^(n(n−1)/2) simple graphs on n labelled vertices.",
+    "In a simple graph with n ≥ 2, **two vertices have the same degree**. Degrees lie in 0..n−1, but 0 and n−1 cannot both occur (one vertex is joined to nobody, the other to everybody). So n vertices share at most n−1 values."
+   ]
+  },
+  {
+   "t": "example",
+   "title": "Largest number of vertices",
+   "problem": "A simple graph has 22 edges and every vertex has degree at least 3. What is the largest possible number of vertices?",
+   "steps": [
+    "The degree sum is 2 × 22 = 44.",
+    "Each of the n vertices gives at least 3, so 3n ≤ 44 and n ≤ 14.67. So n ≤ 14.",
+    "Check that 14 is possible: twelve vertices of degree 3 and two of degree 4 give 36 + 8 = 44. This sequence passes the test in the next section, so such a graph exists."
+   ],
+   "answer": "14"
+  },
+  {
+   "t": "h",
+   "text": "Can these degrees exist? Havel-Hakimi"
+  },
+  {
+   "t": "p",
+   "text": "You are given a list of degrees. Is there a simple graph with them? Sort in decreasing order. Remove the largest value d and subtract 1 from the next d values. Sort and repeat. If you reach all zeros, the answer is yes. If a value goes negative, or there are not enough values left, the answer is no. The idea: if any graph exists, there is also one where the biggest vertex is joined to the next biggest ones."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Step",
+    "4,3,3,2,2,2",
+    "4,4,4,2,2"
+   ],
+   "rows": [
+    [
+     "Remove first 4",
+     "2,2,1,1,2 → 2,2,2,1,1",
+     "3,3,1,1"
+    ],
+    [
+     "Remove next",
+     "remove 2: 1,1,1,1",
+     "remove 3: 2,0,0"
+    ],
+    [
+     "Remove next",
+     "remove 1: 0,1,1 → 1,1,0",
+     "remove 2: −1,−1"
+    ],
+    [
+     "Remove next",
+     "remove 1: 0,0",
+     "stop"
+    ],
+    [
+     "Result",
+     "**Yes**",
+     "**No**, though the sum 16 is even"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Components, trees and edge counts"
+  },
+  {
+   "t": "p",
+   "text": "Start with n vertices and no edges: n components. Add edges one at a time. An edge between two different components joins them, so the count drops by 1. An edge inside one component changes nothing and closes a cycle."
+  },
+  {
+   "t": "p",
+   "text": "So with fewer than n−1 edges you **cannot** reach one component: the graph is disconnected. With n or more edges, some edge closed a cycle. A **tree** is the case in between: connected and with no cycle. It has exactly n−1 edges, exactly one path between any two vertices, and (n ≥ 2) at least two leaves, that is, vertices of degree 1. A **forest** is a graph with no cycle. With c components it has n − c edges."
+  },
+  {
+   "t": "p",
+   "text": "The same count works for BFS or DFS on an undirected graph: components = vertices − edges of the search forest."
+  },
+  {
+   "t": "p",
+   "text": "How many edges can a graph with k components have? The minimum is a forest: n − k. For the maximum, put all spare vertices in one complete piece and leave the other k−1 pieces as single vertices. That beats two medium pieces, because pairs grow like the square of the size."
+  },
+  {
+   "t": "graph",
+   "nodes": [
+    {
+     "id": "A",
+     "label": "A",
+     "x": 0,
+     "y": 0
+    },
+    {
+     "id": "B",
+     "label": "B",
+     "x": 1.2,
+     "y": 0
+    },
+    {
+     "id": "C",
+     "label": "C",
+     "x": 1.2,
+     "y": 1.2
+    },
+    {
+     "id": "D",
+     "label": "D",
+     "x": 0,
+     "y": 1.2
+    },
+    {
+     "id": "E",
+     "label": "E",
+     "x": 2.2,
+     "y": 0.6
+    },
+    {
+     "id": "F",
+     "label": "F",
+     "x": 3,
+     "y": 0.6
+    }
+   ],
+   "edges": [
+    {
+     "from": "A",
+     "to": "B",
+     "dir": false
+    },
+    {
+     "from": "B",
+     "to": "C",
+     "dir": false
+    },
+    {
+     "from": "C",
+     "to": "D",
+     "dir": false
+    },
+    {
+     "from": "D",
+     "to": "A",
+     "dir": false
+    },
+    {
+     "from": "A",
+     "to": "C",
+     "dir": false
+    },
+    {
+     "from": "B",
+     "to": "D",
+     "dir": false
+    }
+   ],
+   "caption": "Most edges with 6 vertices and 3 components: K₄ and two single vertices, 6 edges"
+  },
+  {
+   "t": "formula",
+   "text": "n − k ≤ E ≤ (n−k)(n−k+1)/2",
+   "where": "Simple graph, n vertices, k components. With k = 2: a disconnected graph has at most (n−1)(n−2)/2 edges. One more edge forces it to be connected."
+  },
+  {
+   "t": "example",
+   "title": "Edges and components",
+   "problem": "A simple graph has 15 vertices and exactly 4 components. Find the smallest and largest number of edges.",
+   "steps": [
+    "Smallest: a forest, 15 − 4 = 11.",
+    "Largest: three single vertices and one complete graph on 12 vertices.",
+    "12 × 11 / 2 = 66."
+   ],
+   "answer": "11 and 66"
+  },
+  {
+   "t": "p",
+   "text": "**G or its complement is connected.** The complement G′ has exactly the edges missing in G. Suppose G is disconnected. Two vertices in different components are joined directly in G′. Two vertices in the same component are both joined in G′ to any vertex of another component. So G′ is connected. Both can also be connected, for example C₅."
+  },
+  {
+   "t": "h",
+   "text": "How strong is the connection?"
+  },
+  {
+   "t": "p",
+   "text": "Look at the main graph again. Remove edge C–D and it splits. Such an edge is a **bridge** (cut edge). Remove vertex C and it also splits: C is a **cut vertex**, and so is D. An edge is a bridge exactly when it lies on **no cycle**. If it is on a cycle, the rest of the cycle is a detour."
+  },
+  {
+   "t": "p",
+   "text": "**Vertex connectivity κ** = fewest vertices whose removal disconnects the graph (or leaves one vertex, so κ(Kₙ) = n − 1). **Edge connectivity λ** = fewest edges whose removal disconnects it. **δ** = smallest degree."
+  },
+  {
+   "t": "formula",
+   "text": "κ ≤ λ ≤ δ",
+   "where": "every graph with at least 2 vertices"
+  },
+  {
+   "t": "p",
+   "text": "λ ≤ δ because you can cut off the vertex of smallest degree by removing all its edges. κ ≤ λ because, instead of removing the edges of a cut, you can usually remove one end of each. All three can differ:"
+  },
+  {
+   "t": "graph",
+   "nodes": [
+    {
+     "id": "a",
+     "label": "a",
+     "x": 0,
+     "y": 0
+    },
+    {
+     "id": "b",
+     "label": "b",
+     "x": 0,
+     "y": 2
+    },
+    {
+     "id": "c",
+     "label": "c",
+     "x": 0.7,
+     "y": 1
+    },
+    {
+     "id": "d",
+     "label": "d",
+     "x": 1.9,
+     "y": 1,
+     "hl": true
+    },
+    {
+     "id": "e",
+     "label": "e",
+     "x": 3.2,
+     "y": 0
+    },
+    {
+     "id": "f",
+     "label": "f",
+     "x": 3.2,
+     "y": 2
+    },
+    {
+     "id": "g",
+     "label": "g",
+     "x": 3.9,
+     "y": 1
+    },
+    {
+     "id": "h",
+     "label": "h",
+     "x": 5.1,
+     "y": 1
+    }
+   ],
+   "edges": [
+    {
+     "from": "a",
+     "to": "b",
+     "dir": false
+    },
+    {
+     "from": "a",
+     "to": "d",
+     "dir": false
+    },
+    {
+     "from": "b",
+     "to": "d",
+     "dir": false
+    },
+    {
+     "from": "a",
+     "to": "c",
+     "dir": false
+    },
+    {
+     "from": "b",
+     "to": "c",
+     "dir": false
+    },
+    {
+     "from": "c",
+     "to": "d",
+     "dir": false
+    },
+    {
+     "from": "d",
+     "to": "e",
+     "dir": false,
+     "hl": true
+    },
+    {
+     "from": "d",
+     "to": "f",
+     "dir": false,
+     "hl": true
+    },
+    {
+     "from": "e",
+     "to": "f",
+     "dir": false
+    },
+    {
+     "from": "e",
+     "to": "h",
+     "dir": false
+    },
+    {
+     "from": "f",
+     "to": "h",
+     "dir": false
+    },
+    {
+     "from": "e",
+     "to": "g",
+     "dir": false
+    },
+    {
+     "from": "f",
+     "to": "g",
+     "dir": false
+    },
+    {
+     "from": "g",
+     "to": "h",
+     "dir": false
+    }
+   ],
+   "caption": "κ = 1 (remove d), λ = 2 (remove the two highlighted edges), δ = 3"
+  },
+  {
+   "t": "p",
+   "text": "**Directed graphs.** A digraph is **strongly connected** when there is a directed path both ways between every pair. The maximal such groups are its strongly connected components."
+  },
+  {
+   "t": "graph",
+   "nodes": [
+    {
+     "id": "A",
+     "label": "A",
+     "x": 0,
+     "y": 0,
+     "hl": true
+    },
+    {
+     "id": "B",
+     "label": "B",
+     "x": 1,
+     "y": 0,
+     "hl": true
+    },
+    {
+     "id": "C",
+     "label": "C",
+     "x": 0.5,
+     "y": 1,
+     "hl": true
+    },
+    {
+     "id": "D",
+     "label": "D",
+     "x": 2,
+     "y": 0
+    },
+    {
+     "id": "E",
+     "label": "E",
+     "x": 3,
+     "y": 0
+    }
+   ],
+   "edges": [
+    {
+     "from": "A",
+     "to": "B",
+     "dir": true,
+     "hl": true
+    },
+    {
+     "from": "B",
+     "to": "C",
+     "dir": true,
+     "hl": true
+    },
+    {
+     "from": "C",
+     "to": "A",
+     "dir": true,
+     "hl": true
+    },
+    {
+     "from": "B",
+     "to": "D",
+     "dir": true
+    },
+    {
+     "from": "D",
+     "to": "E",
+     "dir": true
+    }
+   ],
+   "caption": "{A, B, C} is strongly connected: A→B→C→A. You can go to D and E but never come back, so D and E are separate strong components."
+  },
+  {
+   "t": "p",
+   "text": "In a digraph each edge leaves one vertex and enters one vertex. So **sum of in-degrees = sum of out-degrees = number of edges**. In the picture both sums are 5. A digraph is **weakly connected** when it is connected after you ignore the arrows. The picture is weakly connected, but not strongly connected."
+  },
+  {
+   "t": "h",
+   "text": "Adjacency matrix: counting walks"
+  },
+  {
+   "t": "p",
+   "text": "Write a matrix A with A[i][j] = 1 if i and j are joined, else 0. Then (Aᵏ)[i][j] = number of **walks** of length k from i to j. Why? For k = 2, the sum Σ A[i][m]·A[m][j] adds 1 for each middle vertex m joined to both. Longer walks repeat the argument."
+  },
+  {
+   "t": "graph",
+   "nodes": [
+    {
+     "id": "v1",
+     "label": "1",
+     "x": 0,
+     "y": 0
+    },
+    {
+     "id": "v2",
+     "label": "2",
+     "x": 0,
+     "y": 1
+    },
+    {
+     "id": "v3",
+     "label": "3",
+     "x": 1,
+     "y": 0.5
+    },
+    {
+     "id": "v4",
+     "label": "4",
+     "x": 2,
+     "y": 0.5
+    }
+   ],
+   "edges": [
+    {
+     "from": "v1",
+     "to": "v2",
+     "dir": false
+    },
+    {
+     "from": "v2",
+     "to": "v3",
+     "dir": false
+    },
+    {
+     "from": "v1",
+     "to": "v3",
+     "dir": false
+    },
+    {
+     "from": "v3",
+     "to": "v4",
+     "dir": false
+    }
+   ],
+   "caption": "A triangle 1-2-3 with a tail to 4"
+  },
+  {
+   "t": "table",
+   "head": [
+    "A²",
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "rows": [
+    [
+     "1",
+     "**2**",
+     "1",
+     "1",
+     "1"
+    ],
+    [
+     "2",
+     "1",
+     "**2**",
+     "1",
+     "1"
+    ],
+    [
+     "3",
+     "1",
+     "1",
+     "**3**",
+     "0"
+    ],
+    [
+     "4",
+     "1",
+     "1",
+     "0",
+     "**1**"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The diagonal of A² is 2, 2, 3, 1. These are the degrees, because a walk v→u→v uses one edge at v. The diagonal of A³ counts closed walks of length 3, which are triangles. Each triangle is counted from 3 starting points in 2 directions, so 6 times:"
+  },
+  {
+   "t": "formula",
+   "text": "number of triangles = trace(A³) / 6",
+   "where": "simple undirected graph; trace = sum of the diagonal. Here trace(A³) = 6, so 1 triangle."
+  },
+  {
+   "t": "h",
+   "text": "Bipartite graphs"
+  },
+  {
+   "t": "p",
+   "text": "A graph is **bipartite** if the vertices split into two sides and every edge goes across. Walk along a cycle: you switch side at every step. To return to your starting side you need an even number of steps. So a bipartite graph has **no odd cycle**. The converse is also true: put vertices at even distance from a start on one side and odd distance on the other (do this in each component). An edge inside one side would close an odd cycle. So **bipartite ⇔ no odd cycle ⇔ 2-colourable**. With sides a and n − a there are at most a(n − a) edges, which is largest when the sides are equal:"
+  },
+  {
+   "t": "formula",
+   "text": "E ≤ ⌊n²/4⌋",
+   "where": "bipartite simple graph on n vertices. Example: n = 7 gives 3 × 4 = 12."
+  },
+  {
+   "t": "h",
+   "text": "Distance, radius, diameter"
+  },
+  {
+   "t": "p",
+   "text": "**Distance** = edges on a shortest path. **Eccentricity** of v = distance to the vertex farthest from it. **Diameter** = largest eccentricity. **Radius** = smallest. In the main graph (connected), C and D have eccentricity 2 and all others 3. So radius 2, diameter 3."
+  },
+  {
+   "t": "formula",
+   "text": "radius ≤ diameter ≤ 2 × radius",
+   "where": "connected graph. Any two vertices can meet through the centre: at most radius + radius."
+  },
+  {
+   "t": "tree",
+   "root": {
+    "label": "A",
+    "hl": true,
+    "children": [
+     {
+      "label": "B"
+     },
+     {
+      "label": "C",
+      "children": [
+       {
+        "label": "D",
+        "children": [
+         {
+          "label": "E"
+         },
+         {
+          "label": "F"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "caption": "BFS tree of the main graph from A. Its height 3 equals the eccentricity of A. From C the height would be 2."
+  },
+  {
+   "t": "h",
+   "text": "Euler and Hamilton"
+  },
+  {
+   "t": "p",
+   "text": "**Euler** uses every **edge** exactly once. **Hamilton** visits every **vertex** exactly once. On an Euler circuit, each time you enter a vertex you leave it by a new edge. So edges at a vertex pair up and every degree must be even. If the walk may end elsewhere, only the start and the end are odd."
+  },
+  {
+   "t": "table",
+   "head": [
+    "",
+    "Condition (connected graph)"
+   ],
+   "rows": [
+    [
+     "Euler circuit",
+     "all degrees even"
+    ],
+    [
+     "Euler path, no circuit",
+     "exactly two odd-degree vertices; start at one, end at the other"
+    ],
+    [
+     "Hamiltonian cycle",
+     "no easy exact test. **Dirac**: n ≥ 3 and every degree ≥ n/2 is enough, but not needed (C₆ has degree 2 < 3 and still has one)"
+    ]
+   ]
+  },
+  {
+   "t": "graph",
+   "nodes": [
+    {
+     "id": "P",
+     "label": "P",
+     "x": 0,
+     "y": 0
+    },
+    {
+     "id": "Q",
+     "label": "Q",
+     "x": 0,
+     "y": 1
+    },
+    {
+     "id": "M",
+     "label": "M",
+     "x": 1,
+     "y": 0.5,
+     "hl": true
+    },
+    {
+     "id": "R",
+     "label": "R",
+     "x": 2,
+     "y": 0
+    },
+    {
+     "id": "S",
+     "label": "S",
+     "x": 2,
+     "y": 1
+    }
+   ],
+   "edges": [
+    {
+     "from": "P",
+     "to": "Q",
+     "dir": false
+    },
+    {
+     "from": "Q",
+     "to": "M",
+     "dir": false
+    },
+    {
+     "from": "P",
+     "to": "M",
+     "dir": false
+    },
+    {
+     "from": "M",
+     "to": "R",
+     "dir": false
+    },
+    {
+     "from": "M",
+     "to": "S",
+     "dir": false
+    },
+    {
+     "from": "R",
+     "to": "S",
+     "dir": false
+    }
+   ],
+   "caption": "The bow-tie: all degrees even, so it has an Euler circuit. M is a cut vertex, so there is no Hamiltonian cycle: you would pass M twice."
+  },
+  {
+   "t": "p",
+   "text": "Kₙ has (n−1)!/2 Hamiltonian cycles for n ≥ 3: fix a start, order the other n−1 vertices, and divide by 2 because both directions give the same cycle. For K₅ that is 12."
+  },
+  {
+   "t": "h",
+   "text": "Planar graphs"
+  },
+  {
+   "t": "p",
+   "text": "A graph is **planar** if you can draw it with no crossing edges. The drawing cuts the plane into **faces**, and the outside region is also a face."
+  },
+  {
+   "t": "formula",
+   "text": "V − E + F = 2   (connected);   V − E + F = 1 + k   (k components)",
+   "where": "planar graph; F includes the outer face"
+  },
+  {
+   "t": "p",
+   "text": "Why? A tree has E = V − 1 and one face, so the value is 2. Each extra edge closes a cycle and adds one face, so E and F grow together. Extra components share the same outer face, which gives 1 + k. Main graph: 6 − 7 + F = 2, so F = 3 (two triangles and outside)."
+  },
+  {
+   "t": "p",
+   "text": "Each face has at least 3 sides and each edge is a side twice, so 3F ≤ 2E. Put this in Euler’s formula and you get E ≤ 3V − 6. With no triangles, 4F ≤ 2E gives E ≤ 2V − 4."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**K₅**: V = 5, E = 10, but 3V − 6 = 9. Not planar.",
+    "**K₃,₃**: E = 9 and 3V − 6 = 12, so the first test is passed. But it has no triangle and 2V − 4 = 8 < 9. Not planar."
+   ]
+  },
+  {
+   "t": "note",
+   "title": "One direction only",
+   "text": "Breaking a bound proves \"not planar\". Satisfying it proves nothing. Both bounds need a simple graph with V ≥ 3."
+  },
+  {
+   "t": "example",
+   "title": "Faces from degrees",
+   "problem": "A connected planar graph has 12 vertices, all of degree 3. How many faces does it have? If instead it were two such planar pieces, 24 vertices in total and drawn side by side, how many faces?",
+   "steps": [
+    "Edges: 2E = 12 × 3 = 36, so E = 18.",
+    "12 − 18 + F = 2, so F = 8.",
+    "Two pieces: V = 24, E = 36, k = 2. Then 24 − 36 + F = 3, so F = 15.",
+    "Check: 8 + 8 = 16, but the outer face is shared, so 15."
+   ],
+   "answer": "8 faces; 15 faces"
+  },
+  {
+   "t": "h",
+   "text": "Spanning trees and isomorphism"
+  },
+  {
+   "t": "p",
+   "text": "A **spanning tree** keeps all vertices and just enough edges to stay connected. For Cₙ, remove any one edge: n trees. The other two results are standard, just remember them."
+  },
+  {
+   "t": "formula",
+   "text": "Kₙ: n^(n−2);   K₍ₘ,ₙ₎: m^(n−1) · n^(m−1);   Cₙ: n",
+   "where": "labelled vertices. K₄ has 16, K₂,₃ has 2² × 3¹ = 12."
+  },
+  {
+   "t": "p",
+   "text": "Two graphs are **isomorphic** if renaming vertices turns one into the other. Then vertices, edges, degree sequence and cycle lengths must all match. A mismatch proves \"not isomorphic\". A match of these counts proves nothing by itself."
+  },
+  {
+   "t": "graph",
+   "nodes": [
+    {
+     "id": "a",
+     "label": "a",
+     "x": 0,
+     "y": 0.5
+    },
+    {
+     "id": "b",
+     "label": "b",
+     "x": 0.7,
+     "y": 0
+    },
+    {
+     "id": "c",
+     "label": "c",
+     "x": 1.6,
+     "y": 0
+    },
+    {
+     "id": "d",
+     "label": "d",
+     "x": 2.3,
+     "y": 0.5
+    },
+    {
+     "id": "e",
+     "label": "e",
+     "x": 1.6,
+     "y": 1
+    },
+    {
+     "id": "f",
+     "label": "f",
+     "x": 0.7,
+     "y": 1
+    },
+    {
+     "id": "p",
+     "label": "p",
+     "x": 3.3,
+     "y": 0
+    },
+    {
+     "id": "q",
+     "label": "q",
+     "x": 3.3,
+     "y": 1
+    },
+    {
+     "id": "r",
+     "label": "r",
+     "x": 4,
+     "y": 0.5
+    },
+    {
+     "id": "s",
+     "label": "s",
+     "x": 4.8,
+     "y": 0.5
+    },
+    {
+     "id": "t",
+     "label": "t",
+     "x": 5.5,
+     "y": 0
+    },
+    {
+     "id": "u",
+     "label": "u",
+     "x": 5.5,
+     "y": 1
+    }
+   ],
+   "edges": [
+    {
+     "from": "a",
+     "to": "b",
+     "dir": false
+    },
+    {
+     "from": "b",
+     "to": "c",
+     "dir": false
+    },
+    {
+     "from": "c",
+     "to": "d",
+     "dir": false
+    },
+    {
+     "from": "d",
+     "to": "e",
+     "dir": false
+    },
+    {
+     "from": "e",
+     "to": "f",
+     "dir": false
+    },
+    {
+     "from": "f",
+     "to": "a",
+     "dir": false
+    },
+    {
+     "from": "p",
+     "to": "q",
+     "dir": false
+    },
+    {
+     "from": "q",
+     "to": "r",
+     "dir": false
+    },
+    {
+     "from": "r",
+     "to": "p",
+     "dir": false
+    },
+    {
+     "from": "s",
+     "to": "t",
+     "dir": false
+    },
+    {
+     "from": "t",
+     "to": "u",
+     "dir": false
+    },
+    {
+     "from": "u",
+     "to": "s",
+     "dir": false
+    }
+   ],
+   "caption": "Both graphs have 6 vertices, 6 edges, all degrees 2. They are not isomorphic: C₆ is connected, two triangles are not."
+  },
+  {
+   "t": "h",
+   "text": "GATE-level thinking: \"must be true\" options"
+  },
+  {
+   "t": "p",
+   "text": "Do not try to prove each option. First attack it with tiny graphs: a triangle plus a single vertex, two separate edges, a path on 3 vertices, a star, C₅. One breaker kills an option. For the option that survives, check the logic once."
+  },
+  {
+   "t": "example",
+   "title": "Which must be true?",
+   "problem": "G is a simple graph with 8 vertices. (P) 7 edges → tree. (Q) 22 edges → connected. (R) 8 edges → has a cycle. (S) E ≤ 18 → planar.",
+   "steps": [
+    "P: a triangle (3 edges) plus a 5-vertex piece with 4 edges gives 7 edges, a cycle, and 2 components. False.",
+    "Q: a disconnected graph on 8 vertices has at most 7 × 6 / 2 = 21 edges. So 22 forces connected. True.",
+    "R: a graph with no cycle has at most n − 1 = 7 edges. True.",
+    "S: K₅ plus 3 single vertices has 10 edges but is not planar. False."
+   ],
+   "answer": "Q and R"
+  },
+  {
+   "t": "note",
+   "title": "Common traps",
+   "text": "\"n−1 edges means tree\" needs connected (or no cycle) as well. Euler is about edges, Hamilton about vertices. Divide trace(A³) by 6. Bridge does not mean cut vertex at both ends: an end of degree 1 is not a cut vertex."
+  },
+  {
+   "t": "h",
+   "text": "Check yourself"
+  },
+  {
+   "t": "check",
+   "q": "A forest has 20 vertices and 13 edges. How many components does it have?",
+   "a": "For a forest E = n − c, so c = 20 − 13 = 7."
+  },
+  {
+   "t": "check",
+   "q": "Is there a simple graph with degrees 5, 5, 4, 3, 2, 1?",
+   "a": "The sum is 20, even, so test it. Remove 5: 4, 3, 2, 1, 0. Remove 4: we need four more values: 2, 1, 0, −1. Negative, so no such graph exists."
+  },
+  {
+   "t": "check",
+   "q": "For which n does Kₙ (n ≥ 3) have an Euler circuit?",
+   "a": "Every degree is n − 1. It must be even, so n must be odd."
+  },
+  {
+   "t": "check",
+   "q": "A connected graph has radius 4. What are the possible values of the diameter?",
+   "a": "Radius ≤ diameter ≤ 2 × radius, so it lies between 4 and 8."
+  },
+  {
+   "t": "check",
+   "q": "A connected planar simple graph with no triangle has 10 vertices. What is the maximum number of edges?",
+   "a": "E ≤ 2V − 4 = 16. It is reached by K₂,₈, which is planar and has 16 edges."
+  }
+ ]
+}

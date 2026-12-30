@@ -1,0 +1,682 @@
+{
+ "id": "compiler-ll",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "What the parser must find out"
+  },
+  {
+   "t": "p",
+   "text": "The lexer has turned the program into a row of tokens. The **parser** must now answer: does this row follow the grammar of the language, and what is its structure? The grammar is a **context-free grammar** (CFG). It has rules such as E → E + T. The left side is one **variable** (also called nonterminal). The right side is a row of variables and **terminals** (tokens). One variable is the **start symbol**."
+  },
+  {
+   "t": "p",
+   "text": "To **derive** a string, begin with the start symbol and replace one variable at a time by a right side. If you always replace the leftmost variable, it is a **leftmost derivation**; if always the rightmost, a **rightmost derivation**. Every row on the way is a **sentential form**. A **parse tree** shows the same work as a picture: each variable has the symbols of its right side as children, and the leaves, read left to right, are the tokens."
+  },
+  {
+   "t": "h",
+   "text": "Ambiguous grammars"
+  },
+  {
+   "t": "p",
+   "text": "A grammar is **ambiguous** if some string has two different parse trees (or, the same thing, two leftmost derivations). Look at E → E - E | n and the input `n - n - n`."
+  },
+  {
+   "t": "tree",
+   "caption": "First tree: the upper minus is the first one. It means n - (n - n).",
+   "root": {
+    "label": "E",
+    "children": [
+     {
+      "label": "E",
+      "children": [
+       {
+        "label": "n",
+        "shape": "box"
+       }
+      ]
+     },
+     {
+      "label": "-",
+      "shape": "box"
+     },
+     {
+      "label": "E",
+      "children": [
+       {
+        "label": "E",
+        "children": [
+         {
+          "label": "n",
+          "shape": "box"
+         }
+        ]
+       },
+       {
+        "label": "-",
+        "shape": "box"
+       },
+       {
+        "label": "E",
+        "children": [
+         {
+          "label": "n",
+          "shape": "box"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "t": "tree",
+   "caption": "Second tree for the same string: (n - n) - n. Two trees, so the grammar is ambiguous.",
+   "root": {
+    "label": "E",
+    "children": [
+     {
+      "label": "E",
+      "children": [
+       {
+        "label": "E",
+        "children": [
+         {
+          "label": "n",
+          "shape": "box"
+         }
+        ]
+       },
+       {
+        "label": "-",
+        "shape": "box"
+       },
+       {
+        "label": "E",
+        "children": [
+         {
+          "label": "n",
+          "shape": "box"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "-",
+      "shape": "box"
+     },
+     {
+      "label": "E",
+      "children": [
+       {
+        "label": "n",
+        "shape": "box"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "t": "p",
+   "text": "This matters because the trees give different results. With 9, 4 and 1 the first gives 9 - 3 = 6 and the second 5 - 1 = 4. An ambiguous grammar is **never LL(k)** and never LR(k) for any k: a parser that follows fixed rules can build only one of the two trees."
+  },
+  {
+   "t": "h",
+   "text": "Top-down parsing and its problem"
+  },
+  {
+   "t": "p",
+   "text": "**Top-down parsing** begins at the start symbol and grows the tree down to the tokens. It follows the leftmost derivation. At each step there is one question: the leftmost variable is A and the next token is t. **Which rule of A do I use?**"
+  },
+  {
+   "t": "p",
+   "text": "The simplest form is **recursive descent**: write one procedure for each variable. To match a terminal, compare it with the next token. To match a variable, call its procedure."
+  },
+  {
+   "t": "code",
+   "code": "void L() {                      // L → ( M ) | n\n  if (next == '(')  { match('('); M(); match(')'); }\n  else if (next == 'n') match('n');\n  else error();\n}"
+  },
+  {
+   "t": "p",
+   "text": "If the procedure cannot decide, it may try a rule, fail, go back and try another. This is **backtracking**. It is slow. A **predictive parser** never goes back, because one look at the next token tells it the rule. We want grammars that allow this. Two things stand in the way."
+  },
+  {
+   "t": "h",
+   "text": "Repair 1: remove left recursion"
+  },
+  {
+   "t": "p",
+   "text": "A variable A is **left recursive** if A can derive a string that begins with A itself, as in A → A α. The procedure A() would call A() at once, without reading a token, and again, for ever."
+  },
+  {
+   "t": "p",
+   "text": "What does A → Aα | β produce? First β, then any number of α: β, βα, βαα, … We can build the same strings from the left:"
+  },
+  {
+   "t": "formula",
+   "text": "A → Aα | β    becomes    A → βA',   A' → αA' | ε",
+   "where": "α and β are any rows of symbols; β does not begin with A; α is not ε. With several rules, A → Aα₁ | Aα₂ | β₁ | β₂ becomes A → β₁A' | β₂A' and A' → α₁A' | α₂A' | ε."
+  },
+  {
+   "t": "p",
+   "text": "Example: P → P , x | x becomes P → x Q, Q → , x Q | ε. Both give lists x, x, x."
+  },
+  {
+   "t": "p",
+   "text": "Left recursion can hide behind another variable. This is **indirect** left recursion: S → Aa | b, A → Sc | d. Here S gives Aa, which gives Sca."
+  },
+  {
+   "t": "example",
+   "title": "Indirect left recursion",
+   "problem": "Remove the left recursion from S → Aa | b, A → Sc | d.",
+   "steps": [
+    "Put S before A. S has no direct left recursion.",
+    "In A → Sc, replace S by its rules: A → Aac | bc | d. Now the recursion is direct.",
+    "α = ac, β₁ = bc, β₂ = d. So A → bcA' | dA' and A' → acA' | ε.",
+    "S → Aa | b stays the same."
+   ],
+   "answer": "S → Aa | b,  A → bcA' | dA',  A' → acA' | ε"
+  },
+  {
+   "t": "p",
+   "text": "A script listed all strings up to length 7 for both grammars and they are equal. But be careful: the result is **still not LL(1)**. Both rules of S can begin with b. Removing left recursion is needed, but it is not a guarantee."
+  },
+  {
+   "t": "h",
+   "text": "Repair 2: left factoring"
+  },
+  {
+   "t": "p",
+   "text": "If two rules of A begin with the same symbols, the next token cannot choose between them. Take the common part out and decide later:"
+  },
+  {
+   "t": "formula",
+   "text": "A → αβ₁ | αβ₂    becomes    A → αA',   A' → β₁ | β₂",
+   "where": "α is the longest common beginning. Repeat while two rules of a variable still share a beginning."
+  },
+  {
+   "t": "p",
+   "text": "Example: A → k m A n | k m | k p. All share k: A → k B, B → m A n | m | p. Two rules of B share m: B → m C | p, C → A n | ε."
+  },
+  {
+   "t": "h",
+   "text": "FIRST: how can this begin?"
+  },
+  {
+   "t": "p",
+   "text": "**FIRST(α)** is the set of terminals that can stand at the beginning of a string derived from α. If α can derive the empty string, ε is also in FIRST(α). A variable that can derive ε is called **nullable**."
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "If X is a terminal, FIRST(X) = {X}.",
+    "For a rule X → Y₁Y₂…Yₖ: add FIRST(Y₁) without ε. If Y₁ is nullable, it can vanish, so also add FIRST(Y₂) without ε. Go on until some Yᵢ is not nullable.",
+    "If all of Y₁…Yₖ are nullable, or the rule is X → ε, add ε.",
+    "Repeat until no set changes."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "FOLLOW: what can come after this?"
+  },
+  {
+   "t": "p",
+   "text": "Suppose A → ε is one of the rules. It begins with nothing, so FIRST does not help to choose it. You should choose it when the next token is something that can come **after** A. That is why we need **FOLLOW(A)**: the terminals that can appear directly to the right of A in some sentential form. The sign **$** means end of the input."
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "Put $ into FOLLOW(start symbol).",
+    "For a rule B → αAβ: add FIRST(β) without ε to FOLLOW(A).",
+    "For a rule B → αA, or B → αAβ where β is nullable: add all of FOLLOW(B) to FOLLOW(A). (Whatever can come after B can come after A, because A is the end of B.)",
+    "Repeat until no set changes. One pass is often not enough."
+   ]
+  },
+  {
+   "t": "note",
+   "title": "Never forget",
+   "text": "ε is never in FOLLOW. $ is never in FIRST. To find FOLLOW(A), look only at **right sides** that contain A. To find FIRST(A), look only at rules whose **left side** is A."
+  },
+  {
+   "t": "example",
+   "title": "FIRST and FOLLOW with vanishing variables",
+   "problem": "S → ABC, A → pA | ε, B → q | ε, C → rSs | t. Find all sets.",
+   "steps": [
+    "FIRST(A) = {p, ε}, FIRST(B) = {q, ε}, FIRST(C) = {r, t}.",
+    "FIRST(S): p from A. A can vanish, so q from B. B can vanish, so r and t from C. C is not nullable, so no ε. FIRST(S) = {p, q, r, t}.",
+    "FOLLOW(S): $ because it is the start symbol, and s from C → rSs. {$, s}.",
+    "FOLLOW(A): in S → ABC, BC comes next: q, and since B can vanish, r and t. {q, r, t}. (A → pA adds FOLLOW(A) to itself, nothing new.)",
+    "FOLLOW(B): C comes next: {r, t}.",
+    "FOLLOW(C): C is the end of S → ABC, so FOLLOW(S) = {$, s}."
+   ],
+   "answer": "FIRST: S {p,q,r,t}, A {p,ε}, B {q,ε}, C {r,t}. FOLLOW: S {$,s}, A {q,r,t}, B {r,t}, C {$,s}"
+  },
+  {
+   "t": "h",
+   "text": "The LL(1) table"
+  },
+  {
+   "t": "p",
+   "text": "**LL(1)** means: read the input from **L**eft to right, build a **L**eftmost derivation, look at **1** next token. All decisions are written in a table with a row for each variable and a column for each terminal and $. For each rule A → α:"
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "For every terminal t in FIRST(α), write A → α in cell [A, t].",
+    "If ε is in FIRST(α), write A → α in cell [A, t] for every t in FOLLOW(A), with $ if it is there."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Empty cells mean **syntax error**. There is no column for ε. The grammar is **LL(1)** exactly when no cell holds two rules."
+  },
+  {
+   "t": "p",
+   "text": "The best-known example is the grammar for expressions after left recursion has been removed. The rules are numbered:"
+  },
+  {
+   "t": "code",
+   "code": "1  E  → T E'\n2  E' → + T E'\n3  E' → ε\n4  T  → F T'\n5  T' → * F T'\n6  T' → ε\n7  F  → ( E )\n8  F  → id"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Variable",
+    "FIRST",
+    "FOLLOW"
+   ],
+   "rows": [
+    [
+     "E",
+     "(, id",
+     "$, )"
+    ],
+    [
+     "E'",
+     "+, ε",
+     "$, )"
+    ],
+    [
+     "T",
+     "(, id",
+     "+, $, )"
+    ],
+    [
+     "T'",
+     "*, ε",
+     "+, $, )"
+    ],
+    [
+     "F",
+     "(, id",
+     "*, +, $, )"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Now fill the table. Rule 2 begins with +, so it goes to [E', +]. Rule 3 is an ε-rule, so it goes to the FOLLOW(E') columns ) and $. Rule 6 goes to the FOLLOW(T') columns +, ) and $. The numbers are the rules:"
+  },
+  {
+   "t": "table",
+   "head": [
+    "",
+    "id",
+    "+",
+    "*",
+    "(",
+    ")",
+    "$"
+   ],
+   "rows": [
+    [
+     "**E**",
+     "1",
+     "",
+     "",
+     "1",
+     "",
+     ""
+    ],
+    [
+     "**E'**",
+     "",
+     "2",
+     "",
+     "",
+     "3",
+     "3"
+    ],
+    [
+     "**T**",
+     "4",
+     "",
+     "",
+     "4",
+     "",
+     ""
+    ],
+    [
+     "**T'**",
+     "",
+     "6",
+     "5",
+     "",
+     "6",
+     "6"
+    ],
+    [
+     "**F**",
+     "8",
+     "",
+     "",
+     "7",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "No cell has two numbers, so this grammar is LL(1)."
+  },
+  {
+   "t": "h",
+   "text": "How the parser uses the table"
+  },
+  {
+   "t": "p",
+   "text": "The parser keeps a **stack** of symbols it still expects. At the start it holds $ with the start symbol on top. Look at the top X and the next token a:"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "X = a = $: accept.",
+    "X is a terminal: it must equal a. Pop it and move to the next token. If it is different: error.",
+    "X is a variable: read cell [X, a]. Pop X and push the right side **in reverse order**, so that its first symbol is on top. If the cell is empty: error."
+   ]
+  },
+  {
+   "t": "table",
+   "head": [
+    "Stack (top at right)",
+    "Input left",
+    "Action"
+   ],
+   "rows": [
+    [
+     "$ E",
+     "id + id $",
+     "E → T E'"
+    ],
+    [
+     "$ E' T",
+     "id + id $",
+     "T → F T'"
+    ],
+    [
+     "$ E' T' F",
+     "id + id $",
+     "F → id"
+    ],
+    [
+     "$ E' T' id",
+     "id + id $",
+     "match, pop id"
+    ],
+    [
+     "$ E' T'",
+     "+ id $",
+     "T' → ε"
+    ],
+    [
+     "$ E'",
+     "+ id $",
+     "E' → + T E'"
+    ],
+    [
+     "$ E' T +",
+     "+ id $",
+     "match, pop +"
+    ],
+    [
+     "$ E' T",
+     "id $",
+     "T → F T'"
+    ],
+    [
+     "$ E' T' F",
+     "id $",
+     "F → id"
+    ],
+    [
+     "$ E' T' id",
+     "id $",
+     "match, pop id"
+    ],
+    [
+     "$ E' T'",
+     "$",
+     "T' → ε"
+    ],
+    [
+     "$ E'",
+     "$",
+     "E' → ε"
+    ],
+    [
+     "$",
+     "$",
+     "accept"
+    ]
+   ]
+  },
+  {
+   "t": "tree",
+   "caption": "The parse tree built by this run for id + id. Top-down parsing creates the nodes from the root down, left branch first.",
+   "root": {
+    "label": "E",
+    "children": [
+     {
+      "label": "T",
+      "children": [
+       {
+        "label": "F",
+        "children": [
+         {
+          "label": "id",
+          "shape": "box"
+         }
+        ]
+       },
+       {
+        "label": "T'",
+        "children": [
+         {
+          "label": "ε",
+          "shape": "box"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "E'",
+      "children": [
+       {
+        "label": "+",
+        "shape": "box"
+       },
+       {
+        "label": "T",
+        "children": [
+         {
+          "label": "F",
+          "children": [
+           {
+            "label": "id",
+            "shape": "box"
+           }
+          ]
+         },
+         {
+          "label": "T'",
+          "children": [
+           {
+            "label": "ε",
+            "shape": "box"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "label": "E'",
+        "children": [
+         {
+          "label": "ε",
+          "shape": "box"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "t": "p",
+   "text": "Look at the step where T' meets +. A person sees that no * follows. The parser sees it too: + is in FOLLOW(T'), so T' → ε."
+  },
+  {
+   "t": "p",
+   "text": "After an error, **panic mode** can continue: skip tokens until one from a chosen set arrives (often FOLLOW of the variable on top), pop the variable and go on."
+  },
+  {
+   "t": "h",
+   "text": "The LL(1) test without a table"
+  },
+  {
+   "t": "formula",
+   "text": "For every two rules A → α | β:\n1. FIRST(α) ∩ FIRST(β) = ∅\n2. at most one of α and β can derive ε\n3. if β can derive ε, then FIRST(α) ∩ FOLLOW(A) = ∅",
+   "where": "∩ means common elements, ∅ is the empty set. Check every pair of rules of every variable. A variable with only one rule needs no check."
+  },
+  {
+   "t": "p",
+   "text": "These three points are the ways in which two rules can fall into one cell: both by FIRST, both by FOLLOW, or one by each."
+  },
+  {
+   "t": "example",
+   "title": "No left recursion, no common beginning, still not LL(1)",
+   "problem": "Is S → Aa, A → ab | ε LL(1)?",
+   "steps": [
+    "S has one rule: no check.",
+    "A: FIRST(ab) = {a}. The other rule is ε.",
+    "FOLLOW(A) = {a}, from S → Aa.",
+    "{a} ∩ {a} is not empty. Cell [A, a] holds both rules."
+   ],
+   "answer": "Not LL(1). With next token a the parser cannot know if a belongs to A or comes after A."
+  },
+  {
+   "t": "example",
+   "title": "Bracketed lists",
+   "problem": "L → ( M ) | n, M → L N, N → , L N | ε. Is it LL(1)? How many cells of the table are filled? Parse ( n , n ).",
+   "steps": [
+    "FIRST(L) = {(, n}, FIRST(M) = {(, n}, FIRST(N) = {\",\", ε}.",
+    "FOLLOW(N): N ends M, and M is followed by ). So {)}.",
+    "L: \"(\" and n are different. N: \",\" is not in FOLLOW(N) = {)}. So it is LL(1).",
+    "Filled cells: [L, (], [L, n], [M, (], [M, n], [N, \",\"], [N, )]. That is 6.",
+    "Parse: L → (M), match (, M → LN, L → n, match n, N → ,LN, match \",\", L → n, match n, N → ε because ) is next, match ), accept."
+   ],
+   "answer": "LL(1), 6 filled cells, the input is accepted"
+  },
+  {
+   "t": "h",
+   "text": "Facts about LL grammars"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "A left-recursive grammar (all its symbols useful) is never LL(1): the strings of A → Aα begin like the strings of A → β, so the cells clash.",
+    "Two rules of one variable that begin with the same terminal → not LL(1). So the grammar must be left factored.",
+    "The dangling else is a clash: S → i t S X | o, X → e S | ε (i = if, t = then, e = else, o = other statement). e is in FIRST(eS) and in FOLLOW(X), so cell [X, e] has two rules. This grammar is ambiguous.",
+    "**LL(k)** uses k tokens of lookahead. More lookahead accepts more grammars, but no k helps an ambiguous grammar.",
+    "Every LL(1) grammar is also LR(1). The reverse is false: S → Sa | b is LR(1) but not LL(1). So LR parsers, the subject of the next chapter, are more powerful.",
+    "An LL(1) parser needs no backtracking and its time grows linearly with the input."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Find FIRST or FOLLOW.** First mark the nullable variables. Then FIRST from the bottom variables up, then FOLLOW from the start symbol down. Repeat FOLLOW once more at the end to see if anything changes.",
+    "**Is it LL(1)?** (1) left recursion → no. (2) two rules of one variable with a common terminal in FIRST (also through another variable) → no. (3) two nullable rules of one variable → no: both would go into the FOLLOW columns. (4) one nullable rule → compare the FIRST sets of the other rules with FOLLOW. It is only safe to say yes after step 4 for every variable.",
+    "**Which rule goes in cell [A, t]?** For each rule of A ask: can it begin with t? If yes, write it. If a rule is nullable, is t in FOLLOW(A)? You need only the sets for that one cell, not the full table.",
+    "**Fill in a missing right side.** Use the given sets as clues: ε in FIRST(A) but no visible nullable rule → the missing rule is nullable. A terminal in FIRST(A) that no visible rule gives → the missing rule begins with it, perhaps through a variable. A terminal in FOLLOW(A) → somewhere A stands before it. Then test each choice by computing **all** sets again, because a wrong choice often fits FIRST but not FOLLOW.",
+    "**True or false.** Remember: ε only in FIRST, $ only in FOLLOW, no backtracking, no left recursion, left factored, weaker than LR."
+   ]
+  },
+  {
+   "t": "note",
+   "title": "When the short way fails",
+   "text": "Stopping after \"no left recursion and no common beginning\" is the most common mistake. The example S → Aa, A → ab | ε shows why. Another mistake is to forget that a common beginning can come through a variable: S → Aa | b with A → b… both begin with b."
+  },
+  {
+   "t": "summary",
+   "items": [
+    "Top-down parsing grows the tree from the start symbol and follows the leftmost derivation. Recursive descent uses one procedure for each variable.",
+    "A grammar with two parse trees for one string is ambiguous, and it is never LL(k) or LR(k).",
+    "Remove left recursion: A → Aα | β becomes A → βA', A' → αA' | ε. Left factoring takes out a common beginning.",
+    "FIRST(α) = terminals that can begin a string from α, plus ε if α can vanish.",
+    "FOLLOW(A) = terminals that can come directly after A. $ is in FOLLOW(start). ε is never in FOLLOW.",
+    "For B → αAβ: FOLLOW(A) gets FIRST(β) without ε, and also FOLLOW(B) if β can vanish or is empty.",
+    "Table: write A → α in the FIRST(α) columns, and in the FOLLOW(A) columns if α can derive ε.",
+    "LL(1) means left to right, leftmost derivation, 1 token of lookahead. The grammar is LL(1) exactly when no cell has two rules.",
+    "Left recursion or a common first terminal means not LL(1), but having neither is not enough: at most one rule of a variable may be nullable, and then the FIRST sets of its other rules must share nothing with FOLLOW.",
+    "The parser pops a variable and pushes the right side in reverse order; it pops a terminal when it equals the next token.",
+    "Every LL(1) grammar is LR(1), but not the reverse."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Check yourself"
+  },
+  {
+   "t": "check",
+   "q": "S → xS | Ay, A → zA | w | ε. Find FIRST(S) and FOLLOW(A). Is it LL(1)?",
+   "a": "FIRST(S) = {x, z, w, y}: x from the first rule, z and w from A, and y because A can vanish. FOLLOW(A) = {y}. S: {x} and {z, w, y} share nothing. A: z, w and the ε-rule on y are all different. It is LL(1)."
+  },
+  {
+   "t": "check",
+   "q": "Remove the left recursion from D → D ; s | D , s | s.",
+   "a": "α₁ = ; s, α₂ = , s, β = s. Result: D → s D', D' → ; s D' | , s D' | ε."
+  },
+  {
+   "t": "check",
+   "q": "In which cells do you write the rule A → ε?",
+   "a": "In [A, t] for every t in FOLLOW(A), including $ if it is there. There is no ε column."
+  },
+  {
+   "t": "check",
+   "q": "Why is no ambiguous grammar LL(1)?",
+   "a": "Some string has two leftmost derivations. At the first place where they differ, the same variable and the same next token need two different rules, so one cell would hold two rules."
+  },
+  {
+   "t": "check",
+   "q": "An LL(1) parser has X on top of the stack, the next token is b, and the cell [X, b] has X → c Y d. What does it push, and what happens next?",
+   "a": "It pops X and pushes d, then Y, then c, so c is on top. Then c is compared with b: they differ, so there is an error. In a correct table this cannot happen: c Y d begins only with c, so the rule would not be in column b."
+  }
+ ]
+}

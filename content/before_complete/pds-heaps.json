@@ -1,0 +1,864 @@
+{
+ "id": "pds-heaps",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "The problem: get the smallest item again and again"
+  },
+  {
+   "t": "p",
+   "text": "A hospital treats the most urgent patient first. New patients keep coming. You need two fast operations: add an item, and remove the item with the best priority. This is a **priority queue**."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Structure",
+    "Insert",
+    "Remove smallest"
+   ],
+   "rows": [
+    [
+     "Unsorted array",
+     "O(1)",
+     "O(n)"
+    ],
+    [
+     "Sorted array (largest first)",
+     "O(n)",
+     "O(1)"
+    ],
+    [
+     "Binary heap",
+     "O(log n)",
+     "O(log n)"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "With arrays one of the two operations is slow. A heap keeps the data only **partly** ordered. That is enough to know the smallest item, and cheap to repair."
+  },
+  {
+   "t": "h",
+   "text": "What is a binary heap?"
+  },
+  {
+   "t": "p",
+   "text": "A binary heap is a binary tree with two rules:"
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "**Shape**: it is a complete binary tree. All levels are full except maybe the last, which is filled from the left.",
+    "**Order**: in a **min-heap** every parent ≤ its children. In a **max-heap** every parent ≥ its children."
+   ]
+  },
+  {
+   "t": "tree",
+   "root": {
+    "label": "4",
+    "children": [
+     {
+      "label": "9",
+      "children": [
+       {
+        "label": "15",
+        "children": [
+         {
+          "label": "20"
+         },
+         null
+        ]
+       },
+       {
+        "label": "12"
+       }
+      ]
+     },
+     {
+      "label": "7",
+      "children": [
+       {
+        "label": "10"
+       },
+       {
+        "label": "8"
+       }
+      ]
+     }
+    ]
+   },
+   "caption": "A min-heap with 8 keys. Each parent is not larger than its children. 9 and 7 are siblings: their order does not matter."
+  },
+  {
+   "t": "p",
+   "text": "So the root is the minimum of a min-heap. But left and right children have **no** fixed order. A heap is not a sorted array and not a BST."
+  },
+  {
+   "t": "h",
+   "text": "Why an array is enough"
+  },
+  {
+   "t": "p",
+   "text": "A complete tree has no gaps, so we can write the nodes level by level into an array. No pointers are needed."
+  },
+  {
+   "t": "cells",
+   "rows": [
+    {
+     "label": "a",
+     "cells": [
+      {
+       "v": "4",
+       "top": "1"
+      },
+      {
+       "v": "9",
+       "top": "2"
+      },
+      {
+       "v": "7",
+       "top": "3"
+      },
+      {
+       "v": "15",
+       "top": "4"
+      },
+      {
+       "v": "12",
+       "top": "5",
+       "hl": true
+      },
+      {
+       "v": "10",
+       "top": "6",
+       "hl": true
+      },
+      {
+       "v": "8",
+       "top": "7",
+       "hl": true
+      },
+      {
+       "v": "20",
+       "top": "8",
+       "hl": true
+      }
+     ]
+    }
+   ],
+   "caption": "The same heap as an array, index from 1. The highlighted leaves are the second half."
+  },
+  {
+   "t": "formula",
+   "text": "index from 1:  children 2i and 2i + 1,  parent floor(i/2)",
+   "where": "For index from 0: children 2i + 1 and 2i + 2, parent floor((i - 1)/2)."
+  },
+  {
+   "t": "p",
+   "text": "**Why 2i?** Before node i there are i - 1 nodes, and each of them has two children (no gaps). Together with the root these fill 1 + 2(i - 1) = 2i - 1 places. So the first child of i is at place 2i."
+  },
+  {
+   "t": "p",
+   "text": "**Leaves.** Node i has a child only if 2i ≤ n. So the internal nodes are 1 to floor(n/2), and the leaves are floor(n/2) + 1 to n. That is ceil(n/2) leaves. For n = 8: leaves at 5, 6, 7, 8."
+  },
+  {
+   "t": "p",
+   "text": "**Height** is floor(log₂ n), because level k starts at index 2^k. For n = 8 it is 3."
+  },
+  {
+   "t": "p",
+   "text": "**Is an array a heap?** For each i from 2 to n compare a[i] with a[floor(i/2)]. One failure rejects it. An ascending array is always a min-heap, and a descending array is always a max-heap."
+  },
+  {
+   "t": "h",
+   "text": "Insert: put at the end, move up"
+  },
+  {
+   "t": "p",
+   "text": "The shape rule leaves only one place for a new node: the next free index. The order rule may now be broken, but only between the new key and its parent. So swap upwards until the parent is not larger. This is called **sift up**."
+  },
+  {
+   "t": "code",
+   "code": "/* min-heap in a[1..n]; a[0] is not used */\nvoid swap(int *x, int *y) { int t = *x; *x = *y; *y = t; }\n\nvoid siftUp(int a[], int i) {\n    while (i > 1 && a[i] < a[i/2]) {     /* smaller than its parent */\n        swap(&a[i], &a[i/2]);\n        i = i/2;\n    }\n}\nvoid insert(int a[], int *n, int x) {\n    a[++*n] = x;                         /* first free place */\n    siftUp(a, *n);\n}"
+  },
+  {
+   "t": "cells",
+   "tight": true,
+   "rows": [
+    {
+     "label": "start",
+     "cells": [
+      {
+       "v": "4",
+       "top": "1"
+      },
+      {
+       "v": "9",
+       "top": "2"
+      },
+      {
+       "v": "7",
+       "top": "3"
+      },
+      {
+       "v": "15",
+       "top": "4"
+      },
+      {
+       "v": "12",
+       "top": "5"
+      },
+      {
+       "v": "10",
+       "top": "6"
+      },
+      {
+       "v": "8",
+       "top": "7"
+      },
+      {
+       "v": "20",
+       "top": "8"
+      },
+      {
+       "v": "5",
+       "top": "9",
+       "hl": true
+      }
+     ]
+    },
+    {
+     "label": "swap 1",
+     "cells": [
+      {
+       "v": "4"
+      },
+      {
+       "v": "9"
+      },
+      {
+       "v": "7"
+      },
+      {
+       "v": "5",
+       "hl": true
+      },
+      {
+       "v": "12"
+      },
+      {
+       "v": "10"
+      },
+      {
+       "v": "8"
+      },
+      {
+       "v": "20"
+      },
+      {
+       "v": "15"
+      }
+     ]
+    },
+    {
+     "label": "swap 2",
+     "cells": [
+      {
+       "v": "4"
+      },
+      {
+       "v": "5",
+       "hl": true
+      },
+      {
+       "v": "7"
+      },
+      {
+       "v": "9"
+      },
+      {
+       "v": "12"
+      },
+      {
+       "v": "10"
+      },
+      {
+       "v": "8"
+      },
+      {
+       "v": "20"
+      },
+      {
+       "v": "15"
+      }
+     ]
+    }
+   ],
+   "caption": "Insert 5. It starts at index 9 and is swapped with 15 (index 4) and with 9 (index 2). It stops below 4."
+  },
+  {
+   "t": "p",
+   "text": "Why is one swap safe for the other child? The new key is smaller than the parent, and the parent is ≤ the other child. So the new key is smaller than that child too. The number of swaps is at most the height: O(log n)."
+  },
+  {
+   "t": "h",
+   "text": "Extract-min: last item to the root, move down"
+  },
+  {
+   "t": "p",
+   "text": "The minimum is at the root. If you remove it, you get a hole at the top. The shape rule says that the **last** place must disappear. So move the last item to the root. Then **sift down**: swap with the **smaller** child until both children are not smaller."
+  },
+  {
+   "t": "code",
+   "code": "void siftDown(int a[], int n, int i) {\n    while (2*i <= n) {                   /* while i has a child */\n        int c = 2*i;                     /* left child */\n        if (c + 1 <= n && a[c+1] < a[c]) c++;   /* smaller child */\n        if (a[i] <= a[c]) break;         /* order is fine: stop */\n        swap(&a[i], &a[c]);\n        i = c;\n    }\n}\nint extractMin(int a[], int *n) {        /* needs *n >= 1 */\n    int min = a[1];\n    a[1] = a[(*n)--];                    /* last item goes to the root */\n    siftDown(a, *n, 1);\n    return min;\n}"
+  },
+  {
+   "t": "p",
+   "text": "Why the smaller child? It becomes the parent of the other child. If you moved the larger child up, it would stand above a smaller one, and the rule would break. In a max-heap swap with the **larger** child."
+  },
+  {
+   "t": "cells",
+   "tight": true,
+   "rows": [
+    {
+     "label": "15 at root",
+     "cells": [
+      {
+       "v": "15",
+       "top": "1",
+       "hl": true
+      },
+      {
+       "v": "5",
+       "top": "2"
+      },
+      {
+       "v": "7",
+       "top": "3"
+      },
+      {
+       "v": "9",
+       "top": "4"
+      },
+      {
+       "v": "12",
+       "top": "5"
+      },
+      {
+       "v": "10",
+       "top": "6"
+      },
+      {
+       "v": "8",
+       "top": "7"
+      },
+      {
+       "v": "20",
+       "top": "8"
+      }
+     ]
+    },
+    {
+     "label": "swap 1",
+     "cells": [
+      {
+       "v": "5"
+      },
+      {
+       "v": "15",
+       "hl": true
+      },
+      {
+       "v": "7"
+      },
+      {
+       "v": "9"
+      },
+      {
+       "v": "12"
+      },
+      {
+       "v": "10"
+      },
+      {
+       "v": "8"
+      },
+      {
+       "v": "20"
+      }
+     ]
+    },
+    {
+     "label": "swap 2",
+     "cells": [
+      {
+       "v": "5"
+      },
+      {
+       "v": "9"
+      },
+      {
+       "v": "7"
+      },
+      {
+       "v": "15",
+       "hl": true
+      },
+      {
+       "v": "12"
+      },
+      {
+       "v": "10"
+      },
+      {
+       "v": "8"
+      },
+      {
+       "v": "20"
+      }
+     ]
+    }
+   ],
+   "caption": "Extract-min from the last heap. 15 goes to the root, and is swapped with 5, 9. At index 4 its child is 20, so it stops."
+  },
+  {
+   "t": "p",
+   "text": "Each level costs at most 2 comparisons: one between the two children, and one with the moving key. So the time is O(log n). Only **reading** the minimum is O(1)."
+  },
+  {
+   "t": "example",
+   "title": "two extractions from a max-heap",
+   "problem": "A max-heap is 50, 40, 45, 20, 35, 30, 10, 15. Remove the maximum two times. Give the final array.",
+   "steps": [
+    "Remove 50. The last item 15 goes to the root, n = 7. Children 40 and 45: swap with 45.",
+    "15 is now at index 3 with children 30 and 10: swap with 30. The array is 45, 40, 30, 20, 35, 15, 10.",
+    "Remove 45. The last item 10 goes to the root, n = 6. Children 40 and 30: swap with 40.",
+    "10 is at index 2 with children 20 and 35: swap with 35. At index 5 it has no child (2·5 = 10 > 6)."
+   ],
+   "answer": "40, 35, 30, 20, 10, 15"
+  },
+  {
+   "t": "h",
+   "text": "Other operations"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Operation (min-heap)",
+    "Time",
+    "Why"
+   ],
+   "rows": [
+    [
+     "Read the minimum",
+     "O(1)",
+     "it is the root"
+    ],
+    [
+     "Decrease a key at known index",
+     "O(log n)",
+     "sift up"
+    ],
+    [
+     "Increase a key at known index",
+     "O(log n)",
+     "sift down"
+    ],
+    [
+     "Delete at known index",
+     "O(log n)",
+     "put the last item there, then sift up or down"
+    ],
+    [
+     "Search for a key",
+     "O(n)",
+     "the order gives no direction"
+    ],
+    [
+     "Find the maximum",
+     "Θ(n)",
+     "it is at a leaf, and any leaf is possible"
+    ],
+    [
+     "Join two heaps of n keys",
+     "Θ(n)",
+     "one array, then build the heap"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "**Where is the k-th smallest key?** All ancestors of a key are smaller (distinct keys). The k-th smallest has only k - 1 smaller keys, so it has at most k - 1 ancestors. Its depth is at most k - 1. For example, the second smallest is at index 2 or 3, not always at 2."
+  },
+  {
+   "t": "h",
+   "text": "Build a heap in O(n)"
+  },
+  {
+   "t": "p",
+   "text": "You have n keys in any order. One way is to insert them one by one. In the worst case each insert climbs to the root: O(n log n). The **bottom-up** way is faster: treat the array as a tree and repair it from the last internal node back to the root. Leaves need no work, because one node alone is a heap."
+  },
+  {
+   "t": "code",
+   "code": "void buildHeap(int a[], int n) {\n    for (int i = n/2; i >= 1; i--)\n        siftDown(a, n, i);\n}"
+  },
+  {
+   "t": "cells",
+   "tight": true,
+   "rows": [
+    {
+     "label": "start",
+     "cells": [
+      {
+       "v": "9",
+       "top": "1"
+      },
+      {
+       "v": "4",
+       "top": "2"
+      },
+      {
+       "v": "8",
+       "top": "3"
+      },
+      {
+       "v": "2",
+       "top": "4"
+      },
+      {
+       "v": "7",
+       "top": "5"
+      },
+      {
+       "v": "3",
+       "top": "6"
+      },
+      {
+       "v": "1",
+       "top": "7"
+      }
+     ]
+    },
+    {
+     "label": "i = 3",
+     "cells": [
+      {
+       "v": "9"
+      },
+      {
+       "v": "4"
+      },
+      {
+       "v": "1",
+       "hl": true
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "7"
+      },
+      {
+       "v": "3"
+      },
+      {
+       "v": "8",
+       "hl": true
+      }
+     ]
+    },
+    {
+     "label": "i = 2",
+     "cells": [
+      {
+       "v": "9"
+      },
+      {
+       "v": "2",
+       "hl": true
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "4",
+       "hl": true
+      },
+      {
+       "v": "7"
+      },
+      {
+       "v": "3"
+      },
+      {
+       "v": "8"
+      }
+     ]
+    },
+    {
+     "label": "i = 1",
+     "cells": [
+      {
+       "v": "1",
+       "hl": true
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "3",
+       "hl": true
+      },
+      {
+       "v": "4"
+      },
+      {
+       "v": "7"
+      },
+      {
+       "v": "9",
+       "hl": true
+      },
+      {
+       "v": "8"
+      }
+     ]
+    }
+   ],
+   "caption": "Bottom-up min-heap from 9, 4, 8, 2, 7, 3, 1. The highlighted keys moved in that step."
+  },
+  {
+   "t": "p",
+   "text": "At i = 1, the key 9 moves down two levels: first 1 comes up, and then 3. If you insert the same keys one by one, you get 1, 4, 2, 9, 7, 8, 3. Both are correct min-heaps, but they are **different arrays**. So read whether the question says \"build/heapify\" or \"insert one by one\"."
+  },
+  {
+   "t": "p",
+   "text": "**Why only O(n)?** Sift down from a node costs at most its height (its distance down to the deepest leaf below it). Half of the nodes are leaves and cost 0. About a quarter can move 1 level, an eighth 2 levels, and so on. Only the root can move log₂ n levels."
+  },
+  {
+   "t": "formula",
+   "text": "at most ceil(n / 2^(h+1)) nodes have height h;   sum of all heights = n - (number of 1s in binary n) < n",
+   "where": "Complete binary tree with n nodes. For n = 7 (binary 111) the sum is 7 - 3 = 4: the root has height 2 and its two children have height 1."
+  },
+  {
+   "t": "p",
+   "text": "With insertion it is the opposite: half of the nodes are at the bottom, and these have the longest way **up**. That is why it can cost n log n."
+  },
+  {
+   "t": "example",
+   "title": "build a max-heap",
+   "problem": "Build a max-heap bottom-up from 12, 25, 7, 30, 18, 40, 22, 35. Give the result and the number of swaps.",
+   "steps": [
+    "n = 8, so start at i = 4: 30 has the child 35. Swap. (1 swap)",
+    "i = 3: 7 has the children 40 and 22. Swap with 40. (1 swap)",
+    "i = 2: 25 has the children 35 and 18. Swap with 35. Now 25 is at index 4 with child 30. Swap. (2 swaps)",
+    "i = 1: 12 has the children 35 and 40. Swap with 40. Now 12 is at index 3 with children 7 and 22. Swap with 22. (2 swaps)",
+    "Check the parents: 40 ≥ 35, 22; 35 ≥ 30, 18; 22 ≥ 7, 12; 30 ≥ 25. Fine."
+   ],
+   "answer": "40, 35, 22, 30, 18, 7, 12, 25 with 6 swaps"
+  },
+  {
+   "t": "h",
+   "text": "Heapsort"
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "Build a max-heap: O(n).",
+    "Swap the root (the largest key) with the last item of the heap. It is now in its final place.",
+    "Make the heap one smaller and sift the new root down: O(log n).",
+    "Repeat until one item is left."
+   ]
+  },
+  {
+   "t": "cells",
+   "tight": true,
+   "rows": [
+    {
+     "label": "heap",
+     "cells": [
+      {
+       "v": "9",
+       "top": "1"
+      },
+      {
+       "v": "7",
+       "top": "2"
+      },
+      {
+       "v": "8",
+       "top": "3"
+      },
+      {
+       "v": "3",
+       "top": "4"
+      },
+      {
+       "v": "5",
+       "top": "5"
+      }
+     ]
+    },
+    {
+     "label": "after 1",
+     "cells": [
+      {
+       "v": "8"
+      },
+      {
+       "v": "7"
+      },
+      {
+       "v": "5"
+      },
+      {
+       "v": "3"
+      },
+      {
+       "v": "9",
+       "hl": true
+      }
+     ]
+    },
+    {
+     "label": "after 2",
+     "cells": [
+      {
+       "v": "7"
+      },
+      {
+       "v": "3"
+      },
+      {
+       "v": "5"
+      },
+      {
+       "v": "8",
+       "hl": true
+      },
+      {
+       "v": "9",
+       "hl": true
+      }
+     ]
+    },
+    {
+     "label": "after 3",
+     "cells": [
+      {
+       "v": "5"
+      },
+      {
+       "v": "3"
+      },
+      {
+       "v": "7",
+       "hl": true
+      },
+      {
+       "v": "8",
+       "hl": true
+      },
+      {
+       "v": "9",
+       "hl": true
+      }
+     ]
+    },
+    {
+     "label": "after 4",
+     "cells": [
+      {
+       "v": "3",
+       "hl": true
+      },
+      {
+       "v": "5",
+       "hl": true
+      },
+      {
+       "v": "7",
+       "hl": true
+      },
+      {
+       "v": "8",
+       "hl": true
+      },
+      {
+       "v": "9",
+       "hl": true
+      }
+     ]
+    }
+   ],
+   "caption": "Heapsort on the max-heap 9, 7, 8, 3, 5. The highlighted part is already sorted."
+  },
+  {
+   "t": "p",
+   "text": "The time is O(n log n) in the worst case. It is **in place** (O(1) extra memory). It is **not stable**: swaps over long distances can change the order of equal keys."
+  },
+  {
+   "t": "h",
+   "text": "How many heaps are possible?"
+  },
+  {
+   "t": "p",
+   "text": "Take n distinct keys and a min-heap. The shape is fixed. The minimum must be the root. Then choose which keys go to the left subtree, and arrange both subtrees. For n = 7, both subtrees have 3 nodes. A heap of 3 nodes can be arranged in 2 ways (swap the two leaves). So the count is C(6, 3)·2·2 = 20·4 = 80."
+  },
+  {
+   "t": "formula",
+   "text": "number of heaps = n! / (product of the sizes of all subtrees)",
+   "where": "n distinct keys, min-heap or max-heap. Values for n = 1 to 8: 1, 1, 2, 3, 8, 20, 80, 210. Check for n = 7: 5040 / (7·3·3) = 80."
+  },
+  {
+   "t": "example",
+   "title": "positions of the third smallest key",
+   "problem": "A min-heap has 7 distinct keys. At how many different indices can the third smallest key be?",
+   "steps": [
+    "It is not the minimum, so it is not at index 1.",
+    "It has only 2 smaller keys, so at most 2 ancestors: depth 1 or 2.",
+    "Depth 1 is indices 2 and 3. Possible: for example 1, 3, 2, ...",
+    "Depth 2 is indices 4 to 7. Possible if its parent is the second smallest key: for example 1, 2, 4, 3, ... puts it at index 4. By symmetry each of the four places works.",
+    "Total: 2 + 4 = 6."
+   ],
+   "answer": "6 (indices 2 to 7)"
+  },
+  {
+   "t": "note",
+   "title": "Common mistakes",
+   "text": "Using the formulas for index 1 when the array starts at 0. Saying that build-heap is O(n log n): bottom-up it is O(n). Saying that extract is O(1). Swapping with the wrong child: smaller for a min-heap, larger for a max-heap."
+  },
+  {
+   "t": "h",
+   "text": "Check yourself"
+  },
+  {
+   "t": "check",
+   "q": "A heap has 50 nodes, index from 1. What is the last internal node, how many leaves are there, and what is the height?",
+   "a": "Last internal node: floor(50/2) = 25. Leaves: 26 to 50, so 25. Height: floor(log₂ 50) = 5 edges."
+  },
+  {
+   "t": "check",
+   "q": "Is 3, 6, 5, 9, 7, 4, 8 a min-heap (index from 1)?",
+   "a": "No. a[6] = 4 and its parent is a[3] = 5. The parent is larger."
+  },
+  {
+   "t": "check",
+   "q": "In an array that starts at index 0, what are the parent and the children of index 11?",
+   "a": "Parent: floor((11 - 1)/2) = 5. Children: 23 and 24, if they exist."
+  },
+  {
+   "t": "check",
+   "q": "A min-heap has n keys. Can you find its maximum in O(log n)?",
+   "a": "No. The maximum is at a leaf, and it can be at any of the ceil(n/2) leaves. All leaves must be checked: Θ(n)."
+  },
+  {
+   "t": "check",
+   "q": "What is the sum of all node heights in a heap with 10 nodes?",
+   "a": "10 in binary is 1010, which has two 1s. The sum is 10 - 2 = 8. So bottom-up build makes at most 8 swaps."
+  }
+ ]
+}

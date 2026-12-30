@@ -1,0 +1,866 @@
+{
+ "id": "disc-counting",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "Two rules that do most of the work"
+  },
+  {
+   "t": "p",
+   "text": "Combinatorics answers \"how many ways?\" without listing them all. Two rules do most of the work."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Product rule (AND).** If you do step 1 **and then** step 2, multiply. 3 shirts and 2 trousers give 3 × 2 = 6 outfits.",
+    "**Sum rule (OR).** If you do case 1 **or** case 2, and no result is in both, add."
+   ]
+  },
+  {
+   "t": "tree",
+   "root": {
+    "label": "start",
+    "shape": "box",
+    "children": [
+     {
+      "label": "A",
+      "children": [
+       {
+        "label": "A1"
+       },
+       {
+        "label": "A2"
+       },
+       {
+        "label": "A3"
+       }
+      ]
+     },
+     {
+      "label": "B",
+      "children": [
+       {
+        "label": "B1"
+       },
+       {
+        "label": "B2"
+       },
+       {
+        "label": "B3"
+       }
+      ]
+     }
+    ]
+   },
+   "caption": "Codes made of one letter (A or B) and then one digit (1, 2 or 3): 2 × 3 = 6 leaves"
+  },
+  {
+   "t": "p",
+   "text": "**Neighbours differ.** Strings of length n over k symbols with no two equal neighbours: k choices for the first place, k−1 for each later place. Total k(k−1)^(n−1). This is for a line. In a circle the last also touches the first, so use the cycle colouring formula (k−1)ⁿ + (−1)ⁿ(k−1), n ≥ 3."
+  },
+  {
+   "t": "h",
+   "text": "Order matters or not"
+  },
+  {
+   "t": "p",
+   "text": "Choose r out of n different things **in order**: n choices, then n−1, and so on, r factors. That is a **permutation**. If order does not matter, each group was counted r! times, once per order. Divide by r!. That is a **combination**."
+  },
+  {
+   "t": "formula",
+   "text": "P(n,r) = n!/(n−r)!        C(n,r) = n!/(r!(n−r)!)",
+   "where": "0 ≤ r ≤ n"
+  },
+  {
+   "t": "p",
+   "text": "n! (\"**n factorial**\") is n·(n−1)·...·2·1, the number of ways to arrange n different things. 0! = 1: there is one way to arrange nothing. So C(n,0) = C(n,n) = 1. And C(n,r) = C(n,n−r), because choosing r to take is the same as choosing n − r to leave. C(n,r) is read \"n choose r\". In calculation, cancel early: C(12,2) = 12·11/2 = 66."
+  },
+  {
+   "t": "p",
+   "text": "The same idea, \"count too many, then divide by the repeats\", gives two more formulas:"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Repeated letters**: n!/(a!·b!·c!...), because swapping equal letters changes nothing.",
+    "**Circle**: (n−1)! ways to seat n people, because the n rotations of one seating are the same. If clockwise and anticlockwise are also the same (a necklace), (n−1)!/2 for n ≥ 3."
+   ]
+  },
+  {
+   "t": "example",
+   "title": "Teams with and without names",
+   "problem": "(i) 6 people form 3 pairs for the tasks X, Y, Z. (ii) 6 people form 3 pairs, with no names. (iii) 6 people sit around a table; two friends must not sit together.",
+   "steps": [
+    "(i) Choose the pair for X, then Y, then Z: C(6,2)·C(4,2)·C(2,2) = 15·6·1 = 90.",
+    "(ii) The 3 pairs can be named in 3! ways, and all give the same split: 90/6 = 15.",
+    "(iii) All seatings: 5! = 120. Friends glued: 5 objects in a circle, 4! = 24, times 2 inside = 48.",
+    "120 − 48 = 72."
+   ],
+   "answer": "(i) 90   (ii) 15   (iii) 72"
+  },
+  {
+   "t": "h",
+   "text": "Three standard tricks"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**At least one** = total − none.",
+    "**Must be together**: glue them into one block, arrange, then multiply by the orders inside the block.",
+    "**Must not be together**: place the others first, then choose gaps."
+   ]
+  },
+  {
+   "t": "cells",
+   "rows": [
+    {
+     "cells": [
+      {
+       "v": "gap",
+       "hl": true
+      },
+      {
+       "v": "A"
+      },
+      {
+       "v": "gap",
+       "hl": true
+      },
+      {
+       "v": "A"
+      },
+      {
+       "v": "gap",
+       "hl": true
+      },
+      {
+       "v": "A"
+      },
+      {
+       "v": "gap",
+       "hl": true
+      },
+      {
+       "v": "B"
+      },
+      {
+       "v": "gap",
+       "hl": true
+      }
+     ]
+    }
+   ],
+   "caption": "Gap method: after placing A A A B, there are 5 gaps (highlighted). Put the two N’s into two different gaps."
+  },
+  {
+   "t": "example",
+   "title": "Letters of BANANA",
+   "problem": "How many arrangements of BANANA are there? In how many are the two N’s not next to each other?",
+   "steps": [
+    "Letters: A×3, N×2, B×1. Total 6!/(3!·2!·1!) = 720/12 = 60.",
+    "Place A, A, A, B first: 4!/3! = 4 ways.",
+    "These 4 letters make 5 gaps. Choose 2 for the N’s: C(5,2) = 10.",
+    "4 × 10 = 40.",
+    "Check with glue: NN as one block gives 5!/3! = 20, and 60 − 20 = 40."
+   ],
+   "answer": "60 and 40"
+  },
+  {
+   "t": "p",
+   "text": "**No two neighbours chosen.** The gap method gives a useful formula. Choose k of n positions in a line with no two adjacent. The n − k positions not chosen make n − k + 1 gaps, and each gap takes at most one chosen position. So there are **C(n−k+1, k)** ways (0 if k > n−k+1). Example: 3 of 7 chairs in a row, no two next to each other: C(5,3) = 10."
+  },
+  {
+   "t": "h",
+   "text": "When only the relative order counts"
+  },
+  {
+   "t": "p",
+   "text": "In how many arrangements of n people does A stand somewhere before B? Pair each arrangement with the one where A and B change places. Exactly one of the two is good. So the answer is n!/2. In general, if r chosen things must appear in **one fixed order**, only 1 of their r! orders is allowed: n!/r!."
+  },
+  {
+   "t": "p",
+   "text": "For groups, think in **positions**. First choose the places used by the special things, then fill those places, then fill the rest."
+  },
+  {
+   "t": "example",
+   "title": "One group before another",
+   "problem": "7 different books stand in a row. All 3 physics books must come before all 2 maths books (other books may stand anywhere, also in between).",
+   "steps": [
+    "Choose the 5 places for physics and maths: C(7,5) = 21.",
+    "In these 5 places the first 3 are physics, the last 2 maths: 3!·2! = 12 ways.",
+    "The other 2 books fill the other 2 places: 2! = 2.",
+    "21 · 12 · 2 = 504. If \"maths before physics\" is also allowed, double it: 1008."
+   ],
+   "answer": "504"
+  },
+  {
+   "t": "h",
+   "text": "Identical items into boxes: stars and bars"
+  },
+  {
+   "t": "p",
+   "text": "Give 7 identical sweets to 3 children. In other words, solve x₁ + x₂ + x₃ = 7 with xᵢ ≥ 0. Draw 7 stars and use 2 bars to cut them into 3 groups. Every row of 7 stars and 2 bars is one answer."
+  },
+  {
+   "t": "cells",
+   "rows": [
+    {
+     "cells": [
+      {
+       "v": "★",
+       "top": "1"
+      },
+      {
+       "v": "★",
+       "top": "2"
+      },
+      {
+       "v": "|",
+       "hl": true,
+       "top": "3"
+      },
+      {
+       "v": "|",
+       "hl": true,
+       "top": "4"
+      },
+      {
+       "v": "★",
+       "top": "5"
+      },
+      {
+       "v": "★",
+       "top": "6"
+      },
+      {
+       "v": "★",
+       "top": "7"
+      },
+      {
+       "v": "★",
+       "top": "8"
+      },
+      {
+       "v": "★",
+       "top": "9"
+      }
+     ]
+    }
+   ],
+   "caption": "Stars and bars: this row means x₁ = 2, x₂ = 0, x₃ = 5. Choose 2 of the 9 places for the bars: C(9,2) = 36."
+  },
+  {
+   "t": "formula",
+   "text": "x₁ + ... + xₖ = n :   C(n+k−1, k−1) if xᵢ ≥ 0 ;   C(n−1, k−1) if xᵢ ≥ 1",
+   "where": "identical items, distinct boxes. The second form needs n ≥ k."
+  },
+  {
+   "t": "p",
+   "text": "For xᵢ ≥ 1, first give 1 to each box, then distribute the other n − k freely. This works for any **lower bounds**: subtract them from n first. **Upper bounds** need inclusion-exclusion."
+  },
+  {
+   "t": "p",
+   "text": "**\"At most n\" in place of \"exactly n\".** For x₁ + ... + xₖ ≤ n with all xᵢ ≥ 0, add one more variable that takes what is left over (a **slack** variable). Then the sum is exactly n with k + 1 variables: C(n+k, k). Example: x + y + z ≤ 5 with x, y, z ≥ 0 has C(8,3) = 56 solutions."
+  },
+  {
+   "t": "h",
+   "text": "Inclusion-exclusion"
+  },
+  {
+   "t": "p",
+   "text": "If cases overlap, adding them counts the overlap twice. So add the singles, subtract the pairs, add the triples, and so on."
+  },
+  {
+   "t": "formula",
+   "text": "|A ∪ B ∪ C| = |A| + |B| + |C| − |A∩B| − |A∩C| − |B∩C| + |A∩B∩C|",
+   "where": "any finite sets"
+  },
+  {
+   "t": "example",
+   "title": "Stars and bars with upper limits",
+   "problem": "How many solutions has x₁ + x₂ + x₃ = 10 with 0 ≤ xᵢ ≤ 5?",
+   "steps": [
+    "Without the limit: C(12,2) = 66.",
+    "Bad case x₁ ≥ 6: subtract 6, and solve sum = 4: C(6,2) = 15. The same for x₂ and x₃: 3 × 15 = 45.",
+    "Two bad at once needs a sum of at least 12 > 10: impossible.",
+    "66 − 45 = 21."
+   ],
+   "answer": "21"
+  },
+  {
+   "t": "p",
+   "text": "**Derangements.** A derangement moves every element out of its own place. \"Total − at least one fixed\", by inclusion-exclusion, gives D(n) = n!·(1 − 1/1! + 1/2! − 1/3! + ...)."
+  },
+  {
+   "t": "formula",
+   "text": "D(n) = n!·Σ (−1)ᵏ/k!  (k = 0..n)  = (n−1)(D(n−1) + D(n−2))",
+   "where": "the recurrence needs n ≥ 2, with D(0) = 1, D(1) = 0. Values D(1..6) = 0, 1, 2, 9, 44, 265."
+  },
+  {
+   "t": "p",
+   "text": "Why the recurrence? Element 1 goes to some place j: n−1 choices. If j goes to place 1, the two are finished: D(n−2). If not, treat place 1 as the forbidden place of j: D(n−1)."
+  },
+  {
+   "t": "p",
+   "text": "Partial derangement: exactly r of n stay fixed in C(n,r)·D(n−r) ways. For n = 5, r = 2: 10 × 2 = 20."
+  },
+  {
+   "t": "h",
+   "text": "Balls and boxes: the four cases"
+  },
+  {
+   "t": "p",
+   "text": "Ask two questions first. Are the items different? Are the boxes different?"
+  },
+  {
+   "t": "table",
+   "head": [
+    "n items",
+    "k boxes",
+    "Ways (boxes may be empty)",
+    "n=4, k=2"
+   ],
+   "rows": [
+    [
+     "distinct",
+     "distinct",
+     "kⁿ",
+     "16"
+    ],
+    [
+     "identical",
+     "distinct",
+     "C(n+k−1, k−1)",
+     "5"
+    ],
+    [
+     "distinct",
+     "identical",
+     "S(n,1) + ... + S(n,k)",
+     "8"
+    ],
+    [
+     "identical",
+     "identical",
+     "partitions of n into at most k parts",
+     "3 (4; 3+1; 2+2)"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "**S(n,k)** (Stirling number of the second kind) = ways to split n distinct items into k identical **non-empty** groups. The last item is either alone, or it joins one of the k groups of the others: S(n,k) = S(n−1,k−1) + k·S(n−1,k). For example S(4,2) = 1 + 2·3 = 7. If the boxes are distinct and none is empty, multiply by k!. This is also the number of **onto functions**."
+  },
+  {
+   "t": "table",
+   "head": [
+    "n",
+    "S(n,1)",
+    "S(n,2)",
+    "S(n,3)",
+    "S(n,4)",
+    "Sum: Bell"
+   ],
+   "rows": [
+    [
+     "3",
+     "1",
+     "3",
+     "1",
+     "0",
+     "5"
+    ],
+    [
+     "4",
+     "1",
+     "7",
+     "6",
+     "1",
+     "15"
+    ],
+    [
+     "5",
+     "1",
+     "15",
+     "25",
+     "10",
+     "52 (with S(5,5) = 1)"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The sum of a row is the **Bell number**: all ways to split n distinct items into groups when the number of groups is free. **Identical items in identical boxes** have no simple formula. Write the partitions with the largest part first and never let a part grow. 7 items in at most 3 boxes: 7; 6+1, 5+2, 4+3; 5+1+1, 4+2+1, 3+3+1, 3+2+2. That is 1 + 3 + 4 = 8 ways."
+  },
+  {
+   "t": "example",
+   "title": "Every box gets something",
+   "problem": "5 different files go to 3 different servers. No server may stay empty. How many ways?",
+   "steps": [
+    "Total 3⁵ = 243.",
+    "One chosen server empty: 2⁵ = 32, for 3 servers: 96.",
+    "Two chosen servers empty: 1 way, for 3 pairs: 3.",
+    "243 − 96 + 3 = 150. Check: 3!·S(5,3) = 6 × 25 = 150."
+   ],
+   "answer": "150"
+  },
+  {
+   "t": "example",
+   "title": "One item is already fixed",
+   "problem": "7 different toys go to 3 children A, B, C. Toy 1 must go to A, and every child must get at least one toy.",
+   "steps": [
+    "Toy 1 is fixed, so A is never empty. The other 6 toys are free: 3⁶ = 729.",
+    "Bad: B empty 2⁶ = 64, C empty 64. Both empty: 1⁶ = 1, subtracted twice.",
+    "729 − 64 − 64 + 1 = 602."
+   ],
+   "answer": "602"
+  },
+  {
+   "t": "h",
+   "text": "Binomial coefficients and paths"
+  },
+  {
+   "t": "formula",
+   "text": "(x+y)ⁿ = Σ C(n,k) xᵏ yⁿ⁻ᵏ ;    Σ C(n,k) = 2ⁿ (put x = y = 1)",
+   "where": "n a non-negative integer. To get xᵏ you choose which k brackets give x."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Pascal**: C(n,k) = C(n−1,k−1) + C(n−1,k). The last element is chosen, or it is not.",
+    "**Vandermonde**: Σ C(m,i)·C(n,r−i) = C(m+n,r). Choose r people from m men and n women, split by the number of men."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "More identities that questions use. Each has a short reason:"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Identity",
+    "Reason"
+   ],
+   "rows": [
+    [
+     "C(n,0) − C(n,1) + C(n,2) − ... = 0 (n ≥ 1)",
+     "put x = −1, y = 1; as many even subsets as odd ones"
+    ],
+    [
+     "Σ k·C(n,k) = n·2^(n−1)",
+     "choose a team and its captain: captain first, the others in or out"
+    ],
+    [
+     "Σ C(n,k)² = C(2n,n)",
+     "Vandermonde with m = r = n"
+    ],
+    [
+     "C(r,r) + C(r+1,r) + ... + C(n,r) = C(n+1,r+1)",
+     "split by the largest chosen element"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "**Coefficients.** In (2x − y)⁵ the term with x²y³ is C(5,2)·(2x)²·(−y)³ = 10·4·(−1)·x²y³, so its coefficient is −40. With three or more letters use the **multinomial**: the coefficient of xᵃyᵇzᶜ in (x+y+z)ⁿ is n!/(a!·b!·c!), with a + b + c = n."
+  },
+  {
+   "t": "p",
+   "text": "**Lattice paths.** Move only right or up, m steps right and n steps up. A path is a word with m R’s and n U’s, so there are C(m+n, m) paths."
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox=\"0 0 400 245\" width=\"400\" height=\"245\"><path class=\"ed\" d=\"M50 210H330\"/><path class=\"ed\" d=\"M50 150H330\"/><path class=\"ed\" d=\"M50 90H330\"/><path class=\"ed\" d=\"M50 30H330\"/><path class=\"ed\" d=\"M50 210V30\"/><path class=\"ed\" d=\"M120 210V30\"/><path class=\"ed\" d=\"M190 210V30\"/><path class=\"ed\" d=\"M260 210V30\"/><path class=\"ed\" d=\"M330 210V30\"/><path class=\"ed eh\" stroke-width=\"4\" fill=\"none\" d=\"M50 210H120V150H260V30H330\"/><circle class=\"hl\" cx=\"190\" cy=\"150\" r=\"7\"/><text x=\"36\" y=\"232\" text-anchor=\"middle\">Start</text><text x=\"360\" y=\"22\" text-anchor=\"middle\">End</text><text x=\"206\" y=\"172\" text-anchor=\"middle\">P</text></svg>",
+   "caption": "One path from Start to End: R U R R U U R. With 4 right and 3 up there are C(7,3) = 35 paths. This one passes through P."
+  },
+  {
+   "t": "p",
+   "text": "Paths through P: Start to P is 2 right, 1 up: C(3,1) = 3. P to End is 2 right, 2 up: C(4,2) = 6. AND means multiply: 18. So 35 − 18 = 17 paths avoid P."
+  },
+  {
+   "t": "h",
+   "text": "Catalan numbers"
+  },
+  {
+   "t": "p",
+   "text": "How many correct bracket strings have n pairs? The first \"(\" closes somewhere. Inside it is a correct string with i pairs, after it one with n−1−i pairs. So Cat(n) = Σ Cat(i)·Cat(n−1−i). A binary tree has the same structure: root, left subtree with i nodes, right subtree with n−1−i."
+  },
+  {
+   "t": "formula",
+   "text": "Cat(n) = C(2n, n)/(n+1)",
+   "where": "n ≥ 0. Values 1, 1, 2, 5, 14, 42, 132 for n = 0..6."
+  },
+  {
+   "t": "graph",
+   "nodes": [
+    {
+     "id": "a",
+     "label": "•",
+     "x": 1,
+     "y": 0
+    },
+    {
+     "id": "b",
+     "label": "•",
+     "x": 0.5,
+     "y": 0.8
+    },
+    {
+     "id": "c",
+     "label": "•",
+     "x": 0,
+     "y": 1.6
+    },
+    {
+     "id": "d",
+     "label": "•",
+     "x": 2.1,
+     "y": 0
+    },
+    {
+     "id": "e",
+     "label": "•",
+     "x": 1.6,
+     "y": 0.8
+    },
+    {
+     "id": "f",
+     "label": "•",
+     "x": 2.1,
+     "y": 1.6
+    },
+    {
+     "id": "g",
+     "label": "•",
+     "x": 3.4,
+     "y": 0
+    },
+    {
+     "id": "h",
+     "label": "•",
+     "x": 2.9,
+     "y": 0.8
+    },
+    {
+     "id": "i",
+     "label": "•",
+     "x": 3.9,
+     "y": 0.8
+    },
+    {
+     "id": "j",
+     "label": "•",
+     "x": 4.6,
+     "y": 0
+    },
+    {
+     "id": "k",
+     "label": "•",
+     "x": 5.1,
+     "y": 0.8
+    },
+    {
+     "id": "l",
+     "label": "•",
+     "x": 4.6,
+     "y": 1.6
+    },
+    {
+     "id": "m",
+     "label": "•",
+     "x": 5.8,
+     "y": 0
+    },
+    {
+     "id": "n",
+     "label": "•",
+     "x": 6.3,
+     "y": 0.8
+    },
+    {
+     "id": "o",
+     "label": "•",
+     "x": 6.8,
+     "y": 1.6
+    }
+   ],
+   "edges": [
+    {
+     "from": "a",
+     "to": "b",
+     "dir": false
+    },
+    {
+     "from": "b",
+     "to": "c",
+     "dir": false
+    },
+    {
+     "from": "d",
+     "to": "e",
+     "dir": false
+    },
+    {
+     "from": "e",
+     "to": "f",
+     "dir": false
+    },
+    {
+     "from": "g",
+     "to": "h",
+     "dir": false
+    },
+    {
+     "from": "g",
+     "to": "i",
+     "dir": false
+    },
+    {
+     "from": "j",
+     "to": "k",
+     "dir": false
+    },
+    {
+     "from": "k",
+     "to": "l",
+     "dir": false
+    },
+    {
+     "from": "m",
+     "to": "n",
+     "dir": false
+    },
+    {
+     "from": "n",
+     "to": "o",
+     "dir": false
+    }
+   ],
+   "caption": "The 5 binary tree shapes with 3 nodes. Cat(3) = 5.",
+   "gapX": 80,
+   "gapY": 75
+  },
+  {
+   "t": "p",
+   "text": "Cat(n) also counts: BSTs on n keys, output orders of a stack when 1..n are pushed in order, and triangulations of a polygon with n+2 sides. If the n nodes carry different labels and any label can be anywhere, multiply by n!: for n = 3 that is 30."
+  },
+  {
+   "t": "p",
+   "text": "Why C(2n,n)/(n+1)? There are C(2n,n) strings with n \"(\" and n \")\". A string is bad if at some point it has more \")\" than \"(\". Flip every bracket up to the first such point. This turns the bad strings, one to one, into all strings with n + 1 \"(\" and n − 1 \")\", and there are C(2n,n+1) of them. So Cat(n) = C(2n,n) − C(2n,n+1). For n = 3: 20 − 15 = 5."
+  },
+  {
+   "t": "h",
+   "text": "Pigeonhole"
+  },
+  {
+   "t": "p",
+   "text": "If n items go into k boxes, some box has at least ⌈n/k⌉ items. If every box had fewer, the total would be below n. In reverse: to be sure that some box has r items, you need k(r−1) + 1 items. With 12 months, 25 people guarantee 3 born in the same month."
+  },
+  {
+   "t": "p",
+   "text": "In harder questions **you** must find the boxes. Example: choose any 6 different numbers from 1 to 10. Then two of them add up to 11. The boxes are the 5 pairs {1,10}, {2,9}, {3,8}, {4,7}, {5,6}: with 6 numbers, one box holds two. Another common choice of boxes: remainders. Among any n + 1 integers, two have the same remainder on division by n."
+  },
+  {
+   "t": "h",
+   "text": "Parity: free cells and forced cells"
+  },
+  {
+   "t": "p",
+   "text": "Count m×n tables of 0s and 1s where every row and every column has an even number of 1s. Fill everything except the last row and last column freely. Then each last cell is forced. The corner is forced twice, but both ways agree, because both give the parity of the whole free block."
+  },
+  {
+   "t": "cells",
+   "rows": [
+    {
+     "label": "row 1",
+     "cells": [
+      {
+       "v": "free",
+       "hl": true
+      },
+      {
+       "v": "free",
+       "hl": true
+      },
+      {
+       "v": "free",
+       "hl": true
+      },
+      {
+       "v": "forced"
+      }
+     ]
+    },
+    {
+     "label": "row 2",
+     "cells": [
+      {
+       "v": "free",
+       "hl": true
+      },
+      {
+       "v": "free",
+       "hl": true
+      },
+      {
+       "v": "free",
+       "hl": true
+      },
+      {
+       "v": "forced"
+      }
+     ]
+    },
+    {
+     "label": "row 3",
+     "cells": [
+      {
+       "v": "forced"
+      },
+      {
+       "v": "forced"
+      },
+      {
+       "v": "forced"
+      },
+      {
+       "v": "forced"
+      }
+     ]
+    }
+   ],
+   "caption": "3×4 case: 2 × 3 = 6 free cells (highlighted), so 2⁶ = 64 tables. The other cells are forced.",
+   "tight": true
+  },
+  {
+   "t": "formula",
+   "text": "2^((m−1)(n−1))",
+   "where": "even number of 1s in every row and every column"
+  },
+  {
+   "t": "p",
+   "text": "If every row and column must have an **odd** number of 1s, the same method gives the same count when m and n are both even or both odd. If one is even and the other odd, the answer is **0**: counting all 1s by rows gives the parity of m, counting by columns the parity of n, and they disagree."
+  },
+  {
+   "t": "example",
+   "title": "GATE-level: two conditions together",
+   "problem": "How many 6-letter strings over {a, b, c} use every letter at least once and have no two equal neighbours?",
+   "steps": [
+    "No equal neighbours with 3 letters: 3 × 2⁵ = 96.",
+    "Remove strings that miss a letter. Missing one chosen letter: 2 letters, neighbours differ: 2 × 1⁵ = 2. For 3 choices: 6.",
+    "Missing two letters: one letter only, which has equal neighbours: 0.",
+    "96 − 6 + 0 = 90."
+   ],
+   "answer": "90"
+  },
+  {
+   "t": "note",
+   "title": "Common traps",
+   "text": "C(n+k−1, k−1) is for **identical** items only. Identical boxes: 4+1+1 and 1+4+1 are the same. Never add cases that overlap. In \"no two together\" with three or more items, use gaps; \"total − all together\" answers a different question."
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Question type",
+    "Shortest safe steps",
+    "When it fails"
+   ],
+   "rows": [
+    [
+     "\"At least one ...\"",
+     "Total − none",
+     "\"At least two\": also subtract exactly one"
+    ],
+    [
+     "Strings with neighbours different",
+     "k(k−1)^(n−1) in a line",
+     "Circle: (k−1)ⁿ + (−1)ⁿ(k−1)"
+    ],
+    [
+     "Things into boxes",
+     "Ask: items different? boxes different? may a box be empty? Then use the table",
+     "Identical boxes: no kⁿ and no stars and bars"
+    ],
+    [
+     "Sum of variables",
+     "Subtract lower bounds, then stars and bars",
+     "Upper bounds: inclusion-exclusion"
+    ],
+    [
+     "Order conditions between groups",
+     "Choose positions, arrange inside, arrange the rest",
+     "Do not count the same arrangement in two cases"
+    ],
+    [
+     "0/1 tables with parity",
+     "2^(free cells), here (m−1)(n−1)",
+     "Fixed exact counts per row need another method"
+    ],
+    [
+     "\"How many must you take to be sure?\"",
+     "Pigeonhole: name the boxes, then k(r−1) + 1 items force r in one box",
+     "It does not say which box"
+    ],
+    [
+     "Any answer",
+     "Test your formula on n = 2 or 3 by listing",
+     "Listing must include every case once"
+    ]
+   ]
+  },
+  {
+   "t": "summary",
+   "items": [
+    "AND means multiply. OR with no overlap means add. With overlap use inclusion-exclusion.",
+    "Ordered choice: n!/(n−r)!. Unordered choice: C(n,r) = n!/(r!(n−r)!).",
+    "n objects with repeats: n!/(a!·b!·...). n different things around a table: (n−1)!.",
+    "\"At least one\" = total − none. Together: glue. Not next to each other: gaps. r things in one fixed order: n!/r!.",
+    "n identical items, k distinct boxes: C(n+k−1, k−1). With at least one in each box: C(n−1, k−1).",
+    "Distinct items, distinct boxes: kⁿ. No box empty: k!·S(n,k). Identical items and identical boxes: list the partitions.",
+    "Derangements (nothing in its own place): 0, 1, 2, 9, 44, 265 for n = 1 to 6.",
+    "Catalan C(2n,n)/(n+1): 1, 1, 2, 5, 14, 42, 132 for n = 0 to 6. It counts bracket strings, binary tree shapes, BSTs and stack orders.",
+    "Σ C(n,k) = 2ⁿ, and C(n,k) = C(n−1,k−1) + C(n−1,k). Grid paths with m right and n up: C(m+n, m).",
+    "Pigeonhole: n items in k boxes put at least ⌈n/k⌉ in some box.",
+    "m×n tables of 0s and 1s with an even number of 1s in every row and column: 2^((m−1)(n−1)).",
+    "The main trap is the first question: are the items different, and are the boxes different?"
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Check yourself"
+  },
+  {
+   "t": "check",
+   "q": "How many 4-digit numbers (no leading 0) contain at least one 7?",
+   "a": "All: 9 × 10³ = 9000. With no 7: 8 × 9³ = 5832. Answer 3168."
+  },
+  {
+   "t": "check",
+   "q": "How many positive solutions has x + y + z = 9?",
+   "a": "C(9−1, 3−1) = C(8,2) = 28."
+  },
+  {
+   "t": "check",
+   "q": "5 letters and 5 addressed envelopes. In how many ways is exactly one letter correct?",
+   "a": "C(5,1)·D(4) = 5 × 9 = 45."
+  },
+  {
+   "t": "check",
+   "q": "How many functions from a 4-element set onto a 3-element set?",
+   "a": "3!·S(4,3) = 6 × 6 = 36. Check: 81 − 3·16 + 3 = 36."
+  },
+  {
+   "t": "check",
+   "q": "How many different BSTs hold the keys 1..5? In how many is 2 the root?",
+   "a": "Cat(5) = 42. With root 2: 1 key on the left, 3 on the right: Cat(1)·Cat(3) = 1 × 5 = 5."
+  }
+ ]
+}

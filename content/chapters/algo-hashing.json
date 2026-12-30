@@ -1,0 +1,884 @@
+{
+ "id": "algo-hashing",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "The problem: find a key in one step"
+  },
+  {
+   "t": "p",
+   "text": "Binary search needs about log₂ n steps and a sorted array. Can we jump straight to the right place? If the keys are small numbers from 0 to 99, yes: use an array of 100 cells and keep key k in cell k. This is **direct addressing**. But if the keys are 10-digit phone numbers, you would need 10¹⁰ cells for maybe 500 keys. That wastes too much memory."
+  },
+  {
+   "t": "p",
+   "text": "**Hashing** solves this. Take a table with m **slots** (0 to m − 1). A **hash function** h(k) turns a key into a slot number. The slot h(k) is the **home slot** of k. To search for k, compute h(k) and look there."
+  },
+  {
+   "t": "p",
+   "text": "There are more possible keys than slots, so two keys can get the same slot. That is a **collision**. It cannot be avoided for all inputs. So every hash table needs two things: a good hash function, and a rule for collisions."
+  },
+  {
+   "t": "h",
+   "text": "Hash functions"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Division method:** h(k) = k mod m. Choose m as a prime not close to a power of 2. If m = 2^p, then k mod m is just the last p bits of k, and all other bits are ignored.",
+    "**Multiplication method:** h(k) = ⌊m · (k·A mod 1)⌋ with a constant 0 < A < 1. \"mod 1\" means the part after the decimal point. Example: A ≈ 0.618, m = 8, k = 10: 10·A ≈ 6.18, the fraction is 0.18, and 8 · 0.18 = 1.44, so h = 1. Here m may be a power of 2.",
+    "**Universal hashing:** see the end of the chapter."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "**Keys that are words.** First turn the word into a number, for example by reading the letters as digits in base 26 with A = 0, B = 1, ..., Z = 25. CAT becomes 2·26² + 0·26 + 19 = 1371. Then use any of the methods above: 1371 mod 11 = 7. Do not choose an m that divides 26, such as 13: then 26 mod m = 0 and only the last letter counts, so CAT, DOT and HAT would all go to slot 6. Just adding the letter values would be poor, because CAT, ACT and TAC would all get the same number."
+  },
+  {
+   "t": "p",
+   "text": "In calculations we often assume **simple uniform hashing**: every key goes to each slot with probability 1/m, independently of the other keys."
+  },
+  {
+   "t": "formula",
+   "text": "load factor α = n/m = expected number of keys in one slot",
+   "where": "n = number of keys stored, m = number of slots. The expected value holds under simple uniform hashing: each of n keys lands in a given slot with probability 1/m."
+  },
+  {
+   "t": "h",
+   "text": "Collision rule 1: chaining"
+  },
+  {
+   "t": "p",
+   "text": "Each slot holds a linked list of all keys that hash to it."
+  },
+  {
+   "t": "graph",
+   "nodes": [
+    {
+     "id": "s0",
+     "label": "slot 0",
+     "x": 0,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "k21",
+     "label": "21",
+     "x": 1.1,
+     "y": 0,
+     "shape": "box",
+     "hl": false
+    },
+    {
+     "id": "s1",
+     "label": "slot 1",
+     "x": 0,
+     "y": 1,
+     "shape": "box"
+    },
+    {
+     "id": "k50",
+     "label": "50",
+     "x": 1.1,
+     "y": 1,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "k36",
+     "label": "36",
+     "x": 2.1,
+     "y": 1,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "k15",
+     "label": "15",
+     "x": 3.1,
+     "y": 1,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "k64",
+     "label": "64",
+     "x": 4.1,
+     "y": 1,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "s2",
+     "label": "slot 2",
+     "x": 0,
+     "y": 2,
+     "shape": "box"
+    },
+    {
+     "id": "k9",
+     "label": "9",
+     "x": 1.1,
+     "y": 2,
+     "shape": "box",
+     "hl": false
+    },
+    {
+     "id": "s3",
+     "label": "slot 3",
+     "x": 0,
+     "y": 3,
+     "shape": "box"
+    },
+    {
+     "id": "s4",
+     "label": "slot 4",
+     "x": 0,
+     "y": 4,
+     "shape": "box"
+    },
+    {
+     "id": "s5",
+     "label": "slot 5",
+     "x": 0,
+     "y": 5,
+     "shape": "box"
+    },
+    {
+     "id": "k12",
+     "label": "12",
+     "x": 1.1,
+     "y": 5,
+     "shape": "box",
+     "hl": false
+    },
+    {
+     "id": "s6",
+     "label": "slot 6",
+     "x": 0,
+     "y": 6,
+     "shape": "box"
+    }
+   ],
+   "edges": [
+    {
+     "from": "s0",
+     "to": "k21"
+    },
+    {
+     "from": "s1",
+     "to": "k50"
+    },
+    {
+     "from": "k50",
+     "to": "k36"
+    },
+    {
+     "from": "k36",
+     "to": "k15"
+    },
+    {
+     "from": "k15",
+     "to": "k64"
+    },
+    {
+     "from": "s2",
+     "to": "k9"
+    },
+    {
+     "from": "s5",
+     "to": "k12"
+    }
+   ],
+   "gapX": 95,
+   "gapY": 50,
+   "caption": "Chaining with m = 7 and h(k) = k mod 7 after inserting 50, 21, 36, 15, 9, 64, 12 at the end of the lists. Four keys share slot 1, so that chain is the longest. Slots 3, 4 and 6 are empty."
+  },
+  {
+   "t": "p",
+   "text": "Search: go to slot h(k) and walk along the list. On average a list has α keys, so a search takes **Θ(1 + α)** on average: 1 for computing the hash and α for walking. If m grows with n so that α stays constant, this is Θ(1). In the worst case all keys are in one list and a search takes Θ(n)."
+  },
+  {
+   "t": "p",
+   "text": "In the picture α = 7/7 = 1. Finding each stored key once checks 1+2+3+4 keys in slot 1 and one in each of the slots 0, 2, 5: a total of 13, so 13/7 ≈ 1.86 per search. With chaining **α can be larger than 1**, and deletion is easy: remove the node from the list."
+  },
+  {
+   "t": "h",
+   "text": "Collision rule 2: open addressing"
+  },
+  {
+   "t": "p",
+   "text": "Here every key is stored inside the table itself, so there are no lists and **α ≤ 1**. If the home slot is full, look at another slot, then another, in a fixed order called the **probe sequence**. One look at a slot is a **probe**. The number i counts the tries: i = 0, 1, 2, ... The first try, i = 0, is always the home slot."
+  },
+  {
+   "t": "h",
+   "text": "Linear probing"
+  },
+  {
+   "t": "formula",
+   "text": "slot(k, i) = (h(k) + i) mod m",
+   "where": "i = 0, 1, 2, ... Just go to the next slot, and from the last slot go back to slot 0."
+  },
+  {
+   "t": "cells",
+   "rows": [
+    {
+     "label": "insert 43",
+     "cells": [
+      {
+       "v": " ",
+       "top": "0"
+      },
+      {
+       "v": " ",
+       "top": "1"
+      },
+      {
+       "v": " ",
+       "top": "2"
+      },
+      {
+       "v": "43",
+       "top": "3",
+       "hl": true
+      },
+      {
+       "v": " ",
+       "top": "4"
+      },
+      {
+       "v": " ",
+       "top": "5"
+      },
+      {
+       "v": " ",
+       "top": "6"
+      },
+      {
+       "v": " ",
+       "top": "7"
+      },
+      {
+       "v": " ",
+       "top": "8"
+      },
+      {
+       "v": " ",
+       "top": "9"
+      }
+     ]
+    },
+    {
+     "label": "insert 27",
+     "cells": [
+      {
+       "v": " "
+      },
+      {
+       "v": " "
+      },
+      {
+       "v": " "
+      },
+      {
+       "v": "43"
+      },
+      {
+       "v": " "
+      },
+      {
+       "v": " "
+      },
+      {
+       "v": " "
+      },
+      {
+       "v": "27",
+       "hl": true
+      },
+      {
+       "v": " "
+      },
+      {
+       "v": " "
+      }
+     ]
+    },
+    {
+     "label": "insert 33",
+     "cells": [
+      {
+       "v": " "
+      },
+      {
+       "v": " "
+      },
+      {
+       "v": " "
+      },
+      {
+       "v": "43"
+      },
+      {
+       "v": "33",
+       "hl": true
+      },
+      {
+       "v": " "
+      },
+      {
+       "v": " "
+      },
+      {
+       "v": "27"
+      },
+      {
+       "v": " "
+      },
+      {
+       "v": " "
+      }
+     ]
+    },
+    {
+     "label": "insert 17",
+     "cells": [
+      {
+       "v": " "
+      },
+      {
+       "v": " "
+      },
+      {
+       "v": " "
+      },
+      {
+       "v": "43"
+      },
+      {
+       "v": "33"
+      },
+      {
+       "v": " "
+      },
+      {
+       "v": " "
+      },
+      {
+       "v": "27"
+      },
+      {
+       "v": "17",
+       "hl": true
+      },
+      {
+       "v": " "
+      }
+     ]
+    },
+    {
+     "label": "insert 53",
+     "cells": [
+      {
+       "v": " "
+      },
+      {
+       "v": " "
+      },
+      {
+       "v": " "
+      },
+      {
+       "v": "43"
+      },
+      {
+       "v": "33"
+      },
+      {
+       "v": "53",
+       "hl": true
+      },
+      {
+       "v": " "
+      },
+      {
+       "v": "27"
+      },
+      {
+       "v": "17"
+      },
+      {
+       "v": " "
+      }
+     ]
+    },
+    {
+     "label": "insert 8",
+     "cells": [
+      {
+       "v": " "
+      },
+      {
+       "v": " "
+      },
+      {
+       "v": " "
+      },
+      {
+       "v": "43"
+      },
+      {
+       "v": "33"
+      },
+      {
+       "v": "53"
+      },
+      {
+       "v": " "
+      },
+      {
+       "v": "27"
+      },
+      {
+       "v": "17"
+      },
+      {
+       "v": "8",
+       "hl": true
+      }
+     ]
+    }
+   ],
+   "caption": "Linear probing with m = 10 and h(k) = k mod 10. The new key is highlighted in each row. 33 wants slot 3 (full) and takes 4. 53 wants 3, finds 3 and 4 full, and takes 5."
+  },
+  {
+   "t": "example",
+   "title": "Counting probes in linear probing",
+   "problem": "For the final table in the picture (slots 3 to 5 hold 43, 33, 53 and slots 7 to 9 hold 27, 17, 8), find the average probes of a successful search, of an unsuccessful search, and the slot most likely to be filled by the next insertion.",
+   "steps": [
+    "Successful: finding a key repeats the probes of its insertion: 43→1, 27→1, 33→2, 17→2, 53→3, 8→2. Total 11 for 6 keys: 11/6 ≈ 1.83.",
+    "Unsuccessful: start at each home slot and go until an **empty** slot; the empty one also counts. Home slots 0 to 9 give 1, 1, 1, 4, 3, 2, 1, 4, 3, 2. Total 22, average 22/10 = 2.2.",
+    "Next insertion: home slots 3, 4, 5, 6 all end in slot 6. Home slots 7, 8, 9, 0 all end in slot 0. Slots 1 and 2 are reached only from themselves."
+   ],
+   "answer": "1.83; 2.2; slots 6 and 0, each with probability 4/10 (slots 1 and 2 have only 1/10)"
+  },
+  {
+   "t": "p",
+   "text": "This example shows the weakness of linear probing: **primary clustering**. A long run of filled slots catches more new keys, so it grows even faster. Two runs can also join into one."
+  },
+  {
+   "t": "h",
+   "text": "Quadratic probing"
+  },
+  {
+   "t": "formula",
+   "text": "slot(k, i) = (h(k) + c₁·i + c₂·i²) mod m",
+   "where": "c₁ and c₂ are constants, c₂ ≠ 0."
+  },
+  {
+   "t": "p",
+   "text": "The steps get larger, so it jumps out of a run. Example with (h(k) + i²) mod 11 and h(k) = k mod 11: the keys 15, 26, 37, 48 all have home slot 4. They go to 4, 4+1 = 5, 4+4 = 8 and 4+9 = 13 → 2."
+  },
+  {
+   "t": "p",
+   "text": "Two weak points. First, keys with the **same** home slot still follow exactly the same path. This is **secondary clustering**. Second, the sequence may not visit every slot: with +i² and m = 11, only 6 different slots are ever visited. So an insertion can fail although the table has free slots. For a prime m > 2 and +i², the first (m + 1)/2 probes are different, so an insertion always works while the table is less than half full."
+  },
+  {
+   "t": "p",
+   "text": "There is a useful special case. If m is a **power of 2** and the steps are 0, 1, 3, 6, 10, ... = i(i+1)/2, then all m slots are visited. For m = 8 and home slot 0 the path is 0, 1, 3, 6, 2, 7, 5, 4. This is quadratic probing with c₁ = c₂ = 1/2."
+  },
+  {
+   "t": "example",
+   "title": "Quadratic probing when two slots are full",
+   "problem": "m = 11, h(k) = k mod 11, slot(k, i) = (h(k) + i²) mod 11. The table holds 22 in slot 0, 12 in slot 1, 5 in slot 5 and 20 in slot 9. Where does 33 go?",
+   "steps": [
+    "33 mod 11 = 0. i = 0: slot 0 is full (22).",
+    "i = 1: 0 + 1 = 1, full (12).",
+    "i = 2: 0 + 4 = 4. Free.",
+    "Common mistake: adding i² to the **last** slot tried (1 + 4 = 5). Always add i² to the **home** slot."
+   ],
+   "answer": "Slot 4, after 3 probes"
+  },
+  {
+   "t": "h",
+   "text": "Double hashing"
+  },
+  {
+   "t": "formula",
+   "text": "slot(k, i) = (h₁(k) + i·h₂(k)) mod m",
+   "where": "h₂(k) must never be 0. To reach all slots, h₂(k) and m must have no common factor except 1. A prime m with 1 ≤ h₂(k) ≤ m − 1 guarantees this."
+  },
+  {
+   "t": "p",
+   "text": "Now the **step size** depends on the key too. Two keys with the same home slot usually take different paths."
+  },
+  {
+   "t": "graph",
+   "gapX": 135,
+   "gapY": 100,
+   "nodes": [
+    {
+     "id": "s",
+     "label": "slot 5\n(18)",
+     "x": 0,
+     "y": 1,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "a",
+     "label": "slot 2\n(31)",
+     "x": 2.4,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "b",
+     "label": "slot 6\n(44)",
+     "x": 2.4,
+     "y": 1,
+     "shape": "box"
+    },
+    {
+     "id": "c",
+     "label": "slot 8\n(57)",
+     "x": 2.4,
+     "y": 2,
+     "shape": "box"
+    }
+   ],
+   "edges": [
+    {
+     "from": "s",
+     "to": "a",
+     "label": "31: step 10"
+    },
+    {
+     "from": "s",
+     "to": "b",
+     "label": "44: step 1"
+    },
+    {
+     "from": "s",
+     "to": "c",
+     "label": "57: step 3"
+    }
+   ],
+   "caption": "Keys 31, 44 and 57 all have home slot 5, which is taken by 18. Their step sizes differ, so they separate at once. The numbers are worked out in the next example."
+  },
+  {
+   "t": "example",
+   "title": "Double hashing by hand",
+   "problem": "m = 13, h₁(k) = k mod 13, h₂(k) = 1 + (k mod 11). Insert 18, 31, 44, 57.",
+   "steps": [
+    "18: h₁ = 5. Free → slot 5.",
+    "31: h₁ = 5, full. h₂ = 1 + (31 mod 11) = 1 + 9 = 10. i = 1: (5 + 10) mod 13 = 2 → slot 2.",
+    "44: h₁ = 5, full. h₂ = 1 + 0 = 1. i = 1: slot 6.",
+    "57: h₁ = 5, full. h₂ = 1 + 2 = 3. i = 1: slot 8.",
+    "Note that h₂ uses mod 11 but the slot is always mod 13. Mixing them up is a common mistake."
+   ],
+   "answer": "18 → 5, 31 → 2, 44 → 6, 57 → 8"
+  },
+  {
+   "t": "p",
+   "text": "**Why no common factor?** With m = 12 and step 4, starting at slot 1, you visit 1, 5, 9, 1, 5, 9, ... Only 12/4 = 3 slots are ever seen."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Method",
+    "Clustering",
+    "Different probe sequences"
+   ],
+   "rows": [
+    [
+     "Linear",
+     "primary (long runs)",
+     "m"
+    ],
+    [
+     "Quadratic (fixed c₁, c₂)",
+     "secondary",
+     "m"
+    ],
+    [
+     "Double hashing",
+     "very little",
+     "up to about m²"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The reason for the last column: in the first two, the home slot decides the whole path, and there are m home slots. In double hashing the pair (home slot, step) decides it, so there are up to m(m − 1) paths."
+  },
+  {
+   "t": "h",
+   "text": "Searching and deleting in open addressing"
+  },
+  {
+   "t": "p",
+   "text": "A search follows the same probe sequence as an insertion. It stops in one of three cases. (1) It finds the key. (2) It meets an **empty** slot: if the key were in the table, it would have been put there at the latest. (3) It has made m probes, the whole probe sequence, without success. Case 3 is needed because a full table has no empty slot, so without it the search would never end."
+  },
+  {
+   "t": "code",
+   "code": "search(k):\n  for i = 0 to m - 1:\n    j = slot(k, i)\n    if T[j] is EMPTY:  return not found\n    if T[j] == k:      return j\n  return not found"
+  },
+  {
+   "t": "cells",
+   "rows": [
+    {
+     "label": "slot",
+     "cells": [
+      {
+       "v": "3"
+      },
+      {
+       "v": "4"
+      },
+      {
+       "v": "5"
+      },
+      {
+       "v": "6"
+      }
+     ]
+    },
+    {
+     "label": "wrong",
+     "cells": [
+      {
+       "v": "43"
+      },
+      {
+       "v": " ",
+       "hl": true
+      },
+      {
+       "v": "53"
+      },
+      {
+       "v": " "
+      }
+     ]
+    },
+    {
+     "label": "right",
+     "cells": [
+      {
+       "v": "43"
+      },
+      {
+       "v": "DEL",
+       "hl": true
+      },
+      {
+       "v": "53"
+      },
+      {
+       "v": " "
+      }
+     ]
+    }
+   ],
+   "caption": "Deleting 33 from slot 4 of the earlier table. If slot 4 is simply emptied, a search for 53 checks slot 3, then the empty slot 4, and wrongly says \"not found\". A mark DEL keeps the path open."
+  },
+  {
+   "t": "p",
+   "text": "A search walks past DEL. An insertion may reuse the slot. The other solution is to move the later keys of the run back to where they belong. Many DEL marks make searches slow, so after many deletions the table is rebuilt."
+  },
+  {
+   "t": "p",
+   "text": "Be careful when you insert into a DEL slot: the same key may still be further along the path. So first search the whole path, remember the first DEL, and use it only if the key was not found."
+  },
+  {
+   "t": "p",
+   "text": "**Growing the table (rehashing).** When α passes a limit that you choose, make a new table of about double size and insert **all** keys again. You cannot just copy the slots, because the slot number depends on m. One such step costs Θ(n), but it happens rarely, so the cost per insertion is still Θ(1) amortised (on average over the whole sequence, with a good hash function)."
+  },
+  {
+   "t": "h",
+   "text": "How many probes on average?"
+  },
+  {
+   "t": "p",
+   "text": "Assume every probe hits a random slot (**uniform probing**, a good model for double hashing). The first probe finds a full slot with probability about α, the first two with about α², and so on. So the expected number of probes of an unsuccessful search is 1 + α + α² + ... = **1/(1 − α)**. Finding a stored key costs what its insertion cost, when the table was emptier. Averaging 1/(1 − x) for x from 0 to α gives the second formula."
+  },
+  {
+   "t": "formula",
+   "text": "Uniform probing:  unsuccessful ≈ 1/(1 − α)      successful ≈ (1/α)·ln(1/(1 − α))\nLinear probing:  unsuccessful ≈ ½(1 + 1/(1 − α)²)      successful ≈ ½(1 + 1/(1 − α))",
+   "where": "0 < α < 1, large table, no deletions. ln = natural log. An insertion costs the same as an unsuccessful search. The linear probing formulas are known results; their proof is long and not needed."
+  },
+  {
+   "t": "table",
+   "head": [
+    "α",
+    "Uniform, unsucc.",
+    "Uniform, succ.",
+    "Linear, unsucc.",
+    "Linear, succ."
+   ],
+   "rows": [
+    [
+     "0.5",
+     "2",
+     "1.39",
+     "2.5",
+     "1.5"
+    ],
+    [
+     "0.75",
+     "4",
+     "1.85",
+     "8.5",
+     "2.5"
+    ],
+    [
+     "0.9",
+     "10",
+     "2.56",
+     "50.5",
+     "5.5"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "See how fast linear probing gets bad when the table is almost full."
+  },
+  {
+   "t": "h",
+   "text": "Probability questions"
+  },
+  {
+   "t": "formula",
+   "text": "P(no collision) = m(m − 1)(m − 2)...(m − n + 1) / m^n",
+   "where": "n keys, m slots, each key uniform and independent, n ≤ m. If n > m the probability is 0, because two keys must share a slot."
+  },
+  {
+   "t": "p",
+   "text": "Why: the first key can go anywhere, the second must avoid 1 slot, the third must avoid 2, and so on. For 3 keys in 10 slots: (10·9·8)/10³ = 0.72. Collisions come surprisingly early: with 365 slots, 23 keys already give a collision with probability about 0.507."
+  },
+  {
+   "t": "p",
+   "text": "The expected number of **empty** slots is m·(1 − 1/m)^n, because one slot is missed by all n keys with probability (1 − 1/m)^n. For m = n = 10 this is about 3.49."
+  },
+  {
+   "t": "p",
+   "text": "The expected number of **colliding pairs** is found in the same way. There are n(n − 1)/2 pairs of keys, and each pair shares a slot with probability 1/m. Expected values can simply be added, even if the events depend on each other. This is called linearity of expectation:"
+  },
+  {
+   "t": "formula",
+   "text": "expected colliding pairs = n(n − 1) / (2m)\nP(a given slot gets exactly k keys) = C(n, k) · (1/m)^k · (1 − 1/m)^(n−k)",
+   "where": "Simple uniform hashing with n keys and m slots. C(n, k) = n! / (k!·(n−k)!) is the number of ways to choose k of the n keys."
+  },
+  {
+   "t": "example",
+   "title": "All the counts for one table",
+   "problem": "4 keys are hashed into 8 slots under simple uniform hashing. Find the load factor, the probability of no collision, the expected number of empty slots, the expected number of colliding pairs, and the probability that slot 3 gets exactly one key.",
+   "steps": [
+    "α = 4/8 = 0.5. This is also the expected number of keys in slot 3.",
+    "No collision: (8·7·6·5)/8⁴ = 1680/4096 ≈ 0.410.",
+    "Empty slots: 8·(7/8)⁴ ≈ 4.69.",
+    "Colliding pairs: 4·3/(2·8) = 0.75.",
+    "Exactly one key in slot 3: 4 · (1/8) · (7/8)³ ≈ 0.335."
+   ],
+   "answer": "0.5; 0.410; 4.69; 0.75; 0.335"
+  },
+  {
+   "t": "h",
+   "text": "Which insertion order is possible?"
+  },
+  {
+   "t": "p",
+   "text": "Sometimes you get the final table and must find the order. Rule (linear probing, no deletions): if a key is not in its home slot, then all slots from its home up to just before its place were **already full** when it came. Turn this into \"x before y\" rules."
+  },
+  {
+   "t": "example",
+   "title": "Counting insertion orders",
+   "problem": "m = 7, h(k) = k mod 7, linear probing. The final table is: slot 0: 14, slot 3: 10, slot 4: 17, slot 5: 5, slot 6: 24. How many insertion orders give it?",
+   "steps": [
+    "Home slots: 14→0, 10→3, 17→3, 5→5, 24→3.",
+    "14, 10 and 5 are at home. No rule from them.",
+    "17 is in slot 4, home 3: so 10 before 17.",
+    "24 is in slot 6, home 3: slots 3, 4, 5 were full, so 10, 17 and 5 come before 24.",
+    "Order 10, 17, 5 with 10 before 17: 3!/2 = 3 ways. Then 24 comes after them: still 3 ways.",
+    "14 can be put at any of the 5 positions: 3·5 = 15."
+   ],
+   "answer": "15"
+  },
+  {
+   "t": "h",
+   "text": "Universal hashing"
+  },
+  {
+   "t": "p",
+   "text": "For any **fixed** hash function, an enemy who knows it can choose keys that all fall into one slot (there are far more possible keys than slots, so enough such keys exist). Then every search is Θ(n). The defence: pick the hash function **at random** from a family when the program starts. The family is **universal** if for any two different keys x and y, the chance that h(x) = h(y) is at most 1/m. The enemy cannot prepare, and with chaining the expected cost is still Θ(1 + α) for every set of keys."
+  },
+  {
+   "t": "note",
+   "title": "Traps",
+   "text": "α > 1 is possible only with chaining. \"Average Θ(1)\" is not a worst-case promise: the worst case is Θ(n). In double hashing the first probe is h₁(k), not h₁(k) + h₂(k). Check if the question's hash uses a different number from the table size."
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**\"Insert these keys. Where is the last one, or which slot stays empty?\"** Write all home slots first. Then place the keys in the given order. Use the **hash** as given (for example (k + 7) mod 11), and wrap around with the **table size**.",
+    "**Double hashing.** Compute h₁ for every key. Compute h₂ only for keys that collide. Try i = 0, 1, 2, ... and always start from h₁, not from the last slot.",
+    "**Chaining, \"longest chain\" or \"average search\".** Make a tally of k mod m. The longest chain is the largest count. A chain of length c costs 1 + 2 + ... + c checks to find each of its keys once.",
+    "**Expected values.** Keys in a slot: n/m. This does not change if different kinds of keys use different hash functions, as long as every key reaches every slot with probability 1/m. Then use the formulas for empty slots and pairs.",
+    "**Theory statements.** Check α ≤ 1 for open addressing, primary clustering for linear and secondary for quadratic probing, and universal hashing against an enemy who chooses the keys.",
+    "**\"Which insertion order gives this table?\"** Write \"x before y\" rules from every key that is not at home. This way fails if there were deletions."
+   ]
+  },
+  {
+   "t": "summary",
+   "items": [
+    "A hash function h(k) turns a key into a slot number, so search, insert and delete take Θ(1) on average for a constant load factor, but Θ(n) in the worst case.",
+    "Load factor α = n/m is the number of keys divided by the number of slots, and also the expected number of keys in one slot if every key reaches every slot with probability 1/m.",
+    "Chaining keeps a list in each slot: average search Θ(1 + α), and α may be more than 1.",
+    "Open addressing keeps all keys in the table: α ≤ 1, and a full slot means you follow the probe sequence i = 0, 1, 2, ...",
+    "Linear probing (h + i) mod m has primary clustering; quadratic probing (h + c₁i + c₂i²) mod m has secondary clustering and may miss free slots.",
+    "Double hashing (h₁ + i·h₂) mod m uses a step that depends on the key; h₂ must not be 0 and must share no factor with m, so a prime m is easy.",
+    "A search stops at the key, at an empty slot, or after m probes; a deleted slot needs a DEL mark so that searches do not stop too early.",
+    "Uniform probing needs about 1/(1 − α) probes for an unsuccessful search, for example 10 at α = 0.9.",
+    "With uniform, independent keys: P(no collision) = m(m−1)...(m−n+1)/m^n; expected empty slots = m(1 − 1/m)^n; expected colliding pairs = n(n−1)/(2m).",
+    "Universal hashing picks the function at random from a family in which two different keys collide with probability at most 1/m, so an enemy cannot prepare bad keys.",
+    "Main traps: the first probe is always the home slot (i = 0), and the hash may use a different number from the table size."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Check yourself"
+  },
+  {
+   "t": "check",
+   "q": "Insert 9, 16, 23, 30 into an empty table with m = 7, h(k) = k mod 7 and linear probing. Give the slots and the total number of probes.",
+   "a": "All four have home slot 2. They go to slots 2, 3, 4, 5 with 1, 2, 3, 4 probes. Total 10. If n keys all share one home slot, the total is n(n + 1)/2."
+  },
+  {
+   "t": "check",
+   "q": "A chained table has 2000 keys and 500 slots. What is α, and what is the average cost of an unsuccessful search?",
+   "a": "α = 2000/500 = 4. An unsuccessful search checks on average 4 keys (plus computing the hash), so it is Θ(1 + 4). Open addressing could not hold this data at all."
+  },
+  {
+   "t": "check",
+   "q": "An open addressing table is 90% full. About how many probes does an insertion need under uniform probing?",
+   "a": "1/(1 − 0.9) = 10 probes."
+  },
+  {
+   "t": "check",
+   "q": "Why does a search in open addressing not stop at a DEL mark?",
+   "a": "A key inserted earlier may have passed this slot while it was full. That key would be further along the probe sequence. Only a slot that is truly empty proves that the key is not further along."
+  },
+  {
+   "t": "check",
+   "q": "m = 15 and h₂(k) = 6 for some key. How many different slots can this key probe?",
+   "a": "gcd(15, 6) = 3, so 15/3 = 5 slots. The other 10 slots are never tried."
+  }
+ ]
+}

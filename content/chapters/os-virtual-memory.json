@@ -1,0 +1,1793 @@
+{
+ "id": "os-virtual-memory",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "The idea: keep only the needed pages in memory"
+  },
+  {
+   "t": "p",
+   "text": "A program may be larger than the free memory. But at any moment it uses only a small part of itself: one function, one loop, one part of an array. This habit is called **locality of reference**. Recently used items are used again soon, and neighbours of used items are used soon. So it is enough to keep the active pages in memory and leave the others on disk. The process still sees one large memory. This illusion is **virtual memory**."
+  },
+  {
+   "t": "p",
+   "text": "The two halves of locality have names. **Temporal locality**: a page that was just used will soon be used again (loops). **Spatial locality**: addresses near a used one will soon be used (arrays, instructions in order). The part of the disk that keeps the pages which are not in memory is called the **swap space** or backing store."
+  },
+  {
+   "t": "p",
+   "text": "In **demand paging**, a page is loaded only when it is first used. In **pure** demand paging a process starts with no page in memory at all, so even its first instruction causes a load. The **valid bit** in the page table tells the hardware whether a page is in memory."
+  },
+  {
+   "t": "p",
+   "text": "Loading pages before they are asked for is called **prepaging**. It saves faults if the guess is right and wastes work if it is wrong."
+  },
+  {
+   "t": "h",
+   "text": "What happens at a page fault"
+  },
+  {
+   "t": "p",
+   "text": "A **page fault** is the trap raised when the process uses a page that is not in memory. The hardware only detects it. The operating system repairs it."
+  },
+  {
+   "t": "seq",
+   "actors": [
+    "Process / MMU",
+    "OS",
+    "Disk"
+   ],
+   "msgs": [
+    {
+     "from": "Process / MMU",
+     "to": "OS",
+     "label": "valid bit 0: trap"
+    },
+    {
+     "from": "OS",
+     "to": "OS",
+     "label": "is the address legal?"
+    },
+    {
+     "from": "OS",
+     "to": "OS",
+     "label": "get free frame or victim"
+    },
+    {
+     "from": "OS",
+     "to": "Disk",
+     "label": "write victim if dirty"
+    },
+    {
+     "from": "OS",
+     "to": "Disk",
+     "label": "read wanted page"
+    },
+    {
+     "from": "Disk",
+     "to": "OS",
+     "label": "interrupt: done"
+    },
+    {
+     "from": "OS",
+     "to": "OS",
+     "label": "update table, valid = 1"
+    },
+    {
+     "from": "OS",
+     "to": "Process / MMU",
+     "label": "restart the same instruction"
+    }
+   ],
+   "caption": "Handling one page fault. If the address is not legal, the OS stops the process instead. While the disk works, the CPU runs other processes. The interrupted instruction is executed again from its beginning."
+  },
+  {
+   "t": "p",
+   "text": "Every page has a **dirty bit**. The hardware sets it when the page is written. If the victim is clean, the disk already has the same copy, so it can simply be thrown away. If it is dirty, it must be written back first. This makes the fault about twice as costly."
+  },
+  {
+   "t": "formula",
+   "text": "average access time = (1 − p) × m + p × S",
+   "where": "p = page faults per memory reference, m = normal memory access time, S = page fault service time. Convert both times to the same unit."
+  },
+  {
+   "t": "example",
+   "title": "average time with dirty pages",
+   "problem": "Memory access is 200 ns. One page transfer takes 10 ms. 40% of the faults replace a dirty page. One reference in 50000 faults. Find the average access time.",
+   "steps": [
+    "Service time: every fault reads one page, and 40% also write one. S = 10 + 0.4 × 10 = 14 ms = 14,000,000 ns.",
+    "Fault part: 14000000 / 50000 = 280 ns.",
+    "Normal part: (1 − 1/50000) × 200 = 199.996 ns."
+   ],
+   "answer": "about 480 ns (479.996 ns)"
+  },
+  {
+   "t": "p",
+   "text": "A very rare fault still more than doubled the time. So the main goal is to have few faults. That depends on which page we remove."
+  },
+  {
+   "t": "h",
+   "text": "Page replacement: which page should leave?"
+  },
+  {
+   "t": "p",
+   "text": "We compare the algorithms on one **reference string**, the list of pages used in order: **2 1 3 2 4 1 2 5 1 3 2 4**, with 3 frames that start empty. In the diagrams each column shows the frames after that reference. F marks a fault, and the new page is highlighted."
+  },
+  {
+   "t": "note",
+   "title": "First loads count",
+   "text": "Loading a page into an empty frame is also a page fault. But it is not a **replacement**. Replacements = faults − empty frames that were filled."
+  },
+  {
+   "t": "h",
+   "text": "FIFO: first in, first out"
+  },
+  {
+   "t": "p",
+   "text": "Remove the page that was loaded earliest. The OS needs only a queue. A hit changes nothing in the queue. That is the weak point: a page used all the time is still removed when its turn comes."
+  },
+  {
+   "t": "cells",
+   "caption": "FIFO with 3 frames: 10 faults. At the first use of 4, page 2 is removed because it is oldest, although it was used just before.",
+   "rows": [
+    {
+     "label": "reference",
+     "cells": [
+      {
+       "v": "2"
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "3"
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "4"
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "5"
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "3"
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "4"
+      }
+     ]
+    },
+    {
+     "label": "frame 1",
+     "cells": [
+      {
+       "v": "2",
+       "hl": true
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "4",
+       "hl": true
+      },
+      {
+       "v": "4"
+      },
+      {
+       "v": "4"
+      },
+      {
+       "v": "4"
+      },
+      {
+       "v": "1",
+       "hl": true
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "4",
+       "hl": true
+      }
+     ]
+    },
+    {
+     "label": "frame 2",
+     "cells": [
+      {
+       "v": ""
+      },
+      {
+       "v": "1",
+       "hl": true
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "2",
+       "hl": true
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "3",
+       "hl": true
+      },
+      {
+       "v": "3"
+      },
+      {
+       "v": "3"
+      }
+     ]
+    },
+    {
+     "label": "frame 3",
+     "cells": [
+      {
+       "v": ""
+      },
+      {
+       "v": ""
+      },
+      {
+       "v": "3",
+       "hl": true
+      },
+      {
+       "v": "3"
+      },
+      {
+       "v": "3"
+      },
+      {
+       "v": "3"
+      },
+      {
+       "v": "3"
+      },
+      {
+       "v": "5",
+       "hl": true
+      },
+      {
+       "v": "5"
+      },
+      {
+       "v": "5"
+      },
+      {
+       "v": "2",
+       "hl": true
+      },
+      {
+       "v": "2"
+      }
+     ]
+    },
+    {
+     "label": "fault?",
+     "cells": [
+      {
+       "v": "F"
+      },
+      {
+       "v": "F"
+      },
+      {
+       "v": "F"
+      },
+      {
+       "v": ""
+      },
+      {
+       "v": "F"
+      },
+      {
+       "v": ""
+      },
+      {
+       "v": "F"
+      },
+      {
+       "v": "F"
+      },
+      {
+       "v": "F"
+      },
+      {
+       "v": "F"
+      },
+      {
+       "v": "F"
+      },
+      {
+       "v": "F"
+      }
+     ]
+    }
+   ],
+   "tight": true
+  },
+  {
+   "t": "h",
+   "text": "OPT: the optimal algorithm"
+  },
+  {
+   "t": "p",
+   "text": "Remove the page whose next use is **farthest in the future**. A page never used again is the best victim. This gives the fewest possible faults. No real system knows the future, so OPT is used as a yardstick for other algorithms."
+  },
+  {
+   "t": "cells",
+   "caption": "OPT with 3 frames: 7 faults. At the first use of 4, look right: 1 comes next, then 2, then 3. So 3 is removed.",
+   "rows": [
+    {
+     "label": "reference",
+     "cells": [
+      {
+       "v": "2"
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "3"
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "4"
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "5"
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "3"
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "4"
+      }
+     ]
+    },
+    {
+     "label": "frame 1",
+     "cells": [
+      {
+       "v": "2",
+       "hl": true
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "4",
+       "hl": true
+      }
+     ]
+    },
+    {
+     "label": "frame 2",
+     "cells": [
+      {
+       "v": ""
+      },
+      {
+       "v": "1",
+       "hl": true
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "3",
+       "hl": true
+      },
+      {
+       "v": "3"
+      },
+      {
+       "v": "3"
+      }
+     ]
+    },
+    {
+     "label": "frame 3",
+     "cells": [
+      {
+       "v": ""
+      },
+      {
+       "v": ""
+      },
+      {
+       "v": "3",
+       "hl": true
+      },
+      {
+       "v": "3"
+      },
+      {
+       "v": "4",
+       "hl": true
+      },
+      {
+       "v": "4"
+      },
+      {
+       "v": "4"
+      },
+      {
+       "v": "5",
+       "hl": true
+      },
+      {
+       "v": "5"
+      },
+      {
+       "v": "5"
+      },
+      {
+       "v": "5"
+      },
+      {
+       "v": "5"
+      }
+     ]
+    },
+    {
+     "label": "fault?",
+     "cells": [
+      {
+       "v": "F"
+      },
+      {
+       "v": "F"
+      },
+      {
+       "v": "F"
+      },
+      {
+       "v": ""
+      },
+      {
+       "v": "F"
+      },
+      {
+       "v": ""
+      },
+      {
+       "v": ""
+      },
+      {
+       "v": "F"
+      },
+      {
+       "v": ""
+      },
+      {
+       "v": "F"
+      },
+      {
+       "v": ""
+      },
+      {
+       "v": "F"
+      }
+     ]
+    }
+   ],
+   "tight": true
+  },
+  {
+   "t": "p",
+   "text": "When page 3 returns near the end, pages 1 and 5 are never used again. You may remove either one. The number of faults stays the same."
+  },
+  {
+   "t": "p",
+   "text": "Some questions give an OPT that sees only a few references ahead. Then you look only as far as allowed. A resident page that is not visible in this window counts as “not needed soon”, so it is the victim. If several pages are not visible, use the tie rule of the question. If all resident pages are visible, remove the one whose next use is farthest away, as in normal OPT."
+  },
+  {
+   "t": "example",
+   "title": "OPT with a short view",
+   "problem": "3 empty frames. At a fault the system sees only the current reference and the next two. It removes a page that is not visible, and among several such pages the one loaded earliest. String: 1 4 2 1 4 3 4 3 1 3. Count the faults, and compare with normal OPT.",
+   "steps": [
+    "1, 4 and 2 are first loads: 3 faults. Then 1 and 4 hit.",
+    "At the first 3: visible are 3 4 3. Page 4 is needed. Pages 1 and 2 are not visible, and 1 was loaded first. Remove 1. Fault 4.",
+    "4 and 3 hit.",
+    "At the last 1: visible are 1 3. Page 3 is needed. Pages 4 and 2 are not visible, and 4 was loaded first. Remove 4. Fault 5.",
+    "3 hits. Total 5.",
+    "Normal OPT sees at the first 3 that page 1 comes back but 2 never does. It removes 2, and the later 1 is a hit. Total 4."
+   ],
+   "answer": "5 faults with the short view, 4 with full OPT"
+  },
+  {
+   "t": "cells",
+   "caption": "OPT that sees only three references. New pages are highlighted.",
+   "tight": true,
+   "rows": [
+    {
+     "label": "reference",
+     "cells": [
+      {
+       "v": "1"
+      },
+      {
+       "v": "4"
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "4"
+      },
+      {
+       "v": "3"
+      },
+      {
+       "v": "4"
+      },
+      {
+       "v": "3"
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "3"
+      }
+     ]
+    },
+    {
+     "label": "frame 1",
+     "cells": [
+      {
+       "v": "1",
+       "hl": true
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "3",
+       "hl": true
+      },
+      {
+       "v": "3"
+      },
+      {
+       "v": "3"
+      },
+      {
+       "v": "3"
+      },
+      {
+       "v": "3"
+      }
+     ]
+    },
+    {
+     "label": "frame 2",
+     "cells": [
+      {
+       "v": ""
+      },
+      {
+       "v": "4",
+       "hl": true
+      },
+      {
+       "v": "4"
+      },
+      {
+       "v": "4"
+      },
+      {
+       "v": "4"
+      },
+      {
+       "v": "4"
+      },
+      {
+       "v": "4"
+      },
+      {
+       "v": "4"
+      },
+      {
+       "v": "1",
+       "hl": true
+      },
+      {
+       "v": "1"
+      }
+     ]
+    },
+    {
+     "label": "frame 3",
+     "cells": [
+      {
+       "v": ""
+      },
+      {
+       "v": ""
+      },
+      {
+       "v": "2",
+       "hl": true
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "2"
+      }
+     ]
+    },
+    {
+     "label": "fault?",
+     "cells": [
+      {
+       "v": "F"
+      },
+      {
+       "v": "F"
+      },
+      {
+       "v": "F"
+      },
+      {
+       "v": ""
+      },
+      {
+       "v": ""
+      },
+      {
+       "v": "F"
+      },
+      {
+       "v": ""
+      },
+      {
+       "v": ""
+      },
+      {
+       "v": "F"
+      },
+      {
+       "v": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "h",
+   "text": "LRU: least recently used"
+  },
+  {
+   "t": "p",
+   "text": "We cannot see the future, but by locality the recent past is a good guess. **LRU** removes the page that has not been used for the longest time. It is OPT looking backwards."
+  },
+  {
+   "t": "cells",
+   "caption": "LRU with 3 frames: 9 faults. At the first use of 4, look left: 2, 3, then 1. Page 1 was met last, so it is removed.",
+   "rows": [
+    {
+     "label": "reference",
+     "cells": [
+      {
+       "v": "2"
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "3"
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "4"
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "5"
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "3"
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "4"
+      }
+     ]
+    },
+    {
+     "label": "frame 1",
+     "cells": [
+      {
+       "v": "2",
+       "hl": true
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "3",
+       "hl": true
+      },
+      {
+       "v": "3"
+      },
+      {
+       "v": "3"
+      }
+     ]
+    },
+    {
+     "label": "frame 2",
+     "cells": [
+      {
+       "v": ""
+      },
+      {
+       "v": "1",
+       "hl": true
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "4",
+       "hl": true
+      },
+      {
+       "v": "4"
+      },
+      {
+       "v": "4"
+      },
+      {
+       "v": "5",
+       "hl": true
+      },
+      {
+       "v": "5"
+      },
+      {
+       "v": "5"
+      },
+      {
+       "v": "2",
+       "hl": true
+      },
+      {
+       "v": "2"
+      }
+     ]
+    },
+    {
+     "label": "frame 3",
+     "cells": [
+      {
+       "v": ""
+      },
+      {
+       "v": ""
+      },
+      {
+       "v": "3",
+       "hl": true
+      },
+      {
+       "v": "3"
+      },
+      {
+       "v": "3"
+      },
+      {
+       "v": "1",
+       "hl": true
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "4",
+       "hl": true
+      }
+     ]
+    },
+    {
+     "label": "fault?",
+     "cells": [
+      {
+       "v": "F"
+      },
+      {
+       "v": "F"
+      },
+      {
+       "v": "F"
+      },
+      {
+       "v": ""
+      },
+      {
+       "v": "F"
+      },
+      {
+       "v": "F"
+      },
+      {
+       "v": ""
+      },
+      {
+       "v": "F"
+      },
+      {
+       "v": ""
+      },
+      {
+       "v": "F"
+      },
+      {
+       "v": "F"
+      },
+      {
+       "v": "F"
+      }
+     ]
+    }
+   ],
+   "tight": true
+  },
+  {
+   "t": "note",
+   "title": "Fast way to do LRU",
+   "text": "At a fault, walk left from the current position and mark different pages as you meet them. The last resident page you meet is the victim. A reference is a hit when fewer than f **different** other pages were used since its last use (f = number of frames)."
+  },
+  {
+   "t": "p",
+   "text": "Exact LRU needs work at every memory access. One way is a counter that stores the time of last use. Another is a stack, where the used page is moved to the top. Both need hardware help, so real systems use an approximation."
+  },
+  {
+   "t": "p",
+   "text": "Another approximation uses more history. Every page has, for example, an 8-bit number. At each timer tick the OS shifts the number one place to the right and puts the reference bit in as the new first bit, then clears the reference bit. The page with the smallest number is treated as the least recently used one, so it is the victim. This is only an approximation: the order of uses inside one tick is lost, and two pages can have the same number. This is called **aging** or the additional-reference-bits method."
+  },
+  {
+   "t": "h",
+   "text": "Clock, or second chance"
+  },
+  {
+   "t": "p",
+   "text": "The hardware sets a **reference bit** to 1 when a page is used. The frames are placed in a circle with a hand. At a fault, look at the page under the hand. If its bit is 1, set it to 0 and move on: it gets a second chance. If its bit is 0, replace it and move the hand one step further. If all bits are 1, the hand clears them all and returns to the first page, so it acts like FIFO."
+  },
+  {
+   "t": "graph",
+   "gapX": 150,
+   "gapY": 110,
+   "nodes": [
+    {
+     "id": "h",
+     "label": "hand",
+     "x": 3.2,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "a",
+     "label": "frame 1\npage 4\nbit 1",
+     "x": 0,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "b",
+     "label": "frame 2\npage 1\nbit 1",
+     "x": 1.8,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "c",
+     "label": "frame 3\npage 3\nbit 0",
+     "x": 0.9,
+     "y": 1.2,
+     "shape": "box",
+     "hl": true
+    }
+   ],
+   "edges": [
+    {
+     "from": "h",
+     "to": "b",
+     "hl": true
+    },
+    {
+     "from": "a",
+     "to": "b"
+    },
+    {
+     "from": "b",
+     "to": "c"
+    },
+    {
+     "from": "c",
+     "to": "a"
+    }
+   ],
+   "caption": "Our string at the second fault after the frames are full (page 2 is wanted). Page 1 has bit 1, so the bit becomes 0 and the hand moves on. Page 3 has bit 0, so it is the victim. FIFO would have removed page 1."
+  },
+  {
+   "t": "p",
+   "text": "For the whole string, Clock also gives 10 faults when a newly loaded page gets bit 1. Follow the question if it gives another starting bit. The **enhanced** version looks at the pair (reference bit, dirty bit) and prefers victims in the order (0,0), (0,1), (1,0), (1,1). A clean page is cheaper to remove."
+  },
+  {
+   "t": "p",
+   "text": "Two counting methods also exist. **LFU** (least frequently used) removes the page with the smallest use count. **MFU** (most frequently used) removes the one with the largest count. If counts tie, use the rule in the question."
+  },
+  {
+   "t": "example",
+   "title": "one fault, five answers",
+   "problem": "3 frames. The string so far is 1 1 2 2 1 3, so pages 1, 2 and 3 are in memory. Now 4 is wanted, and after it come 1 2 3. Which page does each algorithm remove?",
+   "steps": [
+    "Collect the facts. Loaded in the order 1, 2, 3. Last used in the order 2, 1, 3. Use counts: page 1 three times, page 2 twice, page 3 once.",
+    "FIFO removes the earliest loaded: 1.",
+    "LRU removes the one unused for the longest time: 2.",
+    "LFU removes the smallest count: 3. MFU removes the largest count: 1.",
+    "OPT looks right: 1 comes next, then 2, then 3. It removes 3."
+   ],
+   "answer": "FIFO 1, LRU 2, LFU 3, MFU 1, OPT 3"
+  },
+  {
+   "t": "p",
+   "text": "Such a table of facts (load order, last use, count, next use) also solves the reversed question: “these are the frame contents, which algorithm was used?” Go to each fault, see which page left, and cross out every algorithm that would have chosen another page. One disagreement is enough to exclude it, unless there was a tie that allows both choices."
+  },
+  {
+   "t": "h",
+   "text": "Belady's anomaly"
+  },
+  {
+   "t": "p",
+   "text": "You expect more frames to give fewer faults. With FIFO this can be false. This strange effect is **Belady's anomaly**. The well-known string is 1 2 3 4 1 2 5 1 2 3 4 5."
+  },
+  {
+   "t": "cells",
+   "caption": "FIFO with 3 frames: 9 faults.",
+   "rows": [
+    {
+     "label": "reference",
+     "cells": [
+      {
+       "v": "1"
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "3"
+      },
+      {
+       "v": "4"
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "5"
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "3"
+      },
+      {
+       "v": "4"
+      },
+      {
+       "v": "5"
+      }
+     ]
+    },
+    {
+     "label": "frame 1",
+     "cells": [
+      {
+       "v": "1",
+       "hl": true
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "4",
+       "hl": true
+      },
+      {
+       "v": "4"
+      },
+      {
+       "v": "4"
+      },
+      {
+       "v": "5",
+       "hl": true
+      },
+      {
+       "v": "5"
+      },
+      {
+       "v": "5"
+      },
+      {
+       "v": "5"
+      },
+      {
+       "v": "5"
+      },
+      {
+       "v": "5"
+      }
+     ]
+    },
+    {
+     "label": "frame 2",
+     "cells": [
+      {
+       "v": ""
+      },
+      {
+       "v": "2",
+       "hl": true
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "1",
+       "hl": true
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "3",
+       "hl": true
+      },
+      {
+       "v": "3"
+      },
+      {
+       "v": "3"
+      }
+     ]
+    },
+    {
+     "label": "frame 3",
+     "cells": [
+      {
+       "v": ""
+      },
+      {
+       "v": ""
+      },
+      {
+       "v": "3",
+       "hl": true
+      },
+      {
+       "v": "3"
+      },
+      {
+       "v": "3"
+      },
+      {
+       "v": "2",
+       "hl": true
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "4",
+       "hl": true
+      },
+      {
+       "v": "4"
+      }
+     ]
+    },
+    {
+     "label": "fault?",
+     "cells": [
+      {
+       "v": "F"
+      },
+      {
+       "v": "F"
+      },
+      {
+       "v": "F"
+      },
+      {
+       "v": "F"
+      },
+      {
+       "v": "F"
+      },
+      {
+       "v": "F"
+      },
+      {
+       "v": "F"
+      },
+      {
+       "v": ""
+      },
+      {
+       "v": ""
+      },
+      {
+       "v": "F"
+      },
+      {
+       "v": "F"
+      },
+      {
+       "v": ""
+      }
+     ]
+    }
+   ],
+   "tight": true
+  },
+  {
+   "t": "cells",
+   "caption": "FIFO with 4 frames: 10 faults, one more than with 3 frames.",
+   "rows": [
+    {
+     "label": "reference",
+     "cells": [
+      {
+       "v": "1"
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "3"
+      },
+      {
+       "v": "4"
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "5"
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "3"
+      },
+      {
+       "v": "4"
+      },
+      {
+       "v": "5"
+      }
+     ]
+    },
+    {
+     "label": "frame 1",
+     "cells": [
+      {
+       "v": "1",
+       "hl": true
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "5",
+       "hl": true
+      },
+      {
+       "v": "5"
+      },
+      {
+       "v": "5"
+      },
+      {
+       "v": "5"
+      },
+      {
+       "v": "4",
+       "hl": true
+      },
+      {
+       "v": "4"
+      }
+     ]
+    },
+    {
+     "label": "frame 2",
+     "cells": [
+      {
+       "v": ""
+      },
+      {
+       "v": "2",
+       "hl": true
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "1",
+       "hl": true
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "5",
+       "hl": true
+      }
+     ]
+    },
+    {
+     "label": "frame 3",
+     "cells": [
+      {
+       "v": ""
+      },
+      {
+       "v": ""
+      },
+      {
+       "v": "3",
+       "hl": true
+      },
+      {
+       "v": "3"
+      },
+      {
+       "v": "3"
+      },
+      {
+       "v": "3"
+      },
+      {
+       "v": "3"
+      },
+      {
+       "v": "3"
+      },
+      {
+       "v": "2",
+       "hl": true
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "2"
+      }
+     ]
+    },
+    {
+     "label": "frame 4",
+     "cells": [
+      {
+       "v": ""
+      },
+      {
+       "v": ""
+      },
+      {
+       "v": ""
+      },
+      {
+       "v": "4",
+       "hl": true
+      },
+      {
+       "v": "4"
+      },
+      {
+       "v": "4"
+      },
+      {
+       "v": "4"
+      },
+      {
+       "v": "4"
+      },
+      {
+       "v": "4"
+      },
+      {
+       "v": "3",
+       "hl": true
+      },
+      {
+       "v": "3"
+      },
+      {
+       "v": "3"
+      }
+     ]
+    },
+    {
+     "label": "fault?",
+     "cells": [
+      {
+       "v": "F"
+      },
+      {
+       "v": "F"
+      },
+      {
+       "v": "F"
+      },
+      {
+       "v": "F"
+      },
+      {
+       "v": ""
+      },
+      {
+       "v": ""
+      },
+      {
+       "v": "F"
+      },
+      {
+       "v": "F"
+      },
+      {
+       "v": "F"
+      },
+      {
+       "v": "F"
+      },
+      {
+       "v": "F"
+      },
+      {
+       "v": "F"
+      }
+     ]
+    }
+   ],
+   "tight": true
+  },
+  {
+   "t": "p",
+   "text": "Why is LRU safe? With f frames LRU always holds the f most recently used pages. With f + 1 frames it holds these same pages plus one more. The smaller set is always inside the larger set. So every hit with f frames is also a hit with f + 1 frames, and faults cannot increase. This is the **stack property**. OPT has it too. FIFO does not. For the string above, LRU goes from 10 faults to 8."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Algorithm",
+    "Victim",
+    "Belady's anomaly?",
+    "Faults on our string"
+   ],
+   "rows": [
+    [
+     "FIFO",
+     "loaded earliest",
+     "possible",
+     "10"
+    ],
+    [
+     "LRU",
+     "unused for the longest time",
+     "never",
+     "9"
+    ],
+    [
+     "OPT",
+     "next use farthest away",
+     "never",
+     "7"
+    ],
+    [
+     "Clock",
+     "first page with bit 0",
+     "possible (can act like FIFO)",
+     "10"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "A useful special case is a loop over N different pages with only f < N frames. FIFO and LRU then fault at **every** reference, because each page is removed just before it is needed again. For pages 1 to 5 repeated 4 times with 4 frames, FIFO and LRU have 20 faults and OPT has 8. With 5 frames all three have only 5."
+  },
+  {
+   "t": "p",
+   "text": "With empty frames at the start, the faults can never be fewer than the number of different pages in the string. Our string has 5 different pages, and OPT needs 7."
+  },
+  {
+   "t": "h",
+   "text": "How many frames for each process?"
+  },
+  {
+   "t": "p",
+   "text": "A process needs a **minimum** number of frames, decided by the instruction set. One instruction and all its operands must be in memory together, otherwise it would fault for ever. The maximum is limited by physical memory. Between these, the OS can use **equal allocation** or **proportional allocation**. With 100 frames and two processes of 30 and 170 pages, equal gives 50 and 50. Proportional gives 100 × 30/200 = 15 and 100 × 170/200 = 85."
+  },
+  {
+   "t": "p",
+   "text": "How large can the minimum be? Suppose an instruction can lie across a page border, and it has two operands in memory that can also lie across a border. Then it can touch 2 + 2 + 2 = 6 pages, so the process needs at least 6 frames."
+  },
+  {
+   "t": "p",
+   "text": "In **local** replacement a process may remove only its own pages. In **global** replacement it may take a frame from any process. Global uses memory better, but one process can then slow down another."
+  },
+  {
+   "t": "h",
+   "text": "Thrashing"
+  },
+  {
+   "t": "p",
+   "text": "Suppose processes have too few frames. Each one faults, removes a page that is needed soon, and faults again. All wait for the disk, so the CPU is idle. The OS sees low CPU use and starts **more** processes. Now each has even fewer frames. Soon the system spends more time paging than working. This is **thrashing**."
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox='0 0 600 290' width='600' height='290'><defs><marker id='arT' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' class='ah'/></marker></defs><path d='M60 240V24' class='ed' marker-end='url(#arT)'/><path d='M60 240H560' class='ed' marker-end='url(#arT)'/><path d='M60 240C130 130 230 62 330 62C390 62 390 190 470 222' class='ed eh'/><path d='M350 40V240' class='ed da'/><text x='74' y='30' text-anchor='start'>CPU utilisation</text><text x='310' y='268' text-anchor='middle'>degree of multiprogramming (number of processes)</text><text x='220' y='190' text-anchor='middle' class='el'>enough frames</text><text x='420' y='100' text-anchor='start' class='el'>thrashing</text></svg>",
+   "caption": "CPU use grows with more processes, until their active pages no longer fit in memory. To the right of the dashed line it falls sharply."
+  },
+  {
+   "t": "p",
+   "text": "The cure is to run fewer processes (swap some out) or give each enough frames. Starting more processes makes it worse. A faster CPU does not help."
+  },
+  {
+   "t": "p",
+   "text": "How many frames are enough? The **working set** of a process is the set of different pages used in its last D references. Add the working set sizes of all processes. If the sum is larger than the number of frames, thrashing will come, so the OS should suspend a process."
+  },
+  {
+   "t": "formula",
+   "text": "sum of working set sizes > total frames → thrashing",
+   "where": "Working set model. D is the window size, counted in references."
+  },
+  {
+   "t": "example",
+   "title": "working set",
+   "problem": "The reference string is 1 2 1 3 2 2 4 4 4 5 4 4 and D = 4. Find the working set after the 7th, the 9th and the 12th reference.",
+   "steps": [
+    "After the 7th: the last four references are 3 2 2 4. Different pages: {2, 3, 4}.",
+    "After the 9th: 2 4 4 4 gives {2, 4}.",
+    "After the 12th: 4 5 4 4 gives {4, 5}."
+   ],
+   "answer": "{2, 3, 4}, {2, 4}, {4, 5}: sizes 3, 2, 2"
+  },
+  {
+   "t": "p",
+   "text": "A simpler control is **page fault frequency**: give a process more frames when its fault rate is too high, and take frames away when it is very low."
+  },
+  {
+   "t": "h",
+   "text": "Arrays and loops"
+  },
+  {
+   "t": "p",
+   "text": "In C a matrix is stored row by row (this is called **row-major order**). If the loop goes along rows, it finishes a page before it leaves it. If it goes down columns, it jumps to a new page after a few steps. The same work can then cause many more faults."
+  },
+  {
+   "t": "code",
+   "code": "int A[64][64];                     // one page holds 256 ints\nfor (i...) for (j...) A[i][j] = 0;   // version 1: along rows\nfor (j...) for (i...) A[i][j] = 0;   // version 2: down columns"
+  },
+  {
+   "t": "example",
+   "title": "faults of two loops",
+   "problem": "For the code above, A starts at a page boundary, 8 frames are free for A, and LRU is used. Count the faults for A in both versions. Then repeat with 16 frames.",
+   "steps": [
+    "One page holds 256/64 = 4 rows. The matrix needs 64/4 = 16 pages.",
+    "Version 1 uses each page completely and then never again: 16 faults.",
+    "Version 2: one column pass touches rows 0 to 63, so all 16 pages in order. There are only 8 frames.",
+    "LRU removes page 0 before the next column needs it. This happens for every page, so each pass has 16 faults.",
+    "64 columns × 16 = 1024 faults.",
+    "With 16 frames all pages stay in memory after the first pass. Both versions have 16 faults."
+   ],
+   "answer": "8 frames: 16 and 1024. 16 frames: 16 and 16"
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "**Count faults for a string.** Write the frames after every reference. Count the first loads. For the fault rate, divide by the number of **references**, not by the number of different pages.",
+    "**LRU without drawing.** For each reference, count the different other pages since its last use. Fewer than f means hit. The first use of a page is always a fault.",
+    "**Which algorithm fits the table?** Test one algorithm at a time at the first fault with a full memory. For LFU and MFU, check whether the count continues after a page was removed. If nothing is said, count over the whole string so far.",
+    "**Matrix loops.** Find the number of rows (or part of a row) in one page. Start with no page of the matrix in memory. Along rows: faults = pages of the matrix. Down columns: compare the pages touched in one column pass with the frames. With LRU or FIFO, more pages than frames gives a fault at each new page, in every pass. Enough frames gives only the first loads.",
+    "**Average access time.** Bring everything to ns. Read whether the rate is one fault per so many references, and add the write-back only for dirty victims.",
+    "**Thrashing.** Good answers reduce the number of processes or add memory. More processes or a faster CPU do not help."
+   ]
+  },
+  {
+   "t": "summary",
+   "items": [
+    "Demand paging loads a page only when it is first used. It works because of locality of reference.",
+    "A page fault is a trap. The OS checks the address, finds a frame, writes the victim back if it is dirty, reads the page, updates the table and restarts the same instruction.",
+    "Average access time = (1 − p)·m + p·S, with fault rate p, memory time m and fault service time S.",
+    "FIFO removes the page loaded earliest. A hit changes nothing in its queue.",
+    "OPT removes the page whose next use is farthest away. It has the fewest faults but needs the future.",
+    "LRU removes the page that was unused for the longest time.",
+    "Clock is FIFO with a second chance: a page with reference bit 1 is skipped and its bit is set to 0.",
+    "Belady's anomaly means more frames give more faults. FIFO can show it. LRU and OPT never do, because they have the stack property.",
+    "First loads into empty frames are faults but not replacements.",
+    "Thrashing happens when the sum of the working sets is larger than the number of frames. Run fewer processes or add memory.",
+    "C stores a matrix row by row, so a loop down the columns can fault at every new page if a column pass needs more pages than there are frames.",
+    "Main trap: LRU looks at the last use, FIFO at the loading time, and LFU at the number of uses."
+   ]
+  },
+  {
+   "t": "check",
+   "q": "Use 3 empty frames and the string 3 1 4 1 2 3 1 5 4 1. Count the faults for FIFO and LRU.",
+   "a": "FIFO faults at 3, 1, 4, then 2 (removes 3), 3 (removes 1), 1 (removes 4), 5 (removes 2), 4 (removes 3) = 8 faults. LRU faults at 3, 1, 4, then 2 (removes 3), 3 (removes 4), 5 (removes 2), 4 (removes 3) = 7 faults."
+  },
+  {
+   "t": "check",
+   "q": "A run has 25 page faults. The process started with 4 empty frames and filled them all. How many page replacements happened?",
+   "a": "The first 4 faults filled empty frames. Replacements = 25 − 4 = 21."
+  },
+  {
+   "t": "check",
+   "q": "CPU utilisation is 10% and the paging disk is busy 98% of the time. Should the OS start more processes?",
+   "a": "No. This is thrashing. More processes would leave even fewer frames for each. The OS should reduce the degree of multiprogramming, or more memory should be added."
+  },
+  {
+   "t": "check",
+   "q": "Can LRU give more faults when you add a frame? Explain.",
+   "a": "No. With f + 1 frames LRU holds the f most recently used pages plus one more. So everything that hits with f frames also hits with f + 1. This is the stack property."
+  }
+ ]
+}

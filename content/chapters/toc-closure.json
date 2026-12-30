@@ -1,0 +1,785 @@
+{
+ "id": "toc-closure",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "What \"closed\" means"
+  },
+  {
+   "t": "p",
+   "text": "Add two whole numbers and you always get a whole number. Divide them and you may not. We say the whole numbers are **closed** under addition but not under division. The same question is asked about language classes. If L1 and L2 are regular, must L1 ∪ L2 be regular? If yes for **every** choice, the class is closed under union."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Closed** = the result is **always** in the class. It needs a proof, usually a construction.",
+    "**Not closed** = the result is **sometimes** outside the class. One counterexample is enough. For other inputs the result may still be inside."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "This gives quick marks, because one table answers many questions. It is also a tool: it proves that a language is or is not in a class without the pumping lemma."
+  },
+  {
+   "t": "h",
+   "text": "The operations"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Operation",
+    "Meaning"
+   ],
+   "rows": [
+    [
+     "L1 ∪ L2, L1 ∩ L2",
+     "in at least one; in both"
+    ],
+    [
+     "complement of L",
+     "all strings over Σ that are not in L"
+    ],
+    [
+     "L1 − L2",
+     "in L1 but not in L2"
+    ],
+    [
+     "L1 L2",
+     "a string of L1 followed by a string of L2"
+    ],
+    [
+     "L*",
+     "zero or more strings of L joined"
+    ],
+    [
+     "reversal Lᴿ",
+     "every string written backwards"
+    ],
+    [
+     "homomorphism h(L)",
+     "replace every symbol by a fixed string, which may be ε"
+    ],
+    [
+     "inverse homomorphism h⁻¹(L)",
+     "all strings w whose image h(w) is in L"
+    ],
+    [
+     "right quotient L1 / L2",
+     "all w such that w followed by some string of L2 is in L1"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Example of a homomorphism: h(a) = 01 and h(b) = ε. Then h(abba) = 0101. Example of an inverse: let g(a) = 0 and g(b) = 01. Which w give g(w) = 0010? Only w = aba, because 0·01·0 = 0010. So g⁻¹({0010}) = {aba}."
+  },
+  {
+   "t": "h",
+   "text": "The table"
+  },
+  {
+   "t": "p",
+   "text": "✓ means closed, ✗ means not closed. DCFL are the languages of deterministic PDAs (pushdown automata), CFL the context-free languages, RE the recursively enumerable languages."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Operation",
+    "Regular",
+    "DCFL",
+    "CFL",
+    "Recursive",
+    "RE"
+   ],
+   "rows": [
+    [
+     "∪",
+     "✓",
+     "✗",
+     "✓",
+     "✓",
+     "✓"
+    ],
+    [
+     "∩",
+     "✓",
+     "✗",
+     "✗",
+     "✓",
+     "✓"
+    ],
+    [
+     "complement",
+     "✓",
+     "✓",
+     "✗",
+     "✓",
+     "✗"
+    ],
+    [
+     "−",
+     "✓",
+     "✗",
+     "✗",
+     "✓",
+     "✗"
+    ],
+    [
+     "concatenation",
+     "✓",
+     "✗",
+     "✓",
+     "✓",
+     "✓"
+    ],
+    [
+     "star",
+     "✓",
+     "✗",
+     "✓",
+     "✓",
+     "✓"
+    ],
+    [
+     "reversal",
+     "✓",
+     "✗",
+     "✓",
+     "✓",
+     "✓"
+    ],
+    [
+     "homomorphism",
+     "✓",
+     "✗",
+     "✓",
+     "✗",
+     "✓"
+    ],
+    [
+     "inverse homomorphism",
+     "✓",
+     "✓",
+     "✓",
+     "✓",
+     "✓"
+    ],
+    [
+     "∩ with a regular language",
+     "✓",
+     "✓",
+     "✓",
+     "✓",
+     "✓"
+    ],
+    [
+     "∪ with a regular language",
+     "✓",
+     "✓",
+     "✓",
+     "✓",
+     "✓"
+    ],
+    [
+     "right quotient by a regular language",
+     "✓",
+     "✓",
+     "✓",
+     "✗",
+     "✓"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Remember only the unusual entries:"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Regular**: no ✗ at all.",
+    "**DCFL**: closed only under complement, inverse homomorphism, ∩ or ∪ with a regular language, and right quotient by a regular language.",
+    "**CFL**: three ✗: intersection, complement, difference.",
+    "**Recursive**: two ✗: homomorphism and quotient. Both can erase information. Homomorphism is fine if no symbol is mapped to ε.",
+    "**RE**: two ✗: complement and difference."
+   ]
+  },
+  {
+   "t": "formula",
+   "text": "L1 − L2 = L1 ∩ complement(L2);     L1 ∩ L2 = complement( complement(L1) ∪ complement(L2) )",
+   "where": "Always true. The second is De Morgan's law."
+  },
+  {
+   "t": "p",
+   "text": "These two formulas check the table. A class closed under complement is closed under **both** ∪ and ∩ or under **neither**. Regular and recursive have both, DCFL has neither. And CFL has ∪ but not ∩, so it cannot be closed under complement."
+  },
+  {
+   "t": "h",
+   "text": "Why regular languages are closed under everything"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Union, intersection, difference**: run two DFAs side by side. The states are pairs. Choose the final pairs to fit the operation.",
+    "**Complement**: swap final and non-final states of a complete DFA.",
+    "**Concatenation, star**: join NFAs (nondeterministic finite automata) with ε-moves. For L1L2, go from each final state of the first machine to the start of the second. For star, go from the final states back to the start, and add a new accepting start state with an ε-move to the old one, so that ε is accepted. (Simply making the old start state final can accept wrong strings if a move leads back to it.)",
+    "**Reversal**: turn all arrows around and swap start and final states. If there are several final states, a new start state gets an ε-move to each of them.",
+    "**Homomorphism**: replace each symbol in a regular expression by its string. **Inverse**: use the same DFA, but on symbol a make the whole jump for h(a)."
+   ]
+  },
+  {
+   "t": "graph",
+   "nodes": [
+    {
+     "id": "s",
+     "label": "M1 start",
+     "x": 0,
+     "y": 0,
+     "shape": "circle",
+     "double": false,
+     "start": true,
+     "hl": false
+    },
+    {
+     "id": "m",
+     "label": "M1 final",
+     "x": 1.6,
+     "y": 0,
+     "shape": "circle",
+     "double": false,
+     "start": false,
+     "hl": false
+    },
+    {
+     "id": "t",
+     "label": "M2 start",
+     "x": 3.2,
+     "y": 0,
+     "shape": "circle",
+     "double": false,
+     "start": false,
+     "hl": false
+    },
+    {
+     "id": "f",
+     "label": "M2 final",
+     "x": 4.8,
+     "y": 0,
+     "shape": "circle",
+     "double": true,
+     "start": false,
+     "hl": false
+    }
+   ],
+   "edges": [
+    {
+     "from": "s",
+     "to": "m",
+     "label": "L1",
+     "dir": true,
+     "curve": 0,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "m",
+     "to": "t",
+     "label": "ε",
+     "dir": true,
+     "curve": 0,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "t",
+     "to": "f",
+     "label": "L2",
+     "dir": true,
+     "curve": 0,
+     "dash": false,
+     "hl": false
+    }
+   ],
+   "caption": "Joining two NFAs for L1 L2. The final states of M1 stop being final. They get an ε-move to the start of M2."
+  },
+  {
+   "t": "graph",
+   "nodes": [
+    {
+     "id": "EN",
+     "label": "E,N",
+     "x": 0,
+     "y": 0,
+     "shape": "circle",
+     "double": false,
+     "start": true,
+     "hl": false
+    },
+    {
+     "id": "EY",
+     "label": "E,Y",
+     "x": 2,
+     "y": 0,
+     "shape": "circle",
+     "double": true,
+     "start": false,
+     "hl": false
+    },
+    {
+     "id": "ON",
+     "label": "O,N",
+     "x": 0,
+     "y": 1.2,
+     "shape": "circle",
+     "double": false,
+     "start": false,
+     "hl": false
+    },
+    {
+     "id": "OY",
+     "label": "O,Y",
+     "x": 2,
+     "y": 1.2,
+     "shape": "circle",
+     "double": false,
+     "start": false,
+     "hl": false
+    }
+   ],
+   "edges": [
+    {
+     "from": "EN",
+     "to": "EY",
+     "label": "b",
+     "dir": true,
+     "curve": 0,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "EY",
+     "to": "EY",
+     "label": "b",
+     "dir": true,
+     "curve": 0,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "EN",
+     "to": "ON",
+     "label": "a",
+     "dir": true,
+     "curve": 0.3,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "ON",
+     "to": "EN",
+     "label": "a",
+     "dir": true,
+     "curve": 0.3,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "EY",
+     "to": "ON",
+     "label": "a",
+     "dir": true,
+     "curve": 0,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "ON",
+     "to": "OY",
+     "label": "b",
+     "dir": true,
+     "curve": 0.3,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "OY",
+     "to": "EN",
+     "label": "a",
+     "dir": true,
+     "curve": 0.3,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "OY",
+     "to": "OY",
+     "label": "b",
+     "dir": true,
+     "curve": 0,
+     "dash": false,
+     "hl": false
+    }
+   ],
+   "caption": "Product of two DFAs: E/O = number of a even or odd, N/Y = last symbol is b, no or yes. The final pair (E, Y) gives the intersection.",
+   "gapY": 110,
+   "gapX": 130
+  },
+  {
+   "t": "example",
+   "title": "Example 1: one product, many operations",
+   "problem": "In the product above, L1 = even number of a (state E), L2 = ends with b (state Y). Which pairs are final for L1 ∪ L2, for L1 − L2 and for the complement of L1 ∩ L2?",
+   "steps": [
+    "Union: E or Y. Pairs (E,N), (E,Y), (O,Y).",
+    "Difference L1 − L2: E and not Y. Pair (E,N).",
+    "Complement of the intersection: every pair except (E,Y). Pairs (E,N), (O,N), (O,Y)."
+   ],
+   "answer": "The arrows never change. Only the set of final pairs changes. So all these languages are regular."
+  },
+  {
+   "t": "note",
+   "title": "More operations for regular languages",
+   "text": "They are also closed under taking all prefixes, all suffixes and all substrings. For prefixes: make every state final from which a final state can be reached."
+  },
+  {
+   "t": "h",
+   "text": "Context-free languages"
+  },
+  {
+   "t": "p",
+   "text": "**Closed under union, concatenation, star**: combine the grammars. Rename the variables so that the two grammars share none. S1 and S2 are the old start variables."
+  },
+  {
+   "t": "code",
+   "code": "union:          S → S1 | S2\nconcatenation:  S → S1 S2\nstar:           S → S1 S | ε"
+  },
+  {
+   "t": "p",
+   "text": "**Reversal**: write every right side backwards. **Homomorphism**: replace every terminal by its string. **Inverse homomorphism**: the PDA reads a, puts h(a) into a small buffer in its state, and works on the buffer. **Intersection with a regular language**: run the PDA and a DFA together. One stack is enough, because the DFA needs none."
+  },
+  {
+   "t": "p",
+   "text": "**Not closed under intersection.** Two PDAs would need two stacks. The standard example:"
+  },
+  {
+   "t": "formula",
+   "text": "{aⁿbⁿcᵐ} ∩ {aᵐbⁿcⁿ} = {aⁿbⁿcⁿ}",
+   "where": "n, m ≥ 0. Both languages on the left are CFLs, even DCFLs. The result is not a CFL."
+  },
+  {
+   "t": "p",
+   "text": "Complement and difference fail too. If CFLs were closed under complement, then with union and De Morgan they would be closed under intersection. And complement(L) = Σ* − L is a difference."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**CFL − regular** is a CFL: it equals CFL ∩ complement(regular), and that complement is regular.",
+    "**Regular − CFL** may fail: Σ* − L is the complement of L.",
+    "The complement of a CFL is **always recursive**, because CFL membership can be decided, so \"no\" can be answered too."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Deterministic context-free languages"
+  },
+  {
+   "t": "p",
+   "text": "**Complement works**: a DPDA has one run per string, so (after making sure that it always reads the whole input) you can swap accept and reject. **∩ regular** works as before. Then **∪ regular** follows from De Morgan. Most other operations fail, because they bring back guessing:"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Union**: {aⁿbⁿ} ∪ {aⁿb²ⁿ} is not a DCFL. The machine does not know how fast to pop.",
+    "**Intersection**: the example above gives {aⁿbⁿcⁿ}, not even a CFL.",
+    "**Homomorphism**: {d aⁿbⁿ} ∪ {e aⁿb²ⁿ} is a DCFL, since the first letter tells which case it is. Map d and e to ε and the hint is gone.",
+    "**Reversal**: put the hint d or e first and it is a DCFL. Reversed, the hint comes last, too late to help.",
+    "**Concatenation and star**: take the DCFL L = {d aⁿbⁿ} ∪ {aⁿb²ⁿ}, n ≥ 0. It contains the single string d (n = 0). In LL and in L*, the string d aⁿb²ⁿ is made of d and aⁿb²ⁿ. So the strings of the form d a…a b…b (at least one a and one b) are exactly d aⁿbⁿ and d aⁿb²ⁿ. The hint d no longer tells which case it is. So neither LL nor L* is a DCFL."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Recursive and RE languages"
+  },
+  {
+   "t": "p",
+   "text": "A **recursive** language has a Turing machine (TM) that always halts with yes or no. An **RE** language has a TM that says yes for its strings but may run forever on others."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Recursive, ∪ ∩ − complement**: run both deciders one after the other and combine the two answers.",
+    "**Recursive, concatenation and star**: a string has finitely many cuts. Try them all.",
+    "**RE, ∩**: run M1, and if it accepts, run M2.",
+    "**RE, ∪**: run M1 and M2 **in parallel**, one step each in turn. If you ran M1 first, it might never stop although M2 would accept.",
+    "**RE, concatenation, star, homomorphism**: try all cuts, or all strings x with h(x) = w, in parallel. If one works, you will find it. **Reversal and inverse homomorphism** (RE and recursive): compute wᴿ or h(w) and run the machine on it.",
+    "**RE, complement fails**: \"M runs forever\" can never be observed after a finite time."
+   ]
+  },
+  {
+   "t": "graph",
+   "nodes": [
+    {
+     "id": "w",
+     "label": "input w",
+     "x": 0,
+     "y": 0.6,
+     "shape": "box",
+     "double": false,
+     "start": false,
+     "hl": false
+    },
+    {
+     "id": "m",
+     "label": "M for L",
+     "x": 1.7,
+     "y": 0,
+     "shape": "box",
+     "double": false,
+     "start": false,
+     "hl": false
+    },
+    {
+     "id": "n",
+     "label": "M′ for\ncomplement",
+     "x": 1.7,
+     "y": 1.25,
+     "shape": "box",
+     "double": false,
+     "start": false,
+     "hl": false
+    },
+    {
+     "id": "y",
+     "label": "yes",
+     "x": 3.4,
+     "y": 0,
+     "shape": "box",
+     "double": false,
+     "start": false,
+     "hl": true
+    },
+    {
+     "id": "z",
+     "label": "no",
+     "x": 3.4,
+     "y": 1.25,
+     "shape": "box",
+     "double": false,
+     "start": false,
+     "hl": true
+    }
+   ],
+   "edges": [
+    {
+     "from": "w",
+     "to": "m",
+     "label": "",
+     "dir": true,
+     "curve": 0,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "w",
+     "to": "n",
+     "label": "",
+     "dir": true,
+     "curve": 0,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "m",
+     "to": "y",
+     "label": "accepts",
+     "dir": true,
+     "curve": 0,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "n",
+     "to": "z",
+     "label": "accepts",
+     "dir": true,
+     "curve": 0,
+     "dash": false,
+     "hl": false
+    }
+   ],
+   "caption": "If L and its complement are both RE, run both machines in parallel. Every w is in one of the two languages, so one machine must accept. The result always halts."
+  },
+  {
+   "t": "formula",
+   "text": "L is recursive ⇔ L is RE and complement(L) is RE",
+   "where": "Post's theorem. So if L is RE but not recursive, its complement is not RE."
+  },
+  {
+   "t": "p",
+   "text": "**Why recursive languages are not closed under homomorphism.** Take all strings \"M, w, k marks\" such that M accepts w within k steps. This is recursive: just run k steps. Now erase the marks (map them to ε). You get \"M accepts w\", which is not recursive. If no symbol is erased, a string of length n can come only from strings of length at most n, so you can test them all."
+  },
+  {
+   "t": "example",
+   "title": "Example 2: mixed classes",
+   "problem": "L1 is recursive and L2 is RE but not recursive. Which are always RE: L1 ∩ L2, L2 − L1, L1 − L2?",
+   "steps": [
+    "L1 is also RE. So L1 ∩ L2 is an intersection of two RE languages: RE.",
+    "L2 − L1 = L2 ∩ complement(L1). The complement of a recursive language is recursive, so RE. The result is RE.",
+    "L1 − L2 = L1 ∩ complement(L2). complement(L2) is not RE here. Take L1 = Σ*: the result is complement(L2), not RE."
+   ],
+   "answer": "L1 ∩ L2 and L2 − L1 are always RE. L1 − L2 need not be."
+  },
+  {
+   "t": "h",
+   "text": "Quotient: cutting off an ending"
+  },
+  {
+   "t": "p",
+   "text": "The **right quotient** L / R looks at the strings of L, cuts off an ending that belongs to R, and collects what is left. Example: L = {aⁿbⁿ : n ≥ 0} and R = b*. You may cut off any number of b, so L / R = {aⁿbᵐ : n ≥ m}. The **left quotient** cuts off a beginning in the same way."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Regular**: L / R is regular for **every** language R, even a non-regular one. Keep the DFA of L. A state becomes final if some string of R leads from it to an old final state. There are still only finitely many states.",
+    "**CFL**: the quotient of a CFL by a **regular** language is a CFL. The quotient of two CFLs need not be a CFL.",
+    "**DCFL**: the **right** quotient by a regular language is a DCFL. The **left** quotient need not be: cut the first letter d or e off {d aⁿbⁿ} ∪ {e aⁿb²ⁿ}, and the hint is lost.",
+    "**Recursive**: not closed. Take the strings \"M, w, k marks\" used above for homomorphisms and cut off all marks at the end (R = all strings of marks). What is left is \"M accepts w\", which is not recursive.",
+    "**RE**: closed. Try all endings x in parallel and accept w if x is in R and wx is in L."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Mixed classes: lift and look up"
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "Write a difference as an intersection with a complement.",
+    "Find the class of each part. Treat both as members of the larger of the two classes, since the classes are nested. But if the operation is ∩ or ∪ and one part is regular, use the row \"with a regular language\".",
+    "Look up the operation in that class.",
+    "If the table says ✗, look for a counterexample with simple languages: ∅, Σ*, aⁿbⁿ and its complement."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "\"Must be\" and \"can be\""
+  },
+  {
+   "t": "p",
+   "text": "\"Which **must** be true?\" asks for closure. \"Which **is possible**?\" asks for one example. The words \"not closed\" never mean \"never in the class\". {aⁿbⁿ} is not regular, but {aⁿbⁿ} ∪ Σ* = Σ* is."
+  },
+  {
+   "t": "p",
+   "text": "Be careful when you reason **backwards**, from the result to the parts. If L ∪ R or L ∩ R is regular, you usually learn nothing about L: with R = ∅ the intersection is ∅ for every L, even a non-RE one. Going backwards works only when the operation can be undone. Complement can: L is regular exactly when its complement is."
+  },
+  {
+   "t": "example",
+   "title": "Example 3: undo a small change",
+   "problem": "F is a finite language and L ∪ F is regular. Must L be regular?",
+   "steps": [
+    "Only strings of F can be the difference between L ∪ F and L.",
+    "L = (L ∪ F) − (F − L). The strings removed are those of F that are not in L.",
+    "F − L is finite, so it is regular.",
+    "Regular − regular is regular."
+   ],
+   "answer": "Yes. Adding or removing finitely many strings never changes whether a language is regular. For an infinite regular set in place of F this argument fails."
+  },
+  {
+   "t": "h",
+   "text": "Operations that never keep a class"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Subset and superset**: ∅ and Σ* are regular, and every language lies between them.",
+    "**Infinite union**: each {aⁿbⁿ} for one fixed n is finite and so regular. Their union over all n is not regular. Closure under ∪ covers two, or finitely many, languages only.",
+    "**Infinite intersection** fails for regular languages too, by De Morgan."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Closure as a proof tool"
+  },
+  {
+   "t": "example",
+   "title": "Example 4: prove \"not regular\" without pumping",
+   "problem": "Show that L = {w over {a, b} : n_a ≠ n_b} is not regular.",
+   "steps": [
+    "Assume L is regular.",
+    "Then its complement {w : n_a = n_b} is regular.",
+    "Intersect with the regular language a*b*. The result {aⁿbⁿ} would be regular.",
+    "But {aⁿbⁿ} is not regular. Contradiction."
+   ],
+   "answer": "L is not regular. Pumping L directly would be much harder."
+  },
+  {
+   "t": "p",
+   "text": "**Context-sensitive languages (CSL)** are asked rarely. They are closed under union, intersection, complement, difference, concatenation, star, reversal and inverse homomorphism. They are not closed under homomorphisms that erase symbols, but they are closed if no symbol is mapped to ε. So they behave like the recursive column."
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**\"Which classes are closed under …?\"** Read the row of the table. Rebuild it from the constructions if you forget: \"can I run both machines at once?\"",
+    "**\"L1, L2 regular, L3 not. Which is always true?\"** Test each statement with extreme choices: ∅, Σ*, L3 itself. One counterexample removes an option.",
+    "**\"X and Y are regular. What follows about L?\"** Check whether the operation can be undone. If ∅ or Σ* destroys the information, nothing follows. But do not forget trivial truths, such as \"a regular language is also context-free\".",
+    "**\"Which statement about {ww}, {aⁿbⁿcᵐ}, … is false?\"** Classify each language first. Then apply the table. Remember that complements can be easier: the complement of {ww} is a CFL.",
+    "**\"Match the classes with their properties.\"** Start with the class that has the fewest options, usually CFL (∪ yes, ∩ and complement no).",
+    "**Check the direction** of \"if and only if\". L1 ∩ complement(L2) = ∅ means L1 ⊆ L2, not L1 = L2."
+   ]
+  },
+  {
+   "t": "summary",
+   "items": [
+    "Closed means that the result is always in the class. Not closed means that it is sometimes outside, so it may still be inside for some inputs.",
+    "Regular languages are closed under all the usual operations: ∪, ∩, complement, −, concatenation, star, reversal, homomorphism and its inverse, and quotient.",
+    "DCFLs are closed under complement, inverse homomorphism, ∩ or ∪ with a regular language, and right quotient by a regular language, but not under ∪, ∩, −, concatenation, star, reversal or homomorphism.",
+    "CFLs are closed under ∪, concatenation, star, reversal, homomorphism and its inverse, and ∩ or quotient with a regular language, but not under ∩, complement or difference.",
+    "Recursive languages are closed under everything in the table except homomorphisms that erase symbols and quotients. L / R cuts endings that lie in R off the strings of L.",
+    "RE languages are closed under everything in the table except complement and difference.",
+    "L1 − L2 = L1 ∩ complement(L2) gives every difference result. CFL − regular is a CFL, but regular − CFL may not be.",
+    "{aⁿbⁿcᵐ} ∩ {aᵐbⁿcⁿ} = {aⁿbⁿcⁿ} shows that CFLs (and DCFLs) are not closed under intersection.",
+    "L is recursive exactly when L and its complement are both RE. The complement of a CFL is always recursive.",
+    "No class here is closed under subset, and regular languages are not closed under infinite union.",
+    "Main trap: a regular result says nothing about the parts. Try ∅ and Σ* first."
+   ]
+  },
+  {
+   "t": "check",
+   "q": "L is a DCFL and R is regular. Is R − L a DCFL?",
+   "a": "Yes. R − L = R ∩ complement(L). The complement of a DCFL is a DCFL, and DCFLs are closed under intersection with a regular language."
+  },
+  {
+   "t": "check",
+   "q": "L1 ∪ L2 is regular and L1 is regular. Must L2 be regular?",
+   "a": "No. Take L1 = Σ*. Then the union is Σ* for every L2."
+  },
+  {
+   "t": "check",
+   "q": "L is RE and its complement is not RE. Is L recursive?",
+   "a": "No. A recursive language has a recursive complement, which would be RE."
+  },
+  {
+   "t": "check",
+   "q": "L1 and L2 are CFLs. In which class is L1 ∩ L2 for certain?",
+   "a": "It is always recursive: decide membership in both and combine the answers. It is also always context-sensitive, since CSLs contain the CFLs and are closed under intersection. It need not be a CFL."
+  },
+  {
+   "t": "check",
+   "q": "L is not regular. Can L* be regular?",
+   "a": "Yes. Take L = {aⁿ : n is prime} ∪ {a}. L is not regular, but L contains a, so L* = a*."
+  }
+ ]
+}

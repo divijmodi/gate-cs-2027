@@ -1,0 +1,847 @@
+{
+ "id": "ga-powers",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "Basics first: numbers and the order of operations"
+  },
+  {
+   "t": "p",
+   "text": "**Whole numbers** are 0, 1, 2, 3, ... **Integers** also include −1, −2, ... A **rational** number can be written as a fraction of integers, like 3/4 or 0.25. An **irrational** number cannot: √2 and π are examples. A **prime** number has exactly two factors, 1 and itself: 2, 3, 5, 7, 11, 13, ... The number 1 is not prime, and 2 is the only even prime. A whole number above 1 that is not prime is **composite**."
+  },
+  {
+   "t": "p",
+   "text": "Work out an expression in this order: brackets, then powers and roots, then × and ÷ from left to right, then + and − from left to right (many people remember it as BODMAS). Example: 18 − 12 ÷ 3 × 2 + 2² = 18 − 4 × 2 + 4 = 18 − 8 + 4 = 14. A minus sign in front is not part of the base: −3² = −9, but (−3)² = 9."
+  },
+  {
+   "t": "h",
+   "text": "Divisibility: can I divide without a remainder?"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Divisible by",
+    "Test",
+    "Example"
+   ],
+   "rows": [
+    [
+     "2, 5, 10",
+     "last digit is even; is 0 or 5; is 0",
+     "370: all three"
+    ],
+    [
+     "4",
+     "number made by the last two digits is divisible by 4",
+     "7,316: 16 yes"
+    ],
+    [
+     "8",
+     "number made by the last three digits is divisible by 8",
+     "5,120: 120 yes"
+    ],
+    [
+     "3",
+     "sum of digits is divisible by 3",
+     "471: 12 yes"
+    ],
+    [
+     "9",
+     "sum of digits is divisible by 9",
+     "5,427: 18 yes"
+    ],
+    [
+     "11",
+     "alternating sum of digits (+ − + − ...) is 0 or a multiple of 11",
+     "918,082: 9−1+8−0+8−2 = 22 yes"
+    ],
+    [
+     "7",
+     "no easy test: just divide",
+     "1,001 = 7 × 143"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Why do they work? 100 is divisible by 4, so only the last two digits can leave a remainder. For 3 and 9: 10, 100, 1000 are each one more than 9, 99, 999. So every power of 10 leaves remainder 1, and a number leaves the same remainder as the sum of its digits. For 11: 10 is one **less** than 11, 100 is one **more** than 99, 1000 is one less than 1001. So the digits count with changing signs."
+  },
+  {
+   "t": "p",
+   "text": "For a product, test two parts that have **no common factor**. Divisible by 6: test 2 and 3. By 12: test 3 and 4. By 36: test 4 and 9. Do not test 2 and 6 for 12: the number 18 passes both but is not divisible by 12."
+  },
+  {
+   "t": "example",
+   "title": "Missing digits",
+   "problem": "The four-digit number 7A3B is divisible by 36. Find A + B.",
+   "steps": [
+    "36 = 4 × 9, and 4 and 9 have no common factor. Test both.",
+    "By 4: the last two digits 3B must be 32 or 36. So B = 2 or B = 6.",
+    "By 9: 7 + A + 3 + B = 10 + A + B must be a multiple of 9.",
+    "B = 2 gives 12 + A, so A = 6. B = 6 gives 16 + A, so A = 2.",
+    "The numbers are 7632 and 7236. In both, A + B = 8."
+   ],
+   "answer": "8"
+  },
+  {
+   "t": "h",
+   "text": "Prime factors, HCF and LCM"
+  },
+  {
+   "t": "p",
+   "text": "Every whole number above 1 is a product of primes in exactly one way (apart from the order). Break it up step by step until only primes are left."
+  },
+  {
+   "t": "tree",
+   "root": {
+    "label": "360",
+    "hl": false,
+    "children": [
+     {
+      "label": "36",
+      "hl": false,
+      "children": [
+       {
+        "label": "4",
+        "hl": false,
+        "children": [
+         {
+          "label": "2",
+          "hl": true
+         },
+         {
+          "label": "2",
+          "hl": true
+         }
+        ]
+       },
+       {
+        "label": "9",
+        "hl": false,
+        "children": [
+         {
+          "label": "3",
+          "hl": true
+         },
+         {
+          "label": "3",
+          "hl": true
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "10",
+      "hl": false,
+      "children": [
+       {
+        "label": "2",
+        "hl": true
+       },
+       {
+        "label": "5",
+        "hl": true
+       }
+      ]
+     }
+    ]
+   },
+   "caption": "A factor tree. The highlighted ends are primes: 360 = 2·2·2·3·3·5 = 2³·3²·5."
+  },
+  {
+   "t": "p",
+   "text": "This also counts the factors. A factor of 360 takes 0, 1, 2 or 3 twos (4 choices), 0, 1 or 2 threes (3 choices) and 0 or 1 five (2 choices): 4 × 3 × 2 = 24 factors. To test whether a number is prime, try only the primes up to its square root. For 97, try 2, 3, 5 and 7. None divides it, so 97 is prime."
+  },
+  {
+   "t": "p",
+   "text": "**HCF** (highest common factor, also called GCD, greatest common divisor) is the largest number that divides all given numbers. **LCM** (least common multiple) is the smallest positive number that all of them divide. Write the primes with their powers. For the HCF take the **smaller** power of each prime, for the LCM the **larger** power."
+  },
+  {
+   "t": "table",
+   "head": [
+    "",
+    "2",
+    "3",
+    "5",
+    "7",
+    "Value"
+   ],
+   "rows": [
+    [
+     "84",
+     "2²",
+     "3¹",
+     "–",
+     "7¹",
+     "84"
+    ],
+    [
+     "90",
+     "2¹",
+     "3²",
+     "5¹",
+     "–",
+     "90"
+    ],
+    [
+     "HCF",
+     "2¹",
+     "3¹",
+     "–",
+     "–",
+     "6"
+    ],
+    [
+     "LCM",
+     "2²",
+     "3²",
+     "5¹",
+     "7¹",
+     "1260"
+    ]
+   ]
+  },
+  {
+   "t": "formula",
+   "text": "HCF × LCM = a × b",
+   "where": "only for TWO numbers a and b. Check: 6 × 1260 = 7560 = 84 × 90."
+  },
+  {
+   "t": "p",
+   "text": "For large numbers use repeated division (Euclid’s method): divide the larger by the smaller, then the smaller by the remainder, until the remainder is 0. The last divisor is the HCF. 90 = 1 × 84 + 6, then 84 = 14 × 6 + 0, so the HCF is 6. It works because a number that divides 90 and 84 also divides their difference."
+  },
+  {
+   "t": "example",
+   "title": "HCF or LCM?",
+   "problem": "(a) Three bells ring every 12, 18 and 30 minutes. They ring together at 9:00. When do they ring together next? (b) A floor of 540 cm × 420 cm is covered with equal square tiles, as large as possible, without cutting. How many tiles are needed?",
+   "steps": [
+    "(a) The time must be a multiple of all three: LCM. 12 = 2²·3, 18 = 2·3², 30 = 2·3·5, so the LCM is 2²·3²·5 = 180 minutes.",
+    "180 minutes = 3 hours, so 12:00.",
+    "(b) The tile side must divide both lengths: HCF. 540 = 2²·3³·5 and 420 = 2²·3·5·7, so the HCF is 2²·3·5 = 60 cm.",
+    "Tiles: (540/60) × (420/60) = 9 × 7 = 63."
+   ],
+   "answer": "(a) 12:00, (b) 63 tiles"
+  },
+  {
+   "t": "p",
+   "text": "**Remainders** can be multiplied. To find the remainder of 47 × 58 when divided by 9, use 47 → 2 and 58 → 4, so the answer is 2 × 4 = 8. If the product is not smaller than the divisor, divide once more: 5 × 4 = 20 leaves 2. For powers, look for a power that leaves remainder 1. For 2¹⁰⁰ divided by 7: 2³ = 8 leaves 1, and 100 = 3·33 + 1, so 2¹⁰⁰ leaves 2¹ = 2. If a number must leave the same remainder r with several divisors, it is (a multiple of their LCM) + r."
+  },
+  {
+   "t": "h",
+   "text": "A power is repeated multiplication"
+  },
+  {
+   "t": "p",
+   "text": "2⁵ is a short way to write 2·2·2·2·2. The **base** is 2 and the **exponent** is 5. All the laws come from counting how many factors you have."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "aᵐ·aⁿ = aᵐ⁺ⁿ, because m factors followed by n factors are m + n factors.",
+    "aᵐ/aⁿ = aᵐ⁻ⁿ, because n factors cancel.",
+    "(aᵐ)ⁿ = aᵐⁿ, because you have n groups of m factors.",
+    "(ab)ⁿ = aⁿbⁿ, because you can sort the factors."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The first two laws need the **same base**. There is no law for aᵐ + aⁿ. To add powers, take out the smaller one: 2¹⁰ + 2¹² = 2¹⁰(1 + 4) = 5·2¹⁰."
+  },
+  {
+   "t": "cells",
+   "rows": [
+    {
+     "label": "power",
+     "cells": [
+      {
+       "v": "2³",
+       "hl": false
+      },
+      {
+       "v": "2²",
+       "hl": false
+      },
+      {
+       "v": "2¹",
+       "hl": false
+      },
+      {
+       "v": "2⁰",
+       "hl": true
+      },
+      {
+       "v": "2⁻¹",
+       "hl": false
+      },
+      {
+       "v": "2⁻²",
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "value",
+     "cells": [
+      {
+       "v": "8",
+       "hl": false
+      },
+      {
+       "v": "4",
+       "hl": false
+      },
+      {
+       "v": "2",
+       "hl": false
+      },
+      {
+       "v": "1",
+       "hl": true
+      },
+      {
+       "v": "1/2",
+       "hl": false
+      },
+      {
+       "v": "1/4",
+       "hl": false
+      }
+     ]
+    }
+   ],
+   "caption": "Each step to the right lowers the exponent by 1 and divides the value by 2. Continue the pattern and you must get 2⁰ = 1 and 2⁻¹ = 1/2."
+  },
+  {
+   "t": "formula",
+   "text": "a⁰ = 1        a⁻ⁿ = 1/aⁿ        a^(1/n) = n-th root of a        a^(m/n) = (n-th root of a)ᵐ",
+   "where": "a ≠ 0 for the first two; a > 0 for the roots"
+  },
+  {
+   "t": "p",
+   "text": "Why is a^(1/2) the square root? Because a^(1/2) · a^(1/2) = a¹. The number that gives a when multiplied by itself is √a. Example: 27^(2/3) = (cube root of 27)² = 3² = 9. Take the root first, so the numbers stay small."
+  },
+  {
+   "t": "p",
+   "text": "**Working with roots.** √(ab) = √a·√b for a, b ≥ 0, so √72 = √36·√2 = 6√2. There is no such rule for a sum: √(9 + 16) = 5, not 3 + 4. To remove a root from below the line, multiply top and bottom by the same sum with the other sign: 1/(√5 − √3) = (√5 + √3)/(5 − 3) = (√5 + √3)/2. It works because (a − b)(a + b) = a² − b² removes both roots."
+  },
+  {
+   "t": "p",
+   "text": "**Unknown in the exponent.** Write both sides with the same base and then compare the exponents. 4ˣ⁺¹ = 8ˣ⁻¹ becomes 2²ˣ⁺² = 2³ˣ⁻³, so 2x + 2 = 3x − 3 and x = 5. This is allowed because a power with a fixed base (positive, not 1) never takes the same value twice."
+  },
+  {
+   "t": "p",
+   "text": "Be careful with a tower of powers. Without brackets, work **from the top down**."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Written",
+    "Means",
+    "Value"
+   ],
+   "rows": [
+    [
+     "2^(3^2), a tower",
+     "2⁹",
+     "512"
+    ],
+    [
+     "(2³)²",
+     "8² = 2⁶",
+     "64"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Which power is bigger?"
+  },
+  {
+   "t": "p",
+   "text": "You cannot compare 2⁶⁰ and 3³⁶ directly, because both the base and the exponent differ. Make the exponents equal, then compare the bases. The greatest common divisor of 60 and 36 is 12."
+  },
+  {
+   "t": "example",
+   "title": "Compare two big powers",
+   "problem": "Which is larger, 2⁶⁰ or 3³⁶?",
+   "steps": [
+    "2⁶⁰ = (2⁵)¹² = 32¹².",
+    "3³⁶ = (3³)¹² = 27¹².",
+    "The exponents are equal and 32 > 27."
+   ],
+   "answer": "2⁶⁰ is larger"
+  },
+  {
+   "t": "p",
+   "text": "Roots are compared in the same way. For √2 and the cube root of 3, raise both to the power 6: (√2)⁶ = 2³ = 8 and (cube root of 3)⁶ = 3² = 9. So the cube root of 3 is larger. Also remember what happens between 0 and 1: there, multiplying makes a number **smaller**. For x = 1/4: x² = 1/16, √x = 1/2 and 1/x = 4."
+  },
+  {
+   "t": "p",
+   "text": "If the exponents have no useful common factor, compare the logarithms. That is explained below."
+  },
+  {
+   "t": "h",
+   "text": "The last digit of a power"
+  },
+  {
+   "t": "p",
+   "text": "The last digit of a product depends only on the last digits of the numbers. So when you multiply by 7 again and again, the last digit must run in a loop."
+  },
+  {
+   "t": "graph",
+   "nodes": [
+    {
+     "id": "7",
+     "label": "7",
+     "x": 0,
+     "y": 0,
+     "start": true
+    },
+    {
+     "id": "9",
+     "label": "9",
+     "x": 1,
+     "y": 0
+    },
+    {
+     "id": "3",
+     "label": "3",
+     "x": 1,
+     "y": 1
+    },
+    {
+     "id": "1",
+     "label": "1",
+     "x": 0,
+     "y": 1,
+     "hl": true
+    }
+   ],
+   "edges": [
+    {
+     "from": "7",
+     "to": "9",
+     "label": "× 7"
+    },
+    {
+     "from": "9",
+     "to": "3",
+     "label": "× 7"
+    },
+    {
+     "from": "3",
+     "to": "1",
+     "label": "× 7"
+    },
+    {
+     "from": "1",
+     "to": "7",
+     "label": "× 7"
+    }
+   ],
+   "caption": "Last digits of 7¹, 7², 7³, 7⁴, 7⁵, ... go round a loop of length 4. After each full round you are back at 1, then 7."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Last digit of a",
+    "a¹ a² a³ a⁴",
+    "Length of loop"
+   ],
+   "rows": [
+    [
+     "2",
+     "2 4 8 6",
+     "4"
+    ],
+    [
+     "3",
+     "3 9 7 1",
+     "4"
+    ],
+    [
+     "7",
+     "7 9 3 1",
+     "4"
+    ],
+    [
+     "8",
+     "8 4 2 6",
+     "4"
+    ],
+    [
+     "4",
+     "4 6 4 6",
+     "2"
+    ],
+    [
+     "9",
+     "9 1 9 1",
+     "2"
+    ],
+    [
+     "0, 1, 5, 6",
+     "always the same",
+     "1"
+    ]
+   ]
+  },
+  {
+   "t": "example",
+   "title": "Last digit",
+   "problem": "Find the last digit of 7²²².",
+   "steps": [
+    "The loop for 7 is 7, 9, 3, 1, with length 4.",
+    "222 = 4·55 + 2. The remainder is 2.",
+    "So take the second number of the loop: 9."
+   ],
+   "answer": "9"
+  },
+  {
+   "t": "note",
+   "title": "Remainder 0",
+   "text": "If the exponent is divisible by 4, take the FOURTH number of the loop, not the first. The last digit of 3¹⁰⁰ is 1. This method gives only the last digit, not the last two."
+  },
+  {
+   "t": "h",
+   "text": "Logarithms: the question “which exponent?”"
+  },
+  {
+   "t": "p",
+   "text": "log₂ 8 asks: 2 to which power gives 8? The answer is 3. In general, **log_a x = y means aʸ = x**. The logarithm undoes the power."
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox=\"0 0 480 315\" width=\"480\" height=\"315\" role=\"img\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"ah\"/></marker></defs><path d=\"M26 200L362 200\" class=\"ed\" marker-end=\"url(#ar)\"/><path d=\"M170 302.4L170 20.8\" class=\"ed\" marker-end=\"url(#ar)\"/><path d=\"M74 296L336.4 33.6\" class=\"ed da\"/><path d=\"M29.2 198.48L32.4 198.38L35.6 198.26L38.8 198.13L42 198L45.2 197.86L48.4 197.7L51.6 197.54L54.8 197.36L58 197.17L61.2 196.97L64.4 196.75L67.6 196.52L70.8 196.27L74 196L77.2 195.71L80.4 195.41L83.6 195.08L86.8 194.72L90 194.34L93.2 193.94L96.4 193.5L99.6 193.04L102.8 192.54L106 192L109.2 191.43L112.4 190.81L115.6 190.15L118.8 189.44L122 188.69L125.2 187.87L128.4 187L131.6 186.07L134.8 185.07L138 184L141.2 182.85L144.4 181.62L147.6 180.3L150.8 178.89L154 177.37L157.2 175.75L160.4 174.01L163.6 172.14L166.8 170.14L170 168L173.2 165.7L176.4 163.24L179.6 160.6L182.8 157.78L186 154.75L189.2 151.5L192.4 148.02L195.6 144.28L198.8 140.29L202 136L205.2 131.41L208.4 126.48L211.6 121.21L214.8 115.55L218 109.49L221.2 102.99L224.4 96.03L227.6 88.57L230.8 80.57L234 72L237.2 62.81L240.4 52.97L243.6 42.41L246.8 31.1\" class=\"ed eh\"/><path d=\"M173.84 297.88L175.12 284.6L176.4 274.3L177.68 265.88L178.96 258.77L180.24 252.6L181.52 247.17L182.8 242.3L184.08 237.9L185.36 233.88L186.64 230.19L187.92 226.77L189.2 223.58L190.48 220.6L191.76 217.8L193.04 215.17L194.32 212.67L195.6 210.3L196.88 208.05L198.16 205.9L199.44 203.85L200.72 201.88L202 200L203.28 198.19L204.56 196.45L205.84 194.77L207.12 193.15L208.4 191.58L209.68 190.07L210.96 188.6L212.24 187.18L213.52 185.8L214.8 184.47L216.08 183.17L217.36 181.9L218.64 180.67L219.92 179.47L221.2 178.3L222.48 177.16L223.76 176.05L225.04 174.96L226.32 173.9L227.6 172.86L228.88 171.85L230.16 170.86L231.44 169.88L232.72 168.93L234 168L235.28 167.09L236.56 166.19L237.84 165.31L239.12 164.45L240.4 163.6L241.68 162.77L242.96 161.95L244.24 161.15L245.52 160.36L246.8 159.58L248.08 158.82L249.36 158.07L250.64 157.33L251.92 156.6L253.2 155.89L254.48 155.18L255.76 154.49L257.04 153.8L258.32 153.13L259.6 152.47L260.88 151.81L262.16 151.17L263.44 150.53L264.72 149.9L266 149.28L267.28 148.67L268.56 148.07L269.84 147.47L271.12 146.88L272.4 146.3L273.68 145.73L274.96 145.16L276.24 144.6L277.52 144.05L278.8 143.5L280.08 142.96L281.36 142.43L282.64 141.9L283.92 141.38L285.2 140.86L286.48 140.35L287.76 139.85L289.04 139.35L290.32 138.86L291.6 138.37L292.88 137.88L294.16 137.41L295.44 136.93L296.72 136.46L298 136L299.28 135.54L300.56 135.09L301.84 134.64L303.12 134.19L304.4 133.75L305.68 133.31L306.96 132.88L308.24 132.45L309.52 132.02L310.8 131.6L312.08 131.18L313.36 130.77L314.64 130.36L315.92 129.95L317.2 129.55L318.48 129.15L319.76 128.75L321.04 128.36L322.32 127.97L323.6 127.58L324.88 127.2L326.16 126.82L327.44 126.44L328.72 126.07L330 125.7L331.28 125.33L332.56 124.97L333.84 124.6L335.12 124.24L336.4 123.89L337.68 123.53L338.96 123.18L340.24 122.83L341.52 122.49L342.8 122.15L344.08 121.8L345.36 121.47L346.64 121.13L347.92 120.8L349.2 120.47L350.48 120.14L351.76 119.81L353.04 119.49L354.32 119.17L355.6 118.85\" class=\"ed\"/><circle cx=\"234\" cy=\"72\" r=\"5\" class=\"ah\"/><text x=\"222\" y=\"67\" text-anchor=\"end\" class=\"el\">(2, 4)</text><circle cx=\"298\" cy=\"136\" r=\"5\" class=\"ah\"/><text x=\"302\" y=\"157\" text-anchor=\"start\" class=\"el\">(4, 2)</text><circle cx=\"170\" cy=\"168\" r=\"5\" class=\"ah\"/><text x=\"160\" y=\"159\" text-anchor=\"end\" class=\"el\">(0, 1)</text><circle cx=\"202\" cy=\"200\" r=\"5\" class=\"ah\"/><text x=\"208\" y=\"221\" text-anchor=\"start\" class=\"el\">(1, 0)</text><text x=\"358.8\" y=\"128.6\" text-anchor=\"start\" class=\"el\">log₂ x</text><text x=\"256.8\" y=\"38.6\" text-anchor=\"start\" class=\"el\">2ˣ</text><text x=\"344.4\" y=\"40.6\" text-anchor=\"start\" class=\"el\">y = x</text></svg>",
+   "caption": "The curves y = 2ˣ and y = log₂ x are mirror images in the dashed line y = x. The point (2, 4) on one becomes (4, 2) on the other. The log curve exists only to the right of 0."
+  },
+  {
+   "t": "p",
+   "text": "Read three facts from the graph. The log of 1 is 0, because a⁰ = 1. For a base above 1, numbers between 0 and 1 have a negative log. And there is no curve for x ≤ 0: a positive base never gives 0 or a negative number. So **the number inside a log must be positive**, and the base must be positive and not 1."
+  },
+  {
+   "t": "p",
+   "text": "The log rules are the power laws read backwards. Let x = aᵐ and y = aⁿ. Then xy = aᵐ⁺ⁿ, so log(xy) = m + n = log x + log y."
+  },
+  {
+   "t": "formula",
+   "text": "log(xy) = log x + log y\nlog(x/y) = log x − log y\nlog(xⁿ) = n·log x",
+   "where": "x, y > 0, the same base everywhere"
+  },
+  {
+   "t": "formula",
+   "text": "log_a b = log b / log a        log_a b = 1 / log_b a        a^(log_a x) = x",
+   "where": "a, b, x > 0; a ≠ 1; b ≠ 1 where b is a base. Any common base may be used on the right."
+  },
+  {
+   "t": "p",
+   "text": "Example of change of base: log₈ 32 = log₂ 32 / log₂ 8 = 5/3. Two wrong “rules” to avoid: log(a + b) is **not** log a + log b, and 2 log 3 is log 3² = log 9, **not** log 6."
+  },
+  {
+   "t": "p",
+   "text": "**Names of logs.** ln x is the log with base e ≈ 2.718 (the natural logarithm). log x without a base usually means base 10 in aptitude questions, but in computer science it often means base 2. In many questions the base does not matter, because the same rules hold for each base."
+  },
+  {
+   "t": "example",
+   "title": "Two log terms and a sum",
+   "problem": "a and b are positive and log((a + b)/3) = ½(log a + log b). Find a/b + b/a.",
+   "steps": [
+    "Right side: ½·log(ab) = log √(ab).",
+    "Both sides are logs with the same base, so (a + b)/3 = √(ab).",
+    "Square: (a + b)² = 9ab, so a² + b² = 7ab.",
+    "Divide by ab: a/b + b/a = 7."
+   ],
+   "answer": "7"
+  },
+  {
+   "t": "example",
+   "title": "A log equation with a trap",
+   "problem": "Solve log₂ x + log₂ (x − 2) = 3.",
+   "steps": [
+    "Join the logs: log₂ (x(x − 2)) = 3.",
+    "Remove the log: x(x − 2) = 2³ = 8.",
+    "x² − 2x − 8 = 0, so (x − 4)(x + 2) = 0, and x = 4 or x = −2.",
+    "Check the domain: x = −2 puts a negative number inside a log. Reject it.",
+    "Check x = 4: log₂ 4 + log₂ 2 = 2 + 1 = 3. Correct."
+   ],
+   "answer": "x = 4"
+  },
+  {
+   "t": "h",
+   "text": "Compare with logs"
+  },
+  {
+   "t": "p",
+   "text": "Logs also settle comparisons that have no common exponent. The log grows when the number grows (for a base above 1), so the bigger number has the bigger log. Compare 2¹⁰⁰ and 3⁶⁵: the logs are 100 × 0.3010 = 30.10 and 65 × 0.4771 = 31.01. So 3⁶⁵ is larger. A long multiplication is replaced by two short ones."
+  },
+  {
+   "t": "h",
+   "text": "How many digits does a big number have?"
+  },
+  {
+   "t": "p",
+   "text": "A number with 3 digits lies from 100 = 10² up to, but not including, 1000 = 10³. So its log₁₀ is from 2 up to 3. The whole part of the log is one less than the number of digits."
+  },
+  {
+   "t": "formula",
+   "text": "digits of N = ⌊log₁₀ N⌋ + 1",
+   "where": "N is a positive whole number. ⌊ ⌋ means: drop the part after the decimal point."
+  },
+  {
+   "t": "p",
+   "text": "Remember log₁₀ 2 ≈ 0.3010 and log₁₀ 3 ≈ 0.4771. For 2⁵⁰: 50 × 0.3010 = 15.05, so 2⁵⁰ has 15 + 1 = 16 digits. For a fast estimate use 2¹⁰ = 1024 ≈ 10³. Then 2⁵⁰ is a bit more than 10¹⁵, which also gives 16 digits."
+  },
+  {
+   "t": "h",
+   "text": "Identities: seeing the pattern"
+  },
+  {
+   "t": "p",
+   "text": "An **identity** is true for all values of its letters. The most useful one can be drawn."
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox=\"0 0 330 265\" width=\"330\" height=\"265\" role=\"img\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"ah\"/></marker></defs><rect x=\"50\" y=\"40\" width=\"140\" height=\"140\" class=\"hl\"/><text x=\"120\" y=\"115\" text-anchor=\"middle\" class=\"th\">a²</text><rect x=\"190\" y=\"40\" width=\"60\" height=\"140\" class=\"nd\"/><text x=\"220\" y=\"115\" text-anchor=\"middle\" class=\"\">ab</text><rect x=\"50\" y=\"180\" width=\"140\" height=\"60\" class=\"nd\"/><text x=\"120\" y=\"215\" text-anchor=\"middle\" class=\"\">ab</text><rect x=\"190\" y=\"180\" width=\"60\" height=\"60\" class=\"hl\"/><text x=\"220\" y=\"215\" text-anchor=\"middle\" class=\"th\">b²</text><text x=\"120\" y=\"29\" text-anchor=\"middle\" class=\"\">a</text><text x=\"220\" y=\"29\" text-anchor=\"middle\" class=\"\">b</text><text x=\"34\" y=\"115\" text-anchor=\"middle\" class=\"\">a</text><text x=\"34\" y=\"215\" text-anchor=\"middle\" class=\"\">b</text></svg>",
+   "caption": "A square of side a + b cut into four pieces. The total area is a² + ab + ab + b². This is why (a + b)² has the middle term 2ab."
+  },
+  {
+   "t": "formula",
+   "text": "(a ± b)² = a² ± 2ab + b²\na² − b² = (a − b)(a + b)\na³ + b³ = (a + b)(a² − ab + b²)\na³ − b³ = (a − b)(a² + ab + b²)",
+   "where": "always true"
+  },
+  {
+   "t": "p",
+   "text": "Exam questions often give you a sum and ask for a sum of higher powers. The way is: **square both sides, then move the middle term**. From (a² + b²)² = a⁴ + 2a²b² + b⁴ you get a⁴ + b⁴ = (a² + b²)² − 2a²b²."
+  },
+  {
+   "t": "example",
+   "title": "Climb from x + 1/x",
+   "problem": "x + 1/x = 3. Find x² + 1/x², x³ + 1/x³ and x⁴ + 1/x⁴.",
+   "steps": [
+    "Square: x² + 2·x·(1/x) + 1/x² = 9. The middle term is just 2, so x² + 1/x² = 7.",
+    "For the cube use k³ − 3k with k = 3: 27 − 9 = 18.",
+    "Square the first result: x⁴ + 2 + 1/x⁴ = 49, so x⁴ + 1/x⁴ = 47."
+   ],
+   "answer": "7, 18 and 47"
+  },
+  {
+   "t": "formula",
+   "text": "if x + 1/x = k, then x² + 1/x² = k² − 2 and x³ + 1/x³ = k³ − 3k",
+   "where": "x ≠ 0"
+  },
+  {
+   "t": "h",
+   "text": "Quadratic equations"
+  },
+  {
+   "t": "formula",
+   "text": "ax² + bx + c = 0:   x = (−b ± √(b² − 4ac)) / (2a)\nsum of roots = −b/a        product of roots = c/a",
+   "where": "a ≠ 0. If b² − 4ac < 0 there is no real root."
+  },
+  {
+   "t": "p",
+   "text": "Why these sums? If the roots are r and s, then ax² + bx + c = a(x − r)(x − s) = ax² − a(r + s)x + a·rs. Compare the parts with x and the parts without x."
+  },
+  {
+   "t": "p",
+   "text": "If a question asks for a long expression in a root, do **not** calculate the root. Use the equation to make the expression smaller."
+  },
+  {
+   "t": "example",
+   "title": "Use the equation, not the root",
+   "problem": "r is a root of x² − 3x − 5 = 0. Find (r − 1)(r − 2)(r + 1)(r − 4).",
+   "steps": [
+    "From the equation: r² − 3r = 5.",
+    "Pair the brackets so that −3r appears. (r − 1)(r − 2) = r² − 3r + 2 = 5 + 2 = 7.",
+    "(r + 1)(r − 4) = r² − 3r − 4 = 5 − 4 = 1.",
+    "Product = 7 × 1."
+   ],
+   "answer": "7"
+  },
+  {
+   "t": "p",
+   "text": "How do you find the right pairs? Add the numbers in the brackets: −1 − 2 = −3 and +1 − 4 = −3. Both sums match the −3 in the equation."
+  },
+  {
+   "t": "h",
+   "text": "From words to equations"
+  },
+  {
+   "t": "p",
+   "text": "Give the unknown a letter, write each sentence as one equation, and solve. With two unknowns you need two equations: either put one into the other, or add and subtract them so that one letter disappears. For 2x + 3y = 13 and 2x − y = 1, subtract: 4y = 12, so y = 3 and x = 2."
+  },
+  {
+   "t": "example",
+   "title": "Ages",
+   "problem": "A father is 4 times as old as his son. In 6 years he will be 3 times as old. How old are they now?",
+   "steps": [
+    "Now: son s, father 4s.",
+    "In 6 years BOTH are 6 years older: 4s + 6 = 3(s + 6).",
+    "4s + 6 = 3s + 18, so s = 12 and the father is 48.",
+    "Check: 54 = 3 × 18."
+   ],
+   "answer": "12 and 48 years"
+  },
+  {
+   "t": "h",
+   "text": "Equations true for all x"
+  },
+  {
+   "t": "p",
+   "text": "If P(x + 1) + Q(x − 1) = 5x + 1 holds for **every** x, you may put in any value you like. Take the easy ones. x = 1 gives 2P = 6, so P = 3. x = −1 gives −2Q = −4, so Q = 2. You can also compare coefficients: P + Q = 5 and P − Q = 1 give the same."
+  },
+  {
+   "t": "p",
+   "text": "The same idea works for powers. If A·2ˣ + B = 0 for every x, then x = 0 gives A + B = 0 and x = 1 gives 2A + B = 0. Subtract: A = 0, and then B = 0."
+  },
+  {
+   "t": "example",
+   "title": "Equal powers with different bases",
+   "problem": "2ˣ = 3ʸ = 6ᶻ, and x, y, z are not 0. Write 1/z using x and y.",
+   "steps": [
+    "Call the common value k. Then 2 = k^(1/x), 3 = k^(1/y) and 6 = k^(1/z).",
+    "6 = 2 × 3, so k^(1/z) = k^(1/x) · k^(1/y) = k^(1/x + 1/y).",
+    "The base k is the same (k ≠ 1), so compare the exponents."
+   ],
+   "answer": "1/z = 1/x + 1/y"
+  },
+  {
+   "t": "h",
+   "text": "Inequalities and absolute value"
+  },
+  {
+   "t": "p",
+   "text": "You may add the same number to both sides of an inequality, or multiply by a positive number. If you multiply or divide by a **negative** number, the sign turns around: from −2x < 6 you get x > −3. So never multiply by a letter whose sign you do not know."
+  },
+  {
+   "t": "p",
+   "text": "**|x|** is the distance of x from 0, so it is never negative. |x − 3| < 2 means that x is less than 2 away from 3: 1 < x < 5. x² < 9 means −3 < x < 3, not only x < 3. For x² − 5x + 6 < 0 write (x − 2)(x − 3) < 0. A product is negative when exactly one factor is negative, so 2 < x < 3."
+  },
+  {
+   "t": "h",
+   "text": "Estimating roots"
+  },
+  {
+   "t": "p",
+   "text": "To estimate a square root, find the perfect squares on both sides. For √50: 7² = 49 and 8² = 64, so the root is a little above 7. How much above? Going from 7 to 7 + e adds about 2·7·e to the square, and you need 1 more. So e ≈ 1/14 ≈ 0.07 and √50 ≈ 7.07. This is just (a + e)² = a² + 2ae + e² with the tiny e² left out."
+  },
+  {
+   "t": "formula",
+   "text": "√(a² + d) ≈ a + d/(2a)",
+   "where": "d is small compared with a²"
+  },
+  {
+   "t": "h",
+   "text": "Three small traps"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "√(x²) = |x|, not x. For x = −3, √9 = 3.",
+    "Do not divide both sides by x unless you know that x ≠ 0. From x² = 5x you would lose the solution x = 0.",
+    "For positive x and y, the average (x + y)/2 is never less than √(xy). They are equal only when x = y. The reason: (√x − √y)² ≥ 0."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Question type",
+    "Shortest safe way",
+    "When it fails"
+   ],
+   "rows": [
+    [
+     "Log equation, find a fraction like (p⁴ + q⁴)/(p²q²)",
+     "join each side into ONE log, remove the logs, square, divide by p²q²",
+     "numbers added to logs must first become logs: 2 log 3 = log 9"
+    ],
+    [
+     "Mean equals root of the product",
+     "(x + y)/2 = √(xy) forces x = y",
+     "only for positive x, y"
+    ],
+    [
+     "Long product in a root r",
+     "pair the brackets with equal sums, use the equation",
+     "sums do not match: replace r² step by step"
+    ],
+    [
+     "Equation true for ALL x",
+     "put in x = 0 and x = 1 (or other easy values)",
+     "the equation holds only for some x: solve it"
+    ],
+    [
+     "Which power is larger",
+     "same exponent, or compare the logs",
+     "a base between 0 and 1: a larger exponent gives a smaller value"
+    ],
+    [
+     "Last digit",
+     "exponent divided by 4, use the remainder",
+     "last two digits, or remainder 0 read as “first”"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "If you are stuck and the options are numbers, choose simple values that satisfy the condition and calculate. For example, for x + 1/x questions a rough value of x is enough to remove wrong options."
+  },
+  {
+   "t": "summary",
+   "items": [
+    "Same base: multiply → add exponents, divide → subtract, power of a power → multiply; a⁰ = 1 and a⁻ⁿ = 1/aⁿ (a ≠ 0), a^(1/n) is the n-th root (a > 0). There is no rule for aᵐ + aⁿ.",
+    "Divisible by 3 or 9: digit sum. By 4 or 8: last two or three digits. By 11: alternating digit sum is 0 or a multiple of 11. For a product, test parts without a common factor.",
+    "HCF takes the smaller power of each prime, LCM the larger; for two numbers HCF × LCM = a × b. “Together again” needs the LCM, “largest equal piece” needs the HCF.",
+    "log_a x = y means aʸ = x; the number inside must be positive. Products become sums, powers become multipliers: log(xy) = log x + log y, log xⁿ = n log x. log(a + b) has no rule.",
+    "Change of base: log_a b = log b/log a. Digits of N = ⌊log₁₀ N⌋ + 1.",
+    "The last digit of a power repeats with a loop of length 4 at most; with remainder 0 take the fourth number.",
+    "(a ± b)² = a² ± 2ab + b², a² − b² = (a − b)(a + b), and if x + 1/x = k then x² + 1/x² = k² − 2 and x³ + 1/x³ = k³ − 3k.",
+    "For ax² + bx + c = 0: sum of roots −b/a, product c/a. Use the equation to shorten long expressions in a root.",
+    "If an equation holds for all x, put in easy values of x.",
+    "Traps: √(x²) = |x|, multiplying an inequality by a negative number turns the sign, and dividing by x can lose the solution x = 0."
+   ]
+  },
+  {
+   "t": "check",
+   "q": "Find 8^(−2/3).",
+   "a": "The cube root of 8 is 2. 2² = 4. The minus sign means one over: 1/4."
+  },
+  {
+   "t": "check",
+   "q": "What is the last digit of 12⁵⁵?",
+   "a": "Only the last digit 2 matters. 55 = 4·13 + 3, remainder 3. The third number of the loop 2, 4, 8, 6 is 8."
+  },
+  {
+   "t": "check",
+   "q": "How many digits does 3⁴⁰ have? Use log₁₀ 3 ≈ 0.4771.",
+   "a": "40 × 0.4771 = 19.084. Whole part 19, plus 1 gives 20 digits."
+  },
+  {
+   "t": "check",
+   "q": "a + b = 6 and ab = 7. Find a² + b² and a³ + b³.",
+   "a": "a² + b² = 36 − 14 = 22. a³ + b³ = (a + b)(a² − ab + b²) = 6 × (22 − 7) = 90."
+  },
+  {
+   "t": "check",
+   "q": "Is log₁₀ 2 + log₁₀ 5 equal to log₁₀ 7?",
+   "a": "No. It is log₁₀ (2 × 5) = log₁₀ 10 = 1. Adding logs multiplies the numbers."
+  },
+  {
+   "t": "check",
+   "q": "What digit must replace x so that 47x52 is divisible by 11?",
+   "a": "4 − 7 + x − 5 + 2 = x − 6 must be 0 or a multiple of 11, so x = 6. Check: 47,652 = 11 × 4,332."
+  },
+  {
+   "t": "check",
+   "q": "The HCF of two numbers is 12, their LCM is 360, and one number is 72. Find the other.",
+   "a": "12 × 360/72 = 60. Check: 72 = 2³·3² and 60 = 2²·3·5 have HCF 12 and LCM 360."
+  }
+ ]
+}

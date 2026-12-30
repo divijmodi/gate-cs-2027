@@ -1,0 +1,443 @@
+{
+ "id": "dl-arithmetic",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "Adding whole words: the ripple carry adder"
+  },
+  {
+   "t": "p",
+   "text": "A full adder (FA) adds three bits: Aᵢ, Bᵢ and the carry that comes from the right. To add n-bit numbers, put n full adders in a row and connect each carry out to the next carry in. This is the way you add on paper. It is called the **ripple carry adder**, because the carry travels from right to left like a wave."
+  },
+  {
+   "t": "p",
+   "text": "It is small and simple, but slow. The leftmost column cannot be sure of its answer until the carry has passed through every column before it. In the worst case, for example 1111 + 0001, the carry visits every stage. So the time grows in proportion to n: **Θ(n)**."
+  },
+  {
+   "t": "example",
+   "title": "delay of a ripple adder",
+   "problem": "Each full adder needs 2 ns to give its carry and 3 ns to give its sum, both counted from the moment its carry-in is ready. All A and B bits arrive at time 0. When is a 16-bit sum complete?",
+   "steps": [
+    "The last stage gets its carry after 15 earlier stages: 15 × 2 = 30 ns.",
+    "Then it needs 3 ns for its sum: 33 ns.",
+    "Its carry out is ready at 30 + 2 = 32 ns, which is earlier."
+   ],
+   "answer": "33 ns"
+  },
+  {
+   "t": "h",
+   "text": "One circuit that adds and subtracts"
+  },
+  {
+   "t": "p",
+   "text": "In 2's complement, A − B = A + B' + 1 (flip B and add 1). An XOR gate is a controlled inverter: `B⊕0 = B` and `B⊕1 = B'`. So put one XOR gate on each B bit and control them all with one signal M. Send the same M into the first carry input."
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox='0 0 660 256' width='660' height='256'><path d='M80 24L80 150' class='ed'/><path d='M130 24L130 76' class='ed'/><path d='M108 50L108 76' class='ed'/><path d='M120 108L120 150' class='ed'/><path d='M100 206L100 232' class='ed'/><path d='M200 178L140 178' class='ed'/><path d='M220 24L220 150' class='ed'/><path d='M270 24L270 76' class='ed'/><path d='M248 50L248 76' class='ed'/><path d='M260 108L260 150' class='ed'/><path d='M240 206L240 232' class='ed'/><path d='M340 178L280 178' class='ed'/><path d='M360 24L360 150' class='ed'/><path d='M410 24L410 76' class='ed'/><path d='M388 50L388 76' class='ed'/><path d='M400 108L400 150' class='ed'/><path d='M380 206L380 232' class='ed'/><path d='M480 178L420 178' class='ed'/><path d='M500 24L500 150' class='ed'/><path d='M550 24L550 76' class='ed'/><path d='M528 50L528 76' class='ed'/><path d='M540 108L540 150' class='ed'/><path d='M520 206L520 232' class='ed'/><path d='M560 178L600 178L600 50' class='ed'/><path d='M60 178L24 178' class='ed'/><path d='M108 50L620 50' class='ed'/><rect x='60' y='150' width='80' height='56' rx='4' class='nd'/><text x='100' y='183' text-anchor='middle' class=''>FA</text><rect x='96' y='76' width='48' height='32' rx='4' class='nd'/><text x='120' y='97' text-anchor='middle' class=''>XOR</text><text x='80' y='17' text-anchor='middle' class=''>A3</text><text x='130' y='17' text-anchor='middle' class=''>B3</text><circle cx='108' cy='50' r='4' class='ah'/><text x='100' y='247' text-anchor='middle' class=''>S3</text><path d='M141 178l9 -5v10z' class='ah'/><text x='170' y='169' text-anchor='middle' class=''>C3</text><rect x='200' y='150' width='80' height='56' rx='4' class='nd'/><text x='240' y='183' text-anchor='middle' class=''>FA</text><rect x='236' y='76' width='48' height='32' rx='4' class='nd'/><text x='260' y='97' text-anchor='middle' class=''>XOR</text><text x='220' y='17' text-anchor='middle' class=''>A2</text><text x='270' y='17' text-anchor='middle' class=''>B2</text><circle cx='248' cy='50' r='4' class='ah'/><text x='240' y='247' text-anchor='middle' class=''>S2</text><path d='M281 178l9 -5v10z' class='ah'/><text x='310' y='169' text-anchor='middle' class=''>C2</text><rect x='340' y='150' width='80' height='56' rx='4' class='nd'/><text x='380' y='183' text-anchor='middle' class=''>FA</text><rect x='376' y='76' width='48' height='32' rx='4' class='nd'/><text x='400' y='97' text-anchor='middle' class=''>XOR</text><text x='360' y='17' text-anchor='middle' class=''>A1</text><text x='410' y='17' text-anchor='middle' class=''>B1</text><circle cx='388' cy='50' r='4' class='ah'/><text x='380' y='247' text-anchor='middle' class=''>S1</text><path d='M421 178l9 -5v10z' class='ah'/><text x='450' y='169' text-anchor='middle' class=''>C1</text><rect x='480' y='150' width='80' height='56' rx='4' class='nd'/><text x='520' y='183' text-anchor='middle' class=''>FA</text><rect x='516' y='76' width='48' height='32' rx='4' class='nd'/><text x='540' y='97' text-anchor='middle' class=''>XOR</text><text x='500' y='17' text-anchor='middle' class=''>A0</text><text x='550' y='17' text-anchor='middle' class=''>B0</text><circle cx='528' cy='50' r='4' class='ah'/><text x='520' y='247' text-anchor='middle' class=''>S0</text><path d='M561 178l9 -5v10z' class='ah'/><path d='M24 178l9 -5v10z' class='ah'/><text x='30' y='165' text-anchor='middle' class=''>C4</text><circle cx='600' cy='50' r='4' class='ah'/><text x='628' y='55' text-anchor='start' class=''>M</text></svg>",
+   "caption": "4-bit adder/subtractor. M = 0: B passes unchanged and the carry in is 0, so it adds. M = 1: B is flipped and the carry in is 1, so it subtracts."
+  },
+  {
+   "t": "p",
+   "text": "Example: 3 − 6 with M = 1 gives 0011 + 1001 + 1 = 1101, which is −3. No carry comes out, and that tells you 3 < 6 for unsigned numbers. An ALU (arithmetic and logic unit) uses this trick, so it needs only one adder."
+  },
+  {
+   "t": "h",
+   "text": "Carry lookahead: do not wait for the carry"
+  },
+  {
+   "t": "p",
+   "text": "Can you know a carry without waiting? Look at one column. There are only two ways for a carry to come out."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "The column **generates** a carry by itself, when both bits are 1: `Gᵢ = AᵢBᵢ`.",
+    "The column **propagates** a carry that comes in, when exactly one bit is 1: `Pᵢ = Aᵢ⊕Bᵢ`."
+   ]
+  },
+  {
+   "t": "formula",
+   "text": "Cᵢ₊₁ = Gᵢ + PᵢCᵢ        Sᵢ = Pᵢ ⊕ Cᵢ",
+   "where": "For the carry, P may be XOR or OR: they differ only when both bits are 1, and then G is already 1. For the sum, P must be XOR."
+  },
+  {
+   "t": "p",
+   "text": "All G and P come directly from the inputs, at the same time. Now put each carry formula into the next one:"
+  },
+  {
+   "t": "formula",
+   "text": "C1 = G0 + P0C0   |   C2 = G1 + P1G0 + P1P0C0   |   C4 = G3 + P3G2 + P3P2G1 + P3P2P1G0 + P3P2P1P0C0",
+   "where": "Read C4 in words: a carry leaves column 3 if column 3 made it, or column 2 made it and column 3 passed it on, and so on. No carry waits for another carry."
+  },
+  {
+   "t": "p",
+   "text": "This is the **carry lookahead adder** (CLA). If a gate may have any number of inputs, every carry is a two-level AND-OR circuit, so the depth is constant. But C4 already needs a 5-input gate, and for 64 bits the gates would be huge. The number of inputs of a gate is its **fan-in**. When fan-in is limited to a constant, large gates become trees of small gates. The last carry depends on all 2n input bits, and a tree over them has about log n levels. So the time is **Θ(log n)**, not constant."
+  },
+  {
+   "t": "gantt",
+   "unit": "gate delays",
+   "bars": [
+    {
+     "row": "Ripple",
+     "label": "C1",
+     "from": 0,
+     "to": 2
+    },
+    {
+     "row": "Ripple",
+     "label": "C2",
+     "from": 2,
+     "to": 4
+    },
+    {
+     "row": "Ripple",
+     "label": "C3",
+     "from": 4,
+     "to": 6
+    },
+    {
+     "row": "Ripple",
+     "label": "C4",
+     "from": 6,
+     "to": 8
+    },
+    {
+     "row": "CLA",
+     "label": "G, P",
+     "from": 0,
+     "to": 1
+    },
+    {
+     "row": "CLA",
+     "label": "C1-C4",
+     "from": 1,
+     "to": 3,
+     "hl": true
+    },
+    {
+     "row": "CLA",
+     "label": "sums",
+     "from": 3,
+     "to": 4
+    }
+   ],
+   "caption": "The idea for 4 bits, when a ripple stage costs 2 delays per carry and every gate has unit delay. The ripple carries queue up. The CLA finds all the carries together."
+  },
+  {
+   "t": "h",
+   "text": "Carry save adder: many numbers"
+  },
+  {
+   "t": "p",
+   "text": "Suppose you must add three or more numbers, as in multiplication. It is wasteful to let the carry ripple after every addition. A **carry save adder** (CSA) takes three numbers and gives two: a word of sum bits and a word of carry bits (shifted left by one). Each column works alone, so the delay is only **one full adder**, whatever n is. Only the last two words need a normal adder."
+  },
+  {
+   "t": "cells",
+   "rows": [
+    {
+     "label": "5",
+     "cells": [
+      {
+       "v": "0"
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "0"
+      },
+      {
+       "v": "1"
+      }
+     ]
+    },
+    {
+     "label": "3",
+     "cells": [
+      {
+       "v": "0"
+      },
+      {
+       "v": "0"
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "1"
+      }
+     ]
+    },
+    {
+     "label": "6",
+     "cells": [
+      {
+       "v": "0"
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "0"
+      }
+     ]
+    },
+    {
+     "label": "sum bits",
+     "cells": [
+      {
+       "v": "0",
+       "hl": true
+      },
+      {
+       "v": "0",
+       "hl": true
+      },
+      {
+       "v": "0",
+       "hl": true
+      },
+      {
+       "v": "0",
+       "hl": true
+      }
+     ]
+    },
+    {
+     "label": "carry × 2",
+     "cells": [
+      {
+       "v": "1",
+       "hl": true
+      },
+      {
+       "v": "1",
+       "hl": true
+      },
+      {
+       "v": "1",
+       "hl": true
+      },
+      {
+       "v": "0",
+       "hl": true
+      }
+     ]
+    }
+   ],
+   "caption": "Carry save step for 5 + 3 + 6. The two result words are 0 and 14, and 0 + 14 = 14. No carry moved sideways during the step."
+  },
+  {
+   "t": "h",
+   "text": "Multiplication"
+  },
+  {
+   "t": "p",
+   "text": "Paper multiplication in binary is easy, because each row is either M (the multiplicand) or 0. For each bit of the multiplier Q you write a shifted copy of M if the bit is 1. Then you add the rows. The product of two n-bit numbers needs at most **2n bits**."
+  },
+  {
+   "t": "p",
+   "text": "An **array multiplier** does it all in hardware at once: n² AND gates make all the row bits, and n−1 adders of n bits add the rows."
+  },
+  {
+   "t": "h",
+   "text": "Booth's algorithm"
+  },
+  {
+   "t": "p",
+   "text": "Two things are bad about the simple method. It does one addition for every 1 in Q, and it gives wrong results for negative numbers in 2's complement. Booth's idea solves both. A run of 1s is the difference of two powers of two. For example 00111110 = 62 = 64 − 2. So five additions become one subtraction and one addition."
+  },
+  {
+   "t": "p",
+   "text": "You scan Q from right to left and look at each bit qᵢ together with the bit on its right, qᵢ₋₁. Before the first bit you place an extra 0 (q₋₁ = 0)."
+  },
+  {
+   "t": "table",
+   "head": [
+    "qᵢ qᵢ₋₁",
+    "Meaning",
+    "Action"
+   ],
+   "rows": [
+    [
+     "0 0",
+     "inside a run of 0s",
+     "only shift"
+    ],
+    [
+     "1 0",
+     "a run of 1s begins",
+     "subtract M, then shift"
+    ],
+    [
+     "1 1",
+     "inside a run of 1s",
+     "only shift"
+    ],
+    [
+     "0 1",
+     "the run has ended",
+     "add M, then shift"
+    ]
+   ]
+  },
+  {
+   "t": "formula",
+   "text": "digit dᵢ = qᵢ₋₁ − qᵢ",
+   "where": "With q₋₁ = 0. The sum Σ dᵢ·2ⁱ equals the signed value of Q. That is why Booth works for negative multipliers with no extra step: in a negative Q the last run of 1s simply never ends."
+  },
+  {
+   "t": "p",
+   "text": "The hardware has a register A (starts at 0), Q, and the extra bit. After each action the whole row A Q q₋₁ moves right by one place. It must be an **arithmetic** shift, which copies the sign of A, because A can be negative. There are n steps for an n-bit multiplier."
+  },
+  {
+   "t": "example",
+   "title": "trace Booth for (−5) × 6",
+   "problem": "M = −5 = 1011, so −M = 0101. Q = 6 = 0110. Use 4-bit registers.",
+   "steps": [
+    "Start: A = 0000, Q = 0110, extra bit 0.",
+    "Step 1: the pair is 00. No add. Shift: A Q extra = 0000 0011 0.",
+    "Step 2: the pair is 10. A − M makes A = 0101. Shift: A Q extra = 0010 1001 1.",
+    "Step 3: the pair is 11. No add. Shift: A Q extra = 0001 0100 1.",
+    "Step 4: the pair is 01. A + M makes A = 1100. Shift: A Q extra = 1110 0010 0.",
+    "Read A and Q together: 1110 0010 = −128 + 64 + 32 + 2 = −30."
+   ],
+   "answer": "−30, with 1 subtraction and 1 addition"
+  },
+  {
+   "t": "p",
+   "text": "A small warning about hardware: if M is the most negative number (such as 1000), then −M does not fit in n bits. A real circuit gives A one extra bit. For example, with 4 bits, M = −8 and Q = 1, a 4-bit A ends with +8, but a 5-bit A gives the correct −8."
+  },
+  {
+   "t": "h",
+   "text": "Counting Booth operations"
+  },
+  {
+   "t": "p",
+   "text": "An add or a subtract happens exactly where two neighbouring bits differ. So you never need M to count them. Write Q, put one 0 on the right, and count the changes."
+  },
+  {
+   "t": "example",
+   "title": "count the operations",
+   "problem": "How many additions and subtractions does Booth need for Q = 0111 1111 0110 0100?",
+   "steps": [
+    "Add a zero: 0111111101100100|0.",
+    "Mark the runs: 0, 1111111, 0, 11, 00, 1, 00 (the added 0 joins the last run).",
+    "There are 7 runs, so there are 6 changes between them.",
+    "From the right each run of 1s gives one subtraction and one addition: 3 runs, 3 + 3."
+   ],
+   "answer": "6 operations (3 subtractions and 3 additions)"
+  },
+  {
+   "t": "p",
+   "text": "Booth is best when Q has long runs. The worst case is alternating bits ending in 1, such as 01010101: every place is a change, so n bits need n operations. If the alternating bits end in 0, such as 10101010, the count is n − 1. Plain shift-and-add would need only 4 there."
+  },
+  {
+   "t": "p",
+   "text": "**Radix-4 Booth** (bit-pair recoding) repairs this. It looks at two new bits at a time, plus the bit to their right."
+  },
+  {
+   "t": "formula",
+   "text": "d = −2qᵢ₊₁ + qᵢ + qᵢ₋₁   for i = 0, 2, 4, ...",
+   "where": "Each digit is 0, ±1 or ±2 times M. ±2M is only a shift. For n even there are n/2 digits, so there are at most n/2 add or subtract operations."
+  },
+  {
+   "t": "p",
+   "text": "For 01010101 the radix-4 digits are 1, 1, 1, 1: only 4 operations in place of 8."
+  },
+  {
+   "t": "h",
+   "text": "Division in short"
+  },
+  {
+   "t": "p",
+   "text": "Division repeats \"does the divisor fit?\". Put the dividend in Q, the divisor in M and 0 in A. A has one bit more than Q, so that its leftmost bit can show a negative result. In each step shift A and Q left together, then try A − M."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Restoring**: if A − M is negative, it did not fit. Write quotient bit 0 and add M back. Otherwise write 1 and keep the result.",
+    "**Non-restoring**: do not add M back. If A is negative, the next step **adds** M after the shift; otherwise it subtracts. This works because restoring and then shifting and subtracting gives 2(A + M) − M = 2A + M. If A is negative at the very end, add M once to get the right remainder."
+   ]
+  },
+  {
+   "t": "table",
+   "head": [
+    "13 ÷ 3",
+    "A after shift",
+    "A − M",
+    "Bit",
+    "A and Q"
+   ],
+   "rows": [
+    [
+     "step 1",
+     "00001",
+     "negative, restore",
+     "0",
+     "00001 1010"
+    ],
+    [
+     "step 2",
+     "00011",
+     "00000",
+     "1",
+     "00000 0101"
+    ],
+    [
+     "step 3",
+     "00000",
+     "negative, restore",
+     "0",
+     "00000 1010"
+    ],
+    [
+     "step 4",
+     "00001",
+     "negative, restore",
+     "0",
+     "00001 0100"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "At the end Q = 0100 = 4 is the quotient and A = 00001 = 1 is the remainder: 13 = 4 × 3 + 1."
+  },
+  {
+   "t": "note",
+   "title": "Traps",
+   "text": "Count bit changes for Booth, not the number of 1s. Do not forget the extra 0 on the right. CLA is constant time only with unlimited fan-in. Use the arithmetic shift in Booth."
+  },
+  {
+   "t": "h",
+   "text": "Check yourself"
+  },
+  {
+   "t": "check",
+   "q": "How many Booth operations are needed for Q = 11100111?",
+   "a": "Add a zero: 11100111|0. The changes are 1→0, 0→1 and the last 1→0. So 3 operations. The leading 1s need no operation at the end."
+  },
+  {
+   "t": "check",
+   "q": "In a CLA, column i has Aᵢ = 1 and Bᵢ = 0. What is its carry out?",
+   "a": "G = 0 and P = 1, so the carry out equals the carry in. The column passes it on."
+  },
+  {
+   "t": "check",
+   "q": "An adder/subtractor has M = 1, A = 0110 and B = 0011. What come out?",
+   "a": "B is flipped to 1100. 0110 + 1100 + 1 = 1 0011. The result is 0011 = 3 with carry out 1, which means no borrow (6 ≥ 3)."
+  },
+  {
+   "t": "check",
+   "q": "Why is a carry save adder faster than a ripple adder for one step?",
+   "a": "Its carries are not passed sideways. They are saved in a second word. So each column needs only one full adder delay, whatever the word length is."
+  }
+ ]
+}

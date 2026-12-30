@@ -1,0 +1,789 @@
+{
+ "id": "os-processes",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "Why we need a kernel"
+  },
+  {
+   "t": "p",
+   "text": "Many programs run on one computer. If each program could touch the disk, the memory and the screen directly, one bad program could destroy the work of all the others. So one trusted program, the **kernel** (the core of the operating system, OS), controls the hardware. Ordinary programs must ask the kernel to do risky work."
+  },
+  {
+   "t": "p",
+   "text": "The CPU enforces this with two modes. In **user mode** some instructions are forbidden (for example, starting a disk operation). In **kernel mode** everything is allowed. A mode bit in the CPU records the current mode. Your program runs in user mode. The mode changes to kernel mode only at three kinds of events:"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Event",
+    "Who causes it",
+    "Example"
+   ],
+   "rows": [
+    [
+     "**System call** (trap)",
+     "The program, on purpose",
+     "`read`, `fork`, `exit`"
+    ],
+    [
+     "**Exception** (fault)",
+     "The current instruction, by accident",
+     "page fault, divide by zero"
+    ],
+    [
+     "**Hardware interrupt**",
+     "A device, not the running program",
+     "timer tick, disk finished"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "What happens afterwards is also different. After a system call, the program continues with the **next** instruction. After a fault that the kernel could repair, such as a page fault, the **same** instruction runs again. If the fault cannot be repaired, such as divide by zero, the kernel normally ends the program. A hardware interrupt has nothing to do with the current instruction, so the stopped process later goes on as if nothing had happened. For an interrupt or exception, the CPU finds the address of the right kernel routine (the **handler**) in a table called the **interrupt vector**."
+  },
+  {
+   "t": "p",
+   "text": "Instructions that only kernel mode may run are called **privileged**. The rule: anything that could harm other processes is privileged. Examples are starting I/O, setting the timer, disabling interrupts and changing the page table base register. Not privileged: the trap instruction itself (user programs must be able to use it), arithmetic, and normal loads and stores."
+  },
+  {
+   "t": "seq",
+   "caption": "A system call. The program traps into the kernel, and the kernel returns to user mode when the work is done.",
+   "actors": [
+    "User program",
+    "Kernel"
+   ],
+   "msgs": [
+    {
+     "from": "User program",
+     "to": "Kernel",
+     "label": "read(): trap, mode = kernel"
+    },
+    {
+     "from": "Kernel",
+     "to": "Kernel",
+     "label": "check arguments, do the work"
+    },
+    {
+     "from": "Kernel",
+     "to": "User program",
+     "label": "return value, mode = user"
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "A **system call** is a request to the kernel. Follow the picture: a special trap instruction switches the mode and jumps to a fixed kernel address. The program cannot choose the address, so it cannot run its own code in kernel mode. How does the kernel know what you want? Each call has a number. Library code puts this number and the arguments in agreed places, such as registers, before the trap. The kernel uses the number to pick the right handler. At the end, a return-from-trap instruction goes back to user mode."
+  },
+  {
+   "t": "p",
+   "text": "Common groups are process calls (`fork`, `exec`, `wait`, `exit`), file calls (`open`, `read`, `write`, `close`) and communication calls (`pipe`). A normal function call, such as `strlen`, only jumps to other user code, so it stays in user mode. `malloc` is in between. It usually gives you memory from the heap the process already has. It enters the kernel only when it needs more memory from the OS. So do not say that `malloc` *always* makes a system call."
+  },
+  {
+   "t": "p",
+   "text": "So which library functions **always** enter the kernel? `exit` must, because only the kernel can end a process. `sleep` must, because only the kernel can block a process and wake it later. `malloc` only sometimes. `strlen` never."
+  },
+  {
+   "t": "h",
+   "text": "What a process is"
+  },
+  {
+   "t": "p",
+   "text": "A program is a file on disk. A **process** is that program while it is running. Two copies of the same program are two processes, each with its own private memory, called its **address space**."
+  },
+  {
+   "t": "cells",
+   "caption": "Address space of one process, drawn with high addresses at the top. Heap and stack grow towards each other.",
+   "tight": true,
+   "rows": [
+    {
+     "cells": [
+      {
+       "v": "Stack: local variables, return addresses (grows down)",
+       "w": 1
+      }
+     ]
+    },
+    {
+     "cells": [
+      {
+       "v": "free space",
+       "w": 1
+      }
+     ]
+    },
+    {
+     "cells": [
+      {
+       "v": "Heap: memory from malloc (grows up)",
+       "w": 1
+      }
+     ]
+    },
+    {
+     "cells": [
+      {
+       "v": "Data: global and static variables",
+       "w": 1
+      }
+     ]
+    },
+    {
+     "cells": [
+      {
+       "v": "Code (text): the instructions",
+       "w": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The kernel keeps one record per process, the **process control block (PCB)**. It holds the process id (PID), the state, the saved program counter (PC) and registers, scheduling data, memory-management data (such as where the page table is) and the list of open files. The PCB is everything the kernel needs to stop a process now and continue it later as if nothing had happened."
+  },
+  {
+   "t": "h",
+   "text": "Process states"
+  },
+  {
+   "t": "p",
+   "text": "There are more processes than CPUs, so most processes are not running at a given moment. Some could run but have no CPU. Others could not use a CPU even if they had one, because they wait for something. That is why we need separate states for **ready** and **waiting** (also called blocked)."
+  },
+  {
+   "t": "graph",
+   "caption": "The five-state model. Every way back to the CPU goes through Ready.",
+   "gapX": 130,
+   "nodes": [
+    {
+     "id": "n",
+     "label": "New",
+     "x": 0,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "r",
+     "label": "Ready",
+     "x": 1,
+     "y": 1,
+     "shape": "box"
+    },
+    {
+     "id": "x",
+     "label": "Running",
+     "x": 3,
+     "y": 1,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "t",
+     "label": "Terminated",
+     "x": 4,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "w",
+     "label": "Waiting",
+     "x": 2,
+     "y": 2.2,
+     "shape": "box"
+    }
+   ],
+   "edges": [
+    {
+     "from": "n",
+     "to": "r",
+     "label": "admitted",
+     "curve": 0
+    },
+    {
+     "from": "r",
+     "to": "x",
+     "label": "dispatch",
+     "curve": -0.3
+    },
+    {
+     "from": "x",
+     "to": "r",
+     "label": "preempted",
+     "curve": -0.3
+    },
+    {
+     "from": "x",
+     "to": "t",
+     "label": "exit",
+     "curve": 0
+    },
+    {
+     "from": "x",
+     "to": "w",
+     "label": "I/O or wait",
+     "curve": 0
+    },
+    {
+     "from": "w",
+     "to": "r",
+     "label": "I/O done",
+     "curve": 0
+    }
+   ]
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Ready → Running:** the scheduler picks this process (dispatch).",
+    "**Running → Ready:** the CPU is taken away, for example the time slice ended (preemption).",
+    "**Running → Waiting:** the process asks for I/O (input/output) or calls `wait`.",
+    "**Waiting → Ready:** the event it waited for has happened."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Two arrows are missing, and exams ask about them. **Waiting → Running** is not possible: when the I/O ends, the CPU is busy with someone else, so the process must first join the ready queue. **Ready → Waiting** is not possible: to ask for I/O a process must execute an instruction, and a ready process executes nothing."
+  },
+  {
+   "t": "p",
+   "text": "If memory is full, the OS can move a whole process out to disk (swapping). This adds two **suspended** states."
+  },
+  {
+   "t": "graph",
+   "caption": "Suspended states (highlighted) hold processes that are swapped out to disk.",
+   "gapX": 118,
+   "nodes": [
+    {
+     "id": "r",
+     "label": "Ready",
+     "x": 0,
+     "y": 0.8,
+     "shape": "box"
+    },
+    {
+     "id": "x",
+     "label": "Running",
+     "x": 2,
+     "y": 0.8,
+     "shape": "box"
+    },
+    {
+     "id": "b",
+     "label": "Blocked",
+     "x": 4,
+     "y": 0.8,
+     "shape": "box"
+    },
+    {
+     "id": "rs",
+     "label": "Ready-suspended",
+     "x": 0,
+     "y": 2.6,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "bs",
+     "label": "Blocked-suspended",
+     "x": 4,
+     "y": 2.6,
+     "shape": "box",
+     "hl": true
+    }
+   ],
+   "edges": [
+    {
+     "from": "r",
+     "to": "x",
+     "label": "dispatch",
+     "curve": -0.15
+    },
+    {
+     "from": "x",
+     "to": "r",
+     "label": "preempted",
+     "curve": -0.15
+    },
+    {
+     "from": "x",
+     "to": "b",
+     "label": "wait",
+     "curve": 0
+    },
+    {
+     "from": "b",
+     "to": "r",
+     "label": "event done",
+     "curve": 0.55
+    },
+    {
+     "from": "r",
+     "to": "rs",
+     "label": "swap out",
+     "curve": 1
+    },
+    {
+     "from": "rs",
+     "to": "r",
+     "label": "swap in",
+     "curve": 1
+    },
+    {
+     "from": "b",
+     "to": "bs",
+     "label": "swap out",
+     "curve": -1
+    },
+    {
+     "from": "bs",
+     "to": "b",
+     "label": "swap in",
+     "curve": -1
+    },
+    {
+     "from": "bs",
+     "to": "rs",
+     "label": "event done",
+     "curve": 0
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Three schedulers work at different speeds:"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "The **long-term scheduler** decides which new jobs enter memory. So it controls the **degree of multiprogramming**, which is the number of processes in memory.",
+    "The **medium-term scheduler** swaps processes out and in.",
+    "The **short-term scheduler** picks the next ready process for the CPU. It runs very often, so it must be fast. The **dispatcher** then does the actual switch."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "A process that mostly computes is **CPU-bound**. One that mostly waits for input and output is **I/O-bound**. The long-term scheduler should admit a good mix. If all are I/O-bound, the CPU is idle most of the time. If all are CPU-bound, the devices are idle most of the time."
+  },
+  {
+   "t": "p",
+   "text": "The kernel keeps the PCBs in queues. Processes in state ready are in the **ready queue**. Each device has its own **device queue** (I/O queue) of waiting processes. A state change is simply a move of the PCB from one queue to another. This lets you count queue entries."
+  },
+  {
+   "t": "example",
+   "title": "How many times does a process become ready?",
+   "problem": "A program reads one number, then repeats 6 times: read a block, compute, write a block. Every I/O operation blocks the process. The time slice never ends early. How many times does the process enter the ready queue, (a) after its first admission, (b) in total?",
+   "steps": [
+    "Count the I/O operations: 1 + 6 × 2 = 13.",
+    "Each one sends the process Running → Waiting, and at the end Waiting → Ready. So each gives exactly one entry to the ready queue.",
+    "(a) 13. (b) Add the first admission New → Ready: 14.",
+    "The process is also dispatched 14 times, once for each entry."
+   ],
+   "answer": "(a) 13, (b) 14"
+  },
+  {
+   "t": "note",
+   "title": "Limits on the number in each state",
+   "text": "With n processes in memory and m CPUs, at most m are running. All n can be waiting at the same time. If no CPU is left idle while someone is ready, at most n − m are ready (when n > m)."
+  },
+  {
+   "t": "h",
+   "text": "Mode switch and context switch"
+  },
+  {
+   "t": "p",
+   "text": "A **mode switch** is user mode to kernel mode or back, in the same process. A **context switch** gives the CPU to a different process. The kernel saves the PC, registers and stack pointer of the old process in its PCB, then loads those of the new one, and changes to the new address space. The translation cache (TLB, translation look-aside buffer) then holds old addresses. It must be flushed, unless each entry carries a process tag (ASID, address space identifier)."
+  },
+  {
+   "t": "gantt",
+   "caption": "A context switch. In each highlighted part the kernel saves one process and loads the other.",
+   "bars": [
+    {
+     "row": "P0",
+     "label": "P0 runs",
+     "from": 0,
+     "to": 4
+    },
+    {
+     "row": "Kernel",
+     "label": "switch",
+     "from": 4,
+     "to": 7,
+     "hl": true
+    },
+    {
+     "row": "P1",
+     "label": "P1 runs",
+     "from": 7,
+     "to": 11
+    },
+    {
+     "row": "Kernel",
+     "label": "switch",
+     "from": 11,
+     "to": 14,
+     "hl": true
+    },
+    {
+     "row": "P0",
+     "label": "P0 runs",
+     "from": 14,
+     "to": 18
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "In the timeline, P0 and P1 never run during the highlighted parts. A system call such as `getpid` needs a mode switch but no context switch: the kernel answers and returns to the same process. A timer interrupt also enters the kernel, but the scheduler may let the same process continue."
+  },
+  {
+   "t": "h",
+   "text": "fork(): making a new process"
+  },
+  {
+   "t": "p",
+   "text": "In UNIX, `fork()` makes a new process by copying the caller. The caller is the **parent** and the copy is the **child**. Both continue from the point where `fork()` returns. The child does not start again from the top of the program. Since the two are copies, they need a way to know who is who. So `fork()` returns different values:"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**0** in the child",
+    "**the child's PID** (a positive number) in the parent",
+    "**−1** in the parent if it failed, and then there is no child"
+   ]
+  },
+  {
+   "t": "p",
+   "text": "After the fork, the memories are separate. If the child changes `x`, the parent's `x` does not change, even if `x` is global. Real systems often use **copy-on-write**: both share the same pages until one of them writes, and only then the page is copied. This saves time, but the result you see is the same as a full copy."
+  },
+  {
+   "t": "p",
+   "text": "One thing is shared. The file descriptors are copied, but both copies point to the same open file in the kernel. So the read/write position (the **file offset**) is common to parent and child."
+  },
+  {
+   "t": "h",
+   "text": "Counting processes"
+  },
+  {
+   "t": "p",
+   "text": "If every existing process executes a `fork()`, each one makes one more, so the number doubles. Start with 1. After n such forks:"
+  },
+  {
+   "t": "formula",
+   "text": "total processes = 2ⁿ,   new children = 2ⁿ − 1",
+   "where": "n = number of fork() calls that every process executes. Not valid if the code tests the return value, breaks or exits."
+  },
+  {
+   "t": "tree",
+   "caption": "Three forks in a row. P is the original. A child joins the code at the fork that made it, so a child of the last fork makes no children.",
+   "root": {
+    "label": "P",
+    "shape": "box",
+    "children": [
+     {
+      "label": "C1",
+      "shape": "box",
+      "children": [
+       {
+        "label": "C3",
+        "shape": "box",
+        "children": [
+         {
+          "label": "C7",
+          "shape": "box",
+          "edge": "3rd"
+         }
+        ],
+        "edge": "2nd"
+       },
+       {
+        "label": "C5",
+        "shape": "box",
+        "edge": "3rd"
+       }
+      ],
+      "edge": "1st"
+     },
+     {
+      "label": "C2",
+      "shape": "box",
+      "children": [
+       {
+        "label": "C6",
+        "shape": "box",
+        "edge": "3rd"
+       }
+      ],
+      "edge": "2nd"
+     },
+     {
+      "label": "C4",
+      "shape": "box",
+      "edge": "3rd"
+     }
+    ],
+    "hl": true
+   }
+  },
+  {
+   "t": "p",
+   "text": "Count the boxes: 8 = 2³. The edge label tells which fork made the child. P executed three forks, so it has 3 children. C1 was made by the 1st fork, so it still executes the 2nd and 3rd, and has 2 children. The tree also explains the loop rule below."
+  },
+  {
+   "t": "formula",
+   "text": "fork(); print;  for n rounds → 2 + 4 + … + 2ⁿ = 2ⁿ⁺¹ − 2 prints",
+   "where": "The print comes just after the fork in each round and every process runs all rounds. In round k, 2ᵏ processes print."
+  },
+  {
+   "t": "example",
+   "title": "Print before the fork",
+   "problem": "for (i = 0; i < 3; i++) { print A; fork(); }  print B;   How many times is each print executed?",
+   "steps": [
+    "Here the print is **before** the fork, so in each round only the processes that already exist print.",
+    "Round 1: 1 process prints A, then there are 2 processes.",
+    "Round 2: 2 print A, then there are 4.",
+    "Round 3: 4 print A, then there are 8.",
+    "A is printed 1 + 2 + 4 = 7 times.",
+    "After the loop all 8 processes print B once."
+   ],
+   "answer": "7 times A and 8 times B"
+  },
+  {
+   "t": "example",
+   "title": "Variables after fork",
+   "problem": "x = 1; fork(); x = x * 2; if (fork() == 0) x = x + 3; print x;   What are the printed values?",
+   "steps": [
+    "The first fork gives 2 processes. Each has its own x = 1.",
+    "Each doubles its own x, so both have x = 2.",
+    "Each of them forks again. There are 4 processes now, all with x = 2.",
+    "The 2 new children see return value 0 and add 3, so they have x = 5.",
+    "The 2 parents skip the addition and keep x = 2."
+   ],
+   "answer": "2, 2, 5, 5 in some order (sum 14)"
+  },
+  {
+   "t": "h",
+   "text": "When the return value is tested"
+  },
+  {
+   "t": "p",
+   "text": "If the code uses `if`, `&&` or `||` on `fork()`, parent and child follow different paths. Then the power of 2 rule fails, and you must draw the tree. Remember how C works: `a && b` skips `b` when `a` is 0. `a || b` skips `b` when `a` is not 0. The child gets 0 and the parent gets non-zero."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "`fork() && fork()`: the child of the first fork stops. Only the parent does the second. Total 3.",
+    "`fork() || fork()`: the parent stops. Only the child does the second. Total 3."
+   ]
+  },
+  {
+   "t": "example",
+   "title": "Mixed operators",
+   "problem": "How many processes exist after the single statement  fork() && fork() || fork();  ?",
+   "steps": [
+    "`&&` binds tighter than `||`, so read it as (F1 && F2) || F3.",
+    "F1: parent P gets non-zero, child A gets 0.",
+    "A: the && part is 0 without running F2. So A must run F3, which makes child B.",
+    "P: runs F2, which makes child C. P gets non-zero, so the && part is true and P skips F3.",
+    "C got 0 from F2, so the && part is 0. C runs F3, which makes child D.",
+    "Processes: P, A, B, C, D."
+   ],
+   "answer": "5 processes (4 new)"
+  },
+  {
+   "t": "tree",
+   "caption": "The tree of the mixed example. Edge labels name the fork that made the child.",
+   "root": {
+    "label": "P",
+    "shape": "box",
+    "children": [
+     {
+      "label": "A",
+      "shape": "box",
+      "children": [
+       {
+        "label": "B",
+        "shape": "box",
+        "edge": "F3"
+       }
+      ],
+      "edge": "F1"
+     },
+     {
+      "label": "C",
+      "shape": "box",
+      "children": [
+       {
+        "label": "D",
+        "shape": "box",
+        "edge": "F3"
+       }
+      ],
+      "edge": "F2"
+     }
+    ],
+    "hl": true
+   }
+  },
+  {
+   "t": "example",
+   "title": "Children leave the loop",
+   "problem": "for (i = 0; i < 4; i++) if (fork() == 0) break;  print i;   How many prints, and which values?",
+   "steps": [
+    "In each round the child gets 0 and breaks at once. So a child never forks.",
+    "Only the original process goes on to the next round.",
+    "Children leave with i = 0, 1, 2 and 3. That is 4 prints.",
+    "The original finishes the loop when i = 4 and prints 4."
+   ],
+   "answer": "5 prints: the values 0, 1, 2, 3, 4 (order can vary)"
+  },
+  {
+   "t": "note",
+   "title": "Fork method for any question",
+   "text": "Make a box for each process and write its variables in it. At every fork add a child box with the same values. Then follow the parent with a non-zero result and the child with 0. This always works. Use 2ⁿ only if all processes follow the same path."
+  },
+  {
+   "t": "h",
+   "text": "exec, wait and exit"
+  },
+  {
+   "t": "p",
+   "text": "`exec()` loads a new program into the **same** process. Code, data, heap and stack are replaced. The PID stays the same. If it succeeds, it never returns, because the old code is gone. So a line after `exec` runs only if `exec` failed. A shell runs a command with fork, then exec in the child, then wait in the parent."
+  },
+  {
+   "t": "p",
+   "text": "`exit()` ends the process. `wait()` blocks the parent until one child ends, and gives it the child's exit status. If a child has already ended, `wait()` returns at once with that status. If there is no child, `wait()` returns −1 at once. `wait()` changes only the order of events. It does not change how many processes were created."
+  },
+  {
+   "t": "p",
+   "text": "`wait()` also limits the possible order of output. Take this code. V is the return value of fork."
+  },
+  {
+   "t": "code",
+   "code": "V = fork();\nif (V == 0) { print A; exit(0); }     // child\nprint B;  wait(NULL);  print C;       // parent"
+  },
+  {
+   "t": "p",
+   "text": "A and B can come in any order, because parent and child run independently. But C comes only after the child has ended, so after A, and it is also after B in the parent's own code. The possible outputs are **ABC** and **BAC**, and nothing else. In general: inside one process keep the program order, and put everything of the child before the parent's line after `wait`."
+  },
+  {
+   "t": "gantt",
+   "caption": "Zombie and orphan. Top pair: the child ends early and stays a zombie until the parent calls wait() at time 7. Bottom pair: the parent ends first.",
+   "bars": [
+    {
+     "row": "Parent 1",
+     "label": "works",
+     "from": 0,
+     "to": 7
+    },
+    {
+     "row": "Parent 1",
+     "label": "goes on",
+     "from": 7,
+     "to": 9
+    },
+    {
+     "row": "Child 1",
+     "label": "works",
+     "from": 0,
+     "to": 4
+    },
+    {
+     "row": "Child 1",
+     "label": "zombie",
+     "from": 4,
+     "to": 7,
+     "hl": true
+    },
+    {
+     "row": "Parent 2",
+     "label": "works",
+     "from": 0,
+     "to": 4
+    },
+    {
+     "row": "Child 2",
+     "label": "works",
+     "from": 0,
+     "to": 4
+    },
+    {
+     "row": "Child 2",
+     "label": "orphan (adopted by init)",
+     "from": 4,
+     "to": 9,
+     "hl": true
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "A **zombie** has finished, but its parent has not called `wait` yet. Its memory is freed. Only its process table entry stays, to keep the exit status. An **orphan** is still running, but its parent has finished. The system process `init` (or a subreaper, which is an ancestor process that has asked to adopt orphans) adopts it and later collects it."
+  },
+  {
+   "t": "note",
+   "title": "printf and output lines",
+   "text": "C keeps printed text in a buffer in the process's own memory. If `fork()` happens before the buffer is written out, the child gets a copy of that text and it can appear twice. So “how many times is printf executed” and “how many lines appear” are different questions. Exam questions normally ask the first."
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "**“How many processes / prints?” with a plain loop.** Double the count at every fork, and add up the prints: count × prints in that round. This fails when the code tests the return value.",
+    "**“How many prints?” with if, else, break or continue on fork().** First ask who stays in the loop: the parent or the child? If only one of the two stays, each round adds just one process. So n rounds give n leavers plus the last one: n + 1 processes. If each of them prints once **after** the loop, that is n + 1 prints. If the print is inside the loop, or a process ends with `exit` before it, count from the tree. If both stay, the number of processes doubles in each round. If you are unsure, draw the tree.",
+    "**“What is the value of x?”** Write x in the box of each process. After a fork, never carry a change from one box to another. Addresses may look equal in parent and child, but they are virtual addresses of two different memories.",
+    "**“Which state change is possible?”** Use the five-state picture. Only Ready goes to Running. Only Running can go to Waiting.",
+    "**“Which of these enters kernel mode?”** Yes for system calls, exceptions and interrupts. No for a normal function call. For “always”, a call that only sometimes enters the kernel, such as `malloc`, is not an answer.",
+    "**“How many times in the ready queue?”** One entry for each finished I/O, one for each preemption, and one for the first admission if it is asked."
+   ]
+  },
+  {
+   "t": "summary",
+   "items": [
+    "A process is a running program with its own address space (code, data, heap, stack) and a PCB that stores its state, PC, registers, memory data and open files.",
+    "User mode changes to kernel mode only by a system call, an exception or a hardware interrupt. A normal function call stays in user mode.",
+    "Legal state changes: New → Ready, Ready → Running, Running → Ready, Running → Waiting, Waiting → Ready, Running → Terminated. Waiting → Running and Ready → Waiting are impossible.",
+    "The long-term scheduler controls how many processes are in memory, the medium-term one swaps, and the short-term one picks the next process for the CPU.",
+    "A mode switch stays in the same process. A context switch changes the process and saves and loads PC, registers and address space.",
+    "`fork()` returns 0 in the child, the child's PID in the parent and −1 on failure. Memory is copied, so variables are not shared, but the file offset is shared.",
+    "n forks executed by every process give 2ⁿ processes and 2ⁿ − 1 children. With a print after each fork in a loop there are 2ⁿ⁺¹ − 2 prints.",
+    "If the return value is tested (`if`, `&&`, `||`, `break`), draw the tree: the parent goes on with a non-zero value and the child with 0.",
+    "`exec()` replaces the program but keeps the PID, and it returns only if it fails. `wait()` changes the order of events, not the number of processes.",
+    "A zombie has ended but its parent has not called `wait`. An orphan is still running after its parent has ended, and `init` adopts it.",
+    "Main trap: `malloc` does not always make a system call, and an interrupt or a system call does not always cause a context switch."
+   ]
+  },
+  {
+   "t": "check",
+   "q": "A process with 3 consecutive fork() calls: how many processes are new, and how many children does the original process have?",
+   "a": "Total 2³ = 8, so 7 are new. The original makes one child at each fork, so it has 3 direct children. The other 4 are made by its descendants."
+  },
+  {
+   "t": "check",
+   "q": "Does each of these always cause a context switch: a system call, a timer interrupt?",
+   "a": "No for both. Both enter the kernel (mode switch). The kernel can then return to the same process."
+  },
+  {
+   "t": "check",
+   "q": "A global variable g = 0. The child does g = 7 and exits. The parent calls wait() and then prints g. What is printed?",
+   "a": "0. The child changed its own copy. `wait()` gives the parent the exit status, not the child's memory."
+  },
+  {
+   "t": "check",
+   "q": "How many processes in total after fork() || fork() && fork(); ?",
+   "a": "4. Read it as F1 || (F2 && F3). The original gets non-zero from F1 and stops. Its child A runs F2 and makes B. A gets non-zero, so A runs F3 and makes C. B got 0, so B stops. Total: original, A, B, C."
+  },
+  {
+   "t": "check",
+   "q": "Code in a child: exec(\"ls\"); print X;  When is X printed?",
+   "a": "Only if `exec` fails. On success the old program, including the print line, is replaced and `exec` does not return."
+  }
+ ]
+}

@@ -1,0 +1,640 @@
+{
+ "id": "la-matrices",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "What a matrix is for"
+  },
+  {
+   "t": "p",
+   "text": "Suppose shop 1 sells 1 pen and 2 books each day, and shop 2 sells 3 pens and 1 book. You could write sentences about this, or you could put the numbers in a grid. A **matrix** is a rectangular grid of numbers. An **m×n** matrix has m rows and n columns. The entry in row i and column j is called aᵢⱼ. A matrix with one column is a **column vector**."
+  },
+  {
+   "t": "p",
+   "text": "The real use of a matrix is that it acts like a machine: a vector goes in, and another vector comes out. Everything below (multiplication, determinant, rank) describes what this machine does."
+  },
+  {
+   "t": "p",
+   "text": "In running text this chapter writes a matrix row by row. `[[1,2],[3,4]]` has first row 1, 2 and second row 3, 4."
+  },
+  {
+   "t": "p",
+   "text": "**Adding and scaling.** A + B adds the entries in matching places, so both must have the same size. kA multiplies **every** entry by the number k. For example `[[1,2],[3,4]]` + `[[5,0],[1,1]]` = `[[6,2],[4,5]]`, and 2·`[[1,2],[3,4]]` = `[[2,4],[6,8]]`. A matrix is **square** if it has as many rows as columns. Its **diagonal** runs from the top left to the bottom right: a₁₁, a₂₂, and so on. For a square matrix, A² means A·A, and Aᵏ means k copies of A multiplied."
+  },
+  {
+   "t": "h",
+   "text": "Multiplying matrices: row meets column"
+  },
+  {
+   "t": "p",
+   "text": "To get the entry in row i, column j of AB, take row i of A and column j of B, multiply matching entries and add. So a row of A must be as long as a column of B: **columns of A = rows of B**. An m×n matrix times an n×p matrix gives an m×p matrix."
+  },
+  {
+   "t": "cells",
+   "tight": true,
+   "caption": "Matrix A, size 2×3. Row 2 is highlighted. It is used to make every entry in row 2 of AB.",
+   "rows": [
+    {
+     "label": "",
+     "cells": [
+      {
+       "v": "1"
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "0"
+      }
+     ]
+    },
+    {
+     "label": "A =",
+     "cells": [
+      {
+       "v": "3",
+       "hl": true
+      },
+      {
+       "v": "1",
+       "hl": true
+      },
+      {
+       "v": "2",
+       "hl": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "cells",
+   "tight": true,
+   "caption": "Matrix B, size 3×2. Column 2 is highlighted. Row 2 of A meets column 2 of B: 3×1 + 1×3 + 2×4 = 14.",
+   "rows": [
+    {
+     "label": "",
+     "cells": [
+      {
+       "v": "2"
+      },
+      {
+       "v": "1",
+       "hl": true
+      }
+     ]
+    },
+    {
+     "label": "B =",
+     "cells": [
+      {
+       "v": "0"
+      },
+      {
+       "v": "3",
+       "hl": true
+      }
+     ]
+    },
+    {
+     "label": "",
+     "cells": [
+      {
+       "v": "1"
+      },
+      {
+       "v": "4",
+       "hl": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "cells",
+   "tight": true,
+   "caption": "The product AB, size 2×2. The highlighted entry in row 2, column 2 is the 14 worked out above.",
+   "rows": [
+    {
+     "label": "AB =",
+     "cells": [
+      {
+       "v": "2"
+      },
+      {
+       "v": "7"
+      }
+     ]
+    },
+    {
+     "label": "",
+     "cells": [
+      {
+       "v": "8"
+      },
+      {
+       "v": "14",
+       "hl": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "BA is also defined here, but it is 3×3. So AB and BA do not even have the same size. Even when both are square, **AB ≠ BA in general**, because \"do A after B\" and \"do B after A\" are different jobs. What does always hold: A(BC) = (AB)C and A(B + C) = AB + AC."
+  },
+  {
+   "t": "p",
+   "text": "**How much work is it?** The product has m×p entries, and each needs n multiplications. So the row-meets-column method uses **m·n·p** multiplications. This number returns in the matrix chain problem in the Algorithms subject."
+  },
+  {
+   "t": "p",
+   "text": "Two everyday number rules also fail:"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**AB = 0 does not force A = 0 or B = 0.** Try A = `[[1,1],[1,1]]` and B = `[[1,−1],[−1,1]]`. Every entry of AB is 0.",
+    "**AB = AC does not give B = C** unless the square matrix A is invertible. You cancel a matrix by multiplying by its inverse, so the inverse must exist."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Transpose, trace and inverse"
+  },
+  {
+   "t": "p",
+   "text": "The **transpose** Aᵀ turns rows into columns. (AB)ᵀ = BᵀAᵀ, with the order reversed. Why: entry (j, i) of (AB)ᵀ is row i of A times column j of B. In BᵀAᵀ that same column j of B has become row j and must stand first."
+  },
+  {
+   "t": "p",
+   "text": "The **trace** of a square matrix is the sum of its diagonal entries. **tr(AB) = tr(BA)**, even when A is m×n and B is n×m. Both sides add every product aᵢⱼ·bⱼᵢ once, only in a different order. For A and B above, tr(AB) = 2 + 14 = 16, and the diagonal of BA is 5, 3, 8, which also adds to 16. But tr(AB) is not tr(A)·tr(B) in general. For sums it is simple: tr(A + B) = tr A + tr B, and tr(kA) = k·tr A."
+  },
+  {
+   "t": "p",
+   "text": "The **identity** I has 1s on the diagonal and 0s elsewhere, so AI = IA = A. The **inverse** A⁻¹ undoes A: A·A⁻¹ = I. If you put on socks and then shoes, you undo it by taking off the shoes first. That is why **(AB)⁻¹ = B⁻¹A⁻¹** when both inverses exist."
+  },
+  {
+   "t": "formula",
+   "text": "[[a, b], [c, d]]⁻¹ = (1/(ad − bc)) · [[d, −b], [−c, a]]",
+   "where": "2×2 matrix with ad − bc ≠ 0. Swap the diagonal entries, change the sign of the other two, divide by the determinant."
+  },
+  {
+   "t": "p",
+   "text": "Why it works: multiply `[[a,b],[c,d]]` by `[[d,−b],[−c,a]]`. You get `[[ad − bc, 0],[0, ad − bc]]`, which is (ad − bc)·I. Dividing by ad − bc leaves I. A matrix that has an inverse is called **invertible** or **non-singular**. Only square matrices have an inverse in this sense."
+  },
+  {
+   "t": "p",
+   "text": "**Inverse of a bigger matrix: Gauss-Jordan.** Write A and I next to each other: [A | I]. A row operation is one of three steps: swap two rows, multiply a row by a non-zero number, or add a multiple of one row to another. R3 ← R3 − R1 means: the new row 3 is the old row 3 minus row 1. Do such steps on the whole wide rows until the left half is I. Then the right half is A⁻¹. If a row of the left half becomes all 0, stop: A has no inverse. Reason: each row operation is a multiplication from the left by some matrix. Together these matrices turn A into I, so their product is A⁻¹, and the same product turns I into A⁻¹."
+  },
+  {
+   "t": "example",
+   "title": "Inverse by row operations",
+   "problem": "Find the inverse of A with rows (1, 0, 2), (0, 1, 1), (1, 1, 4).",
+   "steps": [
+    "Write [A | I]: (1, 0, 2 | 1, 0, 0), (0, 1, 1 | 0, 1, 0), (1, 1, 4 | 0, 0, 1).",
+    "R3 ← R3 − R1: (0, 1, 2 | −1, 0, 1). R3 ← R3 − R2: (0, 0, 1 | −1, −1, 1).",
+    "Use the 1 in row 3 to clear column 3 above it. R1 ← R1 − 2·R3: (1, 0, 0 | 3, 2, −2). R2 ← R2 − R3: (0, 1, 0 | 1, 2, −1).",
+    "Check one entry: row 3 of A times column 3 of the answer = 1×(−2) + 1×(−1) + 4×1 = 1. Correct."
+   ],
+   "answer": "A⁻¹ has rows (3, 2, −2), (1, 2, −1), (−1, −1, 1)"
+  },
+  {
+   "t": "h",
+   "text": "Determinant: how much area grows"
+  },
+  {
+   "t": "p",
+   "text": "The **determinant** is one number computed from a square matrix. For 2×2 it is det `[[a,b],[c,d]]` = ad − bc. Its meaning: take the two rows as arrows from the origin. They span a parallelogram, and |det| is its area. For 3×3, |det| is the volume of a box with slanted sides. If det = 0 the shape is flat, information is lost, and the matrix cannot be undone. That is why **det ≠ 0 means invertible**."
+  },
+  {
+   "t": "svg",
+   "caption": "Left: rows (3, 1) and (1, 2) give area 3×2 − 1×1 = 5. Right: subtract 1/3 of the first row from the second, which gives (0, 5/3). The top side slides along its own direction, so base and height do not change and the area stays 5.",
+   "svg": "<svg viewBox='0 0 700 290' width='700' height='290' role='img'><path d=\"M30 236L330 236\" class=\"ed\"/><path d=\"M54 260L54 20\" class=\"ed\"/><path d=\"M54 236L234 176L294 56L114 116Z\" class=\"hl\"/><text x=\"174\" y=\"150.8\" text-anchor=\"middle\" class=\"th\">area 5</text><text x=\"246\" y=\"190\" text-anchor=\"start\" class=\"el\">(3, 1)</text><text x=\"102\" y=\"108\" text-anchor=\"end\" class=\"el\">(1, 2)</text><text x=\"302\" y=\"48\" text-anchor=\"middle\" class=\"el\">(4, 3)</text><path d=\"M370 236L670 236\" class=\"ed\"/><path d=\"M394 260L394 20\" class=\"ed\"/><path d=\"M394 236L574 176L574 76L394 136Z\" class=\"hl\"/><text x=\"484\" y=\"159.2\" text-anchor=\"middle\" class=\"th\">still area 5</text><text x=\"586\" y=\"190\" text-anchor=\"start\" class=\"el\">(3, 1)</text><text x=\"408\" y=\"108\" text-anchor=\"start\" class=\"el\">(0, 5/3)</text></svg>"
+  },
+  {
+   "t": "p",
+   "text": "This picture explains the row rules. The same rules hold for columns, because **det(Aᵀ) = det(A)**."
+  },
+  {
+   "t": "table",
+   "head": [
+    "What you do to the rows",
+    "Effect on det",
+    "Why"
+   ],
+   "rows": [
+    [
+     "Swap two rows",
+     "sign flips",
+     "same area, opposite orientation"
+    ],
+    [
+     "Multiply one row by k",
+     "det × k",
+     "one side is k times longer"
+    ],
+    [
+     "Add a multiple of one row to another",
+     "no change",
+     "the shape only slides"
+    ],
+    [
+     "Two rows equal or proportional, or a zero row",
+     "det = 0",
+     "the shape is flat"
+    ]
+   ]
+  },
+  {
+   "t": "formula",
+   "text": "det(kA) = kⁿ · det(A)",
+   "where": "A is n×n. kA multiplies every one of the n rows by k, so k comes out n times. Not just k once."
+  },
+  {
+   "t": "p",
+   "text": "For a 3×3 matrix you can expand along any row or column. Multiply each entry by the 2×2 determinant left after deleting its row and column (its **minor**), with signs + − + / − + − / + − +. A minor with its sign is a **cofactor**. Choose the row or column with the most zeros."
+  },
+  {
+   "t": "formula",
+   "text": "det = a(ei − fh) − b(di − fg) + c(dh − eg)",
+   "where": "For the 3×3 matrix with rows (a, b, c), (d, e, f), (g, h, i), expanded along row 1. The minor of a is ei − fh: delete row 1 and column 1."
+  },
+  {
+   "t": "p",
+   "text": "For a **triangular** matrix (all zeros on one side of the diagonal) the determinant is just the **product of the diagonal**. So the fast method for big matrices is: make zeros using \"add a multiple of a row\", then multiply the diagonal. If you must swap two rows to get a non-zero pivot, change the sign of the result once per swap."
+  },
+  {
+   "t": "example",
+   "title": "Determinant by making zeros",
+   "problem": "Find det A for A with rows (2, 1, 3), (4, 1, 7), (2, 5, 1).",
+   "steps": [
+    "R2 ← R2 − 2·R1 gives (0, −1, 1). R3 ← R3 − R1 gives (0, 4, −2). The determinant has not changed.",
+    "R3 ← R3 + 4·R2 gives (0, 0, 2).",
+    "The matrix is triangular with diagonal 2, −1, 2. Product = −4.",
+    "Check by expanding along row 1: 2(1 − 35) − 1(4 − 14) + 3(20 − 2) = −68 + 10 + 54 = −4."
+   ],
+   "answer": "det A = −4"
+  },
+  {
+   "t": "example",
+   "title": "A determinant with letters",
+   "problem": "Find the determinant of the matrix with rows (1, a, a²), (1, b, b²), (1, c, c²).",
+   "steps": [
+    "R2 ← R2 − R1: (0, b − a, b² − a²) = (b − a)·(0, 1, b + a).",
+    "R3 ← R3 − R1: (0, c − a, c² − a²) = (c − a)·(0, 1, c + a).",
+    "Take out the two factors: (b − a)(c − a). What is left has rows (1, a, a²), (0, 1, b + a), (0, 1, c + a).",
+    "Expand along column 1: (c + a) − (b + a) = c − b.",
+    "Check with a, b, c = 1, 2, 4: 1 × 3 × 2 = 6."
+   ],
+   "answer": "(b − a)(c − a)(c − b)"
+  },
+  {
+   "t": "p",
+   "text": "This is called a **Vandermonde** determinant. It is 0 exactly when two of the letters are equal, because then one of the three factors is 0. In \"which option equals this determinant\" questions, do the same: apply row or column steps that keep det, and note each sign change."
+  },
+  {
+   "t": "h",
+   "text": "Determinant of products, inverses and adjoints"
+  },
+  {
+   "t": "p",
+   "text": "If B scales areas by det B and then A scales them by det A, together they scale by the product. So:"
+  },
+  {
+   "t": "formula",
+   "text": "det(AB) = det(A)·det(B) ;  det(Aᵐ) = (det A)ᵐ ;  det(A⁻¹) = 1/det(A)",
+   "where": "A and B are n×n. The last one needs A invertible: it comes from det(A)·det(A⁻¹) = det(I) = 1."
+  },
+  {
+   "t": "p",
+   "text": "There is no such rule for sums. **det(A + B) ≠ det A + det B in general.** With A = B = I (2×2), det(A + B) = 4 but det A + det B = 2."
+  },
+  {
+   "t": "p",
+   "text": "The **adjoint** adj(A) is the transpose of the matrix of cofactors. It always satisfies A·adj(A) = det(A)·I. Take determinants on both sides: det(A)·det(adj A) = (det A)ⁿ. Divide by det A to get the second formula. It also holds for singular matrices of size 2 or more."
+  },
+  {
+   "t": "formula",
+   "text": "A·adj(A) = det(A)·I ;  det(adj A) = (det A)^(n−1)",
+   "where": "A is n×n. When det A ≠ 0 this also gives A⁻¹ = adj(A)/det(A)."
+  },
+  {
+   "t": "example",
+   "title": "Adjoint step by step",
+   "problem": "Find adj(A) for A with rows (1, 2, 0), (0, 1, 3), (2, 0, 1), and use it to get det A.",
+   "steps": [
+    "Cofactors of row 1: +(1×1 − 3×0) = 1, −(0×1 − 3×2) = 6, +(0×0 − 1×2) = −2.",
+    "Cofactors of row 2: −(2×1 − 0×0) = −2, +(1×1 − 0×2) = 1, −(1×0 − 2×2) = 4.",
+    "Cofactors of row 3: +(2×3 − 0×1) = 6, −(1×3 − 0×0) = −3, +(1×1 − 2×0) = 1.",
+    "Transpose this table: the cofactors of row 1 become **column** 1. Forgetting this is the usual slip.",
+    "det A = row 1 of A times column 1 of adj(A) = 1×1 + 2×6 + 0×(−2) = 13."
+   ],
+   "answer": "adj(A) has rows (1, −2, 6), (6, 1, −3), (−2, 4, 1); det A = 13"
+  },
+  {
+   "t": "example",
+   "title": "Combining the rules",
+   "problem": "A is 3×3 with det A = 2. Find det(3A⁻¹) and det(adj(2A)).",
+   "steps": [
+    "det(A⁻¹) = 1/2. There are 3 rows, so det(3A⁻¹) = 3³ × 1/2 = 13.5.",
+    "det(2A) = 2³ × 2 = 16.",
+    "n = 3, so det(adj(2A)) = 16² = 256."
+   ],
+   "answer": "13.5 and 256"
+  },
+  {
+   "t": "h",
+   "text": "Rank: how many rows really say something new"
+  },
+  {
+   "t": "p",
+   "text": "A row that can be built from other rows gives no new information. The **rank** is the number of independent rows. It always equals the number of independent columns. To find it, use row operations until each row starts further to the right than the row above (**echelon form**). Then count the non-zero rows. Row operations do not change rank."
+  },
+  {
+   "t": "example",
+   "title": "Rank by elimination",
+   "problem": "Find the rank of the matrix with rows (1, 2, 1, 3), (2, 4, 3, 8), (3, 6, 4, 11).",
+   "steps": [
+    "R2 ← R2 − 2·R1 gives (0, 0, 1, 2).",
+    "R3 ← R3 − 3·R1 gives (0, 0, 1, 2).",
+    "R3 ← R3 − R2 gives (0, 0, 0, 0). Two non-zero rows remain."
+   ],
+   "answer": "rank = 2"
+  },
+  {
+   "t": "cells",
+   "tight": true,
+   "caption": "The echelon form from the example. The first non-zero entry in each row is called a pivot (highlighted). Two pivots, so rank 2.",
+   "rows": [
+    {
+     "label": "R1",
+     "cells": [
+      {
+       "v": "1",
+       "hl": true
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "3"
+      }
+     ]
+    },
+    {
+     "label": "R2",
+     "cells": [
+      {
+       "v": "0"
+      },
+      {
+       "v": "0"
+      },
+      {
+       "v": "1",
+       "hl": true
+      },
+      {
+       "v": "2"
+      }
+     ]
+    },
+    {
+     "label": "R3",
+     "cells": [
+      {
+       "v": "0"
+      },
+      {
+       "v": "0"
+      },
+      {
+       "v": "0"
+      },
+      {
+       "v": "0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "**Rank by determinants.** Pick some rows and the same number of columns and take the determinant of that smaller square. The rank is the size of the **largest square with non-zero determinant**. So one non-zero 2×2 determinant already proves rank ≥ 2. An m×n matrix has rank at most min(m, n). If the rank reaches that limit, it has **full rank**. Only the zero matrix has rank 0."
+  },
+  {
+   "t": "formula",
+   "text": "rank(AB) ≤ min(rank A, rank B) ;  rank(A + B) ≤ rank A + rank B ;  rank A + rank B − n ≤ rank(AB)",
+   "where": "Sizes must match. In the last rule n = number of columns of A. Reason for the first: every column of AB is a mix of the columns of A, and every row of AB is a mix of the rows of B."
+  },
+  {
+   "t": "p",
+   "text": "Three results to remember. rank(Aᵀ) = rank(A). Multiplying by an **invertible** matrix does not change the rank. A non-zero column times a non-zero row, uvᵀ, has **rank 1**, because every row is a multiple of vᵀ. For u = (1, 2) and v = (3, 4), uvᵀ = `[[3,4],[6,8]]`."
+  },
+  {
+   "t": "p",
+   "text": "For an n×n matrix these all say the same thing: **invertible ⇔ det ≠ 0 ⇔ rank n ⇔ 0 is not an eigenvalue ⇔ Ax = 0 has only the solution x = 0.** (Eigenvalues have their own chapter: 0 is an eigenvalue means Av = 0 for some v ≠ 0.) A square matrix with det = 0 is called **singular**."
+  },
+  {
+   "t": "p",
+   "text": "**How many zeros can an invertible n×n matrix have?** Every row needs at least one non-zero entry, so at least n entries are non-zero. The identity has exactly n. So the maximum is **n² − n** zeros. For 4×4 that is 12."
+  },
+  {
+   "t": "h",
+   "text": "Special matrices you must recognise"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Name",
+    "Test",
+    "What follows"
+   ],
+   "rows": [
+    [
+     "Symmetric",
+     "Aᵀ = A",
+     "mirror image across the diagonal"
+    ],
+    [
+     "Skew-symmetric",
+     "Aᵀ = −A",
+     "diagonal is all 0; det = 0 if n is odd"
+    ],
+    [
+     "Orthogonal",
+     "AᵀA = I",
+     "A⁻¹ = Aᵀ and det = ±1"
+    ],
+    [
+     "Idempotent",
+     "A² = A",
+     "det is 0 or 1"
+    ],
+    [
+     "Involutory",
+     "A² = I",
+     "A is its own inverse, det = ±1"
+    ],
+    [
+     "Nilpotent",
+     "Aᵏ = 0 for some k",
+     "det = 0 and trace = 0"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "**Why an odd skew-symmetric matrix has det 0:** det(A) = det(Aᵀ) = det(−A) = (−1)ⁿ det(A). For odd n this says det A = −det A, so it must be 0."
+  },
+  {
+   "t": "p",
+   "text": "**Where the other results come from.** Diagonal of a skew-symmetric matrix: aᵢᵢ = −aᵢᵢ, so aᵢᵢ = 0. For the determinants, take det of both sides of the test. AᵀA = I gives d² = 1. A² = A gives d² = d, so d is 0 or 1. Aᵏ = 0 gives dᵏ = 0, so d = 0. The trace of a nilpotent matrix is 0 because all its eigenvalues are 0 (next chapters)."
+  },
+  {
+   "t": "p",
+   "text": "**Symmetric products.** A·Aᵀ and AᵀA are always symmetric, for any A, because (AAᵀ)ᵀ = AAᵀ. If A and B are symmetric, A + B is symmetric. But AB is symmetric only when AB = BA, because (AB)ᵀ = BᵀAᵀ = BA."
+  },
+  {
+   "t": "p",
+   "text": "**Counting free entries.** In a symmetric n×n matrix you choose the diagonal and one side of it: **n(n + 1)/2** entries. The other side is a copy. So there are 2^(n(n+1)/2) symmetric matrices with entries 0 and 1. For n = 3 that is 2⁶ = 64. In a skew-symmetric matrix the diagonal is fixed at 0, which leaves n(n − 1)/2 free entries."
+  },
+  {
+   "t": "p",
+   "text": "**Every square matrix splits into two parts:** a symmetric part (A + Aᵀ)/2 and a skew-symmetric part (A − Aᵀ)/2. For `[[1,6],[2,5]]` they are `[[1,4],[4,5]]` and `[[0,2],[−2,0]]`. Add them to get the original back."
+  },
+  {
+   "t": "h",
+   "text": "Fast methods for the exam"
+  },
+  {
+   "t": "p",
+   "text": "**1. Big powers.** Every 2×2 matrix with **trace 0** satisfies A² = −det(A)·I. You can check it: `[[a,b],[c,−a]]` squared has a² + bc on the diagonal and 0 elsewhere. After that, big powers are only powers of a number. The trick works whenever A² is a multiple of I, so compute A² first. Trace 0 is not the only case: 3I has trace 6 and (3I)² = 9I. If A² is not a multiple of I, use eigenvalues (see the chapter on eigenvalues)."
+  },
+  {
+   "t": "example",
+   "title": "A high power in two lines",
+   "problem": "A = [[2,3],[1,−2]]. Find A⁷.",
+   "steps": [
+    "Trace = 0 and det = −4 − 3 = −7, so A² = 7I.",
+    "A⁶ = (A²)³ = 7³·I = 343·I.",
+    "A⁷ = A⁶·A = 343·A."
+   ],
+   "answer": "A⁷ = 343·A = [[686, 1029], [343, −686]]"
+  },
+  {
+   "t": "p",
+   "text": "**2. Spot det = 0.** Look for equal or proportional rows, or rows in arithmetic progression (R1 + R3 = 2·R2). If every row adds up to 0, then A times the all-ones vector is 0, so det = 0. If you see no pattern, you have proved nothing: compute it."
+  },
+  {
+   "t": "p",
+   "text": "**3. The same number a on the diagonal and b everywhere else.** Add all rows to the first row: each entry there becomes a + (n−1)b. Take that factor out, leaving a row of 1s. Subtract b times this row from every other row. Those rows keep only a − b on the diagonal. So:"
+  },
+  {
+   "t": "formula",
+   "text": "det = (a − b)^(n−1) · (a + (n − 1)b)",
+   "where": "n×n matrix, a on the diagonal, b in every other place. Example: n = 4, a = 5, b = 2 gives 3³ × 11 = 297."
+  },
+  {
+   "t": "p",
+   "text": "**4. Equations with matrices.** If A² − 3A + I = 0, write it as A(3I − A) = I. You can read off A⁻¹ = 3I − A without knowing A. If A³ = I, then powers repeat every 3, so A¹⁰ = A. Never cancel a matrix that may be singular."
+  },
+  {
+   "t": "note",
+   "title": "Common mistakes",
+   "text": "det(2A) is 2ⁿ·det A, not 2·det A. A row swap keeps |det|, rank and null space (reordering equations does not change their solutions). But it can destroy symmetry and change the trace. A² = 0 does not mean A = 0, for example A = `[[0,1],[0,0]]`."
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Question type",
+    "Safe steps",
+    "When the short way fails"
+   ],
+   "rows": [
+    [
+     "det of kA, A⁻¹, Aᵐ, adj A",
+     "Write d = det A. Use kⁿd, 1/d, dᵐ, dⁿ⁻¹ one after another, from the inside out.",
+     "You forgot to check n, or the question has a sum A + B. Then compute the matrix first."
+    ],
+    [
+     "Matrix B made from A by swaps or row steps",
+     "Count the swaps. Each gives a factor −1. Row scaling by k gives k. Adding a multiple of another row gives nothing.",
+     "If det A = 0, then det B = 0 = −det B too. Check that det A is not 0 before you call options different."
+    ],
+    [
+     "High power Aᵏ",
+     "Compute A². Is it c·I, A, 0 or I? Then reduce the power. If not, compute A³ and look again.",
+     "No pattern: use eigenvalues or Cayley-Hamilton."
+    ],
+    [
+     "Equation such as A² = A⁻¹",
+     "Multiply both sides by A to get A³ = I. Then divide each power by 3 and keep the remainder.",
+     "Cancelling a matrix that is not known to be invertible."
+    ],
+    [
+     "True or false about det, trace, rank, symmetry",
+     "Try 2×2 matrices such as I, `[[0,1],[1,0]]` and `[[1,0],[0,0]]` to break each claim. Prove what survives with a rule.",
+     "One example that works proves nothing."
+    ],
+    [
+     "Rank with an unknown k",
+     "Eliminate until k stands in the last rows. Find each k that makes a pivot 0, put it back and count the non-zero rows.",
+     "A pivot of 0 does not always lower the rank. The rows (1, 1, 1) and (0, k, 1) give rank 2 even for k = 0. Also never divide by an expression with k that may be 0."
+    ]
+   ]
+  },
+  {
+   "t": "summary",
+   "items": [
+    "An m×n matrix times an n×p matrix is m×p. Each entry is a row of the first times a column of the second. In general AB ≠ BA.",
+    "(AB)ᵀ = BᵀAᵀ and (AB)⁻¹ = B⁻¹A⁻¹ (when both inverses exist): the order turns around. tr(AB) = tr(BA).",
+    "det of a 2×2 matrix is ad − bc. Its size is the area made by the rows. A⁻¹ exists exactly when det ≠ 0.",
+    "A row swap changes the sign of det, a row times k multiplies det by k, and adding a multiple of one row to another changes nothing. For a triangular matrix det is the product of the diagonal.",
+    "For n×n matrices: det(kA) = kⁿ·det A, det(AB) = det A·det B, det(A⁻¹) = 1/det A if det A ≠ 0, det(adj A) = (det A)^(n−1). There is no rule for det(A + B).",
+    "A·adj(A) = det(A)·I, where adj(A) is the transposed table of cofactors.",
+    "Rank is the number of pivots in echelon form, that is, of independent rows or of independent columns. rank(AB) ≤ min(rank A, rank B).",
+    "For n×n: invertible, det ≠ 0, rank n, no eigenvalue 0, and Ax = 0 only for x = 0 all mean the same.",
+    "Symmetric: Aᵀ = A. Skew-symmetric: Aᵀ = −A, diagonal 0, det 0 for odd size. Orthogonal: A⁻¹ = Aᵀ, det ±1. Idempotent: A² = A. Involutory: A² = I. Nilpotent: Aᵏ = 0 for some k.",
+    "For big powers compute A² first. With trace 0, a 2×2 matrix has A² = −det(A)·I.",
+    "With a on the diagonal and b elsewhere, det = (a − b)^(n−1)·(a + (n − 1)b).",
+    "Main traps: writing det(2A) = 2·det A, cancelling a singular matrix, and reading AB = 0 as A = 0 or B = 0."
+   ]
+  },
+  {
+   "t": "check",
+   "q": "A is 5×5 and skew-symmetric. What is det(A)? What is the trace?",
+   "a": "Both are 0. The size is odd, so det A = −det A. The diagonal of a skew-symmetric matrix is all zeros, so the trace is 0."
+  },
+  {
+   "t": "check",
+   "q": "A is 4×4 with det A = −2. Find det(−A) and det(2A²).",
+   "a": "det(−A) = (−1)⁴ × (−2) = −2. det(A²) = 4, and doubling 4 rows gives 2⁴ × 4 = 64."
+  },
+  {
+   "t": "check",
+   "q": "Find the determinant of the 5×5 matrix with 0 on the diagonal and 1 everywhere else.",
+   "a": "a = 0, b = 1, n = 5: (0 − 1)⁴ × (0 + 4) = 4."
+  },
+  {
+   "t": "check",
+   "q": "A is 3×5 with rank 3 and B is 5×4 with rank 4. What are the possible values of rank(AB)?",
+   "a": "Upper limit: min(3, 4) = 3. Lower limit: 3 + 4 − 5 = 2. So rank(AB) is 2 or 3."
+  },
+  {
+   "t": "check",
+   "q": "A is square with A² = A and A is invertible. What is A?",
+   "a": "Multiply both sides by A⁻¹: A = I. So the identity is the only invertible idempotent matrix."
+  }
+ ]
+}

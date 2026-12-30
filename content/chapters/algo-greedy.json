@@ -1,0 +1,463 @@
+{
+ "id": "algo-greedy",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "What a greedy algorithm does"
+  },
+  {
+   "t": "p",
+   "text": "Many problems ask you to build the best answer out of many small choices: which jobs to run, which items to pack, which edges to keep. Trying every combination is far too slow. A **greedy algorithm** makes the choice that looks best right now, never changes it, and moves on to the smaller problem that is left."
+  },
+  {
+   "t": "p",
+   "text": "This is fast and simple, but it is not always right. Greedy gives the best answer only when two things are true:"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Greedy choice property**: some best answer contains the first greedy choice. So taking it never blocks you from the best answer.",
+    "**Optimal substructure**: after that choice, the best answer for the rest, added to the choice, gives the best answer for the whole problem."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The usual proof is an **exchange argument**. Take any best answer. If it does not contain the greedy choice, swap one of its parts for the greedy choice and show that the answer does not get worse. If the swap always works, greedy is safe. To show that a greedy rule is wrong, one counterexample is enough."
+  },
+  {
+   "t": "note",
+   "title": "Greedy algorithms to know",
+   "text": "Activity selection, fractional knapsack, job sequencing, Huffman coding, and the graph algorithms Kruskal, Prim and Dijkstra. The graph ones have their own chapters."
+  },
+  {
+   "t": "h",
+   "text": "Activity selection"
+  },
+  {
+   "t": "p",
+   "text": "You have one room and many meetings, each with a start and a finish time. You want to hold as many meetings as possible with no overlap. (A meeting may start at the moment another one ends.) The correct rule is: **always pick the meeting that finishes earliest** among those that still fit."
+  },
+  {
+   "t": "gantt",
+   "caption": "Seven meetings on one time line. Highlighted: the ones chosen by the earliest finish rule.",
+   "bars": [
+    {
+     "row": "A",
+     "label": "1–3",
+     "from": 1,
+     "to": 3,
+     "hl": true
+    },
+    {
+     "row": "B",
+     "label": "2–5",
+     "from": 2,
+     "to": 5,
+     "hl": false
+    },
+    {
+     "row": "C",
+     "label": "0–7",
+     "from": 0,
+     "to": 7,
+     "hl": false
+    },
+    {
+     "row": "D",
+     "label": "4–6",
+     "from": 4,
+     "to": 6,
+     "hl": true
+    },
+    {
+     "row": "E",
+     "label": "5–8",
+     "from": 5,
+     "to": 8,
+     "hl": false
+    },
+    {
+     "row": "F",
+     "label": "7–9",
+     "from": 7,
+     "to": 9,
+     "hl": true
+    },
+    {
+     "row": "G",
+     "label": "8–11",
+     "from": 8,
+     "to": 11,
+     "hl": false
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Follow the picture in order of finish time. A finishes at 3, so take it. B starts at 2, so it clashes. D starts at 4 and finishes at 6, so take it. C and E clash with what we have. F starts at 7, so take it. G starts at 8, before F ends, so skip it. We hold 3 meetings, and no selection holds more."
+  },
+  {
+   "t": "p",
+   "text": "**Why it works:** let A be the meeting that finishes first. Take any best selection and replace its first meeting by A. A ends no later than the meeting it replaced, so nothing after it clashes. The count is the same, so A is a safe choice. Sorting costs O(n log n) and the scan costs O(n)."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Shortest meeting first** fails: for 0–5, 4–7 and 6–11 it takes 4–7 and blocks both others. The best is 2 meetings.",
+    "**Earliest start first** fails: for 0–10, 1–2 and 3–4 it takes the long one. The best is again 2 meetings."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "A related question: hold **all** meetings, using as few rooms as possible. The answer is the largest number of meetings running at the same moment. In the picture, at time 2 the meetings A, B and C all run, and no moment has more than 3, so 3 rooms are needed. They are also enough: when a meeting starts, at most 2 others are running, so one of the 3 rooms is free."
+  },
+  {
+   "t": "h",
+   "text": "Least waiting time on one machine"
+  },
+  {
+   "t": "p",
+   "text": "All jobs are ready at time 0 and one machine runs them one after another. You want the smallest total waiting time. Rule: **shortest job first**. A job makes every later job wait, so a long job should delay as few others as possible. Example with times 6, 2, 4: in the given order the waits are 0, 6 and 8, total 14. In the order 2, 4, 6 they are 0, 2 and 6, total 8. If two neighbours are in the wrong order, swapping them lowers the total, which is an exchange argument again."
+  },
+  {
+   "t": "h",
+   "text": "Knapsack: fractional and 0/1"
+  },
+  {
+   "t": "p",
+   "text": "A bag can hold total weight W. Each item has a weight and a value, and you want the greatest value. In the **fractional** version you may take part of an item, like rice from a sack. In the **0/1** version you take an item whole or not at all, like a laptop."
+  },
+  {
+   "t": "p",
+   "text": "For the fractional version, sort by **value ÷ weight** and take the best ratio first. The last item may be cut. This is optimal because every kilogram of space is filled with the most valuable kilogram still available. If an answer used a kilogram of a poorer item while a richer one was left, swapping them would raise the value. The time is O(n log n)."
+  },
+  {
+   "t": "example",
+   "title": "Same items, two versions",
+   "problem": "Capacity 10. Items (weight, value): P (6, 30), Q (5, 20), R (5, 20). Find the best value for both versions, and what the ratio greedy gives for 0/1.",
+   "steps": [
+    "Ratios: P = 30/6 = 5, Q = 20/5 = 4, R = 4.",
+    "Fractional: take all of P (weight 6, value 30). Space left is 4. Take 4/5 of Q: value 16. Total 46.",
+    "0/1 by greedy: take P. Space left is 4, so neither Q nor R fits. Total 30.",
+    "0/1 best: take Q and R. Weight 10, value 40."
+   ],
+   "answer": "Fractional 46. For 0/1, greedy gives 30 but the best is 40."
+  },
+  {
+   "t": "p",
+   "text": "Greedy failed in the 0/1 version because P left 4 units of space that nothing could use. With fractions, space is never wasted. So 0/1 knapsack needs dynamic programming. The fractional answer is always at least as large as the 0/1 answer, so it is a quick upper limit."
+  },
+  {
+   "t": "p",
+   "text": "Coins show the same danger. With coins 1, 3 and 4, greedy pays 6 as 4 + 1 + 1 (3 coins), but 3 + 3 needs only 2."
+  },
+  {
+   "t": "p",
+   "text": "For some coin sets greedy is always right. If every coin divides the next larger one, such as 1, 5, 10, 50, greedy uses the fewest coins (a coin of 1 makes sure that every amount can be paid). Some other sets work too: 1, 2, 5, 10 does, although 2 does not divide 5. So \"does not divide\" is not a proof that greedy fails. For such a set, look for a counterexample, and use dynamic programming to be safe."
+  },
+  {
+   "t": "h",
+   "text": "Jobs with deadlines and profits"
+  },
+  {
+   "t": "p",
+   "text": "Each job takes one unit of time and pays its profit only if it is done by its deadline. Take jobs in **decreasing profit**. Put each one in the **latest free slot** that is not after its deadline. If there is none, drop the job. The latest slot is used because it keeps early slots free for jobs with tight deadlines."
+  },
+  {
+   "t": "example",
+   "title": "Job sequencing",
+   "problem": "Jobs (profit, deadline): J1 (60, 2), J2 (50, 1), J3 (45, 2), J4 (30, 4), J5 (25, 4), J6 (10, 3). Find the greatest profit.",
+   "steps": [
+    "J1: latest free slot up to 2 is slot 2.",
+    "J2: slot 1.",
+    "J3: slots 1 and 2 are both full. Drop it.",
+    "J4: slot 4.",
+    "J5: slot 4 is full, so use slot 3.",
+    "J6: slots 1 to 3 are full. Drop it.",
+    "Profit = 60 + 50 + 30 + 25 = 165."
+   ],
+   "answer": "165, in the order J2, J1, J5, J4"
+  },
+  {
+   "t": "p",
+   "text": "**Time:** sorting costs O(n log n). Looking for a free slot by walking left costs up to n steps for each job, so the simple version is O(n²). A quick check for a set of unit jobs: they can all be done in time exactly when, for every t, at most t of them have a deadline ≤ t."
+  },
+  {
+   "t": "h",
+   "text": "Huffman coding"
+  },
+  {
+   "t": "p",
+   "text": "Suppose a file uses 6 different letters. With codes of equal length you need 3 bits for each letter. But if one letter is very common, giving it a short code saves space. Rare letters then get longer codes."
+  },
+  {
+   "t": "p",
+   "text": "Codes of different lengths can be confusing to decode. If A = 0 and B = 01, then after reading 0 you do not know whether the letter is finished. A **prefix-free code** avoids this: no code is the beginning of another code. Put the letters at the **leaves** of a binary tree, with 0 for left and 1 for right. A leaf is never on the way to another leaf, so the code is prefix-free."
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "Make one node for each letter, holding its frequency.",
+    "Remove the two smallest nodes and join them under a new node. Its value is their sum.",
+    "Put the new node back. Repeat until one node is left."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "**Why join the two smallest?** The deepest leaves cost the most bits, so the two rarest letters should be there. If a more common letter were deeper, swapping them would lower the cost. In a best tree every internal node has 2 children (a node with one child could be removed to shorten a code), so the two deepest letters can be placed as siblings."
+  },
+  {
+   "t": "example",
+   "title": "Build the tree and count the bits",
+   "problem": "Frequencies: A 20, B 10, C 8, D 5, E 3, F 4 (50 letters). Find the total number of bits and the average code length.",
+   "steps": [
+    "Join 3 and 4 → 7. These are E and F.",
+    "Join 5 and 7 → 12. This is D with the node EF.",
+    "Join 8 and 10 → 18. C and B are now the two smallest.",
+    "Join 12 and 18 → 30.",
+    "Join 20 and 30 → 50.",
+    "Read depths from the tree: A 1, B 3, C 3, D 3, E 4, F 4.",
+    "Bits = 20×1 + 10×3 + 8×3 + 5×3 + 3×4 + 4×4 = 117.",
+    "Shortcut: the sums written down are 7 + 12 + 18 + 30 + 50 = 117, the same.",
+    "Average = 117 / 50 = 2.34 bits per letter. Equal-length codes need 150 bits."
+   ],
+   "answer": "117 bits, 2.34 bits per letter"
+  },
+  {
+   "t": "tree",
+   "caption": "The Huffman tree of the example. Boxes are letters with frequencies; circles hold the sums.",
+   "root": {
+    "label": "50",
+    "children": [
+     {
+      "label": "A 20",
+      "shape": "box",
+      "edge": "0"
+     },
+     {
+      "label": "30",
+      "children": [
+       {
+        "label": "12",
+        "children": [
+         {
+          "label": "D 5",
+          "shape": "box",
+          "edge": "0"
+         },
+         {
+          "label": "7",
+          "children": [
+           {
+            "label": "E 3",
+            "shape": "box",
+            "edge": "0"
+           },
+           {
+            "label": "F 4",
+            "shape": "box",
+            "edge": "1"
+           }
+          ],
+          "edge": "1"
+         }
+        ],
+        "edge": "0"
+       },
+       {
+        "label": "18",
+        "children": [
+         {
+          "label": "C 8",
+          "shape": "box",
+          "edge": "0"
+         },
+         {
+          "label": "B 10",
+          "shape": "box",
+          "edge": "1"
+         }
+        ],
+        "edge": "1"
+       }
+      ],
+      "edge": "1"
+     }
+    ]
+   }
+  },
+  {
+   "t": "p",
+   "text": "Read a code from the root down: A = 0, D = 100, E = 1010, F = 1011, C = 110, B = 111. The bits 10100111 can be split in only one way: 1010, 0, 111 = E A B."
+  },
+  {
+   "t": "p",
+   "text": "**Why does the shortcut work?** A letter at depth 4 lies under 4 internal nodes (counting the root), and its frequency is inside each of those 4 sums. So adding all internal nodes counts each frequency exactly as many times as its code length."
+  },
+  {
+   "t": "formula",
+   "text": "total bits = Σ (frequency × code length) = sum of all internal nodes",
+   "where": "For 2 or more letters. With probabilities in place of frequencies, the same sum gives the average code length Σ pᵢ × lᵢ. With only one letter the sum is 0, but in practice you use 1 bit."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "With n letters there are n - 1 joins, so **n - 1 internal nodes**. With a heap the time is O(n log n).",
+    "The **longest possible code** has n - 1 bits. It happens when each join uses the node just made. Frequencies 1, 1, 2, 3, 5 give lengths 4, 4, 3, 2, 1.",
+    "Codes are **not unique**: you can swap 0 and 1 at any node, and ties can be broken in different ways. Ties can even change the code **lengths**. Frequencies 1, 1, 2, 2 allow lengths 2, 2, 2, 2 or 3, 3, 2, 1. The total cost is always the same, here 12 bits."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "**Equal or almost equal frequencies.** If there are 2^k letters and the two smallest frequencies add up to more than the largest one, every code has length k, so Huffman gives no gain over equal-length codes. If the number of letters is not a power of 2, the lengths differ even for equal frequencies. For 6 letters with frequency 1 each, the lengths are 3, 3, 3, 3, 2, 2 and the total is 16 bits, not 18."
+  },
+  {
+   "t": "p",
+   "text": "**With probabilities** nothing changes. For 0.4, 0.3, 0.2, 0.1 the joins are 0.3, 0.6 and 1.0. Their sum 1.9 is the average number of bits per letter. For a message of 1000 letters you then expect about 1900 bits."
+  },
+  {
+   "t": "formula",
+   "text": "Σ 2^(-lᵢ) ≤ 1   (Kraft inequality)",
+   "where": "A binary prefix code with lengths lᵢ exists if and only if this holds. For a Huffman code with n ≥ 2 the sum is exactly 1. A code of length l uses up a 1/2^l share of the tree, and the shares cannot add to more than the whole."
+  },
+  {
+   "t": "p",
+   "text": "For the example: 1/2 + 3 × 1/8 + 2 × 1/16 = 1."
+  },
+  {
+   "t": "p",
+   "text": "**Merging sorted files** two at a time is the same problem, if merging sizes x and y costs x + y. A file is paid for once at each merge above it, just like a letter in the tree. So always merge the two smallest. For sizes 10, 15, 20, 30, 40 the merges cost 25, 45, 70 and 115, total 255. Merging from left to right costs 25 + 45 + 75 + 115 = 260."
+  },
+  {
+   "t": "h",
+   "text": "Greedy colouring of a graph"
+  },
+  {
+   "t": "p",
+   "text": "Go through the vertices in some order and give each the smallest colour number that no coloured neighbour has. The result is always a **proper colouring**: the two ends of every edge have different colours. The degree of a vertex is its number of neighbours. If the largest degree is Δ, at most Δ colours are blocked at any vertex, so Δ + 1 colours are enough. But it may use more than the minimum. For the path a–b–c–d in the order a, d, b, c, the colours are 1, 1, 2, 3, although 2 colours are enough."
+  },
+  {
+   "t": "h",
+   "text": "All greedy rules in one table"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Problem",
+    "Greedy choice",
+    "Always best?"
+   ],
+   "rows": [
+    [
+     "Most meetings in one room",
+     "earliest finish",
+     "yes"
+    ],
+    [
+     "Fewest rooms for all meetings",
+     "go by start time, use any free room",
+     "yes"
+    ],
+    [
+     "Fractional knapsack",
+     "largest value ÷ weight",
+     "yes"
+    ],
+    [
+     "0/1 knapsack",
+     "largest value ÷ weight",
+     "no, use DP"
+    ],
+    [
+     "Unit jobs with deadlines",
+     "largest profit, latest free slot",
+     "yes"
+    ],
+    [
+     "Total waiting time, all jobs ready at time 0",
+     "shortest job first",
+     "yes"
+    ],
+    [
+     "Prefix code, merging files",
+     "join the two smallest",
+     "yes"
+    ],
+    [
+     "Fewest coins",
+     "largest coin that fits",
+     "not for every coin set"
+    ],
+    [
+     "Graph colouring",
+     "smallest free colour",
+     "no, but at most Δ + 1 colours"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "DP is short for dynamic programming, the subject of the chapter with that name."
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**\"Total bits or average length of a Huffman code?\"** Count the frequencies. Join the two smallest again and again, write every sum, and add the sums. You do not need the tree. This way fails if the question asks for the code of one letter or for its length: then draw the tree.",
+    "**A rule for ties is given.** The total cost does not depend on ties. Find the total first, then use the rule only to choose the lengths.",
+    "**\"Best 0/1 value minus greedy value?\"** Do both. Greedy: sort by value ÷ weight, take each item that still fits, and **continue** with later items after one does not fit. Best: with 4 or 5 items, check every subset to which no other item can be added.",
+    "**\"Which statement about greedy colouring is true?\"** At most Δ + 1 colours is always true. The minimum number is not guaranteed. Test the statements on a triangle and on a path.",
+    "**\"Does this greedy rule work?\"** Try to break it with 2 or 3 items: one long item against two short ones, or one good item that blocks two others. If you find no counterexample, that alone does not prove the rule."
+   ]
+  },
+  {
+   "t": "summary",
+   "items": [
+    "A greedy algorithm takes the best-looking choice now and never changes it; it is correct only with the greedy choice property and optimal substructure.",
+    "Prove greedy with an exchange argument; disprove it with one counterexample.",
+    "Activity selection: take the meeting that finishes earliest, O(n log n). The number of rooms needed for all meetings is the largest number running at one moment.",
+    "Fractional knapsack: take the best value ÷ weight first, which is optimal. For 0/1 knapsack the same rule can fail.",
+    "Unit jobs with deadlines: go by decreasing profit and use the latest free slot that is not after the deadline.",
+    "All jobs ready at time 0 on one machine: shortest job first gives the least total waiting time.",
+    "Huffman coding joins the two smallest frequencies again and again, O(n log n) with a heap, and gives an optimal prefix-free code.",
+    "Total bits = Σ frequency × code length = sum of all internal nodes of the tree.",
+    "A Huffman tree with n letters has n − 1 internal nodes, every internal node has 2 children, and the longest code has at most n − 1 bits.",
+    "Kraft inequality: a binary prefix code with lengths lᵢ exists if and only if Σ 2^(−lᵢ) ≤ 1.",
+    "Greedy colouring uses at most Δ + 1 colours (Δ = largest degree) but maybe more than the minimum.",
+    "Main traps: Huffman codes and even their lengths are not unique, only the total cost is; and greedy can fail for coins such as 1, 3, 4."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Check yourself"
+  },
+  {
+   "t": "check",
+   "q": "Why is 0/1 knapsack not solved by taking the best value/weight ratio first?",
+   "a": "A whole item may leave space that no other item can use. In our example the best-ratio item left 4 units empty and gave 30, while two poorer items filled the bag and gave 40."
+  },
+  {
+   "t": "check",
+   "q": "Five letters have frequencies 1, 1, 2, 3, 5. How many bits does the Huffman code need in total?",
+   "a": "Joins: 1+1 = 2, 2+2 = 4, 3+4 = 7, 5+7 = 12. Total = 2 + 4 + 7 + 12 = 25 bits."
+  },
+  {
+   "t": "check",
+   "q": "Can a binary prefix code have lengths 1, 2, 2, 3?",
+   "a": "No. 1/2 + 1/4 + 1/4 + 1/8 = 9/8, which is more than 1. The Kraft inequality fails."
+  },
+  {
+   "t": "check",
+   "q": "A Huffman tree has 20 letters. How many nodes does it have in total?",
+   "a": "20 leaves and 20 - 1 = 19 internal nodes, so 39 nodes."
+  }
+ ]
+}

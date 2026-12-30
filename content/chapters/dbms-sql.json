@@ -1,0 +1,970 @@
+{
+ "id": "dbms-sql",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "The idea: ask for the result, not the steps"
+  },
+  {
+   "t": "p",
+   "text": "**SQL** (Structured Query Language) is the language real databases use. You describe the table you want and the database finds a way to compute it. GATE mostly gives you small tables and a query, and asks how many rows or which value comes out. So you must trace a query by hand, exactly."
+  },
+  {
+   "t": "p",
+   "text": "The result tables below were produced by running the queries on our college database: Dept(did, dname), Student(sid, name, city, did, mentor), Course(cid, title, did, credits), Enrol(sid, cid, marks). Courses C1 and C2 belong to department D1 (CS), and C3 belongs to D2 (Maths). You will need these two tables again and again. First **Student**:"
+  },
+  {
+   "t": "table",
+   "head": [
+    "sid",
+    "name",
+    "city",
+    "did",
+    "mentor"
+   ],
+   "rows": [
+    [
+     "1",
+     "Asha",
+     "Pune",
+     "D1",
+     "NULL"
+    ],
+    [
+     "2",
+     "Ravi",
+     "Delhi",
+     "D1",
+     "1"
+    ],
+    [
+     "3",
+     "Meena",
+     "Pune",
+     "D2",
+     "1"
+    ],
+    [
+     "4",
+     "Kabir",
+     "Delhi",
+     "NULL",
+     "2"
+    ],
+    [
+     "5",
+     "Zoya",
+     "Pune",
+     "D2",
+     "3"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "And **Enrol**:"
+  },
+  {
+   "t": "table",
+   "head": [
+    "sid",
+    "cid",
+    "marks"
+   ],
+   "rows": [
+    [
+     "1",
+     "C1",
+     "80"
+    ],
+    [
+     "1",
+     "C2",
+     "70"
+    ],
+    [
+     "1",
+     "C3",
+     "90"
+    ],
+    [
+     "2",
+     "C1",
+     "60"
+    ],
+    [
+     "2",
+     "C2",
+     "NULL"
+    ],
+    [
+     "3",
+     "C1",
+     "75"
+    ],
+    [
+     "3",
+     "C3",
+     "85"
+    ],
+    [
+     "5",
+     "C3",
+     "50"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "The order in which a query works"
+  },
+  {
+   "t": "p",
+   "text": "You write SELECT first, but it runs late. Learn this **logical order**:"
+  },
+  {
+   "t": "graph",
+   "gapX": 175,
+   "gapY": 95,
+   "nodes": [
+    {
+     "id": "f",
+     "label": "FROM, JOIN\nbuild rows",
+     "x": 0,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "w",
+     "label": "WHERE\nfilter rows",
+     "x": 1,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "g",
+     "label": "GROUP BY\nmake groups",
+     "x": 2,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "h",
+     "label": "HAVING\nfilter groups",
+     "x": 3,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "s",
+     "label": "SELECT\ncompute columns",
+     "x": 3,
+     "y": 1,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "d",
+     "label": "DISTINCT\ndrop repeats",
+     "x": 2,
+     "y": 1,
+     "shape": "box"
+    },
+    {
+     "id": "o",
+     "label": "ORDER BY\nsort",
+     "x": 1,
+     "y": 1,
+     "shape": "box"
+    }
+   ],
+   "edges": [
+    {
+     "from": "f",
+     "to": "w"
+    },
+    {
+     "from": "w",
+     "to": "g"
+    },
+    {
+     "from": "g",
+     "to": "h"
+    },
+    {
+     "from": "h",
+     "to": "s"
+    },
+    {
+     "from": "s",
+     "to": "d"
+    },
+    {
+     "from": "d",
+     "to": "o"
+    }
+   ],
+   "caption": "Follow the arrows when you trace a query. WHERE works before groups exist, so an aggregate such as COUNT(*) cannot stand directly in WHERE."
+  },
+  {
+   "t": "h",
+   "text": "SELECT and WHERE"
+  },
+  {
+   "t": "code",
+   "code": "SELECT DISTINCT city FROM Student WHERE did IS NOT NULL ORDER BY city;"
+  },
+  {
+   "t": "table",
+   "head": [
+    "city"
+   ],
+   "rows": [
+    [
+     "Delhi"
+    ],
+    [
+     "Pune"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Without DISTINCT you get 4 rows, because **SELECT keeps duplicates**. This is the big difference from projection in relational algebra."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "`LIKE '_a%'`: `_` is exactly one character, `%` is any number of characters (also zero). It finds Ravi and Kabir.",
+    "`BETWEEN 60 AND 80` includes both ends. But `> 60` does not include 60."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Joins"
+  },
+  {
+   "t": "p",
+   "text": "A comma in FROM means the Cartesian product: `FROM Student, Dept` gives 5 × 3 = 15 rows. The join condition is your job. If filters touch each table separately and there is no join condition, the result has (rows left in table 1) × (rows left in table 2)."
+  },
+  {
+   "t": "code",
+   "code": "SELECT s.name, d.dname\nFROM Student s LEFT JOIN Dept d ON s.did = d.did;"
+  },
+  {
+   "t": "table",
+   "head": [
+    "name",
+    "dname"
+   ],
+   "rows": [
+    [
+     "Asha",
+     "CS"
+    ],
+    [
+     "Ravi",
+     "CS"
+    ],
+    [
+     "Meena",
+     "Maths"
+    ],
+    [
+     "Kabir",
+     "NULL"
+    ],
+    [
+     "Zoya",
+     "Maths"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "`JOIN ... ON` (inner join) would drop Kabir. LEFT JOIN keeps him with NULL. RIGHT and FULL JOIN keep the other side, or both."
+  },
+  {
+   "t": "note",
+   "title": "ON is not WHERE in an outer join",
+   "text": "Add `AND d.dname = 'CS'` to ON: still 5 rows, because unmatched students are kept with NULL. Put it in WHERE: only 2 rows, because WHERE runs after the join and removes every row whose dname is not 'CS', also the rows with NULL."
+  },
+  {
+   "t": "p",
+   "text": "Compare the four joins of Student and Dept on `did`. Kabir has no department, and Physics has no student:"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Join",
+    "Rows",
+    "What is in it"
+   ],
+   "rows": [
+    [
+     "INNER JOIN",
+     "4",
+     "only the matching pairs"
+    ],
+    [
+     "LEFT JOIN",
+     "5",
+     "the 4 pairs + Kabir with NULL"
+    ],
+    [
+     "RIGHT JOIN",
+     "5",
+     "the 4 pairs + Physics with NULL"
+    ],
+    [
+     "FULL JOIN",
+     "6",
+     "the 4 pairs + both of them"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "So with the same tables and the same ON condition, the inner join is inside the left and the right join, and both are inside the full join."
+  },
+  {
+   "t": "p",
+   "text": "**NATURAL JOIN** compares **all** columns with the same name. `Student NATURAL JOIN Enrol` is fine (only sid): 8 rows. Add `NATURAL JOIN Course` and `did` must match too: only 6 rows."
+  },
+  {
+   "t": "h",
+   "text": "NULL and three-valued logic"
+  },
+  {
+   "t": "p",
+   "text": "NULL means \"unknown\". Is an unknown number greater than 65? You cannot say. So a comparison with NULL is neither true nor false. It is **UNKNOWN**. Even `NULL = NULL` is UNKNOWN. WHERE keeps a row only if the condition is **TRUE**. Test with `IS NULL`."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Condition",
+    "Result",
+    "Why"
+   ],
+   "rows": [
+    [
+     "UNKNOWN AND FALSE",
+     "FALSE",
+     "one false is enough"
+    ],
+    [
+     "UNKNOWN AND TRUE",
+     "UNKNOWN",
+     "depends on the unknown part"
+    ],
+    [
+     "UNKNOWN OR TRUE",
+     "TRUE",
+     "one true is enough"
+    ],
+    [
+     "UNKNOWN OR FALSE",
+     "UNKNOWN",
+     "depends on the unknown part"
+    ],
+    [
+     "NOT UNKNOWN",
+     "UNKNOWN",
+     "still not known"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Enrol has 8 rows. `marks > 65` gives 5 rows and `NOT (marks > 65)` gives 2 rows. Ravi's NULL row is in neither."
+  },
+  {
+   "t": "h",
+   "text": "Aggregates and groups"
+  },
+  {
+   "t": "code",
+   "code": "SELECT COUNT(*) AS c_all, COUNT(marks) AS c_marks,\n       SUM(marks) AS total, AVG(marks) AS av\nFROM Enrol;"
+  },
+  {
+   "t": "table",
+   "head": [
+    "c_all",
+    "c_marks",
+    "total",
+    "av"
+   ],
+   "rows": [
+    [
+     "8",
+     "7",
+     "510",
+     "72.86"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "`COUNT(*)` counts rows. `COUNT(marks)`, SUM, AVG, MIN and MAX **skip NULL**."
+  },
+  {
+   "t": "formula",
+   "text": "AVG(A) = SUM(A) / COUNT(A)",
+   "where": "Not SUM(A) / COUNT(*). Here 510 / 7 = 72.86, not 510 / 8."
+  },
+  {
+   "t": "p",
+   "text": "GROUP BY puts rows with equal values into one group. **Each group gives one output row.**"
+  },
+  {
+   "t": "cells",
+   "rows": [
+    {
+     "label": "group C1",
+     "cells": [
+      {
+       "v": "sid 1\nmarks 80",
+       "w": 1
+      },
+      {
+       "v": "sid 2\nmarks 60",
+       "w": 1
+      },
+      {
+       "v": "sid 3\nmarks 75",
+       "w": 1
+      },
+      {
+       "v": "COUNT(*) = 3\nAVG = 71.67",
+       "w": 1.4,
+       "hl": true
+      }
+     ]
+    },
+    {
+     "label": "group C2",
+     "cells": [
+      {
+       "v": "sid 1\nmarks 70",
+       "w": 1
+      },
+      {
+       "v": "sid 2\nmarks NULL",
+       "w": 1
+      },
+      {
+       "v": "COUNT(*) = 2\nAVG = 70",
+       "w": 1.4,
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "group C3",
+     "cells": [
+      {
+       "v": "sid 1\nmarks 90",
+       "w": 1
+      },
+      {
+       "v": "sid 3\nmarks 85",
+       "w": 1
+      },
+      {
+       "v": "sid 5\nmarks 50",
+       "w": 1
+      },
+      {
+       "v": "COUNT(*) = 3\nAVG = 75",
+       "w": 1.4,
+       "hl": true
+      }
+     ]
+    }
+   ],
+   "caption": "GROUP BY cid splits Enrol into three groups. The last box of each line is what the group produces. HAVING COUNT(*) > 2 keeps the two highlighted groups."
+  },
+  {
+   "t": "code",
+   "code": "SELECT cid, COUNT(*) AS n, AVG(marks) AS av\nFROM Enrol GROUP BY cid HAVING COUNT(*) > 2;"
+  },
+  {
+   "t": "table",
+   "head": [
+    "cid",
+    "n",
+    "av"
+   ],
+   "rows": [
+    [
+     "C1",
+     "3",
+     "71.67"
+    ],
+    [
+     "C3",
+     "3",
+     "75"
+    ]
+   ]
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**WHERE** filters rows before grouping. **HAVING** filters groups after it.",
+    "In SELECT you may use only grouped columns or aggregates. A group has many `sid` values, so SQL cannot know which one to show.",
+    "All NULLs form **one** group. `GROUP BY did` on Student gives 3 groups: D1, D2 and NULL.",
+    "If no row reaches the aggregate and there is no GROUP BY, you still get one row: COUNT is 0, the others are NULL. With GROUP BY you get no row."
+   ]
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "`COUNT(DISTINCT cid)` counts different values: 3 in Enrol, although COUNT(cid) is 8. It skips NULL too.",
+    "With two grouping columns, each different **pair** is a group. `GROUP BY city, did` on Student gives 4 groups: (Pune, D1), (Pune, D2) with two students, (Delhi, D1) and (Delhi, NULL).",
+    "HAVING without GROUP BY treats all rows as one group. `SELECT COUNT(*) FROM Enrol HAVING COUNT(*) > 10` returns no row, because 8 is not above 10."
+   ]
+  },
+  {
+   "t": "code",
+   "code": "SELECT c.did, COUNT(*) AS n, AVG(e.marks) AS av\nFROM Course c JOIN Enrol e ON c.cid = e.cid\nWHERE e.marks >= 60\nGROUP BY c.did\nHAVING COUNT(*) > 2;"
+  },
+  {
+   "t": "example",
+   "title": "Join, filter, group",
+   "problem": "How many rows come out, and with what values? Use the query just above.",
+   "steps": [
+    "Join: all 8 Enrol rows with the did of their course.",
+    "WHERE marks >= 60 removes 50 and the NULL row. 6 rows stay.",
+    "Groups: D1 has C1 (80, 60, 75) and C2 (70). D2 has C3 (90, 85).",
+    "HAVING COUNT(*) > 2: D1 has 4 rows and stays. D2 has 2 rows and goes.",
+    "AVG for D1 = (80 + 60 + 75 + 70) / 4 = 285 / 4 = 71.25."
+   ],
+   "answer": "1 row: (D1, 4, 71.25)"
+  },
+  {
+   "t": "code",
+   "code": "SELECT COUNT(*) FROM Student s, Student t\nWHERE s.city = t.city AND s.sid < t.sid;"
+  },
+  {
+   "t": "example",
+   "title": "A table joined with itself",
+   "problem": "What number does the query just above return?",
+   "steps": [
+    "It pairs students from the same city.",
+    "`s.sid < t.sid` stops a student pairing with himself, and counts each pair once.",
+    "Pune: students 1, 3, 5 give 3 pairs. Delhi: students 2, 4 give 1 pair."
+   ],
+   "answer": "4"
+  },
+  {
+   "t": "h",
+   "text": "Set operations"
+  },
+  {
+   "t": "p",
+   "text": "`UNION`, `INTERSECT` and `EXCEPT` treat tables as sets, so they **remove duplicates**. `UNION ALL` keeps them. `SELECT did FROM Student UNION SELECT did FROM Course` gives 3 rows (D1, D2, NULL). With UNION ALL it gives 5 + 3 = 8. Here and in DISTINCT, two NULLs count as the same."
+  },
+  {
+   "t": "p",
+   "text": "`EXCEPT` keeps rows of the first query that are not in the second. Some systems call it `MINUS`. Students and Courses again: `SELECT did FROM Student EXCEPT SELECT did FROM Course` gives one row, NULL. `INTERSECT` gives D1 and D2."
+  },
+  {
+   "t": "p",
+   "text": "The standard also has `INTERSECT ALL` and `EXCEPT ALL`. If a row appears m times in the first table and n times in the second, INTERSECT ALL keeps min(m, n) copies, and EXCEPT ALL keeps m − n copies (0 if n is larger). UNION ALL keeps m + n. For m = 3 and n = 1 this gives 1, 2 and 4 copies."
+  },
+  {
+   "t": "h",
+   "text": "Subqueries"
+  },
+  {
+   "t": "p",
+   "text": "If the inner query does not mention the outer table, run it once and replace it by its result."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "`x IN (list)`: x equals some value. `x NOT IN (list)`: x differs from **all** values.",
+    "`x > ANY (list)` (also written SOME): true for at least one value. `x > ALL (list)`: true for every value.",
+    "`EXISTS (query)`: true if the query returns at least one row. The content of the row does not matter. It is never UNKNOWN."
+   ]
+  },
+  {
+   "t": "table",
+   "head": [
+    "List",
+    "60 > ALL (list)",
+    "60 > ANY (list)"
+   ],
+   "rows": [
+    [
+     "(50, 55)",
+     "TRUE",
+     "TRUE"
+    ],
+    [
+     "(50, 70)",
+     "FALSE",
+     "TRUE"
+    ],
+    [
+     "(50, NULL)",
+     "UNKNOWN",
+     "TRUE"
+    ],
+    [
+     "empty",
+     "TRUE",
+     "FALSE"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Why is ALL over an empty list TRUE? No value breaks the rule. ANY needs one witness, and there is none. But `x > (SELECT MAX(...))` over no rows is **UNKNOWN**, because MAX gives NULL."
+  },
+  {
+   "t": "p",
+   "text": "Now the link between IN and ANY / ALL. `<>` means \"not equal\":"
+  },
+  {
+   "t": "table",
+   "head": [
+    "List",
+    "2 = ANY",
+    "2 <> ALL",
+    "2 <> ANY"
+   ],
+   "rows": [
+    [
+     "(1, 2)",
+     "TRUE",
+     "FALSE",
+     "TRUE"
+    ],
+    [
+     "(3, 4)",
+     "FALSE",
+     "TRUE",
+     "TRUE"
+    ],
+    [
+     "(1, NULL)",
+     "UNKNOWN",
+     "UNKNOWN",
+     "TRUE"
+    ],
+    [
+     "empty",
+     "FALSE",
+     "TRUE",
+     "FALSE"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "`= ANY` is the same as `IN`. `<> ALL` is the same as `NOT IN`. But `<> ANY` is something else: it only asks for **one** different value. In the first row 2 is in the list, and `<> ANY` is still TRUE."
+  },
+  {
+   "t": "p",
+   "text": "A subquery can also stand where **one value** is expected, as in `marks > (SELECT AVG(marks) ...)`. Such a **scalar** subquery must return at most one row. More than one row is an error, and no row counts as NULL."
+  },
+  {
+   "t": "p",
+   "text": "A subquery in FROM works like a temporary table (**derived table**). It needs a name:"
+  },
+  {
+   "t": "code",
+   "code": "SELECT MAX(t.av) AS best\nFROM (SELECT cid, AVG(marks) AS av FROM Enrol GROUP BY cid) AS t;"
+  },
+  {
+   "t": "p",
+   "text": "The inner query gives the averages 71.67, 70 and 75. The outer one takes the largest: 75. You need this form because `MAX(AVG(marks))` is not allowed in standard SQL."
+  },
+  {
+   "t": "p",
+   "text": "Now a famous trap. Who is **not** a mentor of anybody?"
+  },
+  {
+   "t": "code",
+   "code": "SELECT name FROM Student\nWHERE sid NOT IN (SELECT mentor FROM Student);"
+  },
+  {
+   "t": "table",
+   "head": [
+    "name"
+   ],
+   "rows": [
+    [
+     "(no rows)"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "No rows! The list is (NULL, 1, 1, 2, 3). For sid 4 you need 4 ≠ NULL AND 4 ≠ 1 AND 4 ≠ 2 AND 4 ≠ 3. The first part is UNKNOWN, so the whole is never TRUE. NOT EXISTS has no such problem:"
+  },
+  {
+   "t": "code",
+   "code": "SELECT s.name FROM Student s\nWHERE NOT EXISTS (SELECT * FROM Student t WHERE t.mentor = s.sid);"
+  },
+  {
+   "t": "table",
+   "head": [
+    "name"
+   ],
+   "rows": [
+    [
+     "Kabir"
+    ],
+    [
+     "Zoya"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "This inner query uses `s.sid` from outside. It is a **correlated** subquery: think of it as running again for each outer row."
+  },
+  {
+   "t": "code",
+   "code": "SELECT e.sid, e.cid, e.marks\nFROM Enrol e\nWHERE e.marks > (SELECT AVG(x.marks) FROM Enrol x WHERE x.cid = e.cid);"
+  },
+  {
+   "t": "example",
+   "title": "Correlated average",
+   "problem": "Which rows come out? Use the query just above.",
+   "steps": [
+    "For each row, the inner query gives the average of **the same course**.",
+    "C1: (80 + 60 + 75) / 3 = 71.67. Above it: 80 and 75.",
+    "C2: only 70 is counted, average 70. 70 > 70 is false, and NULL > 70 is UNKNOWN. No row.",
+    "C3: (90 + 85 + 50) / 3 = 75. Above it: 90 and 85."
+   ],
+   "answer": "4 rows: (1, C1, 80), (1, C3, 90), (3, C1, 75), (3, C3, 85)"
+  },
+  {
+   "t": "p",
+   "text": "**The k-th highest value.** Count how many different values are larger. The highest has 0 larger ones, the third highest has 2:"
+  },
+  {
+   "t": "code",
+   "code": "SELECT DISTINCT e.marks FROM Enrol e\nWHERE 2 = (SELECT COUNT(DISTINCT x.marks) FROM Enrol x\n           WHERE x.marks > e.marks);"
+  },
+  {
+   "t": "p",
+   "text": "The marks in order are 90, 85, 80, 75, ... The value 80 has two larger ones, so the result is 80. For the NULL mark the inner count is 0, so it is not returned here. But with `0 =` the NULL row would come out too, next to 90. Add `e.marks IS NOT NULL` for safety."
+  },
+  {
+   "t": "h",
+   "text": "\"For all\" in SQL"
+  },
+  {
+   "t": "p",
+   "text": "SQL has no FOR ALL. You say it with a double negative: \"there is no required item that is missing\"."
+  },
+  {
+   "t": "code",
+   "code": "SELECT s.name\nFROM Student s\nWHERE NOT EXISTS (\n  SELECT c.cid FROM Course c WHERE c.did = 'D1'\n  EXCEPT\n  SELECT e.cid FROM Enrol e WHERE e.sid = s.sid);"
+  },
+  {
+   "t": "example",
+   "title": "Students who take every CS course",
+   "problem": "Trace the query just above.",
+   "steps": [
+    "The first inner part is the required set: {C1, C2}.",
+    "The second is what this student takes. EXCEPT leaves the **missing** courses.",
+    "Asha takes C1, C2, C3: nothing missing. Ravi takes C1, C2: nothing missing.",
+    "Meena misses C2. Kabir and Zoya miss both.",
+    "NOT EXISTS is true only when nothing is missing."
+   ],
+   "answer": "Asha and Ravi"
+  },
+  {
+   "t": "graph",
+   "gapX": 185,
+   "gapY": 62,
+   "nodes": [
+    {
+     "id": "r",
+     "label": "required\nC1, C2",
+     "x": 0,
+     "y": 1,
+     "shape": "box"
+    },
+    {
+     "id": "a",
+     "label": "Ravi takes\nC1, C2",
+     "x": 1.1,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "m",
+     "label": "Meena takes\nC1, C3",
+     "x": 1.1,
+     "y": 2,
+     "shape": "box"
+    },
+    {
+     "id": "x",
+     "label": "missing: none\nstays",
+     "x": 2.3,
+     "y": 0,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "y",
+     "label": "missing: C2\nremoved",
+     "x": 2.3,
+     "y": 2,
+     "shape": "box"
+    }
+   ],
+   "edges": [
+    {
+     "from": "r",
+     "to": "a",
+     "label": "EXCEPT"
+    },
+    {
+     "from": "r",
+     "to": "m",
+     "label": "EXCEPT"
+    },
+    {
+     "from": "a",
+     "to": "x"
+    },
+    {
+     "from": "m",
+     "to": "y"
+    }
+   ],
+   "caption": "NOT EXISTS (required EXCEPT actual) means \"required is a subset of actual\". Extra courses such as C3 do not matter."
+  },
+  {
+   "t": "p",
+   "text": "The same question with two NOT EXISTS (some systems have no EXCEPT):"
+  },
+  {
+   "t": "code",
+   "code": "SELECT s.name FROM Student s\nWHERE NOT EXISTS (SELECT * FROM Course c WHERE c.did = 'D1'\n  AND NOT EXISTS (SELECT * FROM Enrol e\n                  WHERE e.sid = s.sid AND e.cid = c.cid));"
+  },
+  {
+   "t": "p",
+   "text": "If the required set is empty, nothing can be missing and **every** outer row stays."
+  },
+  {
+   "t": "p",
+   "text": "A third way is to **count**. Keep only the CS courses, count them for each student, and compare with the number of CS courses:"
+  },
+  {
+   "t": "code",
+   "code": "SELECT s.name\nFROM Student s JOIN Enrol e ON s.sid = e.sid\n  JOIN Course c ON c.cid = e.cid\nWHERE c.did = 'D1'\nGROUP BY s.sid, s.name\nHAVING COUNT(DISTINCT e.cid) =\n  (SELECT COUNT(*) FROM Course WHERE did = 'D1');"
+  },
+  {
+   "t": "p",
+   "text": "This gives Asha and Ravi too. But the two forms differ if the required set is empty: then the join has no rows, so the counting query returns **nobody**."
+  },
+  {
+   "t": "h",
+   "text": "Changing data and tables"
+  },
+  {
+   "t": "code",
+   "code": "INSERT INTO Dept VALUES ('D4', 'Chemistry');\nUPDATE Enrol SET marks = marks + 5 WHERE cid = 'C1';\nDELETE FROM Enrol WHERE marks < 60;\nCREATE VIEW Topper AS SELECT sid, cid FROM Enrol WHERE marks > 80;"
+  },
+  {
+   "t": "p",
+   "text": "Run in this order on our data, the UPDATE changes 3 rows (80, 60 and 75 become 85, 65 and 80). The DELETE removes only 1 row (50), because 60 has become 65, and NULL < 60 is UNKNOWN. The view then shows 3 rows: (1, C1), (1, C3) and (3, C3)."
+  },
+  {
+   "t": "p",
+   "text": "CREATE, ALTER (for example, add a column) and DROP change the design. They belong to the **DDL** (data definition language). SELECT, INSERT, UPDATE and DELETE work on the rows. They belong to the **DML** (data manipulation language)."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**DELETE** removes rows, the table stays. **DROP TABLE** removes the table itself.",
+    "A **view** is a stored query. It normally stores no rows, so it always shows the current data.",
+    "NULL + 5 is NULL, so an update like the one above leaves a NULL mark NULL.",
+    "**PRIMARY KEY** = UNIQUE + NOT NULL. **UNIQUE** alone allows NULLs."
+   ]
+  },
+  {
+   "t": "note",
+   "title": "If you practise in SQLite",
+   "text": "SQLite differs from standard SQL. It has no ALL or ANY / SOME (the table above was worked out from the standard rules). It accepts a non-grouped column in SELECT and picks a value from some row. It allows NULL in most primary keys, unless you add NOT NULL. It checks foreign keys only after `PRAGMA foreign_keys = ON`, unless your tool turns this on. In GATE, use the standard rules."
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**How many rows, or which value?** Follow the logical order on paper: FROM, WHERE, GROUP BY, HAVING, SELECT, DISTINCT. Write the rows that are left after each step. Without GROUP BY, an aggregate query gives one row (or none, if a HAVING condition fails). With GROUP BY, count the groups that pass HAVING.",
+    "**Nested query without a link to the outer table.** Run the innermost query once, write its list, and go outwards. Tables joined by a comma with the bridge in WHERE are a normal join.",
+    "**Correlated query.** Make a table: outer row, inner result, keep or drop.",
+    "**NOT EXISTS (A EXCEPT B).** Write the required set A (once, if it does not use the outer row). Then go through the outer rows and look for a missing item. If A is empty, every row stays.",
+    "**Which queries are right?** Test each on small data with a duplicate, a NULL and a row without a partner. Watch for: a missing join condition, NOT IN with NULL, COUNT(*) after an outer join, and a function that SQL does not have.",
+    "**Whose average?** If the subquery does not use a column of the outer table, it gives the same value for every outer row: the average over all rows that the subquery itself selects, not over the group of the outer row.",
+    "**When the short way fails:** duplicates. An `IN` query gives each outer row at most once, but a join gives it once for **each** partner."
+   ]
+  },
+  {
+   "t": "summary",
+   "items": [
+    "Logical order: FROM and joins, WHERE, GROUP BY, HAVING, SELECT, DISTINCT, ORDER BY.",
+    "SELECT keeps duplicates. DISTINCT, UNION, INTERSECT and EXCEPT remove them. UNION ALL keeps them.",
+    "A comma in FROM is a Cartesian product until WHERE gives the join condition.",
+    "LEFT, RIGHT and FULL JOIN keep rows without a partner and fill with NULL. A condition in ON only decides matching. A condition in WHERE removes rows afterwards.",
+    "A comparison with NULL is UNKNOWN, and WHERE keeps only TRUE. Test with IS NULL.",
+    "COUNT(*) counts rows. COUNT(A), SUM, AVG, MIN and MAX skip NULL, so AVG(A) = SUM(A) / COUNT(A).",
+    "WHERE filters rows before grouping, HAVING filters groups after it. All NULLs form one group.",
+    "Over no rows and without GROUP BY, COUNT gives 0 and the other aggregates give NULL. ALL over an empty list is TRUE, ANY is FALSE.",
+    "= ANY is IN, and <> ALL is NOT IN. If the list has a NULL, NOT IN is never TRUE. NOT EXISTS has no such problem.",
+    "A correlated subquery uses a column of the outer query and is worked out for each outer row.",
+    "\"For all\" is NOT EXISTS (required EXCEPT actual). If nothing is required, every outer row stays.",
+    "DELETE removes rows, DROP removes the table. PRIMARY KEY = UNIQUE + NOT NULL."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Check yourself"
+  },
+  {
+   "t": "check",
+   "q": "`SELECT s.name, COUNT(e.cid), COUNT(*) FROM Student s LEFT JOIN Enrol e ON s.sid = e.sid WHERE s.city = 'Delhi' GROUP BY s.sid, s.name`. What comes out?",
+   "a": "(Ravi, 2, 2) and (Kabir, 0, 1). Kabir has one joined row filled with NULL. COUNT(*) counts it, COUNT(e.cid) does not."
+  },
+  {
+   "t": "check",
+   "q": "How many rows: `SELECT DISTINCT marks FROM Enrol WHERE marks >= ALL (SELECT marks FROM Enrol)`?",
+   "a": "0. The list has a NULL, so the condition is never TRUE. `marks = (SELECT MAX(marks) FROM Enrol)` works and finds 90, because MAX skips NULL."
+  },
+  {
+   "t": "check",
+   "q": "What does `SELECT MAX(marks) FROM Enrol WHERE marks < (SELECT MAX(marks) FROM Enrol)` find?",
+   "a": "The second highest different mark: 85."
+  },
+  {
+   "t": "check",
+   "q": "`SELECT city, COUNT(did) FROM Student GROUP BY city HAVING COUNT(*) >= 2`. Give the rows.",
+   "a": "(Pune, 3) and (Delhi, 1). Delhi has two rows, so it passes HAVING, but Kabir's did is NULL and is not counted."
+  },
+  {
+   "t": "check",
+   "q": "A student writes `WHERE AVG(marks) > 60`. What is wrong?",
+   "a": "WHERE runs before groups exist, so an aggregate is not allowed there. Use HAVING AVG(marks) > 60 after GROUP BY."
+  }
+ ]
+}

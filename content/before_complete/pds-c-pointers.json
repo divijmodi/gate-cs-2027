@@ -1,0 +1,730 @@
+{
+ "id": "pds-c-pointers",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "Why pointers exist"
+  },
+  {
+   "t": "p",
+   "text": "Memory is a long row of bytes. Every byte has a number, its **address**. Usually you use a variable by name. But sometimes a name is not enough: a function must change a variable of its caller, or a program needs memory whose size is known only while it runs. Then you need to pass around the **place** of a value. A **pointer** is a variable that stores such an address."
+  },
+  {
+   "t": "p",
+   "text": "Two operators do all the work. `&x` means \"the address of x\". `*p` means \"the object at the address stored in p\". They undo each other: `*(&x)` is just `x`."
+  },
+  {
+   "t": "cells",
+   "caption": "x lives at address 1000. p is a separate variable at address 2000, and its content is 1000, the address of x. (All addresses here are invented for teaching.)",
+   "rows": [
+    {
+     "label": "name",
+     "cells": [
+      {
+       "v": "x"
+      },
+      {
+       "v": "..."
+      },
+      {
+       "v": "p"
+      }
+     ]
+    },
+    {
+     "label": "content",
+     "cells": [
+      {
+       "v": "7"
+      },
+      {
+       "v": ""
+      },
+      {
+       "hl": true,
+       "v": "1000"
+      }
+     ]
+    },
+    {
+     "label": "address",
+     "cells": [
+      {
+       "v": "1000"
+      },
+      {
+       "v": ""
+      },
+      {
+       "v": "2000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "So there are two different ways to change something, and you must keep them apart:"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "`p = &y;` changes the **arrow**. p now points somewhere else. x is not touched.",
+    "`*p = 12;` changes the **box** at the end of the arrow. The arrow stays, and x becomes 12."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The best method for every pointer question is to draw boxes and arrows, and to ask at each statement: does the arrow move, or does the box change?"
+  },
+  {
+   "t": "code",
+   "code": "#include <stdio.h>\nint main(void) {\n    int a = 3, b = 8;\n    int *p = &a, *q = &b;\n    int **pp = &p;      /* pointer to a pointer */\n    **pp = 10;\n    *pp = q;\n    **pp += 1;\n    printf(\"%d %d %d\\n\", a, b, *p);\n    return 0;\n}"
+  },
+  {
+   "t": "graph",
+   "caption": "Boxes and arrows for the program. The dashed arrow is p at the start. After *pp = q, the arrow of p goes to b.",
+   "nodes": [
+    {
+     "id": "pp",
+     "label": "pp",
+     "x": 0,
+     "y": 0.5,
+     "shape": "box"
+    },
+    {
+     "id": "p",
+     "label": "p",
+     "x": 1.3,
+     "y": 0.5,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "a",
+     "label": "a = 10",
+     "x": 2.9,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "b",
+     "label": "b = 9",
+     "x": 2.9,
+     "y": 1,
+     "shape": "box"
+    },
+    {
+     "id": "q",
+     "label": "q",
+     "x": 4.3,
+     "y": 1,
+     "shape": "box"
+    }
+   ],
+   "edges": [
+    {
+     "from": "pp",
+     "to": "p",
+     "label": ""
+    },
+    {
+     "from": "p",
+     "to": "a",
+     "label": "start",
+     "dash": true
+    },
+    {
+     "from": "p",
+     "to": "b",
+     "label": "later",
+     "hl": true
+    },
+    {
+     "from": "q",
+     "to": "b",
+     "label": ""
+    }
+   ]
+  },
+  {
+   "t": "example",
+   "title": "Pointer to a pointer (easy)",
+   "problem": "Trace the program above. What does it print?",
+   "steps": [
+    "`pp` holds the address of p. So `*pp` is p, and one more star gives the target of p, which is a.",
+    "The statement with value 10 changes that target: a = 10.",
+    "`*pp = q` changes p itself (one star only). p now points to b.",
+    "The last update changes the target of p again. That is now b: 8 + 1 = 9.",
+    "a = 10, b = 9, and `*p` is b, so 9."
+   ],
+   "answer": "10 9 9"
+  },
+  {
+   "t": "h",
+   "text": "Moving a pointer through an array"
+  },
+  {
+   "t": "p",
+   "text": "An **array** is a set of equal-sized boxes next to each other. If p points to an `int`, you want `p + 1` to point to the next `int`, not into the middle of this one. So C multiplies for you: it moves by the size of the target type."
+  },
+  {
+   "t": "formula",
+   "text": "address in (p + k) = address in p + k × sizeof(*p)",
+   "where": "valid while p + k stays inside the array, or one place past its end. You may form the one-past-the-end pointer but not read through it."
+  },
+  {
+   "t": "p",
+   "text": "Subtraction is the reverse, so it divides by the size: `q - p` is the number of **elements** between them, not the number of bytes. It is defined only when both pointers belong to the same array (or point just past its end)."
+  },
+  {
+   "t": "p",
+   "text": "Array indexing is only a short form of this. `a[i]` means `*(a + i)`: go i elements forward from the start and read. Addition can be swapped, so even `2[a]` is legal and means `a[2]`."
+  },
+  {
+   "t": "cells",
+   "caption": "int a[5] with 4-byte int, starting at address 1000. p = a + 1 holds 1004 and q = a + 4 holds 1016. q - p = (1016 - 1004) / 4 = 3.",
+   "rows": [
+    {
+     "label": "index",
+     "cells": [
+      {
+       "v": "0"
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "3"
+      },
+      {
+       "v": "4"
+      }
+     ]
+    },
+    {
+     "label": "a",
+     "cells": [
+      {
+       "v": "5"
+      },
+      {
+       "hl": true,
+       "v": "6"
+      },
+      {
+       "v": "7"
+      },
+      {
+       "v": "8"
+      },
+      {
+       "hl": true,
+       "v": "9"
+      }
+     ]
+    },
+    {
+     "label": "address",
+     "cells": [
+      {
+       "v": "1000"
+      },
+      {
+       "v": "1004"
+      },
+      {
+       "v": "1008"
+      },
+      {
+       "v": "1012"
+      },
+      {
+       "v": "1016"
+      }
+     ]
+    },
+    {
+     "label": "",
+     "cells": [
+      {
+       "v": ""
+      },
+      {
+       "v": "p"
+      },
+      {
+       "v": ""
+      },
+      {
+       "v": ""
+      },
+      {
+       "v": "q"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "h",
+   "text": "When an array name is not a pointer"
+  },
+  {
+   "t": "p",
+   "text": "In most expressions an array name turns into a pointer to its first element. This is called **decay**. But the array itself is not a pointer: it is the row of boxes, and it cannot be moved. `a = b` or `a++` does not compile."
+  },
+  {
+   "t": "p",
+   "text": "Decay does **not** happen in these three places: `sizeof a` (gives the bytes of the whole array), `&a` (gives a pointer to the whole array), and a string literal used to initialise a `char` array."
+  },
+  {
+   "t": "p",
+   "text": "For `int a[10]` with 4-byte int, the expressions `a` and `&a` show the same address but have different types. So their steps differ. `a + 1` moves 4 bytes, one `int`. `&a + 1` moves 40 bytes, the whole array."
+  },
+  {
+   "t": "p",
+   "text": "When you pass an array to a function, it decays, so the function receives only a pointer. A parameter written `int b[10]` really is `int *b`. Inside the function `sizeof b` is therefore the size of a pointer (usually 8 bytes on a 64-bit machine, 4 on a 32-bit machine), not 40. Use the pointer size that the question states. That is why functions also take the length as a second parameter."
+  },
+  {
+   "t": "h",
+   "text": "Stars together with ++"
+  },
+  {
+   "t": "p",
+   "text": "Postfix `++` has higher precedence than `*`. Prefix `++` and `*` have equal precedence and group from right to left. That gives four different meanings:"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Expression",
+    "Brackets",
+    "Value you get",
+    "What changes"
+   ],
+   "rows": [
+    [
+     "`*p++`",
+     "`*(p++)`",
+     "old target",
+     "p moves"
+    ],
+    [
+     "`(*p)++`",
+     "as written",
+     "old target",
+     "target + 1"
+    ],
+    [
+     "`++*p`",
+     "`++(*p)`",
+     "target + 1",
+     "target + 1"
+    ],
+    [
+     "`*++p`",
+     "`*(++p)`",
+     "next element",
+     "p moves first"
+    ]
+   ]
+  },
+  {
+   "t": "code",
+   "code": "#include <stdio.h>\nint main(void) {\n    int a[] = {10, 20, 30, 40};\n    int *p = a;\n    int u = *p++;\n    int v = ++*p;\n    int w = *++p;\n    int z = (*p)++;\n    printf(\"%d %d %d %d\\n\", u, v, w, z);\n    printf(\"%d %d %d %d, p at index %d\\n\",\n           a[0], a[1], a[2], a[3], (int)(p - a));\n    return 0;\n}"
+  },
+  {
+   "t": "example",
+   "title": "All four forms (medium)",
+   "problem": "Trace the program above line by line.",
+   "steps": [
+    "`u = *p++`: read a[0] = 10, then p moves to index 1. u = 10.",
+    "`v = ++*p`: a[1] becomes 21, and that new value is given. v = 21. p does not move.",
+    "`w = *++p`: p moves to index 2 first, then reads. w = 30.",
+    "`z = (*p)++`: give the old value 30, then a[2] becomes 31. z = 30.",
+    "`p - a` = 2 elements."
+   ],
+   "answer": "u, v, w, z = 10 21 30 30, and the array is 10 21 31 40"
+  },
+  {
+   "t": "h",
+   "text": "Two-dimensional arrays"
+  },
+  {
+   "t": "p",
+   "text": "`int a[3][4]` is an array of 3 rows, and each row is an array of 4 ints. The rows are stored one after another. So `a` decays to a pointer to its first **row**. Its type is `int (*)[4]`, a pointer to an array of 4 ints, and `a + 1` jumps a full row, 16 bytes with 4-byte int."
+  },
+  {
+   "t": "cells",
+   "caption": "int a[3][4] holding 1 to 12. a + 1 points to the whole row 1. One star turns it into a pointer to the first int of that row, and + 2 then moves two ints. The target is 7.",
+   "rows": [
+    {
+     "label": "a + 0 → row 0",
+     "cells": [
+      {
+       "v": "1"
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "3"
+      },
+      {
+       "v": "4"
+      }
+     ]
+    },
+    {
+     "label": "a + 1 → row 1",
+     "cells": [
+      {
+       "v": "5"
+      },
+      {
+       "v": "6"
+      },
+      {
+       "hl": true,
+       "v": "7"
+      },
+      {
+       "v": "8"
+      }
+     ]
+    },
+    {
+     "label": "a + 2 → row 2",
+     "cells": [
+      {
+       "v": "9"
+      },
+      {
+       "v": "10"
+      },
+      {
+       "v": "11"
+      },
+      {
+       "v": "12"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "formula",
+   "text": "a[i][j] = *(*(a + i) + j)",
+   "where": "a + i chooses row i; the inner star gives its first element's address; + j moves along the row; the outer star reads. Example above: *(*(a + 1) + 2) = 7."
+  },
+  {
+   "t": "p",
+   "text": "Check two more on the picture. `*(a[2] + 1)`: a[2] is row 2, one step along gives 10. `(*(a + 1))[3]`: row 1, index 3, gives 8."
+  },
+  {
+   "t": "h",
+   "text": "Reading declarations"
+  },
+  {
+   "t": "p",
+   "text": "Start at the name. Go right when you see `[]` or `()`, then go left for `*`. Brackets change this order."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Declaration",
+    "Read it as"
+   ],
+   "rows": [
+    [
+     "`int *p[5]`",
+     "p is an array of 5 pointers to int"
+    ],
+    [
+     "`int (*p)[5]`",
+     "p is a pointer to an array of 5 ints"
+    ],
+    [
+     "`int *f(int)`",
+     "f is a function that returns a pointer to int"
+    ],
+    [
+     "`int (*f)(int)`",
+     "f is a pointer to a function that takes an int and returns an int"
+    ],
+    [
+     "`const int *p`",
+     "you may not change the target through p; p can move"
+    ],
+    [
+     "`int *const p`",
+     "p cannot move; the target can change"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "A pointer to a function stores where the code of a function is. After `int (*f)(int) = sq;`, the call `f(5)` runs `sq(5)`. This lets one function receive another function as an argument."
+  },
+  {
+   "t": "h",
+   "text": "Strings"
+  },
+  {
+   "t": "p",
+   "text": "C has no string type. A string is a `char` array with a special last character `\\0` (code 0) that marks the end. `printf` with `%s` and `strlen` both start at the given address and walk until they meet `\\0`. They know nothing about the array size."
+  },
+  {
+   "t": "cells",
+   "caption": "char s[] = \"GATE\" makes an array of 5 bytes that you may change. strlen(s) = 4 because \\0 is not counted; sizeof s = 5 because it is stored.",
+   "rows": [
+    {
+     "label": "s",
+     "cells": [
+      {
+       "v": "G",
+       "top": "0"
+      },
+      {
+       "v": "A",
+       "top": "1"
+      },
+      {
+       "v": "T",
+       "top": "2"
+      },
+      {
+       "v": "E",
+       "top": "3"
+      },
+      {
+       "hl": true,
+       "v": "\\0",
+       "top": "4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "`char *t = \"GATE\";` looks similar but is different. t is only a pointer. It points to a **string literal**, an unnamed array that exists for the whole run of the program and must not be changed. Moving t is fine (`t++`). Writing through it (`t[0] = 'L'`) is undefined behaviour and often crashes. With `char s[]` it is the opposite: you may change the letters, but you cannot move s."
+  },
+  {
+   "t": "code",
+   "code": "#include <stdio.h>\n#include <string.h>\nint main(void) {\n    char s[] = \"GATE\";\n    char *t = \"2027\";\n    s[0] = 'L';\n    t++;\n    printf(\"%s %s %s\\n\", s, s + 1, t);\n    s[2] = '\\0';\n    printf(\"%s %d %d\\n\", s, (int)strlen(s), (int)sizeof s);\n    return 0;\n}"
+  },
+  {
+   "t": "p",
+   "text": "The output is `LATE ATE 027` and then `LA 2 5`. Putting `\\0` at index 2 ends the string early, but the array still has 5 bytes."
+  },
+  {
+   "t": "p",
+   "text": "The same idea explains a common trap. Copy \"XY\" over an array holding \"abcdef\" with `while (*s) *d++ = *s++;`. The loop stops **when it sees** `\\0`, before copying it. The old letters stay, and the array prints as `XYcdef`. The loop `while ((*d++ = *s++));` copies first and tests afterwards, so `\\0` is copied too and the result is `XY`."
+  },
+  {
+   "t": "p",
+   "text": "One more trap: `s1 == s2` does not compare the text of two strings. Both names become addresses, so it compares **where** the strings are. Two arrays that both hold \"GATE\" give 0 (false), because they are different boxes. To compare the letters use `strcmp(s1, s2)`. It returns 0 when the strings are **equal**, so `if (strcmp(s1, s2))` is true when they differ."
+  },
+  {
+   "t": "code",
+   "code": "#include <stdio.h>\nint main(void) {\n    char *s[] = {\"GATE\", \"EXAM\", \"CODE\", \"NODE\"};\n    char **p = s;\n    printf(\"%s \", *++p);\n    printf(\"%c \", *(*p + 1));\n    printf(\"%c \", **++p + 1);\n    printf(\"%s\\n\", p[1] + 2);\n    return 0;\n}"
+  },
+  {
+   "t": "graph",
+   "caption": "s is an array of 4 pointers, each to the first letter of a string. p walks over these pointers. The highlighted slot is where p ends.",
+   "nodes": [
+    {
+     "id": "p",
+     "label": "p",
+     "x": 0,
+     "y": 1.2,
+     "shape": "box"
+    },
+    {
+     "id": "a",
+     "label": "s[0]",
+     "x": 1.4,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "b",
+     "label": "s[1]",
+     "x": 1.4,
+     "y": 0.6,
+     "shape": "box"
+    },
+    {
+     "id": "c",
+     "label": "s[2]",
+     "x": 1.4,
+     "y": 1.2,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "d",
+     "label": "s[3]",
+     "x": 1.4,
+     "y": 1.8,
+     "shape": "box"
+    },
+    {
+     "id": "A",
+     "label": "G A T E \\0",
+     "x": 3.3,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "B",
+     "label": "E X A M \\0",
+     "x": 3.3,
+     "y": 0.6,
+     "shape": "box"
+    },
+    {
+     "id": "C",
+     "label": "C O D E \\0",
+     "x": 3.3,
+     "y": 1.2,
+     "shape": "box"
+    },
+    {
+     "id": "D",
+     "label": "N O D E \\0",
+     "x": 3.3,
+     "y": 1.8,
+     "shape": "box"
+    }
+   ],
+   "edges": [
+    {
+     "from": "p",
+     "to": "c",
+     "label": ""
+    },
+    {
+     "from": "a",
+     "to": "A",
+     "label": ""
+    },
+    {
+     "from": "b",
+     "to": "B",
+     "label": ""
+    },
+    {
+     "from": "c",
+     "to": "C",
+     "label": ""
+    },
+    {
+     "from": "d",
+     "to": "D",
+     "label": ""
+    }
+   ]
+  },
+  {
+   "t": "example",
+   "title": "An array of strings (GATE level)",
+   "problem": "What does the program above print?",
+   "steps": [
+    "`*++p`: p moves to s[1], then one star gives that pointer. `%s` prints EXAM.",
+    "`*(*p + 1)`: `*p` is s[1], the address of E. One letter further is X.",
+    "Third print: p moves to s[2], and two stars give the letter C. The + 1 is outside, so C + 1 is D.",
+    "`p[1] + 2`: p is at s[2], so p[1] is s[3], \"NODE\". Two letters further, the string is DE."
+   ],
+   "answer": "EXAM X D DE"
+  },
+  {
+   "t": "h",
+   "text": "Memory from the heap"
+  },
+  {
+   "t": "p",
+   "text": "The **heap** is the memory area you ask for while the program runs. `malloc(n)` gives n bytes with unknown content. `calloc(k, n)` gives k × n bytes filled with zeros. Both return a `void *`, a pointer with no target type, or `NULL` if there is no memory. A `void *` cannot be dereferenced until you assign or cast it to a typed pointer."
+  },
+  {
+   "t": "p",
+   "text": "Heap memory stays until you call `free`, once. (`free(NULL)` is allowed and does nothing.) `free(p)` does not set p to NULL. p still points to the old place, but the memory is no longer yours. Such a pointer is called **dangling**. Memory that you never free and can no longer reach is a **memory leak**."
+  },
+  {
+   "t": "graph",
+   "caption": "After q = p; free(p); both pointers still point to the old place. Using either of them is undefined behaviour.",
+   "nodes": [
+    {
+     "id": "p",
+     "label": "p",
+     "x": 0,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "q",
+     "label": "q",
+     "x": 0,
+     "y": 0.9,
+     "shape": "box"
+    },
+    {
+     "id": "m",
+     "label": "freed block",
+     "x": 2.4,
+     "y": 0.45,
+     "shape": "box",
+     "hl": true
+    }
+   ],
+   "edges": [
+    {
+     "from": "p",
+     "to": "m",
+     "label": "dangling",
+     "dash": true
+    },
+    {
+     "from": "q",
+     "to": "m",
+     "label": "dangling",
+     "dash": true
+    }
+   ]
+  },
+  {
+   "t": "note",
+   "title": "Undefined behaviour with pointers",
+   "text": "Reading or writing through an uninitialised, NULL or freed pointer; freeing the same block twice; going outside the array; changing a string literal; using the address of a normal local variable after its function has returned. (The address of a `static` local is safe, because that variable is not destroyed.)"
+  },
+  {
+   "t": "h",
+   "text": "Check yourself"
+  },
+  {
+   "t": "check",
+   "q": "`int a[] = {2,4,6,8,10}; int *p = a + 1, *q = &a[4]; *p += *(q - 1); p += 2;` Find a[1], `*p`, `q - p` and p[-2].",
+   "a": "q - 1 points to a[3] = 8, so a[1] = 4 + 8 = 12. p moves from index 1 to 3, so `*p` = 8. q - p = 4 - 3 = 1. p[-2] is a[3 - 2] = a[1] = 12."
+  },
+  {
+   "t": "check",
+   "q": "What is `sizeof(\"GATE\")`, and what is `strlen(\"GATE\")`?",
+   "a": "sizeof is 5: four letters and the `\\0`. strlen is 4: it counts the letters before `\\0`."
+  },
+  {
+   "t": "check",
+   "q": "For `int a[3][4]` with 4-byte int at address 2000, what addresses are `a + 2`, `a[0] + 2` and `&a + 1`?",
+   "a": "`a + 2` moves two rows: 2000 + 2·16 = 2032. `a[0] + 2` moves two ints: 2008. `&a + 1` moves the whole array of 48 bytes: 2048."
+  },
+  {
+   "t": "check",
+   "q": "How do `int *p[5]` and `int (*p)[5]` differ when you add 1 to p?",
+   "a": "In the first, p is an array of pointers, so `p + 1` moves by one pointer. In the second, p points to a whole array of 5 ints, so `p + 1` moves by 5 ints (20 bytes with 4-byte int)."
+  }
+ ]
+}

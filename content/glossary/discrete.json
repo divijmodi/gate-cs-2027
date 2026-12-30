@@ -1,0 +1,1360 @@
+[
+ {
+  "term": "Proposition",
+  "meaning": "A statement that is either true or false, never both. \"7 is prime\" is one; a question or a command is not.",
+  "topic": "disc-propositional"
+ },
+ {
+  "term": "¬",
+  "meaning": "\"Not\". ¬p is true exactly when p is false. Also written ~p, !p or with a bar.",
+  "topic": "disc-propositional"
+ },
+ {
+  "term": "∧",
+  "meaning": "\"And\". p ∧ q is true only when both parts are true. In lattices the same sign means meet.",
+  "topic": "disc-propositional"
+ },
+ {
+  "term": "∨",
+  "meaning": "\"Or\", inclusive. p ∨ q is true when at least one part is true. In lattices the same sign means join.",
+  "topic": "disc-propositional"
+ },
+ {
+  "term": "⊕",
+  "meaning": "Exclusive or (XOR). p ⊕ q is true when exactly one of the two is true.",
+  "topic": "disc-propositional"
+ },
+ {
+  "term": "→",
+  "meaning": "Implication, \"if ... then\". p → q is false only when p is true and q is false.",
+  "topic": "disc-propositional"
+ },
+ {
+  "term": "↔",
+  "meaning": "\"If and only if\". p ↔ q is true when both sides have the same truth value.",
+  "topic": "disc-propositional"
+ },
+ {
+  "term": "≡",
+  "meaning": "\"Is equivalent to\". Between formulas: the same truth value in every row. Between numbers with (mod n): the same remainder on division by n.",
+  "topic": "disc-propositional"
+ },
+ {
+  "term": "Truth table",
+  "meaning": "A table with one row for every combination of true and false of the variables. It fully defines a formula; n variables give 2ⁿ rows.",
+  "topic": "disc-propositional"
+ },
+ {
+  "term": "Connective",
+  "meaning": "A symbol that builds a bigger formula from smaller ones, such as ¬, ∧, ∨, →, ↔.",
+  "topic": "disc-propositional"
+ },
+ {
+  "term": "Contrapositive",
+  "meaning": "For p → q it is ¬q → ¬p. It always has the same truth value as p → q.",
+  "topic": "disc-propositional"
+ },
+ {
+  "term": "Converse",
+  "meaning": "For p → q it is q → p. It is not equivalent to p → q.",
+  "topic": "disc-propositional"
+ },
+ {
+  "term": "Inverse (of an implication)",
+  "meaning": "For p → q it is ¬p → ¬q. It is equivalent to the converse, not to p → q.",
+  "topic": "disc-propositional"
+ },
+ {
+  "term": "De Morgan's laws",
+  "meaning": "Rules for moving \"not\" inside: ¬(p ∧ q) ≡ ¬p ∨ ¬q and ¬(p ∨ q) ≡ ¬p ∧ ¬q. The same rules hold for sets.",
+  "topic": "disc-propositional"
+ },
+ {
+  "term": "Tautology",
+  "meaning": "A formula that is true in every row of its truth table. Also called valid.",
+  "topic": "disc-propositional"
+ },
+ {
+  "term": "Contradiction",
+  "meaning": "A formula that is false in every row. Also called unsatisfiable.",
+  "topic": "disc-propositional"
+ },
+ {
+  "term": "Contingency",
+  "meaning": "A formula that is true in some rows and false in others.",
+  "topic": "disc-propositional"
+ },
+ {
+  "term": "Satisfiable",
+  "meaning": "True for at least one choice of values (in first order logic: in at least one world).",
+  "topic": "disc-propositional"
+ },
+ {
+  "term": "Valid argument",
+  "meaning": "An argument in which the conclusion is true whenever all premises are true.",
+  "topic": "disc-propositional"
+ },
+ {
+  "term": "Premise",
+  "meaning": "A statement you are given at the start of an argument.",
+  "topic": "disc-propositional"
+ },
+ {
+  "term": "Modus ponens",
+  "meaning": "From p and p → q you may conclude q.",
+  "topic": "disc-propositional"
+ },
+ {
+  "term": "Modus tollens",
+  "meaning": "From ¬q and p → q you may conclude ¬p.",
+  "topic": "disc-propositional"
+ },
+ {
+  "term": "Hypothetical syllogism",
+  "meaning": "From p → q and q → r you may conclude p → r.",
+  "topic": "disc-propositional"
+ },
+ {
+  "term": "Disjunctive syllogism",
+  "meaning": "From p ∨ q and ¬p you may conclude q.",
+  "topic": "disc-propositional"
+ },
+ {
+  "term": "Resolution",
+  "meaning": "From p ∨ q and ¬p ∨ r you may conclude q ∨ r. Many automatic provers use this rule.",
+  "topic": "disc-propositional"
+ },
+ {
+  "term": "Affirming the consequent",
+  "meaning": "The wrong argument \"p → q, q, so p\". It is not valid.",
+  "topic": "disc-propositional"
+ },
+ {
+  "term": "Denying the antecedent",
+  "meaning": "The wrong argument \"p → q, ¬p, so ¬q\". It is not valid.",
+  "topic": "disc-propositional"
+ },
+ {
+  "term": "Consistent premises",
+  "meaning": "A set of formulas that can all be true at the same time.",
+  "topic": "disc-propositional"
+ },
+ {
+  "term": "Literal",
+  "meaning": "A variable or its negation, such as p or ¬p.",
+  "topic": "disc-propositional"
+ },
+ {
+  "term": "Clause",
+  "meaning": "An OR of literals, such as p ∨ ¬q ∨ r.",
+  "topic": "disc-propositional"
+ },
+ {
+  "term": "CNF (logic)",
+  "full": "Conjunctive normal form",
+  "meaning": "An AND of clauses, where each clause is an OR of literals. You can build it from the false rows of the truth table.",
+  "topic": "disc-propositional"
+ },
+ {
+  "term": "DNF",
+  "full": "Disjunctive normal form",
+  "meaning": "An OR of terms, where each term is an AND of literals. You can build it from the true rows of the truth table.",
+  "topic": "disc-propositional"
+ },
+ {
+  "term": "Functionally complete",
+  "meaning": "A set of connectives that can express every Boolean function, for example {¬, ∧} or NAND alone.",
+  "topic": "disc-propositional"
+ },
+ {
+  "term": "NAND (↑)",
+  "full": "Not AND",
+  "meaning": "The negation of AND: false only when both inputs are true. It can build every other connective.",
+  "topic": "disc-propositional"
+ },
+ {
+  "term": "NOR (↓)",
+  "full": "Not OR",
+  "meaning": "The negation of OR: true only when both inputs are false. It can build every other connective.",
+  "topic": "disc-propositional"
+ },
+ {
+  "term": "Mathematical induction",
+  "meaning": "A proof for all natural numbers: show the base case P(0), then show that P(x) always gives P(x+1).",
+  "topic": "disc-propositional"
+ },
+ {
+  "term": "Base case",
+  "meaning": "The first statement you prove directly in an induction, usually P(0) or P(1).",
+  "topic": "disc-propositional"
+ },
+ {
+  "term": "Predicate",
+  "meaning": "A property or relation with blanks that becomes true or false once the blanks are filled, for example \"x likes y\".",
+  "topic": "disc-fol"
+ },
+ {
+  "term": "Domain (logic)",
+  "meaning": "The collection of all things the variables can stand for. The truth of a formula can depend on it.",
+  "topic": "disc-fol"
+ },
+ {
+  "term": "∀",
+  "meaning": "\"For all\". ∀x P(x) is true when P holds for every thing in the domain.",
+  "topic": "disc-fol"
+ },
+ {
+  "term": "∃",
+  "meaning": "\"There exists\". ∃x P(x) is true when P holds for at least one thing in the domain.",
+  "topic": "disc-fol"
+ },
+ {
+  "term": "∃!",
+  "meaning": "\"There exists exactly one\": one thing has the property and no other thing has it.",
+  "topic": "disc-fol"
+ },
+ {
+  "term": "Quantifier",
+  "meaning": "A symbol that says for how many things a predicate holds: ∀ or ∃.",
+  "topic": "disc-fol"
+ },
+ {
+  "term": "Bound variable",
+  "meaning": "A variable controlled by a quantifier. You may rename it without changing the meaning.",
+  "topic": "disc-fol"
+ },
+ {
+  "term": "Free variable",
+  "meaning": "A variable not controlled by any quantifier. The formula has no fixed truth value until you give it a value.",
+  "topic": "disc-fol"
+ },
+ {
+  "term": "Scope",
+  "meaning": "The part of a formula that a quantifier controls, normally the bracket right after it.",
+  "topic": "disc-fol"
+ },
+ {
+  "term": "Interpretation",
+  "meaning": "A choice of domain and of a meaning for every predicate, function and constant. Only then is a formula without free variables true or false.",
+  "topic": "disc-fol"
+ },
+ {
+  "term": "Prenex form",
+  "meaning": "A formula with all its quantifiers in front. Rename variables with equal names before you move the quantifiers.",
+  "topic": "disc-fol"
+ },
+ {
+  "term": "Universal and existential generalisation",
+  "meaning": "From P(c) for a completely arbitrary c you get ∀x P(x). From P(c) for some c you get ∃x P(x).",
+  "topic": "disc-fol"
+ },
+ {
+  "term": "Counterexample",
+  "meaning": "One case in which a general claim is false. A single one is enough to disprove the claim.",
+  "topic": "disc-fol"
+ },
+ {
+  "term": "Witness",
+  "meaning": "One thing that makes a \"there exists\" statement true.",
+  "topic": "disc-fol"
+ },
+ {
+  "term": "Stronger statement",
+  "meaning": "A is stronger than B when A being true always makes B true, but not the other way round.",
+  "topic": "disc-fol"
+ },
+ {
+  "term": "Instantiation",
+  "meaning": "Using a quantified statement for one named thing: from ∀x P(x) you get P(c) for any c; from ∃x P(x) you get P(c) for a new name c.",
+  "topic": "disc-fol"
+ },
+ {
+  "term": "Set",
+  "meaning": "A collection of things in which order and repeats do not matter.",
+  "topic": "disc-sets"
+ },
+ {
+  "term": "∈",
+  "meaning": "\"Is an element of\". x ∈ A means x lies directly inside the set A.",
+  "topic": "disc-sets"
+ },
+ {
+  "term": "⊆",
+  "meaning": "\"Is a subset of\". A ⊆ B means every element of A is also in B.",
+  "topic": "disc-sets"
+ },
+ {
+  "term": "Proper subset",
+  "meaning": "A subset that is not equal to the whole set. A set with n elements has 2ⁿ − 1 of them.",
+  "topic": "disc-sets"
+ },
+ {
+  "term": "∅",
+  "meaning": "The empty set, which has no elements. It is a subset of every set.",
+  "topic": "disc-sets"
+ },
+ {
+  "term": "Power set",
+  "meaning": "The set P(A) of all subsets of A. If A has n elements, it has 2ⁿ elements.",
+  "topic": "disc-sets"
+ },
+ {
+  "term": "Union (∪)",
+  "meaning": "A ∪ B holds everything that is in A or in B or in both.",
+  "topic": "disc-sets"
+ },
+ {
+  "term": "Intersection (∩)",
+  "meaning": "A ∩ B holds everything that is in both A and B.",
+  "topic": "disc-sets"
+ },
+ {
+  "term": "Complement of a set",
+  "meaning": "Everything in the universe that is not in A, written Aᶜ.",
+  "topic": "disc-sets"
+ },
+ {
+  "term": "Symmetric difference (Δ)",
+  "meaning": "A Δ B holds the elements that are in exactly one of the two sets.",
+  "topic": "disc-sets"
+ },
+ {
+  "term": "Cartesian product (×)",
+  "meaning": "A × B is the set of all ordered pairs (a, b) with a from A and b from B. Its size is |A|·|B|.",
+  "topic": "disc-sets"
+ },
+ {
+  "term": "Disjoint",
+  "meaning": "Two sets are disjoint if they have no element in common.",
+  "topic": "disc-sets"
+ },
+ {
+  "term": "Cardinality",
+  "meaning": "The number of elements of a set A, written |A|. Two infinite sets have the same one if their elements can be paired off.",
+  "topic": "disc-sets"
+ },
+ {
+  "term": "Inclusion-exclusion",
+  "meaning": "A way to count a union with overlaps: add the single sets, subtract the pairs, add the triples, and so on.",
+  "topic": "disc-sets"
+ },
+ {
+  "term": "Countable set",
+  "meaning": "A set that is finite or can be written as a list in which every element appears at some place. ℤ and ℚ are countable.",
+  "topic": "disc-sets"
+ },
+ {
+  "term": "Uncountable set",
+  "meaning": "An infinite set that cannot be put in a list. ℝ and the set of all subsets of ℕ are examples.",
+  "topic": "disc-sets"
+ },
+ {
+  "term": "Cantor's theorem",
+  "meaning": "No set has the same size as its power set. The proof builds a missing subset by flipping a diagonal.",
+  "topic": "disc-sets"
+ },
+ {
+  "term": "ℕ, ℤ, ℚ, ℝ",
+  "meaning": "The natural numbers (here 0, 1, 2, ...), the integers, the fractions and the real numbers.",
+  "topic": "disc-sets"
+ },
+ {
+  "term": "Relation",
+  "meaning": "A set of ordered pairs that says which things are linked. A relation on A is any subset of A × A.",
+  "topic": "disc-relations"
+ },
+ {
+  "term": "Reflexive",
+  "meaning": "Every element is related to itself.",
+  "topic": "disc-relations"
+ },
+ {
+  "term": "Irreflexive",
+  "meaning": "No element is related to itself. This is more than \"not reflexive\".",
+  "topic": "disc-relations"
+ },
+ {
+  "term": "Symmetric relation",
+  "meaning": "Whenever a is related to b, b is related to a.",
+  "topic": "disc-relations"
+ },
+ {
+  "term": "Antisymmetric",
+  "meaning": "a related to b and b related to a happens only if a = b.",
+  "topic": "disc-relations"
+ },
+ {
+  "term": "Asymmetric",
+  "meaning": "If a is related to b, then b is never related to a. It equals antisymmetric plus irreflexive.",
+  "topic": "disc-relations"
+ },
+ {
+  "term": "Transitive",
+  "meaning": "Whenever a is related to b and b to c, a is related to c.",
+  "topic": "disc-relations"
+ },
+ {
+  "term": "Vacuously true",
+  "meaning": "An \"if ... then\" rule counts as true when its \"if\" part never happens.",
+  "topic": "disc-relations"
+ },
+ {
+  "term": "Equivalence relation",
+  "meaning": "A relation that is reflexive, symmetric and transitive. It means \"the same in some respect\".",
+  "topic": "disc-relations"
+ },
+ {
+  "term": "Equivalence class",
+  "meaning": "All elements that are related to a given element. Two classes are equal or have nothing in common.",
+  "topic": "disc-relations"
+ },
+ {
+  "term": "Partition (of a set)",
+  "meaning": "A cut of a set into non-empty pieces that do not overlap and together give the whole set.",
+  "topic": "disc-relations"
+ },
+ {
+  "term": "Quotient set",
+  "meaning": "The set of all classes of an equivalence relation.",
+  "topic": "disc-relations"
+ },
+ {
+  "term": "Bell number",
+  "meaning": "The number of partitions of an n-element set, which is also the number of equivalence relations: 1, 1, 2, 5, 15, 52, 203.",
+  "topic": "disc-relations"
+ },
+ {
+  "term": "Congruent modulo n",
+  "meaning": "a ≡ b (mod n) means that a and b leave the same remainder on division by n.",
+  "topic": "disc-relations"
+ },
+ {
+  "term": "Composition of relations",
+  "meaning": "S∘R links a to c when R links a to some b and S links b to c. R is done first.",
+  "topic": "disc-relations"
+ },
+ {
+  "term": "Closure",
+  "meaning": "The smallest relation that contains R and has a wanted property, for example the transitive closure.",
+  "topic": "disc-relations"
+ },
+ {
+  "term": "Transitive closure",
+  "meaning": "R plus every pair (a, b) for which you can walk from a to b along pairs of R.",
+  "topic": "disc-relations"
+ },
+ {
+  "term": "Warshall's algorithm",
+  "meaning": "A method that finds the transitive closure of a relation on n elements in O(n³) time.",
+  "topic": "disc-relations"
+ },
+ {
+  "term": "Function",
+  "meaning": "A rule that gives every element of the domain exactly one output in the codomain.",
+  "topic": "disc-functions"
+ },
+ {
+  "term": "Domain (function)",
+  "meaning": "The set of all inputs of a function. Every one of them must get an output.",
+  "topic": "disc-functions"
+ },
+ {
+  "term": "Codomain",
+  "meaning": "The set in which the outputs of a function are allowed to be. Not all of it needs to be used.",
+  "topic": "disc-functions"
+ },
+ {
+  "term": "Range",
+  "meaning": "The set of outputs that really occur. It is a subset of the codomain.",
+  "topic": "disc-functions"
+ },
+ {
+  "term": "One-one (injective)",
+  "meaning": "Different inputs always give different outputs.",
+  "topic": "disc-functions"
+ },
+ {
+  "term": "Onto (surjective)",
+  "meaning": "Every element of the codomain is the output of at least one input.",
+  "topic": "disc-functions"
+ },
+ {
+  "term": "Bijection",
+  "meaning": "A function that is one-one and onto: a perfect pairing of domain and codomain.",
+  "topic": "disc-functions"
+ },
+ {
+  "term": "Composition (f∘g)",
+  "meaning": "f∘g means f(g(x)): apply g first, then f.",
+  "topic": "disc-functions"
+ },
+ {
+  "term": "Inverse function",
+  "meaning": "The function f⁻¹ that undoes f. It exists exactly when f is a bijection.",
+  "topic": "disc-functions"
+ },
+ {
+  "term": "Inverse image",
+  "meaning": "f⁻¹(Y) is the set of all inputs whose output lies in Y. It exists for every function.",
+  "topic": "disc-functions"
+ },
+ {
+  "term": "Preimage",
+  "meaning": "A preimage of b is any input a with f(a) = b.",
+  "topic": "disc-functions"
+ },
+ {
+  "term": "Well defined",
+  "meaning": "A rule is well defined if the result does not depend on how the input is written or which member of a class is used.",
+  "topic": "disc-functions"
+ },
+ {
+  "term": "Characteristic function",
+  "meaning": "The function that gives 1 for elements in a subset and 0 for all others. It turns subsets into 0/1 lists.",
+  "topic": "disc-functions"
+ },
+ {
+  "term": "Floor and ceiling",
+  "meaning": "⌊x⌋ is the largest integer ≤ x, and ⌈x⌉ is the smallest integer ≥ x.",
+  "topic": "disc-functions"
+ },
+ {
+  "term": "Fixed point",
+  "meaning": "An input with f(x) = x.",
+  "topic": "disc-functions"
+ },
+ {
+  "term": "Partial order",
+  "meaning": "A relation that is reflexive, antisymmetric and transitive. Some pairs may be impossible to compare.",
+  "topic": "disc-posets"
+ },
+ {
+  "term": "Poset",
+  "full": "Partially ordered set",
+  "meaning": "A set together with a partial order on it.",
+  "topic": "disc-posets"
+ },
+ {
+  "term": "Total order",
+  "meaning": "A partial order in which every two elements can be compared.",
+  "topic": "disc-posets"
+ },
+ {
+  "term": "Strict order (<)",
+  "meaning": "A partial order without the loops: a < b means a ≤ b and a ≠ b. It is irreflexive and transitive.",
+  "topic": "disc-posets"
+ },
+ {
+  "term": "Comparable",
+  "meaning": "Two elements a and b are comparable if a ≤ b or b ≤ a.",
+  "topic": "disc-posets"
+ },
+ {
+  "term": "Hasse diagram",
+  "meaning": "A drawing of a poset with larger elements higher and lines only between direct neighbours. Loops and implied lines are left out.",
+  "topic": "disc-posets"
+ },
+ {
+  "term": "Covers",
+  "meaning": "b covers a when a < b and nothing lies strictly between them. Only these pairs get a line in a Hasse diagram.",
+  "topic": "disc-posets"
+ },
+ {
+  "term": "Maximal element",
+  "meaning": "An element with nothing above it. A poset can have several.",
+  "topic": "disc-posets"
+ },
+ {
+  "term": "Greatest element",
+  "meaning": "The element that is above every other one. There is at most one. Also called maximum.",
+  "topic": "disc-posets"
+ },
+ {
+  "term": "Upper bound",
+  "meaning": "An element that is ≥ every element of a given set.",
+  "topic": "disc-posets"
+ },
+ {
+  "term": "LUB (join)",
+  "full": "Least upper bound",
+  "meaning": "The smallest of all upper bounds of a set, written a ∨ b for two elements.",
+  "topic": "disc-posets"
+ },
+ {
+  "term": "GLB (meet)",
+  "full": "Greatest lower bound",
+  "meaning": "The largest of all lower bounds of a set, written a ∧ b for two elements.",
+  "topic": "disc-posets"
+ },
+ {
+  "term": "Lattice",
+  "meaning": "A poset in which every pair of elements has a join and a meet.",
+  "topic": "disc-posets"
+ },
+ {
+  "term": "Complete lattice",
+  "meaning": "A lattice in which every subset, also an infinite one, has a least upper bound and a greatest lower bound.",
+  "topic": "disc-posets"
+ },
+ {
+  "term": "Bounded lattice",
+  "meaning": "A lattice with a least element 0 and a greatest element 1. Every finite non-empty lattice is one.",
+  "topic": "disc-posets"
+ },
+ {
+  "term": "Distributive lattice",
+  "meaning": "A lattice in which a ∧ (b ∨ c) = (a ∧ b) ∨ (a ∧ c) always holds.",
+  "topic": "disc-posets"
+ },
+ {
+  "term": "M3 and N5",
+  "meaning": "The diamond and the pentagon, the two smallest lattices that are not distributive. A lattice is distributive exactly when neither is a sublattice.",
+  "topic": "disc-posets"
+ },
+ {
+  "term": "Sublattice",
+  "meaning": "A part of a lattice that is closed under the joins and meets of the big lattice.",
+  "topic": "disc-posets"
+ },
+ {
+  "term": "Complement (lattice)",
+  "meaning": "An element b with a ∨ b = 1 and a ∧ b = 0. It may be missing, or there may be several.",
+  "topic": "disc-posets"
+ },
+ {
+  "term": "Boolean algebra (lattice)",
+  "meaning": "A distributive lattice in which every element has a complement. A finite one has 2ⁿ elements.",
+  "topic": "disc-posets"
+ },
+ {
+  "term": "Square-free",
+  "meaning": "A number that no square of a prime divides, for example 30 but not 12.",
+  "topic": "disc-posets"
+ },
+ {
+  "term": "Linear extension",
+  "meaning": "A total order that keeps every rule of a given partial order. A topological sort produces one.",
+  "topic": "disc-posets"
+ },
+ {
+  "term": "Chain",
+  "meaning": "A set of elements that can all be compared with each other.",
+  "topic": "disc-posets"
+ },
+ {
+  "term": "Antichain",
+  "meaning": "A set in which no two different elements can be compared.",
+  "topic": "disc-posets"
+ },
+ {
+  "term": "Height and width (poset)",
+  "meaning": "Height is the number of elements in the longest chain, width the number in the largest antichain. Some books count height as one less.",
+  "topic": "disc-posets"
+ },
+ {
+  "term": "Dilworth's theorem",
+  "meaning": "In a finite poset the size of the largest antichain equals the smallest number of chains that cover all elements.",
+  "topic": "disc-posets"
+ },
+ {
+  "term": "Well-order",
+  "meaning": "A total order in which every non-empty subset has a least element, like ℕ with ≤.",
+  "topic": "disc-posets"
+ },
+ {
+  "term": "Lexicographic order",
+  "meaning": "Dictionary order: compare the first parts, and only if they are equal the next ones.",
+  "topic": "disc-posets"
+ },
+ {
+  "term": "Product order",
+  "meaning": "Pairs compared part by part: (a, b) ≤ (c, d) when a ≤ c and b ≤ d. Usually some pairs cannot be compared.",
+  "topic": "disc-posets"
+ },
+ {
+  "term": "Dual order",
+  "meaning": "The same poset turned upside down, with ≥ in place of ≤. Join and meet change places.",
+  "topic": "disc-posets"
+ },
+ {
+  "term": "Binary operation",
+  "meaning": "A rule that takes two elements of a set and gives one result.",
+  "topic": "disc-groups"
+ },
+ {
+  "term": "Closed",
+  "meaning": "A set is closed under an operation if the result always lies in the set again.",
+  "topic": "disc-groups"
+ },
+ {
+  "term": "Associative",
+  "meaning": "(a*b)*c = a*(b*c) for all elements, so brackets do not matter.",
+  "topic": "disc-groups"
+ },
+ {
+  "term": "Commutative",
+  "meaning": "a*b = b*a for all elements, so order does not matter.",
+  "topic": "disc-groups"
+ },
+ {
+  "term": "Semigroup",
+  "meaning": "A set with a closed and associative operation.",
+  "topic": "disc-groups"
+ },
+ {
+  "term": "Monoid",
+  "meaning": "A semigroup with an identity element, for example {0, 1, 2, ...} with +.",
+  "topic": "disc-groups"
+ },
+ {
+  "term": "Identity element",
+  "meaning": "An element e with a*e = e*a = a for every a. There is at most one.",
+  "topic": "disc-groups"
+ },
+ {
+  "term": "Inverse element",
+  "meaning": "For a it is an element b with a*b = b*a = e.",
+  "topic": "disc-groups"
+ },
+ {
+  "term": "Group",
+  "meaning": "A monoid in which every element has an inverse.",
+  "topic": "disc-groups"
+ },
+ {
+  "term": "Abelian group",
+  "meaning": "A group in which a*b = b*a always holds.",
+  "topic": "disc-groups"
+ },
+ {
+  "term": "Cayley table",
+  "meaning": "The operation table of a finite structure: row a, column b holds a*b.",
+  "topic": "disc-groups"
+ },
+ {
+  "term": "ℤₙ",
+  "meaning": "The numbers 0 to n − 1 with addition modulo n. It is a cyclic group.",
+  "topic": "disc-groups"
+ },
+ {
+  "term": "Uₙ",
+  "meaning": "The numbers from 1 to n that share no factor with n, with multiplication modulo n. It is a group of size φ(n).",
+  "topic": "disc-groups"
+ },
+ {
+  "term": "Coprime",
+  "meaning": "Two numbers whose greatest common divisor is 1.",
+  "topic": "disc-groups"
+ },
+ {
+  "term": "φ(n) (Euler phi)",
+  "meaning": "How many of the numbers 1 to n are coprime to n. In a cyclic group of order n it counts the generators.",
+  "topic": "disc-groups"
+ },
+ {
+  "term": "Order of an element",
+  "meaning": "The smallest k ≥ 1 with aᵏ = e.",
+  "topic": "disc-groups"
+ },
+ {
+  "term": "Order of a group",
+  "meaning": "The number of its elements.",
+  "topic": "disc-groups"
+ },
+ {
+  "term": "Cyclic group",
+  "meaning": "A group in which the powers of one element, negative powers included, give everything.",
+  "topic": "disc-groups"
+ },
+ {
+  "term": "Generator",
+  "meaning": "An element whose powers, negative ones included, give the whole cyclic group.",
+  "topic": "disc-groups"
+ },
+ {
+  "term": "Subgroup",
+  "meaning": "A subset of a group that is a group under the same operation.",
+  "topic": "disc-groups"
+ },
+ {
+  "term": "Coset",
+  "meaning": "A shifted copy gH of a subgroup H. All cosets have the same size and together they cover the group without overlap.",
+  "topic": "disc-groups"
+ },
+ {
+  "term": "Lagrange's theorem",
+  "meaning": "In a finite group the size of every subgroup divides the size of the group.",
+  "topic": "disc-groups"
+ },
+ {
+  "term": "Homomorphism",
+  "meaning": "A function between groups with f(ab) = f(a)f(b).",
+  "topic": "disc-groups"
+ },
+ {
+  "term": "Isomorphism (groups)",
+  "meaning": "A homomorphism that is a bijection. The two groups are then the same up to renaming.",
+  "topic": "disc-groups"
+ },
+ {
+  "term": "Permutation group Sₙ",
+  "meaning": "All n! arrangements of n things, with composition as the operation. S₃ is the smallest non-abelian group.",
+  "topic": "disc-groups"
+ },
+ {
+  "term": "Even permutation",
+  "meaning": "A permutation that can be made with an even number of swaps. For n ≥ 2 they form the group Aₙ.",
+  "topic": "disc-groups"
+ },
+ {
+  "term": "Cycle notation",
+  "meaning": "A way to write a permutation as loops: (1 3 4)(2 5) sends 1 to 3, 3 to 4, 4 to 1, and swaps 2 and 5.",
+  "topic": "disc-groups"
+ },
+ {
+  "term": "Klein four-group",
+  "meaning": "The group ℤ₂ × ℤ₂ with 4 elements, each its own inverse. It is not cyclic.",
+  "topic": "disc-groups"
+ },
+ {
+  "term": "Distributes over",
+  "meaning": "□ distributes over ◊ if a □ (b ◊ c) = (a □ b) ◊ (a □ c), and the same from the right.",
+  "topic": "disc-groups"
+ },
+ {
+  "term": "Graph (V, E)",
+  "meaning": "A set V of vertices (points) and a set E of edges (links between pairs of vertices). V and E also stand for their numbers.",
+  "topic": "disc-graph-connectivity"
+ },
+ {
+  "term": "Simple graph",
+  "meaning": "A graph without loops and with at most one edge between two vertices.",
+  "topic": "disc-graph-connectivity"
+ },
+ {
+  "term": "Degree",
+  "meaning": "The number of edges at a vertex. The sum of all degrees is twice the number of edges.",
+  "topic": "disc-graph-connectivity"
+ },
+ {
+  "term": "Adjacent and incident",
+  "meaning": "Two vertices are adjacent if an edge joins them. That edge is incident to both of them.",
+  "topic": "disc-graph-connectivity"
+ },
+ {
+  "term": "Isolated vertex",
+  "meaning": "A vertex of degree 0: no edge touches it.",
+  "topic": "disc-graph-connectivity"
+ },
+ {
+  "term": "Leaf",
+  "meaning": "A vertex of degree 1.",
+  "topic": "disc-graph-connectivity"
+ },
+ {
+  "term": "Regular graph",
+  "meaning": "A graph in which all vertices have the same degree.",
+  "topic": "disc-graph-connectivity"
+ },
+ {
+  "term": "Subgraph",
+  "meaning": "Some of the vertices and some of the edges of a graph. It is induced if it keeps all edges between the chosen vertices.",
+  "topic": "disc-graph-connectivity"
+ },
+ {
+  "term": "Walk",
+  "meaning": "A route along edges in which vertices and edges may repeat.",
+  "topic": "disc-graph-connectivity"
+ },
+ {
+  "term": "Path",
+  "meaning": "A route along edges in which no vertex repeats.",
+  "topic": "disc-graph-connectivity"
+ },
+ {
+  "term": "Cycle",
+  "meaning": "A path that returns to its start, with at least 3 vertices in a simple graph.",
+  "topic": "disc-graph-connectivity"
+ },
+ {
+  "term": "Component",
+  "meaning": "A largest connected piece of a graph.",
+  "topic": "disc-graph-connectivity"
+ },
+ {
+  "term": "Kₙ",
+  "meaning": "The complete graph: n vertices and an edge between every pair.",
+  "topic": "disc-graph-connectivity"
+ },
+ {
+  "term": "K₍ₘ,ₙ₎",
+  "meaning": "The complete bipartite graph: two sides with m and n vertices and all m·n edges between them.",
+  "topic": "disc-graph-connectivity"
+ },
+ {
+  "term": "Hypercube Qₙ",
+  "meaning": "The graph of all bit strings of length n, joined when they differ in exactly one bit.",
+  "topic": "disc-graph-connectivity"
+ },
+ {
+  "term": "Tree (graph)",
+  "meaning": "A connected graph without cycles. With n vertices it has n − 1 edges.",
+  "topic": "disc-graph-connectivity"
+ },
+ {
+  "term": "Forest",
+  "meaning": "A graph without cycles. With c components it has n − c edges.",
+  "topic": "disc-graph-connectivity"
+ },
+ {
+  "term": "Complement graph",
+  "meaning": "The graph on the same vertices that has exactly the missing edges of G.",
+  "topic": "disc-graph-connectivity"
+ },
+ {
+  "term": "Bridge",
+  "meaning": "An edge whose removal gives more components. It lies on no cycle. Also called cut edge.",
+  "topic": "disc-graph-connectivity"
+ },
+ {
+  "term": "Cut vertex",
+  "meaning": "A vertex whose removal gives more components.",
+  "topic": "disc-graph-connectivity"
+ },
+ {
+  "term": "κ (vertex connectivity)",
+  "meaning": "The smallest number of vertices whose removal disconnects the graph; for Kₙ it is n − 1.",
+  "topic": "disc-graph-connectivity"
+ },
+ {
+  "term": "λ (edge connectivity)",
+  "meaning": "The smallest number of edges whose removal disconnects the graph.",
+  "topic": "disc-graph-connectivity"
+ },
+ {
+  "term": "δ and Δ (degrees)",
+  "meaning": "δ is the smallest and Δ the largest degree in a graph.",
+  "topic": "disc-graph-connectivity"
+ },
+ {
+  "term": "Havel-Hakimi",
+  "meaning": "A test for a degree list: remove the largest value d, subtract 1 from the next d values, and repeat until all are 0 or it fails.",
+  "topic": "disc-graph-connectivity"
+ },
+ {
+  "term": "Adjacency matrix",
+  "meaning": "A table with a 1 where two vertices are joined and a 0 elsewhere. Entry (i, j) of its k-th power counts walks of length k.",
+  "topic": "disc-graph-connectivity"
+ },
+ {
+  "term": "Trace",
+  "meaning": "The sum of the main diagonal of a square matrix.",
+  "topic": "disc-graph-connectivity"
+ },
+ {
+  "term": "Bipartite graph",
+  "meaning": "A graph whose vertices split into two sides so that every edge goes across. This means it has no odd cycle.",
+  "topic": "disc-graph-connectivity"
+ },
+ {
+  "term": "Eccentricity",
+  "meaning": "The distance from a vertex to the vertex farthest from it.",
+  "topic": "disc-graph-connectivity"
+ },
+ {
+  "term": "Diameter",
+  "meaning": "The largest distance between two vertices of a graph.",
+  "topic": "disc-graph-connectivity"
+ },
+ {
+  "term": "Radius",
+  "meaning": "The smallest eccentricity in a graph. In a connected graph the diameter is at most twice as large.",
+  "topic": "disc-graph-connectivity"
+ },
+ {
+  "term": "Euler circuit",
+  "meaning": "A closed walk that uses every edge exactly once. A connected graph has one exactly when all degrees are even.",
+  "topic": "disc-graph-connectivity"
+ },
+ {
+  "term": "Euler path",
+  "meaning": "A walk that uses every edge exactly once. A connected graph has one that is not a circuit exactly when two vertices have odd degree.",
+  "topic": "disc-graph-connectivity"
+ },
+ {
+  "term": "Hamiltonian cycle",
+  "meaning": "A cycle that visits every vertex exactly once.",
+  "topic": "disc-graph-connectivity"
+ },
+ {
+  "term": "Dirac's theorem",
+  "meaning": "If n ≥ 3 and every degree is at least n/2, the simple graph has a Hamiltonian cycle.",
+  "topic": "disc-graph-connectivity"
+ },
+ {
+  "term": "Ore's theorem",
+  "meaning": "If n ≥ 3 and deg(u) + deg(v) ≥ n for every two non-adjacent vertices, the simple graph has a Hamiltonian cycle.",
+  "topic": "disc-graph-connectivity"
+ },
+ {
+  "term": "Planar graph",
+  "meaning": "A graph that can be drawn without crossing edges. If it is connected, V − E + F = 2.",
+  "topic": "disc-graph-connectivity"
+ },
+ {
+  "term": "Face",
+  "meaning": "A region of a planar drawing. The outside region counts too.",
+  "topic": "disc-graph-connectivity"
+ },
+ {
+  "term": "Kuratowski's theorem",
+  "meaning": "A graph is planar exactly when no subgraph of it is a subdivision of K₅ or K₃,₃.",
+  "topic": "disc-graph-connectivity"
+ },
+ {
+  "term": "Subdivision (graph)",
+  "meaning": "The same graph, possibly with extra vertices of degree 2 placed on its edges.",
+  "topic": "disc-graph-connectivity"
+ },
+ {
+  "term": "Spanning tree",
+  "meaning": "A tree that uses all vertices of a graph and some of its edges.",
+  "topic": "disc-graph-connectivity"
+ },
+ {
+  "term": "Laplacian matrix",
+  "meaning": "Degrees on the diagonal, −1 where two vertices are joined, 0 elsewhere. Delete one row and the same column: the determinant of the rest is the number of spanning trees (matrix-tree theorem).",
+  "topic": "disc-graph-connectivity"
+ },
+ {
+  "term": "Isomorphic graphs",
+  "meaning": "Two graphs that become equal when you rename the vertices.",
+  "topic": "disc-graph-connectivity"
+ },
+ {
+  "term": "Strongly connected",
+  "meaning": "A directed graph with a directed path both ways between every two vertices.",
+  "topic": "disc-graph-connectivity"
+ },
+ {
+  "term": "Weakly connected",
+  "meaning": "A directed graph that is connected if you ignore the arrows.",
+  "topic": "disc-graph-connectivity"
+ },
+ {
+  "term": "DAG",
+  "full": "Directed acyclic graph",
+  "meaning": "A directed graph without a directed cycle.",
+  "topic": "disc-graph-connectivity"
+ },
+ {
+  "term": "Matching",
+  "meaning": "A set of edges in which no two share a vertex. The empty set is one too.",
+  "topic": "disc-matching"
+ },
+ {
+  "term": "Maximal matching",
+  "meaning": "A matching to which no edge can be added. It need not have the largest size.",
+  "topic": "disc-matching"
+ },
+ {
+  "term": "Maximum matching",
+  "meaning": "A matching with the largest possible number of edges.",
+  "topic": "disc-matching"
+ },
+ {
+  "term": "Perfect matching",
+  "meaning": "A matching that covers every vertex. It needs an even number of vertices.",
+  "topic": "disc-matching"
+ },
+ {
+  "term": "Augmenting path",
+  "meaning": "A path between two free vertices that alternates unused and used edges. Swapping them makes the matching one edge larger.",
+  "topic": "disc-matching"
+ },
+ {
+  "term": "Berge's theorem",
+  "meaning": "A matching is maximum exactly when there is no augmenting path.",
+  "topic": "disc-matching"
+ },
+ {
+  "term": "Vertex cover",
+  "meaning": "A set of vertices that touches every edge. β is the smallest size.",
+  "topic": "disc-matching"
+ },
+ {
+  "term": "Independent set",
+  "meaning": "A set of vertices with no edge between them. α is the largest size, and α + β = n.",
+  "topic": "disc-matching"
+ },
+ {
+  "term": "Edge cover",
+  "meaning": "A set of edges that touches every vertex. It exists only if there is no isolated vertex.",
+  "topic": "disc-matching"
+ },
+ {
+  "term": "König's theorem",
+  "meaning": "In a bipartite graph the maximum matching and the minimum vertex cover have the same size.",
+  "topic": "disc-matching"
+ },
+ {
+  "term": "Hall's theorem",
+  "meaning": "One side X of a bipartite graph can be fully matched exactly when every subset S of X has at least |S| neighbours.",
+  "topic": "disc-matching"
+ },
+ {
+  "term": "N(S)",
+  "meaning": "All vertices that are a neighbour of at least one vertex in S.",
+  "topic": "disc-matching"
+ },
+ {
+  "term": "Gallai's identities",
+  "meaning": "α + β = n in every graph, and maximum matching + minimum edge cover = n without isolated vertices.",
+  "topic": "disc-matching"
+ },
+ {
+  "term": "Proper colouring",
+  "meaning": "Colours on the vertices so that neighbours always differ.",
+  "topic": "disc-coloring"
+ },
+ {
+  "term": "χ (chromatic number)",
+  "meaning": "The smallest number of colours in a proper colouring of the vertices.",
+  "topic": "disc-coloring"
+ },
+ {
+  "term": "Clique",
+  "meaning": "A set of vertices that are all joined to each other. ω is the largest size, and χ ≥ ω.",
+  "topic": "disc-coloring"
+ },
+ {
+  "term": "Greedy colouring",
+  "meaning": "Go through the vertices in some order and give each the smallest colour not used by its neighbours. It needs at most Δ + 1 colours.",
+  "topic": "disc-coloring"
+ },
+ {
+  "term": "Brooks' theorem",
+  "meaning": "χ ≤ Δ for every connected graph that is not complete and not an odd cycle.",
+  "topic": "disc-coloring"
+ },
+ {
+  "term": "Wheel graph",
+  "meaning": "A cycle plus one hub joined to all its vertices. It needs 3 colours for an even rim and 4 for an odd rim.",
+  "topic": "disc-coloring"
+ },
+ {
+  "term": "Four colour theorem",
+  "meaning": "Every planar graph can be coloured with 4 colours.",
+  "topic": "disc-coloring"
+ },
+ {
+  "term": "Chromatic polynomial",
+  "meaning": "P(G, k) is the number of proper colourings of G with k available colours.",
+  "topic": "disc-coloring"
+ },
+ {
+  "term": "Edge colouring",
+  "meaning": "Colours on the edges so that edges with a common vertex differ.",
+  "topic": "disc-coloring"
+ },
+ {
+  "term": "χ′ (chromatic index)",
+  "meaning": "The smallest number of colours in an edge colouring. By Vizing it is Δ or Δ + 1 for simple graphs.",
+  "topic": "disc-coloring"
+ },
+ {
+  "term": "Petersen graph",
+  "meaning": "A 3-regular graph with 10 vertices and 15 edges, not planar, χ = 3, without a Hamiltonian cycle. Often used to break false claims.",
+  "topic": "disc-coloring"
+ },
+ {
+  "term": "Factorial (n!)",
+  "meaning": "n·(n−1)·...·1, the number of ways to arrange n different things. 0! = 1.",
+  "topic": "disc-counting"
+ },
+ {
+  "term": "Permutation",
+  "meaning": "An arrangement in which order matters. There are n!/(n−r)! ordered choices of r out of n.",
+  "topic": "disc-counting"
+ },
+ {
+  "term": "Combination C(n,r)",
+  "meaning": "A choice in which order does not matter: n!/(r!(n−r)!) ways. Read \"n choose r\".",
+  "topic": "disc-counting"
+ },
+ {
+  "term": "Stars and bars",
+  "meaning": "A picture for sharing n identical items among k distinct boxes. It gives C(n+k−1, k−1) ways.",
+  "topic": "disc-counting"
+ },
+ {
+  "term": "Slack variable",
+  "meaning": "An extra variable that takes what is left over and turns \"at most n\" into \"exactly n\".",
+  "topic": "disc-counting"
+ },
+ {
+  "term": "Derangement",
+  "meaning": "A permutation in which nothing stays in its own place. The counts are 0, 1, 2, 9, 44, 265 for n = 1 to 6.",
+  "topic": "disc-counting"
+ },
+ {
+  "term": "Stirling number S(n,k)",
+  "meaning": "The number of ways to split n distinct items into k identical non-empty groups.",
+  "topic": "disc-counting"
+ },
+ {
+  "term": "Partition of a number",
+  "meaning": "A way to write n as a sum of positive integers where order does not matter, such as 4 + 1 + 1.",
+  "topic": "disc-counting"
+ },
+ {
+  "term": "Catalan number",
+  "meaning": "C(2n,n)/(n+1): 1, 1, 2, 5, 14, 42, ... It counts bracket strings, binary tree shapes and stack orders.",
+  "topic": "disc-counting"
+ },
+ {
+  "term": "Pigeonhole principle",
+  "meaning": "If n items go into k boxes, some box gets at least ⌈n/k⌉ items.",
+  "topic": "disc-counting"
+ },
+ {
+  "term": "Binomial theorem",
+  "meaning": "(x+y)ⁿ = Σ C(n,k)xᵏyⁿ⁻ᵏ. With x = y = 1 it gives Σ C(n,k) = 2ⁿ.",
+  "topic": "disc-counting"
+ },
+ {
+  "term": "Multinomial coefficient",
+  "meaning": "n!/(a!·b!·c!) counts arrangements with a, b and c equal objects, where a + b + c = n.",
+  "topic": "disc-counting"
+ },
+ {
+  "term": "Pascal's rule",
+  "meaning": "C(n,k) = C(n−1,k−1) + C(n−1,k): the last element is chosen or not.",
+  "topic": "disc-counting"
+ },
+ {
+  "term": "Vandermonde's identity",
+  "meaning": "Σ C(m,i)·C(n,r−i) = C(m+n,r): choose r people from two groups, split by how many come from the first.",
+  "topic": "disc-counting"
+ },
+ {
+  "term": "Lattice path",
+  "meaning": "A path on a grid that only goes right or up. With m right and n up steps there are C(m+n, m).",
+  "topic": "disc-counting"
+ },
+ {
+  "term": "Parity",
+  "meaning": "Whether a number is even or odd.",
+  "topic": "disc-counting"
+ },
+ {
+  "term": "Σ",
+  "meaning": "\"Add up\": the sum of all terms of the given form over the shown range.",
+  "topic": "disc-counting"
+ },
+ {
+  "term": "Π",
+  "meaning": "\"Multiply\": the product of all terms of the given form over the shown range.",
+  "topic": "disc-counting"
+ },
+ {
+  "term": "Recurrence relation",
+  "meaning": "A rule that gives each term of a sequence from earlier terms.",
+  "topic": "disc-recurrence"
+ },
+ {
+  "term": "Closed form",
+  "meaning": "A formula for the n-th term that uses only n, not earlier terms.",
+  "topic": "disc-recurrence"
+ },
+ {
+  "term": "Order of a recurrence",
+  "meaning": "How many steps back the rule looks. Order k needs k starting values.",
+  "topic": "disc-recurrence"
+ },
+ {
+  "term": "Homogeneous recurrence",
+  "meaning": "A linear recurrence without an extra term that is free of a.",
+  "topic": "disc-recurrence"
+ },
+ {
+  "term": "Linear recurrence",
+  "meaning": "A recurrence in which each earlier term stands alone, times a factor without a. A term such as aₙ₋₁² is not allowed.",
+  "topic": "disc-recurrence"
+ },
+ {
+  "term": "Characteristic equation",
+  "meaning": "The equation you get by trying aₙ = rⁿ, for example r² = c₁r + c₂. Its roots give the solution.",
+  "topic": "disc-recurrence"
+ },
+ {
+  "term": "Particular solution",
+  "meaning": "Any one solution of a recurrence with an extra term. Add the homogeneous solution to get all solutions.",
+  "topic": "disc-recurrence"
+ },
+ {
+  "term": "Fibonacci numbers",
+  "meaning": "0, 1, 1, 2, 3, 5, 8, 13, ...: each is the sum of the two before it.",
+  "topic": "disc-recurrence"
+ },
+ {
+  "term": "Lucas numbers",
+  "meaning": "1, 3, 4, 7, 11, 18, ...: the Fibonacci rule with other starting values. The closed form is φⁿ + ψⁿ.",
+  "topic": "disc-recurrence"
+ },
+ {
+  "term": "φ and ψ (golden ratio)",
+  "meaning": "The roots of r² = r + 1: φ = (1+√5)/2 ≈ 1.618 and ψ = (1−√5)/2 ≈ −0.618.",
+  "topic": "disc-recurrence"
+ },
+ {
+  "term": "Tower of Hanoi",
+  "meaning": "A puzzle of moving n discs between pegs, never a larger disc on a smaller one. It takes 2ⁿ − 1 moves.",
+  "topic": "disc-recurrence"
+ },
+ {
+  "term": "Josephus problem",
+  "meaning": "n people stand in a circle and every second one leaves. For n = 2ᵐ + L with 0 ≤ L < 2ᵐ the survivor is number 2L + 1.",
+  "topic": "disc-recurrence"
+ },
+ {
+  "term": "Generating function",
+  "meaning": "A series Σ aₙxⁿ that stores a sequence as its coefficients. The powers of x only mark the positions.",
+  "topic": "disc-genfunc"
+ },
+ {
+  "term": "Coefficient",
+  "meaning": "The number in front of a power of x.",
+  "topic": "disc-genfunc"
+ },
+ {
+  "term": "Formal series",
+  "meaning": "A series used only as a list of coefficients, without putting numbers in for x.",
+  "topic": "disc-genfunc"
+ },
+ {
+  "term": "Geometric series",
+  "meaning": "1 + x + x² + ... = 1/(1−x). With ax in place of x it gives the powers of a.",
+  "topic": "disc-genfunc"
+ },
+ {
+  "term": "Partial sums",
+  "meaning": "The sequence a₀, a₀+a₁, a₀+a₁+a₂, ... Dividing a generating function by 1 − x produces it.",
+  "topic": "disc-genfunc"
+ },
+ {
+  "term": "Partial fractions",
+  "meaning": "Splitting a fraction into a sum of simple ones such as A/(1 − rx), whose coefficients you can read directly.",
+  "topic": "disc-genfunc"
+ },
+ {
+  "term": "Cover-up method",
+  "meaning": "A quick way to find a constant in partial fractions: remove its factor and put in the value of x that makes that factor 0.",
+  "topic": "disc-genfunc"
+ },
+ {
+  "term": "Exponential generating function",
+  "meaning": "The series Σ aₙxⁿ/n!. Use it when the order of the chosen things matters.",
+  "topic": "disc-genfunc"
+ }
+]

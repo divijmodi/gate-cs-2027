@@ -1,0 +1,486 @@
+{
+ "id": "pds-queues",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "The problem: serve in order of arrival"
+  },
+  {
+   "t": "p",
+   "text": "Think of people at a ticket counter. The person who came first is served first. New people join at the back. A **queue** is a data structure that works the same way. The rule is called **FIFO**: first in, first out."
+  },
+  {
+   "t": "p",
+   "text": "A stack is the opposite. It serves the newest item first (LIFO: last in, first out). A queue is needed when waiting must be fair, or when the order must stay the same: print jobs, processes waiting for the CPU, data waiting in a buffer, and breadth-first search (BFS) of a graph."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Front**: the end where items leave. **Rear**: the end where items join.",
+    "**Enqueue(x)**: add x at the rear.",
+    "**Dequeue()**: remove and return the item at the front.",
+    "**Underflow**: dequeue from an empty queue. **Overflow**: enqueue into a full queue."
+   ]
+  },
+  {
+   "t": "cells",
+   "rows": [
+    {
+     "label": "queue",
+     "cells": [
+      {
+       "v": "front →"
+      },
+      {
+       "v": "10",
+       "hl": true
+      },
+      {
+       "v": "20",
+       "hl": true
+      },
+      {
+       "v": "30",
+       "hl": true
+      },
+      {
+       "v": "← rear"
+      }
+     ]
+    }
+   ],
+   "caption": "A queue holding 10, 20, 30. Next, 10 leaves from the front. A new item joins after 30."
+  },
+  {
+   "t": "h",
+   "text": "First try: a plain array, and why it fails"
+  },
+  {
+   "t": "p",
+   "text": "Keep the items in an array. Let `front` be the index of the first item and `rear` the index of the next free cell. Enqueue writes at `rear` and moves it right. Dequeue reads at `front` and moves it right. Both take O(1) time, because nothing is shifted."
+  },
+  {
+   "t": "p",
+   "text": "But both indices only move right. After some work `rear` falls off the end of the array, even though cells at the start are free again. Shifting all items back to the left would fix this, but one shift costs O(n)."
+  },
+  {
+   "t": "h",
+   "text": "The circular queue"
+  },
+  {
+   "t": "p",
+   "text": "The better fix is to treat the array as a circle: after the last cell comes cell 0. For n cells, the next index is `(i + 1) % n`. The remainder brings index n back to 0, and it changes nothing for the other indices."
+  },
+  {
+   "t": "code",
+   "code": "#define N 5\nint q[N], front = 0, rear = 0;   /* rear = next free cell */\n\nint isEmpty(void) { return front == rear; }\nint isFull(void)  { return (rear + 1) % N == front; }\n\nint enqueue(int x) {\n    if (isFull()) return 0;      /* overflow */\n    q[rear] = x;\n    rear = (rear + 1) % N;\n    return 1;\n}\nint dequeue(int *x) {\n    if (isEmpty()) return 0;     /* underflow */\n    *x = q[front];\n    front = (front + 1) % N;\n    return 1;\n}"
+  },
+  {
+   "t": "p",
+   "text": "Trace this code with 5 cells. Highlighted cells hold live items."
+  },
+  {
+   "t": "cells",
+   "rows": [
+    {
+     "label": "1: enqueue 10, 20, 30   (front 0, rear 3)",
+     "cells": [
+      {
+       "v": "10",
+       "top": "0",
+       "hl": true
+      },
+      {
+       "v": "20",
+       "top": "1",
+       "hl": true
+      },
+      {
+       "v": "30",
+       "top": "2",
+       "hl": true
+      },
+      {
+       "v": "",
+       "top": "3"
+      },
+      {
+       "v": "",
+       "top": "4"
+      }
+     ]
+    },
+    {
+     "label": "2: dequeue twice   (front 2, rear 3)",
+     "cells": [
+      {
+       "v": ""
+      },
+      {
+       "v": ""
+      },
+      {
+       "v": "30",
+       "hl": true
+      },
+      {
+       "v": ""
+      },
+      {
+       "v": ""
+      }
+     ]
+    },
+    {
+     "label": "3: enqueue 40   (front 2, rear 4)",
+     "cells": [
+      {
+       "v": ""
+      },
+      {
+       "v": ""
+      },
+      {
+       "v": "30",
+       "hl": true
+      },
+      {
+       "v": "40",
+       "hl": true
+      },
+      {
+       "v": ""
+      }
+     ]
+    },
+    {
+     "label": "4: enqueue 50   (front 2, rear 0)",
+     "cells": [
+      {
+       "v": ""
+      },
+      {
+       "v": ""
+      },
+      {
+       "v": "30",
+       "hl": true
+      },
+      {
+       "v": "40",
+       "hl": true
+      },
+      {
+       "v": "50",
+       "hl": true
+      }
+     ]
+    },
+    {
+     "label": "5: enqueue 60   (front 2, rear 1)",
+     "cells": [
+      {
+       "v": "60",
+       "hl": true
+      },
+      {
+       "v": ""
+      },
+      {
+       "v": "30",
+       "hl": true
+      },
+      {
+       "v": "40",
+       "hl": true
+      },
+      {
+       "v": "50",
+       "hl": true
+      }
+     ]
+    }
+   ],
+   "caption": "Circular queue with 5 cells. In row 4, 50 goes into cell 4 and rear wraps around to 0. In row 5, 60 goes into cell 0, which was free again."
+  },
+  {
+   "t": "p",
+   "text": "In row 5 the queue is 30, 40, 50, 60, read from front with wrap-around. Notice that rear (1) is smaller than front (2). This is normal in a circular queue."
+  },
+  {
+   "t": "h",
+   "text": "Empty or full? The one-free-cell rule"
+  },
+  {
+   "t": "p",
+   "text": "At the start `front == rear`, and the queue is empty. Now suppose you fill all 5 cells. `rear` goes once around the circle and lands on `front` again. So `front == rear` is also true for a full queue! You cannot tell the two cases apart."
+  },
+  {
+   "t": "p",
+   "text": "There is a counting reason. For a fixed front, rear has only n possible values. But a queue with n cells can hold 0, 1, ..., n items, and that is n + 1 different sizes. So two indices alone can never describe all sizes. There are two common solutions:"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Keep one cell free.** The queue is called full when only one free cell is left. The capacity is n - 1. The code above does this.",
+    "**Keep a count (or a full/empty flag).** Then all n cells can be used."
+   ]
+  },
+  {
+   "t": "cells",
+   "rows": [
+    {
+     "label": "empty, front = rear = 2",
+     "cells": [
+      {
+       "v": "",
+       "top": "0"
+      },
+      {
+       "v": "",
+       "top": "1"
+      },
+      {
+       "v": "",
+       "top": "2"
+      },
+      {
+       "v": "",
+       "top": "3"
+      },
+      {
+       "v": "",
+       "top": "4"
+      }
+     ]
+    },
+    {
+     "label": "all 5 used, front = rear = 2",
+     "cells": [
+      {
+       "v": "D",
+       "hl": true
+      },
+      {
+       "v": "E",
+       "hl": true
+      },
+      {
+       "v": "A",
+       "hl": true
+      },
+      {
+       "v": "B",
+       "hl": true
+      },
+      {
+       "v": "C",
+       "hl": true
+      }
+     ]
+    }
+   ],
+   "caption": "Same indices, opposite meaning. This is why one cell stays free, or a count is kept."
+  },
+  {
+   "t": "formula",
+   "text": "empty: front == rear   |   full: (rear + 1) mod n == front   |   items: (rear - front + n) mod n",
+   "where": "front = index of the first item, rear = index of the next free cell, one cell kept free, capacity n - 1."
+  },
+  {
+   "t": "p",
+   "text": "Why add n in the last formula? The number of steps from front to rear is rear - front. When rear has wrapped around, this is negative, and adding n repairs it. The mod removes the extra n when there was no wrap. For row 5: (1 - 2 + 5) mod 5 = 4 items. Correct."
+  },
+  {
+   "t": "note",
+   "title": "Read the convention first",
+   "text": "Some questions let `rear` point to the **last item**, not to the next free cell. Then every formula shifts by one, as the table shows. An empty queue then starts with rear one cell behind front, for example front = 0 and rear = n - 1. In the item count, add the 1 **before** the mod. If you add it after the mod, an empty queue gives n instead of 0. Never use a formula before you know what front and rear mean."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Test (one cell kept free)",
+    "rear = next free cell",
+    "rear = last item"
+   ],
+   "rows": [
+    [
+     "Empty",
+     "front == rear",
+     "(rear + 1) mod n == front"
+    ],
+    [
+     "Full",
+     "(rear + 1) mod n == front",
+     "(rear + 2) mod n == front"
+    ],
+    [
+     "Items",
+     "(rear - front + n) mod n",
+     "(rear - front + 1 + n) mod n"
+    ]
+   ]
+  },
+  {
+   "t": "example",
+   "title": "indices after many operations",
+   "problem": "A circular queue has 8 cells, numbered 0 to 7. front = index of the first item, rear = next free cell. At the start front = rear = 5. Then 6 enqueues, 4 dequeues and 3 enqueues are done. Find front, rear and the number of items. Does it overflow at any time?",
+   "steps": [
+    "Each enqueue moves rear by 1. 6 enqueues: rear = (5 + 6) mod 8 = 3. Items = 6.",
+    "The capacity is 8 - 1 = 7, so 6 items fit.",
+    "4 dequeues: front = (5 + 4) mod 8 = 1. Items = 2.",
+    "3 enqueues: rear = (3 + 3) mod 8 = 6. Items = 5.",
+    "Check with the formula: (6 - 1 + 8) mod 8 = 13 mod 8 = 5."
+   ],
+   "answer": "front = 1, rear = 6, 5 items, no overflow"
+  },
+  {
+   "t": "h",
+   "text": "Queue with a linked list"
+  },
+  {
+   "t": "p",
+   "text": "In a singly linked list each node points only to the next one. Keep two pointers: one to the first node and one to the last node. At which end should items leave?"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "Removing the **first** node is O(1): move the head pointer to the second node.",
+    "Removing the **last** node is O(n): the node before it must become the new last one, and you can find it only by walking from the head."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "So dequeue at the head and enqueue at the tail. Both are O(1)."
+  },
+  {
+   "t": "p",
+   "text": "**Can one pointer be enough?** Yes, with a circular linked list, where the last node points back to the first. Keep a pointer to the **rear** node. Then the front is `last->next`, one step away. If you kept only a pointer to the front, reaching the rear would need a walk around the whole circle, O(n)."
+  },
+  {
+   "t": "graph",
+   "nodes": [
+    {
+     "id": "a",
+     "label": "A (front)",
+     "x": 0,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "b",
+     "label": "B",
+     "x": 1.2,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "c",
+     "label": "C (rear)",
+     "x": 2.4,
+     "y": 0,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "l",
+     "label": "last",
+     "x": 3.8,
+     "y": 0,
+     "shape": "box"
+    }
+   ],
+   "edges": [
+    {
+     "from": "a",
+     "to": "b"
+    },
+    {
+     "from": "b",
+     "to": "c"
+    },
+    {
+     "from": "l",
+     "to": "c"
+    },
+    {
+     "from": "c",
+     "to": "a",
+     "curve": -0.5,
+     "label": "next"
+    }
+   ],
+   "caption": "Circular linked list queue with one pointer, last. The front node A is last->next. A new node goes between C and A, and then last moves to it."
+  },
+  {
+   "t": "code",
+   "code": "struct node { int data; struct node *next; };\nstruct node *last = NULL;        /* points to the REAR node */\n\nvoid enq(int x) {\n    struct node *p = malloc(sizeof *p);\n    p->data = x;\n    if (last == NULL) p->next = p;          /* alone: points to itself */\n    else { p->next = last->next; last->next = p; }\n    last = p;                               /* new rear */\n}\nint deq(void) {                             /* call only if last != NULL */\n    struct node *f = last->next;            /* the front node */\n    int x = f->data;\n    if (f == last) last = NULL;             /* it was the only node */\n    else last->next = f->next;\n    free(f);\n    return x;\n}"
+  },
+  {
+   "t": "h",
+   "text": "Relatives of the queue"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Deque** (double-ended queue): insert and delete at both ends. It can act as a stack or as a queue.",
+    "**Input-restricted deque**: insert at one end only, delete at both. **Output-restricted deque**: delete at one end only, insert at both.",
+    "**Priority queue**: the item with the best priority leaves first, not the oldest. It is usually built with a binary heap, where insert and remove take O(log n)."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "A queue from two stacks, and a stack from two queues"
+  },
+  {
+   "t": "p",
+   "text": "**Queue from two stacks.** Call the stacks In and Out. Enqueue: push on In. Dequeue: if Out is empty, pop everything from In and push it on Out; then pop Out. Moving the items reverses their order, so the oldest comes to the top. That is FIFO."
+  },
+  {
+   "t": "p",
+   "text": "One dequeue can cost O(n). But each item is pushed at most twice and popped at most twice in its life. So m operations cost O(m) in total. We say each operation is O(1) **amortised**, which means on average over any long run."
+  },
+  {
+   "t": "p",
+   "text": "**Stack from two queues.** A queue keeps the order, so moving items from one queue to another does not reverse anything. You must work for it. To pop, move all items except the last one into the other queue, and then remove that last one. So one of the two operations (push or pop, depending on the design) costs O(n)."
+  },
+  {
+   "t": "example",
+   "title": "count the stack operations",
+   "problem": "A queue is built from stacks In and Out as above. Run: enqueue a, b, c; dequeue; enqueue d; dequeue; dequeue; enqueue e; dequeue; dequeue. Find the output, and the total number of pushes on both stacks.",
+   "steps": [
+    "Enqueue a, b, c: 3 pushes on In.",
+    "Dequeue: Out is empty. Move c, b, a to Out: 3 pushes. Pop a. Out now holds b on top of c.",
+    "Enqueue d: 1 push on In.",
+    "Dequeue twice: Out is not empty, so pop b, then pop c. No push.",
+    "Enqueue e: 1 push on In. In holds e on top of d.",
+    "Dequeue: Out is empty. Move e, then d: 2 pushes. Pop d. The last dequeue pops e.",
+    "Total: 3 + 3 + 1 + 1 + 2 = 10. This agrees with 2 pushes for each of the 5 items."
+   ],
+   "answer": "Output a, b, c, d, e with 10 pushes"
+  },
+  {
+   "t": "h",
+   "text": "Check yourself"
+  },
+  {
+   "t": "check",
+   "q": "A circular queue uses 12 cells and keeps one free. front = 9 (first item), rear = 4 (next free cell). How many items are there, and how many more can be added?",
+   "a": "Items = (4 - 9 + 12) mod 12 = 7. The capacity is 11, so 4 more can be added."
+  },
+  {
+   "t": "check",
+   "q": "The same numbers, front = 9 and rear = 4 with 12 cells, but now rear is the index of the last item. How many items are there?",
+   "a": "One more than before: (4 - 9 + 1 + 12) mod 12 = 8. Count the cells: 9, 10, 11, 0, 1, 2, 3, 4. That is 8."
+  },
+  {
+   "t": "check",
+   "q": "A circular linked list has only one external pointer. Where should it point so that enqueue and dequeue are both O(1)?",
+   "a": "To the rear node. The front is then rear->next. Enqueue inserts after the rear, and dequeue removes the node after the rear."
+  }
+ ]
+}

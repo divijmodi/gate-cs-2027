@@ -1,0 +1,1210 @@
+{
+ "id": "disc-propositional",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "1. The problem logic solves"
+  },
+  {
+   "t": "p",
+   "text": "English is loose. \"You can have tea or coffee\" usually means one of them. \"Bring a pen or a pencil\" is fine if you bring both. A computer, a proof or an exam question cannot live with such doubt. Propositional logic gives each joining word one fixed meaning, so you can **calculate** whether a statement is true, the way you calculate 3 + 4."
+  },
+  {
+   "t": "p",
+   "text": "The basic object is a **proposition**: a statement that is either true (T) or false (F), and never both. \"7 is prime\" is a proposition (true). \"2 + 2 = 5\" is also one (false). \"Close the door\" is a command and \"Is it raining?\" is a question, so they are not propositions. \"x > 3\" is not one either, because it has no truth value until you know x. The next chapter handles such statements."
+  },
+  {
+   "t": "p",
+   "text": "We give propositions short names such as p, q, r. These are variables that hold T or F."
+  },
+  {
+   "t": "h",
+   "text": "2. The connectives"
+  },
+  {
+   "t": "p",
+   "text": "A **connective** builds a bigger formula from smaller ones. A **truth table** lists every possible input row and the result, so it is the complete definition of a connective."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Symbol",
+    "Read as",
+    "True when"
+   ],
+   "rows": [
+    [
+     "¬p",
+     "not p (negation)",
+     "p is false"
+    ],
+    [
+     "p ∧ q",
+     "p and q",
+     "both are true"
+    ],
+    [
+     "p ∨ q",
+     "p or q (inclusive)",
+     "at least one is true"
+    ],
+    [
+     "p ⊕ q",
+     "either p or q, not both (XOR)",
+     "the two values differ"
+    ],
+    [
+     "p → q",
+     "if p then q (implication)",
+     "every case except p true, q false"
+    ],
+    [
+     "p ↔ q",
+     "p if and only if q",
+     "the two values are the same"
+    ]
+   ]
+  },
+  {
+   "t": "table",
+   "head": [
+    "p",
+    "q",
+    "p ∧ q",
+    "p ∨ q",
+    "p ⊕ q",
+    "p → q",
+    "p ↔ q"
+   ],
+   "rows": [
+    [
+     "T",
+     "T",
+     "T",
+     "T",
+     "F",
+     "T",
+     "T"
+    ],
+    [
+     "T",
+     "F",
+     "F",
+     "T",
+     "T",
+     "F",
+     "F"
+    ],
+    [
+     "F",
+     "T",
+     "F",
+     "T",
+     "T",
+     "T",
+     "F"
+    ],
+    [
+     "F",
+     "F",
+     "F",
+     "F",
+     "F",
+     "T",
+     "T"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Two more connectives appear in papers. **NAND** (↑) is the negation of AND: p ↑ q is false only when both are true. **NOR** (↓) is the negation of OR: p ↓ q is true only when both are false. Books also use other signs: ⇒ or ⊃ for →, ⇔ for ↔, and ~, ! or a bar for ¬. They mean the same."
+  },
+  {
+   "t": "p",
+   "text": "With n variables, each can be T or F, so there are 2·2·...·2 = 2ⁿ rows. A formula is decided by what it says in each row. Each of the 2ⁿ rows can be filled with T or F, so there are 2^(2ⁿ) different Boolean functions. For n = 2 that is 4 rows and 16 functions. For n = 3 it is 8 rows and 256 functions."
+  },
+  {
+   "t": "formula",
+   "text": "n variables: 2ⁿ rows, 2^(2ⁿ) different Boolean functions",
+   "where": "n = number of distinct variables. Two formulas that look different but have the same column count as one function."
+  },
+  {
+   "t": "p",
+   "text": "When brackets are missing, use this order: ¬ first, then ∧, then ∨, then →, then ↔. A tree shows the order clearly. You evaluate from the leaves up to the root."
+  },
+  {
+   "t": "tree",
+   "root": {
+    "label": "→",
+    "hl": true,
+    "children": [
+     {
+      "label": "∨",
+      "children": [
+       {
+        "label": "¬",
+        "children": [
+         {
+          "label": "p"
+         }
+        ]
+       },
+       {
+        "label": "q"
+       }
+      ]
+     },
+     {
+      "label": "∧",
+      "children": [
+       {
+        "label": "q"
+       },
+       {
+        "label": "r"
+       }
+      ]
+     }
+    ]
+   },
+   "caption": "Tree of ¬p ∨ q → q ∧ r. The root → is done last; it is called the main connective. ¬ is stuck only to p, not to the whole left side."
+  },
+  {
+   "t": "h",
+   "text": "3. Implication: the connective that costs marks"
+  },
+  {
+   "t": "p",
+   "text": "Think of p → q as a **promise**: \"If you clear the test, I will buy you a phone.\" When is the promise broken? Only when you clear the test and get no phone. If you do not clear the test, I have broken nothing, whether or not you get a phone. A promise that is not broken counts as true. So p → q is false in exactly one row: p true, q false."
+  },
+  {
+   "t": "p",
+   "text": "This gives the most useful rewrite in the topic. \"The promise is not broken\" means \"either p did not happen, or q did happen\":"
+  },
+  {
+   "t": "formula",
+   "text": "p → q  ≡  ¬p ∨ q",
+   "where": "Always valid. ≡ means \"same truth value in every row\"."
+  },
+  {
+   "t": "p",
+   "text": "From this you get the negation. By De Morgan (Section 4), ¬(¬p ∨ q) is p ∧ ¬q. In words: the promise is broken when you cleared the test **and** there is no phone. Notice that the negation of an \"if\" is not another \"if\"."
+  },
+  {
+   "t": "formula",
+   "text": "¬(p → q)  ≡  p ∧ ¬q",
+   "where": "Always valid. A common wrong answer is p → ¬q."
+  },
+  {
+   "t": "p",
+   "text": "Three relatives of p → q get mixed up. The **converse** swaps the sides: q → p. The **inverse** negates both sides: ¬p → ¬q. The **contrapositive** does both: ¬q → ¬p."
+  },
+  {
+   "t": "graph",
+   "gapX": 270,
+   "gapY": 110,
+   "nodes": [
+    {
+     "id": "a",
+     "label": "p → q\noriginal",
+     "x": 0,
+     "y": 0,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "b",
+     "label": "¬q → ¬p\ncontrapositive",
+     "x": 1,
+     "y": 0,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "c",
+     "label": "q → p\nconverse",
+     "x": 0,
+     "y": 1,
+     "shape": "box"
+    },
+    {
+     "id": "d",
+     "label": "¬p → ¬q\ninverse",
+     "x": 1,
+     "y": 1,
+     "shape": "box"
+    }
+   ],
+   "edges": [
+    {
+     "from": "a",
+     "to": "b",
+     "label": "same",
+     "dir": false,
+     "hl": true
+    },
+    {
+     "from": "c",
+     "to": "d",
+     "label": "same",
+     "dir": false,
+     "hl": true
+    },
+    {
+     "from": "a",
+     "to": "c",
+     "label": "NOT same",
+     "dir": false,
+     "dash": true
+    },
+    {
+     "from": "b",
+     "to": "d",
+     "label": "NOT same",
+     "dir": false,
+     "dash": true
+    }
+   ],
+   "caption": "The four relatives form two pairs. The original equals the contrapositive. The converse equals the inverse. The two pairs are not equal to each other."
+  },
+  {
+   "t": "p",
+   "text": "Why is the contrapositive the same? p → q is broken only by \"p true, q false\". ¬q → ¬p is broken only by \"¬q true, ¬p false\", which is again \"q false, p true\". Same single bad row, so same formula. The converse is broken by \"q true, p false\", a different row."
+  },
+  {
+   "t": "h",
+   "text": "3a. English to logic"
+  },
+  {
+   "t": "p",
+   "text": "Many phrases mean the same p → q. Do not learn them as sounds. Ask: \"**which case is forbidden?**\""
+  },
+  {
+   "t": "table",
+   "head": [
+    "English",
+    "Logic",
+    "Why"
+   ],
+   "rows": [
+    [
+     "if p then q; q if p; q whenever p; q unless ¬p",
+     "p → q",
+     "forbidden: p without q"
+    ],
+    [
+     "p only if q",
+     "p → q",
+     "p cannot happen without q"
+    ],
+    [
+     "q is necessary for p",
+     "p → q",
+     "no p without q"
+    ],
+    [
+     "p is sufficient for q",
+     "p → q",
+     "p alone guarantees q"
+    ],
+    [
+     "p unless q",
+     "¬q → p, which is p ∨ q",
+     "if q does not happen, p does"
+    ],
+    [
+     "p if and only if q; p is necessary and sufficient for q",
+     "p ↔ q",
+     "both directions"
+    ],
+    [
+     "p but q",
+     "p ∧ q",
+     "\"but\" is just \"and\" with surprise"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "More phrases that appear in questions:"
+  },
+  {
+   "t": "table",
+   "head": [
+    "English",
+    "Logic"
+   ],
+   "rows": [
+    [
+     "q when p; q follows from p; p implies q",
+     "p → q"
+    ],
+    [
+     "p only when q",
+     "p → q"
+    ],
+    [
+     "neither p nor q",
+     "¬p ∧ ¬q, same as ¬(p ∨ q)"
+    ],
+    [
+     "not both p and q",
+     "¬(p ∧ q), same as ¬p ∨ ¬q"
+    ],
+    [
+     "p or q, but not both",
+     "p ⊕ q"
+    ],
+    [
+     "p even if q; p whether or not q",
+     "p (q plays no role)"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Take \"You get the job only if you pass the interview.\" It forbids \"job without passing\", so it is job → pass. It does **not** promise a job to everyone who passes. The word \"if\" alone points at the condition, but \"only if\" points at the result."
+  },
+  {
+   "t": "example",
+   "title": "Translate and negate",
+   "problem": "Let s = \"the server is up\", b = \"backup is running\", a = \"an alert is sent\". Write \"An alert is sent if the server is not up, unless the backup is running\" in logic, and then negate it.",
+   "steps": [
+    "Handle \"unless\" first. \"X unless b\" means ¬b → X, that is, if the backup is not running then X.",
+    "X is \"an alert is sent if the server is not up\", which is ¬s → a.",
+    "Together: ¬b → (¬s → a). By exportation (Section 4) this is (¬b ∧ ¬s) → a.",
+    "To negate an implication, keep the left side and negate the right side: (¬b ∧ ¬s) ∧ ¬a.",
+    "Read it back: backup not running, server not up, and still no alert. That is exactly the failure the rule forbids."
+   ],
+   "answer": "(¬b ∧ ¬s) → a; its negation is ¬b ∧ ¬s ∧ ¬a"
+  },
+  {
+   "t": "h",
+   "text": "4. Equivalences: algebra for logic"
+  },
+  {
+   "t": "p",
+   "text": "Two formulas are **logically equivalent** (≡) when their columns match in every row. Then you may replace one by the other anywhere. These laws are worth knowing with their reasons."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Law",
+    "Formula",
+    "Why it is true"
+   ],
+   "rows": [
+    [
+     "De Morgan",
+     "¬(p ∧ q) ≡ ¬p ∨ ¬q",
+     "\"Not both\" means at least one fails"
+    ],
+    [
+     "De Morgan",
+     "¬(p ∨ q) ≡ ¬p ∧ ¬q",
+     "\"Neither\" means both fail"
+    ],
+    [
+     "Distribution",
+     "p ∧ (q ∨ r) ≡ (p ∧ q) ∨ (p ∧ r)",
+     "p is there, with q or with r"
+    ],
+    [
+     "Distribution",
+     "p ∨ (q ∧ r) ≡ (p ∨ q) ∧ (p ∨ r)",
+     "works too, unlike + over × in numbers"
+    ],
+    [
+     "Absorption",
+     "p ∨ (p ∧ q) ≡ p; p ∧ (p ∨ q) ≡ p",
+     "the second part adds nothing new"
+    ],
+    [
+     "Exportation",
+     "(p ∧ q) → r ≡ p → (q → r)",
+     "both say: once p and q hold, r holds"
+    ],
+    [
+     "Joining, same result",
+     "(p → r) ∧ (q → r) ≡ (p ∨ q) → r",
+     "whichever of p, q happens, r follows"
+    ],
+    [
+     "Joining, same condition",
+     "(p → q) ∧ (p → r) ≡ p → (q ∧ r)",
+     "p gives both"
+    ],
+    [
+     "Biconditional",
+     "p ↔ q ≡ (p → q) ∧ (q → p) ≡ ¬(p ⊕ q)",
+     "same value = not different"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The small laws below look obvious, but every simplification uses them. T and F here are the constants \"always true\" and \"always false\"."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Law",
+    "For ∧",
+    "For ∨"
+   ],
+   "rows": [
+    [
+     "Identity",
+     "p ∧ T ≡ p",
+     "p ∨ F ≡ p"
+    ],
+    [
+     "Domination",
+     "p ∧ F ≡ F",
+     "p ∨ T ≡ T"
+    ],
+    [
+     "Idempotent",
+     "p ∧ p ≡ p",
+     "p ∨ p ≡ p"
+    ],
+    [
+     "Complement",
+     "p ∧ ¬p ≡ F",
+     "p ∨ ¬p ≡ T"
+    ],
+    [
+     "Double negation",
+     "¬(¬p) ≡ p",
+     "the same"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "With arrows and XOR: T → p ≡ p, F → p ≡ T, p → T ≡ T, **p → F ≡ ¬p**, p → ¬p ≡ ¬p. And p ⊕ p ≡ F, p ⊕ F ≡ p, p ⊕ T ≡ ¬p."
+  },
+  {
+   "t": "example",
+   "title": "Simplify with laws",
+   "problem": "Simplify (i) (p → q) ∧ (p → ¬q) and (ii) (p ∧ ¬q) ∨ (p ∧ q) ∨ (¬p ∧ q).",
+   "steps": [
+    "(i) Same condition p in both, so join: p → (q ∧ ¬q).",
+    "q ∧ ¬q ≡ F, so this is p → F, which is ¬p. In words: if p leads to both q and not q, p cannot be true.",
+    "(ii) Take p out of the first two parts: p ∧ (¬q ∨ q) ≡ p ∧ T ≡ p.",
+    "Now p ∨ (¬p ∧ q). Distribute: (p ∨ ¬p) ∧ (p ∨ q) ≡ T ∧ (p ∨ q) ≡ p ∨ q."
+   ],
+   "answer": "(i) ¬p   (ii) p ∨ q"
+  },
+  {
+   "t": "note",
+   "title": "Careful with the joining law",
+   "text": "(p → r) ∧ (q → r) has **OR** on the left after joining, not AND. If you write (p ∧ q) → r you get a weaker formula: it says nothing when only p is true. In fact (p ∧ q) → r equals (p → r) **∨** (q → r)."
+  },
+  {
+   "t": "p",
+   "text": "Which connectives let you move brackets? ∧, ∨, ⊕ and ↔ are all commutative and associative. Implication is neither. Compare the two bracketings when all of p, q, r are false: (p → q) → r is (T) → F = F, but p → (q → r) starts with F on the left, so it is T."
+  },
+  {
+   "t": "table",
+   "head": [
+    "p",
+    "q",
+    "r",
+    "(p → q) → r",
+    "p → (q → r)"
+   ],
+   "rows": [
+    [
+     "T",
+     "T",
+     "T",
+     "T",
+     "T"
+    ],
+    [
+     "T",
+     "T",
+     "F",
+     "F",
+     "F"
+    ],
+    [
+     "T",
+     "F",
+     "T",
+     "T",
+     "T"
+    ],
+    [
+     "T",
+     "F",
+     "F",
+     "T",
+     "T"
+    ],
+    [
+     "F",
+     "T",
+     "T",
+     "T",
+     "T"
+    ],
+    [
+     "F",
+     "T",
+     "F",
+     "F",
+     "T"
+    ],
+    [
+     "F",
+     "F",
+     "T",
+     "T",
+     "T"
+    ],
+    [
+     "F",
+     "F",
+     "F",
+     "F",
+     "T"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The table shows (p → q) → r true in 5 rows and p → (q → r) true in 7 rows. When brackets are missing in a chain of arrows, the usual reading is from the right: p → q → r means p → (q → r)."
+  },
+  {
+   "t": "h",
+   "text": "5. Tautology, contradiction, contingency"
+  },
+  {
+   "t": "p",
+   "text": "Now sort formulas by their final column. A **tautology** (also called valid) is T in every row, like p ∨ ¬p. A **contradiction** (unsatisfiable) is F in every row, like p ∧ ¬p. A **contingency** has both T and F. A formula is **satisfiable** if at least one row is T, so tautologies and contingencies are both satisfiable."
+  },
+  {
+   "t": "cells",
+   "tight": true,
+   "rows": [
+    {
+     "label": "Number of T rows",
+     "cells": [
+      {
+       "v": "none",
+       "w": 1
+      },
+      {
+       "v": "some, not all",
+       "w": 1.4
+      },
+      {
+       "v": "all",
+       "w": 1
+      }
+     ]
+    },
+    {
+     "label": "Name",
+     "cells": [
+      {
+       "v": "contradiction",
+       "w": 1
+      },
+      {
+       "v": "contingency",
+       "w": 1.4
+      },
+      {
+       "v": "tautology",
+       "w": 1,
+       "hl": true
+      }
+     ]
+    },
+    {
+     "label": "Satisfiable?",
+     "cells": [
+      {
+       "v": "no",
+       "w": 1
+      },
+      {
+       "v": "yes",
+       "w": 1.4
+      },
+      {
+       "v": "yes",
+       "w": 1,
+       "hl": true
+      }
+     ]
+    },
+    {
+     "label": "Its negation is",
+     "cells": [
+      {
+       "v": "tautology",
+       "w": 1
+      },
+      {
+       "v": "contingency",
+       "w": 1.4
+      },
+      {
+       "v": "contradiction",
+       "w": 1,
+       "hl": true
+      }
+     ]
+    }
+   ],
+   "caption": "Every formula falls in exactly one column. Negation flips the whole final column, so it swaps the left and right groups and keeps the middle."
+  },
+  {
+   "t": "p",
+   "text": "The last line gives a key fact: **a formula is valid exactly when its negation is unsatisfiable.** This is how automatic provers work: they negate the goal and look for a conflict."
+  },
+  {
+   "t": "h",
+   "text": "5a. The fast test: try to break it"
+  },
+  {
+   "t": "p",
+   "text": "A full table for 4 variables has 16 rows. For a formula whose main connective is →, there is a quicker way. It can only fail as T → F. So assume the left is T and the right is F, and see what this forces. If every value was forced and you hit a conflict, no failing row exists, so it is a tautology. If at some point nothing more is forced, choose a value for one variable and go on; if that ends in a conflict, go back and try the other value. Only when all choices end in a conflict is it a tautology. If the values settle without a conflict, you have found a failing row."
+  },
+  {
+   "t": "example",
+   "title": "Break test with four variables",
+   "problem": "Is ((p → q) ∧ (r → s) ∧ (p ∨ r)) → (q ∨ s) a tautology?",
+   "steps": [
+    "Assume the right side q ∨ s is F. An OR is F only when both parts are F, so q = F and s = F.",
+    "Assume the left side is T. An AND is T only when all three parts are T.",
+    "p → q is T with q = F, so p must be F.",
+    "r → s is T with s = F, so r must be F.",
+    "But p ∨ r must be T, and we have p = F, r = F. Conflict.",
+    "No row can make it fail."
+   ],
+   "answer": "Yes, it is a tautology"
+  },
+  {
+   "t": "graph",
+   "gapX": 175,
+   "gapY": 85,
+   "nodes": [
+    {
+     "id": "s",
+     "label": "assume\nleft T, right F",
+     "x": 1,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "q",
+     "label": "q = F, s = F",
+     "x": 1,
+     "y": 1,
+     "shape": "box"
+    },
+    {
+     "id": "p",
+     "label": "p = F",
+     "x": 0.2,
+     "y": 2,
+     "shape": "box"
+    },
+    {
+     "id": "r",
+     "label": "r = F",
+     "x": 1.8,
+     "y": 2,
+     "shape": "box"
+    },
+    {
+     "id": "c",
+     "label": "p ∨ r = F\nbut must be T",
+     "x": 1,
+     "y": 3,
+     "shape": "box",
+     "hl": true
+    }
+   ],
+   "edges": [
+    {
+     "from": "s",
+     "to": "q"
+    },
+    {
+     "from": "q",
+     "to": "p",
+     "label": "p → q is T"
+    },
+    {
+     "from": "q",
+     "to": "r",
+     "label": "r → s is T"
+    },
+    {
+     "from": "p",
+     "to": "c"
+    },
+    {
+     "from": "r",
+     "to": "c"
+    }
+   ],
+   "caption": "The break test as a chain of forced values. Both branches meet in a conflict, so no counterexample exists."
+  },
+  {
+   "t": "p",
+   "text": "A second quick method: **substitute one variable**. Put p = T and simplify, then put p = F and simplify. If both results are always T, the formula is a tautology. Try ((p → q) → p) → p. With p = T the last part is \"something → T\", which is T. With p = F: p → q is T, so (T → F) is F, and F → F is T. Both give T, so it is a tautology. This method works for every formula, not just for →."
+  },
+  {
+   "t": "h",
+   "text": "6. Arguments and rules of inference"
+  },
+  {
+   "t": "p",
+   "text": "An **argument** has premises (what you are given) and a conclusion. It is **valid** when no row makes all premises true and the conclusion false. In one formula: (premise 1 ∧ premise 2 ∧ ...) → conclusion must be a tautology. So the break test applies directly."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Rule",
+    "From",
+    "You get"
+   ],
+   "rows": [
+    [
+     "Modus ponens",
+     "p, p → q",
+     "q"
+    ],
+    [
+     "Modus tollens",
+     "¬q, p → q",
+     "¬p"
+    ],
+    [
+     "Hypothetical syllogism",
+     "p → q, q → r",
+     "p → r"
+    ],
+    [
+     "Disjunctive syllogism",
+     "p ∨ q, ¬p",
+     "q"
+    ],
+    [
+     "Resolution",
+     "p ∨ q, ¬p ∨ r",
+     "q ∨ r"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Four simple rules complete the list. **Simplification**: from p ∧ q you get p. **Conjunction**: from p and q you get p ∧ q. **Addition**: from p you get p ∨ q, for any q. **Proof by cases**: from p ∨ q, p → r and q → r you get r."
+  },
+  {
+   "t": "p",
+   "text": "Resolution looks strange but has a simple reason. p is either T or F. If p is T, then ¬p ∨ r forces r. If p is F, then p ∨ q forces q. Either way q or r is true. The others are close relatives: modus ponens, for example, is resolution of p with ¬p ∨ q."
+  },
+  {
+   "t": "note",
+   "title": "Two famous fakes",
+   "text": "From p → q and q you cannot get p (**affirming the consequent**). From p → q and ¬p you cannot get ¬q (**denying the antecedent**). \"If it rains, the road is wet. The road is wet.\" A water tanker may have done it. Both fail in the row p = F, q = T."
+  },
+  {
+   "t": "example",
+   "title": "Is the argument valid?",
+   "problem": "Premises: \"If the code has a race, the test fails.\" \"If the disk is full, the test fails.\" Conclusion: \"If the code has a race, the disk is full.\"",
+   "steps": [
+    "Let p = race, q = test fails, r = disk full. The argument is ((p → q) ∧ (r → q)) → (p → r).",
+    "Break it: the conclusion p → r is F only when p = T and r = F.",
+    "Premise p → q must be T with p = T, so q = T.",
+    "Premise r → q is F → T, which is T. No conflict.",
+    "The row p = T, q = T, r = F makes both premises true and the conclusion false."
+   ],
+   "answer": "Not valid; counterexample: race, test fails, disk not full"
+  },
+  {
+   "t": "example",
+   "title": "Derive a conclusion step by step",
+   "problem": "Premises: p → q, ¬q ∨ r, ¬r, p ∨ s. What follows about s?",
+   "steps": [
+    "From ¬r and ¬q ∨ r: disjunctive syllogism gives ¬q.",
+    "From ¬q and p → q: modus tollens gives ¬p.",
+    "From ¬p and p ∨ s: disjunctive syllogism gives s."
+   ],
+   "answer": "s must be true"
+  },
+  {
+   "t": "note",
+   "title": "Consistent premises",
+   "text": "A set of formulas is **consistent** if at least one row makes all of them true together. If premises are inconsistent, no row makes them all true, so nothing can break the argument: every conclusion counts as valid, even a silly one."
+  },
+  {
+   "t": "p",
+   "text": "You can also chain resolution to show that a set of clauses can never all be true. (A **clause** is an OR of variables or negated variables.) Take p ∨ q, ¬p ∨ r, ¬q ∨ r and ¬r."
+  },
+  {
+   "t": "graph",
+   "gapX": 150,
+   "gapY": 90,
+   "nodes": [
+    {
+     "id": "a",
+     "label": "p ∨ q",
+     "x": 0,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "b",
+     "label": "¬p ∨ r",
+     "x": 1,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "c",
+     "label": "¬q ∨ r",
+     "x": 2,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "d",
+     "label": "¬r",
+     "x": 3,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "e",
+     "label": "q ∨ r",
+     "x": 0.5,
+     "y": 1,
+     "shape": "box"
+    },
+    {
+     "id": "g",
+     "label": "r",
+     "x": 1.25,
+     "y": 2,
+     "shape": "box"
+    },
+    {
+     "id": "z",
+     "label": "empty clause",
+     "x": 2.1,
+     "y": 3,
+     "shape": "box",
+     "hl": true
+    }
+   ],
+   "edges": [
+    {
+     "from": "a",
+     "to": "e"
+    },
+    {
+     "from": "b",
+     "to": "e"
+    },
+    {
+     "from": "e",
+     "to": "g"
+    },
+    {
+     "from": "c",
+     "to": "g"
+    },
+    {
+     "from": "g",
+     "to": "z"
+    },
+    {
+     "from": "d",
+     "to": "z"
+    }
+   ],
+   "caption": "Each step cancels one variable: first p, then q, then r. The empty clause has nothing left that could be true, so the four clauses are unsatisfiable. Hence the first three together prove r."
+  },
+  {
+   "t": "h",
+   "text": "6a. Mathematical induction: a chain of modus ponens"
+  },
+  {
+   "t": "p",
+   "text": "Often you want to prove a statement P(n) for **every** natural number n = 0, 1, 2, ... You cannot check them all. **Induction** needs two things. The **base case**: P(0) is true. The **step**: for every x, P(x) → P(x+1). Now modus ponens runs by itself: P(0) and P(0) → P(1) give P(1); that and P(1) → P(2) give P(2); and so on. It is a row of dominoes."
+  },
+  {
+   "t": "graph",
+   "gapX": 145,
+   "nodes": [
+    {
+     "id": "n0",
+     "label": "P(0)",
+     "x": 0,
+     "y": 0,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "n1",
+     "label": "P(1)",
+     "x": 1,
+     "y": 0,
+     "shape": "box",
+     "hl": false
+    },
+    {
+     "id": "n2",
+     "label": "P(2)",
+     "x": 2,
+     "y": 0,
+     "shape": "box",
+     "hl": false
+    },
+    {
+     "id": "n3",
+     "label": "P(3)",
+     "x": 3,
+     "y": 0,
+     "shape": "box",
+     "hl": false
+    },
+    {
+     "id": "n4",
+     "label": "...",
+     "x": 4,
+     "y": 0,
+     "shape": "box",
+     "hl": false
+    }
+   ],
+   "edges": [
+    {
+     "from": "n0",
+     "to": "n1",
+     "label": "step"
+    },
+    {
+     "from": "n1",
+     "to": "n2",
+     "label": "step"
+    },
+    {
+     "from": "n2",
+     "to": "n3",
+     "label": "step"
+    },
+    {
+     "from": "n3",
+     "to": "n4",
+     "label": "step"
+    }
+   ],
+   "caption": "The base case P(0) starts the chain, and each step passes the truth one place to the right. Every number is reached."
+  },
+  {
+   "t": "p",
+   "text": "A question may change the start or the direction. Do not trust the shape; ask **which numbers are reached**."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Base",
+    "Step (for all x)",
+    "Proved for"
+   ],
+   "rows": [
+    [
+     "P(0)",
+     "P(x) → P(x+1)",
+     "every n ≥ 0"
+    ],
+    [
+     "P(k)",
+     "P(x) → P(x+1)",
+     "only n ≥ k"
+    ],
+    [
+     "P(k)",
+     "P(x) → P(x−1), x ≥ 1",
+     "only 0 to k"
+    ],
+    [
+     "P(0)",
+     "P(x) → P(x+2)",
+     "only even n"
+    ],
+    [
+     "P(0) and P(1)",
+     "P(x) → P(x+2)",
+     "every n ≥ 0"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "In **strong induction** the step may use all earlier cases P(0), ..., P(x) to prove P(x+1). It proves the same kind of result and is handy when a case depends on more than the one before it. If the step looks back two places, it cannot prove P(1) from P(0) alone, so you must prove both P(0) and P(1) as base cases."
+  },
+  {
+   "t": "h",
+   "text": "7. Normal forms: CNF and DNF"
+  },
+  {
+   "t": "p",
+   "text": "A **literal** is a variable or its negation. **DNF** (disjunctive normal form) is an OR of terms, where each term is an AND of literals. **CNF** (conjunctive normal form) is an AND of clauses, where each clause is an OR of literals. Every formula has both forms, and the truth table gives them. (Two special cases: a contradiction has no T row, so use p ∧ ¬p as its DNF; a tautology has no F row, so use p ∨ ¬p as its CNF.)"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**DNF from T rows:** each T row gives one term that is true only in that row. OR them all.",
+    "**CNF from F rows:** each F row gives one clause that is false only in that row, so write every variable with the opposite sign. AND them all."
+   ]
+  },
+  {
+   "t": "example",
+   "title": "Count rows and write the DNF",
+   "problem": "For g = (p → q) ∧ (¬p → r), find how many of the 8 rows make g true, and write its DNF with all three variables in each term.",
+   "steps": [
+    "Split on p. With p = T: the first part says q. In the second part ¬p is F, so ¬p → r is T. So g = q.",
+    "With p = T: q must be T and r is free. That gives 2 rows: (T,T,T) and (T,T,F).",
+    "With p = F: p → q is T, and ¬p → r says r. So r must be T and q is free. That gives 2 rows: (F,T,T) and (F,F,T).",
+    "Total 4 T rows. g is really \"if p then q else r\".",
+    "Write one term for each T row and OR them."
+   ],
+   "answer": "4 rows; DNF: (p ∧ q ∧ r) ∨ (p ∧ q ∧ ¬r) ∨ (¬p ∧ q ∧ r) ∨ (¬p ∧ ¬q ∧ r)"
+  },
+  {
+   "t": "p",
+   "text": "The CNF of the same g comes from its 4 F rows: (T,F,T), (T,F,F), (F,T,F), (F,F,F). Flip every sign: (¬p ∨ q ∨ ¬r) ∧ (¬p ∨ q ∨ r) ∧ (p ∨ ¬q ∨ r) ∧ (p ∨ q ∨ r). These forms, with **all** variables in every part, are called the full or canonical forms. A CNF need not be full. You can also get one with laws: replace → by ¬ and ∨, push ¬ inside with De Morgan, then distribute ∨ over ∧. Here (p → q) ∧ (¬p → r) becomes (¬p ∨ q) ∧ (p ∨ r) at once."
+  },
+  {
+   "t": "h",
+   "text": "8. Which connectives are enough?"
+  },
+  {
+   "t": "p",
+   "text": "A set of connectives is **functionally complete** if it can express every Boolean function. The DNF method just showed that {¬, ∧, ∨} is complete. Now shrink it. Since p ∨ q ≡ ¬(¬p ∧ ¬q), you can drop ∨, so {¬, ∧} is complete. In the same way {¬, ∨} is complete. And p ∨ q ≡ ¬p → q, so {¬, →} is complete too."
+  },
+  {
+   "t": "p",
+   "text": "NAND (not of AND) works alone: p NAND p is ¬p, and negating a NAND gives AND, so you have ¬ and ∧. NOR works alone for the same kind of reason."
+  },
+  {
+   "t": "p",
+   "text": "The NAND recipes: ¬p ≡ p ↑ p,  p ∧ q ≡ (p ↑ q) ↑ (p ↑ q),  p ∨ q ≡ (p ↑ p) ↑ (q ↑ q). Exchange ↑ with ↓ and ∧ with ∨ to get the NOR recipes. Also {→, F} is complete, because p → F ≡ ¬p gives you ¬."
+  },
+  {
+   "t": "p",
+   "text": "To show that a set is **not** complete, find a property its connectives can never destroy. With {∧, ∨}: put T in every variable. T ∧ T = T and T ∨ T = T, so any formula gives T. But ¬p must give F when p = T, so ¬ can never be built. Adding → does not help, because T → T is also T."
+  },
+  {
+   "t": "h",
+   "text": "9. Mistakes to avoid"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "\"p only if q\" is p → q, not q → p.",
+    "\"p unless q\" is p ∨ q, not p → q.",
+    "When p is false, p → q is **true**.",
+    "The negation of p → q is p ∧ ¬q, not p → ¬q.",
+    "A satisfiable formula need not be a tautology. One T row is enough."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Question type",
+    "Shortest safe steps",
+    "When it fails"
+   ],
+   "rows": [
+    [
+     "Translate an English rule",
+     "Find the forbidden case. Write it as A ∧ ¬B, then the rule is A → B",
+     "\"If\" and \"only if\" point opposite ways; do not go by word order"
+    ],
+    [
+     "Is it a tautology?",
+     "Main connective →: assume T → F and force values. Otherwise put p = T, then p = F",
+     "One conflict after a free choice is not enough; try the other choice too"
+    ],
+    [
+     "Which options are equivalent?",
+     "Change every → to ¬ ∨ and compare, or find a row where they differ",
+     "One matching row proves nothing; one different row settles it"
+    ],
+    [
+     "Is the argument valid?",
+     "Make the conclusion F and try to make all premises T",
+     "If you find such a row, stop: it is invalid"
+    ],
+    [
+     "How many rows are true?",
+     "Split on the variable used most, count each half, add",
+     "Do not forget that a free variable doubles the count"
+    ],
+    [
+     "Which induction scheme works?",
+     "List the numbers reached from the base by the step",
+     "A correct step without the right base proves nothing"
+    ]
+   ]
+  },
+  {
+   "t": "summary",
+   "items": [
+    "A proposition is true or false. n variables give 2ⁿ rows and 2^(2ⁿ) different Boolean functions.",
+    "p → q is false only for p true, q false. So p → q ≡ ¬p ∨ q, and its negation is p ∧ ¬q.",
+    "The contrapositive ¬q → ¬p equals p → q. The converse q → p and the inverse ¬p → ¬q do not, but they equal each other.",
+    "\"p only if q\", \"q is necessary for p\" and \"p is sufficient for q\" all mean p → q. \"p unless q\" means p ∨ q.",
+    "De Morgan: ¬(p ∧ q) ≡ ¬p ∨ ¬q and ¬(p ∨ q) ≡ ¬p ∧ ¬q.",
+    "A tautology is true in every row, a contradiction in none, a contingency in some but not all. A formula is satisfiable if at least one row is true, and valid exactly when its negation is unsatisfiable.",
+    "To test a formula with main connective →, assume left true and right false. A conflict in every case means tautology.",
+    "An argument is valid when no row makes all premises true and the conclusion false. Modus ponens, modus tollens and resolution are valid; affirming the consequent and denying the antecedent are not.",
+    "DNF is an OR of ANDs, built from the T rows. CNF is an AND of ORs, built from the F rows with opposite signs.",
+    "{¬,∧}, {¬,∨}, {¬,→}, {NAND} and {NOR} can build every formula. {∧,∨,→} cannot, because it can never turn all-true inputs into F.",
+    "Induction needs a base and a step. Check which numbers the step really reaches from the base."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Check yourself"
+  },
+  {
+   "t": "check",
+   "q": "Write the contrapositive, converse and inverse of \"If a graph is a tree, then it has no cycle.\" Which are certainly true?",
+   "a": "Contrapositive: if it has a cycle, it is not a tree. This is equivalent to the original, so it is true. Converse: if it has no cycle, it is a tree. Inverse: if it is not a tree, it has a cycle. These two are equivalent to each other, and both are false here: two separate vertices have no cycle but are not a tree."
+  },
+  {
+   "t": "check",
+   "q": "How many of the 8 rows make (p ∨ q) ∧ (¬p ∨ q) ∧ (q → r) true?",
+   "a": "The first two clauses resolve to q (whatever p is, q must hold). If q = T both are true. Then q → r forces r = T. p is free, so there are 2 rows."
+  },
+  {
+   "t": "check",
+   "q": "Is {⊕, ¬} functionally complete?",
+   "a": "No. Using only ⊕ and ¬ on p and q you can reach just 8 of the 16 functions: F, p, q, p ⊕ q and their negations. The two constants (F and its negation T) are true in 0 or 4 rows, and the other six are true in exactly 2 of the 4 rows. But p ∧ q is true in 1 row, so ∧ cannot be built."
+  },
+  {
+   "t": "check",
+   "q": "A formula φ is a contingency. Is ¬φ satisfiable? Is φ ∨ ¬φ a tautology?",
+   "a": "Both yes. φ has at least one F row, and ¬φ is T there, so ¬φ is satisfiable. And φ ∨ ¬φ is T in every row for any φ."
+  }
+ ]
+}

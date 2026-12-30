@@ -1,0 +1,254 @@
+{
+ "id": "ga-sequencing",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "The idea"
+  },
+  {
+   "t": "p",
+   "text": "You get four or five sentences in mixed order and must put them back into a sensible paragraph. This is less about taste and more about **links**. A good paragraph is a chain: almost every sentence holds on to the one before it by a small word such as \"he\", \"this\" or \"then\". Find these hooks and the order builds itself."
+  },
+  {
+   "t": "h",
+   "text": "The hooks"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Hook",
+    "What it tells you",
+    "Example"
+   ],
+   "rows": [
+    [
+     "Name, then pronoun",
+     "the noun comes before he, she, it, they",
+     "**Ravi** sat down. **He** was tired."
+    ],
+    [
+     "a, then the",
+     "first mention takes a/an, later ones take the",
+     "**A** man came in. **The** man smiled."
+    ],
+    [
+     "this, that, such + noun",
+     "comes soon after the thing it points to",
+     "It rained for a week. **This rain** filled the lake."
+    ],
+    [
+     "however, but, yet",
+     "needs an earlier statement to oppose",
+     "It was cheap. **However**, it broke."
+    ],
+    [
+     "thus, therefore, hence",
+     "gives a result, so it often stands last",
+     "**Thus** the plan failed."
+    ],
+    [
+     "first, then, later, finally",
+     "order in time",
+     "**Finally**, the bus came."
+    ],
+    [
+     "cause, then effect",
+     "the event comes before its result",
+     "The power failed. The room went dark."
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Why does \"a\" come before \"the\"? \"A man\" introduces somebody new. \"The man\" expects you to know him already. So a sentence with \"the man\" cannot come first if another sentence introduces \"a man\"."
+  },
+  {
+   "t": "h",
+   "text": "What can come first, and what last?"
+  },
+  {
+   "t": "p",
+   "text": "The **first** sentence should stand alone. It names the person, place or topic. If a sentence begins with he, it, this, thus or however, it is leaning on something, so it is a poor opener. The **last** sentence often gives a result, a lesson or a final event."
+  },
+  {
+   "t": "note",
+   "title": "A careful exception",
+   "text": "Sometimes a pronoun points **forward** inside its own sentence: \"When **she** was ten, **Meera** won a prize.\" This sentence can open a paragraph, because it names Meera itself."
+  },
+  {
+   "t": "example",
+   "title": "Four sentences",
+   "problem": "Order these. P: It filled with water after the first monsoon rains. Q: The farmers of a dry village once dug a pond near their fields. R: Thus one small project changed life in the whole village. S: With this water, they could grow a second crop every year.",
+   "steps": [
+    "Opener: P starts with \"It\", R with \"Thus\", and S has \"this water\" and \"they\". All three lean on something. Only Q stands alone, so Q is first.",
+    "\"It\" in P needs a thing that can fill with water: the pond in Q. So Q comes before P.",
+    "\"This water\" in S points to the water in P. So P comes before S.",
+    "R gives the conclusion, and \"one small project\" sums up everything. So R is last.",
+    "Read it once: Q, P, S, R. Every hook has its partner."
+   ],
+   "answer": "Q P S R"
+  },
+  {
+   "t": "graph",
+   "caption": "The hooks of the example. Each arrow goes from a sentence to the one that leans on it.",
+   "nodes": [
+    {
+     "id": "q",
+     "label": "Q\na pond",
+     "x": 0,
+     "y": 0,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "p",
+     "label": "P\nIt filled",
+     "x": 1.6,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "s",
+     "label": "S\nthis water",
+     "x": 3.2,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "r",
+     "label": "R\nThus",
+     "x": 4.8,
+     "y": 0,
+     "shape": "box"
+    }
+   ],
+   "edges": [
+    {
+     "from": "q",
+     "to": "p"
+    },
+    {
+     "from": "p",
+     "to": "s"
+    },
+    {
+     "from": "s",
+     "to": "r"
+    }
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Use the options: one sure pair may be enough"
+  },
+  {
+   "t": "p",
+   "text": "You do not have to build the whole order from nothing. Five sentences have 5 × 4 × 3 × 2 × 1 = 120 orders, but you see only four options. Find **one pair** you are sure of and cross out every option that breaks it. Then use a second pair if needed."
+  },
+  {
+   "t": "example",
+   "title": "Five sentences with options",
+   "problem": "P: Inside it, she found only a pair of shoes. Q: The shop apologised and sent the right item the next morning. R: Meera ordered a laptop online on Monday. S: She called the shop at once and described this mix-up. T: The parcel arrived two days later, but the box felt strangely light. Options: (A) R T P S Q (B) T P R S Q (C) R S T P Q (D) R T S P Q.",
+   "steps": [
+    "Opener: R names Meera and the order. The others use she, it, or \"the parcel\". So R is first, and option B goes.",
+    "Sure pair: \"Inside **it**\" in P needs the box of T. So T comes before P. All of A, C and D pass this test, so we need another pair.",
+    "Second pair: \"**this mix-up**\" in S needs the wrong item, the shoes in P. So P comes before S. In C and D, S comes before P. Both go.",
+    "Check A: she orders, the parcel comes, she finds shoes, she calls, the shop apologises. It reads well."
+   ],
+   "answer": "(A) R T P S Q"
+  },
+  {
+   "t": "graph",
+   "caption": "Testing the options of the example against the hooks. Only option A survives.",
+   "nodes": [
+    {
+     "id": "a",
+     "label": "4 options\nA B C D",
+     "x": 0,
+     "y": 0.5,
+     "shape": "box"
+    },
+    {
+     "id": "b",
+     "label": "R opens:\nB goes out",
+     "x": 1.7,
+     "y": 0.5,
+     "shape": "box"
+    },
+    {
+     "id": "c",
+     "label": "P before S:\nC, D go out",
+     "x": 3.4,
+     "y": 0.5,
+     "shape": "box"
+    },
+    {
+     "id": "d",
+     "label": "A",
+     "x": 4.7,
+     "y": 0.5,
+     "shape": "box",
+     "hl": true
+    }
+   ],
+   "edges": [
+    {
+     "from": "a",
+     "to": "b"
+    },
+    {
+     "from": "b",
+     "to": "c"
+    },
+    {
+     "from": "c",
+     "to": "d"
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The first pair (T before P) did not help here. That is normal. A pair helps only if the options **differ** in it. So glance at the options first and look for hooks between the sentences whose places change."
+  },
+  {
+   "t": "h",
+   "text": "Steps for the exam"
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "Find the opener: the sentence that leans on nothing.",
+    "Underline he, she, it, they, this, such, the, however, thus.",
+    "Make one sure pair. Cross out the options that break it.",
+    "Repeat with a second pair until one option is left.",
+    "Read that order from start to end."
+   ]
+  },
+  {
+   "t": "note",
+   "title": "When a step fails",
+   "text": "If all options begin and end with the same sentences, checking the ends tells you nothing. Go straight to the pairs in the middle."
+  },
+  {
+   "t": "note",
+   "title": "Common traps",
+   "text": "Starting with a sentence that says \"the man\" or \"this\" when nobody has been introduced. Choosing by a feeling about the topic without checking what each pronoun stands for."
+  },
+  {
+   "t": "check",
+   "q": "Which can open a paragraph? (i) However, the bridge was too weak. (ii) An engineer visited the old bridge in March. (iii) This report surprised everyone.",
+   "a": "(ii). It introduces the engineer and leans on nothing. \"However\" needs an earlier statement, and \"this report\" needs a report mentioned before."
+  },
+  {
+   "t": "check",
+   "q": "Order: P: Seeing nobody near, he put it in his pocket. Q: Later, a girl came back crying for her lost coin. R: Arun found a coin on the road. S: On seeing her tears, he returned it.",
+   "a": "R P Q S. R introduces Arun and the coin. P uses \"he\" and \"it\", so it follows R. In P nobody is near, so the girl has not come yet: P is before Q. S says \"her tears\", so it follows Q."
+  },
+  {
+   "t": "check",
+   "q": "Order: P: These tiny plants then feed small fish. Q: Sunlight falls on the surface of a lake. R: The small fish, in turn, become food for larger ones. S: With its help, tiny plants grow in the water.",
+   "a": "Q S P R. \"Its help\" in S means the help of sunlight, so Q comes before S. \"These tiny plants\" in P follows S. \"The small fish\" in R follows P."
+  }
+ ]
+}

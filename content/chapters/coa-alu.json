@@ -1,0 +1,728 @@
+{
+ "id": "coa-alu",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "The problem: one box that can do many operations"
+  },
+  {
+   "t": "p",
+   "text": "Programs need to add, subtract, compare, AND, OR, shift and more. The **arithmetic and logic unit (ALU)** is the part of the CPU that does these. It takes two n-bit inputs A and B and some **select lines** that say which operation is wanted. It gives an n-bit result and a few **flags**, which are single bits that describe the result (for example \"it was zero\")."
+  },
+  {
+   "t": "p",
+   "text": "The ALU has no memory and no clock of its own. It is a combinational circuit: change the inputs, wait for the delay, and the new result appears. The control unit sets the select lines."
+  },
+  {
+   "t": "p",
+   "text": "How would you build it? The key trick is simple. **Do every operation at the same time, then use a multiplexer to pick the one you want.** A multiplexer (MUX) is a switch: its select lines choose which input goes to the output."
+  },
+  {
+   "t": "p",
+   "text": "Signs used in this chapter: B′ is B with every bit inverted (NOT). ⊕ is **XOR**, which is 1 when its two bits differ. In logic formulas + means OR, and two letters side by side mean AND. In arithmetic formulas + is normal addition. **NOR** is OR followed by NOT."
+  },
+  {
+   "t": "h",
+   "text": "Start with one bit: the ALU slice"
+  },
+  {
+   "t": "p",
+   "text": "A 32-bit AND is just 32 separate 1-bit ANDs. Addition is almost the same: each bit position does the same work, but it also receives a carry from the right and gives a carry to the left. So we design **one slice** for one bit and copy it n times. The adder part is a **full adder**: it adds three bits and gives a sum bit and a carry bit."
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox='0 0 640 362' width='640' height='362'><defs><marker id='arC1' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' class='ah'/></marker></defs><text x='28' y='45' text-anchor='middle' class=''>Aᵢ</text><text x='28' y='69' text-anchor='middle' class=''>Bᵢ</text><path d='M42 40H150' class='ed'/><path d='M42 64H150' class='ed'/><path d='M150 34h28a18 18 0 0 1 0 36h-28z' class='nd'/><path d='M70 40V304H330' class='ed'/><circle cx='70' cy='40' r='4' class='ah'/><path d='M100 64V270H188' class='ed'/><circle cx='100' cy='64' r='4' class='ah'/><path d='M70 108H157' class='ed'/><circle cx='70' cy='108' r='4' class='ah'/><path d='M100 126H157' class='ed'/><circle cx='100' cy='126' r='4' class='ah'/><path d='M150 99q32.5 0 50 18q-17.5 18 -50 18q12 -18 0 -36z' class='nd'/><path d='M70 173H153' class='ed'/><circle cx='70' cy='173' r='4' class='ah'/><path d='M100 191H153' class='ed'/><circle cx='100' cy='191' r='4' class='ah'/><path d='M153 164q32.5 0 50 18q-17.5 18 -50 18q12 -18 0 -36z' class='nd'/><path d='M146 164q12 18 0 36' class='ed'/><text x='28' y='293' text-anchor='middle' class=''>M</text><path d='M42 288H188' class='ed'/><path d='M188 261q32.5 0 50 18q-17.5 18 -50 18q12 -18 0 -36z' class='nd'/><path d='M181 261q12 18 0 36' class='ed'/><path d='M238 279H330' class='ed'/><rect x='330' y='252' width='96' height='66' rx='4' class='hl'/><text x='378' y='281.5' text-anchor='middle' class='th'>Full</text><text x='378' y='298.5' text-anchor='middle' class='th'>adder</text><path d='M378 218V251' class='ed' marker-end='url(#arC1)'/><text x='378' y='211' text-anchor='middle' class='el'>Cᵢ (carry in)</text><path d='M378 318V350' class='ed' marker-end='url(#arC1)'/><text x='392' y='347' text-anchor='start' class='el'>Cᵢ₊₁ (carry out)</text><path d='M196 52H470' class='ed'/><path d='M200 117H440V92H470' class='ed'/><path d='M203 182H456V132H470' class='ed'/><path d='M426 285H462V172H470' class='ed'/><path d='M470 30L544 59.879999999999995V166.12L470 196z' class='nd'/><text x='507' y='109.5' text-anchor='middle' class=''>4×1</text><text x='507' y='126.5' text-anchor='middle' class=''>MUX</text><text x='482' y='57' text-anchor='middle' class='el'>0</text><text x='482' y='97' text-anchor='middle' class='el'>1</text><text x='482' y='137' text-anchor='middle' class='el'>2</text><text x='482' y='177' text-anchor='middle' class='el'>3</text><path d='M544 113H590' class='ed' marker-end='url(#arC1)'/><text x='612' y='118' text-anchor='middle' class=''>Fᵢ</text><path d='M507 226V182' class='ed' marker-end='url(#arC1)'/><text x='507' y='245' text-anchor='middle' class='el'>S₁ S₀</text><text x='222' y='45' text-anchor='middle' class='el'>AND</text><text x='222' y='110' text-anchor='middle' class='el'>OR</text><text x='226' y='175' text-anchor='middle' class='el'>XOR</text><text x='276' y='271' text-anchor='middle' class='el'>Y</text></svg>",
+   "caption": "One bit of an ALU. All four results are computed at the same time. S₁S₀ choose which one leaves. M decides whether the adder gets Bᵢ or its complement."
+  },
+  {
+   "t": "p",
+   "text": "Follow the figure. Aᵢ and Bᵢ go to an AND gate, an OR gate, an XOR gate and the full adder. The MUX has four inputs, so it needs two select lines: 0 gives AND, 1 gives OR, 2 gives XOR, 3 gives the sum. The gates that were not chosen still work, but nobody looks at their output."
+  },
+  {
+   "t": "graph",
+   "gapX": 124,
+   "gapY": 80,
+   "nodes": [
+    {
+     "id": "c",
+     "label": "M",
+     "x": 0,
+     "y": 0
+    },
+    {
+     "id": "s0",
+     "label": "Slice 0",
+     "x": 1,
+     "y": 0,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "s1",
+     "label": "Slice 1",
+     "x": 2,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "s2",
+     "label": "Slice 2",
+     "x": 3,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "s3",
+     "label": "Slice 3",
+     "x": 4,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "o",
+     "label": "Cout",
+     "x": 5,
+     "y": 0
+    },
+    {
+     "id": "f0",
+     "label": "F₀",
+     "x": 1,
+     "y": 1
+    },
+    {
+     "id": "f1",
+     "label": "F₁",
+     "x": 2,
+     "y": 1
+    },
+    {
+     "id": "f2",
+     "label": "F₂",
+     "x": 3,
+     "y": 1
+    },
+    {
+     "id": "f3",
+     "label": "F₃",
+     "x": 4,
+     "y": 1
+    }
+   ],
+   "edges": [
+    {
+     "from": "c",
+     "to": "s0",
+     "label": "C₀"
+    },
+    {
+     "from": "s0",
+     "to": "s1",
+     "label": "C₁",
+     "hl": true
+    },
+    {
+     "from": "s1",
+     "to": "s2",
+     "label": "C₂",
+     "hl": true
+    },
+    {
+     "from": "s2",
+     "to": "s3",
+     "label": "C₃",
+     "hl": true
+    },
+    {
+     "from": "s3",
+     "to": "o",
+     "label": "C₄"
+    },
+    {
+     "from": "s0",
+     "to": "f0"
+    },
+    {
+     "from": "s1",
+     "to": "f1"
+    },
+    {
+     "from": "s2",
+     "to": "f2"
+    },
+    {
+     "from": "s3",
+     "to": "f3"
+    }
+   ],
+   "caption": "Four slices make a 4-bit ALU. Slice 0 is the lowest bit. Only the carry (thick lines) connects neighbours. M also goes to the XOR gate inside every slice (not drawn). In logic operations the carry is ignored."
+  },
+  {
+   "t": "h",
+   "text": "What feeds the ALU?"
+  },
+  {
+   "t": "p",
+   "text": "The two inputs are not always two registers. `ADD R1,R2,#5` needs a register and an immediate. A PC-relative branch needs the PC and an offset. So a MUX sits in front of **each** ALU input, and the control unit sets both."
+  },
+  {
+   "t": "graph",
+   "gapX": 195,
+   "gapY": 62,
+   "nodes": [
+    {
+     "id": "r1",
+     "label": "Register A",
+     "x": 0,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "pc",
+     "label": "PC",
+     "x": 0,
+     "y": 1,
+     "shape": "box"
+    },
+    {
+     "id": "r2",
+     "label": "Register B",
+     "x": 0,
+     "y": 2,
+     "shape": "box"
+    },
+    {
+     "id": "im",
+     "label": "Immediate",
+     "x": 0,
+     "y": 3,
+     "shape": "box"
+    },
+    {
+     "id": "ma",
+     "label": "MUX 1",
+     "x": 1,
+     "y": 0.5,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "mb",
+     "label": "MUX 2",
+     "x": 1,
+     "y": 2.5,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "al",
+     "label": "ALU",
+     "x": 2,
+     "y": 1.5,
+     "shape": "box"
+    },
+    {
+     "id": "rz",
+     "label": "Result\nregister",
+     "x": 3,
+     "y": 1.5,
+     "shape": "box"
+    }
+   ],
+   "edges": [
+    {
+     "from": "r1",
+     "to": "ma"
+    },
+    {
+     "from": "pc",
+     "to": "ma"
+    },
+    {
+     "from": "r2",
+     "to": "mb"
+    },
+    {
+     "from": "im",
+     "to": "mb"
+    },
+    {
+     "from": "ma",
+     "to": "al",
+     "label": "input 1"
+    },
+    {
+     "from": "mb",
+     "to": "al",
+     "label": "input 2"
+    },
+    {
+     "from": "al",
+     "to": "rz"
+    }
+   ],
+   "caption": "Each input has its own MUX with its own select line. This is a teaching example; other CPUs connect other sources."
+  },
+  {
+   "t": "p",
+   "text": "The two select lines are **independent**, so every pair is possible: 2 × 2 = 4. Here: A with B (`ADD R1,R2,R3`), A with immediate (`ADD R1,R2,#5`, and the address of a LOAD), PC with immediate (branch target), and PC with B. To answer \"which operand pairs are possible?\", list what each MUX can give and combine every choice of one with every choice of the other. In this figure two immediates are **not** possible, because the immediate is connected to MUX 2 only. If it were connected to both MUXes, they would be."
+  },
+  {
+   "t": "h",
+   "text": "Subtract with the same adder"
+  },
+  {
+   "t": "p",
+   "text": "A second circuit for subtraction would waste space. Use 2's complement instead: −B = B′ + 1, where B′ is B with every bit inverted. So A − B = A + B′ + 1. We need two things: invert B, and add 1."
+  },
+  {
+   "t": "p",
+   "text": "An XOR gate is a controlled inverter: x ⊕ 0 = x and x ⊕ 1 = x′. So put an XOR gate on each bit of B, with a control bit M on the other input. For the extra 1, feed M into the lowest carry input C₀, which is free anyway."
+  },
+  {
+   "t": "formula",
+   "text": "Result = A + (B ⊕ M) + M",
+   "where": "M is copied to all n bits for the XOR. M = 0 gives A + B. M = 1 gives A + B′ + 1 = A − B."
+  },
+  {
+   "t": "h",
+   "text": "More operations from one adder"
+  },
+  {
+   "t": "p",
+   "text": "Now go further. Call the second adder input Y. The adder always computes **A + Y + Cin**. If we can choose Y from a few values, we get many operations. Put a 4×1 MUX in front of each adder bit with inputs B, B′, 0 and 1."
+  },
+  {
+   "t": "p",
+   "text": "Why these four? Y = 0 leaves A alone, so Cin = 1 gives A + 1. Y = all 1s is the number −1 in 2's complement, so the adder gives A − 1. And B′ equals −B − 1, so Y = B′ without the extra carry gives A − B − 1. The table shows all eight cases with 4-bit numbers A = 0110 (6) and B = 0011 (3)."
+  },
+  {
+   "t": "table",
+   "head": [
+    "S₁S₀",
+    "Y",
+    "Cin = 0",
+    "Cin = 1"
+   ],
+   "rows": [
+    [
+     "00",
+     "B",
+     "A + B = 1001",
+     "A + B + 1 = 1010"
+    ],
+    [
+     "01",
+     "B′",
+     "A − B − 1 = 0010",
+     "A − B = 0011"
+    ],
+    [
+     "10",
+     "0000",
+     "A = 0110",
+     "A + 1 = 0111"
+    ],
+    [
+     "11",
+     "1111",
+     "A − 1 = 0101",
+     "A = 0110"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Check one: 6 − 3 − 1 = 2 = 0010. Correct. Note that \"A\" appears twice, so the eight codes give seven different operations."
+  },
+  {
+   "t": "note",
+   "title": "Method for \"which operations are possible?\"",
+   "text": "Write result = A + Y + Cin. List every value that Y can take from the control lines. Try Cin = 0 and Cin = 1 for each. If the circuit has only an XOR on B, then Y can be only B or B′. It can never be 0, so A + 1 is not possible for every B."
+  },
+  {
+   "t": "example",
+   "title": "Give codes to a small ALU",
+   "problem": "Design control codes for an ALU that must do: A+B, A−B, A+1, A−1, AND, OR, XOR, NOT A. Use the Y-MUX above (S₁S₀), the carry Cin, and one more line S₂ that selects the arithmetic part or the logic part.",
+   "steps": [
+    "Arithmetic part: S₂ = 0. S₁S₀ choose Y.",
+    "A+B: Y = B, Cin = 0, so S₂S₁S₀Cin = 0000. A−B: Y = B′, Cin = 1, so 0011.",
+    "A+1: Y = 0, Cin = 1, so 0101. A−1: Y = all 1s, Cin = 0, so 0110.",
+    "Logic part: S₂ = 1. The same two lines S₁S₀ now choose a logic gate: 00 AND, 01 OR, 10 XOR, 11 NOT A. Cin does not matter: write it as x.",
+    "So the codes are 100x, 101x, 110x, 111x.",
+    "Count: 8 operations need at least ⌈log₂ 8⌉ = 3 bits. We use 4 lines. The extra line buys simple hardware: no decoder is needed in front of the slices."
+   ],
+   "answer": "ADD 0000, SUB 0011, INC 0101, DEC 0110, AND 100x, OR 101x, XOR 110x, NOT 111x"
+  },
+  {
+   "t": "formula",
+   "text": "select lines ≥ ⌈log₂(number of operations)⌉",
+   "where": "k encoded select lines can choose at most 2^k operations. 12 operations need 4 lines."
+  },
+  {
+   "t": "h",
+   "text": "Flags: what the result tells us"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Zero (Z):** 1 when all result bits are 0. Circuit: one NOR of all result bits.",
+    "**Negative or Sign (N):** a copy of the most significant bit (MSB) of the result.",
+    "**Carry (C):** the carry out of the MSB. It matters for **unsigned** numbers.",
+    "**Overflow (V):** the signed result does not fit. V = (carry into MSB) ⊕ (carry out of MSB). It matters for **signed** numbers."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Why does the overflow rule work? Overflow in addition can happen only when both adder inputs have the same sign. Two positives have MSBs 0 and 0, so nothing can carry out. If a carry comes in, the sign bit wrongly becomes 1: in = 1, out = 0. Two negatives have MSBs 1 and 1, so they always carry out. If no carry comes in, the sign bit wrongly becomes 0: in = 0, out = 1. In all correct cases the two carries are equal. So \"different carries\" means overflow."
+  },
+  {
+   "t": "p",
+   "text": "A quick test without carries. **Addition** overflows when both numbers have the same sign and the result has the other sign. **Subtraction** A − B overflows only when A and B have different signs and the result does not have the sign of A."
+  },
+  {
+   "t": "h",
+   "text": "Comparing two numbers"
+  },
+  {
+   "t": "p",
+   "text": "To compare A and B, compute A − B and look at the flags. A = B exactly when Z = 1. For signed A < B you may think \"the result is negative, so N = 1\". That is true only if there was no overflow. If overflow happened, the sign bit is wrong, so it must be flipped. Flipping when V = 1 is an XOR."
+  },
+  {
+   "t": "formula",
+   "text": "signed A < B ⟺ N ⊕ V = 1",
+   "where": "After computing A − B in 2's complement."
+  },
+  {
+   "t": "formula",
+   "text": "unsigned A < B ⟺ carry out = 0",
+   "where": "When A − B is done as A + B′ + 1. No carry out means a borrow was needed. (Some real CPUs store the inverted bit and call it borrow. Read the question.)"
+  },
+  {
+   "t": "table",
+   "head": [
+    "After A − B",
+    "Signed",
+    "Unsigned"
+   ],
+   "rows": [
+    [
+     "A = B",
+     "Z = 1",
+     "Z = 1"
+    ],
+    [
+     "A < B",
+     "N ⊕ V = 1",
+     "C = 0"
+    ],
+    [
+     "A ≥ B",
+     "N ⊕ V = 0",
+     "C = 1"
+    ],
+    [
+     "A > B",
+     "N ⊕ V = 0 and Z = 0",
+     "C = 1 and Z = 0"
+    ],
+    [
+     "A ≤ B",
+     "N ⊕ V = 1 or Z = 1",
+     "C = 0 or Z = 1"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "On a CPU with flags, conditional branches use exactly these tests. C is the carry out of A + B′ + 1. If a CPU stores the inverted bit (borrow), swap C = 0 and C = 1 in the last column."
+  },
+  {
+   "t": "example",
+   "title": "One subtraction, two meanings",
+   "problem": "An 8-bit ALU computes A − B with A = 01100100 and B = 11001110. Find N, Z, C, V. Is A < B if the numbers are signed? If they are unsigned?",
+   "steps": [
+    "B′ = 00110001. The adder computes 01100100 + 00110001 + 1.",
+    "Result = 10010110. So N = 1 and Z = 0.",
+    "Carry into the MSB is 1. Carry out of the MSB is 0. So C = 0 and V = 1 ⊕ 0 = 1.",
+    "Signed: N ⊕ V = 0, so A is not less than B. Check: A = 100 and B = −50. Correct. The true answer 150 does not fit in 8 signed bits, so V = 1.",
+    "Unsigned: C = 0, so A < B. Check: A = 100 and B = 206. Correct.",
+    "N alone would say \"signed A < B\", which is wrong."
+   ],
+   "answer": "N=1, Z=0, C=0, V=1. Signed: A ≥ B. Unsigned: A < B."
+  },
+  {
+   "t": "p",
+   "text": "Many CPUs have a \"set if less than\" instruction. The hardware is now easy: subtract, compute N ⊕ V, put this bit in position 0 of the result and put 0 in all other positions."
+  },
+  {
+   "t": "h",
+   "text": "Speed: the carry is the slow part"
+  },
+  {
+   "t": "p",
+   "text": "All logic gates work in parallel, so AND on 64 bits takes the same time as on 1 bit. Addition is different. In a **ripple carry** adder, slice 15 cannot finish until slice 14 gives its carry, which waits for slice 13, and so on. The delay grows in proportion to n, written Θ(n)."
+  },
+  {
+   "t": "p",
+   "text": "A **carry lookahead** adder computes carries directly. For each bit define generate Gᵢ = AᵢBᵢ (this bit makes a carry by itself) and propagate Pᵢ = Aᵢ ⊕ Bᵢ (this bit passes a carry on). Then C₁ = G₀ + P₀C₀, and C₂ = G₁ + P₁G₀ + P₁P₀C₀. C₂ does not wait for C₁. With gates of limited size, blocks are joined in a tree, and the delay is Θ(log n)."
+  },
+  {
+   "t": "example",
+   "title": "Delay of a 16-bit ALU",
+   "problem": "A 16-bit ALU uses ripple carry. The XOR that inverts B takes 3 ns. In a full adder, the carry out is ready 2 ns after its last input and the sum is ready 3 ns after its last input. The output MUX takes 2 ns, and the zero detector takes 4 ns after the result. When are the result and the Z flag ready for a subtraction?",
+   "steps": [
+    "The Y input is ready at 3 ns.",
+    "The carry must pass through slices 0 to 14 to reach slice 15: 15 × 2 = 30 ns. Now 33 ns.",
+    "Slice 15 makes its sum: 33 + 3 = 36 ns.",
+    "Output MUX: 36 + 2 = 38 ns. This is the last result bit.",
+    "Zero detector: 38 + 4 = 42 ns."
+   ],
+   "answer": "Result at 38 ns, Z flag at 42 ns"
+  },
+  {
+   "t": "p",
+   "text": "Of the 42 ns, 30 ns are the carry chain. That is why designers work so hard on it."
+  },
+  {
+   "t": "h",
+   "text": "The shifter"
+  },
+  {
+   "t": "p",
+   "text": "Shifting moves bits left or right. A **logical** shift fills with 0. An **arithmetic** right shift copies the sign bit, so a signed number is divided by a power of 2 (rounded down if it does not divide exactly): 11101000 (−24) shifted right by 2 gives 11111010 (−6). A logical shift would give 00111010 (58). A **rotate** puts the bits that fall out back in at the other end."
+  },
+  {
+   "t": "p",
+   "text": "A left shift by k multiplies by 2^k, as long as the result still fits: 0110 (6) shifted left by 1 is 1100 (12 unsigned). In 4-bit signed numbers 1100 is −4, so there the result does not fit. A left shift always fills with 0."
+  },
+  {
+   "t": "p",
+   "text": "Shifting one place per clock is slow for big shifts. A **barrel shifter** does any amount in one pass. The idea is binary: 5 = 4 + 1. Use one level that shifts by 4 or not, one level for 2 or not, and one for 1 or not. Each bit of the shift amount controls one level. So n bits need log₂ n levels."
+  },
+  {
+   "t": "cells",
+   "rows": [
+    {
+     "label": "Input",
+     "cells": [
+      {
+       "v": "1",
+       "top": "b7",
+       "hl": true
+      },
+      {
+       "v": "1",
+       "top": "b6",
+       "hl": true
+      },
+      {
+       "v": "0",
+       "top": "b5",
+       "hl": true
+      },
+      {
+       "v": "1",
+       "top": "b4",
+       "hl": true
+      },
+      {
+       "v": "0",
+       "top": "b3",
+       "hl": true
+      },
+      {
+       "v": "0",
+       "top": "b2"
+      },
+      {
+       "v": "1",
+       "top": "b1"
+      },
+      {
+       "v": "0",
+       "top": "b0"
+      }
+     ]
+    },
+    {
+     "label": "Level 4: on",
+     "cells": [
+      {
+       "v": "0",
+       "hl": true
+      },
+      {
+       "v": "0"
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "0"
+      },
+      {
+       "v": "1",
+       "hl": true
+      },
+      {
+       "v": "1",
+       "hl": true
+      },
+      {
+       "v": "0",
+       "hl": true
+      },
+      {
+       "v": "1",
+       "hl": true
+      }
+     ]
+    },
+    {
+     "label": "Level 2: off",
+     "cells": [
+      {
+       "v": "0",
+       "hl": true
+      },
+      {
+       "v": "0"
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "0"
+      },
+      {
+       "v": "1",
+       "hl": true
+      },
+      {
+       "v": "1",
+       "hl": true
+      },
+      {
+       "v": "0",
+       "hl": true
+      },
+      {
+       "v": "1",
+       "hl": true
+      }
+     ]
+    },
+    {
+     "label": "Level 1: on",
+     "cells": [
+      {
+       "v": "0"
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "0"
+      },
+      {
+       "v": "1",
+       "hl": true
+      },
+      {
+       "v": "1",
+       "hl": true
+      },
+      {
+       "v": "0",
+       "hl": true
+      },
+      {
+       "v": "1",
+       "hl": true
+      },
+      {
+       "v": "0",
+       "hl": true
+      }
+     ]
+    }
+   ],
+   "caption": "Rotate left by 5 (binary 101) in a barrel rotator. The five highlighted bits at the left end of the input wrap around and finish at the right end."
+  },
+  {
+   "t": "formula",
+   "text": "2×1 MUXes in a barrel rotator = n × log₂ n",
+   "where": "n is a power of 2. Each level needs one 2×1 MUX per bit. For n = 8: 8 × 3 = 24."
+  },
+  {
+   "t": "p",
+   "text": "The same grid of n log₂ n MUXes can also do a **logical shift** in one direction: where no bit is left to take, connect 0 instead of the wrapped bit. An ALU that must shift left, shift right and rotate needs extra gates or MUXes, so use the formula only for one kind of shift."
+  },
+  {
+   "t": "h",
+   "text": "Mistakes to avoid"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "Using the carry flag for signed overflow. Use V.",
+    "Using only N for a signed comparison. Use N ⊕ V.",
+    "Saying an XOR-only slice can do A + 1. Y must be 0 for that.",
+    "Forgetting that M goes to two places: the XOR gates and C₀. If M goes only to the XOR gates, you get A − B − 1."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "**Which operations can this circuit do?** Write Result = (first input) + Y + Cin. List all values of Y and Cin, then compare with the options. An option counts only if it works for **every** A and B.",
+    "**Which operand pairs are possible?** List the inputs of each MUX and combine them freely. Be careful with the word \"only\".",
+    "**Flags.** For A − B do the addition A + B′ + 1 bit by bit; for A + B add directly. Read N and Z from the result, C from the last carry, V from the last two carries. Then check with the decimal values.",
+    "**Select lines or MUX count.** Use ⌈log₂(operations)⌉ for encoded select lines and n log₂ n for a barrel rotator (n a power of 2).",
+    "**Delay.** Follow the longest path: input gates, then the carry chain, then the last sum, then the output MUX. The short rule \"n × carry delay\" fails if the sum delay is different or if the carry is lookahead."
+   ]
+  },
+  {
+   "t": "summary",
+   "items": [
+    "The **ALU** is a combinational circuit. It computes all operations at the same time, and an output MUX picks one. k select lines choose at most 2^k operations.",
+    "It is made of n equal 1-bit **slices**. Only the carry connects them.",
+    "Adder/subtractor: Result = A + (B ⊕ M) + M. M = 0 adds and M = 1 subtracts, because −B = B′ + 1.",
+    "If the second input Y can be B, B′, 0 or all 1s, and Cin can be 0 or 1, you get A+B, A+B+1, A−B−1, A−B, A, A+1 and A−1. With only an XOR on B, A+1 is not possible.",
+    "MUXes in front of the two ALU inputs are independent, so every pair of their sources is possible.",
+    "Flags: Z = NOR of all result bits, N = MSB, C = carry out, V = (carry into MSB) ⊕ (carry out of MSB). C is for unsigned numbers and V for signed.",
+    "After A − B: signed A < B means N ⊕ V = 1. Unsigned A < B means C = 0. A = B means Z = 1.",
+    "Ripple carry has delay Θ(n). Carry lookahead with gates of limited size has delay Θ(log n).",
+    "A logical right shift fills with 0. An arithmetic right shift copies the sign bit. A rotate brings the lost bits back at the other end.",
+    "A **barrel shifter** does any shift in one pass with log₂ n levels. For n a power of 2, a rotator needs n × log₂ n two-input MUXes."
+   ]
+  },
+  {
+   "t": "check",
+   "q": "In the Y-MUX ALU, what does S₁S₀ = 11 with Cin = 1 give, and why?",
+   "a": "Y is all 1s, which is −1. So the result is A − 1 + 1 = A. (The carry out is 1, but the n-bit result is A.)"
+  },
+  {
+   "t": "check",
+   "q": "A 4-bit ALU computes A − B with A = 1101 and B = 0101. Give N, V and C. Is A < B when signed?",
+   "a": "1101 + 1010 + 1 = 1 1000. N = 1, C = 1. The carry into the MSB is also 1, so V = 0. N ⊕ V = 1, so yes: −3 < 5. Unsigned: C = 1, so 13 is not less than 5."
+  },
+  {
+   "t": "check",
+   "q": "How many levels and how many 2×1 MUXes does a 32-bit barrel rotator need?",
+   "a": "log₂ 32 = 5 levels, and 32 × 5 = 160 MUXes."
+  },
+  {
+   "t": "check",
+   "q": "Why can overflow never happen when you add a positive and a negative number?",
+   "a": "The result lies between the two numbers, so it is never larger than the positive one or smaller than the negative one. It always fits."
+  }
+ ]
+}

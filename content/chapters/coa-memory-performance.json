@@ -1,0 +1,572 @@
+{
+ "id": "coa-memory-performance",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "The problem: the CPU is fast, memory is slow"
+  },
+  {
+   "t": "p",
+   "text": "A CPU can finish a simple instruction in less than 1 ns. Main memory (DRAM, the RAM of your computer) needs around 100 ns to give back one item. If the CPU went to main memory for every item, it would spend almost all its time waiting."
+  },
+  {
+   "t": "p",
+   "text": "Fast memory does exist, but it costs a lot per bit, so we can only afford a little of it. The solution is a **memory hierarchy**: a small fast memory near the CPU, a bigger slower one behind it, and so on. We keep the items we need most in the small fast part."
+  },
+  {
+   "t": "cells",
+   "tight": true,
+   "rows": [
+    {
+     "label": "Registers",
+     "cells": [
+      {
+       "v": "bytes\n< 1 ns",
+       "w": 2.2,
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "Cache",
+     "cells": [
+      {
+       "v": "KB to MB\n1 to 40 ns",
+       "w": 3.2,
+       "hl": true
+      }
+     ]
+    },
+    {
+     "label": "Main memory",
+     "cells": [
+      {
+       "v": "GB\nabout 100 ns",
+       "w": 4.4,
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "Secondary storage",
+     "cells": [
+      {
+       "v": "TB (SSD, disk)\n0.1 ms to 10 ms",
+       "w": 5.8,
+       "hl": false
+      }
+     ]
+    }
+   ],
+   "caption": "The hierarchy. The wider the box, the bigger the memory. Going down: bigger, slower, cheaper per bit. Sizes and times are rough, only to show the scale."
+  },
+  {
+   "t": "p",
+   "text": "**Cache** is the small fast memory between the CPU and main memory. Data moves between them in fixed-size pieces called **blocks**."
+  },
+  {
+   "t": "p",
+   "text": "Cache is built from **SRAM** (static RAM: fast, large and costly per bit). Main memory is built from **DRAM** (dynamic RAM: slower, small and cheap per bit, must be refreshed). The hierarchy gives you a price close to that of the slow part. With 1 MB of cache at 100 price units per MB and 1000 MB of memory at 1 unit per MB, the average is (100 + 1000) / 1001 ≈ 1.1 units per MB. And because of locality, the speed is close to that of the fast part."
+  },
+  {
+   "t": "formula",
+   "text": "Average cost per bit = (C₁·S₁ + C₂·S₂) / (S₁ + S₂)",
+   "where": "C = cost per bit of a level, S = its size."
+  },
+  {
+   "t": "h",
+   "text": "Units you need"
+  },
+  {
+   "t": "p",
+   "text": "1 ms = 10⁻³ s, 1 µs = 10⁻⁶ s, 1 ns = 10⁻⁹ s. One **clock cycle** lasts 1 / (clock frequency): 1 GHz means 1 ns, 2 GHz means 0.5 ns. To change ns to cycles, divide by the cycle time: 60 ns at 2 GHz = 60 / 0.5 = 120 cycles. Never add ns and cycles in one formula."
+  },
+  {
+   "t": "h",
+   "text": "Why a small cache works: locality"
+  },
+  {
+   "t": "p",
+   "text": "Programs do not touch memory at random. They show **locality of reference**."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Temporal locality** (time): an item used now will probably be used again soon. Example: the counter `i` of a loop, and the instructions of the loop body. So keep recent items in the cache.",
+    "**Spatial locality** (space): items near the present one will probably be used soon. Example: `a[0], a[1], a[2]`. So bring a whole block, not one word."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Hit, miss and hit ratio"
+  },
+  {
+   "t": "p",
+   "text": "If the item is in the cache, it is a **hit**. If not, it is a **miss**, and the block must be brought from the level below. The **hit ratio** h = hits / accesses. The **miss ratio** = 1 − h."
+  },
+  {
+   "t": "p",
+   "text": "We want one number for the speed of the whole system: the **average memory access time (AMAT)**. It is a weighted average: the fraction of hits times the time of a hit, plus the fraction of misses times the time of a miss. The time of a miss depends on how the hardware looks things up. There are two ways."
+  },
+  {
+   "t": "h",
+   "text": "Hierarchical and simultaneous access"
+  },
+  {
+   "t": "p",
+   "text": "Let T_c be the cache access time and T_m the time to get the data from memory."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Hierarchical (serial) access**: look in the cache first. Go to memory only after the miss is known. A miss costs T_c + T_m.",
+    "**Simultaneous (parallel) access**: start the cache and the memory at the same moment. On a hit, ignore the memory. A miss costs only T_m."
+   ]
+  },
+  {
+   "t": "gantt",
+   "unit": "ns",
+   "bars": [
+    {
+     "row": "Hit (both ways)",
+     "label": "Cache",
+     "from": 0,
+     "to": 10,
+     "hl": true
+    },
+    {
+     "row": "Miss, hierarchical",
+     "label": "Cache",
+     "from": 0,
+     "to": 10,
+     "hl": true
+    },
+    {
+     "row": "Miss, hierarchical",
+     "label": "Memory",
+     "from": 10,
+     "to": 110
+    },
+    {
+     "row": "Miss, simultaneous",
+     "label": "Memory (cache looked up in the first 10 ns)",
+     "from": 0,
+     "to": 100
+    }
+   ],
+   "caption": "T_c = 10 ns, T_m = 100 ns. In hierarchical access the memory starts only after the cache has failed, so a miss takes 110 ns. In simultaneous access it takes 100 ns."
+  },
+  {
+   "t": "formula",
+   "text": "T = h·T_c + (1 − h)·(T_c + T_m) = T_c + (1 − h)·T_m",
+   "where": "Hierarchical access, 2 levels, read accesses. Every access pays T_c, and only the misses also pay T_m. T_m is the time to bring the data from memory after the miss."
+  },
+  {
+   "t": "formula",
+   "text": "T = h·T_c + (1 − h)·T_m",
+   "where": "Simultaneous access, 2 levels, read accesses. T_m is measured from the start of the access."
+  },
+  {
+   "t": "p",
+   "text": "Subtract the two: hierarchical − simultaneous = (1 − h)·T_c. When h is high, the difference is small. But a numerical answer in the exam is checked closely, so you must pick the right one."
+  },
+  {
+   "t": "formula",
+   "text": "AMAT = hit time + miss rate × miss penalty",
+   "where": "Hierarchical form. Miss penalty = EXTRA time on a miss, on top of the hit time."
+  },
+  {
+   "t": "example",
+   "title": "The two formulas side by side",
+   "problem": "T_c = 5 ns, T_m = 80 ns, hit ratio 0.9. Find the average read time for both kinds of access.",
+   "steps": [
+    "Miss ratio = 1 − 0.9 = 0.1.",
+    "Hierarchical: 5 + 0.1 × 80 = 5 + 8 = 13 ns.",
+    "Simultaneous: 0.9 × 5 + 0.1 × 80 = 4.5 + 8 = 12.5 ns.",
+    "Check: the difference should be (1 − h)·T_c = 0.1 × 5 = 0.5 ns. Yes."
+   ],
+   "answer": "13 ns hierarchical, 12.5 ns simultaneous"
+  },
+  {
+   "t": "note",
+   "title": "Which formula does the question want?",
+   "text": "“Miss penalty”, or “first looks in the cache, then…” → hierarchical. “Simultaneously” or “in parallel” → simultaneous. “Access time **including** the miss penalties of the upper levels” → the times are already totals, so use the weighted sum and add nothing again. If nothing is said, hierarchical is the usual choice; check that it fits the options."
+  },
+  {
+   "t": "h",
+   "text": "What is inside the miss penalty?"
+  },
+  {
+   "t": "p",
+   "text": "Usually the question gives the penalty. Sometimes you must build it. Bringing a block takes three kinds of work: send the address, let the memory chips find the data, and send the words over the **bus** (the shared wires). A bigger block has more words to send, which is why its penalty is larger. **Interleaved** memory helps: the words are spread over several **banks** (separate parts of the memory that can work side by side), all banks search at the same time, and only the sending is done one word after another."
+  },
+  {
+   "t": "example",
+   "title": "Building a miss penalty",
+   "problem": "A block has 8 words. Sending an address takes 1 cycle, a memory bank needs 20 cycles to find a word, and sending one word back takes 1 cycle. Find the penalty (a) with one bank, where the three steps are done again for each word, (b) with 8 interleaved banks that all get the address at once.",
+   "steps": [
+    "(a) Each word: 1 + 20 + 1 = 22 cycles. For 8 words: 8 × 22 = 176 cycles.",
+    "(b) Address 1, all banks work together 20, then 8 words one by one: 1 + 20 + 8 = 29 cycles."
+   ],
+   "answer": "(a) 176 cycles (b) 29 cycles"
+  },
+  {
+   "t": "h",
+   "text": "Two levels of cache"
+  },
+  {
+   "t": "p",
+   "text": "A cache cannot be both very big and very fast. So we use two: a small fast L1, and a bigger slower L2 behind it. L2 catches most of the L1 misses. Let us follow 1000 accesses."
+  },
+  {
+   "t": "tree",
+   "root": {
+    "label": "1000 accesses\nall look in L1",
+    "shape": "box",
+    "children": [
+     {
+      "label": "940\nhit in L1",
+      "shape": "box"
+     },
+     {
+      "label": "60 miss in L1\nand look in L2",
+      "shape": "box",
+      "children": [
+       {
+        "label": "45\nhit in L2",
+        "shape": "box"
+       },
+       {
+        "label": "15 miss in L2\nand go to memory",
+        "shape": "box",
+        "hl": true
+       }
+      ]
+     }
+    ]
+   },
+   "caption": "Only the misses of one level reach the next level. L2 sees 60 accesses, not 1000."
+  },
+  {
+   "t": "p",
+   "text": "Now L2 has two different miss rates, and this is a favourite trap."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Local miss rate** of L2 = misses in L2 / accesses that **reach L2** = 15/60 = 25%.",
+    "**Global miss rate** of L2 = misses in L2 / **all** CPU accesses = 15/1000 = 1.5%.",
+    "Link: global MR of L2 = MR1 × local MR2 = 0.06 × 0.25 = 0.015."
+   ]
+  },
+  {
+   "t": "formula",
+   "text": "T = T1 + MR1 × (T2 + MR2 × T_m)",
+   "where": "Two caches, hierarchical access. MR1 = miss rate of L1, MR2 = LOCAL miss rate of L2. T2 and T_m are the extra times of those levels only."
+  },
+  {
+   "t": "p",
+   "text": "Read the formula from the inside out. The bracket is the average cost of an access that reaches L2: always T2, and sometimes T_m as well. Only MR1 of all accesses pay that bracket."
+  },
+  {
+   "t": "formula",
+   "text": "T = h1·t1 + (1 − h1)·h2·t2 + (1 − h1)(1 − h2)·t3",
+   "where": "Weighted sum. Use it when t2 and t3 are TOTAL times that already include the levels above, or when access is simultaneous. h2 is the local hit rate."
+  },
+  {
+   "t": "example",
+   "title": "Two-level cache",
+   "problem": "Take the 1000 accesses above: 60 miss in L1 and 15 of those miss in L2. L1 takes 1 cycle, L2 takes 8 more cycles, memory takes 100 more cycles. Access is hierarchical. Find the AMAT.",
+   "steps": [
+    "MR1 = 60/1000 = 0.06. Local MR2 = 15/60 = 0.25.",
+    "Average cost of one L1 miss = 8 + 0.25 × 100 = 33 cycles.",
+    "AMAT = 1 + 0.06 × 33 = 1 + 1.98 = 2.98 cycles.",
+    "Check with the weighted sum. Total times are 1, 9 and 109 cycles: 0.940 × 1 + 0.045 × 9 + 0.015 × 109 = 0.94 + 0.405 + 1.635 = 2.98. Same.",
+    "Trap: putting the global rate 0.015 inside the bracket gives 1 + 0.06 × 9.5 = 1.57, which is wrong."
+   ],
+   "answer": "2.98 cycles"
+  },
+  {
+   "t": "p",
+   "text": "For three caches, continue the same pattern inside the bracket: T = T1 + MR1 × (T2 + MR2 × (T3 + MR3 × T_m)). Every miss rate is local."
+  },
+  {
+   "t": "h",
+   "text": "From AMAT to program speed"
+  },
+  {
+   "t": "p",
+   "text": "**CPI** means clock cycles per instruction. A miss makes the CPU stop for some cycles, so misses raise the CPI. Remember that **every** instruction must itself be fetched from memory. So each instruction makes 1 instruction-cache (I-cache) access, and only loads and stores make a data-cache (D-cache) access."
+  },
+  {
+   "t": "formula",
+   "text": "CPI = CPI_ideal + (MR_I + d × MR_D) × penalty",
+   "where": "MR_I, MR_D = miss rates of the I-cache and D-cache. d = data accesses per instruction. Penalty in cycles. Valid when the CPU stops on each miss (a blocking cache) and hits cost nothing extra."
+  },
+  {
+   "t": "example",
+   "title": "Effect of misses on speed",
+   "problem": "Ideal CPI is 1.5. I-cache miss rate 1%, D-cache miss rate 5%, 40% of instructions are loads or stores, miss penalty 50 cycles. (a) What is the CPI? (b) How many times faster would a perfect cache be? (c) The clock is made twice as fast, but memory is not. What is the real speedup?",
+   "steps": [
+    "Misses per instruction = 0.01 + 0.4 × 0.05 = 0.01 + 0.02 = 0.03.",
+    "(a) CPI = 1.5 + 0.03 × 50 = 1.5 + 1.5 = 3.",
+    "(b) Same clock and same program, so speedup = old CPI / new CPI = 3 / 1.5 = 2.",
+    "(c) Memory time in ns is unchanged, so with a clock half as long the penalty becomes 100 cycles. New CPI = 1.5 + 0.03 × 100 = 4.5.",
+    "Time per instruction in OLD cycles: before 3, after 4.5 / 2 = 2.25. Speedup = 3 / 2.25 = 1.33."
+   ],
+   "answer": "(a) 3 (b) 2 (c) 1.33, not 2"
+  },
+  {
+   "t": "p",
+   "text": "Part (c) shows why memory matters so much: a faster CPU spends a larger part of its time waiting. And always write **speedup = old time / new time**."
+  },
+  {
+   "t": "p",
+   "text": "Some questions give **misses per instruction** directly, for example 30 misses per 1000 instructions = 0.03. Then do not multiply by accesses again: extra CPI = 0.03 × penalty."
+  },
+  {
+   "t": "p",
+   "text": "If a question asks for one AMAT of a split cache (I-cache and D-cache), weigh the two by how often each is used. With d data accesses per instruction there are 1 + d accesses in total: 1 fetch and d for data."
+  },
+  {
+   "t": "formula",
+   "text": "AMAT of a split cache = [ 1·AMAT_I + d·AMAT_D ] / (1 + d)",
+   "where": "d = data accesses per instruction. AMAT_I and AMAT_D are found with the usual formula."
+  },
+  {
+   "t": "example",
+   "title": "Split cache",
+   "problem": "25% of instructions are loads or stores. Hit time is 1 cycle and miss penalty 100 cycles for both caches. The I-cache misses 1%, the D-cache misses 6%. Find the AMAT per access.",
+   "steps": [
+    "Accesses per instruction = 1 + 0.25 = 1.25. Fetches are 1 / 1.25 = 80% of all accesses, data 20%.",
+    "AMAT_I = 1 + 0.01 × 100 = 2. AMAT_D = 1 + 0.06 × 100 = 7.",
+    "AMAT = 0.8 × 2 + 0.2 × 7 = 1.6 + 1.4 = 3 cycles.",
+    "Trap: 25% is a share of instructions, not of accesses."
+   ],
+   "answer": "3 cycles"
+  },
+  {
+   "t": "h",
+   "text": "Why misses happen: the three Cs"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Compulsory** miss: the first use of a block. It was never in the cache. Bigger blocks reduce these, because one miss brings more neighbours.",
+    "**Capacity** miss: the program uses more blocks than the cache can hold. A bigger cache reduces these.",
+    "**Conflict** miss: too many blocks fight for the same place, so a block is thrown out although a cache of the same size that lets blocks go anywhere would have kept it. More ways (more places allowed for each block) usually reduce these. The next chapter explains this."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Every improvement has a price."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Change",
+    "Good effect",
+    "Bad effect"
+   ],
+   "rows": [
+    [
+     "Bigger block",
+     "Fewer compulsory misses",
+     "Larger miss penalty; fewer blocks fit, so if overdone the miss rate rises again"
+    ],
+    [
+     "More ways",
+     "Fewer conflict misses",
+     "Slightly larger hit time"
+    ],
+    [
+     "Bigger cache",
+     "Fewer capacity misses",
+     "Larger hit time and cost"
+    ]
+   ]
+  },
+  {
+   "t": "note",
+   "title": "Break-even trick",
+   "text": "A change makes the hit time longer but the miss rate lower. To keep the same AMAT: extra hit time = (drop in miss rate) × penalty. So the needed drop in miss rate = extra hit time / penalty. This works only if the miss penalty does not change. If it does, solve the full equation."
+  },
+  {
+   "t": "h",
+   "text": "What about writes?"
+  },
+  {
+   "t": "p",
+   "text": "When the CPU writes, the cache copy changes. When should memory change?"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Write-through**: update memory on **every** write. Simple, and memory is always correct, but every write takes a memory access, so it is slow. (A write buffer, a small waiting queue in front of memory, hides much of this wait.)",
+    "**Write-back**: update only the cache and mark the block **dirty** (changed). Write it to memory only when the dirty block is thrown out."
+   ]
+  },
+  {
+   "t": "gantt",
+   "unit": "ns",
+   "bars": [
+    {
+     "row": "Hit",
+     "label": "",
+     "from": 0,
+     "to": 10,
+     "hl": true
+    },
+    {
+     "row": "Miss, clean victim",
+     "label": "",
+     "from": 0,
+     "to": 10,
+     "hl": true
+    },
+    {
+     "row": "Miss, clean victim",
+     "label": "Read new block",
+     "from": 10,
+     "to": 170
+    },
+    {
+     "row": "Miss, dirty victim",
+     "label": "",
+     "from": 0,
+     "to": 10,
+     "hl": true
+    },
+    {
+     "row": "Miss, dirty victim",
+     "label": "Write old block",
+     "from": 10,
+     "to": 170
+    },
+    {
+     "row": "Miss, dirty victim",
+     "label": "Read new block",
+     "from": 170,
+     "to": 330
+    }
+   ],
+   "caption": "Write-back cache. The thin highlighted bar is the cache lookup, T_c = 10 ns. One block transfer takes 160 ns. If the block being thrown out is dirty, there are two block transfers."
+  },
+  {
+   "t": "formula",
+   "text": "Write-back: T = T_c + (1 − h)·(1 + d)·T_block",
+   "where": "Hierarchical access, write-allocate (a write miss also brings the block into the cache), no write buffer. d = fraction of replaced blocks that are dirty. T_block = time to move one block. The 1 is the new block coming in; the d is the old block going out."
+  },
+  {
+   "t": "formula",
+   "text": "Write-through: T = f_r·T_read + f_w·T_m",
+   "where": "f_r, f_w = fractions of reads and writes. T_read is the average read time from the earlier formulas. Valid when there is no write buffer, cache and memory are written at the same time (so a write takes T_m), and a write miss does not load the block."
+  },
+  {
+   "t": "p",
+   "text": "If the question says that the cache is written first and memory **after** it, one write takes T_c + T_m in place of T_m. Follow the wording."
+  },
+  {
+   "t": "example",
+   "title": "Write-through against write-back",
+   "problem": "T_c = 10 ns, h = 0.9, hierarchical access. (a) Write-through: one word takes 100 ns in memory, the same time serves a read miss, 20% of accesses are writes, no write buffer, no block load on a write miss. (b) Write-back with write-allocate: moving a block takes 160 ns and 25% of replaced blocks are dirty. Find both averages.",
+   "steps": [
+    "(a) Average read = 10 + 0.1 × 100 = 20 ns.",
+    "Every write takes 100 ns, hit or miss. T = 0.8 × 20 + 0.2 × 100 = 16 + 20 = 36 ns.",
+    "(b) Average miss work = (1 + 0.25) × 160 = 200 ns.",
+    "T = 10 + 0.1 × 200 = 30 ns. Reads and writes cost the same here, so the write fraction is not needed."
+   ],
+   "answer": "(a) 36 ns (b) 30 ns"
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "table",
+   "head": [
+    "The question gives or asks",
+    "Safe steps",
+    "When the short way fails"
+   ],
+   "rows": [
+    [
+     "Hit rate, cache time, “miss penalty”",
+     "AMAT = hit time + miss rate × penalty",
+     "Times “including” upper levels: use the weighted sum"
+    ],
+    [
+     "L1 and L2 with rates and times",
+     "Decide local or global rate. Decide extra or total times. Then one formula",
+     "A global L2 rate goes in without the factor MR1: T1 + MR1·T2 + global MR2·T_m"
+    ],
+    [
+     "Ideal CPI, miss rates, share of loads and stores",
+     "CPI = ideal + (MR_I + d·MR_D) × penalty. Speedup = CPI ratio",
+     "Different clocks: compare CPI × cycle time. Penalty in ns: change to cycles first"
+    ],
+    [
+     "New hit time, find the needed hit rate",
+     "Set old AMAT = new AMAT",
+     "The quick difference rule needs an unchanged penalty"
+    ],
+    [
+     "Reads and writes mixed",
+     "Name the policy, find the read time and the write time, then weigh them",
+     "Words like “write buffer” or “parallel” change the write time"
+    ]
+   ]
+  },
+  {
+   "t": "note",
+   "title": "Common mistakes",
+   "text": "Adding T_c again when the given time already includes it. Using the global L2 miss rate inside the bracket. Forgetting the instruction fetch. Turning the speedup upside down."
+  },
+  {
+   "t": "summary",
+   "items": [
+    "The memory hierarchy works because of locality: temporal (same item again soon) and spatial (nearby items soon).",
+    "Hit ratio h = hits / accesses; miss ratio = 1 − h.",
+    "Hierarchical access: T = T_c + (1 − h)·T_m. Simultaneous access: T = h·T_c + (1 − h)·T_m.",
+    "AMAT = hit time + miss rate × miss penalty, where the penalty is the extra time of a miss.",
+    "Two caches: T = T1 + MR1 × (T2 + MR2 × T_m) with the LOCAL miss rate of L2; global rate = MR1 × MR2.",
+    "If the given times already include the upper levels, use T = h1·t1 + (1 − h1)·h2·t2 + (1 − h1)(1 − h2)·t3 and add nothing again.",
+    "CPI = CPI_ideal + (MR_I + d × MR_D) × penalty; every instruction makes one I-cache access.",
+    "Three Cs: compulsory (first use, helped by bigger blocks), capacity (cache too small), conflict (too many blocks in one place, helped by more ways).",
+    "Write-through writes memory on every write: T = f_r·T_read + f_w·T_m, if there is no write buffer, cache and memory are written together and a write miss loads no block.","Write-back writes memory only when a dirty block leaves: T = T_c + (1 − h)(1 + d)·T_block, for hierarchical access with write-allocate and no write buffer; d = share of replaced blocks that are dirty.",
+    "Break-even: needed drop in miss rate = extra hit time / penalty, if the penalty stays the same.",
+    "Speedup = old time / new time. Keep all times in the same unit, ns or cycles."
+   ]
+  },
+  {
+   "t": "check",
+   "q": "The hit ratio is 0.95, T_c = 4 ns and T_m = 60 ns. Find the AMAT for hierarchical and for simultaneous access.",
+   "a": "Hierarchical: 4 + 0.05 × 60 = 7 ns. Simultaneous: 0.95 × 4 + 0.05 × 60 = 3.8 + 3 = 6.8 ns. The difference is 0.05 × 4 = 0.2 ns."
+  },
+  {
+   "t": "check",
+   "q": "L1 misses 10% of all accesses. The global miss rate of L2 is 2%. What is the local hit rate of L2?",
+   "a": "Local miss rate = global / MR1 = 0.02 / 0.10 = 0.20. So the local hit rate is 0.80."
+  },
+  {
+   "t": "check",
+   "q": "Hit time goes from 2 ns to 3 ns when the cache is made bigger. The penalty stays 40 ns. The old miss rate was 8%. What is the largest new miss rate that is not slower than before?",
+   "a": "The extra 1 ns must be saved: needed drop = 1/40 = 0.025. New miss rate ≤ 0.08 − 0.025 = 0.055, that is 5.5%. Check: 2 + 0.08 × 40 = 5.2 and 3 + 0.055 × 40 = 5.2."
+  },
+  {
+   "t": "check",
+   "q": "Total access times are given: L1 2 ns; L2 12 ns including the L1 miss; memory 92 ns including both misses. h1 = 0.9 and local h2 = 0.8. Find the AMAT.",
+   "a": "The times are totals, so use the weighted sum: 0.9 × 2 + 0.1 × 0.8 × 12 + 0.1 × 0.2 × 92 = 1.8 + 0.96 + 1.84 = 4.6 ns."
+  },
+  {
+   "t": "check",
+   "q": "Which kind of miss (of the three Cs) can still happen in a very large cache where any block can go anywhere?",
+   "a": "Compulsory misses. The first use of a block always misses. Capacity misses go away when everything fits, and conflict misses cannot happen when any block can go anywhere."
+  }
+ ]
+}

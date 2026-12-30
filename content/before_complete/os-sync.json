@@ -1,0 +1,618 @@
+{
+ "id": "os-sync",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "The problem: shared data breaks"
+  },
+  {
+   "t": "p",
+   "text": "Two processes (or threads) run **concurrently** when their steps are mixed in time. This is safe if they share nothing. With shared data it can go wrong, even for a line as simple as `x = x + 3`."
+  },
+  {
+   "t": "p",
+   "text": "The CPU does not do this line in one step. It does three: **load** x into a register, **add** 3 in the register, **store** the register back to x. Each process has its own register values. The CPU can switch between any two steps. Look at what can happen when x = 5, P does x = x + 3, and Q does x = x − 2."
+  },
+  {
+   "t": "seq",
+   "caption": "A lost update. P stores last and overwrites the result of Q.",
+   "actors": [
+    "P",
+    "x in memory",
+    "Q"
+   ],
+   "msgs": [
+    {
+     "from": "x in memory",
+     "to": "P",
+     "label": "load 5"
+    },
+    {
+     "from": "x in memory",
+     "to": "Q",
+     "label": "load 5"
+    },
+    {
+     "from": "Q",
+     "to": "x in memory",
+     "label": "store 3",
+     "hl": true
+    },
+    {
+     "from": "P",
+     "to": "x in memory",
+     "label": "store 8",
+     "hl": true
+    },
+    {
+     "from": "x in memory",
+     "to": "x in memory",
+     "label": "final x = 8, not 6"
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Both processes loaded 5. Q stored 3, then P stored 8, so Q's work is lost. If Q stores last, the result is 3. If one runs fully before the other, the result is 6, which is correct. So the possible final values are 3, 6 and 8. When the result depends on the order of steps, we have a **race condition**."
+  },
+  {
+   "t": "formula",
+   "text": "lowest value = X + (sum of negative changes)      highest value = X + (sum of positive changes)",
+   "where": "X = start value. Each process adds its change once with separate load and store, no lock, and there is at least one negative and one positive change. If all changes are positive, the lowest is X + the smallest change. If all are negative, the highest is X + the change closest to 0."
+  },
+  {
+   "t": "p",
+   "text": "Why is this true? To lose all the additions, let one subtracting process load first and pause. Run all the additions. Then the paused process stores its old result, which wipes them out. Run the other subtractions normally. For the highest value, swap the roles."
+  },
+  {
+   "t": "h",
+   "text": "Critical section"
+  },
+  {
+   "t": "p",
+   "text": "The part of the code that uses shared data is the **critical section (CS)**. Each process does: entry code, CS, exit code, then other work. A correct solution must satisfy three conditions:"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Mutual exclusion:** at most one process is in its CS at a time.",
+    "**Progress:** if the CS is free and some processes want to enter, one of them must get in without endless delay. Processes that do not want to enter must not block the others.",
+    "**Bounded waiting:** after you ask to enter, there is a limit on how many times others can go before you. Together with progress, this means that nobody starves (waits for ever)."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Software attempts, and why they fail"
+  },
+  {
+   "t": "p",
+   "text": "**Attempt 1: a lock variable.** `while (lock == 1); lock = 1; CS; lock = 0;` Two processes can both see lock = 0 before either sets it. Both enter. Mutual exclusion fails."
+  },
+  {
+   "t": "p",
+   "text": "**Attempt 2: take turns.** Process i waits while `turn != i`, and gives the turn away after its CS. Mutual exclusion holds. But if it is P1's turn and P1 does not want to enter, P0 is stuck outside a free CS. Progress fails."
+  },
+  {
+   "t": "p",
+   "text": "**Attempt 3: two flags.** Process i sets `flag[i] = true`, then waits while the other flag is true. If both set their flags at the same time, both wait for ever. Progress fails because of deadlock."
+  },
+  {
+   "t": "p",
+   "text": "**Peterson's solution** joins attempts 2 and 3. For process i, with j as the other process:"
+  },
+  {
+   "t": "code",
+   "code": "flag[i] = true;             // I want to enter\nturn = j;                   // but you may go first\nwhile (flag[j] && turn == j) ;   // wait\n   critical section\nflag[i] = false;"
+  },
+  {
+   "t": "p",
+   "text": "Suppose both want to enter. Both flags are true, but `turn` can hold only one value. The process that wrote `turn` **last** gave way last, so it waits and the other goes in. This gives mutual exclusion. If only one wants to enter, the other flag is false, so it goes straight in: progress. When the first process leaves and wants to come back, it sets turn to the other one, so the other enters next: bounded waiting."
+  },
+  {
+   "t": "p",
+   "text": "The method works for 2 processes, if loads and stores are atomic and are not reordered. **Atomic** means done as one step that cannot be interrupted. The order of the first two lines matters. If you set `turn` before `flag`, both processes can enter."
+  },
+  {
+   "t": "h",
+   "text": "Hardware help"
+  },
+  {
+   "t": "p",
+   "text": "Attempt 1 failed because checking and setting were two steps. The hardware can offer both as one atomic instruction. **Test-and-set** returns the old value and sets the variable to 1:"
+  },
+  {
+   "t": "code",
+   "code": "while (TestAndSet(&lock) == 1) ;   // old value 1 means somebody is inside\n   critical section\nlock = 0;"
+  },
+  {
+   "t": "p",
+   "text": "Only one process can get the old value 0. This simple lock gives mutual exclusion and progress. It does not give bounded waiting, because an unlucky process may lose the race every time. A lock with an atomic `swap` behaves the same way."
+  },
+  {
+   "t": "p",
+   "text": "A loop that keeps checking is **busy waiting**, and such a lock is a **spinlock**. It wastes CPU time. It is useful only when waits are short and there is more than one CPU. Another idea is to disable interrupts during the CS. That works only on a single processor, because it does not stop the other CPUs."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Method",
+    "Mutual exclusion",
+    "Progress",
+    "Bounded waiting"
+   ],
+   "rows": [
+    [
+     "Lock variable",
+     "No",
+     "Yes",
+     "No"
+    ],
+    [
+     "Turn variable",
+     "Yes",
+     "No",
+     "Yes"
+    ],
+    [
+     "Two flags",
+     "Yes",
+     "No (deadlock)",
+     "Not reliable (*)"
+    ],
+    [
+     "Peterson (2 processes)",
+     "Yes",
+     "Yes",
+     "Yes"
+    ],
+    [
+     "Simple test-and-set",
+     "Yes",
+     "Yes",
+     "No"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "(*) With two flags, the other process cannot enter again and again while your flag is up, so the number of overtakes is limited. But both can hang at the door, and then nobody ever enters. If a question asks about this method, the sure facts are: mutual exclusion yes, progress no."
+  },
+  {
+   "t": "h",
+   "text": "Semaphores"
+  },
+  {
+   "t": "p",
+   "text": "A **semaphore** S is an integer that you can use only through two atomic operations. Think of S as the number of free permits."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "`wait(S)`, also called P or down: take a permit. If there is none, block (sleep) until one comes.",
+    "`signal(S)`, also called V or up: return a permit. If someone is sleeping on S, wake one."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "A **binary** semaphore is only 0 or 1. A **counting** semaphore can start at any value ≥ 0 and is used for a number of equal resources. If S starts at k and each process does one wait before a section and one signal after it, at most k processes are inside together."
+  },
+  {
+   "t": "p",
+   "text": "There are two common definitions, so read the question. In one, the value never goes below 0. In the other, wait always subtracts 1 first, and the process blocks if the result is negative. Then S = −2 means exactly 2 processes are sleeping."
+  },
+  {
+   "t": "gantt",
+   "caption": "A semaphore starting at 1 protects a critical section (CS). P2 and P3 sleep until a signal wakes them.",
+   "bars": [
+    {
+     "row": "P1",
+     "label": "CS",
+     "from": 0,
+     "to": 4,
+     "hl": true
+    },
+    {
+     "row": "P2",
+     "label": "sleep",
+     "from": 1,
+     "to": 4
+    },
+    {
+     "row": "P2",
+     "label": "CS",
+     "from": 4,
+     "to": 7,
+     "hl": true
+    },
+    {
+     "row": "P3",
+     "label": "sleep",
+     "from": 2,
+     "to": 7
+    },
+    {
+     "row": "P3",
+     "label": "CS",
+     "from": 7,
+     "to": 9,
+     "hl": true
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Follow S with the second definition. P1's wait makes it 0. P2's wait makes it −1, and P3's wait makes it −2. Each signal adds 1: −1 at time 4, 0 at time 7, and 1 at time 9. The highlighted bars never overlap, so mutual exclusion holds."
+  },
+  {
+   "t": "example",
+   "title": "Semaphore arithmetic",
+   "problem": "A semaphore starts at 4. Then 9 wait and 3 signal operations are called. Wait subtracts first and may go negative. What is the value, and how many processes are blocked? What would the value be in the definition that never goes negative?",
+   "steps": [
+    "Value = 4 − 9 + 3 = −2.",
+    "A negative value −2 means 2 processes are blocked.",
+    "So 9 − 2 = 7 waits were completed.",
+    "In the other definition only completed waits count: 4 + 3 − 7 = 0."
+   ],
+   "answer": "−2 with 2 blocked; 0 in the other definition"
+  },
+  {
+   "t": "example",
+   "title": "A counting semaphore does not protect data",
+   "problem": "x = 20. Two processes each do x = x + 5 once, and two each do x = x − 3 once. Each update is between wait(S) and signal(S). Find the final value if S starts at 1, and the lowest and highest values if S starts at 2.",
+   "steps": [
+    "S = 1: only one is inside, so no update is lost. x = 20 + 10 − 6 = 24.",
+    "S = 2, lowest: one −3 process loads 20 and pauses. It holds one permit. One permit is left, so both +5 processes can run one after the other. Then the paused one stores 17.",
+    "The other −3 process runs: 17 − 3 = 14.",
+    "S = 2, highest: one +5 process loads 20 and pauses. Both −3 processes run. The paused one stores 25. The other +5 gives 30."
+   ],
+   "answer": "24 with S = 1; lowest 14 and highest 30 with S = 2"
+  },
+  {
+   "t": "h",
+   "text": "Using semaphores to fix an order"
+  },
+  {
+   "t": "p",
+   "text": "A semaphore that starts at **1** is a lock. A semaphore that starts at **0** makes one process wait for another. To force A before B, put `signal(S)` after A and `wait(S)` before B. B cannot pass until A is done, whoever runs first."
+  },
+  {
+   "t": "example",
+   "title": "Find the printed pattern",
+   "problem": "x = 1, y = 0, z = 0. T1 repeats: wait(x); print P; signal(y); signal(y). T2 repeats: wait(y); print Q; signal(z). T3 repeats: wait(z); wait(z); print R; signal(x). What is printed?",
+   "steps": [
+    "Only x is 1, so only T1 can start. It prints P and makes y = 2.",
+    "x is 0, so T1 cannot print again. T2 can pass wait(y) two times, so it prints Q twice, with a signal(z) after each.",
+    "T3 needs two permits of z. So it prints R only after both Qs.",
+    "T3 signals x, and everything starts again."
+   ],
+   "answer": "PQQR repeated for ever, and no other order is possible"
+  },
+  {
+   "t": "graph",
+   "caption": "The print example as a cycle. Each arrow shows the semaphore that is signalled, and how many times.",
+   "gapX": 140,
+   "nodes": [
+    {
+     "id": "a",
+     "label": "T1: print P",
+     "x": 0,
+     "y": 0,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "b",
+     "label": "T2: print Q",
+     "x": 2,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "d",
+     "label": "T3: print R",
+     "x": 1,
+     "y": 1.3,
+     "shape": "box"
+    }
+   ],
+   "edges": [
+    {
+     "from": "a",
+     "to": "b",
+     "label": "y twice",
+     "curve": 0
+    },
+    {
+     "from": "b",
+     "to": "d",
+     "label": "z each time",
+     "curve": 0
+    },
+    {
+     "from": "d",
+     "to": "a",
+     "label": "x once",
+     "curve": 0
+    }
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Producer and consumer (bounded buffer)"
+  },
+  {
+   "t": "p",
+   "text": "A producer puts items into a buffer with N slots and a consumer takes them out. We need three rules, so we use three semaphores. The producer must wait if there is no empty slot: `empty`, starting at N. The consumer must wait if there is no item: `full`, starting at 0. Only one may touch the buffer at a time: `mutex`, starting at 1."
+  },
+  {
+   "t": "code",
+   "code": "Producer:                    Consumer:\n  wait(empty);                 wait(full);\n  wait(mutex);                 wait(mutex);\n  add item;                    remove item;\n  signal(mutex);               signal(mutex);\n  signal(full);                signal(empty);"
+  },
+  {
+   "t": "graph",
+   "caption": "Permits move in a circle. The producer takes from empty and gives to full. The consumer does the opposite.",
+   "gapX": 125,
+   "nodes": [
+    {
+     "id": "p",
+     "label": "Producer",
+     "x": 0,
+     "y": 0.7,
+     "shape": "box"
+    },
+    {
+     "id": "b",
+     "label": "Buffer (mutex)",
+     "x": 1.7,
+     "y": 0.7,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "q",
+     "label": "Consumer",
+     "x": 3.4,
+     "y": 0.7,
+     "shape": "box"
+    },
+    {
+     "id": "f",
+     "label": "full",
+     "x": 1.7,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "e",
+     "label": "empty",
+     "x": 1.7,
+     "y": 1.4,
+     "shape": "box"
+    }
+   ],
+   "edges": [
+    {
+     "from": "p",
+     "to": "b",
+     "label": "add",
+     "curve": 0
+    },
+    {
+     "from": "b",
+     "to": "q",
+     "label": "remove",
+     "curve": 0
+    },
+    {
+     "from": "p",
+     "to": "f",
+     "label": "signal",
+     "curve": 0
+    },
+    {
+     "from": "f",
+     "to": "q",
+     "label": "wait",
+     "curve": 0
+    },
+    {
+     "from": "q",
+     "to": "e",
+     "label": "signal",
+     "curve": 0
+    },
+    {
+     "from": "e",
+     "to": "p",
+     "label": "wait",
+     "curve": 0
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "**The order of the two waits is critical.** Suppose the producer does wait(mutex) before wait(empty), and the buffer is full. It takes the mutex, then sleeps on empty. Only the consumer can signal empty, but the consumer needs the mutex. Both wait for ever: deadlock. The rule is: never sleep on a counting condition while you hold the lock. The order of the two **signals** does not affect correctness, because a signal never blocks."
+  },
+  {
+   "t": "h",
+   "text": "Readers and writers"
+  },
+  {
+   "t": "p",
+   "text": "Many processes may read data together, but a writer must be alone. Count the readers. The first reader locks out writers, and the last reader lets them in. `mutex` and `wrt` both start at 1, and `rc` at 0."
+  },
+  {
+   "t": "code",
+   "code": "Reader:                              Writer:\n  wait(mutex);                         wait(wrt);\n  rc++;  if (rc == 1) wait(wrt);       write;\n  signal(mutex);                       signal(wrt);\n  read;\n  wait(mutex);\n  rc--;  if (rc == 0) signal(wrt);\n  signal(mutex);"
+  },
+  {
+   "t": "p",
+   "text": "`mutex` protects only the counter `rc`, not the reading. Notice the weakness: if new readers keep coming, `rc` never becomes 0. So this version can **starve writers**."
+  },
+  {
+   "t": "h",
+   "text": "Dining philosophers"
+  },
+  {
+   "t": "p",
+   "text": "Five philosophers sit in a circle, facing the centre, with one fork between each pair. Each needs both neighbouring forks to eat. If every philosopher takes the left fork first, all five can hold one fork and wait for the other."
+  },
+  {
+   "t": "graph",
+   "caption": "All five hold the left fork. The right-hand neighbour of P0 is P1, and so on. An arrow from Pi to Pj means Pi waits for its right fork, which Pj holds.",
+   "nodes": [
+    {
+     "id": "0",
+     "label": "P0",
+     "x": 1.5,
+     "y": 0,
+     "shape": "circle"
+    },
+    {
+     "id": "1",
+     "label": "P1",
+     "x": 0.2,
+     "y": 0.9,
+     "shape": "circle"
+    },
+    {
+     "id": "2",
+     "label": "P2",
+     "x": 0.7,
+     "y": 2,
+     "shape": "circle"
+    },
+    {
+     "id": "3",
+     "label": "P3",
+     "x": 2.3,
+     "y": 2,
+     "shape": "circle"
+    },
+    {
+     "id": "4",
+     "label": "P4",
+     "x": 2.8,
+     "y": 0.9,
+     "shape": "circle"
+    }
+   ],
+   "edges": [
+    {
+     "from": "0",
+     "to": "1",
+     "label": "",
+     "curve": 0,
+     "hl": true
+    },
+    {
+     "from": "1",
+     "to": "2",
+     "label": "",
+     "curve": 0,
+     "hl": true
+    },
+    {
+     "from": "2",
+     "to": "3",
+     "label": "",
+     "curve": 0,
+     "hl": true
+    },
+    {
+     "from": "3",
+     "to": "4",
+     "label": "",
+     "curve": 0,
+     "hl": true
+    },
+    {
+     "from": "4",
+     "to": "0",
+     "label": "",
+     "curve": 0,
+     "hl": true
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The arrows form a circle, so nobody can continue. Any fix must break the circle: let at most 4 sit at the table, or let one philosopher take the right fork first, or take both forks inside one critical section."
+  },
+  {
+   "t": "example",
+   "title": "Two waits on one semaphore",
+   "problem": "S starts at k. Four threads each run: wait(S); wait(S); work; signal(S); signal(S). For which k is deadlock possible?",
+   "steps": [
+    "Each thread needs 2 permits and takes them one at a time.",
+    "The worst moment is when every thread holds 1 and wants 1 more. With k = 4 this uses all permits: all four sleep.",
+    "With k = 2 or 3, two or three threads can hold 1 each. No permit is left, so everyone sleeps.",
+    "With k = 1, one thread takes the permit and sleeps at its second wait. This is stuck too. With k = 0 nothing can start.",
+    "With k = 5, even if all four hold 1, one permit is left. Some thread gets 2, finishes and returns both."
+   ],
+   "answer": "Deadlock is possible for every k ≤ 4 and impossible for k ≥ 5"
+  },
+  {
+   "t": "h",
+   "text": "Mutex and monitor"
+  },
+  {
+   "t": "p",
+   "text": "A **mutex** is a lock with an owner. The thread that locked it should unlock it. A semaphore has no owner, so any process may signal it."
+  },
+  {
+   "t": "p",
+   "text": "Semaphores are easy to misuse: one wrong order and the program hangs. A **monitor** is a language feature that puts the shared data and its procedures in one unit. Only one process can be active inside, automatically. To wait for something inside a monitor, you use a **condition variable**. Its `wait` always sleeps and lets others into the monitor. Its `signal` wakes one sleeper."
+  },
+  {
+   "t": "p",
+   "text": "After a signal, who runs? In a **Hoare monitor** the woken process runs at once, so the condition it waited for is still true. In a **Mesa monitor**, the kind used in practice, the woken process only becomes ready. Before it runs, another process may change the data again. So the woken process must check its condition again. That is why you write `while (condition is false) wait(c);` and not `if`."
+  },
+  {
+   "t": "note",
+   "title": "Do not mix the two signals",
+   "text": "A semaphore remembers a signal: the value goes up, and a later wait passes. A condition variable does not. If nobody is waiting, the signal is lost."
+  },
+  {
+   "t": "h",
+   "text": "How to solve trace questions"
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "Write the start values, and mark which thread can move first.",
+    "Check which statements are atomic. If a whole statement is atomic, only orders of whole statements are allowed.",
+    "For “is deadlock possible”, stop every thread just after its first wait and see who can still signal.",
+    "For “is this output possible”, try to build the order. One valid order proves yes. For no, find a rule that is broken."
+   ]
+  },
+  {
+   "t": "check",
+   "q": "x = 10, no lock. Three processes add 2, 3 and 7 once each. What are the lowest and highest final values?",
+   "a": "Lowest 12: the +2 process loads 10 first and stores last. Highest 22: no update is lost."
+  },
+  {
+   "t": "check",
+   "q": "a = 0, b = 0. T1: print 1; signal(b); wait(a); print 2. T2: print 3; signal(a); wait(b); print 4. Which outputs are possible?",
+   "a": "1 and 3 both come before 2 and 4, because each thread waits for the other's signal. So 1324, 1342, 3124 and 3142 are possible."
+  },
+  {
+   "t": "check",
+   "q": "In the last question, both threads now do the wait before the signal. What happens?",
+   "a": "Each prints its first number, then waits for a signal that the other sends only after its own wait. Deadlock every time."
+  },
+  {
+   "t": "check",
+   "q": "Does freedom from deadlock guarantee that no process starves?",
+   "a": "No. With a simple test-and-set lock somebody always gets in, so there is no deadlock. But one process can lose the race for ever."
+  },
+  {
+   "t": "check",
+   "q": "A producer does wait(empty), wait(mutex), add, then signal(full), signal(mutex). The signals are in the other order. Is it wrong?",
+   "a": "It is still correct. A signal never blocks. The consumer may wake and then wait a little for the mutex, but the producer will release it."
+  }
+ ]
+}

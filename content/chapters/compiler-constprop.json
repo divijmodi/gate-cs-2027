@@ -1,0 +1,551 @@
+{
+ "id": "compiler-constprop",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "Doing the arithmetic before the program runs"
+  },
+  {
+   "t": "p",
+   "text": "Programmers write `rows = 10; size = rows * 4;` because it is easy to read. But the machine need not multiply every time the program runs: the answer is always 40. The compiler can find this out and store 40 directly. Two improvements work as a team:"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Constant propagation**: if a variable surely holds one known constant at some point, replace its use there by that constant. `size = rows * 4` becomes `size = 10 * 4`.",
+    "**Constant folding**: compute an operation whose operands are all constants. `10 * 4` becomes `40`."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Propagation only replaces, folding only computes. Each helps the other: after folding, size is itself a constant and can be propagated further."
+  },
+  {
+   "t": "example",
+   "title": "Inside one block",
+   "problem": "n is unknown (read from input). Improve:  a = 4;  b = a * 3;  c = b − 2;  d = c + n;  e = a * c",
+   "steps": [
+    "a = 4.",
+    "b = 4 * 3 = 12 (propagate a, then fold).",
+    "c = 12 − 2 = 10.",
+    "d = 10 + n. n is unknown, so this cannot be folded. Only c is replaced.",
+    "e = 4 * 10 = 40."
+   ],
+   "answer": "a = 4;  b = 12;  c = 10;  d = 10 + n;  e = 40"
+  },
+  {
+   "t": "p",
+   "text": "If a, b and c are not used later, their assignments are now dead and can be removed. So this step also prepares **dead code elimination**."
+  },
+  {
+   "t": "h",
+   "text": "With branches we need more care"
+  },
+  {
+   "t": "p",
+   "text": "Inside a block there is only one way to come to an instruction. In a **flow graph** (blocks joined by arrows) there may be several. \"x is 5 here\" must be true no matter which path the program took. So the compiler uses a **data flow analysis**: it keeps facts at the start and end of each block and moves them along the arrows. Facts about constants flow the way the program runs, so this is a **forward** analysis."
+  },
+  {
+   "t": "p",
+   "text": "For each variable the compiler keeps one of three kinds of value:"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Value",
+    "Meaning"
+   ],
+   "rows": [
+    [
+     "UNDEF",
+     "no assignment has been seen yet on any path looked at so far"
+    ],
+    [
+     "a constant c",
+     "so far, every path gives exactly c"
+    ],
+    [
+     "NAC",
+     "\"not a constant\": it may have different or unknown values"
+    ]
+   ]
+  },
+  {
+   "t": "graph",
+   "caption": "The values of one variable, drawn as layers. During the analysis a value can only move down along the arrows.",
+   "nodes": [
+    {
+     "id": "u",
+     "label": "UNDEF",
+     "x": 2,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "d1",
+     "label": "...",
+     "x": 0,
+     "y": 1,
+     "shape": "box"
+    },
+    {
+     "id": "m",
+     "label": "−1",
+     "x": 1,
+     "y": 1,
+     "shape": "box"
+    },
+    {
+     "id": "z",
+     "label": "0",
+     "x": 2,
+     "y": 1,
+     "shape": "box"
+    },
+    {
+     "id": "o",
+     "label": "1",
+     "x": 3,
+     "y": 1,
+     "shape": "box"
+    },
+    {
+     "id": "d2",
+     "label": "...",
+     "x": 4,
+     "y": 1,
+     "shape": "box"
+    },
+    {
+     "id": "n",
+     "label": "NAC",
+     "x": 2,
+     "y": 2,
+     "shape": "box",
+     "hl": true
+    }
+   ],
+   "edges": [
+    {
+     "from": "u",
+     "to": "d1",
+     "label": "",
+     "dir": true
+    },
+    {
+     "from": "u",
+     "to": "m",
+     "label": "",
+     "dir": true
+    },
+    {
+     "from": "u",
+     "to": "z",
+     "label": "",
+     "dir": true
+    },
+    {
+     "from": "u",
+     "to": "o",
+     "label": "",
+     "dir": true
+    },
+    {
+     "from": "u",
+     "to": "d2",
+     "label": "",
+     "dir": true
+    },
+    {
+     "from": "d1",
+     "to": "n",
+     "label": "",
+     "dir": true
+    },
+    {
+     "from": "m",
+     "to": "n",
+     "label": "",
+     "dir": true
+    },
+    {
+     "from": "z",
+     "to": "n",
+     "label": "",
+     "dir": true
+    },
+    {
+     "from": "o",
+     "to": "n",
+     "label": "",
+     "dir": true
+    },
+    {
+     "from": "d2",
+     "to": "n",
+     "label": "",
+     "dir": true
+    }
+   ],
+   "gapX": 95,
+   "gapY": 85
+  },
+  {
+   "t": "p",
+   "text": "Such a layered order of values is called a **lattice**. UNDEF is at the top (\"I know nothing yet, so I am still hopeful\"). NAC is at the bottom (\"I give up\"). A value can fall at most two steps: UNDEF → c → NAC. It never climbs. So at each point each variable changes at most two times, and the analysis must stop."
+  },
+  {
+   "t": "p",
+   "text": "A value that is read from input, or an unknown parameter, is NAC from the start."
+  },
+  {
+   "t": "h",
+   "text": "Two rules: joining paths and passing a statement"
+  },
+  {
+   "t": "p",
+   "text": "**Rule 1, the meet.** Where arrows join, combine the values of each variable, one variable at a time. The combining operation is called **meet** and written ∧."
+  },
+  {
+   "t": "formula",
+   "text": "UNDEF ∧ v = v\nc ∧ c = c\nc1 ∧ c2 = NAC   if c1 ≠ c2\nNAC ∧ v = NAC",
+   "where": "v is any value; c, c1, c2 are constants. Use it separately for each variable."
+  },
+  {
+   "t": "p",
+   "text": "The reasons are simple. UNDEF says nothing against v, so v stays. Two equal constants agree. Two different constants mean the value depends on the path. And NAC can never be repaired by another path."
+  },
+  {
+   "t": "p",
+   "text": "**Rule 2, the transfer.** A statement changes the table of values. A **transfer function** is the rule that turns the values before a statement into the values after it."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Statement",
+    "New value of x"
+   ],
+   "rows": [
+    [
+     "x = c",
+     "c"
+    ],
+    [
+     "x = y",
+     "the value of y"
+    ],
+    [
+     "x = y op z, both constants",
+     "the computed constant"
+    ],
+    [
+     "x = y op z, y or z is NAC",
+     "NAC"
+    ],
+    [
+     "x = y op z, otherwise (one is UNDEF, none is NAC)",
+     "UNDEF"
+    ],
+    [
+     "x = input or an unknown call",
+     "NAC"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "All other variables keep their values. A test such as `if x > 0` changes nothing."
+  },
+  {
+   "t": "example",
+   "title": "Two paths that join",
+   "problem": "B1: a = 5, then test the unknown n.  B2: b = 2; c = a + 1.  B3: b = 7; c = 6.  B2 and B3 join at B4: d = c * a; e = b + 1.  What is constant in B4?",
+   "steps": [
+    "After B1: a = 5.",
+    "After B2: a = 5, b = 2, c = 5 + 1 = 6.",
+    "After B3: a = 5, b = 7, c = 6.",
+    "Meet at B4: a: 5 ∧ 5 = 5. b: 2 ∧ 7 = NAC. c: 6 ∧ 6 = 6.",
+    "d = 6 * 5 = 30. e = NAC + 1 = NAC."
+   ],
+   "answer": "a = 5, c = 6 and d = 30 are constant. b and e are not."
+  },
+  {
+   "t": "graph",
+   "caption": "The example. c is constant although it was computed in two different ways. b is not, because the two constants differ.",
+   "nodes": [
+    {
+     "id": "B1",
+     "label": "B1\na = 5\nif n > 0",
+     "x": 1,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "B2",
+     "label": "B2\nb = 2\nc = a + 1",
+     "x": 0,
+     "y": 1.2,
+     "shape": "box"
+    },
+    {
+     "id": "B3",
+     "label": "B3\nb = 7\nc = 6",
+     "x": 2,
+     "y": 1.2,
+     "shape": "box"
+    },
+    {
+     "id": "B4",
+     "label": "B4: a=5, b=NAC, c=6\nd = c * a → 30\ne = b + 1",
+     "x": 1,
+     "y": 2.5,
+     "shape": "box",
+     "hl": true
+    }
+   ],
+   "edges": [
+    {
+     "from": "B1",
+     "to": "B2",
+     "label": "",
+     "dir": true
+    },
+    {
+     "from": "B1",
+     "to": "B3",
+     "label": "",
+     "dir": true
+    },
+    {
+     "from": "B2",
+     "to": "B4",
+     "label": "",
+     "dir": true
+    },
+    {
+     "from": "B3",
+     "to": "B4",
+     "label": "",
+     "dir": true
+    }
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Loops: do not forget the back edge"
+  },
+  {
+   "t": "p",
+   "text": "The start of a loop has two incoming arrows: one from before the loop, and the **back edge** from the end of the loop body. On the first visit the back edge has brought nothing yet, so its values are UNDEF. That is exactly why UNDEF exists: it lets us begin with the hopeful guess and correct it later. We go round until nothing changes."
+  },
+  {
+   "t": "example",
+   "title": "Constants around a loop",
+   "problem": "B1: i = 0; k = 3; m = 8.  B2: test i < n (n unknown); true goes to B3, false to B4.  B3: m = k + 5; i = i + 1; back to B2.  B4: r = m * k.  Is r a constant?",
+   "steps": [
+    "Round 1. B2 receives i = 0, k = 3, m = 8 from B1. The back edge is still UNDEF, so these values stay.",
+    "B3: m = 3 + 5 = 8. i = 0 + 1 = 1. At the end: i = 1, k = 3, m = 8.",
+    "B4: r = 8 * 3 = 24.",
+    "Round 2. Meet at B2: i: 0 ∧ 1 = NAC. k: 3 ∧ 3 = 3. m: 8 ∧ 8 = 8.",
+    "B3: m = 8 again. i = NAC + 1 = NAC.",
+    "B4: r = 24 again.",
+    "Round 3 changes nothing. Stop."
+   ],
+   "answer": "Yes. r = 24, k = 3 and m = 8 are constants everywhere after they are set. i is NAC at the loop start."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Variable at start of B2",
+    "from B1",
+    "back edge, round 1",
+    "back edge, round 2",
+    "final"
+   ],
+   "rows": [
+    [
+     "i",
+     "0",
+     "1",
+     "NAC",
+     "NAC"
+    ],
+    [
+     "k",
+     "3",
+     "3",
+     "3",
+     "3"
+    ],
+    [
+     "m",
+     "8",
+     "8",
+     "8",
+     "8"
+    ]
+   ]
+  },
+  {
+   "t": "graph",
+   "caption": "The loop example. The highlighted block is where two arrows join, so its table needs the meet.",
+   "nodes": [
+    {
+     "id": "B1",
+     "label": "B1\ni = 0, k = 3, m = 8",
+     "x": 0,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "B2",
+     "label": "B2\nif i < n",
+     "x": 0,
+     "y": 1.1,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "B3",
+     "label": "B3\nm = k + 5\ni = i + 1",
+     "x": 0,
+     "y": 2.3,
+     "shape": "box"
+    },
+    {
+     "id": "B4",
+     "label": "B4\nr = m * k",
+     "x": 1.9,
+     "y": 1.1,
+     "shape": "box"
+    }
+   ],
+   "edges": [
+    {
+     "from": "B1",
+     "to": "B2",
+     "label": "",
+     "dir": true
+    },
+    {
+     "from": "B2",
+     "to": "B3",
+     "label": "true",
+     "dir": true
+    },
+    {
+     "from": "B2",
+     "to": "B4",
+     "label": "false",
+     "dir": true
+    },
+    {
+     "from": "B3",
+     "to": "B2",
+     "label": "",
+     "dir": true,
+     "curve": -1.5
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "If you stop after round 1 you would claim i = 0 inside the loop, which is wrong. The answer is only safe when a full round changes nothing."
+  },
+  {
+   "t": "h",
+   "text": "Safe, but not perfect"
+  },
+  {
+   "t": "p",
+   "text": "An optimisation must never change the result of a program. So the analysis may say \"I am not sure\" (NAC) too often, but it must never call something constant when it is not. This is what **safe** (or conservative) means. Constant propagation is safe, but it can miss constants."
+  },
+  {
+   "t": "example",
+   "title": "A constant that is missed",
+   "problem": "Path 1 sets x = 2 and y = 3. Path 2 sets x = 3 and y = 2. After the join: z = x + y. What does the analysis say about z, and what is the truth?",
+   "steps": [
+    "Truth: path 1 gives z = 2 + 3 = 5. Path 2 gives z = 3 + 2 = 5. So z is always 5.",
+    "Analysis: at the join x: 2 ∧ 3 = NAC and y: 3 ∧ 2 = NAC.",
+    "Then z = NAC + NAC = NAC."
+   ],
+   "answer": "The analysis says NAC. It misses z = 5, but it is still safe."
+  },
+  {
+   "t": "p",
+   "text": "Why does this happen? The analysis joins first and computes afterwards. Here \"compute on each path, then join\" would be better. A transfer function f is **distributive** if both orders always give the same result: f(a ∧ b) = f(a) ∧ f(b). The functions of constant propagation are not distributive. They are only **monotone**: a lower (less certain) input never gives a higher (more certain) output. Monotone functions, together with the fact that a value can fall only two steps, make sure that the method stops and is safe. Distributive would be needed to be sure that the result is as good as checking every path separately."
+  },
+  {
+   "t": "note",
+   "title": "Two names from textbooks",
+   "text": "The ideal result \"follow every path, then join\" is called **MOP** (meet over all paths). The result of the round-by-round method is called **MFP** (maximum fixed point). MFP is always safe: it is equal to MOP or less precise. They are equal for distributive problems, such as liveness and available expressions. For constant propagation MFP can be less precise."
+  },
+  {
+   "t": "h",
+   "text": "What happens to conditions"
+  },
+  {
+   "t": "p",
+   "text": "If the test of an `if` becomes a known constant, only one branch can ever run. With `debug = 0` before `if (debug != 0) S`, the test is 0 != 0, which is false, so S can never run. It is **unreachable code** and can be removed. The arrow into the join disappears too, so running the analysis again may find even more constants, because fewer values are met there."
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Name the technique.** 3 * 4 → 12 is folding. Using 12 in place of x is propagation. Folding belongs to the **code optimiser** phase in match-the-phase questions.",
+    "**Which variables are constant at a point?** Keep a small table, walk forward, and use the meet at every join. For loops, check what the back edge brings. Shortcut: a variable that is assigned nowhere in the loop, or is only ever set there to the same constant it had before the loop, keeps its constant; one that is increased in each round, and not set back, is NAC at the loop start.",
+    "**What is left after optimisation?** Propagate and fold first, then remove unreachable branches, then remove dead assignments. Repeat while something changes.",
+    "**Statement questions.** Forward: true. Monotone: true. Distributive: false. Finds every constant: false. Always stops: true.",
+    "The shortcut by hand fails if you ignore the back edge, or if you keep a constant because both paths have \"some constant\": the two must be **equal**."
+   ]
+  },
+  {
+   "t": "summary",
+   "items": [
+    "Constant propagation replaces a variable by its known constant; constant folding computes an operation on constants. They are different and are used together.",
+    "It is a forward data flow analysis with one value per variable: UNDEF (nothing known yet), a constant, or NAC (not a constant).",
+    "Meet at a join: UNDEF ∧ v = v; equal constants stay; different constants give NAC; NAC wins over everything.",
+    "x = y op z gives a constant if both are constants, NAC if either is NAC, otherwise UNDEF.",
+    "A value only falls, UNDEF → c → NAC, at most two steps, so the analysis always stops.",
+    "In a loop, repeat until nothing changes, because the back edge can turn a constant into NAC.",
+    "The functions are monotone but not distributive, so the result is safe but can miss constants: x=2,y=3 and x=3,y=2 give z = NAC although x + y is always 5.",
+    "A condition that becomes constant makes one branch unreachable, and that branch can be removed.",
+    "Main trap: two paths that both give constants do not give a constant unless the constants are equal."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Check yourself"
+  },
+  {
+   "t": "check",
+   "q": "x = 4 on one path and x = 4 on the other. What is x after the join? And if the second path never assigns x and x was UNDEF before?",
+   "a": "4 ∧ 4 = 4. In the second case 4 ∧ UNDEF = 4 as well: UNDEF does not lower the value."
+  },
+  {
+   "t": "check",
+   "q": "B1: x = 2; y = x * 3; z = 1.  B2 (loop start): t = x + z; test t < n.  B3 (body): x = y − 4; z = z + 1; back to B2.  Which of x, y, z, t are constants in B2 (n unknown)?",
+   "a": "x = 2 and y = 6. The body sets x = 6 − 4 = 2, the same constant. z is 1 from B1 and 2 from the first round, so NAC. Then t = 2 + NAC = NAC."
+  },
+  {
+   "t": "check",
+   "q": "Why can the value of one variable at one point change at most twice?",
+   "a": "It can only go down in the order UNDEF, constant, NAC. That is two steps."
+  },
+  {
+   "t": "check",
+   "q": "y = x − x where x is NAC. What does the rule table give, and what is the truth?",
+   "a": "The table gives NAC, because an operand is NAC. The truth (for integers) is 0. The analysis is safe but misses it. Algebraic simplification would find it."
+  },
+  {
+   "t": "check",
+   "q": "Is constant folding possible without constant propagation?",
+   "a": "Yes. 10 * 4 in the source can be folded directly. But propagation creates many more chances to fold."
+  }
+ ]
+}

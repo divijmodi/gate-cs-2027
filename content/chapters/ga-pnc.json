@@ -1,0 +1,534 @@
+{
+ "id": "ga-pnc",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "Counting without listing"
+  },
+  {
+   "t": "p",
+   "text": "How many passwords, teams or seatings are possible? Listing all of them takes too long. This chapter gives a few ideas that count them quickly. Everything starts with two rules."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**AND rule:** if a job has stages, multiply the choices of the stages.",
+    "**OR rule:** if a job can be done in separate ways that never overlap, add the counts."
+   ]
+  },
+  {
+   "t": "tree",
+   "root": {
+    "label": "start",
+    "shape": "box",
+    "children": [
+     {
+      "label": "red\nshirt",
+      "shape": "box",
+      "children": [
+       {
+        "label": "jeans",
+        "shape": "box"
+       },
+       {
+        "label": "black",
+        "shape": "box"
+       },
+       {
+        "label": "grey",
+        "shape": "box"
+       }
+      ]
+     },
+     {
+      "label": "blue\nshirt",
+      "shape": "box",
+      "children": [
+       {
+        "label": "jeans",
+        "shape": "box"
+       },
+       {
+        "label": "black",
+        "shape": "box"
+       },
+       {
+        "label": "grey",
+        "shape": "box"
+       }
+      ]
+     }
+    ]
+   },
+   "caption": "2 shirts AND 3 trousers. Each shirt branch splits into the same 3 trouser choices, so there are 2 × 3 = 6 outfits, one for each end of the tree."
+  },
+  {
+   "t": "h",
+   "text": "Permutations: order matters"
+  },
+  {
+   "t": "p",
+   "text": "A **permutation** is an arrangement in order. Give gold, silver and bronze medals to 5 runners. There are 5 choices for gold. That runner cannot also win silver, so 4 choices are left, and then 3."
+  },
+  {
+   "t": "cells",
+   "rows": [
+    {
+     "label": "choices",
+     "cells": [
+      {
+       "v": "5",
+       "top": "gold"
+      },
+      {
+       "v": "4",
+       "top": "silver"
+      },
+      {
+       "v": "3",
+       "top": "bronze"
+      }
+     ]
+    }
+   ],
+   "caption": "Fill the places one by one. The number of choices falls by one each time. 5 × 4 × 3 = 60."
+  },
+  {
+   "t": "p",
+   "text": "For all n things in a row the product goes down to 1. It is called n factorial: n! = n(n − 1)...2·1, and 0! = 1."
+  },
+  {
+   "t": "cells",
+   "rows": [
+    {
+     "label": "n!",
+     "cells": [
+      {
+       "v": "1",
+       "top": "1"
+      },
+      {
+       "v": "2",
+       "top": "2"
+      },
+      {
+       "v": "6",
+       "top": "3"
+      },
+      {
+       "v": "24",
+       "top": "4"
+      },
+      {
+       "v": "120",
+       "top": "5"
+      },
+      {
+       "v": "720",
+       "top": "6"
+      },
+      {
+       "v": "5040",
+       "top": "7"
+      },
+      {
+       "v": "40320",
+       "top": "8"
+      }
+     ]
+    }
+   ],
+   "caption": "Factorials of 1 to 8. Each value is the one before times the next number: 5! = 5 × 24 = 120. Learn them up to 7!."
+  },
+  {
+   "t": "p",
+   "text": "Why is 0! = 1? There is exactly one way to arrange nothing: do nothing. Also, going back in the row you divide by n: 3! = 4!/4, 1! = 2!/2, so 0! = 1!/1 = 1."
+  },
+  {
+   "t": "formula",
+   "text": "ⁿPᵣ = n!/(n − r)!",
+   "where": "arrange r of n different things, 0 ≤ r ≤ n. Example: 5!/2! = 60."
+  },
+  {
+   "t": "p",
+   "text": "**If things may be used again**, the number of choices does not fall. A 4-digit PIN has 10 choices at every place: 10 × 10 × 10 × 10 = 10⁴ = 10,000. In general, r places with n choices each give nʳ. A common slip is to turn it around: 3 letters into 5 boxes is 5³, because each **letter** chooses a box. Ask who makes the choice; that number becomes the exponent."
+  },
+  {
+   "t": "h",
+   "text": "Combinations: order does not matter"
+  },
+  {
+   "t": "p",
+   "text": "Now choose a **team** of 3 from the same 5 runners. The team {A, B, C} is one team, but it was counted as ABC, ACB, BAC, BCA, CAB and CBA in the medal count. Every team was counted 3! = 6 times. So divide: 60/6 = 10 teams."
+  },
+  {
+   "t": "formula",
+   "text": "ⁿCᵣ = n!/(r!(n − r)!)",
+   "where": "choose r of n different things, order not important, 0 ≤ r ≤ n. Also ⁿCᵣ = ⁿCₙ₋ᵣ: choosing who goes is the same as choosing who stays."
+  },
+  {
+   "t": "p",
+   "text": "To calculate quickly, write r factors going down on top and r! below: ⁹C₄ = (9·8·7·6)/(4·3·2·1) = 126. For ⁹C₇ switch to ⁹C₂ = (9·8)/2 = 36. Also ⁿC₀ = ⁿCₙ = 1: there is one way to take nothing and one way to take all."
+  },
+  {
+   "t": "p",
+   "text": "**Any number of things.** Each of n different things is either taken or not taken, so there are 2ⁿ selections. This includes the empty one. If at least one must be taken, it is 2ⁿ − 1. With 5 toppings you can make 2⁵ − 1 = 31 pizzas that have at least one topping."
+  },
+  {
+   "t": "note",
+   "title": "One test question",
+   "text": "Swap two of the chosen things. Is it a different result? Yes: permutation. No: combination."
+  },
+  {
+   "t": "p",
+   "text": "Some well-known counts are combinations in disguise. Handshakes among n people, each pair once: n(n − 1)/2. Diagonals of an n-sided polygon: choose 2 corners, then remove the n sides, which gives n(n − 3)/2. A knock-out tournament is even simpler: every game removes one player and only the winner stays, so n players need n − 1 games."
+  },
+  {
+   "t": "h",
+   "text": "Conditions: treat the strictest place first"
+  },
+  {
+   "t": "example",
+   "title": "Even numbers without repetition",
+   "problem": "How many 4-digit even numbers can be made from the digits 0, 1, 2, 3, 4, 5 if no digit is repeated?",
+   "steps": [
+    "Two places have limits: the last digit must be 0, 2 or 4, and the first digit cannot be 0. The digit 0 appears in both limits, so split into two cases.",
+    "Case 1, last digit 0: the first place has 5 choices, then 4, then 3. That is 60.",
+    "Case 2, last digit 2 or 4: 2 choices. The first place cannot be 0 or the used digit: 4 choices. The two middle places: 4 and 3 choices. That is 2 × 4 × 4 × 3 = 96.",
+    "The cases do not overlap, so add: 60 + 96."
+   ],
+   "answer": "156"
+  },
+  {
+   "t": "h",
+   "text": "Total minus bad"
+  },
+  {
+   "t": "p",
+   "text": "For “at least one” or “not together” it is often easier to count everything and subtract what you do not want."
+  },
+  {
+   "t": "example",
+   "title": "Committee with a condition",
+   "problem": "4 people are chosen from 5 men and 4 women. In how many ways can this be done with (a) at least one woman, (b) at least two women?",
+   "steps": [
+    "Total: ⁹C₄ = 126.",
+    "No woman: ⁵C₄ = 5.",
+    "(a) 126 − 5 = 121.",
+    "Exactly one woman: 4 × ⁵C₃ = 4 × 10 = 40.",
+    "(b) Subtract the zero case AND the one case: 126 − 5 − 40 = 81."
+   ],
+   "answer": "(a) 121, (b) 81"
+  },
+  {
+   "t": "p",
+   "text": "**Together** means: tie the people into one block. 5 people in a row with A and B together: 4 things to arrange, and 2 orders inside the block, so 4! × 2 = 48. **Not together**: 120 − 48 = 72."
+  },
+  {
+   "t": "p",
+   "text": "If **several** people must all be apart, use the **gap method**: seat the others first, then put the special people into the gaps."
+  },
+  {
+   "t": "cells",
+   "rows": [
+    {
+     "cells": [
+      {
+       "v": "_",
+       "hl": true
+      },
+      {
+       "v": "B"
+      },
+      {
+       "v": "_",
+       "hl": true
+      },
+      {
+       "v": "B"
+      },
+      {
+       "v": "_",
+       "hl": true
+      },
+      {
+       "v": "B"
+      },
+      {
+       "v": "_",
+       "hl": true
+      },
+      {
+       "v": "B"
+      },
+      {
+       "v": "_",
+       "hl": true
+      },
+      {
+       "v": "B"
+      },
+      {
+       "v": "_",
+       "hl": true
+      }
+     ]
+    }
+   ],
+   "caption": "5 boys (B) leave 6 gaps (highlighted): one before, one after and 4 between. If each gap takes at most one girl, no two girls are neighbours."
+  },
+  {
+   "t": "example",
+   "title": "No two girls together",
+   "problem": "5 boys and 3 girls stand in a row so that no two girls are next to each other. How many ways are there?",
+   "steps": [
+    "Arrange the boys: 5! = 120.",
+    "Choose 3 of the 6 gaps for the girls and arrange the girls in them: ⁶P₃ = 6 × 5 × 4 = 120.",
+    "Multiply: 120 × 120.",
+    "Note: 8! minus “all three girls together” would be wrong. That still counts rows where two girls are neighbours."
+   ],
+   "answer": "14,400"
+  },
+  {
+   "t": "h",
+   "text": "Repeated letters"
+  },
+  {
+   "t": "p",
+   "text": "In LEVEL the two L’s look the same, and so do the two E’s. If you count 5! = 120, each word is counted 2! × 2! = 4 times. So there are 120/4 = 30 different arrangements."
+  },
+  {
+   "t": "formula",
+   "text": "n!/(a!·b!·...)",
+   "where": "a, b, ... are the numbers of equal letters"
+  },
+  {
+   "t": "example",
+   "title": "Position in the dictionary",
+   "problem": "All arrangements of the letters of CHAIR are written in alphabetical order. At which position is CHAIR?",
+   "steps": [
+    "Letters in order: A, C, H, I, R.",
+    "Words that start with A come first: 4! = 24.",
+    "Then words with C. Second letter A comes before H: CA... gives 3! = 6.",
+    "Then CH... The third letter A is the smallest left, then I, then R. So CHAIR is the first word that starts with CH.",
+    "24 + 6 + 1."
+   ],
+   "answer": "31st"
+  },
+  {
+   "t": "p",
+   "text": "The same formula counts **shortest paths in a grid**. Every shortest path from A to B below is a word with 4 R and 3 U, such as RRURUUR. So there are 7!/(4!·3!) = 35 paths."
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox=\"0 0 420 215\" width=\"420\" height=\"215\" role=\"img\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"ah\"/></marker></defs><path d=\"M40 30L40 180\" class=\"ed\"/><path d=\"M100 30L100 180\" class=\"ed\"/><path d=\"M160 30L160 180\" class=\"ed\"/><path d=\"M220 30L220 180\" class=\"ed\"/><path d=\"M280 30L280 180\" class=\"ed\"/><path d=\"M40 30L280 30\" class=\"ed\"/><path d=\"M40 80L280 80\" class=\"ed\"/><path d=\"M40 130L280 130\" class=\"ed\"/><path d=\"M40 180L280 180\" class=\"ed\"/><path d=\"M40 180L160 180L160 130L220 130L220 30L280 30\" class=\"ed eh\"/><text x=\"24\" y=\"186\" text-anchor=\"middle\" class=\"\">A</text><text x=\"296\" y=\"34\" text-anchor=\"middle\" class=\"\">B</text><text x=\"160\" y=\"206\" text-anchor=\"middle\" class=\"el\">4 steps right (R)</text><text x=\"292\" y=\"110\" text-anchor=\"start\" class=\"el\">3 steps up (U)</text></svg>",
+   "caption": "A grid of streets. A shortest way from A to B uses 4 steps to the right and 3 steps up. The highlighted path is RRURUUR."
+  },
+  {
+   "t": "h",
+   "text": "Around a circle"
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox=\"0 0 430 195\" width=\"430\" height=\"195\" role=\"img\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"ah\"/></marker></defs><circle cx=\"95\" cy=\"95\" r=\"55\" class=\"rg\"/><circle cx=\"95\" cy=\"40\" r=\"17\" class=\"hl\"/><text x=\"95\" y=\"45\" text-anchor=\"middle\" class=\"th\">A</text><circle cx=\"150\" cy=\"95\" r=\"17\" class=\"nd\"/><text x=\"150\" y=\"100\" text-anchor=\"middle\" class=\"\">B</text><circle cx=\"95\" cy=\"150\" r=\"17\" class=\"nd\"/><text x=\"95\" y=\"155\" text-anchor=\"middle\" class=\"\">C</text><circle cx=\"40\" cy=\"95\" r=\"17\" class=\"nd\"/><text x=\"40\" y=\"100\" text-anchor=\"middle\" class=\"\">D</text><circle cx=\"320\" cy=\"95\" r=\"55\" class=\"rg\"/><circle cx=\"320\" cy=\"40\" r=\"17\" class=\"nd\"/><text x=\"320\" y=\"45\" text-anchor=\"middle\" class=\"\">D</text><circle cx=\"375\" cy=\"95\" r=\"17\" class=\"hl\"/><text x=\"375\" y=\"100\" text-anchor=\"middle\" class=\"th\">A</text><circle cx=\"320\" cy=\"150\" r=\"17\" class=\"nd\"/><text x=\"320\" y=\"155\" text-anchor=\"middle\" class=\"\">B</text><circle cx=\"265\" cy=\"95\" r=\"17\" class=\"nd\"/><text x=\"265\" y=\"100\" text-anchor=\"middle\" class=\"\">C</text><text x=\"95\" y=\"189\" text-anchor=\"middle\" class=\"el\">one seating</text><text x=\"320\" y=\"189\" text-anchor=\"middle\" class=\"el\">turned: the same seating</text></svg>",
+   "caption": "The same seating of four people. In the second picture everybody has moved one chair clockwise, but each person still has the same left neighbour and the same right neighbour."
+  },
+  {
+   "t": "p",
+   "text": "At a round table it only matters who sits on the left and who sits on the right of each person. Turning everybody by one chair gives the same seating, so each seating is counted n times in n!. The result is n!/n = (n − 1)!. Another way to see it: fix one person, then arrange the others. For 5 people: 4! = 24. A necklace is different: you can also flip it over, and then left and right are exchanged. So with n ≥ 3 different beads there are only (n − 1)!/2 necklaces. For 5 beads: 24/2 = 12."
+  },
+  {
+   "t": "p",
+   "text": "A condition works as before. For 5 people at a round table with A and B side by side, tie A and B together. There are 4 units around the circle: 3! = 6 ways, times 2 orders inside the pair = 12."
+  },
+  {
+   "t": "h",
+   "text": "Repeats allowed, order not important: stars and bars"
+  },
+  {
+   "t": "p",
+   "text": "You buy 5 sweets from 3 kinds, and any number of each kind is allowed. Only the counts matter. Draw the 5 sweets as stars, and use 2 bars to separate the 3 kinds."
+  },
+  {
+   "t": "cells",
+   "rows": [
+    {
+     "cells": [
+      {
+       "v": "★",
+       "hl": false
+      },
+      {
+       "v": "★",
+       "hl": false
+      },
+      {
+       "v": "|",
+       "hl": true
+      },
+      {
+       "v": "★",
+       "hl": false
+      },
+      {
+       "v": "|",
+       "hl": true
+      },
+      {
+       "v": "★",
+       "hl": false
+      },
+      {
+       "v": "★",
+       "hl": false
+      }
+     ]
+    }
+   ],
+   "caption": "This row means 2 of kind A, 1 of kind B and 2 of kind C. Every purchase is one row of 5 stars and 2 bars, and every row is one purchase."
+  },
+  {
+   "t": "p",
+   "text": "So the question becomes: in which 2 of the 7 positions do the bars stand? ⁷C₂ = 21."
+  },
+  {
+   "t": "formula",
+   "text": "C(n + r − 1, r)",
+   "where": "choose r items from n kinds, repeats allowed, order not important. The answer nʳ would be wrong here, because it counts different orders as different."
+  },
+  {
+   "t": "example",
+   "title": "Each child gets at least one",
+   "problem": "10 equal pens are given to 4 children. In how many ways, if (a) a child may get none, (b) each child gets at least one?",
+   "steps": [
+    "The pens are equal, so only the counts matter: stars and bars. The 4 children are the kinds.",
+    "(a) 10 stars and 3 bars: C(13, 3) = 286.",
+    "(b) First give one pen to each child. 6 pens are left without any condition: 6 stars and 3 bars.",
+    "C(9, 3) = 84."
+   ],
+   "answer": "(a) 286, (b) 84"
+  },
+  {
+   "t": "note",
+   "title": "Equal or different?",
+   "text": "Before you count, ask: are the things different? Are the places (children, boxes) different? Different things, different boxes: nʳ. Equal things, different boxes: stars and bars."
+  },
+  {
+   "t": "h",
+   "text": "Groups without names, wrong envelopes, and “must happen”"
+  },
+  {
+   "t": "p",
+   "text": "**Groups without names.** 6 people form 3 pairs. If the pairs had names (first, second, third), there would be ⁶C₂ × ⁴C₂ × 1 = 90 ways. Without names each division was counted 3! = 6 times, so there are 90/6 = 15. Divide by k! only when k groups have the **same size** and **no names**."
+  },
+  {
+   "t": "p",
+   "text": "**Everything in the wrong place** (called a derangement). 4 letters go into 4 addressed envelopes, one each, and none is right. Take all 24, subtract the cases where one chosen letter is right (4 × 3! = 24), add back the cases with two chosen right (6 × 2! = 12), subtract those with three (4 × 1 = 4), add the one case with all four: 24 − 24 + 12 − 4 + 1 = 9. For 3 letters the number is 2, for 5 letters it is 44."
+  },
+  {
+   "t": "p",
+   "text": "**Pigeonhole principle:** if you put more things than boxes into the boxes, some box holds at least two. Among 13 people two were born in the same month. From a drawer with black, blue and white socks you must take 4 socks to be **sure** of a pair: the first 3 can all be different. For “to be sure” questions, imagine the worst luck and add one."
+  },
+  {
+   "t": "h",
+   "text": "Shapes in a grid"
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox=\"0 0 330 220\" width=\"330\" height=\"220\" role=\"img\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"ah\"/></marker></defs><rect x=\"60\" y=\"40\" width=\"70\" height=\"70\" class=\"nd\"/><rect x=\"60\" y=\"110\" width=\"70\" height=\"70\" class=\"nd\"/><rect x=\"130\" y=\"40\" width=\"70\" height=\"70\" class=\"hl\"/><rect x=\"130\" y=\"110\" width=\"70\" height=\"70\" class=\"hl\"/><rect x=\"200\" y=\"40\" width=\"70\" height=\"70\" class=\"hl\"/><rect x=\"200\" y=\"110\" width=\"70\" height=\"70\" class=\"hl\"/><text x=\"60\" y=\"29\" text-anchor=\"middle\" class=\"el\">1</text><text x=\"130\" y=\"29\" text-anchor=\"middle\" class=\"el\">2</text><text x=\"200\" y=\"29\" text-anchor=\"middle\" class=\"el\">3</text><text x=\"270\" y=\"29\" text-anchor=\"middle\" class=\"el\">4</text><text x=\"40\" y=\"45\" text-anchor=\"middle\" class=\"el\">1</text><text x=\"40\" y=\"115\" text-anchor=\"middle\" class=\"el\">2</text><text x=\"40\" y=\"185\" text-anchor=\"middle\" class=\"el\">3</text><text x=\"165\" y=\"209\" text-anchor=\"middle\" class=\"el\">numbers = grid lines</text></svg>",
+   "caption": "A grid with 2 rows and 3 columns. It has 3 horizontal lines and 4 vertical lines. The highlighted rectangle is fixed by choosing horizontal lines 1 and 3 and vertical lines 2 and 4."
+  },
+  {
+   "t": "p",
+   "text": "A rectangle is fixed by 2 horizontal lines and 2 vertical lines. A grid of m rows and n columns has m + 1 and n + 1 lines. For the 2 × 3 grid: ³C₂ × ⁴C₂ = 3 × 6 = 18 rectangles (squares are included)."
+  },
+  {
+   "t": "formula",
+   "text": "rectangles = C(m + 1, 2) × C(n + 1, 2)        squares in n × n = n(n + 1)(2n + 1)/6",
+   "where": "m rows and n columns of cells. The second formula adds 1² + 2² + ... + n²."
+  },
+  {
+   "t": "note",
+   "title": "Read who is asked",
+   "text": "If two people work separately and the question asks how many ways “each” of them has, do not double the answer."
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "Write one example of a result, for instance “2 vanilla, 1 mango”. This shows what is really counted.",
+    "Swap two parts of it. New result: order matters. Same result: order does not matter.",
+    "May something be used twice? This decides between nʳ and ⁿPᵣ, or between stars and bars and ⁿCᵣ.",
+    "Put the strictest place first. For “at least one” or “not”, count the opposite."
+   ]
+  },
+  {
+   "t": "table",
+   "head": [
+    "",
+    "Repeats not allowed",
+    "Repeats allowed"
+   ],
+   "rows": [
+    [
+     "Order matters",
+     "ⁿPᵣ = n!/(n − r)!",
+     "nʳ"
+    ],
+    [
+     "Order does not matter",
+     "ⁿCᵣ",
+     "C(n + r − 1, r)"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Test your method on a tiny case. For 2 flavours and 2 scoops you can list: AA, AB, BB, so 3. C(2 + 2 − 1, 2) = 3 agrees, 2² = 4 does not. This takes 10 seconds and shows the wrong formula at once. The table fails when there are extra conditions. Then split into cases that do not overlap."
+  },
+  {
+   "t": "summary",
+   "items": [
+    "AND (stages) multiplies, OR (separate cases that do not overlap) adds.",
+    "Order matters: ⁿPᵣ = n!/(n − r)!. Order does not matter: ⁿCᵣ = n!/(r!(n − r)!) = ⁿCₙ₋ᵣ.",
+    "With repeats: nʳ if order matters, C(n + r − 1, r) (stars and bars) if it does not.",
+    "Equal letters: n!/(a!b!...). Shortest grid paths are counted in the same way.",
+    "Round table: (n − 1)!. Necklace that can be flipped: (n − 1)!/2 for n ≥ 3.",
+    "Together: tie into a block. No two together: gap method. At least one: total minus none.",
+    "Any selection of n things: 2ⁿ, or 2ⁿ − 1 if at least one must be taken.",
+    "Handshakes n(n − 1)/2, diagonals n(n − 3)/2, knock-out games n − 1, rectangles in an m × n grid C(m + 1, 2)·C(n + 1, 2).",
+    "Main trap: using nʳ or n! when the order does not matter, and forgetting that a number cannot start with 0."
+   ]
+  },
+  {
+   "t": "check",
+   "q": "10 people shake hands, each pair once. How many handshakes are there?",
+   "a": "10 × 9/2 = 45."
+  },
+  {
+   "t": "check",
+   "q": "How many diagonals does an octagon (8 sides) have?",
+   "a": "8 × 5/2 = 20. Check: ⁸C₂ = 28 pairs of corners minus 8 sides = 20."
+  },
+  {
+   "t": "check",
+   "q": "How many 3-digit numbers contain the digit 7 at least once?",
+   "a": "There are 900 numbers. Without a 7: 8 choices for the first digit (not 0, not 7), 9 and 9 for the others: 648. 900 − 648 = 252."
+  },
+  {
+   "t": "check",
+   "q": "In how many ways can 6 different books be given to 3 children, 2 books each?",
+   "a": "Choose for the first child ⁶C₂ = 15, for the second ⁴C₂ = 6, the last gets the rest: 1. Product: 90."
+  },
+  {
+   "t": "check",
+   "q": "You throw 3 equal dice together. How many different results are there if only the numbers shown matter?",
+   "a": "Order does not matter and repeats are allowed: C(6 + 3 − 1, 3) = C(8, 3) = 56."
+  }
+ ]
+}

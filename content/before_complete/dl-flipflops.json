@@ -1,0 +1,527 @@
+{
+ "id": "dl-flipflops",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "Circuits that remember"
+  },
+  {
+   "t": "p",
+   "text": "A lift must remember which floor it is on. A counter must remember its count. A circuit made only of plain gates cannot do that. A **sequential circuit** has memory: its output depends on the present inputs **and** on the stored state. The state is the set of bits it remembers."
+  },
+  {
+   "t": "p",
+   "text": "The trick that creates memory is **feedback**: send an output back to an input, so that a value keeps itself alive."
+  },
+  {
+   "t": "h",
+   "text": "The SR latch"
+  },
+  {
+   "t": "p",
+   "text": "Take two NOR gates and connect each output to an input of the other. A NOR gate gives 0 as soon as one input is 1. The inputs are S (set) and R (reset)."
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox='0 0 680 180' width='680' height='180'><path d='M34 34L134 34' class='ed'/><path d='M34 154L134 154' class='ed'/><path d='M200 44L290 44' class='ed'/><path d='M200 144L290 144' class='ed'/><path d='M230 44L230 72L100 112L100 134L134 134' class='ed'/><path d='M230 144L230 112L100 72L100 54L134 54' class='ed'/><path d='M380 66L420 66' class='ed'/><path d='M380 114L420 114' class='ed'/><path d='M500 90L580 90' class='ed'/><path d='M540 90L540 16L380 16L380 66' class='ed'/><path d='M460 132L460 164' class='ed'/><path d='M130 24h16q28 2 44 20q-16 18 -44 20h-16q12 -20 0 -40z' class='nd'/><circle cx='195' cy='44' r='5' class='nd'/><text x='162' y='49' text-anchor='middle' class='el'>NOR</text><path d='M130 124h16q28 2 44 20q-16 18 -44 20h-16q12 -20 0 -40z' class='nd'/><circle cx='195' cy='144' r='5' class='nd'/><text x='162' y='149' text-anchor='middle' class='el'>NOR</text><text x='20' y='39' text-anchor='middle' class=''>R</text><text x='20' y='159' text-anchor='middle' class=''>S</text><text x='298' y='49' text-anchor='start' class=''>Q</text><text x='298' y='149' text-anchor='start' class=''>Q'</text><circle cx='230' cy='44' r='4' class='ah'/><circle cx='230' cy='144' r='4' class='ah'/><path d='M420 40L500 56V124L420 140z' class='nd'/><text x='466' y='95' text-anchor='middle' class=''>2×1</text><text x='410' y='61' text-anchor='middle' class=''>0</text><text x='410' y='109' text-anchor='middle' class=''>1</text><text x='370' y='119' text-anchor='end' class=''>D</text><text x='588' y='95' text-anchor='start' class=''>Q</text><circle cx='540' cy='90' r='4' class='ah'/><text x='468' y='169' text-anchor='start' class=''>S (enable)</text></svg>",
+   "caption": "Left: an SR latch from two cross-connected NOR gates. Right: a 2×1 MUX with its output fed back to input 0 is a D latch."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**S=1, R=0**: the lower gate must give Q' = 0. Then the upper gate has two 0 inputs, so Q = 1. The latch is **set**.",
+    "**S=0, R=1**: the upper gate must give Q = 0, and then Q' = 1. The latch is **reset**.",
+    "**S=0, R=0**: each gate just inverts the other output. The old value stays. This is **hold**, the memory.",
+    "**S=1, R=1**: both outputs become 0, so they are no longer opposite. If both inputs then fall to 0 together, you cannot predict the result. This input is **not allowed**."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "You can build the same latch from two **NAND** gates, but then the inputs are **active-low**: a 0 does the work. The reason is that a NAND gate gives 1 as soon as one input is 0. So 11 holds, a 0 on the set input alone sets, a 0 on the reset input alone resets, and 00 is not allowed (both outputs become 1). Compare with the NOR latch, where 00 holds and 11 is not allowed."
+  },
+  {
+   "t": "p",
+   "text": "A **D latch** removes the bad case. It has a data input D and an enable. While the enable is 1, Q follows D. While it is 0, Q holds. The MUX on the right does exactly this: with S = 0 it selects its own old output, and with S = 1 it selects D."
+  },
+  {
+   "t": "h",
+   "text": "Latch or flip-flop?"
+  },
+  {
+   "t": "p",
+   "text": "A latch is **level sensitive**: it is open during the whole time the clock is 1. A **flip-flop** (FF) is **edge triggered**: it looks at its input only at the moment the clock changes, for example from 0 to 1 (the rising edge). The **clock** is a signal that goes 0, 1, 0, 1 at a steady rate, so that all parts work in step."
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox='0 0 669 206' width='669' height='206'><path d='M200.6 10V194' class='ed da'/><path d='M368.6 10V194' class='ed da'/><path d='M536.6 10V194' class='ed da'/><text x='104.6' y='36' text-anchor='end' class=''>Clock</text><path d='M116.6 44L144.6 44L144.6 44L172.6 44L172.6 44L200.6 44L200.6 18L228.6 18L228.6 18L256.6 18L256.6 18L284.6 18L284.6 44L312.6 44L312.6 44L340.6 44L340.6 44L368.6 44L368.6 18L396.6 18L396.6 18L424.6 18L424.6 18L452.6 18L452.6 44L480.6 44L480.6 44L508.6 44L508.6 44L536.6 44L536.6 18L564.6 18L564.6 18L592.6 18L592.6 18L620.6 18L620.6 44L648.6 44' class='ed'/><text x='104.6' y='82' text-anchor='end' class=''>D</text><path d='M116.6 90L144.6 90L144.6 90L172.6 90L172.6 64L200.6 64L200.6 64L228.6 64L228.6 64L256.6 64L256.6 90L284.6 90L284.6 90L312.6 90L312.6 64L340.6 64L340.6 90L368.6 90L368.6 90L396.6 90L396.6 64L424.6 64L424.6 64L466.6 64L466.6 90L480.6 90L480.6 64L508.6 64L508.6 64L536.6 64L536.6 64L564.6 64L564.6 90L592.6 90L592.6 64L620.6 64L620.6 64L648.6 64' class='ed'/><text x='104.6' y='128' text-anchor='end' class=''>Q latch</text><path d='M116.6 136L144.6 136L144.6 136L172.6 136L172.6 136L200.6 136L200.6 110L228.6 110L228.6 110L256.6 110L256.6 136L284.6 136L284.6 136L312.6 136L312.6 136L340.6 136L340.6 136L368.6 136L368.6 136L396.6 136L396.6 110L424.6 110L424.6 110L452.6 110L452.6 110L480.6 110L480.6 110L508.6 110L508.6 110L536.6 110L536.6 110L564.6 110L564.6 136L592.6 136L592.6 110L620.6 110L620.6 110L648.6 110' class='ed'/><text x='104.6' y='174' text-anchor='end' class=''>Q flip-flop</text><path d='M116.6 182L144.6 182L144.6 182L172.6 182L172.6 182L200.6 182L200.6 156L228.6 156L228.6 156L256.6 156L256.6 156L284.6 156L284.6 156L312.6 156L312.6 156L340.6 156L340.6 156L368.6 156L368.6 182L396.6 182L396.6 182L424.6 182L424.6 182L452.6 182L452.6 182L480.6 182L480.6 182L508.6 182L508.6 182L536.6 182L536.6 156L564.6 156L564.6 156L592.6 156L592.6 156L620.6 156L620.6 156L648.6 156' class='ed eh'/></svg>",
+   "caption": "The same clock and D for both. The latch copies every change of D while the clock is high. The flip-flop changes only at the rising edges (dashed)."
+  },
+  {
+   "t": "p",
+   "text": "Compare the two outputs. The latch output moves in the middle of a clock pulse. The flip-flop output is steady for a full clock period. That is why counters and registers use flip-flops."
+  },
+  {
+   "t": "h",
+   "text": "The four flip-flop types"
+  },
+  {
+   "t": "p",
+   "text": "Q is the present state. Q⁺ (say \"Q next\") is the state after the clock edge."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Type",
+    "Inputs → action",
+    "Characteristic equation"
+   ],
+   "rows": [
+    [
+     "SR",
+     "00 hold, 01 reset, 10 set, 11 not allowed",
+     "Q⁺ = S + R'Q (needs S·R = 0)"
+    ],
+    [
+     "D",
+     "next state = D",
+     "Q⁺ = D"
+    ],
+    [
+     "JK",
+     "00 hold, 01 reset, 10 set, 11 toggle",
+     "Q⁺ = JQ' + K'Q"
+    ],
+    [
+     "T",
+     "0 hold, 1 toggle",
+     "Q⁺ = T⊕Q"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "**Toggle** means flip to the opposite value. The JK is an SR with the bad case put to use. J is like S and K is like R."
+  },
+  {
+   "t": "p",
+   "text": "You need not learn the JK equation by force. Ask when the next state is 1. If Q is 0 now, it becomes 1 when J = 1 (set or toggle). That gives `JQ'`. If Q is 1 now, it stays 1 when K = 0. That gives `K'Q`. Join both. For T, put J = K = T and you get `TQ' + T'Q = T⊕Q`."
+  },
+  {
+   "t": "note",
+   "title": "Race around",
+   "text": "This happens in a level triggered JK when J = K = 1 and the clock pulse lasts longer than the delay of the latch. The output toggles, the new value comes back to the inputs while the clock is still 1, and it toggles again, many times in one pulse. The final value is unknown. The cure is edge triggering, or a master-slave pair: the first latch is open in one half of the clock and the second latch in the other half, so there is only one change per clock."
+  },
+  {
+   "t": "h",
+   "text": "Timing: how fast can the clock be?"
+  },
+  {
+   "t": "p",
+   "text": "A real flip-flop needs D to be steady for a short time **before** the edge (**setup time**) and for a short time **after** the edge (**hold time**). After the edge, Q takes some time to change (**clock-to-Q delay**)."
+  },
+  {
+   "t": "gantt",
+   "unit": "ns",
+   "bars": [
+    {
+     "row": "Path",
+     "label": "clock-to-Q",
+     "from": 0,
+     "to": 3
+    },
+    {
+     "row": "Path",
+     "label": "gates (longest)",
+     "from": 3,
+     "to": 11
+    },
+    {
+     "row": "Path",
+     "label": "setup",
+     "from": 11,
+     "to": 13
+    },
+    {
+     "row": "Clock",
+     "label": "one clock period",
+     "from": 0,
+     "to": 13,
+     "hl": true
+    }
+   ],
+   "caption": "After an edge, the new Q comes out, passes through the gates, and must then be steady for the setup time before the next edge."
+  },
+  {
+   "t": "formula",
+   "text": "T_clk ≥ t_clk-to-Q + t_comb(max) + t_setup",
+   "where": "Edge triggered flip-flops on one common clock with no skew (the edge reaches all of them together). Use the slowest path."
+  },
+  {
+   "t": "formula",
+   "text": "t_clk-to-Q(min) + t_comb(min) ≥ t_hold",
+   "where": "Hold condition. New data must not arrive so early that it disturbs the present capture. It does not contain T_clk, so a slower clock cannot repair a hold problem."
+  },
+  {
+   "t": "example",
+   "title": "fastest clock",
+   "problem": "Clock-to-Q is 3 ns, the longest gate path is 8 ns, and setup time is 2 ns. Find the highest clock frequency. Compare with a 4-bit ripple counter whose flip-flops have a 12 ns delay each.",
+   "steps": [
+    "Synchronous circuit: T ≥ 3 + 8 + 2 = 13 ns.",
+    "f = 1 / 13 ns = 76.9 MHz (rounded).",
+    "Ripple counter: the change may travel through all four flip-flops, so T ≥ 4 × 12 = 48 ns.",
+    "f = 1 / 48 ns = 20.8 MHz (rounded)."
+   ],
+   "answer": "About 76.9 MHz, against about 20.8 MHz for the ripple counter"
+  },
+  {
+   "t": "h",
+   "text": "Registers and shift registers"
+  },
+  {
+   "t": "p",
+   "text": "A **register** is a row of D flip-flops with one clock. It stores one word. In a **shift register** each flip-flop feeds the next, so the bits move one place at every clock."
+  },
+  {
+   "t": "cells",
+   "rows": [
+    {
+     "label": "start",
+     "cells": [
+      {
+       "v": "0",
+       "top": "Q3"
+      },
+      {
+       "v": "0",
+       "top": "Q2"
+      },
+      {
+       "v": "0",
+       "top": "Q1"
+      },
+      {
+       "v": "0",
+       "top": "Q0"
+      }
+     ]
+    },
+    {
+     "label": "clock 1, in 1",
+     "cells": [
+      {
+       "v": "1",
+       "hl": true
+      },
+      {
+       "v": "0",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "clock 2, in 1",
+     "cells": [
+      {
+       "v": "1",
+       "hl": true
+      },
+      {
+       "v": "1",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "clock 3, in 0",
+     "cells": [
+      {
+       "v": "0",
+       "hl": true
+      },
+      {
+       "v": "1",
+       "hl": false
+      },
+      {
+       "v": "1",
+       "hl": false
+      },
+      {
+       "v": "0",
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "clock 4, in 1",
+     "cells": [
+      {
+       "v": "1",
+       "hl": true
+      },
+      {
+       "v": "0",
+       "hl": false
+      },
+      {
+       "v": "1",
+       "hl": false
+      },
+      {
+       "v": "1",
+       "hl": false
+      }
+     ]
+    }
+   ],
+   "caption": "Loading 1011 serially, rightmost bit first. The new bit enters on the left and everything moves right. A 4-bit word needs 4 clocks."
+  },
+  {
+   "t": "p",
+   "text": "There are four kinds, named by how data goes in and out: **SISO**, **SIPO**, **PISO** and **PIPO** (S = serial, one bit per clock; P = parallel, all bits at once). Serial loading of n bits takes n clocks. Parallel loading takes 1."
+  },
+  {
+   "t": "h",
+   "text": "Counters"
+  },
+  {
+   "t": "p",
+   "text": "A **counter** walks through a fixed list of states. The number of states in its cycle is its **modulus**. \"Mod-6\" means it repeats after 6 clocks. With n flip-flops you have 2ⁿ states, so mod-M needs the smallest n with 2ⁿ ≥ M."
+  },
+  {
+   "t": "formula",
+   "text": "n = ⌈log₂ M⌉",
+   "where": "Flip-flops for a binary-coded mod-M counter, M ≥ 2. ⌈ ⌉ means round up."
+  },
+  {
+   "t": "p",
+   "text": "**Ripple (asynchronous) counter.** Every flip-flop toggles (T = 1), and the output of one is the clock of the next. With falling-edge flip-flops, Q1 toggles each time Q0 falls from 1 to 0. That is the same moment you carry in binary counting, so it counts up."
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox='0 0 625 220' width='625' height='220'><text x='53' y='36' text-anchor='end' class=''>Clock</text><path d='M65 44L95 44L95 18L125 18L125 44L155 44L155 18L185 18L185 44L215 44L215 18L245 18L245 44L275 44L275 18L305 18L305 44L335 44L335 18L365 18L365 44L395 44L395 18L425 18L425 44L455 44L455 18L485 18L485 44L515 44L515 18L545 18L545 44L575 44L575 18L605 18' class='ed'/><text x='53' y='82' text-anchor='end' class=''>Q0</text><path d='M65 90L95 90L95 90L125 90L125 64L155 64L155 64L185 64L185 90L215 90L215 90L245 90L245 64L275 64L275 64L305 64L305 90L335 90L335 90L365 90L365 64L395 64L395 64L425 64L425 90L455 90L455 90L485 90L485 64L515 64L515 64L545 64L545 90L575 90L575 90L605 90' class='ed'/><text x='53' y='128' text-anchor='end' class=''>Q1</text><path d='M65 136L95 136L95 136L125 136L125 136L155 136L155 136L185 136L185 110L215 110L215 110L245 110L245 110L275 110L275 110L305 110L305 136L335 136L335 136L365 136L365 136L395 136L395 136L425 136L425 110L455 110L455 110L485 110L485 110L515 110L515 110L545 110L545 136L575 136L575 136L605 136' class='ed'/><text x='53' y='174' text-anchor='end' class=''>Q2</text><path d='M65 182L95 182L95 182L125 182L125 182L155 182L155 182L185 182L185 182L215 182L215 182L245 182L245 182L275 182L275 182L305 182L305 156L335 156L335 156L365 156L365 156L395 156L395 156L425 156L425 156L455 156L455 156L485 156L485 156L515 156L515 156L545 156L545 182L575 182L575 182L605 182' class='ed'/><text x='95' y='209' text-anchor='middle' class='el'>0</text><text x='155' y='209' text-anchor='middle' class='el'>1</text><text x='215' y='209' text-anchor='middle' class='el'>2</text><text x='275' y='209' text-anchor='middle' class='el'>3</text><text x='335' y='209' text-anchor='middle' class='el'>4</text><text x='395' y='209' text-anchor='middle' class='el'>5</text><text x='455' y='209' text-anchor='middle' class='el'>6</text><text x='515' y='209' text-anchor='middle' class='el'>7</text><text x='575' y='209' text-anchor='middle' class='el'>0</text></svg>",
+   "caption": "A 3-bit up counter with falling-edge flip-flops (small delays not drawn). Each output has half the frequency of the one above. The numbers are the count Q2 Q1 Q0."
+  },
+  {
+   "t": "p",
+   "text": "Each toggle flip-flop divides the frequency by 2, because it needs two input edges for one full output cycle. So output number i has frequency f/2ⁱ (i = 1 for the first). The weak point is delay. When 0111 goes to 1000, the bits change one after another: 0111, 0110, 0100, 0000, 1000. The short wrong counts can disturb other circuits, and the delays add up to n × t_pd."
+  },
+  {
+   "t": "p",
+   "text": "**Synchronous counter.** All flip-flops share one clock and change together. The delay does not add up along the chain, so it is faster. It needs some extra gates to decide who toggles."
+  },
+  {
+   "t": "p",
+   "text": "**Ring counter.** A shift register whose last output returns to the first input. Start with a single 1, and that 1 walks around. n flip-flops give only n states, so 2ⁿ − n are unused. But no decoder is needed: each state has its own output line."
+  },
+  {
+   "t": "p",
+   "text": "**Johnson (twisted ring) counter.** The same, but the **complement** of the last output goes back. It fills up with 1s and then empties. Filling takes n clocks and emptying takes n clocks, so there are **2n** states and 2ⁿ − 2n are unused."
+  },
+  {
+   "t": "graph",
+   "gapX": 100,
+   "gapY": 85,
+   "nodes": [
+    {
+     "id": "000",
+     "label": "000",
+     "x": 0,
+     "y": 0.5,
+     "hl": true,
+     "start": true
+    },
+    {
+     "id": "100",
+     "label": "100",
+     "x": 1,
+     "y": 0,
+     "hl": true
+    },
+    {
+     "id": "110",
+     "label": "110",
+     "x": 2,
+     "y": 0,
+     "hl": true
+    },
+    {
+     "id": "111",
+     "label": "111",
+     "x": 3,
+     "y": 0.5,
+     "hl": true
+    },
+    {
+     "id": "011",
+     "label": "011",
+     "x": 2,
+     "y": 1,
+     "hl": true
+    },
+    {
+     "id": "001",
+     "label": "001",
+     "x": 1,
+     "y": 1,
+     "hl": true
+    },
+    {
+     "id": "010",
+     "label": "010",
+     "x": 4.3,
+     "y": 0.5
+    },
+    {
+     "id": "101",
+     "label": "101",
+     "x": 5.4,
+     "y": 0.5
+    }
+   ],
+   "edges": [
+    {
+     "from": "000",
+     "to": "100"
+    },
+    {
+     "from": "100",
+     "to": "110"
+    },
+    {
+     "from": "110",
+     "to": "111"
+    },
+    {
+     "from": "111",
+     "to": "011"
+    },
+    {
+     "from": "011",
+     "to": "001"
+    },
+    {
+     "from": "001",
+     "to": "000"
+    },
+    {
+     "from": "010",
+     "to": "101",
+     "curve": 0.4
+    },
+    {
+     "from": "101",
+     "to": "010",
+     "curve": 0.4
+    }
+   ],
+   "caption": "A 3-bit Johnson counter. From 000 it has 6 states. If noise puts it into 010 or 101, it stays in the small wrong cycle."
+  },
+  {
+   "t": "p",
+   "text": "**Cascading.** If a mod-M counter gives one pulse per cycle to a mod-N counter, the pair is mod-(M·N). The frequencies divide in the same way."
+  },
+  {
+   "t": "h",
+   "text": "How to trace any synchronous counter"
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "Write the next-state equation of each flip-flop from its input equations.",
+    "Start from the given state.",
+    "Compute **all** new bits from the **old** bits.",
+    "Continue until a state repeats."
+   ]
+  },
+  {
+   "t": "example",
+   "title": "trace a small counter",
+   "problem": "Two flip-flops share a clock. FF1 is D type with D1 = Q0. FF0 is JK with J0 = Q1' and K0 = 1. Start at Q1Q0 = 00. Find the modulus. What happens from the unused state?",
+   "steps": [
+    "Q1⁺ = Q0.",
+    "Q0⁺ = J0Q0' + K0'Q0 = Q1'Q0' + 0 = Q1'Q0'.",
+    "00 → Q1⁺ = 0, Q0⁺ = 1 → 01.",
+    "01 → Q1⁺ = 1, Q0⁺ = 0 → 10.",
+    "10 → Q1⁺ = 0, Q0⁺ = 0 → 00. The cycle has 3 states.",
+    "Unused state 11 → Q1⁺ = 1, Q0⁺ = 0 → 10. It enters the cycle by itself."
+   ],
+   "answer": "Mod-3; state 11 goes to 10, so the counter recovers"
+  },
+  {
+   "t": "example",
+   "title": "GATE level: feedback shift register",
+   "problem": "Three D flip-flops share a clock: D2 = Q1, D1 = Q0, D0 = (Q2⊕Q1)'. Start at Q2Q1Q0 = 000. How many different states appear, and which state never appears?",
+   "steps": [
+    "Next state = (Q1, Q0, XNOR of Q2 and Q1). The new bit is 1 when Q2 = Q1.",
+    "000 → 001 → 011 → 110 → 101 → 010 → 100 → 000. Write each step from the old bits only.",
+    "That is 7 states.",
+    "The missing one is 111. From 111 the new bit is XNOR(1,1) = 1, so it stays at 111 for ever."
+   ],
+   "answer": "7 states; 111 never appears"
+  },
+  {
+   "t": "example",
+   "title": "frequency through a chain",
+   "problem": "A 12 MHz clock drives a 3-bit Johnson counter. One of its outputs drives a 2-bit ripple counter. What is the frequency at the last output?",
+   "steps": [
+    "A 3-bit Johnson counter has 2 × 3 = 6 states. Each output goes through one full cycle in 6 clocks, so it divides by 6: 2 MHz.",
+    "The 2-bit ripple counter divides by 4: 2 MHz / 4 = 0.5 MHz.",
+    "Total division is 6 × 4 = 24."
+   ],
+   "answer": "500 kHz"
+  },
+  {
+   "t": "note",
+   "title": "Traps",
+   "text": "Update synchronous bits together, never one after another. In a ripple counter do the opposite: go flip-flop by flip-flop. Johnson has 2n states, not 2ⁿ. The words \"level\" and \"edge\" decide between latch and flip-flop."
+  },
+  {
+   "t": "h",
+   "text": "Check yourself"
+  },
+  {
+   "t": "check",
+   "q": "A 5-bit Johnson counter starts at 00000. How many states are used and how many are unused?",
+   "a": "Used: 2 × 5 = 10. Unused: 2⁵ − 10 = 22."
+  },
+  {
+   "t": "check",
+   "q": "How do you make a T flip-flop from a JK, and a D from a JK?",
+   "a": "For T, join J and K together: J = K = T. For D, put J = D and K = D'. Then Q⁺ = DQ' + DQ = D."
+  },
+  {
+   "t": "check",
+   "q": "Your circuit fails its hold condition. Does a slower clock help?",
+   "a": "No. The hold condition compares the shortest delay with the hold time, and the clock period is not in it. You must add delay to the short path."
+  },
+  {
+   "t": "check",
+   "q": "A mod-6 counter is followed by a mod-10 counter. What is the total modulus? How many flip-flops do they use, and how many would one binary mod-60 counter use?",
+   "a": "6 × 10 = 60. Separately they need 3 + 4 = 7 flip-flops. A single mod-60 counter needs 6, because 2⁶ = 64 ≥ 60."
+  },
+  {
+   "t": "check",
+   "q": "A ripple counter uses rising-edge flip-flops, with each Q as the clock of the next. Does it count up or down?",
+   "a": "Down. Now Q1 toggles when Q0 goes from 0 to 1. That happens when the count goes from even to odd, for example 00 → 11 → 10 → 01 → 00. To count up, clock the next flip-flop from Q'."
+  }
+ ]
+}

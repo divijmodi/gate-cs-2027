@@ -1,0 +1,976 @@
+{
+ "id": "toc-dfa-count",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "The question behind this chapter"
+  },
+  {
+   "t": "p",
+   "text": "Many different DFAs accept the same language. Some waste states. Exam questions ask for the **minimal** one: how few states are enough? You can answer by minimising a given machine, or by counting directly from the description. Both rest on one idea: **a state is a memory**. The DFA forgets the string it has read and keeps only its state. So the number of states is the number of different things worth remembering."
+  },
+  {
+   "t": "p",
+   "text": "Reminder: a DFA (deterministic finite automaton) has exactly one move for every state and symbol. A state you can never leave and that is not final is a **dead state**. By the standard definition a DFA is complete, so **count the dead state** when a question asks for a DFA."
+  },
+  {
+   "t": "h",
+   "text": "When are two states the same?"
+  },
+  {
+   "t": "p",
+   "text": "Two states p and q are **equivalent** if for every string z, reading z from p and reading z from q give the same result: both accept or both reject. Then nothing in the future can tell them apart, and they can be merged. If some z gives accept from one and reject from the other, the states are **distinguishable**, and z is the proof. With z = ε you see at once that a final and a non-final state are always distinguishable."
+  },
+  {
+   "t": "h",
+   "text": "Minimising a DFA step by step"
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "Remove every state that cannot be reached from the start.",
+    "Make two groups: final states and non-final states.",
+    "Look inside each group. Two states stay together only if, for every symbol, their moves go to the **same group**. Otherwise split them.",
+    "Repeat step 3 with the new groups until nothing splits.",
+    "Each group becomes one state."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "This works because each round tests strings that are one symbol longer. When a full round changes nothing, no longer string can separate anything either."
+  },
+  {
+   "t": "graph",
+   "nodes": [
+    {
+     "id": "0",
+     "label": "0",
+     "x": 0,
+     "y": 0,
+     "shape": "circle",
+     "double": false,
+     "start": true,
+     "hl": false
+    },
+    {
+     "id": "2",
+     "label": "2",
+     "x": 0,
+     "y": 1.3,
+     "shape": "circle",
+     "double": false,
+     "start": false,
+     "hl": false
+    },
+    {
+     "id": "1",
+     "label": "1",
+     "x": 1.5,
+     "y": 0,
+     "shape": "circle",
+     "double": false,
+     "start": false,
+     "hl": false
+    },
+    {
+     "id": "3",
+     "label": "3",
+     "x": 1.5,
+     "y": 1.3,
+     "shape": "circle",
+     "double": false,
+     "start": false,
+     "hl": false
+    },
+    {
+     "id": "4",
+     "label": "4",
+     "x": 3,
+     "y": 0,
+     "shape": "circle",
+     "double": true,
+     "start": false,
+     "hl": false
+    },
+    {
+     "id": "5",
+     "label": "5",
+     "x": 3,
+     "y": 1.3,
+     "shape": "circle",
+     "double": true,
+     "start": false,
+     "hl": false
+    }
+   ],
+   "edges": [
+    {
+     "from": "0",
+     "to": "1",
+     "label": "a",
+     "dir": true,
+     "curve": 0,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "2",
+     "to": "3",
+     "label": "a",
+     "dir": true,
+     "curve": 0,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "0",
+     "to": "2",
+     "label": "b",
+     "dir": true,
+     "curve": 0.3,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "2",
+     "to": "0",
+     "label": "b",
+     "dir": true,
+     "curve": 0.3,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "1",
+     "to": "3",
+     "label": "a",
+     "dir": true,
+     "curve": 0.3,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "3",
+     "to": "1",
+     "label": "a",
+     "dir": true,
+     "curve": 0.3,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "1",
+     "to": "4",
+     "label": "b",
+     "dir": true,
+     "curve": 0.3,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "4",
+     "to": "1",
+     "label": "a",
+     "dir": true,
+     "curve": 0.3,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "3",
+     "to": "5",
+     "label": "b",
+     "dir": true,
+     "curve": 0.3,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "5",
+     "to": "3",
+     "label": "a",
+     "dir": true,
+     "curve": 0.3,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "4",
+     "to": "0",
+     "label": "b",
+     "dir": true,
+     "curve": 0.5,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "5",
+     "to": "2",
+     "label": "b",
+     "dir": true,
+     "curve": -0.5,
+     "dash": false,
+     "hl": false
+    }
+   ],
+   "caption": "A 6-state DFA for Example 1. The start state is 0."
+  },
+  {
+   "t": "table",
+   "head": [
+    "State",
+    "on a",
+    "on b",
+    "final?"
+   ],
+   "rows": [
+    [
+     "0",
+     "1",
+     "2",
+     "no"
+    ],
+    [
+     "1",
+     "3",
+     "4",
+     "no"
+    ],
+    [
+     "2",
+     "3",
+     "0",
+     "no"
+    ],
+    [
+     "3",
+     "1",
+     "5",
+     "no"
+    ],
+    [
+     "4",
+     "1",
+     "0",
+     "yes"
+    ],
+    [
+     "5",
+     "3",
+     "2",
+     "yes"
+    ]
+   ]
+  },
+  {
+   "t": "example",
+   "title": "Example 1: minimise a 6-state DFA",
+   "problem": "Minimise the DFA in the table above. The start state is 0.",
+   "steps": [
+    "All 6 states are reachable.",
+    "Groups: {4, 5} final and {0, 1, 2, 3} non-final.",
+    "Round 1, on b: 1 → 4 and 3 → 5 go to the final group. 0 → 2 and 2 → 0 stay in the non-final group. So split into {1, 3} and {0, 2}.",
+    "Final group: 4 on a → 1, 5 on a → 3 (same group {1, 3}). 4 on b → 0, 5 on b → 2 (same group {0, 2}). No split.",
+    "Round 2: {1, 3}: on a → 3 and 1, on b → 4 and 5. Same groups. {0, 2}: on a → 1 and 3, on b → 2 and 0. Same groups. Nothing splits, so stop."
+   ],
+   "answer": "3 states: {0, 2}, {1, 3}, {4, 5}."
+  },
+  {
+   "t": "graph",
+   "nodes": [
+    {
+     "id": "x",
+     "label": "0,2",
+     "x": 0,
+     "y": 0,
+     "shape": "circle",
+     "double": false,
+     "start": true,
+     "hl": false
+    },
+    {
+     "id": "y",
+     "label": "1,3",
+     "x": 1.4,
+     "y": 0,
+     "shape": "circle",
+     "double": false,
+     "start": false,
+     "hl": false
+    },
+    {
+     "id": "z",
+     "label": "4,5",
+     "x": 2.8,
+     "y": 0,
+     "shape": "circle",
+     "double": true,
+     "start": false,
+     "hl": false
+    }
+   ],
+   "edges": [
+    {
+     "from": "x",
+     "to": "x",
+     "label": "b",
+     "dir": true,
+     "curve": 0,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "x",
+     "to": "y",
+     "label": "a",
+     "dir": true,
+     "curve": 0,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "y",
+     "to": "y",
+     "label": "a",
+     "dir": true,
+     "curve": 0,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "y",
+     "to": "z",
+     "label": "b",
+     "dir": true,
+     "curve": 0.3,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "z",
+     "to": "y",
+     "label": "a",
+     "dir": true,
+     "curve": 0.3,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "z",
+     "to": "x",
+     "label": "b",
+     "dir": true,
+     "curve": -0.5,
+     "dash": false,
+     "hl": false
+    }
+   ],
+   "caption": "The minimal DFA after merging. It accepts the strings that end with ab."
+  },
+  {
+   "t": "h",
+   "text": "Myhill-Nerode: counting without a machine"
+  },
+  {
+   "t": "p",
+   "text": "Now drop the machine and look at strings. Strings x and y are **equivalent for L** if for every ending z, xz and yz are both in L or both outside L. This splits all strings into **classes**."
+  },
+  {
+   "t": "formula",
+   "text": "L is regular ⇔ the number of classes is finite.   Number of classes = number of states of the minimal complete DFA.",
+   "where": "This is the Myhill-Nerode theorem. L is any language over a finite alphabet."
+  },
+  {
+   "t": "p",
+   "text": "Why: if x and y lead to the same state, every ending gives the same result, so they are in one class. So a DFA needs at least one state per class. And one state per class is enough: use the classes themselves as states. This also shows that the minimal complete DFA is **unique**, apart from the names of the states. A minimal NFA need not be unique."
+  },
+  {
+   "t": "example",
+   "title": "Example 2: count classes for a finite language",
+   "problem": "L = {ab, ba} over {a, b}. How many states does the minimal DFA have?",
+   "steps": [
+    "Ask what you must remember after each prefix.",
+    "After ε: both words are still possible.",
+    "After a: only b can finish. After b: only a can finish.",
+    "After ab or ba: finished, and only the empty ending is good. These two share one state.",
+    "Anything else, such as aa or aba: dead.",
+    "Separate them. Ending ab is good only after ε. Ending b is good only after a. Ending a is good only after b. Ending ε is good only after ab or ba. The dead state has no good ending."
+   ],
+   "answer": "5 states."
+  },
+  {
+   "t": "h",
+   "text": "Counting table with reasons"
+  },
+  {
+   "t": "p",
+   "text": "Learn the reason, then the number is easy to rebuild. Here w is a fixed string and |w| is its length."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Language",
+    "States",
+    "What is remembered"
+   ],
+   "rows": [
+    [
+     "contains w",
+     "|w| + 1",
+     "how much of w is matched: 0 to |w|. The last state is kept forever"
+    ],
+    [
+     "ends with w",
+     "|w| + 1",
+     "how much of w is matched now. The last state can be left again"
+    ],
+    [
+     "starts with w (|w| ≥ 1)",
+     "|w| + 2",
+     "progress 0 to |w|, plus a dead state after the first wrong symbol"
+    ],
+    [
+     "length exactly k",
+     "k + 2",
+     "lengths 0 to k, plus \"too long\" (dead)"
+    ],
+    [
+     "length at most k",
+     "k + 2",
+     "the same states, other final states"
+    ],
+    [
+     "length at least k",
+     "k + 1",
+     "lengths 0 to k − 1, and \"k or more\""
+    ],
+    [
+     "length ≡ r (mod k)",
+     "k",
+     "length mod k"
+    ],
+    [
+     "n_a ≡ r (mod m) and n_b ≡ s (mod n)",
+     "m·n",
+     "a pair of remainders"
+    ],
+    [
+     "kth symbol from the left is a",
+     "k + 2",
+     "position, then yes or dead"
+    ],
+    [
+     "nth symbol from the right is a",
+     "2ⁿ",
+     "for each of the last n symbols: a or not a"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Conditions: \"starts with w\", and both rows on a fixed position, need an alphabet with at least 2 symbols. The value 2ⁿ also needs at least 2 symbols. It does not grow with a bigger alphabet, because in each place you only need to know \"a\" or \"not a\". k and n start at 1 in the two rows on a fixed position. n_a means the number of a symbols, and x ≡ r (mod k) means x leaves remainder r when divided by k (0 ≤ r < k). The letters a and b in the m·n row must be different symbols."
+  },
+  {
+   "t": "graph",
+   "nodes": [
+    {
+     "id": "e",
+     "label": "ε",
+     "x": 0,
+     "y": 0,
+     "shape": "circle",
+     "double": false,
+     "start": true,
+     "hl": false
+    },
+    {
+     "id": "a",
+     "label": "a",
+     "x": 1.3,
+     "y": 0,
+     "shape": "circle",
+     "double": false,
+     "start": false,
+     "hl": false
+    },
+    {
+     "id": "w",
+     "label": "ab",
+     "x": 2.6,
+     "y": 0,
+     "shape": "circle",
+     "double": true,
+     "start": false,
+     "hl": false
+    },
+    {
+     "id": "d",
+     "label": "dead",
+     "x": 2.6,
+     "y": 1.3,
+     "shape": "circle",
+     "double": false,
+     "start": false,
+     "hl": false
+    }
+   ],
+   "edges": [
+    {
+     "from": "e",
+     "to": "a",
+     "label": "a",
+     "dir": true,
+     "curve": 0,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "a",
+     "to": "w",
+     "label": "b",
+     "dir": true,
+     "curve": 0,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "w",
+     "to": "w",
+     "label": "a, b",
+     "dir": true,
+     "curve": 0,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "e",
+     "to": "d",
+     "label": "b",
+     "dir": true,
+     "curve": 0,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "a",
+     "to": "d",
+     "label": "a",
+     "dir": true,
+     "curve": 0,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "d",
+     "to": "d",
+     "label": "a, b",
+     "dir": true,
+     "curve": 0,
+     "dash": false,
+     "hl": false
+    }
+   ],
+   "caption": "Strings that start with ab: 2 + 2 = 4 states. \"Contains ab\" has no dead state, because a wrong symbol only sends you back."
+  },
+  {
+   "t": "note",
+   "title": "Complement keeps the size",
+   "text": "To accept \"does not contain w\", swap the final states of the DFA for \"contains w\". The size is the same, |w| + 1. In general L and its complement have minimal complete DFAs of the same size. Here the old accepting state becomes the dead state."
+  },
+  {
+   "t": "h",
+   "text": "Why the nth symbol from the right costs 2ⁿ"
+  },
+  {
+   "t": "p",
+   "text": "Reading from the left, you never know when the string will end. So for each of the last n symbols you must remember whether it was a or not. That gives 2ⁿ different windows. (If fewer than n symbols were read, count the missing ones as \"not a\".) Any two different windows differ in some place. Add enough symbols to push that place to position n from the right, and one string is accepted while the other is not. So no two windows can share a state."
+  },
+  {
+   "t": "graph",
+   "nodes": [
+    {
+     "id": "bb",
+     "label": "bb",
+     "x": 0,
+     "y": 0,
+     "shape": "circle",
+     "double": false,
+     "start": true,
+     "hl": false
+    },
+    {
+     "id": "ba",
+     "label": "ba",
+     "x": 1.5,
+     "y": 0,
+     "shape": "circle",
+     "double": false,
+     "start": false,
+     "hl": false
+    },
+    {
+     "id": "aa",
+     "label": "aa",
+     "x": 3,
+     "y": 0,
+     "shape": "circle",
+     "double": true,
+     "start": false,
+     "hl": false
+    },
+    {
+     "id": "ab",
+     "label": "ab",
+     "x": 1.5,
+     "y": 1,
+     "shape": "circle",
+     "double": true,
+     "start": false,
+     "hl": false
+    }
+   ],
+   "edges": [
+    {
+     "from": "bb",
+     "to": "bb",
+     "label": "b",
+     "dir": true,
+     "curve": 0,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "bb",
+     "to": "ba",
+     "label": "a",
+     "dir": true,
+     "curve": 0,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "ba",
+     "to": "aa",
+     "label": "a",
+     "dir": true,
+     "curve": 0,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "aa",
+     "to": "aa",
+     "label": "a",
+     "dir": true,
+     "curve": 0,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "ba",
+     "to": "ab",
+     "label": "b",
+     "dir": true,
+     "curve": 0.3,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "ab",
+     "to": "ba",
+     "label": "a",
+     "dir": true,
+     "curve": 0.3,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "aa",
+     "to": "ab",
+     "label": "b",
+     "dir": true,
+     "curve": 0,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "ab",
+     "to": "bb",
+     "label": "b",
+     "dir": true,
+     "curve": 0,
+     "dash": false,
+     "hl": false
+    }
+   ],
+   "caption": "DFA for \"the 2nd symbol from the right is a\". Each state is named by the last two symbols. The start acts like bb."
+  },
+  {
+   "t": "p",
+   "text": "An NFA needs only n + 1 states: it guesses the right moment, checks for a, and then counts n − 1 more symbols. So an n-state NFA really can need a very large DFA."
+  },
+  {
+   "t": "formula",
+   "text": "1 ≤ states of the minimal DFA ≤ 2ⁿ",
+   "where": "for the language of an NFA with n states. It is a limit, not the exact value."
+  },
+  {
+   "t": "p",
+   "text": "Read size statements with care. The minimal DFA may have fewer states than a given NFA, because the NFA may be wasteful. But some DFA with at most 2ⁿ states always exists. Bigger DFAs also exist, because you can always add useless states. And the minimal NFA is never larger than the minimal DFA, because every DFA is an NFA."
+  },
+  {
+   "t": "h",
+   "text": "Combining two conditions"
+  },
+  {
+   "t": "p",
+   "text": "Run two DFAs with m and n states together and use pairs as states. This gives at most m·n states for AND, OR and difference. It is only an **upper limit**."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "n_a even AND n_b divisible by 3: 2·3 = 6. The two counts are independent, so all pairs are needed. With OR it is also 6; only the final states change.",
+    "length divisible by 4 AND by 6: not 24. One number, the length, decides both. It means \"divisible by 12\", the least common multiple, so 12 states.",
+    "n_a and n_b have the same parity: not 4. It just says that the length is even, so 2 states."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Binary numbers divisible by k"
+  },
+  {
+   "t": "p",
+   "text": "Read a binary number from the left (most significant bit first). If the value so far is v, then reading bit d makes it 2v + d. So it is enough to remember v mod k. This gives at most k states: r goes to (2r + d) mod k. The empty string counts as value 0, and leading zeros are allowed."
+  },
+  {
+   "t": "formula",
+   "text": "minimal states = m + p,  where k = m·2ᵖ and m is odd",
+   "where": "Input read from the most significant bit, leading zeros allowed, ε counted as value 0."
+  },
+  {
+   "t": "p",
+   "text": "Why fewer than k when k is even: a number is divisible by 2ᵖ exactly when it ends with p zeros. So the remainder mod m must always be known: m states. If the value so far is not divisible by m, nothing more is needed, because the zeros at the end help only a multiple of m. If it is divisible by m, the machine must also know how many zeros at the end it already has: 0, 1, …, p (p or more is enough). That turns one state into p + 1 states, so the total is (m − 1) + (p + 1) = m + p. For odd k, p = 0 and all k remainders are needed. If the question says that ε must be **rejected**, the count is still m + p for even k, but k + 1 for odd k, because the start state can no longer be the final state 0."
+  },
+  {
+   "t": "example",
+   "title": "Example 3: divisible by 6",
+   "problem": "How many states accept binary numbers divisible by 6 (read from the left)?",
+   "steps": [
+    "6 = 3·2¹, so m = 3 and p = 1. The formula gives 3 + 1 = 4.",
+    "Check with remainders 0 to 5. Moves: r → 2r and 2r + 1 (mod 6). 1 → 2, 3 and 4 → 2, 3. Same moves and both non-final, so merge 1 and 4.",
+    "2 → 4, 5 and 5 → 4, 5. Merge 2 and 5.",
+    "0 → 0, 1 and 3 → 0, 1. Same moves, but 0 is final and 3 is not. Do not merge."
+   ],
+   "answer": "4 states: {0}, {3}, {1, 4}, {2, 5}."
+  },
+  {
+   "t": "graph",
+   "nodes": [
+    {
+     "id": "0",
+     "label": "0",
+     "x": 0,
+     "y": 0,
+     "shape": "circle",
+     "double": true,
+     "start": true,
+     "hl": false
+    },
+    {
+     "id": "1",
+     "label": "1,4",
+     "x": 1.4,
+     "y": 0,
+     "shape": "circle",
+     "double": false,
+     "start": false,
+     "hl": false
+    },
+    {
+     "id": "3",
+     "label": "3",
+     "x": 1.4,
+     "y": 1.1,
+     "shape": "circle",
+     "double": false,
+     "start": false,
+     "hl": false
+    },
+    {
+     "id": "2",
+     "label": "2,5",
+     "x": 2.8,
+     "y": 0,
+     "shape": "circle",
+     "double": false,
+     "start": false,
+     "hl": false
+    }
+   ],
+   "edges": [
+    {
+     "from": "0",
+     "to": "0",
+     "label": "0",
+     "dir": true,
+     "curve": 0,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "0",
+     "to": "1",
+     "label": "1",
+     "dir": true,
+     "curve": 0,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "1",
+     "to": "2",
+     "label": "0",
+     "dir": true,
+     "curve": 0.3,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "2",
+     "to": "1",
+     "label": "0",
+     "dir": true,
+     "curve": 0.3,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "2",
+     "to": "2",
+     "label": "1",
+     "dir": true,
+     "curve": 0,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "1",
+     "to": "3",
+     "label": "1",
+     "dir": true,
+     "curve": 0.3,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "3",
+     "to": "1",
+     "label": "1",
+     "dir": true,
+     "curve": 0.3,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "3",
+     "to": "0",
+     "label": "0",
+     "dir": true,
+     "curve": 0,
+     "dash": false,
+     "hl": false
+    }
+   ],
+   "caption": "Minimal DFA for \"divisible by 6\". State names are remainders mod 6."
+  },
+  {
+   "t": "h",
+   "text": "Products and sums of symbols modulo a number"
+  },
+  {
+   "t": "p",
+   "text": "If the symbols are digits and the condition is on their sum or product mod k, the states are the remainders you can **reach**. For a sum start at 0. For a product start at 1, because the empty product is 1. Then check that the reached remainders can be separated."
+  },
+  {
+   "t": "example",
+   "title": "Example 4: products with a smaller set of remainders",
+   "problem": "Σ = {1, 2, 4}. L = strings whose product of symbols leaves remainder 4 when divided by 7. How many states?",
+   "steps": [
+    "Start at 1. Multiply by 1, 2 or 4 (mod 7).",
+    "1 → 1, 2, 4. 2 → 2, 4, 1. 4 → 4, 1, 2.",
+    "Only 1, 2 and 4 are ever reached, not all six non-zero remainders.",
+    "Separate them: from 4 the ending ε is good. From 2 the ending \"2\" is good, from 1 the ending \"4\" is good, and each fails from the other two."
+   ],
+   "answer": "3 states."
+  },
+  {
+   "t": "p",
+   "text": "Two more cases. If a symbol makes the product 0, the remainder stays 0 for ever. So remainder 0 is a dead state when the target is not 0: with Σ = {0, 1, 2, 3} modulo 5 and target 3 you get 4 + 1 = 5 states. And if the target remainder can never be reached, the language is empty and the minimal DFA has 1 state."
+  },
+  {
+   "t": "note",
+   "title": "How many DFAs exist?",
+   "text": "With n named states, a fixed start state and k symbols, there are nⁿᵏ ways to choose the moves (n choices for each of the n·k arrows) and 2ⁿ ways to choose the final states. That gives nⁿᵏ · 2ⁿ DFAs. For n = 2 and k = 2: 2⁴ · 2² = 64."
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**\"Minimum number of states for this language?\"** Ask what must be remembered. List all facts, with \"dead\" and \"already succeeded\". For **every pair** find an ending that separates them. If you skip this check, your count may be too big.",
+    "**\"Minimise this DFA\" or \"which states are equivalent?\"** Use group splitting. A quick way is to guess a meaning for each state, such as a remainder, and check that every arrow agrees with it. States with the same meaning and the same acceptance are equivalent.",
+    "**\"The language avoids something.\"** Count the complement (\"contains it\") and use the same number.",
+    "**\"Which sizes are possible for an n-state NFA?\"** Anything above 2ⁿ is impossible, and so is 0. Never use 2ⁿ as an exact answer.",
+    "**\"Products and remainders.\"** List reachable remainders from the start value, and check whether 0 can occur.",
+    "**Formula or not?** Use a table formula only when the condition matches it exactly. If two conditions depend on the same quantity, or say \"or\", or fix two positions, go back to counting what must be remembered."
+   ]
+  },
+  {
+   "t": "summary",
+   "items": [
+    "A state is a memory: the minimal DFA has one state for each different fact worth remembering about the prefix.",
+    "Two states are equivalent if no ending z leads one to accept and the other to reject. Equivalent states can be merged.",
+    "To minimise: drop unreachable states, split final from non-final, and keep splitting groups whose moves go to different groups.",
+    "Myhill-Nerode: L is regular exactly when it has finitely many classes, and that number is the size of the minimal complete DFA, which is unique.",
+    "Contains w or ends with w: |w| + 1 states. Starts with w: |w| + 2, because of the dead state.",
+    "Length exactly k or at most k: k + 2. Length at least k: k + 1. Length mod k: k.",
+    "The nth symbol from the right needs 2ⁿ states in a DFA (alphabet of 2 or more symbols) but only n + 1 in an NFA. The kth symbol from the left needs k + 2.",
+    "An n-state NFA gives a minimal DFA with 1 to 2ⁿ states.",
+    "Two conditions need at most m·n states. Independent counts need all of them; conditions on the same quantity can need fewer, for example length divisible by 4 and by 6 needs 12, not 24.",
+    "Binary numbers divisible by k = m·2ᵖ (m odd), read from the left: m + p states.",
+    "L and its complement need the same number of states.",
+    "Main trap: forgetting the dead state, or not checking that all your states can really be separated."
+   ]
+  },
+  {
+   "t": "check",
+   "q": "How many states does the minimal DFA need for \"the 3rd symbol from the left is b\" over {a, b}?",
+   "a": "k + 2 = 5. States for 0, 1 and 2 symbols read, one accepting state, and one dead state."
+  },
+  {
+   "t": "check",
+   "q": "Binary numbers divisible by 20, read from the left. How many states?",
+   "a": "20 = 5·2², so m = 5 and p = 2. Answer: 5 + 2 = 7."
+  },
+  {
+   "t": "check",
+   "q": "How many states are needed for strings over {a, b} that do not contain abab?",
+   "a": "The complement \"contains abab\" needs 4 + 1 = 5 states. The complement has the same size, so 5."
+  },
+  {
+   "t": "check",
+   "q": "Length even AND n_a even, over {a, b}. How many states?",
+   "a": "4. The two facts are length parity and n_a parity. All four pairs are reachable (b changes only the length parity, a changes both), and only the pair (even, even) is final. It is the same as n_a even and n_b even."
+  },
+  {
+   "t": "check",
+   "q": "The minimal DFA of L has 6 states. Can an NFA for L have 2 states?",
+   "a": "No. A 2-state NFA gives a DFA with at most 2² = 4 states. You need 2ⁿ ≥ 6, so at least 3 states."
+  }
+ ]
+}

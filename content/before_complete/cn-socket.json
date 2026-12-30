@@ -1,0 +1,379 @@
+{
+ "id": "cn-socket",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "The problem: how does a program use TCP?"
+  },
+  {
+   "t": "p",
+   "text": "TCP lives inside the operating system. Your browser is an ordinary program outside it. The program needs a way to say \"connect me to that server\" and \"send these bytes\". The set of functions for this is the **socket API** (application programming interface). A **socket** is one end point of communication. The program holds it as a small number, like an open file, and reads and writes through it."
+  },
+  {
+   "t": "p",
+   "text": "Think of a company phone. First you get a phone (`socket`). You ask for a known number (`bind`). You switch it on so that calls can come in (`listen`). You pick up a call (`accept`). Then you talk (`send`, `recv`) and hang up (`close`). The caller only needs a phone and has to dial (`connect`)."
+  },
+  {
+   "t": "h",
+   "text": "The TCP calls in order"
+  },
+  {
+   "t": "seq",
+   "caption": "TCP server and client calls. The words on a line are calls inside one host. The arrows are what goes through the network.",
+   "actors": [
+    "Client",
+    "Server"
+   ],
+   "msgs": [
+    {
+     "from": "Server",
+     "to": "Server",
+     "label": "socket, bind, listen"
+    },
+    {
+     "from": "Server",
+     "to": "Server",
+     "label": "accept (waits)"
+    },
+    {
+     "from": "Client",
+     "to": "Client",
+     "label": "socket, connect"
+    },
+    {
+     "from": "Client",
+     "to": "Server",
+     "label": "SYN"
+    },
+    {
+     "from": "Server",
+     "to": "Client",
+     "label": "SYN + ACK"
+    },
+    {
+     "from": "Client",
+     "to": "Server",
+     "label": "ACK"
+    },
+    {
+     "from": "Server",
+     "to": "Server",
+     "label": "accept returns"
+    },
+    {
+     "from": "Client",
+     "to": "Server",
+     "label": "send → recv (request)",
+     "hl": true
+    },
+    {
+     "from": "Server",
+     "to": "Client",
+     "label": "send → recv (reply)",
+     "hl": true
+    },
+    {
+     "from": "Client",
+     "to": "Server",
+     "label": "close → FIN"
+    },
+    {
+     "from": "Server",
+     "to": "Client",
+     "label": "close → FIN"
+    }
+   ]
+  },
+  {
+   "t": "table",
+   "head": [
+    "Call",
+    "Who",
+    "What it does"
+   ],
+   "rows": [
+    [
+     "socket()",
+     "both",
+     "makes an end point. `SOCK_STREAM` = TCP, `SOCK_DGRAM` = UDP"
+    ],
+    [
+     "bind()",
+     "server",
+     "ties the socket to a local IP address and port"
+    ],
+    [
+     "listen()",
+     "TCP server",
+     "makes the socket passive: it now waits for connections"
+    ],
+    [
+     "accept()",
+     "TCP server",
+     "takes one finished connection and returns a **new** socket for it"
+    ],
+    [
+     "connect()",
+     "client",
+     "for TCP: starts the three way handshake"
+    ],
+    [
+     "send(), recv()",
+     "both",
+     "move bytes"
+    ],
+    [
+     "close()",
+     "both",
+     "ends the use of the socket. For TCP, a FIN is normally sent"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "**Why does the server bind but not the client?** Clients must know where to find the server, so it needs a fixed port, such as 80. Nobody needs to find the client first. If the client does not call `bind`, the system picks a free port in `connect`. A client may bind, but it is rarely useful."
+  },
+  {
+   "t": "p",
+   "text": "**Active and passive.** A new TCP socket is active: it is ready to call others. `listen` changes it to passive: it only waits for calls. The second argument of `listen`, the **backlog**, limits the queue of connections that wait for `accept`."
+  },
+  {
+   "t": "code",
+   "code": "// server (no error checks)              // client\ns = socket(AF_INET, SOCK_STREAM, 0);     c = socket(AF_INET, SOCK_STREAM, 0);\nbind(s, &addr, sizeof addr);             connect(c, &srv, sizeof srv);\nlisten(s, 5);                            send(c, req, n, 0);\nwhile (1) {                              recv(c, buf, sizeof buf, 0);\n  d = accept(s, NULL, NULL);             close(c);\n  recv(d, buf, sizeof buf, 0);\n  send(d, ans, m, 0);\n  close(d);\n}"
+  },
+  {
+   "t": "h",
+   "text": "Who does the handshake?"
+  },
+  {
+   "t": "p",
+   "text": "This is the point that most students get wrong. **The operating system does the handshake, not `accept`.** After `listen`, the system answers a SYN by itself with SYN + ACK. When the final ACK of the handshake comes, the finished connection waits in the queue. `accept` only takes one out of the queue. If the queue is empty, `accept` blocks (the program sleeps until one comes)."
+  },
+  {
+   "t": "p",
+   "text": "So the client `connect` can succeed even if the server program has not called `accept` yet. But if no program listens on that port, the server host answers with RST, and `connect` fails with \"connection refused\"."
+  },
+  {
+   "t": "h",
+   "text": "One listening socket, many connected sockets"
+  },
+  {
+   "t": "p",
+   "text": "`accept` returns a new socket for each client. The old listening socket stays open and keeps waiting for others. All these sockets use the **same local port**. How does the system know which one gets a segment? TCP looks at all four values: source IP, source port, destination IP, destination port. They differ in the client part."
+  },
+  {
+   "t": "graph",
+   "caption": "One server process on 9.9.9.9 port 80 with three clients. Two connections come from the same host, but from different ports.",
+   "nodes": [
+    {
+     "id": "a",
+     "label": "1.1.1.1 : 5000",
+     "x": 0,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "b",
+     "label": "1.1.1.1 : 5001",
+     "x": 0,
+     "y": 1,
+     "shape": "box"
+    },
+    {
+     "id": "c",
+     "label": "2.2.2.2 : 5000",
+     "x": 0,
+     "y": 2,
+     "shape": "box"
+    },
+    {
+     "id": "d",
+     "label": "new client",
+     "x": 0,
+     "y": 3,
+     "shape": "box"
+    },
+    {
+     "id": "s1",
+     "label": "connected socket 1",
+     "x": 3,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "s2",
+     "label": "connected socket 2",
+     "x": 3,
+     "y": 1,
+     "shape": "box"
+    },
+    {
+     "id": "s3",
+     "label": "connected socket 3",
+     "x": 3,
+     "y": 2,
+     "shape": "box"
+    },
+    {
+     "id": "l",
+     "label": "listening socket",
+     "x": 3,
+     "y": 3,
+     "shape": "box",
+     "hl": true
+    }
+   ],
+   "edges": [
+    {
+     "from": "a",
+     "to": "s1",
+     "label": "to port 80",
+     "dir": false
+    },
+    {
+     "from": "b",
+     "to": "s2",
+     "label": "to port 80",
+     "dir": false
+    },
+    {
+     "from": "c",
+     "to": "s3",
+     "label": "to port 80",
+     "dir": false
+    },
+    {
+     "from": "d",
+     "to": "l",
+     "label": "SYN to port 80",
+     "dash": true
+    }
+   ],
+   "gapY": 62
+  },
+  {
+   "t": "formula",
+   "text": "Open sockets in a one process TCP server = n + 1",
+   "where": "n clients connected and accepted now, plus the one listening socket."
+  },
+  {
+   "t": "example",
+   "title": "Count sockets",
+   "problem": "A TCP server runs as one process on port 7000. It accepted 40 clients. Six of these connections were closed by both sides. How many sockets does the server hold, and how many local TCP ports do they use?",
+   "steps": [
+    "Open connections = 40 - 6 = 34, one socket each.",
+    "Add the listening socket: 34 + 1 = 35.",
+    "accept does not take a new port. All 35 use local port 7000."
+   ],
+   "answer": "35 sockets, 1 port"
+  },
+  {
+   "t": "p",
+   "text": "To serve many clients at once, a server can create a child process or a thread for each connected socket, and then go back to `accept`. In the simple code above, a second client waits until the first one is finished."
+  },
+  {
+   "t": "h",
+   "text": "Streams and datagrams"
+  },
+  {
+   "t": "p",
+   "text": "With TCP, the bytes come in order, but the cuts between your `send` calls are lost. One `send` may need many `recv` calls, and one `recv` may return the bytes of several `send` calls. So a program must call `recv` in a loop and must know where a message ends, for example from a length field. On TCP, `recv` returns 0 when the other side has closed its direction and all its bytes have been read. (With UDP, 0 just means an empty datagram.)"
+  },
+  {
+   "t": "p",
+   "text": "With UDP, each `sendto` makes one datagram, and each `recvfrom` returns one datagram. Boundaries are kept. If your buffer is too small, the rest of that datagram is normally thrown away. UDP has no connection, so the server needs only `socket`, `bind`, then `recvfrom` and `sendto`. There is **no `listen` and no `accept`**. One socket serves all clients, and `recvfrom` tells who sent the data."
+  },
+  {
+   "t": "seq",
+   "caption": "UDP calls. There is no handshake: the first packet already carries data.",
+   "actors": [
+    "UDP client",
+    "UDP server"
+   ],
+   "msgs": [
+    {
+     "from": "UDP server",
+     "to": "UDP server",
+     "label": "socket, bind, recvfrom"
+    },
+    {
+     "from": "UDP client",
+     "to": "UDP client",
+     "label": "socket"
+    },
+    {
+     "from": "UDP client",
+     "to": "UDP server",
+     "label": "sendto → request",
+     "hl": true
+    },
+    {
+     "from": "UDP server",
+     "to": "UDP client",
+     "label": "sendto → reply",
+     "hl": true
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "You **may** call `connect` on a UDP socket. It sends nothing. It only stores the default peer, so that you can use `send` and `recv`, and only packets from that peer are delivered. You can call it again to change the peer."
+  },
+  {
+   "t": "example",
+   "title": "Bytes or messages?",
+   "problem": "A sender calls send three times, with 100, 200 and 300 bytes. The receiver calls recv with a 250 byte buffer again and again. What can it get (a) with TCP, (b) with UDP, if nothing is lost or reordered?",
+   "steps": [
+    "(a) TCP sees a stream of 600 bytes. Each recv returns 1 to 250 bytes, whatever is there. The cuts can be anywhere.",
+    "The smallest number of recv calls that can get everything is ceil(600 / 250) = 3, for example 250, 250, 100. It may take more.",
+    "(b) UDP returns one datagram per call: 100, then 200, then 250 of the 300 bytes. The last 50 bytes are lost, because the buffer is too small."
+   ],
+   "answer": "(a) all 600 bytes in 3 or more pieces of any size, (b) 100, 200, 250"
+  },
+  {
+   "t": "h",
+   "text": "Byte order"
+  },
+  {
+   "t": "p",
+   "text": "A 16 bit port has two bytes. Some machines store the low byte first (little endian), others the high byte first (big endian). The network must use one order for all: **big endian**. `htons` (host to network short) converts 16 bit numbers such as ports, and `htonl` converts 32 bit numbers such as IPv4 addresses. `ntohs` and `ntohl` go back. On a big endian machine they change nothing."
+  },
+  {
+   "t": "example",
+   "title": "Forgetting htons",
+   "problem": "A program on a little endian machine puts port 8080 in the address structure without htons. Which port does it really use?",
+   "steps": [
+    "8080 = 1F90 in hexadecimal.",
+    "Little endian stores the low byte first, so memory holds 90, 1F.",
+    "The network reads the high byte first: 901F in hexadecimal.",
+    "901F = 9 × 4096 + 0 × 256 + 1 × 16 + 15 = 36895."
+   ],
+   "answer": "port 36895"
+  },
+  {
+   "t": "note",
+   "title": "Check any order of calls",
+   "text": "`listen` needs `bind` before it (for a known port). `accept` needs `listen`. `recv` and `send` need a connected socket: from `accept` on the server, from `connect` on the client."
+  },
+  {
+   "t": "check",
+   "q": "Put in order for a TCP server: accept, socket, recv, bind, listen, close.",
+   "a": "socket, bind, listen, accept, recv, close."
+  },
+  {
+   "t": "check",
+   "q": "A server called socket, bind and listen, but it is busy and has not called accept. A client calls connect. What happens?",
+   "a": "connect can succeed. The operating system finishes the handshake, and the connection waits in the queue (if the backlog has room)."
+  },
+  {
+   "t": "check",
+   "q": "Why can a UDP server serve 100 clients with one socket, but a TCP server with 100 connected clients needs 101?",
+   "a": "A UDP socket has no connection state. Each datagram carries the address of its sender. TCP must keep sequence numbers, windows and buffers for each connection, so each has its own socket. One more socket listens."
+  },
+  {
+   "t": "check",
+   "q": "Which call makes a TCP socket passive, and which one sends the SYN?",
+   "a": "listen makes it passive. connect sends the SYN."
+  }
+ ]
+}

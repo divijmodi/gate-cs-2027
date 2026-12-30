@@ -1,0 +1,685 @@
+{
+ "id": "pds-linked-lists",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "The problem: arrays are hard to change"
+  },
+  {
+   "t": "p",
+   "text": "An array keeps its items side by side in memory. This gives fast access: the address of item i is found by one small calculation. But to insert an item at the start of an array of 1000 items, you must shift all 1000. The size is also hard to change."
+  },
+  {
+   "t": "p",
+   "text": "A **linked list** drops the rule \"side by side\". Each item lives in its own small block, called a **node**, anywhere in memory. A node holds the data and a **pointer** (the address of the next node). A separate pointer, `head`, holds the address of the first node. The last node holds `NULL`, which means \"no next node\"."
+  },
+  {
+   "t": "cells",
+   "tight": true,
+   "unit": 100,
+   "rows": [
+    {
+     "label": "data",
+     "cells": [
+      {
+       "v": "30",
+       "top": "address 200"
+      },
+      {
+       "v": "10",
+       "top": "address 480"
+      },
+      {
+       "v": "20",
+       "top": "address 712"
+      }
+     ]
+    },
+    {
+     "label": "next",
+     "cells": [
+      {
+       "v": "NULL"
+      },
+      {
+       "v": "712"
+      },
+      {
+       "v": "200"
+      }
+     ]
+    }
+   ],
+   "caption": "Three nodes in memory. The addresses are made up for teaching. The list order is 10, 20, 30, although the nodes are not in that order in memory."
+  },
+  {
+   "t": "p",
+   "text": "Here head = 480. Go to address 480: data 10, next 712. Go to 712: data 20, next 200. Go to 200: data 30, next NULL. Stop. We normally draw the same list with arrows:"
+  },
+  {
+   "t": "graph",
+   "nodes": [
+    {
+     "id": "h",
+     "label": "head",
+     "x": 0,
+     "y": 0,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "n0_0",
+     "label": "10",
+     "x": 1,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "n1_0",
+     "label": "20",
+     "x": 2,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "n2_0",
+     "label": "30",
+     "x": 3,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "n3_0",
+     "label": "NULL",
+     "x": 4,
+     "y": 0,
+     "shape": "circle"
+    }
+   ],
+   "edges": [
+    {
+     "from": "h",
+     "to": "n0_0"
+    },
+    {
+     "from": "n0_0",
+     "to": "n1_0"
+    },
+    {
+     "from": "n1_0",
+     "to": "n2_0"
+    },
+    {
+     "from": "n2_0",
+     "to": "n3_0"
+    }
+   ],
+   "caption": "The same list as arrows. Each arrow is a stored address."
+  },
+  {
+   "t": "code",
+   "code": "struct node { int data; struct node *next; };\n\nvoid print(struct node *p) {\n    while (p != NULL) {          /* stop after the last node */\n        printf(\"%d \", p->data);\n        p = p->next;             /* move to the next node */\n    }\n}"
+  },
+  {
+   "t": "p",
+   "text": "The price is clear now. To reach the k-th node you must follow the links from the head, so it takes O(k) time. There is **no O(1) random access**. This is also why binary search does not help on a linked list: just finding the middle costs O(n)."
+  },
+  {
+   "t": "h",
+   "text": "Insert and delete: change links, not data"
+  },
+  {
+   "t": "code",
+   "code": "void insertAfter(struct node *p, int x) {   /* p is not NULL */\n    struct node *t = malloc(sizeof *t);\n    t->data = x;\n    t->next = p->next;     /* 1: new node holds the rest */\n    p->next = t;           /* 2: p points to the new node */\n}\nvoid deleteAfter(struct node *p) {          /* p->next is not NULL */\n    struct node *t = p->next;\n    p->next = t->next;     /* jump over t */\n    free(t);\n}"
+  },
+  {
+   "t": "p",
+   "text": "**The order of the two links matters.** Before the insert, `p->next` is the only place that knows the rest of the list. If you do step 2 first, that address is overwritten. Then step 1 makes the new node point to itself, and the rest of the list is lost. Rule: **first connect the new node, then change the old link.**"
+  },
+  {
+   "t": "graph",
+   "nodes": [
+    {
+     "id": "n0_0",
+     "label": "10",
+     "x": 0,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "n1_0",
+     "label": "20",
+     "x": 1.2,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "n2_0",
+     "label": "30",
+     "x": 2.4,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "n3_0",
+     "label": "40",
+     "x": 3.5999999999999996,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "t",
+     "label": "25",
+     "x": 1.8,
+     "y": 1.5,
+     "shape": "box",
+     "hl": true
+    }
+   ],
+   "edges": [
+    {
+     "from": "n0_0",
+     "to": "n1_0"
+    },
+    {
+     "from": "n1_0",
+     "to": "n2_0",
+     "dash": true
+    },
+    {
+     "from": "n2_0",
+     "to": "n3_0"
+    },
+    {
+     "from": "n1_0",
+     "to": "t",
+     "label": "2",
+     "hl": true
+    },
+    {
+     "from": "t",
+     "to": "n2_0",
+     "label": "1",
+     "hl": true
+    }
+   ],
+   "caption": "Insert 25 after node 20 (p). Step 1: 25 points to 30. Step 2: 20 points to 25. The dashed link is the old one, which disappears."
+  },
+  {
+   "t": "p",
+   "text": "Deleting the node **after** p is also O(1): p jumps over it. But to delete a node you need the node **before** it, because that is where the link must change. This one fact explains most of the costs below. The k-th position itself still takes O(k) to reach."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Operation",
+    "Singly linked",
+    "Doubly linked"
+   ],
+   "rows": [
+    [
+     "Insert or delete at the head",
+     "O(1)",
+     "O(1)"
+    ],
+    [
+     "Insert after a given node",
+     "O(1)",
+     "O(1)"
+    ],
+    [
+     "Insert at the tail, tail pointer kept",
+     "O(1)",
+     "O(1)"
+    ],
+    [
+     "Insert at the tail, only head kept",
+     "O(n)",
+     "O(n)"
+    ],
+    [
+     "Delete the last node, tail pointer kept",
+     "O(n)",
+     "O(1)"
+    ],
+    [
+     "Delete a node given its pointer",
+     "O(n) worst case",
+     "O(1)"
+    ],
+    [
+     "Search for a value",
+     "O(n)",
+     "O(n)"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Look at \"delete the last node\". A tail pointer does not help in a singly linked list: the node before the last must become the new tail, and no link goes backwards."
+  },
+  {
+   "t": "note",
+   "title": "The copy trick",
+   "text": "To delete node p of a singly linked list, you can copy the data of p->next into p and then delete p->next. That is O(1). But it fails when p is the last node, because there is no next node to copy. So the worst case is still O(n)."
+  },
+  {
+   "t": "note",
+   "title": "Free safely",
+   "text": "Save `p->next` before `free(p)`. Reading p->next after the free is an error: the memory is not yours any more. Also test for NULL before you write `p->next`."
+  },
+  {
+   "t": "h",
+   "text": "Reverse a list with three pointers"
+  },
+  {
+   "t": "p",
+   "text": "To reverse a list, each arrow must turn around. When you turn the arrow of the current node, you lose the way to the rest. So save it first. You need three pointers: `prev` (the part already reversed), `cur` (the node being changed) and `next` (the rest)."
+  },
+  {
+   "t": "code",
+   "code": "struct node *reverse(struct node *head) {\n    struct node *prev = NULL, *cur = head;\n    while (cur != NULL) {\n        struct node *next = cur->next;   /* save the rest */\n        cur->next = prev;                /* turn the link back */\n        prev = cur;                      /* move both forward */\n        cur = next;\n    }\n    return prev;                         /* the new head */\n}"
+  },
+  {
+   "t": "graph",
+   "nodes": [
+    {
+     "id": "z",
+     "label": "NULL",
+     "x": 0,
+     "y": 0
+    },
+    {
+     "id": "a",
+     "label": "1",
+     "x": 1,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "b",
+     "label": "2\nprev",
+     "x": 2,
+     "y": 0,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "c",
+     "label": "3\ncur",
+     "x": 3.2,
+     "y": 0,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "d",
+     "label": "4",
+     "x": 4.2,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "e",
+     "label": "NULL",
+     "x": 5.2,
+     "y": 0
+    }
+   ],
+   "edges": [
+    {
+     "from": "a",
+     "to": "z"
+    },
+    {
+     "from": "b",
+     "to": "a"
+    },
+    {
+     "from": "c",
+     "to": "d"
+    },
+    {
+     "from": "d",
+     "to": "e"
+    }
+   ],
+   "caption": "Reversing 1, 2, 3, 4 after two rounds of the loop. Nodes 1 and 2 are turned. prev = node 2, cur = node 3."
+  },
+  {
+   "t": "table",
+   "head": [
+    "After round",
+    "Reversed part (from prev)",
+    "Rest (from cur)"
+   ],
+   "rows": [
+    [
+     "0",
+     "empty",
+     "1 → 2 → 3 → 4"
+    ],
+    [
+     "1",
+     "1",
+     "2 → 3 → 4"
+    ],
+    [
+     "2",
+     "2 → 1",
+     "3 → 4"
+    ],
+    [
+     "3",
+     "3 → 2 → 1",
+     "4"
+    ],
+    [
+     "4",
+     "4 → 3 → 2 → 1",
+     "empty"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Each node is visited once, so the time is O(n). Only three pointers are used, so the extra space is O(1). At the end `cur` is NULL and `prev` is the new head. Returning `cur` or the old head is a common bug."
+  },
+  {
+   "t": "h",
+   "text": "Two speeds: middle node and cycle check"
+  },
+  {
+   "t": "p",
+   "text": "**Middle.** Move `slow` one step and `fast` two steps at a time. When fast reaches the end, slow has gone half the way. For 7 nodes slow stops at node 4. For 6 nodes this code also stops at node 4, the second of the two middle nodes."
+  },
+  {
+   "t": "code",
+   "code": "struct node *middle(struct node *head) {\n    struct node *slow = head, *fast = head;\n    while (fast != NULL && fast->next != NULL) {\n        slow = slow->next;\n        fast = fast->next->next;\n    }\n    return slow;                /* second middle if n is even */\n}"
+  },
+  {
+   "t": "p",
+   "text": "**Cycle.** Sometimes the last node points back to an earlier node by mistake. Then a normal walk never ends. Floyd's method uses the same two pointers. If fast reaches NULL, there is no cycle. If slow and fast become equal, there is one."
+  },
+  {
+   "t": "code",
+   "code": "int hasCycle(struct node *head) {\n    struct node *slow = head, *fast = head;\n    while (fast != NULL && fast->next != NULL) {\n        slow = slow->next;\n        fast = fast->next->next;\n        if (slow == fast) return 1;\n    }\n    return 0;\n}"
+  },
+  {
+   "t": "p",
+   "text": "**Why must they meet?** Once both are inside the cycle, look at how far fast is behind slow, measured along the arrows. In each round fast gains 2 and slow moves 1, so this distance falls by exactly 1. It cannot jump over 0. So they meet, in at most one round of the cycle for slow. Time is O(n) and space is O(1)."
+  },
+  {
+   "t": "graph",
+   "nodes": [
+    {
+     "id": "1",
+     "label": "1",
+     "x": 0,
+     "y": 1
+    },
+    {
+     "id": "2",
+     "label": "2",
+     "x": 1,
+     "y": 1
+    },
+    {
+     "id": "3",
+     "label": "3",
+     "x": 2,
+     "y": 1
+    },
+    {
+     "id": "4",
+     "label": "4",
+     "x": 3,
+     "y": 0
+    },
+    {
+     "id": "5",
+     "label": "5",
+     "x": 4.2,
+     "y": 0.4
+    },
+    {
+     "id": "6",
+     "label": "6",
+     "x": 4.2,
+     "y": 1.6,
+     "hl": true
+    },
+    {
+     "id": "7",
+     "label": "7",
+     "x": 3,
+     "y": 2
+    }
+   ],
+   "edges": [
+    {
+     "from": "1",
+     "to": "2"
+    },
+    {
+     "from": "2",
+     "to": "3"
+    },
+    {
+     "from": "3",
+     "to": "4"
+    },
+    {
+     "from": "4",
+     "to": "5"
+    },
+    {
+     "from": "5",
+     "to": "6"
+    },
+    {
+     "from": "6",
+     "to": "7"
+    },
+    {
+     "from": "7",
+     "to": "3"
+    }
+   ],
+   "caption": "A list with a cycle: node 7 points back to node 3. Slow and fast meet at node 6."
+  },
+  {
+   "t": "example",
+   "title": "trace Floyd's method",
+   "problem": "In the picture above both pointers start at node 1. Where do they meet, and after how many rounds? Then find the node where the cycle starts.",
+   "steps": [
+    "Write (slow, fast) after each round: (2, 3), (3, 5), (4, 7).",
+    "From 7, two steps go to 3 and then 4: (5, 4).",
+    "From 4, two steps go to 5 and then 6: (6, 6). They meet after 5 rounds.",
+    "Now move one pointer back to the head. Move both one step at a time: (1, 6), (2, 7), (3, 3).",
+    "They meet at node 3, the start of the cycle.",
+    "Why this works: slow made s steps and fast 2s steps. The extra s steps are full turns of the cycle. So a pointer that is s steps from the head, moved m more steps, stands where m steps from the head stands. Here m = 2 is the length of the part before the cycle."
+   ],
+   "answer": "They meet at node 6 after 5 rounds; the cycle starts at node 3"
+  },
+  {
+   "t": "h",
+   "text": "Merge two sorted lists"
+  },
+  {
+   "t": "p",
+   "text": "Compare the two first nodes, take the smaller one, and repeat. When one list is empty, attach the rest of the other one in one step. The `dummy` node is a fake first node. It saves us from a special case for the first item."
+  },
+  {
+   "t": "code",
+   "code": "struct node *merge(struct node *a, struct node *b) {\n    struct node dummy, *tail = &dummy;\n    while (a != NULL && b != NULL) {\n        if (a->data <= b->data) { tail->next = a; a = a->next; }\n        else                    { tail->next = b; b = b->next; }\n        tail = tail->next;\n    }\n    tail->next = (a != NULL) ? a : b;    /* attach what is left */\n    return dummy.next;\n}"
+  },
+  {
+   "t": "p",
+   "text": "Each comparison fixes one node, so there are at most m + n - 1 comparisons. Time O(m + n). No new nodes are made, so the extra space is O(1). For 2, 5, 9 and 1, 5, 6, 12, 15 it makes 6 comparisons. Then the first list is empty, and 12, 15 is attached without comparing."
+  },
+  {
+   "t": "h",
+   "text": "Recursion on lists"
+  },
+  {
+   "t": "p",
+   "text": "A list is either empty, or one node followed by a smaller list. So recursion fits well: handle one node and call the function on `p->next`."
+  },
+  {
+   "t": "formula",
+   "text": "len(p) = 0 if p is NULL, else 1 + len(p->next)",
+   "where": "Valid when the list has no cycle. It needs O(n) stack space, because n calls are open at the same time."
+  },
+  {
+   "t": "code",
+   "code": "int len(struct node *p) {\n    if (p == NULL) return 0;\n    return 1 + len(p->next);\n}"
+  },
+  {
+   "t": "p",
+   "text": "Work done **before** the recursive call happens in list order. Work done **after** it happens in reverse order, while the calls return. GATE questions use this often. Also check that the call uses `p->next`: with `p` alone it never ends."
+  },
+  {
+   "t": "example",
+   "title": "work before and after the call",
+   "problem": "What does f print for the list 3, 8, 5, 6, 7?  void f(p): if p is NULL return; if data is even print it; f(p->next); if data is odd print it.",
+   "steps": [
+    "Going forward, only even data is printed: 8, then 6.",
+    "After the end is reached, the calls return in the order 7, 6, 5, 8, 3.",
+    "While returning, only odd data is printed: 7, 5, 3."
+   ],
+   "answer": "8 6 7 5 3"
+  },
+  {
+   "t": "code",
+   "code": "struct node *g(struct node *head) {\n    struct node *p = head, *q = NULL;\n    if (head == NULL || head->next == NULL) return head;\n    while (p->next != NULL) { q = p; p = p->next; }\n    q->next = NULL;\n    p->next = head;\n    return p;\n}"
+  },
+  {
+   "t": "example",
+   "title": "what does this function do?",
+   "problem": "The list is 1, 2, 3, 4, 5. The function g above is called as head = g(head), two times. What is the list now?",
+   "steps": [
+    "The first `if` handles 0 or 1 node: nothing changes.",
+    "The loop stops with p at the last node and q at the node before it. For the first call p = 5 and q = 4.",
+    "`q->next = NULL` makes 4 the last node. `p->next = head` puts 5 before 1. The new head is p.",
+    "So g moves the last node to the front. After call 1: 5, 1, 2, 3, 4.",
+    "After call 2: 4, 5, 1, 2, 3.",
+    "Each call walks the whole list, so it costs O(n)."
+   ],
+   "answer": "4, 5, 1, 2, 3"
+  },
+  {
+   "t": "h",
+   "text": "Doubly linked and circular lists"
+  },
+  {
+   "t": "p",
+   "text": "In a **doubly linked list** each node also has `prev`, the address of the node before it. So you can walk both ways, and you can delete a node when you have only its pointer, in O(1). The cost is one more pointer per node and more links to change."
+  },
+  {
+   "t": "graph",
+   "nodes": [
+    {
+     "id": "a",
+     "label": "A",
+     "x": 0,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "b",
+     "label": "B",
+     "x": 1.3,
+     "y": 0,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "c",
+     "label": "C",
+     "x": 2.6,
+     "y": 0,
+     "shape": "box"
+    }
+   ],
+   "edges": [
+    {
+     "from": "a",
+     "to": "b",
+     "curve": -0.25,
+     "label": "next"
+    },
+    {
+     "from": "b",
+     "to": "a",
+     "curve": -0.25,
+     "label": "prev"
+    },
+    {
+     "from": "b",
+     "to": "c",
+     "curve": -0.25,
+     "label": "next"
+    },
+    {
+     "from": "c",
+     "to": "b",
+     "curve": -0.25,
+     "label": "prev"
+    }
+   ],
+   "caption": "Doubly linked list. To delete B, change two links: A.next becomes C and C.prev becomes A.",
+   "gapX": 140
+  },
+  {
+   "t": "code",
+   "code": "struct dnode { int data; struct dnode *prev, *next; };\n\nvoid removeNode(struct dnode **head, struct dnode *p) {\n    if (p->prev != NULL) p->prev->next = p->next;\n    else                 *head = p->next;      /* p was the first */\n    if (p->next != NULL) p->next->prev = p->prev;\n    free(p);\n}"
+  },
+  {
+   "t": "p",
+   "text": "The two `if` tests handle the first and the last node, where a neighbour is missing. Two doubly linked lists with head and tail pointers can be joined in O(1): connect the tail of the first with the head of the second."
+  },
+  {
+   "t": "p",
+   "text": "In a **circular list** the last node points to the first one, and no node has NULL. So a loop must stop when it comes back to the start, not when it sees NULL."
+  },
+  {
+   "t": "h",
+   "text": "How to check list code in the exam"
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "Run the code by hand on an empty list, on one node, and on two nodes. Look for a use of NULL, a lost node, or an endless loop. This removes most wrong options.",
+    "Trace the option that remains on 3 or 4 nodes. The small tests alone do not prove that it is right.",
+    "If a loop tests `p->next` and not `p`, the head node itself is never tested.",
+    "After deleting p->next, stay at p. The new next node has not been checked yet. If you also move p, you skip a node."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Check yourself"
+  },
+  {
+   "t": "check",
+   "q": "A singly linked list keeps head and tail pointers. Which of these are O(1): insert at the head, insert at the tail, delete at the head, delete at the tail?",
+   "a": "The first three. Deleting at the tail is O(n), because the node before the last must be found from the head."
+  },
+  {
+   "t": "check",
+   "q": "p points to a node in the middle of a list and t to a new node. What happens with: p->next = t; t->next = p->next;",
+   "a": "After the first statement p->next is t. So the second one sets t->next = t. The new node points to itself and the rest of the list is lost. The two statements must be swapped."
+  },
+  {
+   "t": "check",
+   "q": "How many comparisons, at most, are needed to merge sorted lists of 6 and 9 nodes?",
+   "a": "6 + 9 - 1 = 14. Each comparison places one node, and the last node never needs a comparison."
+  },
+  {
+   "t": "check",
+   "q": "In reverse(), why is the pointer next needed?",
+   "a": "The line cur->next = prev destroys the only link to the rest of the list. next keeps that address, so that cur can move on."
+  }
+ ]
+}

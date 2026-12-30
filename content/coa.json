@@ -1,0 +1,1774 @@
+{
+ "id": "coa",
+ "name": "Computer Organization and Architecture",
+ "sources": [
+  {
+   "title": "GATE 2026 CS-1 question paper",
+   "url": "https://gate2027.iitm.ac.in/static/doc/download/2026/QPs/CS1.pdf"
+  },
+  {
+   "title": "GATE 2026 CS-1 answer key",
+   "url": "https://gate2027.iitm.ac.in/static/doc/download/2026/Keys/CS1_Keys.pdf"
+  },
+  {
+   "title": "GATE 2026 CS-2 question paper",
+   "url": "https://gate2027.iitm.ac.in/static/doc/download/2026/QPs/CS2.pdf"
+  },
+  {
+   "title": "GATE 2026 CS-2 answer key",
+   "url": "https://gate2027.iitm.ac.in/static/doc/download/2026/Keys/CS2_Keys.pdf"
+  },
+  {
+   "title": "GATE 2025 CS-1 question paper",
+   "url": "https://gate2027.iitm.ac.in/static/doc/download/2025/CS12025.pdf"
+  },
+  {
+   "title": "GATE 2025 CS-1 answer key",
+   "url": "https://gate2027.iitm.ac.in/static/doc/download/2025_Key/CS1_Keys.pdf"
+  },
+  {
+   "title": "GATE 2025 CS-2 question paper",
+   "url": "https://gate2027.iitm.ac.in/static/doc/download/2025/CS22025.pdf"
+  },
+  {
+   "title": "GATE 2025 CS-2 answer key",
+   "url": "https://gate2027.iitm.ac.in/static/doc/download/2025_Key/CS2_Keys.pdf"
+  },
+  {
+   "title": "GATE 2024 CS-1 question paper",
+   "url": "https://gate2027.iitm.ac.in/static/doc/download/2024/CS124S5.pdf"
+  },
+  {
+   "title": "GATE 2024 CS-1 final answer key",
+   "url": "https://gate2027.iitm.ac.in/static/doc/download/2024/CS1FinalAnswerKey.pdf"
+  },
+  {
+   "title": "GATE 2024 CS-2 question paper",
+   "url": "https://gate2027.iitm.ac.in/static/doc/download/2024/CS224S6.pdf"
+  },
+  {
+   "title": "GATE 2024 CS-2 final answer key",
+   "url": "https://gate2027.iitm.ac.in/static/doc/download/2024/CS2FinalAnswerKey.pdf"
+  },
+  {
+   "title": "GATE 2023 CS question paper",
+   "url": "https://gate2027.iitm.ac.in/static/doc/download/2023/cs_2023.pdf"
+  },
+  {
+   "title": "GATE 2023 CS answer key",
+   "url": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2023/CS_ANS_GATE2023.pdf"
+  },
+  {
+   "title": "GATE 2022 CS question paper",
+   "url": "https://gate2027.iitm.ac.in/static/doc/download/2022/cs_2022.pdf"
+  },
+  {
+   "title": "GATE 2022 CS answer key",
+   "url": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2022/cs_2022.pdf"
+  },
+  {
+   "title": "GATE 2021 CS-1 and CS-2 answer keys",
+   "url": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2021/cs_merged_2021.pdf"
+  },
+  {
+   "title": "BYJU'S: GATE CSE 2021 question PDF (Set 2 Q.19 text)",
+   "url": "https://cdn1.byjus.com/wp-content/uploads/2022/04/gate_2021_cs_engineering_quesitons_43.pdf"
+  },
+  {
+   "title": "GATE Overflow: GATE CSE 2021 Set 1 Q.55",
+   "url": "https://gateoverflow.in/357397/gate-cse-2021-set-1-question-53"
+  },
+  {
+   "title": "GATE Overflow: GATE CSE 2021 Set 2 Q.53",
+   "url": "https://gateoverflow.in/357484/gate-cse-2021-set-2-question-53"
+  },
+  {
+   "title": "ExamSIDE: GATE CSE 2004 control memory question",
+   "url": "https://questions.examside.com/past-years/gate/question/the-microinstructions-stored-in-the-control-memory-of-a-proc-gate-cse-2004-marks-2-hf82c82vs3oysasu.htm"
+  },
+  {
+   "title": "ExamSIDE: GATE CSE 2001 control unit speed",
+   "url": "https://questions.examside.com/past-years/gate/question/arrange-the-following-configuration-for-cpu-in-decreasing-or-gate-cse-2001-marks-2-ut4x3kbrrv4dagih.htm"
+  },
+  {
+   "title": "ExamSIDE: GATE CSE 1997 microinstruction bits",
+   "url": "https://questions.examside.com/past-years/gate/question/pa-micro-instruction-is-to-be-designed-to-specifyppa-gate-cse-computer-organization-7e0gywhhrvqja5sc"
+  },
+  {
+   "title": "ExamSIDE: GATE CSE 2003 ALU question",
+   "url": "https://questions.examside.com/past-years/gate/question/consider-the-alu-shown-below-if-the-operands-are-in-2s-compl-gate-cse-2003-marks-2-u6tuniswfhai3txc.htm"
+  },
+  {
+   "title": "ExamSIDE: GATE CSE 2018 DRAM refresh",
+   "url": "https://questions.examside.com/past-years/gate/question/a-32-bit-wide-main-memory-unit-with-a-capacity-of-1-2018-marks-1-4kiopnpiqegxkwiy.htm"
+  },
+  {
+   "title": "ExamSIDE: GATE CSE 2013 RAM decoders",
+   "url": "https://questions.examside.com/past-years/gate/question/a-ram-chip-has-a-capacity-of-1024-words-of-8-bits-each-left-gate-cse-2013-marks-2-brcmnse9op8i4lo0.htm"
+  },
+  {
+   "title": "D. Jones, University of Iowa: Microprogramming notes",
+   "url": "https://homepage.cs.uiowa.edu/~jones/arch/notes/13micro.html"
+  },
+  {
+   "title": "Wikipedia: Control unit",
+   "url": "https://en.wikipedia.org/wiki/Control_unit"
+  },
+  {
+   "title": "Wikipedia: Addressing mode",
+   "url": "https://en.wikipedia.org/wiki/Addressing_mode"
+  },
+  {
+   "title": "Wikipedia: Cache performance measurement and metric",
+   "url": "https://en.wikipedia.org/wiki/Cache_performance_measurement_and_metric"
+  },
+  {
+   "title": "Wikipedia: Classic RISC pipeline",
+   "url": "https://en.wikipedia.org/wiki/Classic_RISC_pipeline"
+  },
+  {
+   "title": "Wikipedia: Direct memory access",
+   "url": "https://en.wikipedia.org/wiki/Direct_memory_access"
+  },
+  {
+   "title": "NPTEL CPU design: hardwired control signals",
+   "url": "https://archive.nptel.ac.in/content/storage2/courses/106103068/module05_cpu_design/lect_04/slides/slide9.htm"
+  }
+ ],
+ "topics": [
+  {
+   "id": "coa-isa",
+   "title": "Instruction set, instruction encoding and CPU time",
+   "syllabus": [
+    "Instruction set"
+   ],
+   "priority": "high",
+   "priorityWhy": "Instruction format, ISA or CPI questions came in 2024 Set 2 (two), 2025 (both sets) and 2026 (both sets). Many are 2-mark numericals.",
+   "mustKnow": [
+    "Instruction = opcode + operand information. ISA = what the programmer sees: instructions, registers, addressing modes, data types, memory model.",
+    "Cache size, number of cache levels and clock speed are NOT part of the ISA. Number of registers is.",
+    "3-address: ADD R1,R2,R3. 2-address: ADD R1,R2 (R1 is source and destination). 1-address: uses an accumulator. 0-address: uses a stack.",
+    "Load-store (register-register) architecture: only LOAD and STORE touch memory. ALU works on registers only. Z=X+Y needs LOAD, LOAD, ADD, STORE.",
+    "RISC: fixed length, few simple instructions and modes, many registers, load-store, easy to pipeline, usually hardwired control. CISC: variable length, many modes, memory operands in ALU instructions, often microprogrammed.",
+    "Field size: N different things need ⌈log2 N⌉ bits. 50 registers need 6 bits.",
+    "Expanding opcode: instructions with fewer operand bits use longer opcodes. All instructions must fit in the 2^L patterns of an L-bit word.",
+    "Fixed length opcode: number of opcodes = 2^(opcode bits), same for all formats.",
+    "Program counter (PC) is increased by the instruction length in bytes in a byte-addressable machine. For word-addressable memory it increases by words.",
+    "Instruction cycle: fetch, decode, operand fetch, execute, write result, check interrupt.",
+    "CPU time uses instruction count, average CPI and clock period. MIPS alone does not compare two different ISAs.",
+    "Stack evaluation of an expression uses its postfix form.",
+    "Instruction groups: data transfer (LOAD, STORE, MOV), arithmetic and logic, control transfer (branch, jump, CALL, RETURN). CALL saves the return address on the stack or in a register."
+   ],
+   "formulas": [
+    {
+     "name": "Expanding opcode limit",
+     "formula": "Σ (N_i × 2^(operand bits of type i)) ≤ 2^L",
+     "when": "L-bit instructions, variable opcode length, N_i opcodes of type i"
+    },
+    {
+     "name": "Immediate field",
+     "formula": "L − opcode bits − (number of registers named) × ⌈log2 R⌉",
+     "when": "fixed length L-bit instruction, R registers in the CPU, no other fields"
+    },
+    {
+     "name": "CPU time",
+     "formula": "IC × CPI_avg × T_clk = IC × CPI_avg / f",
+     "when": "IC = instructions executed, T_clk = clock period, f = clock frequency; one program on one CPU"
+    },
+    {
+     "name": "Average CPI",
+     "formula": "Σ (fraction_i × CPI_i)",
+     "when": "fractions add to 1"
+    },
+    {
+     "name": "MIPS",
+     "formula": "f / (CPI_avg × 10^6)",
+     "when": "f in Hz"
+    },
+    {
+     "name": "Amdahl speedup",
+     "formula": "1 / ((1 − p) + p/s)",
+     "when": "fraction p of the OLD time is made s times faster"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Expanding opcode with patterns",
+     "steps": [
+      "Total patterns = 2^L.",
+      "Each opcode of a type uses 2^(its operand bits) patterns.",
+      "Subtract what is used.",
+      "Divide the rest by 2^(operand bits) of the last type. Round down."
+     ],
+     "validWhen": "Free opcode length. The count is reached when types are given codes from shortest opcode to longest.",
+     "failsWhen": "If the opcode length is fixed, use 2^(opcode bits) instead."
+    },
+    {
+     "title": "Clock period from execution time",
+     "steps": [
+      "Total cycles = Σ count × CPI.",
+      "T_clk = time / total cycles."
+     ],
+     "validWhen": "No overlap or stalls beyond the given CPI.",
+     "failsWhen": "If stall cycles are given separately, add them first."
+    }
+   ],
+   "traps": [
+    "Calling cache size part of the ISA -> it is organization, not ISA.",
+    "Using log2(50) = 5 bits -> 5 bits give 32 only. Need 6.",
+    "Amdahl: p is a fraction of old time, not of instruction count.",
+    "An UNUSED field also takes bits. Count it."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2026 Set 2, Q.44",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "16 registers, all instructions 16 bits, variable opcodes. M-type: 2 registers + 6-bit immediate. R-type: 3 registers. C-type: 1 register + 6-bit offset. There are 2 M-type and 7 R-type opcodes. Maximum C-type opcodes?",
+     "solution": [
+      "Register field = 4 bits.",
+      "M uses 14 operand bits: 2 × 2^14 = 32768.",
+      "R uses 12 bits: 7 × 2^12 = 28672.",
+      "Left = 65536 − 32768 − 28672 = 4096.",
+      "C uses 10 bits: 4096 / 1024 = 4. Option B."
+     ],
+     "answer": "B: 4",
+     "officialKey": "B",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2026/QPs/CS2.pdf"
+    },
+    {
+     "ref": "GATE CS 2024 Set 2, Q.61",
+     "type": "NAT",
+     "marks": 2,
+     "idea": "32-bit instructions, 150 instructions divided equally into R-type and I-type. Opcode has 1 bit for the type and the rest for the operation. 50 registers. R-type: opcode, unused (X bits), 3 registers. I-type: opcode (Y bits), 2 registers, immediate (Z bits). Find X + 2Y + Z.",
+     "solution": [
+      "75 operations need 7 bits. Y = 1 + 7 = 8.",
+      "Register field = 6 bits.",
+      "X = 32 − 8 − 18 = 6. Z = 32 − 8 − 12 = 12.",
+      "6 + 16 + 12 = 34."
+     ],
+     "answer": "34",
+     "officialKey": "34 to 34",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2024/CS224S6.pdf"
+    },
+    {
+     "ref": "GATE CS 2025 Set 1, Q.37",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "64 registers, 50 instruction types, 32-bit instruction. Maximum immediate bits for ADD R1, #25 (R1 is source and destination)?",
+     "solution": [
+      "Opcode: ⌈log2 50⌉ = 6 bits.",
+      "One register field: 6 bits.",
+      "32 − 12 = 20. Option B."
+     ],
+     "answer": "B: 20 bits",
+     "officialKey": "B",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2025/CS12025.pdf"
+    },
+    {
+     "ref": "GATE CS 2025 Set 2, Q.61",
+     "type": "NAT",
+     "marks": 2,
+     "idea": "Total 6.4×10^8 instructions run in 6.3 s. Branch: CPI 2, 2.25×10^8. Load: CPI 5, 1.20×10^8. Store: CPI 4, 1.65×10^8. Arithmetic: CPI 3, 1.30×10^8. Clock period in ns?",
+     "solution": [
+      "Cycles = (4.5 + 6.0 + 6.6 + 3.9)×10^8 = 21×10^8.",
+      "T = 6.3 / (21×10^8) s = 3 ns."
+     ],
+     "answer": "3.0",
+     "officialKey": "3.0 to 3.0",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2025/CS22025.pdf"
+    }
+   ]
+  },
+  {
+   "id": "coa-addressing",
+   "title": "Addressing modes",
+   "syllabus": [
+    "addressing modes"
+   ],
+   "priority": "medium",
+   "priorityWhy": "Asked directly in 2026 Set 1 and inside an assembly question in 2021 Set 1 and 2023. Often 1 mark.",
+   "mustKnow": [
+    "Effective address (EA) = the final memory address of the operand.",
+    "Immediate: operand is in the instruction. No memory read for the operand. Good for constants.",
+    "Register: operand is in a register. No memory read.",
+    "Direct (absolute): EA = address field. 1 memory read. Good for global variables.",
+    "Memory indirect: EA = M[address field]. 2 memory reads. Good for pointers.",
+    "Register indirect: EA = (R). 1 memory read. Short instruction. Good for pointers.",
+    "Autoincrement: EA = (R), then R = R + size. Autodecrement: R = R − size, then EA = (R). Good for array loops and stacks.",
+    "Indexed: EA = address + (index register). Good for arrays.",
+    "Base with displacement: EA = (base) + offset. Good for fields of a record and local variables. It also helps relocation.",
+    "Base with index: EA = (base) + (index), scaled by element size if the machine supports it. Good for array elements.",
+    "PC-relative: EA = PC + offset. Used in branches. Makes position independent code.",
+    "Implied (implicit): operand is fixed by the opcode, like accumulator or stack top.",
+    "During PC-relative calculation the PC normally already points to the next instruction."
+   ],
+   "formulas": [
+    {
+     "name": "PC-relative target",
+     "formula": "target = (address of branch + its length) + signed offset",
+     "when": "PC is already updated at fetch, offset in bytes"
+    },
+    {
+     "name": "Offset to store",
+     "formula": "offset = target − (address of the next instruction)",
+     "when": "same condition"
+    },
+    {
+     "name": "Range of n-bit signed offset",
+     "formula": "−2^(n−1) to 2^(n−1) − 1",
+     "when": "2's complement offset, in units given by the ISA"
+    },
+    {
+     "name": "Array element",
+     "formula": "EA = base + i × element size",
+     "when": "byte-addressable memory, index i from 0"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Count memory reads for an operand",
+     "steps": [
+      "Immediate or register: 0.",
+      "Direct, register indirect, indexed, base, relative: 1.",
+      "Memory indirect: 2.",
+      "Add instruction fetch reads separately."
+     ],
+     "validWhen": "Operand read only, no cache, operand fits in one memory word.",
+     "failsWhen": "A store does a write in place of the last read."
+    },
+    {
+     "title": "Match mode to data structure",
+     "steps": [
+      "Constant -> immediate.",
+      "Pointer -> indirect.",
+      "Array -> indexed or base with index.",
+      "Record field -> base with displacement.",
+      "Branch -> PC-relative."
+     ],
+     "validWhen": "Match-type MCQs.",
+     "failsWhen": "A mode can have more than one use. Match the unique ones first."
+    }
+   ],
+   "traps": [
+    "Forgetting that PC moved to the next instruction before adding the offset.",
+    "Autoincrement adds the element size (4 for a 32-bit int), not always 1.",
+    "Register indirect needs 1 memory access, memory indirect needs 2.",
+    "Offset in words must be multiplied by the word size if memory is byte-addressable."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2026 Set 1, Q.14",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "Match: immediate, indirect, base with index, base with displacement -> element of array, pointer, element of a record, constant.",
+     "solution": [
+      "Immediate -> constant.",
+      "Indirect -> pointer.",
+      "Base with index -> array element.",
+      "Base with displacement -> record field. Option B."
+     ],
+     "answer": "B: immediate-constant, indirect-pointer, base with index-array element, base with displacement-record element",
+     "officialKey": "B",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2026/QPs/CS1.pdf"
+    },
+    {
+     "ref": "GATE CS 2023, Q.41",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "The loop a[i] = b[i]*8 for 10 32-bit ints is written in assembly. r5 is loaded from 0(r4), shifted left by U1, stored at 0(r3). r3 increases by U2, r4 by U3, r1 by 1, then jump to U4. The exit test (r1 == r2) is at label L01. Find U1 to U4.",
+     "solution": [
+      "×8 = shift left by 3, so U1 = 3.",
+      "int is 4 bytes, so U2 = U3 = 4.",
+      "Jump back to the test: U4 = L01.",
+      "Option B."
+     ],
+     "answer": "B: (3, 4, 4, L01)",
+     "officialKey": "B",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2023/cs_2023.pdf"
+    },
+    {
+     "ref": "GATE CS 2021 Set 1, Q.55",
+     "type": "NAT",
+     "marks": 2,
+     "idea": "Byte-addressable. MEMORY[5000]=10, R3=3000, locations 3000 to 3010 all hold 50. Program: R1 = M[5000]; loop: R2 = M[R3]; R2 = R2+R1; M[R3] = R2; R3 = R3+1; R1 = R1−1; branch to loop start if R1 is not zero. Value in 3010 at the end?",
+     "solution": [
+      "The loop runs 10 times.",
+      "It changes 3000 to 3009 only.",
+      "3010 is not touched, so it stays 50."
+     ],
+     "answer": "50",
+     "officialKey": "50 to 50",
+     "keyVerified": true,
+     "source": "https://gateoverflow.in/357397/gate-cse-2021-set-1-question-53"
+    }
+   ]
+  },
+  {
+   "id": "coa-alu",
+   "title": "Design of the ALU",
+   "syllabus": [
+    "Design of arithmetic and logic unit (ALU)"
+   ],
+   "priority": "medium",
+   "priorityWhy": "Now named clearly in the 2027 syllabus. 2022-2026 papers had one direct question (2025 Set 1 datapath with ALU), so expect concept and small design questions.",
+   "mustKnow": [
+    "ALU = arithmetic circuit + logic circuit + output MUX. Select lines choose the operation.",
+    "It is built from identical 1-bit slices. Carry connects the slices.",
+    "Add and subtract with one adder: feed B⊕M to the adder and set Cin = M. M=0: A+B. M=1: A+B'+1 = A−B.",
+    "With Y the second adder input: Y=0,Cin=1 gives A+1. Y=all 1s,Cin=0 gives A−1. Y=B',Cin=0 gives A−B−1. Y=0,Cin=0 gives A.",
+    "A 4×1 MUX per bit with inputs B, B', 0, 1 and Cin = 0 or 1 gives 8 settings: A+B, A+B+1, A−B−1, A−B, A, A+1, A−1, A. Only 7 are different, because \"A\" comes twice.",
+    "Logic part per bit: AND, OR, XOR, NOT. No carry between bits.",
+    "Shifter: a barrel shifter can shift by any amount in one pass. An n-bit one needs log2 n levels, with n 2×1 MUXes in each level (rotate version).",
+    "Flags: Zero = NOR of all result bits. Sign = MSB of the result. Carry = final carry out. Overflow = C_in(MSB) ⊕ C_out(MSB).",
+    "Signed A<B after A−B: Sign ⊕ Overflow = 1. Unsigned A<B: no carry out (borrow).",
+    "Main delay of the ALU is the carry chain. Ripple is Θ(n), carry lookahead is Θ(log n) with fixed fan-in gates.",
+    "k select lines can choose at most 2^k operations.",
+    "A simple 1-bit ALU slice: one MUX picks B or B', a full adder makes the sum, AND and OR gates work side by side, and an output MUX picks AND, OR or Sum. Join n slices by the carry to get an n-bit ALU."
+   ],
+   "formulas": [
+    {
+     "name": "Adder/subtractor",
+     "formula": "Result = A + (B ⊕ M) + M",
+     "when": "M is copied to all n bits for the XOR"
+    },
+    {
+     "name": "Signed less than",
+     "formula": "LT = N ⊕ V",
+     "when": "after computing A − B in 2's complement"
+    },
+    {
+     "name": "Unsigned less than",
+     "formula": "A < B when carry out = 0",
+     "when": "A − B done as A + B' + 1"
+    },
+    {
+     "name": "Barrel rotator MUX count",
+     "formula": "n × log2 n two-input MUXes",
+     "when": "n is a power of 2"
+    },
+    {
+     "name": "Select lines",
+     "formula": "⌈log2(number of operations)⌉",
+     "when": "encoded select"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Which operations are possible?",
+     "steps": [
+      "Write result = A + Y + Cin.",
+      "List every value Y can take from the control lines.",
+      "Put Cin = 0 and 1 for each Y.",
+      "Compare with the options."
+     ],
+     "validWhen": "ALU slice made of an adder with a controlled second input.",
+     "failsWhen": "If the first input is also controlled, list its values too."
+    }
+   ],
+   "traps": [
+    "Thinking an adder/subtractor (second input only B or B', plus Cin) can give A+1 -> it cannot, because A+1 needs the second input to be 0.",
+    "Using carry flag for signed overflow -> use V.",
+    "Using only the sign flag for signed comparison -> use N ⊕ V."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2025 Set 1, Q.27",
+     "type": "MSQ",
+     "marks": 1,
+     "idea": "Register RA or a 32-bit immediate goes through Mux_A to ALU input 1. Register RB or a 32-bit immediate goes through Mux_B to ALU input 2. The result goes to RZ. Which hold: (A) two registers possible, (B) one register and one immediate possible, (C) two immediates possible, (D) ONLY one register and one immediate possible?",
+     "solution": [
+      "Both MUXes are selected independently.",
+      "So reg-reg, reg-imm and imm-imm are all possible.",
+      "(D) says \"only\", so it is false."
+     ],
+     "answer": "A;B;C: two registers, one register and one immediate, and two immediates are all possible",
+     "officialKey": "A;B;C",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2025/CS12025.pdf"
+    },
+    {
+     "ref": "GATE CS 2003 (ALU with control lines K and C0)",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "Each bit of B is XORed with control line K. The XOR output and A go to a ripple chain of full adders, and C0 is the carry into the lowest adder. A and B cannot be changed. In 2's complement, which of A+B, A−B, A+1 can be done by setting only K and C0?",
+     "solution": [
+      "Result = A + (B⊕K) + C0.",
+      "K=0, C0=0: A+B.",
+      "K=1, C0=1: A−B.",
+      "A+1 needs the second input to be 0, which K cannot force.",
+      "So A+B and A−B but not A+1. Option A."
+     ],
+     "answer": "A: A+B and A−B, but not A+1",
+     "officialKey": "",
+     "keyVerified": false,
+     "source": "https://questions.examside.com/past-years/gate/question/consider-the-alu-shown-below-if-the-operands-are-in-2s-compl-gate-cse-2003-marks-2-u6tuniswfhai3txc.htm"
+    }
+   ]
+  },
+  {
+   "id": "coa-control",
+   "title": "Design of the control unit: hardwired and microprogrammed",
+   "syllabus": [
+    "Design of control unit - hardwired and microprogrammed"
+   ],
+   "priority": "medium",
+   "priorityWhy": "Hardwired and microprogrammed control are now named in the 2027 syllabus. No question on it was found in the 2022-2026 papers, but older papers (1997, 2001, 2002, 2004) have easy numericals.",
+   "mustKnow": [
+    "Control unit gives control signals in the right order to run each instruction.",
+    "Hardwired: signals come from logic gates. Inputs are the decoded opcode, step counter, flags and external signals. Fast. Hard to change. Common in RISC.",
+    "Microprogrammed: signals are stored as microinstructions (control words) in control memory. Slower because of the memory read. Easy to change. Common in CISC.",
+    "Micro-operation = one basic register transfer. Microinstruction = control word for one step. Microprogram = sequence of microinstructions for an instruction.",
+    "CAR (control address register) holds the next microinstruction address. CDR holds the word read.",
+    "Next address comes from: CAR+1, a branch address in the word, mapping of the opcode, or return from a micro-subroutine.",
+    "Horizontal: 1 bit per control signal. Long word, no decoder, high parallelism, fastest microcode.",
+    "Vertical: signals are encoded in fields. Short word, needs decoders, less parallelism, slower.",
+    "Speed order: hardwired > horizontal > vertical.",
+    "Signals in one encoded field cannot be active together. Put only mutually exclusive signals in the same field.",
+    "Nanoprogramming: vertical micro memory points to a horizontal nano memory. It saves space when many control words repeat.",
+    "A microinstruction usually has: control field, condition select field, next address field.",
+    "Hardwired design: write each control signal as OR of (step AND opcode) terms. Example: Zin = T1 + T6·ADD + T5·BR means Zin is 1 in step 1 of every instruction, step 6 of ADD and step 5 of BR. The END signal resets the step counter."
+   ],
+   "formulas": [
+    {
+     "name": "Horizontal control field",
+     "formula": "number of control signals (bits)",
+     "when": "one bit for each signal"
+    },
+    {
+     "name": "Vertical control field",
+     "formula": "Σ ⌈log2(n_i + 1)⌉",
+     "when": "group i has n_i mutually exclusive signals and also needs \"no operation\""
+    },
+    {
+     "name": "Vertical field without no-op",
+     "formula": "Σ ⌈log2 n_i⌉",
+     "when": "exactly one signal of each group is always active"
+    },
+    {
+     "name": "Next address bits",
+     "formula": "⌈log2(number of control words)⌉",
+     "when": "address field can reach the whole control memory"
+    },
+    {
+     "name": "Condition select bits",
+     "formula": "⌈log2(number of status inputs of the MUX)⌉",
+     "when": "one MUX selects the condition"
+    },
+    {
+     "name": "Control memory size",
+     "formula": "words × (control + condition + address bits)",
+     "when": "one format for all words"
+    },
+    {
+     "name": "Two-level (nano) size",
+     "formula": "m × ⌈log2 u⌉ + u × w",
+     "when": "m micro words, u different control words of w bits. Compare with m × w"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Find all fields of a microinstruction",
+     "steps": [
+      "MUX select bits from number of status bits.",
+      "Subtract control field and select field from the word length.",
+      "What remains is the address field a.",
+      "Control memory has 2^a words."
+     ],
+     "validWhen": "Address field covers the full control memory.",
+     "failsWhen": "If the control memory size is given separately, use it for the address bits."
+    },
+    {
+     "title": "\"At most one\" versus \"any number\"",
+     "steps": [
+      "At most one of n: ⌈log2(n+1)⌉ bits.",
+      "Any subset of n: n bits.",
+      "Exactly one of n: ⌈log2 n⌉ bits."
+     ],
+     "validWhen": "Groups are independent of each other and each group has its own field.",
+     "failsWhen": "Read the words \"none or one\" and \"none or up to\" carefully."
+    }
+   ],
+   "traps": [
+    "Forgetting the no-operation code in vertical fields when a group may be idle. If a question gives only the sizes of the exclusive groups and never mentions idle, the usual answer is ⌈log2 n⌉ per group (GATE IT 2005: 103 bits saved).",
+    "Saying horizontal is slower because it is longer -> it is faster, no decoding.",
+    "Control memory size is number of control words × word length. Do not count one word per instruction: one instruction needs several microinstructions.",
+    "Hardwired is fast but not flexible. Do not swap."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2004 (control memory question)",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "A 26-bit microinstruction has a 13-bit micro-operation field, a next address field X and a MUX select field Y. The MUX has 8 status bits as inputs. Find X, Y and the number of control memory words.",
+     "solution": [
+      "Y = log2 8 = 3.",
+      "X = 26 − 13 − 3 = 10.",
+      "Words = 2^10 = 1024. Option (10, 3, 1024)."
+     ],
+     "answer": "10, 3, 1024",
+     "officialKey": "",
+     "keyVerified": false,
+     "source": "https://questions.examside.com/past-years/gate/question/the-microinstructions-stored-in-the-control-memory-of-a-proc-gate-cse-2004-marks-2-hf82c82vs3oysasu.htm"
+    },
+    {
+     "ref": "GATE CS 1997 (microinstruction width question)",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "A microinstruction must specify none or one of 3 micro-operations of one kind, and none or up to 6 of another kind. Minimum bits?",
+     "solution": [
+      "None or one of 3: 4 choices, 2 bits.",
+      "Any subset of 6: 6 bits.",
+      "Total 8 bits."
+     ],
+     "answer": "8",
+     "officialKey": "",
+     "keyVerified": false,
+     "source": "https://questions.examside.com/past-years/gate/question/pa-micro-instruction-is-to-be-designed-to-specifyppa-gate-cse-computer-organization-7e0gywhhrvqja5sc"
+    },
+    {
+     "ref": "GATE CS 2001 (control unit speed order)",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "Arrange hardwired, vertical microprogramming and horizontal microprogramming from fastest to slowest.",
+     "solution": [
+      "Hardwired: no control memory read.",
+      "Horizontal: memory read, no decoder.",
+      "Vertical: memory read and decoder.",
+      "Hardwired, horizontal, vertical."
+     ],
+     "answer": "Hardwired, horizontal, vertical",
+     "officialKey": "",
+     "keyVerified": false,
+     "source": "https://questions.examside.com/past-years/gate/question/arrange-the-following-configuration-for-cpu-in-decreasing-or-gate-cse-2001-marks-2-ut4x3kbrrv4dagih.htm"
+    }
+   ]
+  },
+  {
+   "id": "coa-datapath",
+   "title": "CPU data-path basics (support topic)",
+   "syllabus": [
+    "Instruction set",
+    "Design of control unit - hardwired and microprogrammed"
+   ],
+   "priority": "low",
+   "priorityWhy": "Data-path is no longer named in the 2027 syllabus. Keep it short. It only helps you understand ALU, control signals and pipelining.",
+   "mustKnow": [
+    "PC holds the next instruction address. MAR holds the memory address. MDR (MBR) holds memory data. IR holds the present instruction.",
+    "Fetch: MAR <- PC; MDR <- M[MAR], PC <- PC + length; IR <- MDR.",
+    "Single bus: only one value can be on the bus in one cycle. So ALU needs temporary registers for one input and for the output.",
+    "R0 <- R1 + R2 on a single bus with temporary registers Y (input) and Z (output) takes 3 steps: Y<-R1; Z<-Y+R2; R0<-Z.",
+    "With three buses the same operation takes 1 step.",
+    "Many registers can read the bus in the same cycle, but only one may drive it.",
+    "Single-cycle CPU: clock = slowest instruction. Multi-cycle CPU: clock = slowest step, CPI is more than 1."
+   ],
+   "formulas": [
+    {
+     "name": "Single-cycle clock",
+     "formula": "T ≥ delay of the longest instruction path",
+     "when": "every instruction takes 1 cycle"
+    },
+    {
+     "name": "Multi-cycle clock",
+     "formula": "T ≥ delay of the longest step",
+     "when": "each instruction takes several cycles"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Count bus cycles",
+     "steps": [
+      "List the register transfers in order.",
+      "Transfers that need the bus cannot share a cycle on one bus.",
+      "Transfers with no bus use can overlap.",
+      "Add memory wait cycles."
+     ],
+     "validWhen": "Data-path figure is given.",
+     "failsWhen": "If there are more buses, more transfers fit in one cycle."
+    }
+   ],
+   "traps": [
+    "Moving two different values on one bus in one cycle.",
+    "Forgetting that MAR must be loaded before the memory read."
+   ],
+   "pyqs": []
+  },
+  {
+   "id": "coa-memory-interface",
+   "title": "Memory interfacing: chips and address decoding",
+   "syllabus": [
+    "Memory interfacing"
+   ],
+   "priority": "medium",
+   "priorityWhy": "Memory interfacing is now named in the 2027 syllabus. It was asked in 2023 (2 marks), and in 2013, 2018 and 2019.",
+   "mustKnow": [
+    "A chip \"W × b\" has W words of b bits. It needs log2 W address lines and b data lines.",
+    "More bits per word: put chips side by side with the same address and the same chip select.",
+    "More words: put chips in rows. High address bits go to a decoder. Its outputs drive the chip selects.",
+    "Normal design: low address bits go to all chips, high bits go to the decoder. Then each chip holds a continuous block.",
+    "If middle or low bits go to the decoder, addresses in one chip are not continuous (interleaved).",
+    "Full decoding: all high bits are used, each location has one address. Partial decoding: some bits are not used, so one location has 2^u addresses for u unused bits.",
+    "SRAM: flip-flop cells, fast, costly, no refresh. Used for cache. DRAM: capacitor cells, slower, dense, needs refresh. Used for main memory.",
+    "DRAM sends row and column addresses on the same pins (RAS, CAS). So address pins are about half.",
+    "DRAM refresh works row by row. All chips can refresh at the same time. Use the number of rows in one chip.",
+    "Memory-mapped I/O: devices share the memory address space, normal load/store work. Isolated I/O: separate space and special IN/OUT instructions.",
+    "Low-order interleaving puts consecutive words in different modules, so block transfers are faster."
+   ],
+   "formulas": [
+    {
+     "name": "Number of chips",
+     "formula": "(W_total / W_chip) × (b_total / b_chip)",
+     "when": "both ratios are whole numbers; round up each ratio otherwise"
+    },
+    {
+     "name": "Address lines",
+     "formula": "⌈log2(number of addressable units)⌉",
+     "when": "byte-addressable: count bytes"
+    },
+    {
+     "name": "Decoder outputs needed",
+     "formula": "number of rows = W_total / W_chip",
+     "when": "one chip select per row"
+    },
+    {
+     "name": "Refresh overhead",
+     "formula": "(rows × time per row refresh) / refresh period",
+     "when": "all chips refreshed in parallel, one row at a time"
+    },
+    {
+     "name": "Available time",
+     "formula": "1 − refresh overhead",
+     "when": "same condition"
+    },
+    {
+     "name": "Aliases of one location",
+     "formula": "2^u",
+     "when": "u address lines are left unconnected"
+    },
+    {
+     "name": "Block read, one bank",
+     "formula": "W × (t_addr + t_mem + t_bus)",
+     "when": "W words, each word done fully before the next, one-word bus"
+    },
+    {
+     "name": "Block read, interleaved",
+     "formula": "t_addr + t_mem + W × t_bus",
+     "when": "at least W banks started together, one-word bus"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Address range from chip select logic",
+     "steps": [
+      "Write the fixed address bits that make CS active.",
+      "Lowest address: put 0 in all free bits. Highest: put 1 in all free bits.",
+      "Convert to hex."
+     ],
+     "validWhen": "Free bits are the low-order bits.",
+     "failsWhen": "If a free bit lies between or above the fixed bits, there is more than one separate range."
+    },
+    {
+     "title": "2×4 decoders with enable to select N rows",
+     "steps": [
+      "Rows 16: 1 decoder at the top and 4 below, total 5.",
+      "In general divide by 4 and round up until 1 remains, and add."
+     ],
+     "validWhen": "All decoders are 2×4 with enable, and the number of rows is a power of 2.",
+     "failsWhen": "When rows are not a power of 4, check if a simpler gate is allowed."
+    }
+   ],
+   "traps": [
+    "Using total rows of all chips for refresh -> use rows of one chip, chips work in parallel.",
+    "Using 256M × 4 bits as 256 MB -> it is 128 MB.",
+    "Assuming high bits always select the chip -> read the figure.",
+    "CPU word is 32 bits, chip gives 4 bits -> 8 chips in a row, not 1."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2023, Q.42",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "4 KB byte-addressable memory from four 1 KB chips X1..X4. Address bits A4 (MSB) and A3 go to a 2×4 decoder for chip selects. The other ten bits A11-A5, A2-A0 go to the chips. Address of location 0 of each chip?",
+     "solution": [
+      "Chip location 0 means all ten other bits are 0.",
+      "Only A4A3 change: 00, 01, 10, 11.",
+      "A3 has weight 8, A4 has weight 16.",
+      "Addresses: 0, 8, 16, 24. Option C."
+     ],
+     "answer": "C: 0, 8, 16, 24",
+     "officialKey": "C",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2023/cs_2023.pdf"
+    },
+    {
+     "ref": "GATE CS 2018, Q.23",
+     "type": "NAT",
+     "marks": 1,
+     "idea": "32-bit wide 1 GB memory from 256M × 4-bit DRAM chips. Each chip has 2^14 rows. One refresh operation takes 50 ns, refresh period is 2 ms. Percent of time free for read/write, to the nearest integer?",
+     "solution": [
+      "8 chips work in parallel, so count only 2^14 row refreshes.",
+      "2^14 × 50 ns = 0.8192 ms.",
+      "0.8192/2 = 40.96%.",
+      "Free = 59.04%, so 59."
+     ],
+     "answer": "59",
+     "officialKey": "",
+     "keyVerified": false,
+     "source": "https://questions.examside.com/past-years/gate/question/a-32-bit-wide-main-memory-unit-with-a-capacity-of-1-2018-marks-1-4kiopnpiqegxkwiy.htm"
+    },
+    {
+     "ref": "GATE CS 2013 (RAM decoder question)",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "Build 16K × 16 RAM from 1K × 8 chips. How many 2×4 decoders with enable are needed?",
+     "solution": [
+      "Rows = 16K/1K = 16. (Each row has 2 chips.)",
+      "16 selects from 2×4 decoders: 4 decoders + 1 to enable them.",
+      "Total 5."
+     ],
+     "answer": "5",
+     "officialKey": "",
+     "keyVerified": false,
+     "source": "https://questions.examside.com/past-years/gate/question/a-ram-chip-has-a-capacity-of-1024-words-of-8-bits-each-left-gate-cse-2013-marks-2-brcmnse9op8i4lo0.htm"
+    }
+   ]
+  },
+  {
+   "id": "coa-memory-performance",
+   "title": "Memory hierarchy and performance (AMAT)",
+   "syllabus": [
+    "Memory interfacing and hierarchy: performance"
+   ],
+   "priority": "high",
+   "priorityWhy": "Average access time or miss-penalty numericals came in 2022, 2024 Set 1 and both 2025 papers.",
+   "mustKnow": [
+    "Hierarchy: registers, cache, main memory, secondary storage. Going down: bigger, slower, cheaper per bit.",
+    "Temporal locality: the same item is used again soon. Spatial locality: nearby items are used soon.",
+    "Hit ratio h = hits / accesses. Miss ratio = 1 − h.",
+    "Hierarchical (serial) access: first look in cache, only after a miss go to memory. Miss time = T_c + T_m.",
+    "Simultaneous (parallel) access: cache and memory start together. Miss time = T_m only.",
+    "If the question says \"miss penalty\", use AMAT = hit time + miss rate × miss penalty.",
+    "If the figure says the access time already includes the upper level penalties, use the weighted sum and do not add again.",
+    "Local miss rate of L2 = misses in L2 / accesses to L2. Global miss rate = misses in L2 / all CPU accesses = MR1 × MR2.",
+    "Miss types (3 C): compulsory (first use), capacity (cache too small), conflict (same set).",
+    "Bigger block: fewer compulsory misses but larger miss penalty. If the block is too big for the cache, there are few blocks and the miss rate goes up again. More ways: usually fewer conflict misses but a bit larger hit time. Bigger cache: fewer capacity misses.",
+    "Write-through: memory is updated on every write. Write-back: memory is updated only when a dirty block leaves."
+   ],
+   "formulas": [
+    {
+     "name": "Hierarchical access, 2 levels",
+     "formula": "T = h·T_c + (1−h)(T_c + T_m) = T_c + (1−h)·T_m",
+     "when": "cache is checked first; T_m is the time to bring the data from memory"
+    },
+    {
+     "name": "Simultaneous access, 2 levels",
+     "formula": "T = h·T_c + (1−h)·T_m",
+     "when": "both start at the same time"
+    },
+    {
+     "name": "Two caches, hierarchical",
+     "formula": "T = T1 + MR1 × (T2 + MR2 × T_m)",
+     "when": "MR2 is the LOCAL miss rate of L2"
+    },
+    {
+     "name": "Three levels, total times given",
+     "formula": "T = h1·t1 + (1−h1)·h2·t2 + (1−h1)(1−h2)·t3",
+     "when": "t2 and t3 already include time of upper levels, or simultaneous access; h2 local"
+    },
+    {
+     "name": "CPI with cache misses",
+     "formula": "CPI = CPI_ideal + (I-miss rate + d × D-miss rate) × penalty",
+     "when": "d = data accesses per instruction, blocking cache, penalty in cycles"
+    },
+    {
+     "name": "Write-through, average time",
+     "formula": "T = f_r·T_read + f_w·T_m",
+     "when": "f_r, f_w = fractions of reads and writes, T_read = average read time from the first two formulas; no write buffer, cache and memory written together, no block load on a write miss"
+    },
+    {
+     "name": "Write-back, average time",
+     "formula": "T = T_c + (1−h)(1 + d)·T_block",
+     "when": "hierarchical, write allocate, d = fraction of replaced blocks that are dirty, T_block = time to move one block"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Which AMAT formula?",
+     "steps": [
+      "Word \"miss penalty\" or \"first looks in ... then\" -> hierarchical.",
+      "Words \"simultaneously\" or \"in parallel\" -> simultaneous.",
+      "Times \"including\" upper levels -> weighted sum."
+     ],
+     "validWhen": "Follow the wording of the question.",
+     "failsWhen": "If nothing is said, hierarchical is the usual choice. Write both values and check which fits the options."
+    },
+    {
+     "title": "Break-even hit rate",
+     "steps": [
+      "New AMAT = old AMAT.",
+      "Extra hit time = (drop in miss rate) × penalty.",
+      "Drop in miss rate = extra hit time / penalty."
+     ],
+     "validWhen": "Miss penalty is unchanged and AMAT = hit time + miss rate × penalty.",
+     "failsWhen": "If penalty also changes, solve the full equation."
+    },
+    {
+     "title": "Quick check of the two methods",
+     "steps": [
+      "Hierarchical − simultaneous = (1−h)·T_c."
+     ],
+     "validWhen": "Same T_c, T_m, h with two levels.",
+     "failsWhen": "Not for multi-level formulas."
+    }
+   ],
+   "traps": [
+    "Adding T_c again when the given time already includes the upper level time -> use the weighted sum.",
+    "Using the global miss rate of L2 in place of the local rate.",
+    "Forgetting instruction fetch: every instruction makes 1 I-cache access.",
+    "Speedup = old time / new time, not the other way."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2025 Set 1, Q.53",
+     "type": "NAT",
+     "marks": 2,
+     "idea": "L1: hit rate 95%, 10 ns. L2: hit rate 85%, 20 ns including L1 miss penalty. Memory: 200 ns including L1 and L2 miss penalty. AMAT in ns?",
+     "solution": [
+      "Times are already total times. Use the weighted sum.",
+      "0.95×10 = 9.5.",
+      "0.05×0.85×20 = 0.85.",
+      "0.05×0.15×200 = 1.5.",
+      "Sum = 11.85."
+     ],
+     "answer": "11.85",
+     "officialKey": "11.83 to 11.87",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2025/CS12025.pdf"
+    },
+    {
+     "ref": "GATE CS 2025 Set 2, Q.55",
+     "type": "NAT",
+     "marks": 2,
+     "idea": "L1 access 1 ns, hit rate 90%. L2 hit rate 80%. Penalty L2 to L1 = 10 ns. Penalty memory to L2 = 100 ns. AMAT in ns?",
+     "solution": [
+      "T = 1 + 0.1 × (10 + 0.2 × 100).",
+      "= 1 + 0.1 × 30 = 4.0."
+     ],
+     "answer": "4.0",
+     "officialKey": "4.0 to 4.0",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2025/CS22025.pdf"
+    },
+    {
+     "ref": "GATE CS 2024 Set 1, Q.56",
+     "type": "NAT",
+     "marks": 2,
+     "idea": "25% load/store instructions, ideal CPI 2, I-cache miss 2%, D-cache miss 8%, penalty 100 cycles. Speedup with a perfect cache?",
+     "solution": [
+      "I-miss: 0.02×100 = 2 cycles per instruction.",
+      "D-miss: 0.25×0.08×100 = 2 cycles.",
+      "CPI = 6. Speedup = 6/2 = 3.00."
+     ],
+     "answer": "3.00",
+     "officialKey": "3.00 to 3.00",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2024/CS124S5.pdf"
+    },
+    {
+     "ref": "GATE CS 2022, Q.33",
+     "type": "NAT",
+     "marks": 1,
+     "idea": "Hit rate 0.8, cache latency 10 ns, miss penalty 100 ns. After a change the latency is 15 ns. Minimum hit rate so that AMAT does not go up?",
+     "solution": [
+      "Extra 5 ns must be saved by misses: 5/100 = 0.05.",
+      "Miss rate 0.20 -> 0.15. Hit rate = 0.85."
+     ],
+     "answer": "0.85",
+     "officialKey": "0.85 to 0.85",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2022/cs_2022.pdf"
+    }
+   ]
+  },
+  {
+   "id": "coa-cache-mapping",
+   "title": "Cache memory mapping and cache behaviour",
+   "syllabus": [
+    "cache memory mapping"
+   ],
+   "priority": "high",
+   "priorityWhy": "The most repeated COA topic: at least one mapping, tracing or write-policy question in every year from 2021 to 2026.",
+   "mustKnow": [
+    "Address = Tag | Index | Block offset.",
+    "Offset bits = log2(block size). Index bits = log2(number of sets). Tag = the rest.",
+    "Direct mapped: 1 line per set. Line = block number mod number of lines.",
+    "K-way set associative: set = block number mod number of sets. The block can go in any of K lines of the set.",
+    "Fully associative: one set, no index bits. Tag = block number.",
+    "Same cache size: each time K doubles, index loses 1 bit and tag gains 1 bit.",
+    "Comparators needed = K (one for each way), each as wide as the tag. A set associative cache also needs a K-to-1 data MUX.",
+    "Tag directory holds for each line: tag + valid bit + (dirty bit for write-back) + replacement bits if asked.",
+    "Replacement: LRU, FIFO, random. Direct mapped needs no policy.",
+    "LRU order for a K-way set needs at least ⌈log2(K!)⌉ bits per set.",
+    "Write-through: no dirty bit. Evicting a block never needs a write to memory. Often used with no-write-allocate.",
+    "Write-back: has a dirty bit. A write hit can set it. A read miss CAN evict a dirty block and cause a write to memory. Often used with write-allocate.",
+    "A read miss can cause eviction. A write miss causes eviction only with write-allocate. With no-write-allocate the block is not loaded, so nothing is evicted.",
+    "Inclusive L1/L2: every block of L1 is also in L2.",
+    "Cache with physical address: if a page is not in memory, its blocks cannot be in the cache (when they are invalidated on page eviction).",
+    "TLB hit means the page is in memory, so \"TLB hit and page table miss\" cannot happen."
+   ],
+   "formulas": [
+    {
+     "name": "Tag bits",
+     "formula": "A − log2(cache size) + log2(K)",
+     "when": "A-bit byte address, K-way, sizes are powers of 2"
+    },
+    {
+     "name": "Number of sets",
+     "formula": "cache size / (block size × K)",
+     "when": "cache size = data size only"
+    },
+    {
+     "name": "Tag bits, fully associative",
+     "formula": "A − log2(block size)",
+     "when": "one set"
+    },
+    {
+     "name": "Tag directory size",
+     "formula": "number of lines × (tag + valid + dirty + other bits)",
+     "when": "add only the bits that the question names"
+    },
+    {
+     "name": "Cache line of a byte address",
+     "formula": "floor(address / block size) mod (number of lines)",
+     "when": "direct mapped; use number of sets for set associative"
+    },
+    {
+     "name": "Compulsory misses",
+     "formula": "number of different blocks used",
+     "when": "cache is empty at start"
+    },
+    {
+     "name": "Misses in one array scan",
+     "formula": "⌈N × element size / block size⌉",
+     "when": "N elements read in order, array starts at a block boundary, cache empty at start, element not bigger than a block"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Tag in one line",
+     "steps": [
+      "Tag = address bits − log2(cache size) + log2(ways).",
+      "Block size is not needed."
+     ],
+     "validWhen": "Power of 2 sizes, byte offset counted inside the cache size, set associative or direct mapped.",
+     "failsWhen": "Fully associative: the formula still works with ways = number of lines, but you need the block size to find the lines. Quicker: tag = address bits − log2(block size)."
+    },
+    {
+     "title": "Trace a small access list in hex",
+     "steps": [
+      "Drop the offset bits (block 16 B = drop 1 hex digit).",
+      "Take the index bits from the right.",
+      "Write (index, tag) for each address.",
+      "Same index and same tag: same block. Same index and different tag: conflict."
+     ],
+     "validWhen": "Direct mapped, block sizes 16 B, 256 B are easiest in hex.",
+     "failsWhen": "Block 64 B needs binary for the last two hex digits. For K-way, a set can hold K different tags."
+    },
+    {
+     "title": "Repeating loop on one direct mapped line",
+     "steps": [
+      "If 2 or more different blocks of the loop share the line and they alternate, every change of block is a miss.",
+      "If only one block uses the line, only the first access is a miss."
+     ],
+     "validWhen": "Direct mapped, the same list repeats.",
+     "failsWhen": "Two accesses in a row to the same block: the second is a hit."
+    }
+   ],
+   "traps": [
+    "Using number of lines in place of number of sets for K-way.",
+    "Using word address when memory is byte-addressable.",
+    "Saying \"a read miss never writes to memory\" for write-back -> a dirty victim is written.",
+    "Including tag bits in the \"cache size\" -> size means data only.",
+    "K-way adds log2 K bits to the tag, not K bits."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2026 Set 2, Q.56",
+     "type": "NAT",
+     "marks": 2,
+     "idea": "1 MB memory, byte words, direct mapped cache. Address 0xA2C28 goes to cache block number 176 (blocks start at 0). Maximum possible cache size in KB?",
+     "solution": [
+      "0xA2C28 = 1010 0010 1100 0010 1000.",
+      "176 = 10110000. It appears after dropping the last 6 bits: ...10110000 | 101000.",
+      "So the offset has 6 bits.",
+      "The index can also include 0 bits just before it. There are three such 0s, so index can be up to 11 bits.",
+      "Cache = 2^(11+6) = 2^17 B = 128 KB."
+     ],
+     "answer": "128",
+     "officialKey": "128 to 128",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2026/QPs/CS2.pdf"
+    },
+    {
+     "ref": "GATE CS 2026 Set 2, Q.52",
+     "type": "MSQ",
+     "marks": 2,
+     "idea": "4 KB direct mapped cache, 16 B blocks, empty at start. P=0x845B32, Q=0x845B26, R=0x845B36, S=0x846B32 are read in order P,Q,R,S ten times. Which are true: (A) every P misses, (B) every R hits, (C) every Q misses, (D) S hits after its first access?",
+     "solution": [
+      "256 lines: the index is the 2 hex digits before the last digit.",
+      "P: B3, Q: B2, R: B3, S: B3.",
+      "P and R are the same block (0x845B3). S has a different tag.",
+      "S throws P's block out, then P throws S's block out. P and S always miss.",
+      "R comes after P, so it always hits. Q misses only once."
+     ],
+     "answer": "A;B: every P misses and every R hits",
+     "officialKey": "A;B",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2026/QPs/CS2.pdf"
+    },
+    {
+     "ref": "GATE CS 2026 Set 1, Q.38",
+     "type": "MCQ",
+     "marks": 2,
+     "idea": "2^32 B address space, 2^23 B cache, 128 B blocks. Tag is M bits for direct mapped and N bits for K-way with K = 2^L. Relation?",
+     "solution": [
+      "M = 32 − 23 = 9.",
+      "N = 32 − 23 + L.",
+      "N = M + L. Option A."
+     ],
+     "answer": "A: N = M + L",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2026/QPs/CS1.pdf"
+    },
+    {
+     "ref": "GATE CS 2026 Set 1, Q.54",
+     "type": "MSQ",
+     "marks": 2,
+     "idea": "Cache uses physical addresses. When a page is evicted from memory its cache blocks are made invalid. Which can NEVER happen: (A) TLB miss, page table hit, cache hit (B) TLB hit, page table miss, cache hit (C) TLB miss, page table miss, cache hit (D) all three miss?",
+     "solution": [
+      "TLB has only entries of pages in memory, so TLB hit with page table miss is impossible: B.",
+      "Page not in memory means its blocks are not in cache: C is impossible.",
+      "A and D can happen."
+     ],
+     "answer": "B;C: TLB hit + page table miss + cache hit, and TLB miss + page table miss + cache hit",
+     "officialKey": "B;C",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2026/QPs/CS1.pdf"
+    },
+    {
+     "ref": "GATE CS 2024 Set 1, Q.53",
+     "type": "MSQ",
+     "marks": 2,
+     "idea": "WBC is write-back and WTC is write-through, both set associative with LRU. Which are true: (A) a read miss in WBC never evicts a dirty block (B) a read miss in WTC never causes a write back (C) a write hit in WBC can change the dirty bit (D) a write miss in WTC always writes the victim to memory first?",
+     "solution": [
+      "(A) false: the victim can be dirty.",
+      "(B) true: memory is already up to date.",
+      "(C) true: a clean block becomes dirty.",
+      "(D) false: the victim is never dirty."
+     ],
+     "answer": "B;C: a read miss in WTC never causes a write back; a write hit in WBC can change the dirty bit",
+     "officialKey": "B;C",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2024/CS124S5.pdf"
+    },
+    {
+     "ref": "GATE CS 2021 Set 2, Q.19",
+     "type": "NAT",
+     "marks": 1,
+     "idea": "2 KB set associative cache, 64 B blocks, 32-bit byte address, tag is 22 bits. Associativity?",
+     "solution": [
+      "Tag = 32 − 11 + log2 K = 21 + log2 K.",
+      "22 = 21 + log2 K, so K = 2."
+     ],
+     "answer": "2",
+     "officialKey": "2 to 2",
+     "keyVerified": true,
+     "source": "https://cdn1.byjus.com/wp-content/uploads/2022/04/gate_2021_cs_engineering_quesitons_43.pdf"
+    }
+   ]
+  },
+  {
+   "id": "coa-io",
+   "title": "I/O interface: programmed I/O, interrupt and DMA",
+   "syllabus": [
+    "I/O interface (interrupt and DMA)"
+   ],
+   "priority": "high",
+   "priorityWhy": "One question in almost every paper: 2021, 2022, 2023, 2024 (both), 2025 Set 1, 2026 Set 2. Usually 1 mark, so easy to score.",
+   "mustKnow": [
+    "Programmed I/O (polling): CPU checks the device again and again. CPU time is wasted.",
+    "Interrupt I/O: device signals the CPU when ready. CPU moves the data in the ISR. Better CPU use than polling.",
+    "DMA: DMA controller moves data between device and memory without the CPU. CPU only starts it and gets one interrupt at the end. Best for bulk data.",
+    "On an interrupt: finish the present instruction -> save PC (and status) -> load PC with the ISR address -> run ISR -> return and restore.",
+    "Vectored interrupt: device gives the vector (ISR address information), so the ISR starts faster. Non-vectored: common ISR must find the device by polling.",
+    "Daisy chain: the acknowledge signal goes from device to device in hardware. The device nearest to the CPU has the highest priority. The CPU does not poll.",
+    "Maskable interrupts can be disabled. Non-maskable cannot.",
+    "Page faults and system calls (traps) come from the running instruction. Device interrupts are asynchronous. A page fault is handled in the middle of the instruction, and that instruction restarts.",
+    "DMA needs: starting memory address, word count, direction. Bus is taken with bus request and bus grant.",
+    "CPU can give the bus to DMA between bus cycles. It does not have to finish the instruction. An interrupt is checked at the end of the instruction.",
+    "Burst mode: DMA keeps the bus until the block is done. Highest transfer rate, CPU may wait long.",
+    "Cycle stealing: DMA takes one bus cycle for one word at a time. CPU slows down a little.",
+    "Transparent mode: DMA uses the bus only when the CPU does not need it. No CPU slow down, but slow transfer.",
+    "After every DMA word: address register goes up (or down) and word count goes down."
+   ],
+   "formulas": [
+    {
+     "name": "Cycle stealing rate",
+     "formula": "rate = f_cpu × (fraction of cycles stolen) × bytes per stolen cycle",
+     "when": "one transfer in each stolen cycle; multiply by 8 for bits"
+    },
+    {
+     "name": "Fraction of cycles stolen",
+     "formula": "device rate / (f_cpu × bytes per transfer)",
+     "when": "one CPU cycle per transfer"
+    },
+    {
+     "name": "CPU time lost, cycle stealing",
+     "formula": "t_transfer / t_ready",
+     "when": "device prepares the next word (t_ready) while the earlier word is moved, t_transfer < t_ready. If the device must wait during the transfer, use t_transfer / (t_ready + t_transfer)"
+    },
+    {
+     "name": "Polling overhead",
+     "formula": "(polls per second) × (time per poll) + (events per second) × (service time)",
+     "when": "fraction of one second"
+    },
+    {
+     "name": "Interrupt overhead",
+     "formula": "(events per second) × (time per interrupt)",
+     "when": "fraction of one second"
+    },
+    {
+     "name": "Blocks for DMA count register",
+     "formula": "⌈bytes to move / 2^c⌉",
+     "when": "c-bit count register counting bytes, maximum taken as 2^c. If the question uses 2^c − 1 as maximum, use that"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "DMA rate in one step",
+     "steps": [
+      "Stolen cycles per second = f × percent.",
+      "× bytes per cycle × 8 = bits per second."
+     ],
+     "validWhen": "One transfer per stolen cycle.",
+     "failsWhen": "If one transfer needs more than one cycle, divide by that number."
+    },
+    {
+     "title": "Compare methods quickly",
+     "steps": [
+      "CPU load: polling > interrupt > DMA (bulk data).",
+      "DMA speed: burst > cycle stealing.",
+      "ISR start: vectored faster than non-vectored."
+     ],
+     "validWhen": "Usual statement type questions.",
+     "failsWhen": "For very fast small transfers, interrupt overhead can be more than polling."
+    }
+   ],
+   "traps": [
+    "Saving PC after loading the ISR address -> PC must be saved first.",
+    "Daisy chaining = polling by CPU -> false, it is hardware.",
+    "Using KB = 1000 or 1024 without reading -> rates usually use 10^3, memory sizes use 2^10.",
+    "DMA still needs the CPU for set up and the final interrupt."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2024 Set 2, Q.11",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "4 MHz processor. DMA moves 8 bytes in 1 cycle by cycle stealing. 1% of cycles go to DMA. Rate in bits per second?",
+     "solution": [
+      "4×10^6 × 0.01 = 40,000 cycles per second.",
+      "× 8 bytes = 320,000 bytes.",
+      "× 8 = 25,60,000 bits per second. Option C."
+     ],
+     "answer": "C: 25,60,000 bits per second",
+     "officialKey": "C",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2024/CS224S6.pdf"
+    },
+    {
+     "ref": "GATE CS 2023, Q.34",
+     "type": "NAT",
+     "marks": 1,
+     "idea": "1 key press per second. Polling every 10 ms costs 100 µs each time, plus 200 µs to process a key. Interrupt method costs 1 ms per key in total. Ratio of polling time to interrupt time?",
+     "solution": [
+      "100 polls × 100 µs = 10 ms.",
+      "+ 0.2 ms = 10.2 ms.",
+      "Interrupt = 1 ms. Ratio = 10.2."
+     ],
+     "answer": "10.2",
+     "officialKey": "10.2 to 10.2",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2023/cs_2023.pdf"
+    },
+    {
+     "ref": "GATE CS 2026 Set 2, Q.18",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "S1: a non-vectored interrupt usually takes longer to start the ISR than a vectored one. S2: in daisy chaining the CPU polls every device one by one. Which are true?",
+     "solution": [
+      "S1 is true: the source must be found first.",
+      "S2 is false: the acknowledge signal passes through devices in hardware.",
+      "Option C (S1 true, S2 false)."
+     ],
+     "answer": "C: S1 is true and S2 is false",
+     "officialKey": "C",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2026/QPs/CS2.pdf"
+    },
+    {
+     "ref": "GATE CS 2025 Set 1, Q.11",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "Correct order on a device interrupt: (i) save PC, (ii) load PC with ISR address, (iii) finish the present instruction.",
+     "solution": [
+      "Finish the instruction first.",
+      "Save PC, then load the new PC.",
+      "(iii), (i), (ii). Option A."
+     ],
+     "answer": "A: (iii), (i), (ii)",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2025/CS12025.pdf"
+    }
+   ]
+  },
+  {
+   "id": "coa-pipeline",
+   "title": "Instruction pipelining: timing and speedup",
+   "syllabus": [
+    "Instruction pipelining"
+   ],
+   "priority": "high",
+   "priorityWhy": "Pipeline numericals came in every year from 2022 to 2026, mostly 2 marks.",
+   "mustKnow": [
+    "Pipelining overlaps instructions. It improves throughput. The time of one instruction does not get shorter (it often gets a little longer).",
+    "Five stages: IF, ID, EX, MEM, WB.",
+    "Clock period = slowest stage + latch (register) delay.",
+    "Ideal pipeline CPI = 1. With stalls CPI = 1 + average stalls per instruction.",
+    "Maximum speedup = number of stages k, only when stages are equal, there is no latch delay and no stall, and n is large.",
+    "If a stage is split or the clock is changed, compute the time per instruction again.",
+    "Non-pipelined time for one instruction = sum of stage delays (no latches), unless the question gives CPI and clock.",
+    "If a stage needs more than one clock and is not itself pipelined, it stays busy and gives structural stalls: extra cycles = cycles needed − 1.",
+    "Superscalar: more than one instruction per clock, CPI can be below 1."
+   ],
+   "formulas": [
+    {
+     "name": "Pipeline clock",
+     "formula": "T_p = max(stage delay) + latch delay",
+     "when": "all stages share one clock"
+    },
+    {
+     "name": "Time for n instructions",
+     "formula": "(k + n − 1) × T_p",
+     "when": "k stages, no stalls"
+    },
+    {
+     "name": "Time with stalls",
+     "formula": "(k + n − 1 + total stall cycles) × T_p",
+     "when": "stall cycles counted for the whole run"
+    },
+    {
+     "name": "Speedup, equal clock",
+     "formula": "S = n·k / (k + n − 1)",
+     "when": "non-pipelined time per instruction = k × T_p, no stalls"
+    },
+    {
+     "name": "General speedup",
+     "formula": "S = (CPI_np × T_np) / (CPI_p × T_p)",
+     "when": "same instruction count, large n"
+    },
+    {
+     "name": "CPI with stalls",
+     "formula": "CPI = 1 + Σ (fraction_i × stall cycles_i)",
+     "when": "ideal CPI is 1 and stalls add up"
+    },
+    {
+     "name": "Efficiency",
+     "formula": "S / k = n / (k + n − 1)",
+     "when": "equal stage delays, no latch delay, no stalls"
+    },
+    {
+     "name": "Throughput",
+     "formula": "n / total time -> 1 / (CPI_p × T_p)",
+     "when": "for large n"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Speedup with different clocks",
+     "steps": [
+      "Old time per instruction = old CPI / old f.",
+      "New time = (1 + stalls) / new f.",
+      "Speedup = old / new = (old CPI × new f) / (old f × (1 + stalls))."
+     ],
+     "validWhen": "Large number of instructions, or \"average\" values given.",
+     "failsWhen": "If n is small, include the k − 1 start cycles."
+    },
+    {
+     "title": "Multi-cycle EX stalls",
+     "steps": [
+      "Cycles needed = ⌈operation time / clock⌉.",
+      "Stall for each such instruction = cycles − 1.",
+      "Multiply by the count and add."
+     ],
+     "validWhen": "Only the EX stage is slow, and there is no other hazard.",
+     "failsWhen": "With data dependences or separate functional units, draw the timing table."
+    }
+   ],
+   "traps": [
+    "Forgetting latch delay in the pipeline clock.",
+    "Adding latch delay to the non-pipelined time -> not needed.",
+    "Using k × n in place of k + n − 1.",
+    "Using stage average in place of the slowest stage.",
+    "Clock frequency of old and new CPU can differ. Do not cancel them."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2026 Set 2, Q.57",
+     "type": "NAT",
+     "marks": 2,
+     "idea": "Non-pipelined: 1.6 GHz, 5 cycles per instruction. Pipelined: 1.2 GHz, ideal 1 per cycle, 30% of instructions stall 2 cycles. Speedup?",
+     "solution": [
+      "Old: 5/1.6 = 3.125 ns.",
+      "New CPI = 1 + 0.6 = 1.6. New: 1.6/1.2 = 1.333 ns.",
+      "Speedup = 2.34."
+     ],
+     "answer": "2.34",
+     "officialKey": "2.30 to 2.40",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2026/QPs/CS2.pdf"
+    },
+    {
+     "ref": "GATE CS 2026 Set 1, Q.60",
+     "type": "NAT",
+     "marks": 2,
+     "idea": "Clock 1 ns. EX times and counts in 100 instructions: LOAD 1.8 (15), IMUL 1.5 (10), IDIV 2.5 (5), FADD 1.7 (10), FSUB 1.7 (5), FMUL 2.8 (15), FDIV 3.2 (5), others below 1 (35). Stall cycles due to the EX stage?",
+     "solution": [
+      "Extra cycles: LOAD 1, IMUL 1, IDIV 2, FADD 1, FSUB 1, FMUL 2, FDIV 3.",
+      "15 + 10 + 10 + 10 + 5 + 30 + 15 = 95."
+     ],
+     "answer": "95",
+     "officialKey": "95 to 95",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2026/QPs/CS1.pdf"
+    },
+    {
+     "ref": "GATE CS 2025 Set 2, Q.56",
+     "type": "NAT",
+     "marks": 2,
+     "idea": "5 stages: 180, 250, 150, 170, 250 ns. Latch 10 ns. No stalls. Time for 1000 instructions in µs?",
+     "solution": [
+      "T_p = 250 + 10 = 260 ns.",
+      "Cycles = 5 + 999 = 1004.",
+      "1004 × 260 = 261040 ns = 261.04 µs."
+     ],
+     "answer": "261.04",
+     "officialKey": "260.20 to 261.20",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2025/CS22025.pdf"
+    },
+    {
+     "ref": "GATE CS 2024 Set 2, Q.58",
+     "type": "NAT",
+     "marks": 2,
+     "idea": "Non-pipelined 2 GHz, 6 cycles per instruction. 5-stage pipeline at 2 GHz. 20% of instructions stall 2 cycles and 20% stall 3 cycles. Speedup?",
+     "solution": [
+      "CPI = 1 + 0.4 + 0.6 = 2.",
+      "Same clock, so speedup = 6/2 = 3.0."
+     ],
+     "answer": "3.0",
+     "officialKey": "2.9 to 3.1",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2024/CS224S6.pdf"
+    }
+   ]
+  },
+  {
+   "id": "coa-hazards",
+   "title": "Pipeline hazards: structural, data, control, forwarding",
+   "syllabus": [
+    "pipeline hazards"
+   ],
+   "priority": "high",
+   "priorityWhy": "Dependency, forwarding or branch stall questions came in 2021 Set 2, 2022, 2024 (both sets) and 2026 Set 1.",
+   "mustKnow": [
+    "Structural hazard: two instructions need the same hardware in the same cycle. Fix: more hardware (separate I and D cache) or stall.",
+    "Data hazard: an instruction needs a value that is not ready. Fix: forwarding, stall, code reordering.",
+    "Control hazard: the next PC is not known after a branch. Fix: prediction, early branch resolve, delayed branch, flush.",
+    "RAW (read after write) is a true dependence. WAR (anti) and WAW (output) are name dependences. Register renaming removes WAR and WAW.",
+    "Read after read is never a hazard.",
+    "In a simple in-order 5-stage pipeline only RAW causes data hazards. WAR and WAW matter with out-of-order issue or stages of different length.",
+    "Dependence is a property of the program. Hazard depends on the pipeline.",
+    "Forwarding sends a result from EX/MEM or MEM/WB latch to the EX input. It needs extra MUXes, comparators and wires.",
+    "Forwarding cannot remove the load-use stall: load data is ready only after MEM. One stall is left if the next instruction uses it in EX.",
+    "Without forwarding and with register write in the first half and read in the second half of a cycle: 2 stalls for the next instruction, 1 if one instruction is between, 0 if two are between.",
+    "If write and read cannot share a cycle, the numbers are 3, 2, 1, 0.",
+    "Branch predictor: a correct guess has no stall, a wrong guess costs the full penalty.",
+    "Delay slot: the instruction after the branch always runs. The compiler puts a useful instruction or NOP there.",
+    "2-bit saturating counter predictor needs two wrong guesses in a row to change from a strong state to the other prediction."
+   ],
+   "formulas": [
+    {
+     "name": "Branch penalty",
+     "formula": "r − 1 cycles",
+     "when": "branch is resolved at the end of stage r (IF is stage 1) and the right fetch starts in the next cycle"
+    },
+    {
+     "name": "CPI with branches",
+     "formula": "1 + b × (wrong guess rate) × penalty",
+     "when": "b = fraction of branches, correct guess costs 0"
+    },
+    {
+     "name": "CPI, no prediction (always stall)",
+     "formula": "1 + b × penalty",
+     "when": "every branch stalls"
+    },
+    {
+     "name": "Load-use CPI part",
+     "formula": "fraction of loads × fraction followed at once by a use × 1",
+     "when": "5-stage pipeline with full forwarding, next instruction needs the loaded value in EX"
+    },
+    {
+     "name": "RAW stalls without forwarding",
+     "formula": "max(0, 3 − d)",
+     "when": "5-stage, split-cycle register file, operands read in ID, one dependence, d = distance in instructions (d = 1 is the next one). Do not add the stalls of several pairs: an earlier stall also delays later instructions, so draw the timing"
+    },
+    {
+     "name": "RAW stalls, no split cycle",
+     "formula": "max(0, 4 − d)",
+     "when": "5-stage, operands read in ID, register read must wait for the cycle after WB, one dependence (do not add several pairs)"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "Name the dependence",
+     "steps": [
+      "Take the shared register.",
+      "First instruction writes, later reads: RAW.",
+      "First reads, later writes: WAR.",
+      "Both write: WAW.",
+      "Check if some instruction between them writes the same register again. Then the later read depends on that one."
+     ],
+     "validWhen": "Register operands with destination clearly marked.",
+     "failsWhen": "Memory operands need address comparison."
+    },
+    {
+     "title": "Timing with forwarding on or off",
+     "steps": [
+      "Forwarding on: dependent EX starts one cycle after the producer's last EX cycle (ALU producer).",
+      "Load producer: one cycle after MEM.",
+      "Forwarding off with operands read in EX: EX starts one cycle after the producer's WB.",
+      "Forwarding off with operands read in ID: ID is in the WB cycle (split) or the next cycle."
+     ],
+     "validWhen": "In-order pipeline. Read where the question says operands are read.",
+     "failsWhen": "Do not use the standard 2-stall rule if registers are read in EX."
+    }
+   ],
+   "traps": [
+    "Saying forwarding removes all stalls -> load-use and control stalls remain.",
+    "Mixing up WAW and RAW: \"I3 writes R3, I4 reads R3\" is RAW even though both lines show R3. WAW needs both to WRITE the same register.",
+    "Fractions must be of ALL instructions. \"40% of loads\" with 25% loads means 0.25 × 0.40 = 10% of instructions.",
+    "Using the 2-stall rule every time -> first check if the register file is split-cycle and in which stage registers are read."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2024 Set 2, Q.31",
+     "type": "MSQ",
+     "marks": 1,
+     "idea": "I1: DIV R3,R1,R2. I2: SUB R5,R3,R4. I3: ADD R3,R5,R6. I4: MUL R7,R3,R8 (first register is destination). Which are true: (A) RAW on R3 between I1,I2 (B) WAR on R3 between I1,I3 (C) RAW on R3 between I2,I3 (D) WAW on R3 between I3,I4?",
+     "solution": [
+      "I1 writes R3, I2 reads it: RAW. True.",
+      "I1 and I3 both write R3: WAW, not WAR.",
+      "I2 reads R3, I3 writes it: WAR, not RAW.",
+      "I3 writes, I4 reads: RAW, not WAW."
+     ],
+     "answer": "A: RAW on R3 between I1 and I2",
+     "officialKey": "A",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2024/CS224S6.pdf"
+    },
+    {
+     "ref": "GATE CS 2024 Set 1, Q.30",
+     "type": "MSQ",
+     "marks": 1,
+     "idea": "5-stage pipeline. Which are correct: (A) forwarding passes a result from a source stage of an earlier instruction to a stage of a later one (B) MEM output can go to the EX input of the next instruction (C) forwarding cannot prevent all stalls (D) forwarding needs no extra hardware?",
+     "solution": [
+      "A and B describe forwarding. True by the official key.",
+      "C is true: load-use still stalls.",
+      "D is false: MUXes and comparators are needed."
+     ],
+     "answer": "A;B;C: all except \"needs no extra hardware\"",
+     "officialKey": "A;B;C",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2024/CS124S5.pdf"
+    },
+    {
+     "ref": "GATE CS 2022, Q.61",
+     "type": "NAT",
+     "marks": 2,
+     "idea": "Base CPI 1, 30% branches, 2 stall cycles for each branch. A new version adds a predictor with 80% accuracy. Correct guess has no stall, wrong guess costs the same as before. Same clock. Speedup?",
+     "solution": [
+      "Old CPI = 1 + 0.3×2 = 1.6.",
+      "New CPI = 1 + 0.3×0.2×2 = 1.12.",
+      "1.6/1.12 = 1.43."
+     ],
+     "answer": "1.43",
+     "officialKey": "1.42 to 1.45",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2022/cs_2022.pdf"
+    },
+    {
+     "ref": "GATE CS 2021 Set 2, Q.53",
+     "type": "NAT",
+     "marks": 2,
+     "idea": "5 stages, 1 cycle each, but EX takes 2 cycles for MUL. Registers are read in EX. Sequence: ADD, MUL, ADD, MUL, ADD, MUL, ADD, MUL, each depending on the one before it. Speedup = time without forwarding / time with forwarding?",
+     "solution": [
+      "With forwarding: EX runs back to back. 2 + (1+2)×4 + 2 = 16 cycles.",
+      "Without: next EX starts after the previous WB. ADD+MUL pair takes 3 + 4 = 7 cycles.",
+      "2 + 4×7 = 30 cycles.",
+      "30/16 = 1.875."
+     ],
+     "answer": "1.875",
+     "officialKey": "1.87 to 1.88",
+     "keyVerified": true,
+     "source": "https://gateoverflow.in/357484/gate-cse-2021-set-2-question-53"
+    },
+    {
+     "ref": "GATE CS 2026 Set 1, Q.16",
+     "type": "MCQ",
+     "marks": 1,
+     "idea": "Which register dependence can cause a data hazard in a pipelined processor: RAR, RAW, WAR or WAW (single answer)?",
+     "solution": [
+      "The value must be written before it is read: RAW.",
+      "In a simple in-order pipeline WAR and WAW do not cause trouble.",
+      "Official answer: RAW, option B."
+     ],
+     "answer": "B: RAW (read after write)",
+     "officialKey": "B",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2026/QPs/CS1.pdf"
+    }
+   ]
+  },
+  {
+   "id": "coa-secondary",
+   "title": "Secondary storage: disk timing (support topic)",
+   "syllabus": [
+    "Memory interfacing and hierarchy: performance"
+   ],
+   "priority": "low",
+   "priorityWhy": "Secondary storage is no longer named in the 2027 syllabus. But disk numericals came in 2024 (both sets) and 2026 Set 1, and the hierarchy phrase is still there. Learn only these formulas.",
+   "mustKnow": [
+    "Disk: platters -> surfaces -> tracks -> sectors. Same track number on all surfaces = cylinder.",
+    "Access time = seek time + rotational latency + transfer time (+ controller delay if given).",
+    "Average rotational latency = half a rotation.",
+    "Random sectors: seek and latency for each sector. Sequential sectors on one track: one seek and one latency.",
+    "If many random sectors are on the same track, seek once but pay latency for each sector."
+   ],
+   "formulas": [
+    {
+     "name": "Rotation time",
+     "formula": "60 / RPM seconds",
+     "when": "constant speed"
+    },
+    {
+     "name": "Average rotational latency",
+     "formula": "30 / RPM seconds",
+     "when": "random start position"
+    },
+    {
+     "name": "Transfer time for one sector",
+     "formula": "rotation time / sectors per track",
+     "when": "one head reads at a time"
+    },
+    {
+     "name": "Capacity",
+     "formula": "cylinders × surfaces × sectors per track × bytes per sector",
+     "when": "same number of sectors on each track"
+    },
+    {
+     "name": "Time for N random sectors",
+     "formula": "N × (seek + half rotation + one sector time)",
+     "when": "each sector needs its own seek"
+    }
+   ],
+   "shortcuts": [
+    {
+     "title": "RPM to ms",
+     "steps": [
+      "One rotation in ms = 60000 / RPM.",
+      "6000 -> 10 ms. 7200 -> 8.33 ms. 15000 -> 4 ms."
+     ],
+     "validWhen": "Always.",
+     "failsWhen": "Half it for latency, do not half it for transfer."
+    }
+   ],
+   "traps": [
+    "Using a full rotation as average latency -> use half.",
+    "Adding a seek for each sector when they are on the same track.",
+    "512 GB means 2^39 bytes in capacity questions."
+   ],
+   "pyqs": [
+    {
+     "ref": "GATE CS 2026 Set 1, Q.59",
+     "type": "NAT",
+     "marks": 2,
+     "idea": "15000 rpm, 1 ms to move by one track, head at track 0, 400 sectors per track. Read 10 random sectors from each of tracks 5, 12, 7 in this order. Total time in ms?",
+     "solution": [
+      "Seek: 5 + 7 + 5 = 17 ms.",
+      "Rotation 4 ms: latency 2 ms, sector 0.01 ms.",
+      "30 × 2.01 = 60.3 ms.",
+      "Total 77.3 ms."
+     ],
+     "answer": "77.3",
+     "officialKey": "77.3 to 77.3",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2026/QPs/CS1.pdf"
+    },
+    {
+     "ref": "GATE CS 2024 Set 2, Q.53",
+     "type": "NAT",
+     "marks": 2,
+     "idea": "6000 RPM, average seek 5 ms, 500 sectors per track. 3000 sectors at random places. Total read time in seconds?",
+     "solution": [
+      "Rotation 10 ms: latency 5 ms, sector 0.02 ms.",
+      "3000 × 10.02 ms = 30.06 s."
+     ],
+     "answer": "30.06",
+     "officialKey": "29.50 to 30.50",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2024/CS224S6.pdf"
+    },
+    {
+     "ref": "GATE CS 2024 Set 1, Q.54",
+     "type": "NAT",
+     "marks": 2,
+     "idea": "512 GB disk, 32 surfaces, 4096 sectors per track, 1024 B per sector. Number of cylinders?",
+     "solution": [
+      "One cylinder = 2^5 × 2^12 × 2^10 = 2^27 B.",
+      "2^39 / 2^27 = 2^12 = 4096."
+     ],
+     "answer": "4096",
+     "officialKey": "4096 to 4096",
+     "keyVerified": true,
+     "source": "https://gate2027.iitm.ac.in/static/doc/download/2024/CS124S5.pdf"
+    }
+   ]
+  }
+ ],
+ "unverified": [
+  "Official keys for 1997, 2001, 2003, 2004 and 2013 were not opened. Those answers were recomputed and agree with the question page. keyVerified is false and question numbers are not given.",
+  "GATE CS 2018 Q.23: read in Google Drive copies of the paper and key (key 59.0 to 60.0), not on an official site, so keyVerified is false.",
+  "GATE CS 2003 ALU figure was seen as redrawn on the question page, not in the original paper.",
+  "The official GATE CS 2021 question paper was not opened (too large). 2021 questions were read on GATE Overflow and in a BYJU'S PDF, and their numbers match the official 2021 key.",
+  "GATE CS 2019 chip select question (C800 to CFFF) is left out because its circuit figure could not be seen."
+ ]
+}

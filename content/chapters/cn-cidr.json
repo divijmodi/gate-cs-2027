@@ -1,0 +1,859 @@
+{
+ "id": "cn-cidr",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "The problem: how do you find one machine among billions?"
+  },
+  {
+   "t": "p",
+   "text": "Every interface on the Internet that uses IP version 4 (IPv4) has a 32 bit address. That allows 2³² addresses, about 4.29 billion. A router (a device that joins networks and passes packets between them) cannot keep one line for each address. The table would be huge."
+  },
+  {
+   "t": "p",
+   "text": "Three words that come back all the time. An **interface** is one connection point of a machine to a network, such as a network card. A laptop usually has one in use, a router has several, and each one has its own address. A **host** is an end machine such as a laptop or server. **IP** (Internet Protocol) is the set of rules that carries packets from host to host."
+  },
+  {
+   "t": "p",
+   "text": "The post office has the same problem, and it solves it with PIN codes. A sorting office far away looks only at the first digits. Only the local office cares about your house. IP does the same: it splits the address into a **network part** in front and a **host part** at the end. Far routers look only at the front part. This whole chapter is about where you make that split."
+  },
+  {
+   "t": "h",
+   "text": "Writing an address and a prefix"
+  },
+  {
+   "t": "p",
+   "text": "We write the 32 bits as four numbers of 8 bits each, with dots: `192.168.10.77`. Each number is 0 to 255. To say where the split is, we add a slash and a count: `192.168.10.77/27`. This is **CIDR notation** (Classless Inter-Domain Routing). `/27` means: the first 27 bits are the network part, called the **prefix**. The other 32 - 27 = 5 bits are the host part."
+  },
+  {
+   "t": "p",
+   "text": "You need the binary form of one byte. The eight bits are worth 128, 64, 32, 16, 8, 4, 2, 1 from left to right. To convert a number, go from left to right and take each value that still fits. For 77: 128 does not fit (0), 64 fits (1, rest 13), 32 no (0), 16 no (0), 8 fits (1, rest 5), 4 fits (1, rest 1), 2 no (0), 1 fits (1). So 77 = 01001101. Backwards, add the values of the 1s: 10110100 = 128 + 32 + 16 + 4 = 180."
+  },
+  {
+   "t": "cells",
+   "caption": "192.168.10.77/27. The /27 cut falls inside the last byte. 77 is 01001101 in binary: 3 bits go to the network, 5 bits go to the host.",
+   "rows": [
+    {
+     "label": "Address",
+     "cells": [
+      {
+       "v": "192",
+       "w": 8
+      },
+      {
+       "v": "168",
+       "w": 8
+      },
+      {
+       "v": "10",
+       "w": 8
+      },
+      {
+       "v": "010",
+       "w": 3,
+       "hl": true
+      },
+      {
+       "v": "01101",
+       "w": 5
+      }
+     ]
+    },
+    {
+     "label": "Mask",
+     "cells": [
+      {
+       "v": "255",
+       "w": 8
+      },
+      {
+       "v": "255",
+       "w": 8
+      },
+      {
+       "v": "255",
+       "w": 8
+      },
+      {
+       "v": "111",
+       "w": 3,
+       "hl": true
+      },
+      {
+       "v": "00000",
+       "w": 5
+      }
+     ]
+    },
+    {
+     "label": "Role",
+     "cells": [
+      {
+       "v": "24 network bits",
+       "w": 24
+      },
+      {
+       "v": "net",
+       "w": 3,
+       "hl": true
+      },
+      {
+       "v": "host",
+       "w": 5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The **subnet mask** says the same thing as /27 in another form. It has 1 in every network bit and 0 in every host bit. For /27 the last byte of the mask is 11100000 = 224, so the mask is `255.255.255.224`. If you AND an address with the mask, the host bits become 0 and only the network part is left."
+  },
+  {
+   "t": "p",
+   "text": "**AND** works bit by bit: the result is 1 only if both bits are 1. For our example, 77 AND 224 is 01001101 AND 11100000 = 01000000 = 64. So the network part is 192.168.10.64. A byte AND 255 stays the same, and a byte AND 0 becomes 0."
+  },
+  {
+   "t": "p",
+   "text": "Learn the mask bytes. Together with 0 (no network bits), they are the only values a mask byte can have, because the 1s must all be on the left:"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Network bits in the byte",
+    "Mask byte",
+    "Step (256 - mask)"
+   ],
+   "rows": [
+    [
+     "1",
+     "128",
+     "128"
+    ],
+    [
+     "2",
+     "192",
+     "64"
+    ],
+    [
+     "3",
+     "224",
+     "32"
+    ],
+    [
+     "4",
+     "240",
+     "16"
+    ],
+    [
+     "5",
+     "248",
+     "8"
+    ],
+    [
+     "6",
+     "252",
+     "4"
+    ],
+    [
+     "7",
+     "254",
+     "2"
+    ],
+    [
+     "8",
+     "255",
+     "1"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Block size, and why blocks must be aligned"
+  },
+  {
+   "t": "p",
+   "text": "With n bits fixed, the other 32 - n bits can take every pattern. So a prefix covers a block of addresses that sit next to each other:"
+  },
+  {
+   "t": "formula",
+   "text": "Addresses in /n = 2^(32 - n)",
+   "where": "Always true. A bigger n means a smaller block: /27 has 32 addresses, /24 has 256."
+  },
+  {
+   "t": "p",
+   "text": "The first address of the block has all host bits 0. A number whose last k bits are 0 is a multiple of 2ᵏ. So **the first address must be a multiple of the block size**. This is not an extra rule that somebody added. It follows from the split. A /27 can start at .0, .32, .64 and so on, but never at .40. The test looks at **all** host bits. So for a.b.c.d/n, the mixed byte must be a multiple of its step (see below) and every later byte must be 0. For example 10.0.32.5/19 is not a valid block: 32 is a multiple of 32, but the last byte is 5. For /8, /16 and /24 there is no mixed byte, and only the later bytes must be 0."
+  },
+  {
+   "t": "p",
+   "text": "Two addresses in every normal block are special. **Host bits all 0** is the name of the network itself. **Host bits all 1** is the broadcast address, which means all hosts of this network. No host may use them, so:"
+  },
+  {
+   "t": "formula",
+   "text": "Usable hosts in /n = 2^(32 - n) - 2",
+   "where": "For n ≤ 30. A /31 on a link between just two routers is an exception (RFC 3021): both of its addresses are used."
+  },
+  {
+   "t": "p",
+   "text": "Turn this around to choose a prefix. For H hosts you need the smallest host part h with 2ʰ ≥ H + 2. Then n = 32 - h."
+  },
+  {
+   "t": "formula",
+   "text": "n = 32 - ceil(log₂(H + 2))",
+   "where": "H = interfaces that need an address (count the router interface too, if the question says so). If the question asks only for a number of addresses, use ceil(log₂ H)."
+  },
+  {
+   "t": "h",
+   "text": "The block step method"
+  },
+  {
+   "t": "p",
+   "text": "You do not need to write 32 bits in the exam. Look at the mask. Bytes with mask 255 stay the same. Bytes with mask 0 are pure host bits. At most one byte is mixed (neither 255 nor 0). In that byte, blocks begin at multiples of the **step**, where step = 256 - mask byte. Why? A mask byte with k ones leaves 8 - k host bits, and 256 - mask byte is exactly 2^(8 - k)."
+  },
+  {
+   "t": "example",
+   "title": "Network, broadcast and host range",
+   "problem": "A host has the address 172.20.93.200/21. Find the mask, network address, broadcast address, first and last usable address, and the number of usable addresses.",
+   "steps": [
+    "/21 = 8 + 8 + 5. The third byte has 5 network bits, so the mask is 255.255.248.0.",
+    "Step in the third byte = 256 - 248 = 8.",
+    "The largest multiple of 8 that is ≤ 93 is 88. So the network is 172.20.88.0 (the fourth byte is all host bits, so it becomes 0).",
+    "The next block begins at 88 + 8 = 96. So this block ends at third byte 95, with the last byte 255: broadcast 172.20.95.255.",
+    "The first usable address is network + 1 = 172.20.88.1. The last is broadcast - 1 = 172.20.95.254.",
+    "Host bits = 32 - 21 = 11. Usable = 2¹¹ - 2 = 2046."
+   ],
+   "answer": "mask 255.255.248.0, network 172.20.88.0, broadcast 172.20.95.255, 2046 usable addresses"
+  },
+  {
+   "t": "p",
+   "text": "If the prefix is /8, /16 or /24, there is no mixed byte. Just set the later bytes to 0 for the network and to 255 for the broadcast."
+  },
+  {
+   "t": "h",
+   "text": "Old classes and special addresses"
+  },
+  {
+   "t": "p",
+   "text": "Before CIDR, the first byte alone decided the split. This was wasteful: a company with 300 hosts did not fit in class C (254 hosts), so it got class B with 65534. CIDR allows a cut at any bit. The class comes from the first bits of the address: class A begins with 0, B with 10, C with 110, D with 1110 and E with 1111. That is why the first byte ranges in the table end where they do: 0xxxxxxx is 0 to 127, 10xxxxxx is 128 to 191, and so on. Classes are history, but questions still use the names."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Class",
+    "First byte",
+    "Prefix or use"
+   ],
+   "rows": [
+    [
+     "A",
+     "0 - 127",
+     "/8"
+    ],
+    [
+     "B",
+     "128 - 191",
+     "/16"
+    ],
+    [
+     "C",
+     "192 - 223",
+     "/24"
+    ],
+    [
+     "D",
+     "224 - 239",
+     "multicast (a group of receivers)"
+    ],
+    [
+     "E",
+     "240 - 255",
+     "reserved"
+    ]
+   ]
+  },
+  {
+   "t": "table",
+   "head": [
+    "Address",
+    "Meaning"
+   ],
+   "rows": [
+    [
+     "10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16",
+     "private: used inside a site, never routed on the public Internet"
+    ],
+    [
+     "127.0.0.0/8",
+     "loopback: the host talks to itself"
+    ],
+    [
+     "255.255.255.255",
+     "limited broadcast: all hosts on this link, never passed on by a router"
+    ],
+    [
+     "0.0.0.0",
+     "\"this host\", used before the host has an address"
+    ],
+    [
+     "0.0.0.0/0",
+     "default route: matches every address"
+    ],
+    [
+     "169.254.0.0/16",
+     "link local: a host picks one itself when it gets no other address. Routers do not forward it"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Take care with `172.16.0.0/12`. The step in the second byte is 16, so it covers 172.16 to 172.31, not only 172.16."
+  },
+  {
+   "t": "p",
+   "text": "There are two kinds of broadcast. **Limited broadcast** is 255.255.255.255: \"everybody on my own link\". **Directed broadcast** is the last address of one named network, for example 172.20.95.255 for 172.20.88.0/21."
+  },
+  {
+   "t": "h",
+   "text": "How a host uses its mask"
+  },
+  {
+   "t": "p",
+   "text": "When a host wants to send, it asks one question: is the destination in my own network? It computes (my IP AND my mask) and (destination IP AND **my** mask). If they are equal, it sends the packet directly on the link. If not, it sends the packet to its default router. The host does not know the mask of the other side, so it uses its own."
+  },
+  {
+   "t": "p",
+   "text": "This gives a favourite trick with two different masks. Host P is 192.168.5.100/25 and host Q is 192.168.5.150/24. P masks Q with /25 and gets 192.168.5.128, but its own network is 192.168.5.0. So P sends to the router. Q masks P with /24 and gets 192.168.5.0, equal to its own network. So Q sends directly. The two directions are different."
+  },
+  {
+   "t": "graph",
+   "caption": "Each router interface is in a different network. This picture has 3 networks: two LANs and the link between the routers.",
+   "nodes": [
+    {
+     "id": "l1",
+     "label": "LAN 1\n20.1.1.0/25",
+     "x": 0,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "r1",
+     "label": "R1",
+     "x": 1.7,
+     "y": 0,
+     "hl": true
+    },
+    {
+     "id": "r2",
+     "label": "R2",
+     "x": 3.8,
+     "y": 0,
+     "hl": true
+    },
+    {
+     "id": "l2",
+     "label": "LAN 2\n20.1.1.128/26",
+     "x": 5.5,
+     "y": 0,
+     "shape": "box"
+    }
+   ],
+   "edges": [
+    {
+     "from": "l1",
+     "to": "r1",
+     "label": ".1",
+     "dir": false
+    },
+    {
+     "from": "r1",
+     "to": "r2",
+     "label": "20.1.1.192/30",
+     "dir": false
+    },
+    {
+     "from": "r2",
+     "to": "l2",
+     "label": ".129",
+     "dir": false
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "In the picture, the link between R1 and R2 also needs its own block. When you count networks in a question, do not forget these router to router links."
+  },
+  {
+   "t": "graph",
+   "caption": "Counting subnets. Take the routers out of the drawing. Every piece that is still connected is one subnet. Here 3 router links and 2 LANs remain, so there are 5 subnets.",
+   "nodes": [
+    {
+     "id": "r1",
+     "label": "R1",
+     "x": 1.5,
+     "y": 0,
+     "shape": "circle",
+     "hl": true
+    },
+    {
+     "id": "r2",
+     "label": "R2",
+     "x": 0.8,
+     "y": 1.4,
+     "shape": "circle",
+     "hl": true
+    },
+    {
+     "id": "r3",
+     "label": "R3",
+     "x": 2.2,
+     "y": 1.4,
+     "shape": "circle",
+     "hl": true
+    },
+    {
+     "id": "a",
+     "label": "LAN A",
+     "x": -0.8,
+     "y": 1.4,
+     "shape": "box"
+    },
+    {
+     "id": "b",
+     "label": "LAN B",
+     "x": 3.8,
+     "y": 1.4,
+     "shape": "box"
+    }
+   ],
+   "edges": [
+    {
+     "from": "r1",
+     "to": "r2",
+     "label": "net 1",
+     "dir": false
+    },
+    {
+     "from": "r1",
+     "to": "r3",
+     "label": "net 2",
+     "dir": false
+    },
+    {
+     "from": "r2",
+     "to": "r3",
+     "label": "net 3",
+     "dir": false
+    },
+    {
+     "from": "a",
+     "to": "r2",
+     "label": "net 4",
+     "dir": false
+    },
+    {
+     "from": "r3",
+     "to": "b",
+     "label": "net 5",
+     "dir": false
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Switches and hubs do not cut a subnet. Only routers do (and a firewall or server, if it stands between two networks with one interface in each). So a LAN with three switches and 50 hosts is still one subnet."
+  },
+  {
+   "t": "h",
+   "text": "Subnetting: cutting a block into smaller ones"
+  },
+  {
+   "t": "p",
+   "text": "An organisation gets one block but has many departments. It can lengthen the prefix. If it borrows s bits from the host part, each pattern of those s bits is one smaller network, so it gets 2ˢ **subnets**."
+  },
+  {
+   "t": "formula",
+   "text": "Number of /m subnets inside a /n = 2^(m - n)",
+   "where": "m ≥ n. All subnets have equal size."
+  },
+  {
+   "t": "example",
+   "title": "Find the k-th subnet",
+   "problem": "172.30.64.0/18 is cut into equal /23 subnets. How many are there? Give the network, the broadcast and the 20th host address of the 10th subnet (counted from 1).",
+   "steps": [
+    "Number = 2^(23 - 18) = 32 subnets.",
+    "A /23 has 7 network bits in the third byte, so the mask byte is 254 and the step is 2.",
+    "The 1st subnet starts at third byte 64. The 10th starts 9 steps later: 64 + 9 × 2 = 82. (Not 10 steps. The first one is already there with 0 steps.)",
+    "Network 172.30.82.0/23. The next subnet starts at 84, so broadcast is 172.30.83.255.",
+    "The 20th host is network + 20 = 172.30.82.20."
+   ],
+   "answer": "32 subnets. 172.30.82.0/23, broadcast 172.30.83.255, host 172.30.82.20"
+  },
+  {
+   "t": "p",
+   "text": "The subnets need not be equal. Cut one half again and leave the other half alone. This is called variable length subnet masking (VLSM). The safe order is **largest need first**, because then every block automatically starts at an aligned address."
+  },
+  {
+   "t": "example",
+   "title": "Subnets of different sizes",
+   "problem": "Divide 200.10.4.0/24 for four networks that need 100, 50, 25 and 2 addresses for interfaces.",
+   "steps": [
+    "100 hosts: 2⁷ - 2 = 126 is enough (2⁶ - 2 = 62 is not). Use /25: 200.10.4.0/25, addresses .0 to .127.",
+    "50 hosts: 2⁶ - 2 = 62 is enough. Use /26. The next free address is .128, a multiple of 64: 200.10.4.128/26, .128 to .191.",
+    "25 hosts: 2⁵ - 2 = 30 is enough. Use /27: 200.10.4.192/27, .192 to .223.",
+    "2 hosts: 2² - 2 = 2 is enough. Use /30: 200.10.4.224/30, .224 to .227.",
+    "Used 128 + 64 + 32 + 4 = 228 addresses. Free: .228 to .255, that is 28 addresses."
+   ],
+   "answer": "/25 at .0, /26 at .128, /27 at .192, /30 at .224"
+  },
+  {
+   "t": "tree",
+   "caption": "The same division as a tree. Each cut to two halves adds one bit to the prefix: left child bit 0, right child bit 1. The last step to /30 adds three bits (000) at once.",
+   "root": {
+    "label": ".0/24",
+    "shape": "box",
+    "children": [
+     {
+      "label": ".0/25\n100 hosts",
+      "shape": "box",
+      "hl": true,
+      "edge": "0"
+     },
+     {
+      "label": ".128/25",
+      "shape": "box",
+      "edge": "1",
+      "children": [
+       {
+        "label": ".128/26\n50 hosts",
+        "shape": "box",
+        "hl": true,
+        "edge": "0"
+       },
+       {
+        "label": ".192/26",
+        "shape": "box",
+        "edge": "1",
+        "children": [
+         {
+          "label": ".192/27\n25 hosts",
+          "shape": "box",
+          "hl": true,
+          "edge": "0"
+         },
+         {
+          "label": ".224/27",
+          "shape": "box",
+          "edge": "1",
+          "children": [
+           {
+            "label": ".224/30\n2 hosts",
+            "shape": "box",
+            "hl": true
+           },
+           {
+            "label": "free\n.228 - .255",
+            "shape": "box"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "t": "example",
+   "title": "What is left over?",
+   "problem": "An ISP owns 120.50.32.0/20. It gives the second half to A and the first quarter to B. From the free part it then gives the first /24 to C. Which addresses are still free? Use as few prefixes as possible.",
+   "steps": [
+    "/20 has step 16, so the block is third byte 32 to 47.",
+    "A gets the second half, 40 to 47: 120.50.40.0/21.",
+    "B gets the first quarter, 32 to 35: 120.50.32.0/22. Free now: 36 to 39, which is 120.50.36.0/22.",
+    "C gets 120.50.36.0/24. Free now: third byte 37, 38 and 39.",
+    "37 is odd, so it cannot start a block of two. It stays alone as a /24. 38 is a multiple of 2, so 38 and 39 join to a /23."
+   ],
+   "answer": "120.50.37.0/24 and 120.50.38.0/23"
+  },
+  {
+   "t": "p",
+   "text": "This is the general way to work with a block that is partly used: halve it again and again, and mark each piece as used or free."
+  },
+  {
+   "t": "h",
+   "text": "Aggregation: joining blocks"
+  },
+  {
+   "t": "p",
+   "text": "Aggregation (or supernetting) goes the other way. If an ISP (Internet service provider) has four customers with 203.5.16.0/24, 203.5.17.0/24, 203.5.18.0/24 and 203.5.19.0/24, it can tell the world just one line: 203.5.16.0/22. Joining 2ᵏ equal blocks makes the prefix k bits shorter. Three tests must pass:"
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "The blocks are neighbours, with no gap.",
+    "Their number is a power of 2 (and they have equal size).",
+    "The first address is a multiple of the **total** size. Here 16 is a multiple of 4, so it is fine."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Try 203.5.18.0/24 to 203.5.21.0/24. That is four neighbours too, but 18 is not a multiple of 4. No single /22 covers exactly these. You need two /23 blocks: 203.5.18.0/23 and 203.5.20.0/23."
+  },
+  {
+   "t": "example",
+   "title": "Range to prefix",
+   "problem": "Write each range with as few prefixes as possible: (a) 10.8.32.0 to 10.8.47.255, (b) 10.8.24.0 to 10.8.39.255.",
+   "steps": [
+    "(a) The third byte runs from 32 to 47, which is 16 values. Count = 16 × 256 = 4096 = 2¹².",
+    "32 is a multiple of 16, so it is aligned. n = 32 - 12 = 20.",
+    "(b) The third byte runs from 24 to 39, again 16 values, so the count is also 4096.",
+    "24 is not a multiple of 16. One /20 is not possible.",
+    "Split at the multiple of 16 inside the range, 32. We get 24 to 31 and 32 to 39, 8 values each. 24 and 32 are both multiples of 8. Eight values = 2¹¹ addresses = /21."
+   ],
+   "answer": "(a) 10.8.32.0/20, (b) 10.8.24.0/21 and 10.8.32.0/21"
+  },
+  {
+   "t": "p",
+   "text": "Sometimes a question wants **one** prefix that covers everything, even if it covers too much. Then compare the first and the last address in binary, and keep only the bits that are equal from the left. In (b), the third bytes are 24 = 00011000 and 39 = 00100111. Only the first 2 bits are equal. So the smallest single cover is 10.8.0.0/18, which holds third byte 0 to 63. This is a cover, not an exact aggregation: it also claims addresses that are not yours. One more condition for a router table: rows can be joined only if they have the **same next hop**."
+  },
+  {
+   "t": "example",
+   "title": "Which blocks can the ISP give?",
+   "problem": "An ISP owns 160.72.0.0/13. A client asks for one CIDR block with 3000 addresses. Which can it get: 160.75.48.0/20, 160.76.40.0/20, 160.80.16.0/20?",
+   "steps": [
+    "Size: 2¹¹ = 2048 is too small, 2¹² = 4096 is enough. So the prefix is 32 - 12 = /20.",
+    "ISP range: /13 has 5 network bits in the second byte, so the step is 8. It covers second byte 72 to 79.",
+    "160.75.48.0/20: 75 is inside. The step for /20 is 16, 48 is a multiple of 16, and the last byte is 0. Valid.",
+    "160.76.40.0/20: 40 is not a multiple of 16. Not a valid block.",
+    "160.80.16.0/20: aligned, but 80 is outside 72 to 79."
+   ],
+   "answer": "only 160.75.48.0/20"
+  },
+  {
+   "t": "h",
+   "text": "Longest prefix match"
+  },
+  {
+   "t": "p",
+   "text": "A router table has rows of the form (prefix, next hop). Prefixes can overlap, so one destination may match several rows. The rule is: **use the matching row with the longest prefix**. The order of the rows does not matter."
+  },
+  {
+   "t": "p",
+   "text": "Why the longest? A longer prefix is a smaller block, so it is more exact information. Suppose an ISP announces a large block, but one customer inside that block has moved to another ISP. The table has a short row for the big block and a long row for the customer. The long row is the exception, and it must win. The default route /0 has the shortest prefix, so it is used only when nothing else matches."
+  },
+  {
+   "t": "cells",
+   "caption": "Third byte of 150.10.x.x, from 0 on the left to 255 on the right. Stand at your value and look down: the lowest shaded row that you hit is the longest match.",
+   "rows": [
+    {
+     "label": "/16",
+     "cells": [
+      {
+       "v": "A: 0 to 255",
+       "w": 256,
+       "hl": true
+      }
+     ]
+    },
+    {
+     "label": "/18",
+     "cells": [
+      {
+       "v": "",
+       "w": 64
+      },
+      {
+       "v": "B: 64 to 127",
+       "w": 64,
+       "hl": true
+      },
+      {
+       "v": "",
+       "w": 128
+      }
+     ]
+    },
+    {
+     "label": "/19",
+     "cells": [
+      {
+       "v": "",
+       "w": 96
+      },
+      {
+       "v": "C",
+       "w": 32,
+       "hl": true
+      },
+      {
+       "v": "",
+       "w": 128
+      }
+     ]
+    },
+    {
+     "label": "/20",
+     "cells": [
+      {
+       "v": "",
+       "w": 96
+      },
+      {
+       "v": "D",
+       "w": 16,
+       "hl": true
+      },
+      {
+       "v": "",
+       "w": 144
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "example",
+   "title": "Longest prefix match",
+   "problem": "Table: 150.10.0.0/16 → A, 150.10.64.0/18 → B, 150.10.96.0/19 → C, 150.10.96.0/20 → D, default → E. Where do packets for 150.10.97.5, 150.10.120.1, 150.10.70.1, 150.10.200.9 and 150.11.1.1 go?",
+   "steps": [
+    "Find each range in the third byte. /20 has step 16: D is 96 to 111. /19 has step 32: C is 96 to 127. /18 has step 64: B is 64 to 127. A is every value.",
+    "Test from the longest prefix to the shortest and stop at the first match.",
+    "97 is in 96 to 111 → D.",
+    "120 is not in D, but it is in 96 to 127 → C.",
+    "70 is not in D or C, but it is in 64 to 127 → B.",
+    "200 matches only the /16 → A.",
+    "150.11.1.1 has second byte 11, so even the /16 fails → default E."
+   ],
+   "answer": "D, C, B, A, E"
+  },
+  {
+   "t": "example",
+   "title": "The table is written with masks",
+   "problem": "Table: 180.20.0.0 mask 255.255.0.0 → 1; 180.20.96.0 mask 255.255.224.0 → 2; 180.20.100.0 mask 255.255.255.0 → 3; 180.20.100.128 mask 255.255.255.224 → 4; default → 0. Which interface gets a packet for 180.20.100.170? And for 180.20.100.140 and 180.20.120.9?",
+   "steps": [
+    "Turn each mask into a length: /16, /19, /24, /27. More 1s in the mask means a longer prefix.",
+    "/27: step 32 in the last byte. The row covers .128 to .159.",
+    "170 is not in .128 to .159, so row 4 does not match. This is the trap: the row looks close, but close is not enough.",
+    "Row 3 (/24) covers all of 180.20.100.x, so .170 goes to 3.",
+    "140 is in .128 to .159, so it goes to 4.",
+    "180.20.120.9: not 100, so rows 3 and 4 fail. Row 2 covers third byte 96 to 127. 120 is inside, so it goes to 2."
+   ],
+   "answer": "3, 4 and 2"
+  },
+  {
+   "t": "p",
+   "text": "If a question tells you how many packets go to each address, first find the row for each address, then add the packets per next hop. A prefix of **/32** is also possible. It matches exactly one address, and so it beats every other row."
+  },
+  {
+   "t": "h",
+   "text": "Common mistakes"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "Taking the first matching row. The longest prefix wins, in any order of rows.",
+    "Thinking /27 is larger than /24. A bigger number after the slash is a smaller block.",
+    "Forgetting to subtract 2 when the question asks for hosts.",
+    "Checking only the size of a block. Also check that it is aligned (all host bits 0, also in the later bytes) and lies inside the parent block."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Question",
+    "Shortest safe way",
+    "Be careful"
+   ],
+   "rows": [
+    [
+     "Network, broadcast, hosts of an address",
+     "step = 256 - mask byte, round down to a multiple of the step",
+     "all later bytes become 0 or 255"
+    ],
+    [
+     "How many interfaces can get an address?",
+     "2^(host bits) - 2",
+     "no - 2 if it asks for addresses in the block"
+    ],
+    [
+     "Which blocks can the ISP give?",
+     "size, then alignment, then inside the ISP block",
+     "all three tests, also the later bytes"
+    ],
+    [
+     "Which prefix is exactly this range?",
+     "count must be 2ᵏ and the first address a multiple of it",
+     "an unaligned range needs several prefixes"
+    ],
+    [
+     "Which rows can be aggregated?",
+     "write the range of each prefix, see which rows lie inside",
+     "a prefix whose host bits are not 0 is not valid. In a router table the next hop must also be the same"
+    ],
+    [
+     "Where does the packet go?",
+     "write the range of each row, test from longest to shortest",
+     "a default route is used last"
+    ],
+    [
+     "Same network or not?",
+     "AND both addresses with the mask of the sender",
+     "the other direction can give another answer"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The step method always works for a valid mask. The common slip is the wrong byte. So first say aloud which byte is mixed: /1 to /7 is the first byte, /9 to /15 is the second byte, /17 to /23 the third, /25 to /31 the fourth."
+  },
+  {
+   "t": "summary",
+   "items": [
+    "An IPv4 address has 32 bits. In a.b.c.d/n the first n bits are the network prefix and the other 32 - n bits are the host part.",
+    "A /n block has 2^(32 - n) addresses. Usable for hosts are 2^(32 - n) - 2, because host bits all 0 names the network and all 1 is the broadcast address (a /31 router link is the exception).",
+    "For H hosts use n = 32 - ceil(log₂(H + 2)).",
+    "Step method: in the byte where the mask is neither 0 nor 255, step = 256 - mask byte. The network is the largest multiple of the step that is not above the address byte, and the block ends just before the next multiple.",
+    "A block is valid only if its first address is a multiple of its size, which means all host bits are 0. It must also lie inside the parent block.",
+    "Cutting a /n into /m gives 2^(m - n) equal subnets. For unequal needs (VLSM), place the largest first.",
+    "2ᵏ equal neighbouring blocks join into one prefix that is k bits shorter, if the first one is aligned to the total size.",
+    "A router uses the matching row with the longest prefix. The order of rows does not matter, and the default route 0.0.0.0/0 comes last.",
+    "A host sends directly if (its own IP AND its own mask) equals (destination AND its own mask). Otherwise it sends to its default router.",
+    "Each router interface is in a different subnet, and each router to router link is a subnet too.",
+    "Private ranges are 10.0.0.0/8, 172.16.0.0/12 (172.16 to 172.31) and 192.168.0.0/16. 127.0.0.0/8 is loopback.",
+    "Main trap: a bigger number after the slash is a smaller network, and the first row that matches is not always the right one."
+   ]
+  },
+  {
+   "t": "check",
+   "q": "A host is 10.40.77.130/18. What are its network and broadcast addresses, and how many hosts can the network have?",
+   "a": "/18 has 2 bits in the third byte: mask byte 192, step 64. The multiple of 64 below 77 is 64. Network 10.40.64.0. The block ends at 64 + 64 - 1 = 127, so broadcast is 10.40.127.255. Hosts: 2¹⁴ - 2 = 16382."
+  },
+  {
+   "t": "check",
+   "q": "You need a subnet for 500 hosts. Which prefix, and what is its mask?",
+   "a": "2⁸ - 2 = 254 is too small and 2⁹ - 2 = 510 is enough. So 9 host bits, prefix /23, mask 255.255.254.0."
+  },
+  {
+   "t": "check",
+   "q": "Can 192.0.3.0/24 and 192.0.4.0/24 be joined into one /23?",
+   "a": "No. They are neighbours, but the first third byte, 3, is not a multiple of 2. The /23 blocks are 2 to 3 and 4 to 5."
+  },
+  {
+   "t": "check",
+   "q": "A table has 0.0.0.0/0 in its first row and 150.10.0.0/16 in its last row. Where does 150.10.1.1 go?",
+   "a": "To the last row. Both match, and /16 is longer than /0. The position of a row does not matter."
+  },
+  {
+   "t": "check",
+   "q": "How many /28 blocks fit in a /22, and what is the last one inside 10.1.4.0/22?",
+   "a": "2^(28 - 22) = 64. The /22 covers 10.1.4.0 to 10.1.7.255. The last 16 addresses are 10.1.7.240 to 10.1.7.255, so it is 10.1.7.240/28."
+  }
+ ]
+}

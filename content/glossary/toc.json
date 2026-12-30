@@ -1,0 +1,442 @@
+[
+ {
+  "term": "Alphabet (Σ)",
+  "meaning": "A finite set of symbols from which strings are built, for example {a, b}.",
+  "topic": "toc-regex-fa"
+ },
+ {
+  "term": "String",
+  "meaning": "A finite sequence of symbols from an alphabet.",
+  "topic": "toc-regex-fa"
+ },
+ {
+  "term": "ε (epsilon)",
+  "meaning": "The empty string. It has length 0.",
+  "topic": "toc-regex-fa"
+ },
+ {
+  "term": "Σ*",
+  "meaning": "The set of all strings over the alphabet Σ, including the empty string.",
+  "topic": "toc-regex-fa"
+ },
+ {
+  "term": "Language",
+  "meaning": "Any set of strings. It can be finite, infinite or empty.",
+  "topic": "toc-regex-fa"
+ },
+ {
+  "term": "∅",
+  "meaning": "The empty set. As a language it contains no string at all, not even ε.",
+  "topic": "toc-regex-fa"
+ },
+ {
+  "term": "DFA",
+  "full": "Deterministic finite automaton",
+  "meaning": "A machine with finitely many states and exactly one move for each state and symbol. It accepts a string if the run ends in a final state.",
+  "topic": "toc-regex-fa"
+ },
+ {
+  "term": "NFA",
+  "full": "Nondeterministic finite automaton",
+  "meaning": "A finite automaton that may have zero, one or many moves for a state and symbol. It accepts if at least one run ends in a final state.",
+  "topic": "toc-regex-fa"
+ },
+ {
+  "term": "ε-NFA",
+  "meaning": "An NFA that may also change state without reading a symbol.",
+  "topic": "toc-regex-fa"
+ },
+ {
+  "term": "ε-closure",
+  "meaning": "A state together with all states that can be reached from it by ε-moves only.",
+  "topic": "toc-regex-fa"
+ },
+ {
+  "term": "Final state",
+  "meaning": "An accepting state. If the input ends there, the string is accepted. It is drawn as a double circle.",
+  "topic": "toc-regex-fa"
+ },
+ {
+  "term": "Transition function (δ)",
+  "meaning": "The rule that gives the next state for a state and a symbol.",
+  "topic": "toc-regex-fa"
+ },
+ {
+  "term": "Subset construction",
+  "meaning": "The method that turns an NFA into a DFA by using sets of NFA states as DFA states.",
+  "topic": "toc-regex-fa"
+ },
+ {
+  "term": "Regular expression",
+  "full": "Regex",
+  "meaning": "A formula built from symbols with union (+), concatenation and star (*). It describes a regular language.",
+  "topic": "toc-regex-fa"
+ },
+ {
+  "term": "Star (*)",
+  "meaning": "Zero or more strings of a language joined together. It is also called Kleene star.",
+  "topic": "toc-regex-fa"
+ },
+ {
+  "term": "Regular language",
+  "meaning": "A language that some finite automaton accepts, or equally, that some regular expression describes.",
+  "topic": "toc-regex-fa"
+ },
+ {
+  "term": "Arden's rule",
+  "meaning": "The equation R = Q + RP has the solution R = QP*. It is the only solution when P does not contain ε. It turns automaton equations into a regular expression.",
+  "topic": "toc-regex-fa"
+ },
+ {
+  "term": "Regular grammar",
+  "meaning": "A grammar with only right-linear rules (A → aB, A → a) or only left-linear rules (A → Ba, A → a). A → ε is also allowed.",
+  "topic": "toc-regex-fa"
+ },
+ {
+  "term": "Product automaton",
+  "meaning": "A machine whose states are pairs of states of two machines. It runs both at the same time.",
+  "topic": "toc-regex-fa"
+ },
+ {
+  "term": "Moore machine",
+  "meaning": "A finite automaton that prints a symbol for each state it is in.",
+  "topic": "toc-regex-fa"
+ },
+ {
+  "term": "Mealy machine",
+  "meaning": "A finite automaton that prints a symbol for each move it makes.",
+  "topic": "toc-regex-fa"
+ },
+ {
+  "term": "Dead state",
+  "meaning": "A non-final state that can never be left. It is also called a trap state.",
+  "topic": "toc-dfa-count"
+ },
+ {
+  "term": "Equivalent states",
+  "meaning": "Two states that accept exactly the same endings. They can be merged.",
+  "topic": "toc-dfa-count"
+ },
+ {
+  "term": "Distinguishable states",
+  "meaning": "Two states for which some ending is accepted from one and rejected from the other.",
+  "topic": "toc-dfa-count"
+ },
+ {
+  "term": "Minimal DFA",
+  "meaning": "The complete DFA with the fewest states for a language. It is unique apart from the state names.",
+  "topic": "toc-dfa-count"
+ },
+ {
+  "term": "Myhill-Nerode theorem",
+  "meaning": "A language is regular exactly when it has finitely many classes of prefixes. The number of classes is the size of the minimal complete DFA.",
+  "topic": "toc-dfa-count"
+ },
+ {
+  "term": "n_a",
+  "meaning": "The number of symbols a in a string.",
+  "topic": "toc-dfa-count"
+ },
+ {
+  "term": "x ≡ r (mod k)",
+  "meaning": "x leaves the same remainder as r when divided by k.",
+  "topic": "toc-dfa-count"
+ },
+ {
+  "term": "CFG",
+  "full": "Context-free grammar",
+  "meaning": "A grammar in which the left side of every rule is exactly one variable.",
+  "topic": "toc-cfg-pda"
+ },
+ {
+  "term": "Variable",
+  "meaning": "A helper symbol of a grammar that is replaced by rules. It is also called a non-terminal.",
+  "topic": "toc-cfg-pda"
+ },
+ {
+  "term": "Terminal",
+  "meaning": "A symbol that appears in the final strings and is never replaced.",
+  "topic": "toc-cfg-pda"
+ },
+ {
+  "term": "Derivation",
+  "meaning": "The list of replacement steps from the start variable to a string.",
+  "topic": "toc-cfg-pda"
+ },
+ {
+  "term": "Leftmost derivation",
+  "meaning": "A derivation that always replaces the leftmost variable.",
+  "topic": "toc-cfg-pda"
+ },
+ {
+  "term": "Rightmost derivation",
+  "meaning": "A derivation that always replaces the rightmost variable.",
+  "topic": "toc-cfg-pda"
+ },
+ {
+  "term": "Parse tree",
+  "meaning": "A tree that shows which rule was used for each variable. Its leaves, read from left to right, give the string.",
+  "topic": "toc-cfg-pda"
+ },
+ {
+  "term": "Ambiguous grammar",
+  "meaning": "A grammar in which some string has two different parse trees.",
+  "topic": "toc-cfg-pda"
+ },
+ {
+  "term": "Inherently ambiguous",
+  "meaning": "Said of a language for which every grammar is ambiguous.",
+  "topic": "toc-cfg-pda"
+ },
+ {
+  "term": "Nullable variable",
+  "meaning": "A variable that can become the empty string.",
+  "topic": "toc-cfg-pda"
+ },
+ {
+  "term": "Unit rule",
+  "meaning": "A grammar rule with a single variable on the right side, such as A → B.",
+  "topic": "toc-cfg-pda"
+ },
+ {
+  "term": "Useless symbol",
+  "meaning": "A grammar symbol that never helps to make a string: it generates no terminal string, or it cannot be reached from the start variable.",
+  "topic": "toc-cfg-pda"
+ },
+ {
+  "term": "CNF",
+  "full": "Chomsky normal form",
+  "meaning": "A grammar form where every rule is A → BC or A → a (S → ε only for the start variable). A string of length n ≥ 1 needs 2n − 1 steps.",
+  "topic": "toc-cfg-pda"
+ },
+ {
+  "term": "GNF",
+  "full": "Greibach normal form",
+  "meaning": "A grammar form where every rule starts with one terminal followed only by variables. A string of length n ≥ 1 needs n steps.",
+  "topic": "toc-cfg-pda"
+ },
+ {
+  "term": "CYK algorithm",
+  "full": "Cocke-Younger-Kasami algorithm",
+  "meaning": "A method that decides in O(n³) time whether a CNF grammar generates a given string.",
+  "topic": "toc-cfg-pda"
+ },
+ {
+  "term": "PDA",
+  "full": "Pushdown automaton",
+  "meaning": "A finite automaton with a stack. It accepts exactly the context-free languages.",
+  "topic": "toc-cfg-pda"
+ },
+ {
+  "term": "Stack",
+  "meaning": "A pile where only the top item can be seen, removed or covered by a new one: last in, first out.",
+  "topic": "toc-cfg-pda"
+ },
+ {
+  "term": "Acceptance by final state",
+  "meaning": "A PDA accepts if the whole input is read and it can be in a final state. The stack may hold anything.",
+  "topic": "toc-cfg-pda"
+ },
+ {
+  "term": "Acceptance by empty stack",
+  "meaning": "A PDA accepts if the whole input is read and the stack is completely empty.",
+  "topic": "toc-cfg-pda"
+ },
+ {
+  "term": "DPDA",
+  "full": "Deterministic pushdown automaton",
+  "meaning": "A PDA that never has a choice of moves. It is weaker than a general PDA.",
+  "topic": "toc-cfg-pda"
+ },
+ {
+  "term": "Prefix-free",
+  "meaning": "No string of the language is a proper prefix of another string of the language.",
+  "topic": "toc-cfg-pda"
+ },
+ {
+  "term": "wᴿ",
+  "meaning": "The string w written backwards.",
+  "topic": "toc-cfg-pda"
+ },
+ {
+  "term": "CFL",
+  "full": "Context-free language",
+  "meaning": "A language generated by a context-free grammar, or equally, accepted by a PDA.",
+  "topic": "toc-classification"
+ },
+ {
+  "term": "DCFL",
+  "full": "Deterministic context-free language",
+  "meaning": "A language accepted by a deterministic PDA by final state.",
+  "topic": "toc-classification"
+ },
+ {
+  "term": "CSL",
+  "full": "Context-sensitive language",
+  "meaning": "A language accepted by a linear bounded automaton. It lies between the context-free and the recursive languages.",
+  "topic": "toc-classification"
+ },
+ {
+  "term": "LBA",
+  "full": "Linear bounded automaton",
+  "meaning": "A nondeterministic Turing machine that may use only the tape cells holding its input.",
+  "topic": "toc-classification"
+ },
+ {
+  "term": "Chomsky hierarchy",
+  "meaning": "Four types of grammars and languages: regular (3), context-free (2), context-sensitive (1) and unrestricted (0).",
+  "topic": "toc-classification"
+ },
+ {
+  "term": "Pumping lemma",
+  "meaning": "A property of all regular (or all context-free) languages: long strings have parts that can be repeated. It is used to prove that a language is not in the class.",
+  "topic": "toc-classification"
+ },
+ {
+  "term": "Pumping length (p)",
+  "meaning": "The length from which the pumping lemma promises a cut that can be repeated.",
+  "topic": "toc-classification"
+ },
+ {
+  "term": "Eventually periodic",
+  "meaning": "From some point on, a set of lengths repeats with a fixed period.",
+  "topic": "toc-classification"
+ },
+ {
+  "term": "Palindrome",
+  "meaning": "A string that reads the same from left to right and from right to left.",
+  "topic": "toc-classification"
+ },
+ {
+  "term": "⊂",
+  "meaning": "Strictly inside: everything on the left is also on the right, but not the other way round.",
+  "topic": "toc-classification"
+ },
+ {
+  "term": "Closed under an operation",
+  "meaning": "The result of the operation is always in the same class.",
+  "topic": "toc-closure"
+ },
+ {
+  "term": "Complement",
+  "meaning": "All strings over the alphabet that are not in the language.",
+  "topic": "toc-closure"
+ },
+ {
+  "term": "Concatenation",
+  "meaning": "Joining strings: a string of the first language followed by a string of the second.",
+  "topic": "toc-closure"
+ },
+ {
+  "term": "Reversal",
+  "meaning": "The language with every string written backwards.",
+  "topic": "toc-closure"
+ },
+ {
+  "term": "Homomorphism",
+  "meaning": "An operation that replaces every symbol by a fixed string, which may be empty.",
+  "topic": "toc-closure"
+ },
+ {
+  "term": "Inverse homomorphism",
+  "meaning": "All strings whose image under a homomorphism lies in the language.",
+  "topic": "toc-closure"
+ },
+ {
+  "term": "De Morgan's law",
+  "meaning": "L1 ∩ L2 is the complement of the union of the two complements.",
+  "topic": "toc-closure"
+ },
+ {
+  "term": "Counterexample",
+  "meaning": "One example that shows that a general claim is false.",
+  "topic": "toc-closure"
+ },
+ {
+  "term": "Quotient (L / R)",
+  "meaning": "All strings that are left when an ending from R is cut off a string of L. The left quotient cuts off a beginning.",
+  "topic": "toc-closure"
+ },
+ {
+  "term": "TM",
+  "full": "Turing machine",
+  "meaning": "A machine with finitely many states and an unlimited tape that it can read and write. It models everything a program can compute.",
+  "topic": "toc-tm"
+ },
+ {
+  "term": "Blank (␣)",
+  "meaning": "The symbol in tape cells that hold nothing.",
+  "topic": "toc-tm"
+ },
+ {
+  "term": "Configuration",
+  "meaning": "A snapshot of a computation: the tape contents, the head position and the state.",
+  "topic": "toc-tm"
+ },
+ {
+  "term": "Church-Turing thesis",
+  "meaning": "The accepted belief that Turing machines can compute everything that any algorithm can compute.",
+  "topic": "toc-tm"
+ },
+ {
+  "term": "Recursive language",
+  "meaning": "A language for which some Turing machine always halts with the right yes or no. It is also called decidable.",
+  "topic": "toc-tm"
+ },
+ {
+  "term": "RE",
+  "full": "Recursively enumerable",
+  "meaning": "A language for which some Turing machine accepts exactly its strings. On other strings the machine may reject or run forever. It is also called semi-decidable.",
+  "topic": "toc-tm"
+ },
+ {
+  "term": "Undecidable",
+  "meaning": "No algorithm answers the question correctly for every input.",
+  "topic": "toc-tm"
+ },
+ {
+  "term": "Halting problem",
+  "meaning": "The question whether a given Turing machine stops on a given input. It is RE but not decidable.",
+  "topic": "toc-tm"
+ },
+ {
+  "term": "Post's theorem",
+  "meaning": "A language is recursive exactly when it and its complement are both RE.",
+  "topic": "toc-tm"
+ },
+ {
+  "term": "Reduction (A ≤ₘ B)",
+  "meaning": "A computable way to turn each question of A into a question of B with the same answer. If A is undecidable, then so is B.",
+  "topic": "toc-tm"
+ },
+ {
+  "term": "Rice's theorem",
+  "meaning": "Every non-trivial property of the language of a Turing machine is undecidable. It says nothing about states, steps or tape cells.",
+  "topic": "toc-tm"
+ },
+ {
+  "term": "Non-trivial property",
+  "meaning": "A property that some RE languages have and some do not.",
+  "topic": "toc-tm"
+ },
+ {
+  "term": "Dovetailing",
+  "meaning": "Running a machine on many inputs in parallel, a few steps at a time, so that no endless run blocks the others.",
+  "topic": "toc-tm"
+ },
+ {
+  "term": "⟨M⟩",
+  "meaning": "The code of a Turing machine M: M written down as a string.",
+  "topic": "toc-tm"
+ },
+ {
+  "term": "Countable",
+  "meaning": "The items can be put in a list, first, second, third and so on. The set of all languages is not countable.",
+  "topic": "toc-tm"
+ },
+ {
+  "term": "Decidable",
+  "meaning": "Some algorithm always stops and gives the right yes or no answer for every input.",
+  "topic": "toc-tm"
+ }
+]

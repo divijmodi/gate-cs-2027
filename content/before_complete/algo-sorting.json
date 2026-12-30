@@ -1,0 +1,909 @@
+{
+ "id": "algo-sorting",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "Why learn many sorting methods?"
+  },
+  {
+   "t": "p",
+   "text": "Sorting means putting items in order. Sorted data makes other work fast (for example binary search). There are many methods because each one is good at something: little memory, few moves, a good worst case, or keeping equal items in order. GATE asks you to trace a method, count its steps, or pick the right one."
+  },
+  {
+   "t": "p",
+   "text": "Three words you need. **In place**: needs only a little extra memory besides the array. **Stable**: items with equal keys keep their input order. **Comparison sort**: learns the order only by comparing two items at a time."
+  },
+  {
+   "t": "h",
+   "text": "Three simple methods"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Bubble sort:** compare neighbours and swap them if they are in the wrong order. After pass i the i largest items are at the end, in final place.",
+    "**Selection sort:** find the smallest remaining item and swap it to the front part. After pass i the i smallest are at the front, in final place.",
+    "**Insertion sort:** take the next item and shift larger items to the right until it fits. After pass i the first i + 1 items are sorted among themselves, but **not** final."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Compare them on 7 3 9 2 5:"
+  },
+  {
+   "t": "table",
+   "head": [
+    "After pass",
+    "Bubble",
+    "Selection",
+    "Insertion"
+   ],
+   "rows": [
+    [
+     "1",
+     "3 7 2 5 9",
+     "2 3 9 7 5",
+     "3 7 9 2 5"
+    ],
+    [
+     "2",
+     "3 2 5 7 9",
+     "2 3 9 7 5",
+     "3 7 9 2 5"
+    ],
+    [
+     "3",
+     "2 3 5 7 9",
+     "2 3 5 7 9",
+     "2 3 7 9 5"
+    ],
+    [
+     "4",
+     "2 3 5 7 9",
+     "2 3 5 7 9",
+     "2 3 5 7 9"
+    ]
+   ]
+  },
+  {
+   "t": "cells",
+   "rows": [
+    {
+     "label": "start",
+     "cells": [
+      {
+       "v": "7",
+       "hl": true
+      },
+      {
+       "v": "3"
+      },
+      {
+       "v": "9"
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "5"
+      }
+     ]
+    },
+    {
+     "label": "pass 1",
+     "cells": [
+      {
+       "v": "3",
+       "hl": true
+      },
+      {
+       "v": "7",
+       "hl": true
+      },
+      {
+       "v": "9"
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "5"
+      }
+     ]
+    },
+    {
+     "label": "pass 2",
+     "cells": [
+      {
+       "v": "3",
+       "hl": true
+      },
+      {
+       "v": "7",
+       "hl": true
+      },
+      {
+       "v": "9",
+       "hl": true
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "5"
+      }
+     ]
+    },
+    {
+     "label": "pass 3",
+     "cells": [
+      {
+       "v": "2",
+       "hl": true
+      },
+      {
+       "v": "3",
+       "hl": true
+      },
+      {
+       "v": "7",
+       "hl": true
+      },
+      {
+       "v": "9",
+       "hl": true
+      },
+      {
+       "v": "5"
+      }
+     ]
+    },
+    {
+     "label": "pass 4",
+     "cells": [
+      {
+       "v": "2",
+       "hl": true
+      },
+      {
+       "v": "3",
+       "hl": true
+      },
+      {
+       "v": "5",
+       "hl": true
+      },
+      {
+       "v": "7",
+       "hl": true
+      },
+      {
+       "v": "9",
+       "hl": true
+      }
+     ]
+    }
+   ],
+   "caption": "Insertion sort in detail. The highlighted part is sorted so far. In pass 3 the item 2 moves past 9, 7 and 3: three shifts."
+  },
+  {
+   "t": "p",
+   "text": "**Inversions explain the work.** An inversion is a pair that is in the wrong order: a larger item somewhere before a smaller one. One swap of two neighbours in the wrong order fixes exactly one inversion. So:"
+  },
+  {
+   "t": "formula",
+   "text": "swaps in bubble sort = shifts in insertion sort = number of inversions ≤ n(n−1)/2",
+   "where": "Any input. The maximum is reached when the items are distinct and strictly decreasing."
+  },
+  {
+   "t": "p",
+   "text": "Insertion sort takes Θ(n + inversions). On sorted input that is Θ(n), so it is excellent for nearly sorted data. Bubble sort is Θ(n) on sorted input only if it stops early when a pass makes no swap. Selection sort always makes n(n−1)/2 comparisons, but at most n − 1 swaps."
+  },
+  {
+   "t": "example",
+   "title": "Count without simulating",
+   "problem": "For 4 1 6 3 8 2, how many swaps does bubble sort make?",
+   "steps": [
+    "For each item count the **larger items before it**.",
+    "4: 0.  1: one (4).  6: 0.  3: two (4, 6).  8: 0.  2: four (4, 6, 3, 8).",
+    "Total = 1 + 2 + 4 = 7.",
+    "This trick does not work for selection sort, which makes only 5 swaps here."
+   ],
+   "answer": "7"
+  },
+  {
+   "t": "h",
+   "text": "Merge sort"
+  },
+  {
+   "t": "p",
+   "text": "Split the array into halves, sort each half, then **merge**: look at the front items of both halves and take the smaller one each time."
+  },
+  {
+   "t": "tree",
+   "root": {
+    "label": "1 2 3 4 5 6 7 8",
+    "children": [
+     {
+      "label": "2 5 6 8",
+      "children": [
+       {
+        "label": "2 6",
+        "children": [
+         {
+          "label": "6",
+          "shape": "box",
+          "hl": false
+         },
+         {
+          "label": "2",
+          "shape": "box",
+          "hl": false
+         }
+        ],
+        "shape": "box",
+        "hl": false
+       },
+       {
+        "label": "5 8",
+        "children": [
+         {
+          "label": "8",
+          "shape": "box",
+          "hl": false
+         },
+         {
+          "label": "5",
+          "shape": "box",
+          "hl": false
+         }
+        ],
+        "shape": "box",
+        "hl": false
+       }
+      ],
+      "shape": "box",
+      "hl": false
+     },
+     {
+      "label": "1 3 4 7",
+      "children": [
+       {
+        "label": "3 7",
+        "children": [
+         {
+          "label": "3",
+          "shape": "box",
+          "hl": false
+         },
+         {
+          "label": "7",
+          "shape": "box",
+          "hl": false
+         }
+        ],
+        "shape": "box",
+        "hl": false
+       },
+       {
+        "label": "1 4",
+        "children": [
+         {
+          "label": "1",
+          "shape": "box",
+          "hl": false
+         },
+         {
+          "label": "4",
+          "shape": "box",
+          "hl": false
+         }
+        ],
+        "shape": "box",
+        "hl": false
+       }
+      ],
+      "shape": "box",
+      "hl": false
+     }
+    ],
+    "shape": "box",
+    "hl": true
+   },
+   "caption": "Merge sort on 6 2 8 5 3 7 1 4, showing each part after it is sorted. Read from the bottom to the top: each box is the merge of the two boxes below it."
+  },
+  {
+   "t": "p",
+   "text": "There are about log₂ n levels and each level moves n items, so the time is Θ(n log n) for **every** input. It is stable if a tie takes the item from the left half. The usual array version needs Θ(n) extra space."
+  },
+  {
+   "t": "formula",
+   "text": "merging sorted lists of sizes m and n: from min(m, n) to m + n − 1 comparisons\nmerge sort, worst case: n·⌈log₂ n⌉ − 2^⌈log₂ n⌉ + 1 comparisons",
+   "where": "m, n ≥ 1. The best case of a merge is when the whole shorter list is taken before any item of the longer list. The second line is for top-down halving; n = 8 gives 17."
+  },
+  {
+   "t": "h",
+   "text": "Quicksort"
+  },
+  {
+   "t": "p",
+   "text": "Choose one item, the **pivot**. **Partition**: move smaller items to its left and larger items to its right. Items equal to the pivot can end up on either side, depending on the version. The pivot is now in its final place. Then sort both sides by recursion. There is no merge step."
+  },
+  {
+   "t": "code",
+   "code": "// Lomuto partition, pivot = last item\npivot = A[high];  i = low - 1;\nfor (j = low; j < high; j++)\n  if (A[j] <= pivot) { i++; swap(A[i], A[j]); }\nswap(A[i+1], A[high]);   // pivot goes to i+1"
+  },
+  {
+   "t": "cells",
+   "rows": [
+    {
+     "label": "after j = 0",
+     "cells": [
+      {
+       "v": "8",
+       "top": "0"
+      },
+      {
+       "v": "3",
+       "top": "1"
+      },
+      {
+       "v": "6",
+       "top": "2"
+      },
+      {
+       "v": "1",
+       "top": "3"
+      },
+      {
+       "v": "9",
+       "top": "4"
+      },
+      {
+       "v": "5",
+       "top": "5"
+      }
+     ]
+    },
+    {
+     "label": "after j = 1",
+     "cells": [
+      {
+       "v": "3",
+       "hl": true
+      },
+      {
+       "v": "8"
+      },
+      {
+       "v": "6"
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "9"
+      },
+      {
+       "v": "5"
+      }
+     ]
+    },
+    {
+     "label": "after j = 2",
+     "cells": [
+      {
+       "v": "3",
+       "hl": true
+      },
+      {
+       "v": "8"
+      },
+      {
+       "v": "6"
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "9"
+      },
+      {
+       "v": "5"
+      }
+     ]
+    },
+    {
+     "label": "after j = 3",
+     "cells": [
+      {
+       "v": "3",
+       "hl": true
+      },
+      {
+       "v": "1",
+       "hl": true
+      },
+      {
+       "v": "6"
+      },
+      {
+       "v": "8"
+      },
+      {
+       "v": "9"
+      },
+      {
+       "v": "5"
+      }
+     ]
+    },
+    {
+     "label": "after j = 4",
+     "cells": [
+      {
+       "v": "3",
+       "hl": true
+      },
+      {
+       "v": "1",
+       "hl": true
+      },
+      {
+       "v": "6"
+      },
+      {
+       "v": "8"
+      },
+      {
+       "v": "9"
+      },
+      {
+       "v": "5"
+      }
+     ]
+    },
+    {
+     "label": "pivot placed",
+     "cells": [
+      {
+       "v": "3"
+      },
+      {
+       "v": "1"
+      },
+      {
+       "v": "5",
+       "hl": true
+      },
+      {
+       "v": "8"
+      },
+      {
+       "v": "9"
+      },
+      {
+       "v": "6"
+      }
+     ]
+    }
+   ],
+   "caption": "Partition of 8 3 6 1 9 5 with pivot 5. Highlighted items form the \"small\" part (≤ 5). In the last row the pivot 5 is highlighted in its final place."
+  },
+  {
+   "t": "p",
+   "text": "Partition costs Θ(n). So the running time depends on how even the split is:"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Even splits:** T(n) = 2T(n/2) + n = Θ(n log n).",
+    "**Any fixed ratio, even 1 : 99:** still Θ(n log n). The tree is deeper, but the depth is still a constant times log n and each level costs at most n.",
+    "**Worst split (0 and n − 1):** T(n) = T(n−1) + n = Θ(n²). This happens on sorted or reverse sorted input when the pivot is the first or last item. With Lomuto partition it also happens when all keys are equal.",
+    "**Average over random orders:** Θ(n log n). A random pivot makes the bad case very unlikely for every input."
+   ]
+  },
+  {
+   "t": "formula",
+   "text": "average comparisons of quicksort = 2(n + 1)·H_n − 4n ≈ 1.39·n·log₂ n",
+   "where": "H_n = 1 + 1/2 + ... + 1/n. Distinct keys, all orders equally likely, partition uses n − 1 comparisons. The approximation is for large n."
+  },
+  {
+   "t": "example",
+   "title": "Which item was the pivot?",
+   "problem": "After exactly one partition step an array of distinct keys is 2 1 4 9 7 8 12. Which items could have been the pivot?",
+   "steps": [
+    "A pivot must have only smaller items on its left and only larger items on its right.",
+    "2 has 1 on its right: no. 1 has 2 on its left: no.",
+    "4: left {2, 1}, right {9, 7, 8, 12}. Yes.",
+    "9 has 7 on its right: no. 7 and 8 have 9 on their left: no.",
+    "12: everything on the left is smaller, nothing on the right. Yes."
+   ],
+   "answer": "4 or 12"
+  },
+  {
+   "t": "h",
+   "text": "Heapsort"
+  },
+  {
+   "t": "p",
+   "text": "A **max-heap** is a binary tree stored in an array in which every parent is at least as large as its children. So the largest item is at the root. Build the heap in Θ(n). Then repeat: swap the root with the last item of the heap, make the heap one smaller, and let the new root sink down in O(log n)."
+  },
+  {
+   "t": "cells",
+   "rows": [
+    {
+     "label": "heap",
+     "cells": [
+      {
+       "v": "9"
+      },
+      {
+       "v": "6"
+      },
+      {
+       "v": "8"
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "5"
+      },
+      {
+       "v": "3"
+      }
+     ]
+    },
+    {
+     "label": "swap",
+     "cells": [
+      {
+       "v": "3"
+      },
+      {
+       "v": "6"
+      },
+      {
+       "v": "8"
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "5"
+      },
+      {
+       "v": "9",
+       "hl": true
+      }
+     ]
+    },
+    {
+     "label": "sink",
+     "cells": [
+      {
+       "v": "8"
+      },
+      {
+       "v": "6"
+      },
+      {
+       "v": "3"
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "5"
+      },
+      {
+       "v": "9",
+       "hl": true
+      }
+     ]
+    }
+   ],
+   "caption": "One heapsort step. 9 moves to the end (highlighted, final). Then 3 sinks: it swaps with its larger child 8."
+  },
+  {
+   "t": "p",
+   "text": "Time is Θ(n log n) in the worst case, with O(1) extra space. It is not stable, because the long-distance swaps can jump over equal keys."
+  },
+  {
+   "t": "h",
+   "text": "The limit for comparison sorts"
+  },
+  {
+   "t": "p",
+   "text": "Any comparison sort is a tree of yes/no questions. Each possible order of the input must end at its own leaf. n items have n! orders."
+  },
+  {
+   "t": "tree",
+   "root": {
+    "label": "a<b?",
+    "children": [
+     {
+      "label": "b<c?",
+      "children": [
+       {
+        "label": "abc",
+        "shape": "box"
+       },
+       {
+        "label": "a<c?",
+        "children": [
+         {
+          "label": "acb",
+          "shape": "box"
+         },
+         {
+          "label": "cab",
+          "shape": "box"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "a<c?",
+      "children": [
+       {
+        "label": "bac",
+        "shape": "box"
+       },
+       {
+        "label": "b<c?",
+        "children": [
+         {
+          "label": "bca",
+          "shape": "box"
+         },
+         {
+          "label": "cba",
+          "shape": "box"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "caption": "Decision tree for three distinct items a, b, c. Left = yes, right = no. It has 3! = 6 leaves and needs 3 comparisons in the worst case."
+  },
+  {
+   "t": "p",
+   "text": "A binary tree of height h has at most 2^h leaves. So 2^h ≥ n!, which means h ≥ log₂(n!) = Θ(n log n). No comparison sort can have a better worst case."
+  },
+  {
+   "t": "formula",
+   "text": "worst case ≥ ⌈log₂(n!)⌉ comparisons",
+   "where": "Any comparison sort. For n = 4 this is 5 and for n = 5 it is 7."
+  },
+  {
+   "t": "h",
+   "text": "Sorting without comparing"
+  },
+  {
+   "t": "p",
+   "text": "**Counting sort** works for whole-number keys from 0 to k. Count each key, turn the counts into running totals, and the totals tell where each key ends in the output."
+  },
+  {
+   "t": "cells",
+   "rows": [
+    {
+     "label": "count",
+     "cells": [
+      {
+       "v": "1",
+       "top": "0"
+      },
+      {
+       "v": "2",
+       "top": "1"
+      },
+      {
+       "v": "0",
+       "top": "2"
+      },
+      {
+       "v": "3",
+       "top": "3"
+      },
+      {
+       "v": "1",
+       "top": "4"
+      },
+      {
+       "v": "1",
+       "top": "5"
+      }
+     ]
+    },
+    {
+     "label": "total",
+     "cells": [
+      {
+       "v": "1"
+      },
+      {
+       "v": "3"
+      },
+      {
+       "v": "3"
+      },
+      {
+       "v": "6",
+       "hl": true
+      },
+      {
+       "v": "7"
+      },
+      {
+       "v": "8"
+      }
+     ]
+    }
+   ],
+   "caption": "Counting sort of 3 1 4 1 0 3 5 3. The small numbers above are the keys 0 to 5. Total 6 under key 3 means: items with key ≤ 3 fill the first 6 output places."
+  },
+  {
+   "t": "p",
+   "text": "To place the items, read the input from **right to left**. For each key, put it at position total[key] (counting from 1) and reduce the total by 1. Going right to left keeps equal keys in order, so it is stable. Time and space are Θ(n + k). If k is much larger than n (say k = n²), it is a bad choice."
+  },
+  {
+   "t": "p",
+   "text": "**Radix sort** sorts numbers digit by digit, starting from the **last** digit, using a stable sort each time. It costs Θ(d(n + k)) for d digits with values 0 to k."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Input",
+    "By ones",
+    "By tens",
+    "By hundreds"
+   ],
+   "rows": [
+    [
+     "472",
+     "290",
+     "615",
+     "038"
+    ],
+    [
+     "038",
+     "431",
+     "431",
+     "138"
+    ],
+    [
+     "615",
+     "472",
+     "038",
+     "290"
+    ],
+    [
+     "290",
+     "615",
+     "138",
+     "431"
+    ],
+    [
+     "431",
+     "038",
+     "472",
+     "472"
+    ],
+    [
+     "138",
+     "138",
+     "290",
+     "615"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Why must the digit sort be stable? When two numbers have the same tens digit, their order from the ones step must survive. Look at 431, 038 and 138: all have tens digit 3, and they stay in the order that the ones step gave them. An unstable sort would destroy it."
+  },
+  {
+   "t": "h",
+   "text": "Comparison table"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Sort",
+    "Best",
+    "Average",
+    "Worst",
+    "Extra space; stable?"
+   ],
+   "rows": [
+    [
+     "Bubble (with flag)",
+     "n",
+     "n²",
+     "n²",
+     "O(1); yes"
+    ],
+    [
+     "Insertion",
+     "n",
+     "n²",
+     "n²",
+     "O(1); yes"
+    ],
+    [
+     "Selection",
+     "n²",
+     "n²",
+     "n²",
+     "O(1); no"
+    ],
+    [
+     "Merge",
+     "n log n",
+     "n log n",
+     "n log n",
+     "O(n); yes"
+    ],
+    [
+     "Quick",
+     "n log n",
+     "n log n",
+     "n²",
+     "stack only; no"
+    ],
+    [
+     "Heap",
+     "n log n",
+     "n log n",
+     "n log n",
+     "O(1); no"
+    ],
+    [
+     "Counting",
+     "n + k",
+     "n + k",
+     "n + k",
+     "O(n + k); yes"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The heapsort best case is for distinct keys (if all keys are equal, nothing sinks and it is Θ(n)). Selection sort loses stability through its long swap: with 4a 4b 1, the first swap exchanges 4a and 1 and gives 1 4b 4a."
+  },
+  {
+   "t": "note",
+   "title": "Traps",
+   "text": "\"Fastest on average\" does not mean \"fastest in the worst case\": quicksort can be Θ(n²). The Ω(n log n) limit does not apply to counting or radix sort."
+  },
+  {
+   "t": "h",
+   "text": "Check yourself"
+  },
+  {
+   "t": "check",
+   "q": "How many swaps does selection sort make on 5 4 3 2 1, and how many does bubble sort make?",
+   "a": "Selection: swap 5 and 1 → 1 4 3 2 5, then swap 4 and 2 → 1 2 3 4 5. That is 2 swaps. Bubble: every pair is an inversion, 5·4/2 = 10 swaps."
+  },
+  {
+   "t": "check",
+   "q": "After 3 passes an array starts with the 3 smallest items in order, and the rest is unsorted. Insertion or selection sort?",
+   "a": "It fits selection sort, which always puts the i smallest at the front. Insertion sort only guarantees that the first 4 items are sorted among themselves; it could give the same picture by luck, but it is not guaranteed."
+  },
+  {
+   "t": "check",
+   "q": "You must sort 1 million records by age (0 to 120) and keep people of the same age in their old order. Which method?",
+   "a": "Counting sort. k = 120 is tiny compared with n, so it is Θ(n), and it is stable."
+  },
+  {
+   "t": "check",
+   "q": "Two sorted lists have 5 and 8 items. Give the smallest and largest possible number of comparisons in the merge.",
+   "a": "Smallest: min(5, 8) = 5 (all 5 items of the short list come first). Largest: 5 + 8 − 1 = 12 (the last item needs no comparison)."
+  }
+ ]
+}

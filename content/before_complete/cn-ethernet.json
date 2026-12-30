@@ -1,0 +1,527 @@
+{
+ "id": "cn-ethernet",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "What Ethernet does"
+  },
+  {
+   "t": "p",
+   "text": "Ethernet is the most common wired link. Its job is small: carry a **frame** from one network card to another on the same local network. It is **connectionless** (no set up) and gives **no ACK**. A frame with a bad CRC is dropped silently. If the data matters, a higher layer such as TCP must send it again."
+  },
+  {
+   "t": "h",
+   "text": "The frame"
+  },
+  {
+   "t": "cells",
+   "tight": false,
+   "caption": "Ethernet frame, sizes in bytes. The preamble is sent first but is not counted in the frame size.",
+   "rows": [
+    {
+     "label": "Bytes",
+     "cells": [
+      {
+       "v": "Preamble",
+       "w": 1.2,
+       "top": "8"
+      },
+      {
+       "v": "Dest. MAC",
+       "w": 1.2,
+       "hl": true,
+       "top": "6"
+      },
+      {
+       "v": "Source MAC",
+       "w": 1.2,
+       "hl": true,
+       "top": "6"
+      },
+      {
+       "v": "Type",
+       "w": 0.8,
+       "hl": true,
+       "top": "2"
+      },
+      {
+       "v": "Data + padding",
+       "w": 2,
+       "top": "46 to 1500"
+      },
+      {
+       "v": "CRC",
+       "w": 0.8,
+       "hl": true,
+       "top": "4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Preamble**: 8 bytes with the start mark. It lets the receiver find the beat of the bits. It is **not** part of the 64 or 1518 bytes.",
+    "**Destination and source**: MAC addresses of 6 bytes = 48 bits.",
+    "**Type/length**: says which protocol gets the data, for example IPv4.",
+    "**Data**: 46 to 1500 bytes. If there is less than 46, extra bytes called **padding** are added.",
+    "**CRC**: 4 bytes for error detection (CRC-32)."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Header and CRC together are 6 + 6 + 2 + 4 = 18 bytes. So the smallest frame is 18 + 46 = **64 bytes** and the largest is 18 + 1500 = **1518 bytes**. The number 1500 is the **MTU** (maximum transmission unit): the largest IP packet that fits, and the IP header is **inside** these 1500 bytes."
+  },
+  {
+   "t": "formula",
+   "text": "Payload efficiency = data / (data + 18)",
+   "where": "Counts header and CRC only. If the question asks, add 8 bytes of preamble and a gap of 12 byte times between frames."
+  },
+  {
+   "t": "example",
+   "title": "Padding and efficiency",
+   "problem": "An IP packet of 40 bytes is sent over Ethernet. How much padding is added? Then compare the efficiency of the largest frame without and with preamble and gap.",
+   "steps": [
+    "Data must be at least 46 bytes: 46 - 40 = 6 bytes of padding.",
+    "The frame has 46 + 18 = 64 bytes.",
+    "Largest frame, header and CRC only: 1500/1518 = 0.9881.",
+    "With 8 bytes of preamble and 12 of gap: 1500/1538 = 0.9753."
+   ],
+   "answer": "6 bytes of padding. 98.81% and 97.53%"
+  },
+  {
+   "t": "h",
+   "text": "MAC addresses"
+  },
+  {
+   "t": "p",
+   "text": "A MAC address is **flat**: it has no network part, so it does not tell where the card is. If all 48 bits are 1 (FF:FF:FF:FF:FF:FF), the frame is a **broadcast** and goes to every station. If the first bit sent is 1, the address means a **group** (multicast). A **source** address is always one single station, never a group or broadcast."
+  },
+  {
+   "t": "h",
+   "text": "Why is the minimum 64 bytes?"
+  },
+  {
+   "t": "p",
+   "text": "Classic Ethernet was one shared cable with 1-persistent **CSMA/CD**: listen, send at once when idle, and keep listening while sending. To notice every collision, the sender must still be sending when the news comes back. The design allowed a worst round trip of 51.2 µs, with repeaters. At 10 Mbps, 51.2 µs is 512 bits = 64 bytes. This time is also the **slot time** used for waiting after collisions."
+  },
+  {
+   "t": "h",
+   "text": "Binary exponential backoff"
+  },
+  {
+   "t": "p",
+   "text": "After a collision both stations want to send again. If both retry at once, they collide again. So each one picks a random number k and waits k slots. How large should the range be? A station does not know how many others are waiting. So it starts small and **doubles the range after each collision** of the same frame."
+  },
+  {
+   "t": "formula",
+   "text": "Wait = k × 51.2 µs, k random from 0 to 2^min(n,10) - 1",
+   "where": "n = number of collisions of this frame so far, at 10 Mbps. The range stops growing at n = 10 (0 to 1023). After 16 tries the station gives up."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Collision n",
+    "k is chosen from",
+    "Longest wait at 10 Mbps"
+   ],
+   "rows": [
+    [
+     "1",
+     "0, 1",
+     "51.2 µs"
+    ],
+    [
+     "2",
+     "0 to 3",
+     "153.6 µs"
+    ],
+    [
+     "3",
+     "0 to 7",
+     "358.4 µs"
+    ],
+    [
+     "10 or more",
+     "0 to 1023",
+     "52,377.6 µs"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Notice that k can be 0, so a station may retry at once. The counter belongs to **one frame**. A station with a new frame starts again from the beginning."
+  },
+  {
+   "t": "p",
+   "text": "If exactly two stations are both at collision n (n ≤ 10), there are 2ⁿ × 2ⁿ equally likely pairs, and 2ⁿ of them are equal. So P(collide again) = 1/2ⁿ. By symmetry each station wins half of the rest: (1 - 1/2ⁿ)/2."
+  },
+  {
+   "t": "example",
+   "title": "An unfair race",
+   "problem": "Stations A and B collide. For A this is collision 1 of its frame. For B it is collision 3 of its frame. No other station is active. Find the chance that A sends first, that B sends first, and that they collide again.",
+   "steps": [
+    "A picks from {0, 1}. B picks from {0, ..., 7}. There are 2 × 8 = 16 equal pairs.",
+    "A has 0: A wins if B has 1 to 7, which is 7 pairs. One pair (0, 0) is a tie.",
+    "A has 1: A wins if B has 2 to 7, which is 6 pairs. (1, 1) is a tie. B wins with 0, which is 1 pair.",
+    "A wins: 7 + 6 = 13 pairs. B wins: 1. Tie: 2."
+   ],
+   "answer": "A first 13/16, B first 1/16, collision 2/16 = 1/8"
+  },
+  {
+   "t": "cells",
+   "tight": false,
+   "caption": "All 16 pairs of the race. Each cell says who sends first. The two ties are highlighted.",
+   "rows": [
+    {
+     "label": "A picks 0",
+     "cells": [
+      {
+       "v": "tie",
+       "w": 1,
+       "hl": true,
+       "top": "B=0"
+      },
+      {
+       "v": "A",
+       "w": 1,
+       "top": "B=1"
+      },
+      {
+       "v": "A",
+       "w": 1,
+       "top": "B=2"
+      },
+      {
+       "v": "A",
+       "w": 1,
+       "top": "B=3"
+      },
+      {
+       "v": "A",
+       "w": 1,
+       "top": "B=4"
+      },
+      {
+       "v": "A",
+       "w": 1,
+       "top": "B=5"
+      },
+      {
+       "v": "A",
+       "w": 1,
+       "top": "B=6"
+      },
+      {
+       "v": "A",
+       "w": 1,
+       "top": "B=7"
+      }
+     ]
+    },
+    {
+     "label": "A picks 1",
+     "cells": [
+      {
+       "v": "B",
+       "w": 1
+      },
+      {
+       "v": "tie",
+       "w": 1,
+       "hl": true
+      },
+      {
+       "v": "A",
+       "w": 1
+      },
+      {
+       "v": "A",
+       "w": 1
+      },
+      {
+       "v": "A",
+       "w": 1
+      },
+      {
+       "v": "A",
+       "w": 1
+      },
+      {
+       "v": "A",
+       "w": 1
+      },
+      {
+       "v": "A",
+       "w": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The station that just won starts its next frame with a small range, while the loser has a large range. So a winner often keeps winning for a while."
+  },
+  {
+   "t": "h",
+   "text": "Hub, switch, router"
+  },
+  {
+   "t": "p",
+   "text": "A **collision domain** is a set of stations whose frames can collide. A **broadcast domain** is a set of stations that all get a broadcast frame."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Device",
+    "Layer",
+    "Collision domains",
+    "Broadcast domains"
+   ],
+   "rows": [
+    [
+     "Hub",
+     "1",
+     "all ports together are one",
+     "one"
+    ],
+    [
+     "Switch",
+     "2",
+     "each port is its own",
+     "all ports together are one"
+    ],
+    [
+     "Router",
+     "3",
+     "each port is its own",
+     "each port is its own"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "A **hub** only repeats bits to all ports. A **switch** learns: when a frame comes in, it notes \"this source MAC is behind this port\". If the destination is in its table, the frame goes out on that port only (or is dropped, if that is the port it came from). If it is unknown, or a broadcast, the frame goes out on all ports except the one it came from. This is called **flooding**."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Frame at an empty switch",
+    "What it learns",
+    "Where it sends the frame"
+   ],
+   "rows": [
+    [
+     "A (port 1) → B",
+     "A is on port 1",
+     "B unknown: flood to all other ports"
+    ],
+    [
+     "B (port 2) → A",
+     "B is on port 2",
+     "port 1 only"
+    ],
+    [
+     "A (port 1) → B",
+     "nothing new",
+     "port 2 only"
+    ]
+   ]
+  },
+  {
+   "t": "graph",
+   "caption": "A router R, switches S1 and S2, a hub, and hosts h1 to h7.",
+   "nodes": [
+    {
+     "id": "r",
+     "label": "R",
+     "x": 2.5,
+     "y": 0,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "s1",
+     "label": "S1",
+     "x": 1.5,
+     "y": 1,
+     "shape": "box"
+    },
+    {
+     "id": "s2",
+     "label": "S2",
+     "x": 4.5,
+     "y": 1,
+     "shape": "box"
+    },
+    {
+     "id": "h1",
+     "label": "h1",
+     "x": 0,
+     "y": 2,
+     "shape": "box"
+    },
+    {
+     "id": "h2",
+     "label": "h2",
+     "x": 0.7,
+     "y": 2,
+     "shape": "box"
+    },
+    {
+     "id": "h3",
+     "label": "h3",
+     "x": 1.4,
+     "y": 2,
+     "shape": "box"
+    },
+    {
+     "id": "hub",
+     "label": "Hub",
+     "x": 2.3,
+     "y": 2,
+     "shape": "box"
+    },
+    {
+     "id": "h4",
+     "label": "h4",
+     "x": 1.9,
+     "y": 3,
+     "shape": "box"
+    },
+    {
+     "id": "h5",
+     "label": "h5",
+     "x": 2.7,
+     "y": 3,
+     "shape": "box"
+    },
+    {
+     "id": "h6",
+     "label": "h6",
+     "x": 4.1,
+     "y": 2,
+     "shape": "box"
+    },
+    {
+     "id": "h7",
+     "label": "h7",
+     "x": 4.9,
+     "y": 2,
+     "shape": "box"
+    }
+   ],
+   "edges": [
+    {
+     "from": "r",
+     "to": "s1",
+     "label": "",
+     "dir": false
+    },
+    {
+     "from": "r",
+     "to": "s2",
+     "label": "",
+     "dir": false
+    },
+    {
+     "from": "s1",
+     "to": "h1",
+     "label": "",
+     "dir": false
+    },
+    {
+     "from": "s1",
+     "to": "h2",
+     "label": "",
+     "dir": false
+    },
+    {
+     "from": "s1",
+     "to": "h3",
+     "label": "",
+     "dir": false
+    },
+    {
+     "from": "s1",
+     "to": "hub",
+     "label": "",
+     "dir": false
+    },
+    {
+     "from": "hub",
+     "to": "h4",
+     "label": "",
+     "dir": false
+    },
+    {
+     "from": "hub",
+     "to": "h5",
+     "label": "",
+     "dir": false
+    },
+    {
+     "from": "s2",
+     "to": "h6",
+     "label": "",
+     "dir": false
+    },
+    {
+     "from": "s2",
+     "to": "h7",
+     "label": "",
+     "dir": false
+    }
+   ]
+  },
+  {
+   "t": "example",
+   "title": "Count the domains",
+   "problem": "Count collision and broadcast domains in the network above. All links are half duplex (only one side can send at a time) and there are no VLANs.",
+   "steps": [
+    "Every separate link on a switch or router port is one collision domain. Count links, not ports.",
+    "R to S1: 1. S1 to h1, h2, h3: 3.",
+    "S1, the hub, h4 and h5 are joined by the hub, so together they are 1.",
+    "R to S2: 1. S2 to h6 and h7: 2.",
+    "Total = 1 + 3 + 1 + 1 + 2 = 8 collision domains.",
+    "Broadcasts stop only at the router. It has 2 interfaces: 2 broadcast domains."
+   ],
+   "answer": "8 collision domains and 2 broadcast domains"
+  },
+  {
+   "t": "p",
+   "text": "The link from R to S1 has a port at each end, but it is one link, so count it once. On **full duplex** links both sides can send at the same time on separate paths. There are no collisions at all, and CSMA/CD is not used."
+  },
+  {
+   "t": "h",
+   "text": "VLAN"
+  },
+  {
+   "t": "p",
+   "text": "Broadcasts can be too many in one large switched network. A **VLAN** (virtual LAN) cuts one switch into several logical networks. A tag in the frame carries a **12 bit VLAN ID**. A broadcast stays inside its VLAN, so each VLAN is its own broadcast domain. To go from one VLAN to another, a frame needs a router (or a switch with a router built in, called a layer 3 switch)."
+  },
+  {
+   "t": "check",
+   "q": "A frame has 1518 bytes. How large is the IP packet inside, and how much data can TCP carry if both headers have 20 bytes?",
+   "a": "IP packet = 1518 - 18 = 1500 bytes. TCP data = 1500 - 20 - 20 = 1460 bytes."
+  },
+  {
+   "t": "check",
+   "q": "Two stations are both after their 2nd collision. What is the chance that they collide again, and that a given one wins?",
+   "a": "P(collide) = 1/4. P(a given one wins) = (1 - 1/4)/2 = 3/8."
+  },
+  {
+   "t": "check",
+   "q": "A host sends a packet to a server in another network, through a switch and then a router. Which MAC address is the destination of the frame?",
+   "a": "The MAC address of the router interface on its own network. Not the switch, which is transparent, and not the server, which is not on this link."
+  },
+  {
+   "t": "check",
+   "q": "A switch has 8 hosts, all full duplex. How many broadcast domains and how many collisions?",
+   "a": "One broadcast domain, unless VLANs are used. No collisions, because full duplex links have none."
+  }
+ ]
+}

@@ -1,0 +1,690 @@
+{
+ "id": "pds-c-functions",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "What happens when a function is called"
+  },
+  {
+   "t": "p",
+   "text": "A function is a named piece of code that can be used again and again. Each time it is called, it needs its own private space for its parameters and its local variables. That space is called a **stack frame** (or activation record). It is created at the call and destroyed at the return. It also keeps the **return address**: the place in the caller where the work continues."
+  },
+  {
+   "t": "p",
+   "text": "Almost every question in this topic is about one thing: **which box does this name refer to, and how long does that box live?**"
+  },
+  {
+   "t": "p",
+   "text": "Some words you need. In `int add(int a, int b) { return a + b; }` the first `int` is the **return type**. a and b are the **parameters** (also called formal parameters). In the call `add(3, x)` the values 3 and x are the **arguments** (actual parameters). `void` as a return type means that nothing is returned. A line that ends with a semicolon, `int add(int a, int b);`, is a **declaration** (prototype): it tells the compiler the types, so you can call the function before its body appears. The version with the body is the **definition**."
+  },
+  {
+   "t": "h",
+   "text": "Call by value"
+  },
+  {
+   "t": "p",
+   "text": "C copies the value of each argument into the parameter. This is **call by value**. The parameter is a new box, so changing it does not change the caller's variable. If you want the function to change the caller's variable, you pass its address. The address is also copied, but a copy of an address still leads to the same box."
+  },
+  {
+   "t": "code",
+   "code": "#include <stdio.h>\nvoid swap1(int a, int b)   { int t = a;  a = b;   b = t; }\nvoid swap2(int *a, int *b) { int t = *a; *a = *b; *b = t; }\nint main(void) {\n    int x = 3, y = 7;\n    swap1(x, y);\n    printf(\"%d %d\\n\", x, y);\n    swap2(&x, &y);\n    printf(\"%d %d\\n\", x, y);\n    return 0;\n}"
+  },
+  {
+   "t": "p",
+   "text": "The output is `3 7` and then `7 3`. `swap1` swapped only its own copies."
+  },
+  {
+   "t": "graph",
+   "caption": "Left: swap1 gets copies, with no link to x and y. Right: swap2 gets addresses, so its work reaches x and y in main.",
+   "nodes": [
+    {
+     "id": "m1",
+     "label": "main\nx = 3",
+     "x": 0,
+     "y": 1.3,
+     "shape": "box"
+    },
+    {
+     "id": "m2",
+     "label": "main\ny = 7",
+     "x": 1,
+     "y": 1.3,
+     "shape": "box"
+    },
+    {
+     "id": "a1",
+     "label": "swap1\na = 3",
+     "x": 0,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "b1",
+     "label": "swap1\nb = 7",
+     "x": 1,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "m3",
+     "label": "main\nx = 3",
+     "x": 2.8,
+     "y": 1.3,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "m4",
+     "label": "main\ny = 7",
+     "x": 3.8,
+     "y": 1.3,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "a2",
+     "label": "swap2\na = &x",
+     "x": 2.8,
+     "y": 0,
+     "shape": "box"
+    },
+    {
+     "id": "b2",
+     "label": "swap2\nb = &y",
+     "x": 3.8,
+     "y": 0,
+     "shape": "box"
+    }
+   ],
+   "edges": [
+    {
+     "from": "a2",
+     "to": "m3",
+     "label": ""
+    },
+    {
+     "from": "b2",
+     "to": "m4",
+     "label": ""
+    }
+   ]
+  },
+  {
+   "t": "example",
+   "title": "Changing the pointer parameter (easy)",
+   "problem": "`void g(int *p, int *q) { *p += 5; p = q; *p = 9; }` is called as g(&x, &y) with x = 1 and y = 2. Find x and y after the call.",
+   "steps": [
+    "`*p += 5`: p leads to x, so x = 6.",
+    "`p = q`: this changes only the local copy p. Now p leads to y. Nothing in main changes.",
+    "`*p = 9`: y = 9."
+   ],
+   "answer": "x = 6, y = 9"
+  },
+  {
+   "t": "p",
+   "text": "**Which variable must get a star?** To change an `int` of the caller, pass `int *`. To change a **pointer** of the caller, pass the address of that pointer, so the parameter is `int **`. This is why an \"insert at the front of a list\" function either takes a `struct node **` or returns the new head."
+  },
+  {
+   "t": "code",
+   "code": "#include <stdio.h>\nint a = 1, b = 2;\nvoid wrong(int *p)  { p = &b; }\nvoid right(int **p) { *p = &b; }\nint main(void) {\n    int *q = &a;\n    wrong(q);   printf(\"%d \", *q);\n    right(&q);  printf(\"%d\\n\", *q);\n    return 0;\n}"
+  },
+  {
+   "t": "p",
+   "text": "The output is `1 2`. `wrong` moved only its own copy of the arrow."
+  },
+  {
+   "t": "p",
+   "text": "Other languages also have **call by reference**: the parameter is another name for the caller's variable. C does not have it. A question may ask what a program would print under call by reference. Then treat the parameter and the argument as one single box."
+  },
+  {
+   "t": "example",
+   "title": "Value against reference (medium)",
+   "problem": "`void h(int x, int y) { x = x + 2; y = y + x; }` is called as h(a, a) with a = 5. What is a after the call, with call by value and with call by reference?",
+   "steps": [
+    "Call by value: x and y are copies. a stays 5.",
+    "Call by reference: x, y and a are all the same box.",
+    "`x = x + 2` makes the box 7.",
+    "`y = y + x` adds the box to itself: 7 + 7 = 14."
+   ],
+   "answer": "5 with call by value, 14 with call by reference"
+  },
+  {
+   "t": "h",
+   "text": "Where things live in memory"
+  },
+  {
+   "t": "p",
+   "text": "A running program divides its memory into areas. The area decides how long a variable lives."
+  },
+  {
+   "t": "cells",
+   "caption": "The usual picture. The stack and the heap grow towards each other. The exact layout depends on the system, but the four areas are what matters.",
+   "tight": true,
+   "rows": [
+    {
+     "label": "high address",
+     "cells": [
+      {
+       "hl": true,
+       "v": "STACK: locals, parameters, return addresses"
+      }
+     ]
+    },
+    {
+     "label": "",
+     "cells": [
+      {
+       "v": "(free space)"
+      }
+     ]
+    },
+    {
+     "label": "",
+     "cells": [
+      {
+       "hl": true,
+       "v": "HEAP: malloc and calloc memory"
+      }
+     ]
+    },
+    {
+     "label": "",
+     "cells": [
+      {
+       "v": "STATIC DATA: globals and static variables"
+      }
+     ]
+    },
+    {
+     "label": "low address",
+     "cells": [
+      {
+       "v": "CODE (text): machine instructions"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "table",
+   "head": [
+    "Object",
+    "Area",
+    "Lives",
+    "First value if you give none"
+   ],
+   "rows": [
+    [
+     "normal local variable or array (not `static`)",
+     "stack",
+     "until its block or function ends",
+     "unknown"
+    ],
+    [
+     "parameter",
+     "stack",
+     "until the function returns",
+     "the argument"
+    ],
+    [
+     "global variable",
+     "static data",
+     "whole program",
+     "0"
+    ],
+    [
+     "`static` local variable or array",
+     "static data",
+     "whole program",
+     "0"
+    ],
+    [
+     "memory from `malloc`",
+     "heap",
+     "until `free`",
+     "unknown (`calloc`: 0)"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The word `static` decides the area of an array too: inside a function, `int a[10];` is on the stack, but `static int a[10];` is in the static data area, starts with zeros, and keeps its values between calls. Now look at `int *p = malloc(40);` inside a function. The pointer p is a local, so p is on the stack. The 40 bytes are on the heap. When the function returns, p disappears but the 40 bytes stay."
+  },
+  {
+   "t": "p",
+   "text": "This also explains why you must not return the address of a normal local variable. Its frame is gone after the return, so the pointer is dangling."
+  },
+  {
+   "t": "h",
+   "text": "Static local variables"
+  },
+  {
+   "t": "p",
+   "text": "Sometimes a function must remember something between calls. A local variable declared with `static` does this. It is created once, before the program starts, in the static data area. The initial value is set **once**, not at each call. Because this happens before the program runs, the initialiser must be a constant: `static int x = f();` is a compile error in C. The same is true for globals. Its **scope** (where the name can be used) is still only that block. So `static` changes the lifetime, not the scope."
+  },
+  {
+   "t": "code",
+   "code": "#include <stdio.h>\nint f(void) {\n    static int s = 0;\n    int a = 0;\n    s += 2;\n    a += 2;\n    return s + a;\n}\nint main(void) {\n    int i;\n    for (i = 0; i < 3; i++) printf(\"%d \", f());\n    return 0;\n}"
+  },
+  {
+   "t": "cells",
+   "caption": "The two variables after each call. s keeps growing in one permanent box. a is a new box in every call, so it is always 2. The results are 4, 6 and 8.",
+   "rows": [
+    {
+     "label": "after call",
+     "cells": [
+      {
+       "v": "1"
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "3"
+      }
+     ]
+    },
+    {
+     "label": "static s",
+     "cells": [
+      {
+       "hl": true,
+       "v": "2"
+      },
+      {
+       "hl": true,
+       "v": "4"
+      },
+      {
+       "hl": true,
+       "v": "6"
+      }
+     ]
+    },
+    {
+     "label": "auto a",
+     "cells": [
+      {
+       "v": "2"
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "2"
+      }
+     ]
+    },
+    {
+     "label": "returned",
+     "cells": [
+      {
+       "v": "4"
+      },
+      {
+       "v": "6"
+      },
+      {
+       "v": "8"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Scope: the nearest declaration wins"
+  },
+  {
+   "t": "p",
+   "text": "A **block** is the part between `{` and `}`. A name declared in an inner block **hides** the same name outside it, until the block closes. The outer variable is not changed; it is only invisible for a while. To avoid errors, give the copies different names in your notes: x-global, x-main, x-inner."
+  },
+  {
+   "t": "p",
+   "text": "Declaring two variables with the same name in the **same** block is a compile error, even with different types. (Repeating an `extern` declaration is allowed, because it creates no new variable.) The parameters belong to the outermost block of the function, so `void f(int a) { int a; }` is also an error. In an inner block the name can be used again."
+  },
+  {
+   "t": "code",
+   "code": "#include <stdio.h>\nint x = 1;\nvoid show(void) { printf(\"%d \", x); }\nint main(void) {\n    int x = 2;\n    {\n        int x = 3;\n        x++;\n        show();\n        printf(\"%d \", x);\n    }\n    printf(\"%d\\n\", x);\n    return 0;\n}"
+  },
+  {
+   "t": "example",
+   "title": "Three variables called x (medium)",
+   "problem": "What does the program above print, and why does show() not print 4?",
+   "steps": [
+    "`x++` uses the nearest x, the inner one: 3 becomes 4.",
+    "show() is written outside main. At the place where it is **written**, the only visible x is the global one. It prints 1.",
+    "The next print is inside the block: 4.",
+    "After the block closes, main's own x is visible again: 2."
+   ],
+   "answer": "1 4 2"
+  },
+  {
+   "t": "p",
+   "text": "C uses **static scoping** (also called lexical scoping): a name is resolved by where the code is written, not by who called it. With **dynamic scoping**, used by some other languages, show() would look into its caller first and would print 4."
+  },
+  {
+   "t": "h",
+   "text": "static and extern between files"
+  },
+  {
+   "t": "p",
+   "text": "The word `static` has a second use. On a **global** variable or a function it means: this name is visible only inside this file. This is called internal linkage. `extern int n;` says: n is defined somewhere else, please use that one. It declares the name and does not create a new variable."
+  },
+  {
+   "t": "p",
+   "text": "C has four words for how a variable is stored, called **storage classes**:"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Word",
+    "Lives",
+    "Can be used"
+   ],
+   "rows": [
+    [
+     "`auto` (the default for locals)",
+     "until its block ends",
+     "in its block"
+    ],
+    [
+     "`register`",
+     "until its block ends",
+     "in its block; you cannot take its address with `&`"
+    ],
+    [
+     "`static` in a function",
+     "whole program",
+     "in its block"
+    ],
+    [
+     "`static` outside functions",
+     "whole program",
+     "in this file"
+    ],
+    [
+     "`extern`",
+     "whole program",
+     "refers to a global defined in another file or later in this one"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "`register` is only a wish: keep this variable in a fast processor register. The compiler may ignore the wish, but `&` on such a variable is always a compile error."
+  },
+  {
+   "t": "h",
+   "text": "struct and union"
+  },
+  {
+   "t": "p",
+   "text": "A `struct` puts several values together. The members have separate memory, in the order you wrote them. You reach a member with a dot, `s.m`, or through a pointer with an arrow: `p->m` is short for `(*p).m`. The brackets there are needed because the dot is higher than the star."
+  },
+  {
+   "t": "p",
+   "text": "Many processors read a 4-byte `int` fastest when its address is a multiple of 4. This is **alignment**. So compilers leave unused bytes, called **padding**. The typical rules are: each member starts at a multiple of its own alignment, and the total size is a multiple of the largest alignment. The second rule keeps every element aligned when you make an array of the struct."
+  },
+  {
+   "t": "formula",
+   "text": "sizeof(struct) ≥ sum of the member sizes;   sizeof(union) ≥ size of the largest member",
+   "where": "The C standard leaves padding to the compiler. In a question, use the sizes and rules it gives."
+  },
+  {
+   "t": "cells",
+   "caption": "struct { char c; int i; char d; } with 4-byte int. One box is one byte, and the highlighted bytes are padding. Total 12 bytes, although the members need only 6.",
+   "rows": [
+    {
+     "label": "",
+     "cells": [
+      {
+       "v": "c",
+       "top": "0"
+      },
+      {
+       "hl": true,
+       "v": "-",
+       "top": "1"
+      },
+      {
+       "hl": true,
+       "v": "-",
+       "top": "2"
+      },
+      {
+       "hl": true,
+       "v": "-",
+       "top": "3"
+      },
+      {
+       "v": "i",
+       "top": "4"
+      },
+      {
+       "v": "i",
+       "top": "5"
+      },
+      {
+       "v": "i",
+       "top": "6"
+      },
+      {
+       "v": "i",
+       "top": "7"
+      },
+      {
+       "v": "d",
+       "top": "8"
+      },
+      {
+       "hl": true,
+       "v": "-",
+       "top": "9"
+      },
+      {
+       "hl": true,
+       "v": "-",
+       "top": "10"
+      },
+      {
+       "hl": true,
+       "v": "-",
+       "top": "11"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "If you write the `int` first and then the two chars, the bytes used are 0 to 5 and only 2 padding bytes follow: 8 bytes. The order of members matters."
+  },
+  {
+   "t": "example",
+   "title": "Padding with a double and an array (medium)",
+   "problem": "With sizes char 1, int 4, double 8, each aligned to its own size: find sizeof of `struct S { char c; double d; int i; }`, and of `struct S v[10]`.",
+   "steps": [
+    "c is at byte 0.",
+    "d must start at a multiple of 8, so at 8. It ends at byte 15.",
+    "i is at 16 to 19.",
+    "The total must be a multiple of the largest alignment, 8. After 20 comes 24.",
+    "The array has no gaps between elements: 10 · 24 = 240."
+   ],
+   "answer": "24 bytes and 240 bytes. Sorting the members from large to small (d, i, c) would give 16 bytes"
+  },
+  {
+   "t": "p",
+   "text": "In a `union` all members start at the same address and share the memory. Only one of them is useful at a time: writing one overwrites the others. So the size is that of the largest member, rounded up to the alignment. For `union { int i; char c[6]; }` the largest member has 6 bytes, and rounding up to a multiple of 4 gives 8."
+  },
+  {
+   "t": "p",
+   "text": "A union lets you look at the same bytes in two ways. With a 4-byte `int`, suppose `union { int i; unsigned char c[4]; } u; u.i = 258;`. As 258 = 1·256 + 2, the four bytes are 2, 1, 0 and 0. On a **little-endian** machine (such as a normal PC) the lowest byte comes first, so u.c[0] = 2 and u.c[1] = 1. On a **big-endian** machine the highest byte comes first, so u.c[0] = 0 and u.c[3] = 2. The C standard does not fix this order."
+  },
+  {
+   "t": "p",
+   "text": "Structures can be assigned with `=`, passed to a function and returned. The whole content is copied, **including an array inside it**. This differs from a plain array argument, where only a pointer is passed. But two structures cannot be compared with `==`; that does not compile. Compare them member by member."
+  },
+  {
+   "t": "code",
+   "code": "#include <stdio.h>\nstruct P { int x; int a[2]; };\nvoid f(struct P s, int b[]) { s.x = 99; s.a[0] = 99; b[0] = 99; }\nint main(void) {\n    struct P s = {1, {2, 3}};\n    int b[2] = {4, 5};\n    f(s, b);\n    printf(\"%d %d %d\\n\", s.x, s.a[0], b[0]);\n    return 0;\n}"
+  },
+  {
+   "t": "p",
+   "text": "The output is `1 2 99`. f worked on a copy of the struct, but on the real array b."
+  },
+  {
+   "t": "h",
+   "text": "Macros and enums"
+  },
+  {
+   "t": "p",
+   "text": "`#define` is handled by the preprocessor, before compilation. It replaces **text** and calculates nothing. With `#define SQ(x) x*x`, the text `SQ(1+2)` becomes `1+2*1+2`, which is 5 and not 9. Put brackets around each parameter and around the whole: `#define SQ(x) ((x)*(x))`. Even then, `SQ(i++)` changes i twice, which is undefined behaviour."
+  },
+  {
+   "t": "p",
+   "text": "An `enum` gives names to int constants. They start at 0 and each one is 1 more than the previous, unless you give a value. In `enum {RED, GREEN = 5, BLUE}` the values are 0, 5 and 6."
+  },
+  {
+   "t": "p",
+   "text": "`typedef` gives a new name to an existing type. After `typedef struct node *Link;` you can write `Link p;` instead of `struct node *p;`. A struct may contain a pointer to its own type (that is how a list node is built), but it cannot contain itself, because its size would be infinite."
+  },
+  {
+   "t": "h",
+   "text": "All rules together"
+  },
+  {
+   "t": "code",
+   "code": "#include <stdio.h>\nint g = 10;\nint f(int a) {\n    static int c = 1;\n    c *= 2;\n    g += a;\n    return c + g;\n}\nint main(void) {\n    int x = f(1);\n    int g = f(2);\n    int y = f(0);\n    printf(\"%d %d %d\\n\", x, g, y);\n    return 0;\n}"
+  },
+  {
+   "t": "example",
+   "title": "Static, global and hidden name (GATE level)",
+   "problem": "Find the output of the program above.",
+   "steps": [
+    "Keep two permanent boxes outside the calls: c = 1 and global g = 10.",
+    "f(1): c = 2, global g = 11. It returns 13, so x = 13.",
+    "f(2): c = 4, global g = 13. It returns 17. This is stored in main's **local** g. The global g is still 13.",
+    "f(0): f sees the global g. c = 8, g = 13 + 0 = 13. It returns 21, so y = 21.",
+    "The `printf` in main sees the local g, 17."
+   ],
+   "answer": "13 17 21"
+  },
+  {
+   "t": "h",
+   "text": "Does it compile?"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Code",
+    "Compiles?",
+    "Reason"
+   ],
+   "rows": [
+    [
+     "`int a; float a;` in one block",
+     "no",
+     "same name twice in one block"
+    ],
+    [
+     "global `int a;` and local `float a;`",
+     "yes",
+     "different scopes; the local hides the global"
+    ],
+    [
+     "`void f(int a) { int a; }`",
+     "no",
+     "the parameter is already in that block"
+    ],
+    [
+     "`void f(int a) { { int a; } }`",
+     "yes",
+     "inner block"
+    ],
+    [
+     "`static int x = f();`",
+     "no",
+     "the initialiser must be a constant"
+    ],
+    [
+     "`s1 == s2` for two structs",
+     "no",
+     "`==` is not defined for structs"
+    ],
+    [
+     "`s1 = s2` for the same struct type",
+     "yes",
+     "all members are copied"
+    ],
+    [
+     "`a = b` for two arrays",
+     "no",
+     "an array name cannot be assigned"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Same name in several places**: rename the copies (x-global, x-main, x-inner) before you trace. At a closing `}` throw the inner copy away and return to the outer one.",
+    "**A function with a static variable**: keep one permanent row for it, and never repeat its initialisation. Read the calls strictly in the order they happen.",
+    "**\"Which variable changed in main?\"**: for every parameter ask if it is a value or an address. `*p = ...` can reach main; `p = ...` cannot.",
+    "**\"Where is it stored?\"**: local or parameter or return address → stack; global or static → static data; `malloc` → heap; instructions → code. Look for the word `static` in front of a local array.",
+    "**\"Which program compiles?\"**: check for the same name twice in one block, then for non-constant initialisers of statics and globals.",
+    "**An expression such as `f() + g`, where f changes the global g**: C does not fix the order, so read what the question says. If f is called in an earlier statement, there is no problem.",
+    "**sizeof a struct**: walk through the members with a byte counter, round up to each alignment, and round the total at the end. Not valid if the question says that there is no padding; then just add."
+   ]
+  },
+  {
+   "t": "summary",
+   "items": [
+    "C passes every argument by value; to change the caller's variable, pass its address and use `*p = ...`.",
+    "Each call makes a new stack frame with parameters, locals and the return address, and the frame disappears at the return.",
+    "Locals, parameters and return addresses are on the stack, globals and statics in static data, `malloc` memory on the heap, instructions in the code area.",
+    "A static local is set once, starts at 0 if nothing is given, keeps its value between calls, and can be named only inside its block.",
+    "The nearest declaration of a name wins, and an outer variable comes back unchanged when the inner block ends.",
+    "Two declarations of one name in the same block are a compile error, even with different types.",
+    "C uses static scoping: a name means what is visible where the code is written, not where it is called.",
+    "`static` on a global or a function limits it to one file; `extern` refers to a definition somewhere else.",
+    "A struct has separate members plus padding, so its size is at least the sum; a union shares one memory, so its size is that of its largest member, rounded up to the alignment.",
+    "Structs of the same type can be assigned and passed as copies (with the arrays inside them), but they cannot be compared with `==`.",
+    "`#define` replaces text before compilation, so write brackets around every parameter and around the whole body."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Check yourself"
+  },
+  {
+   "t": "check",
+   "q": "`int f(int n) { static int t; t += n; return t; }` What do f(1), f(2) and f(3) return, called in this order?",
+   "a": "A static variable without an initialiser starts at 0. It is never reset, so t becomes 1, 3 and 6. The function returns 1, 3, 6."
+  },
+  {
+   "t": "check",
+   "q": "In `void h(void) { int a[100]; int *q = malloc(400); }`, where are a, q, and the 400 bytes?",
+   "a": "a (all 100 ints) and q are locals, so they are on the stack. The 400 bytes are on the heap. When h returns without `free(q)`, they are leaked."
+  },
+  {
+   "t": "check",
+   "q": "With 4-byte int and typical padding, what is the size of `struct { char a; char b; int i; }`?",
+   "a": "a is at 0, b at 1 and i must start at a multiple of 4, so at 4. The end is at 8, a multiple of 4. Size 8."
+  },
+  {
+   "t": "check",
+   "q": "With `#define DBL(x) x+x`, what is `3 * DBL(4)`?",
+   "a": "The text becomes 3 * 4 + 4 = 16, not 24. Brackets around the whole macro body would give 24."
+  },
+  {
+   "t": "check",
+   "q": "Can a function use the static local variable of another function by name?",
+   "a": "No. The variable lives for the whole program, but its scope is only the block where it is declared. Another function can reach it only if it is given its address."
+  }
+ ]
+}

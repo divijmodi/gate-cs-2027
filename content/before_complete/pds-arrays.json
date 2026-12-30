@@ -1,0 +1,398 @@
+{
+ "id": "pds-arrays",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "Why arrays are fast"
+  },
+  {
+   "t": "p",
+   "text": "An **array** stores n elements of the same type in one unbroken piece of memory. Because all elements have the same size and there are no gaps, the machine does not need to search for element i. It can **calculate** where it is. That is one multiplication and one addition, whatever i is. So reading or writing `a[i]` takes O(1) time."
+  },
+  {
+   "t": "p",
+   "text": "The price is paid when you insert or delete in the middle. To keep the elements next to each other, all later elements must move by one place. In the worst case, at the front, all n move. So insertion and deletion take O(n)."
+  },
+  {
+   "t": "cells",
+   "caption": "Insert 15 at index 1. The elements 20, 30 and 40 must each move one place right. Start with the last one, otherwise you overwrite a value that you still need.",
+   "rows": [
+    {
+     "label": "before",
+     "cells": [
+      {
+       "v": "10",
+       "top": "0"
+      },
+      {
+       "v": "20",
+       "top": "1"
+      },
+      {
+       "v": "30",
+       "top": "2"
+      },
+      {
+       "v": "40",
+       "top": "3"
+      },
+      {
+       "v": "",
+       "top": "4"
+      }
+     ]
+    },
+    {
+     "label": "after",
+     "cells": [
+      {
+       "v": "10"
+      },
+      {
+       "hl": true,
+       "v": "15"
+      },
+      {
+       "v": "20"
+      },
+      {
+       "v": "30"
+      },
+      {
+       "v": "40"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "h",
+   "text": "One rule for every address question"
+  },
+  {
+   "t": "p",
+   "text": "Do not memorise many formulas. All of them say the same thing: **count the elements stored before the one you want**."
+  },
+  {
+   "t": "formula",
+   "text": "address = base + (number of elements before it) × w",
+   "where": "w is the size of one element in bytes. Do not count the element itself."
+  },
+  {
+   "t": "p",
+   "text": "For a one-dimensional array whose first index is L, the elements before A[i] are A[L], ..., A[i-1]. That is i - L elements. So the address of A[i] is base + (i - L)·w. In C, L is always 0. Questions may use other lower bounds, such as 1 or -2."
+  },
+  {
+   "t": "h",
+   "text": "Two dimensions: row-major and column-major"
+  },
+  {
+   "t": "p",
+   "text": "Memory is one long line, but a matrix has rows and columns. So the matrix must be cut into strips and laid out. **Row-major** order stores the full first row, then the second row, and so on. C does this. **Column-major** order stores the full first column, then the second column."
+  },
+  {
+   "t": "cells",
+   "caption": "The matrix with rows (a b c) and (d e f), stored in both ways. In row-major order the last index changes fastest. In column-major order the first index changes fastest.",
+   "rows": [
+    {
+     "label": "row-major",
+     "cells": [
+      {
+       "v": "a",
+       "top": "0,0"
+      },
+      {
+       "hl": true,
+       "v": "b",
+       "top": "0,1"
+      },
+      {
+       "v": "c",
+       "top": "0,2"
+      },
+      {
+       "v": "d",
+       "top": "1,0"
+      },
+      {
+       "v": "e",
+       "top": "1,1"
+      },
+      {
+       "v": "f",
+       "top": "1,2"
+      }
+     ]
+    },
+    {
+     "label": "column-major",
+     "cells": [
+      {
+       "v": "a",
+       "top": "0,0"
+      },
+      {
+       "v": "d",
+       "top": "1,0"
+      },
+      {
+       "hl": true,
+       "v": "b",
+       "top": "0,1"
+      },
+      {
+       "v": "e",
+       "top": "1,1"
+      },
+      {
+       "v": "c",
+       "top": "0,2"
+      },
+      {
+       "v": "f",
+       "top": "1,2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Now count. Let the array have R rows and C columns, with lower bounds L1 for rows and L2 for columns. In row-major order, before A[i][j] there are i - L1 full rows, each with C elements, and then j - L2 elements in the same row."
+  },
+  {
+   "t": "formula",
+   "text": "row-major:  base + ((i - L1)·C + (j - L2))·w",
+   "where": "C = number of COLUMNS, because one full row has C elements."
+  },
+  {
+   "t": "p",
+   "text": "In column-major order there are j - L2 full columns, each with R elements, and then i - L1 elements in the same column."
+  },
+  {
+   "t": "formula",
+   "text": "column-major:  base + ((j - L2)·R + (i - L1))·w",
+   "where": "R = number of ROWS. If the bounds are L..U, the count is U - L + 1."
+  },
+  {
+   "t": "example",
+   "title": "Both orders (easy)",
+   "problem": "A[1..10][1..20] has 4-byte elements and starts at 1000. Find the address of A[4][6] in both orders.",
+   "steps": [
+    "R = 10 and C = 20.",
+    "Row-major: 3 full rows and 5 elements: 3·20 + 5 = 65. Address = 1000 + 65·4 = 1260.",
+    "Column-major: 5 full columns and 3 elements: 5·10 + 3 = 53. Address = 1000 + 53·4 = 1212."
+   ],
+   "answer": "1260 (row-major) and 1212 (column-major)"
+  },
+  {
+   "t": "example",
+   "title": "Strange lower bounds (GATE level)",
+   "problem": "A[-2..5][3..12] has 2-byte elements and starts at 500. Find the address of A[1][7] in both orders.",
+   "steps": [
+    "R = 5 - (-2) + 1 = 8 and C = 12 - 3 + 1 = 10.",
+    "Rows before: 1 - (-2) = 3. Columns before: 7 - 3 = 4.",
+    "Row-major: 3·10 + 4 = 34. Address = 500 + 68 = 568.",
+    "Column-major: 4·8 + 3 = 35. Address = 500 + 70 = 570."
+   ],
+   "answer": "568 (row-major) and 570 (column-major)"
+  },
+  {
+   "t": "h",
+   "text": "Three dimensions"
+  },
+  {
+   "t": "p",
+   "text": "Think of `a[D1][D2][D3]` as D1 blocks, each block being a matrix with D2 rows of D3 elements. Before a[i][j][k] there are i blocks of D2·D3 elements, then j rows of D3 elements, then k elements."
+  },
+  {
+   "t": "formula",
+   "text": "a[i][j][k]:  base + ((i·D2 + j)·D3 + k)·w",
+   "where": "Row-major, all indices start at 0. The first size D1 is not needed."
+  },
+  {
+   "t": "p",
+   "text": "Example: int a[4][5][6] at address 200 with 4-byte int. For a[2][3][4] the count is (2·5 + 3)·6 + 4 = 82, so the address is 200 + 328 = 528. If only k changes, you move by one element. If only j changes, you move by D3 elements."
+  },
+  {
+   "t": "p",
+   "text": "The first size is never needed in row-major order. That is why C allows a parameter written `int a[][4]`: the compiler must know the length of a row, but not the number of rows."
+  },
+  {
+   "t": "h",
+   "text": "Initialiser lists"
+  },
+  {
+   "t": "p",
+   "text": "A flat list fills the array in row-major order. Inner braces fill one row each. Elements that the list does not mention become 0. (This needs a list. A normal local array with no initialiser at all starts with unknown values.)"
+  },
+  {
+   "t": "code",
+   "code": "#include <stdio.h>\nint main(void) {\n    int a[2][3] = {{1}, {2, 3}};\n    int b[2][3] = {{1, 2, 3}, {4}};\n    int i, j;\n    for (i = 0; i < 2; i++)\n        for (j = 0; j < 3; j++)\n            printf(\"%d%d \", a[i][j], b[i][j]);\n    return 0;\n}"
+  },
+  {
+   "t": "p",
+   "text": "The output is `11 02 03 24 30 00`. In each pair the first digit is from a (rows 1 0 0 and 2 3 0) and the second is from b (rows 1 2 3 and 4 0 0)."
+  },
+  {
+   "t": "h",
+   "text": "Why the loop order matters"
+  },
+  {
+   "t": "p",
+   "text": "When the processor reads one element, the cache (a small, fast memory next to the processor) loads the whole **block** around it, because the next elements are often needed soon. If you walk along rows in C, the next element is usually in the same block. If you walk down a column, you jump a full row each time and may need a new block for each element. The same happens with pages in virtual memory."
+  },
+  {
+   "t": "cells",
+   "caption": "A 4 × 4 int array in C, with each cache block holding one row of 4 elements. Highlighted: the first four elements read when you go column by column. They are in four different blocks.",
+   "rows": [
+    {
+     "label": "block 0",
+     "cells": [
+      {
+       "hl": true,
+       "v": "a00"
+      },
+      {
+       "v": "a01"
+      },
+      {
+       "v": "a02"
+      },
+      {
+       "v": "a03"
+      }
+     ]
+    },
+    {
+     "label": "block 1",
+     "cells": [
+      {
+       "hl": true,
+       "v": "a10"
+      },
+      {
+       "v": "a11"
+      },
+      {
+       "v": "a12"
+      },
+      {
+       "v": "a13"
+      }
+     ]
+    },
+    {
+     "label": "block 2",
+     "cells": [
+      {
+       "hl": true,
+       "v": "a20"
+      },
+      {
+       "v": "a21"
+      },
+      {
+       "v": "a22"
+      },
+      {
+       "v": "a23"
+      }
+     ]
+    },
+    {
+     "label": "block 3",
+     "cells": [
+      {
+       "hl": true,
+       "v": "a30"
+      },
+      {
+       "v": "a31"
+      },
+      {
+       "v": "a32"
+      },
+      {
+       "v": "a33"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Suppose the cache can hold only one such block. A **miss** means that the element is not in the cache and its block must be loaded. Row by row causes 4 misses, one for each block. Column by column causes 16 misses, one for each access. Both loops do the same calculation."
+  },
+  {
+   "t": "h",
+   "text": "Triangular matrices"
+  },
+  {
+   "t": "p",
+   "text": "In a **lower triangular** matrix all elements above the main diagonal are 0, so there is no need to store them. With indices from 1, row i has i useful elements. In total 1 + 2 + ... + n = n(n+1)/2 elements are stored."
+  },
+  {
+   "t": "p",
+   "text": "To find the place of (i, j), count again. The rows 1 to i-1 hold 1 + 2 + ... + (i-1) = i(i-1)/2 elements. In row i, j - 1 elements come before."
+  },
+  {
+   "t": "formula",
+   "text": "position of (i, j) = i(i-1)/2 + (j - 1)",
+   "where": "Lower triangular, row-major, i ≥ j, indices from 1, positions from 0."
+  },
+  {
+   "t": "example",
+   "title": "A stored triangle (medium)",
+   "problem": "A 10 × 10 lower triangular matrix is stored row by row in an array B that starts at index 0. Row and column indices start at 1. Where is (7, 3), and how many elements are stored?",
+   "steps": [
+    "Rows 1 to 6 hold 6·7/2 = 21 elements.",
+    "In row 7, two elements come before column 3.",
+    "Position = 21 + 2 = 23.",
+    "Total = 10·11/2 = 55."
+   ],
+   "answer": "B[23]; 55 elements are stored"
+  },
+  {
+   "t": "h",
+   "text": "Subarray and subsequence"
+  },
+  {
+   "t": "p",
+   "text": "A **subarray** is a run of neighbouring positions. A **subsequence** keeps the order but may skip elements. In [5, 1, 8, 3], the part [1, 8] is a subarray, and [5, 8] is only a subsequence."
+  },
+  {
+   "t": "p",
+   "text": "Count the non-empty subarrays by their end position. The ones that end at position i (counted from 1) can start at 1, 2, ..., i, so there are i of them. The total is 1 + 2 + ... + n."
+  },
+  {
+   "t": "formula",
+   "text": "non-empty subarrays = n(n+1)/2",
+   "where": "Counted by position, even if some have equal contents. For n = 4 there are 10. Non-empty subsequences, also by position: 2ⁿ - 1, since each element is taken or not."
+  },
+  {
+   "t": "h",
+   "text": "Check yourself"
+  },
+  {
+   "t": "check",
+   "q": "A student uses the number of rows in the row-major formula. For which matrices does this still give the right result everywhere?",
+   "a": "When the number of rows equals the number of columns. (A matrix with a single row also works, because the number of full rows before any element is 0.) In all other cases it is wrong: row-major needs the number of columns, because one full row has that many elements."
+  },
+  {
+   "t": "check",
+   "q": "`int a[4][5][6]` with 4-byte int. How many bytes apart are a[1][2][3] and a[1][3][3]?",
+   "a": "Only j changes by 1, so the distance is one row of D3 = 6 elements: 6·4 = 24 bytes."
+  },
+  {
+   "t": "check",
+   "q": "A lower triangular matrix is stored row by row, with indices from 1 and positions from 0. Which position has (4, 2)?",
+   "a": "4·3/2 + (2 - 1) = 6 + 1 = 7."
+  },
+  {
+   "t": "check",
+   "q": "Why does reading a[i] take O(1) time, but inserting at the front O(n)?",
+   "a": "For reading, the address is calculated directly from i. For an insertion at the front, all n elements must move one place to keep the array without gaps."
+  }
+ ]
+}

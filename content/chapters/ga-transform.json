@@ -1,0 +1,504 @@
+{
+ "id": "ga-transform",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "Four movements"
+  },
+  {
+   "t": "p",
+   "text": "A spatial question shows a shape and asks what it looks like after some movements. There are only four basic movements. If you can name them and follow one point through them, you do not need “good imagination”."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Movement",
+    "What it does",
+    "What stays the same"
+   ],
+   "rows": [
+    [
+     "Translation",
+     "slides",
+     "size, angles, direction, handedness"
+    ],
+    [
+     "Rotation",
+     "turns about a point",
+     "size, angles, handedness"
+    ],
+    [
+     "Mirroring (reflection)",
+     "flips over a line",
+     "size and angles; handedness changes"
+    ],
+    [
+     "Scaling",
+     "makes larger or smaller",
+     "angles and handedness; size changes"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "**Handedness** is the difference between a left hand and a right hand. Both have the same size and shape, but you can never turn one so that it becomes the other on the page."
+  },
+  {
+   "t": "h",
+   "text": "Translation"
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox=\"0 0 420 190\" width=\"420\" height=\"190\" role=\"img\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"ah\"/></marker></defs><polygon points=\"47,123 47,38 98,38 98,55 64,55 64,72 81,72 81,89 64,89 64,123\" class=\"hl\"/><polygon points=\"200,157 200,72 251,72 251,89 217,89 217,106 234,106 234,123 217,123 217,157\" class=\"nd\"/><path d=\"M51 38L197 72\" class=\"ed da\" marker-end=\"url(#ar)\"/><path d=\"M51 123L197 157\" class=\"ed da\" marker-end=\"url(#ar)\"/></svg>",
+   "caption": "Translation: the shape F slides 9 to the right and 2 down. The two dashed arrows are equal, and every other point moves in the same way."
+  },
+  {
+   "t": "p",
+   "text": "Every point moves by the same arrow. In coordinates: (x, y) → (x + a, y + b). Here a = 9 and b = −2. The shape does not turn."
+  },
+  {
+   "t": "h",
+   "text": "Rotation"
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox=\"0 0 450 290\" width=\"450\" height=\"290\" role=\"img\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"ah\"/></marker></defs><path d=\"M91 140L329 140\" class=\"ed da\"/><path d=\"M210 21L210 259\" class=\"ed da\"/><polygon points=\"227,123 227,38 278,38 278,55 244,55 244,72 261,72 261,89 244,89 244,123\" class=\"hl\"/><polygon points=\"227,157 312,157 312,208 295,208 295,174 278,174 278,191 261,191 261,174 227,174\" class=\"nd\"/><polygon points=\"193,157 193,242 142,242 142,225 176,225 176,208 159,208 159,191 176,191 176,157\" class=\"nd\"/><polygon points=\"193,123 108,123 108,72 125,72 125,106 142,106 142,89 159,89 159,106 193,106\" class=\"nd\"/><text x=\"300\" y=\"45\" text-anchor=\"start\" class=\"el\">start</text><text x=\"336\" y=\"210\" text-anchor=\"start\" class=\"el\">90° clockwise</text><text x=\"130\" y=\"250\" text-anchor=\"end\" class=\"el\">180°</text><text x=\"100\" y=\"65\" text-anchor=\"end\" class=\"el\">90° anti-</text><text x=\"100\" y=\"82\" text-anchor=\"end\" class=\"el\">clockwise</text></svg>",
+   "caption": "The highlighted F is turned about the crossing point of the dashed lines. Follow the corner (1, 6), the tip of the tall arm: it goes to (6, −1), (−1, −6) and (−6, 1)."
+  },
+  {
+   "t": "p",
+   "text": "For a clockwise turn of 90° remember this chain: **up → right → down → left → up**. An arm that points up will point right. With coordinates (x to the right, y up, turning about the origin):"
+  },
+  {
+   "t": "formula",
+   "text": "90° clockwise: (x, y) → (y, −x)\n90° anticlockwise: (x, y) → (−y, x)\n180°: (x, y) → (−x, −y)",
+   "where": "turning about the origin (0, 0), y axis pointing up"
+  },
+  {
+   "t": "p",
+   "text": "You can always rebuild the formula from one easy point. The point (0, 1) is “up”. A clockwise turn sends it to “right”, which is (1, 0). The rule (y, −x) gives (1, 0). Correct. The other rule gives (−1, 0), which is “left”, so that one is anticlockwise."
+  },
+  {
+   "t": "example",
+   "title": "Turning about another point",
+   "problem": "Turn the point (5, 2) by 90° clockwise about the point (2, 1).",
+   "steps": [
+    "Measure from the centre of the turn: (5 − 2, 2 − 1) = (3, 1).",
+    "Turn this arrow: (x, y) → (y, −x) gives (1, −3).",
+    "Go back by adding the centre: (2 + 1, 1 − 3)."
+   ],
+   "answer": "(3, −2)"
+  },
+  {
+   "t": "h",
+   "text": "Mirroring"
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox=\"0 0 420 290\" width=\"420\" height=\"290\" role=\"img\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"ah\"/></marker></defs><path d=\"M91 140L329 140\" class=\"ed da\"/><path d=\"M210 21L210 259\" class=\"ed da\"/><polygon points=\"227,123 227,38 278,38 278,55 244,55 244,72 261,72 261,89 244,89 244,123\" class=\"hl\"/><polygon points=\"193,123 193,38 142,38 142,55 176,55 176,72 159,72 159,89 176,89 176,123\" class=\"nd\"/><polygon points=\"227,157 227,242 278,242 278,225 244,225 244,208 261,208 261,191 244,191 244,157\" class=\"nd\"/><polygon points=\"193,157 193,242 142,242 142,225 176,225 176,208 159,208 159,191 176,191 176,157\" class=\"rg\"/><text x=\"295\" y=\"45\" text-anchor=\"start\" class=\"el\">start</text><text x=\"125\" y=\"45\" text-anchor=\"end\" class=\"el\">vertical</text><text x=\"125\" y=\"62\" text-anchor=\"end\" class=\"el\">mirror</text><text x=\"295\" y=\"237\" text-anchor=\"start\" class=\"el\">horizontal</text><text x=\"295\" y=\"254\" text-anchor=\"start\" class=\"el\">mirror</text><text x=\"125\" y=\"245\" text-anchor=\"end\" class=\"el\">both</text></svg>",
+   "caption": "The highlighted F and its mirror images. The left copy comes from the vertical mirror, the lower copy from the horizontal mirror. Both read as a wrong F. The copy with both mirrors is the 180° turn of the start."
+  },
+  {
+   "t": "p",
+   "text": "A **vertical** mirror line exchanges left and right. A **horizontal** mirror line exchanges top and bottom (this is also called a water image). Each point goes straight across the line and stops at the same distance on the other side."
+  },
+  {
+   "t": "formula",
+   "text": "mirror in the x-axis: (x, −y)        mirror in the y-axis: (−x, y)        mirror in the line y = x: (y, x)",
+   "where": "lines through the origin. The x-axis is the horizontal line, the y-axis the vertical one."
+  },
+  {
+   "t": "p",
+   "text": "If the mirror line does not go through the origin, use “same distance on the other side”. The line x = a lies in the middle between a point and its image, so the two x values have the average a."
+  },
+  {
+   "t": "formula",
+   "text": "mirror in the line x = a: (2a − x, y)        mirror in the line y = b: (x, 2b − y)\nmirror in the line y = −x: (−y, −x)",
+   "where": "x = a is a vertical line, y = b a horizontal line. Example: (7, 3) mirrored in x = 4 gives (8 − 7, 3) = (1, 3)."
+  },
+  {
+   "t": "note",
+   "title": "The word “horizontal”",
+   "text": "“Reflection in a horizontal line” moves things up and down, not left and right. The line is horizontal, and the movement is at a right angle to it."
+  },
+  {
+   "t": "h",
+   "text": "Rotation or mirror? The three-mark test"
+  },
+  {
+   "t": "p",
+   "text": "Choose three different marks on the shape that do not lie on one line and read them clockwise, for example dot, star, cross. Do the same in the option. If the clockwise order is the **same**, the option is a pure rotation. If the order is **opposite**, a mirror was used. The test cannot help for shapes with their own mirror line, such as a plain square, where a flip cannot be seen."
+  },
+  {
+   "t": "p",
+   "text": "In options, first follow the most special point: the longest arm or the one odd corner. Remove every option where it points in a wrong direction. If two options are left, follow a second point. The second point catches the flips."
+  },
+  {
+   "t": "example",
+   "title": "Name the two movements",
+   "problem": "The figure below shows three pictures. One movement leads from 1 to 2 and another one from 2 to 3. Each movement is a turn by 90° or a mirror in a vertical or horizontal line. Which ones are they?",
+   "steps": [
+    "Picture 1: the arrow points up, the dot is on its right side.",
+    "Picture 2: the arrow points right, the dot is below. Up went to right, and right went to down. That is the clockwise chain: turn by 90° clockwise.",
+    "Check for a flip: a mirror in a vertical or horizontal line can never turn an up arrow into a right arrow. So it was a turn.",
+    "Picture 3: the arrow points left, the dot is still below. Left and right were exchanged, top and bottom were not: mirror in a vertical line.",
+    "A turn cannot do this second step: a turn by 180° would also move the dot to the top."
+   ],
+   "answer": "first 90° clockwise, then a mirror in a vertical line"
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox=\"0 0 400 140\" width=\"400\" height=\"140\" role=\"img\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"ah\"/></marker></defs><path d=\"M70 94L70 26\" class=\"ed\" marker-end=\"url(#ar)\"/><circle cx=\"90\" cy=\"60\" r=\"6\" class=\"ah\"/><text x=\"70\" y=\"125\" text-anchor=\"middle\" class=\"el\">1</text><path d=\"M166 60L234 60\" class=\"ed\" marker-end=\"url(#ar)\"/><circle cx=\"200\" cy=\"80\" r=\"6\" class=\"ah\"/><text x=\"200\" y=\"125\" text-anchor=\"middle\" class=\"el\">2</text><path d=\"M364 60L296 60\" class=\"ed\" marker-end=\"url(#ar)\"/><circle cx=\"330\" cy=\"80\" r=\"6\" class=\"ah\"/><text x=\"330\" y=\"125\" text-anchor=\"middle\" class=\"el\">3</text></svg>",
+   "caption": "Arrow and dot. The arrow gives the direction, the dot tells whether a flip took place. Always follow two marks like these."
+  },
+  {
+   "t": "h",
+   "text": "Doing two movements"
+  },
+  {
+   "t": "p",
+   "text": "A mirror changes the handedness. A second mirror changes it back. So **two mirrors together act like a slide or a turn**, never like one mirror."
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox=\"0 0 330 255\" width=\"330\" height=\"255\" role=\"img\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"ah\"/></marker></defs><path d=\"M150 15L150 235\" class=\"ed da\"/><path d=\"M55 225L260 20\" class=\"ed da\"/><path d=\"M120 40L240 160\" class=\"ed da\" marker-end=\"url(#ar)\"/><path d=\"M180 40L120 40\" class=\"ed da\" marker-end=\"url(#ar)\"/><path d=\"M180 40A94.87 94.87 0 0 1 240 160\" class=\"ed eh\" marker-end=\"url(#ar)\"/><circle cx=\"180\" cy=\"40\" r=\"12\" class=\"hl\"/><text x=\"180\" y=\"45\" text-anchor=\"middle\" class=\"th\">1</text><circle cx=\"120\" cy=\"40\" r=\"12\" class=\"nd\"/><text x=\"120\" y=\"45\" text-anchor=\"middle\" class=\"\">2</text><circle cx=\"240\" cy=\"160\" r=\"12\" class=\"nd\"/><text x=\"240\" y=\"165\" text-anchor=\"middle\" class=\"\">3</text><text x=\"262\" y=\"95\" text-anchor=\"start\" class=\"el\">90°</text><text x=\"268\" y=\"25\" text-anchor=\"start\" class=\"el\">mirror 2</text><text x=\"158\" y=\"233\" text-anchor=\"start\" class=\"el\">mirror 1</text></svg>",
+   "caption": "Point 1 is reflected in the vertical line to give 2, then 2 is reflected in the slanting line to give 3. The lines cross at 45°. The way from 1 to 3 is a clockwise turn of 90° about the crossing point."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "Two parallel mirror lines at distance d: a translation by 2d, at a right angle to the lines, in the direction from the first line to the second. Example on a number line: mirrors at 2 and 5. The point 1 goes to 3, then to 7. It moved by 6 = 2 × 3.",
+    "Two crossing mirror lines at angle θ: a rotation by 2θ about the crossing point, in the direction from the first line to the second."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "This gives a fast check for long chains of movements: count the mirrors. An **even** number of mirrors keeps the handedness, so the result can be reached by turning and sliding only. An **odd** number changes it. Then remove every option with the wrong handedness before you look at any angle."
+  },
+  {
+   "t": "table",
+   "head": [
+    "First",
+    "Then",
+    "Result is like"
+   ],
+   "rows": [
+    [
+     "turn",
+     "turn (same point)",
+     "one turn, angles added"
+    ],
+    [
+     "turn",
+     "mirror",
+     "a flipped picture"
+    ],
+    [
+     "mirror",
+     "turn",
+     "a flipped picture"
+    ],
+    [
+     "vertical mirror",
+     "horizontal mirror",
+     "a half turn (180°)"
+    ],
+    [
+     "mirror",
+     "the same mirror again",
+     "the start picture"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The order of the movements can matter. Always work in the order given."
+  },
+  {
+   "t": "example",
+   "title": "Order matters",
+   "problem": "Start with the point (2, 5). (a) Turn 90° clockwise about the origin, then mirror in the x-axis. (b) First mirror in the x-axis, then turn 90° clockwise.",
+   "steps": [
+    "(a) Turn: (2, 5) → (5, −2). Mirror in the x-axis: (5, 2).",
+    "(b) Mirror: (2, 5) → (2, −5). Turn: (y, −x) = (−5, −2)."
+   ],
+   "answer": "(a) (5, 2), (b) (−5, −2). The results are different."
+  },
+  {
+   "t": "p",
+   "text": "For a chain of turns about the same point, just add the angles. 90° clockwise, then 180°, then 90° anticlockwise is 90 + 180 − 90 = 180°. Turns by 360° can be dropped. So a pattern that turns by 90° in each step repeats after 4 steps, and picture number 23 is the same as picture number 3, because 23 = 4·5 + 3."
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox=\"0 0 460 135\" width=\"460\" height=\"135\" role=\"img\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"ah\"/></marker></defs><rect x=\"22\" y=\"22\" width=\"76\" height=\"76\" class=\"nd\"/><path d=\"M60 77L60 43\" class=\"ed\" marker-end=\"url(#ar)\"/><circle cx=\"36\" cy=\"36\" r=\"6\" class=\"ah\"/><text x=\"60\" y=\"122\" text-anchor=\"middle\" class=\"el\">1</text><rect x=\"132\" y=\"22\" width=\"76\" height=\"76\" class=\"nd\"/><path d=\"M158 72L182 48\" class=\"ed\" marker-end=\"url(#ar)\"/><circle cx=\"194\" cy=\"36\" r=\"6\" class=\"ah\"/><text x=\"170\" y=\"122\" text-anchor=\"middle\" class=\"el\">2</text><rect x=\"242\" y=\"22\" width=\"76\" height=\"76\" class=\"nd\"/><path d=\"M263 60L297 60\" class=\"ed\" marker-end=\"url(#ar)\"/><circle cx=\"304\" cy=\"84\" r=\"6\" class=\"ah\"/><text x=\"280\" y=\"122\" text-anchor=\"middle\" class=\"el\">3</text><text x=\"385\" y=\"68\" text-anchor=\"middle\" class=\"\">... 10 = ?</text></svg>",
+   "caption": "A series of pictures. In each step the dot moves to the next corner clockwise, and the arrow turns by 45° clockwise."
+  },
+  {
+   "t": "example",
+   "title": "Two marks, two rhythms",
+   "problem": "What does picture 10 of the series above look like?",
+   "steps": [
+    "From picture 1 to picture 10 there are 9 steps, not 10.",
+    "Dot: 4 corners, so it repeats after 4 steps. 9 = 2·4 + 1. One step from the start (top left) gives the top right corner.",
+    "Arrow: 360/45 = 8 steps for a full round. 9 = 8 + 1. One step from “up” gives “up-right”.",
+    "Follow each mark alone and put them together only at the end."
+   ],
+   "answer": "dot at the top right, arrow pointing up-right (like picture 2)"
+  },
+  {
+   "t": "h",
+   "text": "Scaling"
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox=\"0 0 330 190\" width=\"330\" height=\"190\" role=\"img\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"ah\"/></marker></defs><rect x=\"20\" y=\"130\" width=\"40\" height=\"40\" class=\"hl\"/><text x=\"40\" y=\"189\" text-anchor=\"middle\" class=\"el\">1</text><rect x=\"150\" y=\"50\" width=\"40\" height=\"40\" class=\"nd\"/><rect x=\"150\" y=\"90\" width=\"40\" height=\"40\" class=\"nd\"/><rect x=\"150\" y=\"130\" width=\"40\" height=\"40\" class=\"hl\"/><rect x=\"190\" y=\"50\" width=\"40\" height=\"40\" class=\"nd\"/><rect x=\"190\" y=\"90\" width=\"40\" height=\"40\" class=\"nd\"/><rect x=\"190\" y=\"130\" width=\"40\" height=\"40\" class=\"nd\"/><rect x=\"230\" y=\"50\" width=\"40\" height=\"40\" class=\"nd\"/><rect x=\"230\" y=\"90\" width=\"40\" height=\"40\" class=\"nd\"/><rect x=\"230\" y=\"130\" width=\"40\" height=\"40\" class=\"nd\"/><text x=\"210\" y=\"189\" text-anchor=\"middle\" class=\"el\">3</text><path d=\"M75 150L135 150\" class=\"ed\" marker-end=\"url(#ar)\"/><text x=\"105\" y=\"137\" text-anchor=\"middle\" class=\"el\">× 3</text></svg>",
+   "caption": "A square of side 1 enlarged by k = 3. The side is 3 times as long, but 9 small squares fit inside."
+  },
+  {
+   "t": "formula",
+   "text": "lengths × k        areas × k²        volumes × k³",
+   "where": "scaling by the factor k in every direction; angles do not change"
+  },
+  {
+   "t": "p",
+   "text": "If only one direction is stretched, the shape changes: a circle becomes an ellipse and angles are not kept. Then the area is multiplied by that one factor only."
+  },
+  {
+   "t": "p",
+   "text": "Scaling needs a **centre**, the one point that stays where it is. With the origin as centre, (x, y) → (kx, ky). With another centre, measure from it, multiply, and go back. Example: (4, 3), centre (2, 1), k = 3. The way from the centre is (2, 2), times 3 it is (6, 6), so the image is (8, 7). For k between 0 and 1 the shape becomes smaller. Figures that only differ by size, turning, sliding or flipping are **similar**; if the size is also the same, they are **congruent**."
+  },
+  {
+   "t": "h",
+   "text": "Symmetry: shapes that map onto themselves"
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox=\"0 0 520 165\" width=\"520\" height=\"165\" role=\"img\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"ah\"/></marker></defs><polygon points=\"75,25 118.3,100 31.7,100\" class=\"nd\"/><path d=\"M75 137L75 13\" class=\"ed da\"/><path d=\"M21.31 106L128.69 44\" class=\"ed da\"/><path d=\"M21.31 44L128.69 106\" class=\"ed da\"/><text x=\"75\" y=\"155\" text-anchor=\"middle\" class=\"el\">3 lines</text><polygon points=\"195,25 245,75 195,125 145,75\" class=\"nd\"/><path d=\"M195 137L195 13\" class=\"ed da\"/><path d=\"M151.16 118.84L238.84 31.16\" class=\"ed da\"/><path d=\"M133 75L257 75\" class=\"ed da\"/><path d=\"M151.16 31.16L238.84 118.84\" class=\"ed da\"/><text x=\"195\" y=\"155\" text-anchor=\"middle\" class=\"el\">4 lines</text><polygon points=\"315,25 362.55,59.55 344.39,115.45 285.61,115.45 267.45,59.55\" class=\"nd\"/><path d=\"M315 137L315 13\" class=\"ed da\"/><path d=\"M278.56 125.16L351.44 24.84\" class=\"ed da\"/><path d=\"M256.03 94.16L373.97 55.84\" class=\"ed da\"/><path d=\"M256.03 55.84L373.97 94.16\" class=\"ed da\"/><path d=\"M278.56 24.84L351.44 125.16\" class=\"ed da\"/><text x=\"315\" y=\"155\" text-anchor=\"middle\" class=\"el\">5 lines</text><polygon points=\"405,105 465,105 500,45 440,45\" class=\"nd\"/><text x=\"452\" y=\"155\" text-anchor=\"middle\" class=\"el\">0 lines</text></svg>",
+   "caption": "Lines of symmetry (dashed). A regular polygon with n sides has n of them. The slanted parallelogram has none, but it looks the same after a half turn."
+  },
+  {
+   "t": "p",
+   "text": "A **line of symmetry** is a line where you could fold the shape and both halves would match. **Rotation symmetry** means that the shape looks the same after a turn of less than 360°. A regular polygon with n sides looks the same after each turn of 360°/n. For a square that is every 90°."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Shape",
+    "Lines of symmetry",
+    "Looks the same in one full turn"
+   ],
+   "rows": [
+    [
+     "equilateral triangle",
+     "3",
+     "3 times"
+    ],
+    [
+     "square",
+     "4",
+     "4 times"
+    ],
+    [
+     "rectangle (not a square)",
+     "2",
+     "2 times"
+    ],
+    [
+     "rhombus (not a square)",
+     "2 (the diagonals)",
+     "2 times"
+    ],
+    [
+     "parallelogram (no rectangle, no rhombus)",
+     "0",
+     "2 times"
+    ],
+    [
+     "isosceles trapezium (not a parallelogram)",
+     "1",
+     "once"
+    ],
+    [
+     "circle",
+     "without end",
+     "at every angle"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The last column counts the start position too. This number is called the **order** of rotation symmetry. Many students believe that the diagonals of a rectangle are lines of symmetry. They are **not** (unless it is a square). Fold a sheet of paper along its diagonal and the corners do not meet."
+  },
+  {
+   "t": "p",
+   "text": "Capital letters are popular in questions. For simple block letters:"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Movement",
+    "Letters that look the same"
+   ],
+   "rows": [
+    [
+     "Vertical mirror (left ↔ right)",
+     "A H I M O T U V W X Y"
+    ],
+    [
+     "Horizontal mirror (top ↔ bottom)",
+     "B C D E H I K O X"
+    ],
+    [
+     "Half turn (180°)",
+     "H I N O S X Z"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "H, I, O and X are in all three rows. N, S and Z are only in the last row: they have rotation symmetry but no mirror line."
+  },
+  {
+   "t": "p",
+   "text": "**Whole words.** In a vertical mirror two things happen: the order of the letters is reversed **and** each letter is flipped. So TOMATO becomes OTAMOT, and here each letter looks normal, because T, O, M and A have a vertical mirror line. In a water image (horizontal mirror) the order stays and each letter is flipped from top to bottom. The words BOOK and CODE look unchanged, because B, C, D, E, K and O all have a horizontal mirror line. After a half turn the order is reversed and each letter is turned: M becomes W, so SWIMS and NOON read the same. For numbers: 6 and 9 are exchanged by a half turn, not by a mirror."
+  },
+  {
+   "t": "example",
+   "title": "Complete the symmetry",
+   "problem": "Look at the grid below. What is the smallest number of squares that must be filled so that the thick centre line becomes a mirror line?",
+   "steps": [
+    "Row 1: columns 1, 2 and 5 are filled. Column 2 and column 5 are partners. Column 1 needs column 6: 1 square.",
+    "Row 2: columns 3 and 4 are partners. Nothing is needed.",
+    "Row 3: column 1 needs column 6: 1 square.",
+    "Row 4: column 2 needs column 5, and column 6 needs column 1: 2 squares.",
+    "Total: 1 + 0 + 1 + 2."
+   ],
+   "answer": "4 squares"
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox=\"0 0 300 215\" width=\"300\" height=\"215\" role=\"img\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"ah\"/></marker></defs><rect x=\"40\" y=\"25\" width=\"36\" height=\"36\" class=\"hl\"/><rect x=\"76\" y=\"25\" width=\"36\" height=\"36\" class=\"hl\"/><rect x=\"112\" y=\"25\" width=\"36\" height=\"36\" class=\"nd\"/><rect x=\"148\" y=\"25\" width=\"36\" height=\"36\" class=\"nd\"/><rect x=\"184\" y=\"25\" width=\"36\" height=\"36\" class=\"hl\"/><rect x=\"220\" y=\"25\" width=\"36\" height=\"36\" class=\"nd\"/><text x=\"238\" y=\"48\" text-anchor=\"middle\" class=\"\">+</text><rect x=\"40\" y=\"61\" width=\"36\" height=\"36\" class=\"nd\"/><rect x=\"76\" y=\"61\" width=\"36\" height=\"36\" class=\"nd\"/><rect x=\"112\" y=\"61\" width=\"36\" height=\"36\" class=\"hl\"/><rect x=\"148\" y=\"61\" width=\"36\" height=\"36\" class=\"hl\"/><rect x=\"184\" y=\"61\" width=\"36\" height=\"36\" class=\"nd\"/><rect x=\"220\" y=\"61\" width=\"36\" height=\"36\" class=\"nd\"/><rect x=\"40\" y=\"97\" width=\"36\" height=\"36\" class=\"hl\"/><rect x=\"76\" y=\"97\" width=\"36\" height=\"36\" class=\"nd\"/><rect x=\"112\" y=\"97\" width=\"36\" height=\"36\" class=\"nd\"/><rect x=\"148\" y=\"97\" width=\"36\" height=\"36\" class=\"nd\"/><rect x=\"184\" y=\"97\" width=\"36\" height=\"36\" class=\"nd\"/><rect x=\"220\" y=\"97\" width=\"36\" height=\"36\" class=\"nd\"/><text x=\"238\" y=\"120\" text-anchor=\"middle\" class=\"\">+</text><rect x=\"40\" y=\"133\" width=\"36\" height=\"36\" class=\"nd\"/><text x=\"58\" y=\"156\" text-anchor=\"middle\" class=\"\">+</text><rect x=\"76\" y=\"133\" width=\"36\" height=\"36\" class=\"hl\"/><rect x=\"112\" y=\"133\" width=\"36\" height=\"36\" class=\"nd\"/><rect x=\"148\" y=\"133\" width=\"36\" height=\"36\" class=\"nd\"/><rect x=\"184\" y=\"133\" width=\"36\" height=\"36\" class=\"nd\"/><text x=\"202\" y=\"156\" text-anchor=\"middle\" class=\"\">+</text><rect x=\"220\" y=\"133\" width=\"36\" height=\"36\" class=\"hl\"/><path d=\"M148 10L148 185\" class=\"ed eh\"/><text x=\"148\" y=\"205\" text-anchor=\"middle\" class=\"el\">mirror line</text></svg>",
+   "caption": "Highlighted = filled squares. The thick line is the wanted mirror line. A plus sign marks a square that must be added."
+  },
+  {
+   "t": "p",
+   "text": "The rule is: count the filled squares that have no filled partner. Each of them needs exactly one new square. This is valid only when the mirror line is given. If you may choose the line, test each possible line."
+  },
+  {
+   "t": "h",
+   "text": "Clock in a mirror"
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox=\"0 0 400 180\" width=\"400\" height=\"180\" role=\"img\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"ah\"/></marker></defs><circle cx=\"90\" cy=\"80\" r=\"58\" class=\"nd\"/><path d=\"M90 30L90 24\" class=\"ed\"/><path d=\"M115 36.7L118 31.5\" class=\"ed\"/><path d=\"M133.3 55L138.5 52\" class=\"ed\"/><path d=\"M140 80L146 80\" class=\"ed\"/><path d=\"M133.3 105L138.5 108\" class=\"ed\"/><path d=\"M115 123.3L118 128.5\" class=\"ed\"/><path d=\"M90 130L90 136\" class=\"ed\"/><path d=\"M65 123.3L62 128.5\" class=\"ed\"/><path d=\"M46.7 105L41.5 108\" class=\"ed\"/><path d=\"M40 80L34 80\" class=\"ed\"/><path d=\"M46.7 55L41.5 52\" class=\"ed\"/><path d=\"M65 36.7L62 31.5\" class=\"ed\"/><path d=\"M90 80L116.31 89.58\" class=\"ed eh\"/><path d=\"M90 80L51.89 102\" class=\"ed\"/><circle cx=\"90\" cy=\"80\" r=\"3\" class=\"ah\"/><text x=\"90\" y=\"165\" text-anchor=\"middle\" class=\"el\">real time 3:40</text><path d=\"M200 15L200 145\" class=\"ed da\"/><text x=\"200\" y=\"171\" text-anchor=\"middle\" class=\"el\">mirror</text><circle cx=\"310\" cy=\"80\" r=\"58\" class=\"nd\"/><path d=\"M310 30L310 24\" class=\"ed\"/><path d=\"M335 36.7L338 31.5\" class=\"ed\"/><path d=\"M353.3 55L358.5 52\" class=\"ed\"/><path d=\"M360 80L366 80\" class=\"ed\"/><path d=\"M353.3 105L358.5 108\" class=\"ed\"/><path d=\"M335 123.3L338 128.5\" class=\"ed\"/><path d=\"M310 130L310 136\" class=\"ed\"/><path d=\"M285 123.3L282 128.5\" class=\"ed\"/><path d=\"M266.7 105L261.5 108\" class=\"ed\"/><path d=\"M260 80L254 80\" class=\"ed\"/><path d=\"M266.7 55L261.5 52\" class=\"ed\"/><path d=\"M285 36.7L282 31.5\" class=\"ed\"/><path d=\"M310 80L283.69 89.58\" class=\"ed eh\"/><path d=\"M310 80L348.11 102\" class=\"ed\"/><circle cx=\"310\" cy=\"80\" r=\"3\" class=\"ah\"/><text x=\"310\" y=\"165\" text-anchor=\"middle\" class=\"el\">image 8:20</text></svg>",
+   "caption": "A clock at 3:40 and its image in a vertical mirror. The short thick hand is the hour hand. The image reads 8:20."
+  },
+  {
+   "t": "p",
+   "text": "In a vertical mirror a hand at angle a (measured clockwise from 12) appears at 360° − a. So the image shows the time that is still missing to 12 o’clock."
+  },
+  {
+   "t": "formula",
+   "text": "real time 1:00 to 11:59:  image time = 11:60 − h:mm\nreal time 12:01 to 12:59:  image time = 23:60 − h:mm",
+   "where": "a plain round dial and a vertical mirror. If the result starts with 0, read it as 12: 0:20 means 12:20. At exactly 12:00 the image is 12:00 too."
+  },
+  {
+   "t": "p",
+   "text": "11:60 is only another way to write 12:00, which makes the subtraction easy. Example: 11:60 − 3:40 = 8:20, as in the picture. Why a second line for 12:01 to 12:59? At 12:20 the rule 11:60 − 12:20 would be negative. Add one full round of 12 hours: 23:60 − 12:20 = 11:40. The other way round, 11:60 − 11:40 = 0:20, which is read as 12:20."
+  },
+  {
+   "t": "note",
+   "title": "Do not use this rule for a water image",
+   "text": "In a horizontal mirror, move each hand by itself: a hand at 8 goes to 10, a hand at 4 goes to 2, and 3 and 9 stay. The two hands then usually do not fit together as a real time. For 3:40 the minute hand goes from 8 to 10, but the hour hand goes to a place one third of the way from 2 to 3, which would mean 2:20."
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Question type",
+    "Shortest safe way",
+    "When it fails"
+   ],
+   "rows": [
+    [
+     "Which two operations lead from P to R",
+     "follow the one special arm; then a second mark for the flip",
+     "shape with full symmetry: many answers look alike"
+    ],
+    [
+     "What does it look like after ...",
+     "move two marks step by step in the given order",
+     "never, but the order must be kept"
+    ],
+    [
+     "Fewest squares for symmetry",
+     "count the squares without a partner",
+     "the mirror line may be chosen: test each line"
+    ],
+    [
+     "Which figure can NOT be got by turning",
+     "three marks clockwise: the opposite order is the mirror image",
+     "the shape has its own mirror line"
+    ],
+    [
+     "Picture number n in a series",
+     "n − 1 steps, remainder for each mark",
+     "the marks do not move by the same amount each time"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "On paper you may really turn the sheet or the question paper. For a mirror, draw the shape strongly and look at it from the back of the sheet against the light: this is the image in a vertical mirror. On a screen, draw the shape on your rough sheet first."
+  },
+  {
+   "t": "summary",
+   "items": [
+    "Translation slides, rotation turns, mirroring flips, scaling changes the size. Only a mirror changes the handedness.",
+    "90° clockwise: up → right → down → left → up, or (x, y) → (y, −x). Anticlockwise: (−y, x). Half turn: (−x, −y).",
+    "A vertical mirror exchanges left and right: (−x, y). A horizontal mirror exchanges top and bottom: (x, −y).",
+    "To turn about another point, subtract the centre, turn, add the centre again.",
+    "Two mirrors: parallel lines give a slide by 2d, crossing lines give a turn by twice the angle. An odd number of mirrors always leaves a flipped shape.",
+    "Test for a flip: read three marks clockwise. Opposite order means a mirror was used.",
+    "Scaling by k: lengths × k, areas × k², volumes × k³, angles unchanged.",
+    "A regular n-gon has n lines of symmetry and looks the same after every 360°/n. A slanted parallelogram has none, but has half-turn symmetry.",
+    "Fewest squares for symmetry = number of filled squares without a partner.",
+    "Clock in a vertical mirror: 11:60 − time (from 12:01 to 12:59 use 23:60 − time)."
+   ]
+  },
+  {
+   "t": "check",
+   "q": "A shape is turned 90° clockwise three times. Which single turn gives the same result?",
+   "a": "270° clockwise, which is the same as 90° anticlockwise."
+  },
+  {
+   "t": "check",
+   "q": "A solid is scaled so that its surface is 9 times as large. How many times larger is its volume?",
+   "a": "k² = 9, so k = 3. The volume is 3³ = 27 times as large."
+  },
+  {
+   "t": "check",
+   "q": "An arrow points up and has a flag on its right side. It is mirrored in a vertical line. What do you see?",
+   "a": "The arrow still points up, but the flag is now on the left side. No turn of the original can give this picture, because the original turned to point up has its flag on the right."
+  },
+  {
+   "t": "check",
+   "q": "A clock seen in a vertical mirror shows 7:25. What is the real time?",
+   "a": "11:60 − 7:25 = 4:35. The rule works in both directions."
+  },
+  {
+   "t": "check",
+   "q": "Two mirror lines cross at 60°. A shape is reflected in the first and then in the second. What is the result?",
+   "a": "A rotation by 2 × 60° = 120° about the crossing point."
+  },
+  {
+   "t": "check",
+   "q": "The point (3, 1) is mirrored in the line y = 4. Where is the image?",
+   "a": "The x value stays. y becomes 2·4 − 1 = 7. The image is (3, 7)."
+  }
+ ]
+}

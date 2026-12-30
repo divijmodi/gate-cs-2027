@@ -1,0 +1,642 @@
+{
+ "id": "algo-divide-conquer",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "The idea"
+  },
+  {
+   "t": "p",
+   "text": "A big problem is hard, but a small one is easy. **Divide and conquer** has three steps: **divide** the input into smaller problems of the same kind, **conquer** each one by recursion (a tiny one is solved directly), and **combine** the small answers into the big answer."
+  },
+  {
+   "t": "graph",
+   "gapX": 150,
+   "gapY": 85,
+   "nodes": [
+    {
+     "id": "p",
+     "label": "problem, size n",
+     "x": 1,
+     "y": 0,
+     "shape": "box",
+     "hl": true
+    },
+    {
+     "id": "a",
+     "label": "part 1, size n/b",
+     "x": 0,
+     "y": 1,
+     "shape": "box"
+    },
+    {
+     "id": "b",
+     "label": "part 2, size n/b",
+     "x": 2,
+     "y": 1,
+     "shape": "box"
+    },
+    {
+     "id": "c",
+     "label": "answer 1",
+     "x": 0,
+     "y": 2,
+     "shape": "box"
+    },
+    {
+     "id": "d",
+     "label": "answer 2",
+     "x": 2,
+     "y": 2,
+     "shape": "box"
+    },
+    {
+     "id": "q",
+     "label": "full answer",
+     "x": 1,
+     "y": 3,
+     "shape": "box",
+     "hl": true
+    }
+   ],
+   "edges": [
+    {
+     "from": "p",
+     "to": "a",
+     "label": "divide"
+    },
+    {
+     "from": "p",
+     "to": "b",
+     "label": "divide"
+    },
+    {
+     "from": "a",
+     "to": "c",
+     "label": "recursion"
+    },
+    {
+     "from": "b",
+     "to": "d",
+     "label": "recursion"
+    },
+    {
+     "from": "c",
+     "to": "q",
+     "label": "combine"
+    },
+    {
+     "from": "d",
+     "to": "q",
+     "label": "combine"
+    }
+   ],
+   "caption": "The three steps, drawn with two parts. The work outside the recursion is the cost of dividing plus the cost of combining."
+  },
+  {
+   "t": "formula",
+   "text": "T(n) = a·T(n/b) + D(n) + C(n)",
+   "where": "a = number of subproblems you really solve, n/b = size of each, D = divide cost, C = combine cost. Solve it with the Master theorem or a recursion tree."
+  },
+  {
+   "t": "p",
+   "text": "The parts must be **independent**: they do not share subproblems. If the same subproblem comes back many times (as in recursive Fibonacci), use **dynamic programming**, which stores each answer once."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Algorithm",
+    "Recurrence",
+    "Time"
+   ],
+   "rows": [
+    [
+     "Binary search",
+     "T(n/2) + 1",
+     "Θ(log n)"
+    ],
+    [
+     "Min and max of an array",
+     "2T(n/2) + 2",
+     "Θ(n)"
+    ],
+    [
+     "Merge sort",
+     "2T(n/2) + n",
+     "Θ(n log n)"
+    ],
+    [
+     "Quicksort, best",
+     "2T(n/2) + n",
+     "Θ(n log n)"
+    ],
+    [
+     "Quicksort, worst",
+     "T(n−1) + n",
+     "Θ(n²)"
+    ],
+    [
+     "Closest pair of points",
+     "2T(n/2) + n",
+     "Θ(n log n)"
+    ],
+    [
+     "Karatsuba",
+     "3T(n/2) + n",
+     "Θ(n^1.585)"
+    ],
+    [
+     "Strassen",
+     "7T(n/2) + n²",
+     "Θ(n^2.81)"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Look at rows 2 and 3. Both have two half-size problems. The combine cost makes the difference: constant gives Θ(n), linear gives Θ(n log n). (In row 2, the 2 stands for two comparisons: the smaller of the two minimums and the larger of the two maximums. The exact count is 3n/2 − 2 comparisons when n is a power of 2 and n ≥ 2.)"
+  },
+  {
+   "t": "h",
+   "text": "Throwing away a part"
+  },
+  {
+   "t": "p",
+   "text": "Sometimes only one part must be solved. Ask two questions: how much work before I can drop a fixed fraction of the input? And how much is left? If the work is Θ(1), the time is Θ(log n). If the work is Θ(size), the sizes form a shrinking geometric sum and the time is Θ(n)."
+  },
+  {
+   "t": "example",
+   "title": "Minimum of a rotated sorted array",
+   "problem": "A sorted array of distinct items was rotated: 31 40 52 5 9 17 22. Find the minimum quickly.",
+   "steps": [
+    "Compare the middle item with the **last** item of the current range. If the middle is larger, the drop is to its right. Otherwise the minimum is at the middle or to its left.",
+    "Range 0 to 6: middle index 3 is 5, and 5 < 22. Keep 0 to 3.",
+    "Range 0 to 3: middle index 1 is 40, and 40 > 5. Keep 2 to 3.",
+    "Range 2 to 3: middle index 2 is 52, and 52 > 5. Keep 3.",
+    "Each step does O(1) work and drops about half."
+   ],
+   "answer": "Index 3 (value 5), in Θ(log n) time"
+  },
+  {
+   "t": "p",
+   "text": "**Search in a bitonic array.** A **bitonic** array first rises and then falls (here strictly, so no two neighbours are equal). It is not sorted, but you can still search it in Θ(log n). Step 1: find the peak. If A[mid] < A[mid+1], you are on the rising side, so the peak is to the right. Otherwise it is at mid or to its left. Step 2: do a normal binary search on the rising part. Step 3: do a binary search with reversed directions on the falling part."
+  },
+  {
+   "t": "cells",
+   "caption": "Searching 17. Highlighted: the peak 30 at index 4. The part 0 to 4 rises and the part 5 to 8 falls.",
+   "rows": [
+    {
+     "label": "A",
+     "cells": [
+      {
+       "v": "3",
+       "top": "0"
+      },
+      {
+       "v": "8",
+       "top": "1"
+      },
+      {
+       "v": "15",
+       "top": "2"
+      },
+      {
+       "v": "21",
+       "top": "3"
+      },
+      {
+       "v": "30",
+       "top": "4",
+       "hl": true
+      },
+      {
+       "v": "26",
+       "top": "5"
+      },
+      {
+       "v": "17",
+       "top": "6"
+      },
+      {
+       "v": "9",
+       "top": "7"
+      },
+      {
+       "v": "4",
+       "top": "8"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Peak: mid = 4, 30 > 26, keep 0 to 4. mid = 2, 15 < 21, keep 3 to 4. mid = 3, 21 < 30, keep 4. Searching 17 in the rising part fails after checking 15 and 21. In the falling part (5 to 8) mid = 6 is 17: found. Three binary searches, each O(log n), are still Θ(log n)."
+  },
+  {
+   "t": "p",
+   "text": "**Median of two sorted arrays** of the same size n uses the same idea. Compare the two medians. The lower half of the array with the smaller median and the upper half of the other one cannot hold the answer, so drop them. Drop the same number of items from both arrays and keep the two medians themselves. About half of the items go in each step: Θ(log n). Example: [3, 9, 14, 20, 31] and [5, 6, 17, 25, 40]. The medians are 14 and 17, so keep [14, 20, 31] and [5, 6, 17]. Now the medians are 20 and 6, so keep [14, 20] and [6, 17]. Sorted, these four are 6, 14, 17, 20. The two middle items are 14 and 17, and the median of all 10 items is their mean, 15.5."
+  },
+  {
+   "t": "h",
+   "text": "Counting inversions"
+  },
+  {
+   "t": "p",
+   "text": "An **inversion** is a larger item before a smaller one. Checking all pairs is Θ(n²). Merge sort can count them for free. When merging, if the front item of the **right** half is taken first, it is smaller than **everything still left** in the left half. So add the number of remaining left items."
+  },
+  {
+   "t": "cells",
+   "rows": [
+    {
+     "label": "merged",
+     "cells": [
+      {
+       "v": "2",
+       "hl": true
+      },
+      {
+       "v": "3"
+      },
+      {
+       "v": "5",
+       "hl": true
+      },
+      {
+       "v": "7"
+      },
+      {
+       "v": "8",
+       "hl": true
+      },
+      {
+       "v": "9"
+      }
+     ]
+    },
+    {
+     "label": "add",
+     "cells": [
+      {
+       "v": "3",
+       "hl": true
+      },
+      {
+       "v": "–"
+      },
+      {
+       "v": "2",
+       "hl": true
+      },
+      {
+       "v": "–"
+      },
+      {
+       "v": "1",
+       "hl": true
+      },
+      {
+       "v": "–"
+      }
+     ]
+    }
+   ],
+   "caption": "Merging 3 7 9 with 2 5 8. The highlighted items come from the right half. Below each one is the number of left items still waiting at that moment: 3 + 2 + 1 = 6 inversions between the halves."
+  },
+  {
+   "t": "p",
+   "text": "This adds only O(1) work per merged item, so the total stays 2T(n/2) + Θ(n) = Θ(n log n). The full count is (inside left) + (inside right) + (between)."
+  },
+  {
+   "t": "h",
+   "text": "Maximum subarray"
+  },
+  {
+   "t": "p",
+   "text": "Find the block of neighbouring items with the largest sum. Split in the middle. The best block is fully in the left half, fully in the right half, or it **crosses** the middle. The first two come from recursion. A crossing block is the best sum that ends at the middle plus the best sum that starts just after it, and one scan to each side finds both."
+  },
+  {
+   "t": "example",
+   "title": "One split, by hand",
+   "problem": "A = [4, −9, 6, −1, 3, −8, 5, 2]. Split into [4, −9, 6, −1] and [3, −8, 5, 2].",
+   "steps": [
+    "Best in the left half: 6. Best in the right half: 5 + 2 = 7.",
+    "Sums that end at the middle, going left from −1: −1, 5, −4, 0. The best is 5 (6 − 1).",
+    "Sums that start after the middle: 3, −5, 0, 2. The best is 3.",
+    "Crossing: 5 + 3 = 8, which beats 6 and 7."
+   ],
+   "answer": "8, from the block 6, −1, 3"
+  },
+  {
+   "t": "p",
+   "text": "T(n) = 2T(n/2) + Θ(n) = Θ(n log n). Dynamic programming does it in Θ(n); see the chapter Dynamic programming."
+  },
+  {
+   "t": "h",
+   "text": "Fewer multiplications: Karatsuba and Strassen"
+  },
+  {
+   "t": "p",
+   "text": "**Karatsuba** multiplies two n-digit numbers. Split each into a high and a low half: (10^k·a + b)(10^k·c + d) = 10^(2k)·ac + 10^k·(ad + bc) + bd. This needs 4 products, and 4T(n/2) + n = Θ(n²), no better than school. The trick: (a + b)(c + d) = ac + ad + bc + bd. So **ad + bc = (a + b)(c + d) − ac − bd**. Three products are enough."
+  },
+  {
+   "t": "example",
+   "title": "Karatsuba on 47 × 36",
+   "problem": "Use three small multiplications.",
+   "steps": [
+    "a = 4, b = 7, c = 3, d = 6.",
+    "ac = 12. bd = 42.",
+    "(a + b)(c + d) = 11 · 9 = 99. So ad + bc = 99 − 12 − 42 = 45.",
+    "Result = 100·12 + 10·45 + 42 = 1200 + 450 + 42."
+   ],
+   "answer": "1692"
+  },
+  {
+   "t": "p",
+   "text": "T(n) = 3T(n/2) + Θ(n) = Θ(n^(log₂ 3)) ≈ Θ(n^1.585)."
+  },
+  {
+   "t": "p",
+   "text": "**Strassen** does the same for n × n matrices. Splitting each matrix into four blocks needs 8 block products the normal way: 8T(n/2) + n² = Θ(n³). Strassen found a way with **7** products and more additions (18 instead of 4). Additions cost only Θ(n²), so they do not change the order: T(n) = 7T(n/2) + Θ(n²) = Θ(n^(log₂ 7)) ≈ Θ(n^2.81). For 8 × 8 matrices taken down to single numbers it is 7³ = 343 multiplications instead of 8³ = 512."
+  },
+  {
+   "t": "note",
+   "title": "Why saving one product matters so much",
+   "text": "The saving happens again at every level of the recursion. Here the leaves dominate (Master case 1), so the number of subproblems a sits in the exponent log_b a."
+  },
+  {
+   "t": "example",
+   "title": "Beating Strassen",
+   "problem": "A new method splits an n × n product into a products of size n/4, with Θ(n²) extra work. What is the largest whole number a for which it is faster than Strassen?",
+   "steps": [
+    "Its time is Θ(n^(log₄ a)) when a > 16.",
+    "We need log₄ a < log₂ 7.",
+    "log₄ a = (log₂ a)/2, so log₂ a < 2·log₂ 7 = log₂ 49.",
+    "So a < 49."
+   ],
+   "answer": "48"
+  },
+  {
+   "t": "h",
+   "text": "Closest pair of points"
+  },
+  {
+   "t": "p",
+   "text": "Given n points in a plane, find the two nearest. Sort by x and split into two halves by a vertical line. Recursion gives the best distance on each side; let δ be the smaller one. The closest pair may still have one point on each side."
+  },
+  {
+   "t": "svg",
+   "svg": "<svg viewBox=\"0 0 500 275\" width=\"500\" height=\"275\"><rect x=\"165\" y=\"30\" width=\"171\" height=\"210\" class=\"nd da\"/><path d=\"M250 30V240\" class=\"ed\"/><path d=\"M232 120L268 150\" class=\"ed eh\"/><circle cx=\"60\" cy=\"70\" r=\"5\" class=\"ah\"/><circle cx=\"110\" cy=\"170\" r=\"5\" class=\"ah\"/><circle cx=\"150\" cy=\"60\" r=\"5\" class=\"ah\"/><circle cx=\"190\" cy=\"200\" r=\"5\" class=\"ah\"/><circle cx=\"232\" cy=\"120\" r=\"5\" class=\"ah\"/><circle cx=\"268\" cy=\"150\" r=\"5\" class=\"ah\"/><circle cx=\"330\" cy=\"60\" r=\"5\" class=\"ah\"/><circle cx=\"370\" cy=\"190\" r=\"5\" class=\"ah\"/><circle cx=\"420\" cy=\"110\" r=\"5\" class=\"ah\"/><circle cx=\"455\" cy=\"215\" r=\"5\" class=\"ah\"/><text x=\"80\" y=\"262\" text-anchor=\"middle\">left half</text><text x=\"250\" y=\"262\" text-anchor=\"middle\">strip, width 2δ</text><text x=\"420\" y=\"262\" text-anchor=\"middle\">right half</text><text x=\"250\" y=\"20\" text-anchor=\"middle\" class=\"el\">dividing line</text></svg>",
+   "caption": "The closest pair may cross the dividing line (red). Such a pair must lie in the strip that reaches δ to each side of the line, so all other points can be ignored in the combine step."
+  },
+  {
+   "t": "p",
+   "text": "Go through the strip points in order of y. Points on the same side are at least δ apart, so only a few fit near each other. Why 7? Take a point p. A partner closer than δ must be less than δ higher, so it lies in a box of width 2δ and height δ. Cut the box into 8 squares of side δ/2. Two points in one square would be at most about 0.71δ apart, but they are on the same side, so this is impossible. So the box holds at most 8 points: p and 7 others. It is enough to compare each point with the next 7 in the list, a constant number. If the order by y is kept during the recursion, combining is Θ(n) and the total is Θ(n log n)."
+  },
+  {
+   "t": "h",
+   "text": "Selection: the k-th smallest item"
+  },
+  {
+   "t": "p",
+   "text": "You could sort in Θ(n log n), but that does too much. **Quickselect** partitions around a pivot like quicksort, then goes into **only one** side."
+  },
+  {
+   "t": "p",
+   "text": "Example: the 2nd smallest of 9 4 12 7 3 15 8, last item as pivot. Pivot 8: three items are smaller (4, 7, 3), so 8 is 4th. Go left. In 4 7 3 the pivot 3 is 1st; the partition swaps it with 4 and gives 3 7 4. Go right and look for the 1st of 7 4. Pivot 4 is 1st there, so the answer is 4."
+  },
+  {
+   "t": "p",
+   "text": "With good splits, T(n) = T(n/2) + n = Θ(n). The average is Θ(n). With always bad pivots it is T(n−1) + n = Θ(n²)."
+  },
+  {
+   "t": "p",
+   "text": "**Median of medians** guarantees a good pivot. Make groups of 5, find the median of each group, then find the median of these medians by recursion, and use it as the pivot."
+  },
+  {
+   "t": "cells",
+   "rows": [
+    {
+     "label": " ",
+     "cells": [
+      {
+       "v": "2",
+       "hl": true
+      },
+      {
+       "v": "4",
+       "hl": true
+      },
+      {
+       "v": "1",
+       "hl": true
+      },
+      {
+       "v": "5"
+      },
+      {
+       "v": "10"
+      }
+     ]
+    },
+    {
+     "label": " ",
+     "cells": [
+      {
+       "v": "6",
+       "hl": true
+      },
+      {
+       "v": "9",
+       "hl": true
+      },
+      {
+       "v": "8",
+       "hl": true
+      },
+      {
+       "v": "12"
+      },
+      {
+       "v": "18"
+      }
+     ]
+    },
+    {
+     "label": "medians",
+     "cells": [
+      {
+       "v": "11",
+       "hl": true
+      },
+      {
+       "v": "14",
+       "hl": true
+      },
+      {
+       "v": "17",
+       "hl": true
+      },
+      {
+       "v": "22"
+      },
+      {
+       "v": "27"
+      }
+     ]
+    },
+    {
+     "label": " ",
+     "cells": [
+      {
+       "v": "30"
+      },
+      {
+       "v": "21"
+      },
+      {
+       "v": "25"
+      },
+      {
+       "v": "28"
+      },
+      {
+       "v": "31"
+      }
+     ]
+    },
+    {
+     "label": " ",
+     "cells": [
+      {
+       "v": "35"
+      },
+      {
+       "v": "40"
+      },
+      {
+       "v": "33"
+      },
+      {
+       "v": "39"
+      },
+      {
+       "v": "38"
+      }
+     ]
+    }
+   ],
+   "caption": "25 items in 5 groups. Each column is one group, sorted, and the columns are ordered by their medians (middle row). The pivot is 17. The highlighted items must all be ≤ 17. In the same way, the 3 × 3 block at the bottom right must all be ≥ 17."
+  },
+  {
+   "t": "p",
+   "text": "At least half of the groups have a median that is not larger than the pivot. Each of these groups has 3 items that are not larger than the pivot: its median and the two items below it in value. So about 3n/10 items are surely on the small side, and in the same way about 3n/10 are on the large side. Whichever side we drop, at least about 3n/10 items go, and at most about 7n/10 remain."
+  },
+  {
+   "t": "formula",
+   "text": "T(n) ≤ T(n/5) + T(7n/10 + c) + O(n) = Θ(n)",
+   "where": "Groups of 5. It works because 1/5 + 7/10 = 9/10 < 1, so the level costs shrink. With groups of 3 the parts add up to 1/3 + 2/3 = 1, and this argument no longer gives Θ(n)."
+  },
+  {
+   "t": "p",
+   "text": "As a result, quicksort that uses this Θ(n) median as its pivot is Θ(n log n) in the worst case. In practice it is slower than a random pivot because of large constants."
+  },
+  {
+   "t": "h",
+   "text": "Fast power"
+  },
+  {
+   "t": "p",
+   "text": "To compute xⁿ, do not multiply n − 1 times. Use xⁿ = (x^⌊n/2⌋)², and multiply once more by x if n is odd."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Power",
+    "From",
+    "Multiplications"
+   ],
+   "rows": [
+    [
+     "x³",
+     "(x¹)²·x",
+     "2"
+    ],
+    [
+     "x⁶",
+     "(x³)²",
+     "1"
+    ],
+    [
+     "x¹³",
+     "(x⁶)²·x",
+     "2"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "So x¹³ takes 5 multiplications instead of 12. In general T(n) = T(n/2) + Θ(1) = Θ(log n) multiplications. Be careful: the half power must be computed **once** and stored. If the code calls `power(x, n/2) * power(x, n/2)`, the recurrence is 2T(n/2) + 1 = Θ(n)."
+  },
+  {
+   "t": "code",
+   "code": "power(x, n):\n  if (n == 0) return 1;\n  if (n == 1) return x;     // saves 2 multiplications\n  h = power(x, n/2);        // one call, integer division\n  if (n is even) return h * h;\n  return h * h * x;"
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**\"What is the order of this method?\"** Write a, b and the extra work, then solve T(n) = a·T(n/b) + extra. Count only the subproblems that are really solved.",
+    "**\"Best worst-case time to search in a special array?\"** Ask if O(1) work lets you drop a fixed fraction. If yes, Θ(log n). It cannot be better, because even a sorted array needs Ω(log n) comparisons. This fails if equal items are allowed: in a rotated array with repeated items, the comparison may not tell you which half to drop.",
+    "**\"Which method is faster?\"** Solve each recurrence first: compare n^(log_b a) with the extra work. When the two are equal, the answer gets one extra log factor. Then compare the results.",
+    "**\"Quicksort with this pivot rule\".** If the pivot always leaves a constant fraction on both sides and finding it costs O(n), the total is Θ(n log n) in the worst case.",
+    "**Counting inversions.** For small arrays, count larger items before each item. For theory questions, remember Θ(n log n) by merge sort."
+   ]
+  },
+  {
+   "t": "summary",
+   "items": [
+    "Divide and conquer splits a problem into independent smaller ones of the same kind, solves them by recursion and combines the answers.",
+    "Its time is T(n) = a·T(n/b) + divide cost + combine cost.",
+    "If the subproblems repeat, use dynamic programming instead.",
+    "If O(1) work drops a fixed fraction, the time is Θ(log n): binary search, minimum of a rotated array, peak and search in a bitonic array.",
+    "If Θ(size) work drops a fixed fraction, the time is Θ(n): quickselect with good splits.",
+    "Merge sort can count inversions in Θ(n log n): when an item of the right half is taken, add the number of items still left in the left half.",
+    "Maximum subarray: the best block is in the left half, in the right half, or crosses the middle. This gives 2T(n/2) + Θ(n) = Θ(n log n); dynamic programming needs only Θ(n).",
+    "Karatsuba uses 3 half-size products, Θ(n^1.585); Strassen uses 7 block products, Θ(n^2.81), and more additions.",
+    "The closest pair of points in a plane is found in Θ(n log n).",
+    "The k-th smallest item: quickselect is Θ(n) on average and Θ(n²) at worst; median of medians is Θ(n) at worst, because 1/5 + 7/10 < 1.",
+    "xⁿ needs Θ(log n) multiplications, but only if the half power is computed once and stored.",
+    "Main trap: two half-size problems do not always give n log n; it depends on the combine cost."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Check yourself"
+  },
+  {
+   "t": "check",
+   "q": "Method A: 6 subproblems of size n/2, linear extra work. Method B: 10 of size n/3, n² extra work. Method C: 4 of size n/2, n² extra work. Which is fastest for large n?",
+   "a": "A: n^(log₂ 6) ≈ n^2.585. B: log₃ 10 ≈ 2.096 > 2, so n^2.096. C: log₂ 4 = 2 equals the extra work, so n² log n. A log factor is smaller than n^0.096 for large n, so C is fastest, then B, then A."
+  },
+  {
+   "t": "check",
+   "q": "Does Strassen's method reduce the number of additions?",
+   "a": "No. It uses more additions. It reduces block multiplications from 8 to 7, and that changes the exponent."
+  },
+  {
+   "t": "check",
+   "q": "How many multiplications does the fast power method use for x¹⁰⁰?",
+   "a": "The chain is 1 → 3 → 6 → 12 → 25 → 50 → 100. There are 6 squarings, and 2 extra multiplications for the odd values 3 and 25. Total 8."
+  },
+  {
+   "t": "check",
+   "q": "Why is quickselect Θ(n) on average while quicksort is Θ(n log n)?",
+   "a": "Quickselect continues in only one side, so its level costs shrink like n, n/2, n/4, ... and add up to Θ(n). Quicksort must sort both sides, so every one of its Θ(log n) levels costs about n."
+  }
+ ]
+}

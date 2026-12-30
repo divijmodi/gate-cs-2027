@@ -1,0 +1,738 @@
+{
+ "id": "pds-stacks",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "The idea"
+  },
+  {
+   "t": "p",
+   "text": "Think of a pile of plates. You put a new plate on top, and you take the top plate first. A **stack** is a list that works like this: the last one in is the first one out (**LIFO**). There are three operations at one end, called the top. `push` adds an item, `pop` removes the top item, and `top` (or peek) reads it."
+  },
+  {
+   "t": "p",
+   "text": "Why is this useful? Many jobs must finish in the reverse order of their start. The function called last returns first. The bracket opened last closes first. The last edit is undone first. When you see \"the most recent open thing\", think of a stack. Depth-first search of a graph (go as deep as possible, then step back) is another example."
+  },
+  {
+   "t": "h",
+   "text": "A stack in an array"
+  },
+  {
+   "t": "p",
+   "text": "Keep an array and one index `top`, the position of the top item. An empty stack has top = -1. To push, increase top and then store. To pop, read and then decrease top. No other item moves, so each operation takes O(1). A push into a full stack is **overflow**. A pop from an empty stack is **underflow**."
+  },
+  {
+   "t": "cells",
+   "caption": "The array after push 5, push 8, push 3, pop. The value 3 may still be in the memory, but it is above top, so it is no longer part of the stack.",
+   "rows": [
+    {
+     "label": "s",
+     "cells": [
+      {
+       "v": "5",
+       "top": "0"
+      },
+      {
+       "hl": true,
+       "v": "8",
+       "top": "1"
+      },
+      {
+       "v": "(3)",
+       "top": "2"
+      },
+      {
+       "v": "",
+       "top": "3"
+      }
+     ]
+    },
+    {
+     "label": "",
+     "cells": [
+      {
+       "v": ""
+      },
+      {
+       "v": "top = 1"
+      },
+      {
+       "v": ""
+      },
+      {
+       "v": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "code",
+   "code": "#include <stdio.h>\n#define MAX 4\nint s[MAX], top = -1;\n\nint push(int x) {\n    if (top == MAX - 1) return 0;    /* overflow */\n    s[++top] = x;                    /* move up, then store */\n    return 1;\n}\nint pop(int *x) {\n    if (top == -1) return 0;         /* underflow */\n    *x = s[top--];                   /* read, then move down */\n    return 1;\n}"
+  },
+  {
+   "t": "p",
+   "text": "Some books let `top` be the next **free** position instead. Then an empty stack has top = 0, push is `s[top++] = x` and pop is `s[--top]`. Read the convention in the question before you count items."
+  },
+  {
+   "t": "p",
+   "text": "A stack can also be a **linked list**. Push inserts at the head and pop deletes at the head, so both are O(1), and there is no fixed maximum size. Using the tail of a singly linked list as the top would be bad: each pop would need the node before the last one, O(n)."
+  },
+  {
+   "t": "h",
+   "text": "Two stacks in one array"
+  },
+  {
+   "t": "p",
+   "text": "If one array must hold two stacks, let stack 1 grow from the left end and stack 2 from the right end. Then all free space is in the middle, and either stack can use it. The array is full only when the two tops are neighbours."
+  },
+  {
+   "t": "cells",
+   "caption": "Two stacks in one array of size 8. Stack 1 has top1 = 2 and stack 2 has top2 = 5. Two free places are left. The array is full when top1 + 1 = top2.",
+   "rows": [
+    {
+     "label": "",
+     "cells": [
+      {
+       "v": "A",
+       "top": "0"
+      },
+      {
+       "v": "B",
+       "top": "1"
+      },
+      {
+       "hl": true,
+       "v": "C",
+       "top": "2"
+      },
+      {
+       "v": "",
+       "top": "3"
+      },
+      {
+       "v": "",
+       "top": "4"
+      },
+      {
+       "hl": true,
+       "v": "Z",
+       "top": "5"
+      },
+      {
+       "v": "Y",
+       "top": "6"
+      },
+      {
+       "v": "X",
+       "top": "7"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Matching brackets"
+  },
+  {
+   "t": "p",
+   "text": "Read the text from left to right. Push each opening bracket. For each closing bracket, pop one item and check that it is the same kind. If the stack is empty when you need to pop, there is a closing bracket too many. The text is correct if every check succeeds and the stack is empty at the end. In `( [ ) ]`, the `)` finds `[` on top, so it is wrong. Counting is not enough: here each kind has one opening and one closing bracket, but the order is wrong."
+  },
+  {
+   "t": "code",
+   "code": "#include <stdio.h>\nint correct(const char *t) {\n    char s[100];                      /* at most 100 open brackets */\n    int top = -1;\n    for (; *t != '\\0'; t++) {\n        if (*t == '(' || *t == '[') s[++top] = *t;\n        else if (*t == ')' || *t == ']') {\n            char want = (*t == ')') ? '(' : '[';\n            if (top == -1 || s[top--] != want) return 0;\n        }\n    }\n    return top == -1;                 /* nothing left open */\n}\nint main(void) {\n    printf(\"%d %d %d\\n\", correct(\"a[(b)c]\"), correct(\"([)]\"), correct(\"(()\"));\n    return 0;\n}"
+  },
+  {
+   "t": "p",
+   "text": "The output is `1 0 0`. The second text has a wrong pair, and the third has one bracket left open at the end. The stack needs as many places as the deepest nesting, so n/2 is enough for a correct text of n brackets."
+  },
+  {
+   "t": "h",
+   "text": "Three ways to write an expression"
+  },
+  {
+   "t": "p",
+   "text": "We normally write the operator between its operands: a + b. This is **infix**. It needs precedence rules and brackets. In **postfix** the operator comes after its operands: a b +. In **prefix** it comes before: + a b. In both, the position alone fixes the meaning. No brackets and no precedence rules are needed. That makes them easy for a machine."
+  },
+  {
+   "t": "tree",
+   "caption": "The expression tree of a + b * (c - d). Visit left, right, node for postfix: a b c d - * +. Visit node, left, right for prefix: + a * b - c d.",
+   "root": {
+    "label": "+",
+    "shape": "box",
+    "children": [
+     {
+      "label": "a",
+      "shape": "box",
+      "_w": 46.6
+     },
+     {
+      "label": "*",
+      "shape": "box",
+      "hl": true,
+      "children": [
+       {
+        "label": "b",
+        "shape": "box",
+        "_w": 46.6
+       },
+       {
+        "label": "-",
+        "shape": "box",
+        "children": [
+         {
+          "label": "c",
+          "shape": "box",
+          "_w": 46.6
+         },
+         {
+          "label": "d",
+          "shape": "box",
+          "_w": 46.6
+         }
+        ],
+        "_w": 93.2
+       }
+      ],
+      "_w": 139.8
+     }
+    ],
+    "_w": 186.4
+   }
+  },
+  {
+   "t": "h",
+   "text": "Evaluating postfix"
+  },
+  {
+   "t": "p",
+   "text": "When you read an operator in postfix, its operands are the two values most recently produced. So a stack is the right tool: push each number; for an operator, pop two values, calculate, and push the result."
+  },
+  {
+   "t": "note",
+   "title": "Which operand is which?",
+   "text": "The right operand was pushed last, so it is popped **first**. For `6 2 /` you pop 2, then 6, and calculate 6 / 2 = 3. For + and * the order does not matter, but for - and / it does."
+  },
+  {
+   "t": "code",
+   "code": "#include <stdio.h>\n#include <ctype.h>\nint s[20], top = -1;\nvoid push(int x) { s[++top] = x; }\nint  pop(void)   { return s[top--]; }\nint main(void) {\n    const char *e = \"823*-42/+\";\n    for (; *e != '\\0'; e++) {\n        if (isdigit((unsigned char)*e)) push(*e - '0');\n        else {\n            int b = pop();          /* right operand */\n            int a = pop();          /* left operand  */\n            if (*e == '+') push(a + b);\n            if (*e == '-') push(a - b);\n            if (*e == '*') push(a * b);\n            if (*e == '/') push(a / b);\n        }\n    }\n    printf(\"%d\\n\", pop());\n    return 0;\n}"
+  },
+  {
+   "t": "example",
+   "title": "Postfix by hand (easy)",
+   "problem": "Evaluate 8 2 3 * - 4 2 / +, the expression used in the program. Write the stack with its top on the right.",
+   "steps": [
+    "Push 8, 2, 3. Stack: 8 2 3.",
+    "`*`: pop 3, pop 2, push 6. Stack: 8 6.",
+    "`-`: pop 6, pop 8, push 8 - 6 = 2. Stack: 2.",
+    "Push 4, 2. Stack: 2 4 2.",
+    "`/`: pop 2, pop 4, push 4 / 2 = 2. Stack: 2 2.",
+    "`+`: push 4. One value is left, and it is the answer. The stack never held more than 3 items."
+   ],
+   "answer": "4"
+  },
+  {
+   "t": "p",
+   "text": "For prefix, read from **right to left** and use the same method. But now the first popped value is the **left** operand."
+  },
+  {
+   "t": "h",
+   "text": "Infix to postfix"
+  },
+  {
+   "t": "p",
+   "text": "In postfix, the operands stay in the same order. Only the operators move. When you read an operator, you cannot write it yet, because its right operand has not been read. So it waits on a stack. The question is only: when may a waiting operator leave? When it takes its operands before the new operator."
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "Operand: write it to the output.",
+    "Opening bracket: push it.",
+    "Closing bracket: pop and write operators until the opening bracket. Remove that bracket and write no brackets.",
+    "Operator x: pop and write each operator on top that has **higher** precedence than x. If the top has **equal** precedence, pop it only when the operators are **left-associative**. Stop at an opening bracket. Then push x.",
+    "At the end, pop and write all that is left."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Why the difference for equal precedence? In a - b + c the first operator must act first, so - leaves before + is pushed. In a ^ b ^ c (power, right-associative) the second one must act first, so the first ^ has to wait."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Read",
+    "Operator stack (top right)",
+    "Output so far"
+   ],
+   "rows": [
+    [
+     "a",
+     "",
+     "a"
+    ],
+    [
+     "+",
+     "+",
+     "a"
+    ],
+    [
+     "b",
+     "+",
+     "a b"
+    ],
+    [
+     "*",
+     "+ *",
+     "a b"
+    ],
+    [
+     "(",
+     "+ * (",
+     "a b"
+    ],
+    [
+     "c",
+     "+ * (",
+     "a b c"
+    ],
+    [
+     "-",
+     "+ * ( -",
+     "a b c"
+    ],
+    [
+     "d",
+     "+ * ( -",
+     "a b c d"
+    ],
+    [
+     ")",
+     "+ *",
+     "a b c d -"
+    ],
+    [
+     "end",
+     "",
+     "a b c d - * +"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "This is the full conversion of a + b * (c - d). At `*` the top is `+`, which is lower, so it stays. At `)` only the operators above the bracket leave."
+  },
+  {
+   "t": "example",
+   "title": "Associativity matters (medium)",
+   "problem": "Convert a - b + c * d ^ e ^ f to postfix. ^ is highest and right-associative. The others have the usual rules.",
+   "steps": [
+    "Quick method: put in all brackets first. ^ from the right: d ^ (e ^ f). Then c * (...). Then - and + from the left: (a - b) + (c * (d ^ (e ^ f))).",
+    "Move each operator to its closing bracket, starting inside: e f ^, then d e f ^ ^, then c d e f ^ ^ *.",
+    "The left part is a b -.",
+    "Join them with +."
+   ],
+   "answer": "a b - c d e f ^ ^ * +"
+  },
+  {
+   "t": "p",
+   "text": "With numbers you see why this matters: 2 ^ 3 ^ 2 is 2 ^ 9 = 512 with right associativity, but 8 ^ 2 = 64 with left associativity. If a question gives its own precedence table, use that table and forget the normal one."
+  },
+  {
+   "t": "example",
+   "title": "A strange precedence table (GATE level)",
+   "problem": "In some language `-` is highest and right-associative, `+` is next and left-associative, and `*` is lowest and left-associative. Find the value of 2 * 9 - 4 - 1 + 3 * 2.",
+   "steps": [
+    "Bracket the highest operator first. The minus signs group from the right: 9 - (4 - 1) = 9 - 3 = 6.",
+    "The expression is now 2 * 6 + 3 * 2.",
+    "`+` is next: 6 + 3 = 9. Now 2 * 9 * 2.",
+    "`*` from the left: 18, then 36.",
+    "With the normal rules the answer would be 2·9 - 4 - 1 + 3·2 = 19, so forgetting the table costs the mark."
+   ],
+   "answer": "36"
+  },
+  {
+   "t": "p",
+   "text": "**Infix to prefix.** Put in all brackets, then move each operator to its **opening** bracket. For (a + b) * c - d / e the full form is (((a + b) * c) - (d / e)), and the prefix form is - * + a b c / d e. **Postfix to infix:** read from left to right with a stack of text pieces. For an operator pop two pieces and push \"(left operator right)\". For a b c - * : push a, b, c; `-` gives (b - c); `*` gives (a * (b - c))."
+  },
+  {
+   "t": "p",
+   "text": "**How big can the stacks get?** When you evaluate postfix, the stack holds values that still wait. a b c * + needs 3 places, but the equal-valued form b c * a + needs only 2. Count by going through the expression: +1 for an operand, -1 for a two-operand operator, and take the largest number seen. The expression is correct only if every operator finds at least two values and the final number is 1. The final number alone is not enough: a + b also ends at 1, but it is not postfix, because + finds only one value."
+  },
+  {
+   "t": "h",
+   "text": "Which output orders are possible?"
+  },
+  {
+   "t": "p",
+   "text": "The numbers 1, 2, ..., n are pushed in this order. Between pushes you may pop whenever you like, and a popped number goes to the output. Which orders can come out?"
+  },
+  {
+   "t": "p",
+   "text": "Suppose the next output must be v. Everything up to v must have been pushed. The smaller numbers that are not out yet are still in the stack, in increasing order with the **largest on top**. So after v comes out, those smaller numbers can only come out in decreasing order. If the order asks for a big number, later a small one, and later still a middle one, it is impossible, because the middle one is above the small one. That is the whole rule."
+  },
+  {
+   "t": "formula",
+   "text": "impossible exactly when there are positions i < j < k with  small = out[j] < middle = out[k] < big = out[i]",
+   "where": "One stack, inputs pushed in increasing order, no size limit, each item pushed and popped once. Pattern: big, small, middle (\"3-1-2\")."
+  },
+  {
+   "t": "cells",
+   "caption": "Producing 3 2 5 6 4 1 from the input 1 to 6. Each row is the stack (bottom on the left) just before a pop; the highlighted top is popped. The stack needs only 3 places.",
+   "rows": [
+    {
+     "label": "pop 3",
+     "cells": [
+      {
+       "v": "1"
+      },
+      {
+       "v": "2"
+      },
+      {
+       "hl": true,
+       "v": "3"
+      }
+     ]
+    },
+    {
+     "label": "pop 2",
+     "cells": [
+      {
+       "v": "1"
+      },
+      {
+       "hl": true,
+       "v": "2"
+      }
+     ]
+    },
+    {
+     "label": "pop 5",
+     "cells": [
+      {
+       "v": "1"
+      },
+      {
+       "v": "4"
+      },
+      {
+       "hl": true,
+       "v": "5"
+      }
+     ]
+    },
+    {
+     "label": "pop 6",
+     "cells": [
+      {
+       "v": "1"
+      },
+      {
+       "v": "4"
+      },
+      {
+       "hl": true,
+       "v": "6"
+      }
+     ]
+    },
+    {
+     "label": "pop 4",
+     "cells": [
+      {
+       "v": "1"
+      },
+      {
+       "hl": true,
+       "v": "4"
+      }
+     ]
+    },
+    {
+     "label": "pop 1",
+     "cells": [
+      {
+       "hl": true,
+       "v": "1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "example",
+   "title": "Possible or not (GATE level)",
+   "problem": "The input is 1 2 3 4 5. Which of these can one stack output: X = 2 4 3 5 1, Y = 4 5 3 1 2? What stack size does the possible one need?",
+   "steps": [
+    "X: push 1, 2; pop 2. Push 3, 4; pop 4, pop 3. Push 5; pop 5. Pop 1. It works. The largest stack was 1 3 4, so 3 places.",
+    "Y: push 1, 2, 3, 4; pop 4. Push 5; pop 5. Pop 3. The stack is now 1 2 with 2 on top, but Y wants 1.",
+    "Y contains 4, 1, 2: big, small, middle. So it is impossible."
+   ],
+   "answer": "X is possible with 3 places; Y is impossible"
+  },
+  {
+   "t": "h",
+   "text": "A stack with a small helper stack"
+  },
+  {
+   "t": "p",
+   "text": "In some questions the items are already in stack S1, and a second stack S2 with a **limited capacity** may hold items for a while. Allowed moves: top of S1 to S2, top of S2 back to S1, and pop from S1 to the output. Think of S1 and S2 as one line of items with a cut in it. The cut can move left and right, but at most \"capacity\" items may stand to the right of the cut."
+  },
+  {
+   "t": "formula",
+   "text": "an order is possible exactly when, for each item at the moment it is output, (items not yet output that were above it in S1) ≤ capacity of S2",
+   "where": "Only for these three moves, S2 empty at the start. The items above it must all wait in S2, and nothing else has to be there."
+  },
+  {
+   "t": "example",
+   "title": "Helper stack of size 2 (GATE level)",
+   "problem": "S1 holds 1, 2, 3, 4, 5 with 5 on top. S2 has room for 2. Which orders are possible: X = 3 5 4 2 1, Y = 4 2 1 3 5, Z = 3 1 2 4 5?",
+   "steps": [
+    "X: above 3 are 4, 5 (two, fine). Then 5: none. 4: none. 2: none. 1: none. Possible.",
+    "Y: above 4 is 5 (one). Above 2 are 3 and 5 (two). Above 1 are again 3 and 5 (two; 2 and 4 are already out). Then 3 with 5 above it, then 5. All are at most 2. Possible.",
+    "Z: above 3 are 4 and 5 (two, fine). Next is 1, but 2, 4 and 5 are still above it. That is three, more than 2. Impossible.",
+    "An order that starts with 2 would need 3, 4 and 5 in S2. Impossible."
+   ],
+   "answer": "X and Y are possible, Z is not"
+  },
+  {
+   "t": "h",
+   "text": "Counting the possible orders"
+  },
+  {
+   "t": "p",
+   "text": "Let S(n) be the number of possible orders. Look at when item 1 is popped. It is at the bottom, so everything pushed after it and before its pop must be out already. If 1 is the k-th output, then exactly 2, ..., k came out before it, in S(k-1) ways. The other n - k items come after it, in S(n-k) ways. So S(n) is the sum of S(k-1)·S(n-k) for k = 1 to n, with S(0) = 1. This is the rule of the **Catalan numbers**."
+  },
+  {
+   "t": "formula",
+   "text": "S(n) = C(2n, n) / (n + 1)  =  1, 2, 5, 14, 42, 132 for n = 1 to 6",
+   "where": "Same conditions as above. C(2n, n) is the number of ways to choose n items from 2n."
+  },
+  {
+   "t": "p",
+   "text": "For n = 3: C(6, 3)/4 = 20/4 = 5. Of the 6 orders, only 3 1 2 is impossible."
+  },
+  {
+   "t": "h",
+   "text": "Finding the minimum in O(1)"
+  },
+  {
+   "t": "p",
+   "text": "We want an operation MIN that gives the smallest item without searching. One variable `min` is not enough: when the minimum is popped, you do not know the next one. The solution uses the LIFO property. While an item is in the stack, everything **below** it is fixed. So with each item, store the minimum of itself and everything below it (or a pointer to that record)."
+  },
+  {
+   "t": "cells",
+   "caption": "Push 5, 3, 7, 2 with the stored minimum. MIN reads the value at the top: 2. After popping 2, the new top already knows the answer: 3.",
+   "unit": 60,
+   "rows": [
+    {
+     "label": "item",
+     "cells": [
+      {
+       "v": "5",
+       "top": "bottom"
+      },
+      {
+       "v": "3",
+       "top": ""
+      },
+      {
+       "v": "7",
+       "top": ""
+      },
+      {
+       "hl": true,
+       "v": "2",
+       "top": "top"
+      }
+     ]
+    },
+    {
+     "label": "min so far",
+     "cells": [
+      {
+       "v": "5"
+      },
+      {
+       "v": "3"
+      },
+      {
+       "v": "3"
+      },
+      {
+       "hl": true,
+       "v": "2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "A push compares the new item with the old stored minimum, which is one step. So push, pop and MIN all take O(1). The price is O(n) extra space."
+  },
+  {
+   "t": "h",
+   "text": "Next greater element"
+  },
+  {
+   "t": "p",
+   "text": "For each item of an array, find the first larger item to its right. Checking every pair costs O(n²). A stack does it in O(n): it holds the items that still wait for a larger one. When a new item x arrives, every smaller item on top has found its answer, x. Pop them all, then push x. An equal item is not larger, so it stays. So from bottom to top the waiting items never increase."
+  },
+  {
+   "t": "cells",
+   "caption": "Next greater element for 4, 2, 3, 8, 5. When 3 arrives it answers 2. When 8 arrives it answers 3 and 4. The items 8 and 5 never get an answer.",
+   "unit": 70,
+   "rows": [
+    {
+     "label": "item",
+     "cells": [
+      {
+       "v": "4",
+       "top": "0"
+      },
+      {
+       "v": "2",
+       "top": "1"
+      },
+      {
+       "v": "3",
+       "top": "2"
+      },
+      {
+       "v": "8",
+       "top": "3"
+      },
+      {
+       "v": "5",
+       "top": "4"
+      }
+     ]
+    },
+    {
+     "label": "stack after it",
+     "cells": [
+      {
+       "v": "4"
+      },
+      {
+       "v": "4 2"
+      },
+      {
+       "v": "4 3"
+      },
+      {
+       "v": "8"
+      },
+      {
+       "v": "8 5"
+      }
+     ]
+    },
+    {
+     "label": "next greater",
+     "cells": [
+      {
+       "v": "8"
+      },
+      {
+       "v": "3"
+      },
+      {
+       "v": "8"
+      },
+      {
+       "v": "none"
+      },
+      {
+       "v": "none"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "There is a loop inside a loop, but the time is still O(n), because each item is pushed once and popped at most once."
+  },
+  {
+   "t": "h",
+   "text": "A queue from two stacks"
+  },
+  {
+   "t": "p",
+   "text": "A **queue** gives items out in the order they came in. One stack reverses the order; two stacks reverse it twice, which restores it. Push new items on stack IN. To remove an item, pop from stack OUT. If OUT is empty, first move **all** items from IN to OUT."
+  },
+  {
+   "t": "p",
+   "text": "One removal can take O(n) time. But each item is pushed at most twice and popped at most twice in its life. So m operations, starting from an empty queue, take O(m) steps in total. We say O(1) **amortised**: the average over any sequence of operations is constant, even though a single one can be slow."
+  },
+  {
+   "t": "p",
+   "text": "The other direction, a stack made from queues, is explained in the chapter on queues."
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**Postfix or prefix value**: write the stack after every symbol. For postfix the first popped value is the right operand. Check at the end that exactly one value is left.",
+    "**Infix to postfix**: the quick way is full brackets, then move each operator to its closing bracket. Use the operator stack table if the question asks for the stack content at some moment.",
+    "**A new precedence table**: work through the levels from highest to lowest, and use the given direction on each level.",
+    "**Possible output orders of one stack (stack permutations)**: look for the pattern big, small, middle. It fails if the stack has a size limit or if a second stack may be used. Then simulate, or use the helper rule above.",
+    "**\"Which data structure gives MIN in O(1)?\"**: test each option by popping the minimum. If the next minimum must be searched, the option is wrong.",
+    "**Mixed push and pop sequences**: keep the stack as a line of numbers with the top on the right, and change it step by step. Do not skip steps."
+   ]
+  },
+  {
+   "t": "summary",
+   "items": [
+    "A stack is last in, first out; push, pop and top work at one end and take O(1).",
+    "In an array stack with top = index of the top item, empty is top = -1; a push into a full stack is overflow and a pop from an empty one is underflow.",
+    "Two stacks can share one array by growing from both ends; it is full when top1 + 1 = top2.",
+    "Postfix: push operands, and for an operator pop two values; the first popped is the right operand. Prefix is read from right to left, and then the first popped is the left operand.",
+    "Infix to postfix: pop waiting operators of higher precedence, and of equal precedence only if they are left-associative; `)` pops until `(`.",
+    "One stack with inputs 1..n in order cannot output the pattern big, small, middle.",
+    "The number of possible output orders is the Catalan number C(2n, n)/(n + 1): 1, 2, 5, 14, 42.",
+    "MIN in O(1) needs the minimum so far stored with every item, because one single variable fails after the minimum is popped.",
+    "Brackets are matched by pushing the opening ones and popping at each closing one; at the end the stack must be empty.",
+    "Two stacks make a queue with O(1) amortised cost, because each item is pushed and popped at most twice.",
+    "The next greater element of all items is found in O(n) with a stack of waiting items."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Check yourself"
+  },
+  {
+   "t": "check",
+   "q": "Evaluate the postfix expression 9 5 1 - 2 * -. How many items does the stack hold at most?",
+   "a": "Push 9, 5, 1. `-`: 5 - 1 = 4. Push 2. `*`: 4 · 2 = 8. `-`: 9 - 8 = 1. The answer is 1, and the stack holds at most 3 items."
+  },
+  {
+   "t": "check",
+   "q": "Convert a * b - (c + d) / e to postfix.",
+   "a": "With brackets: (a * b) - ((c + d) / e). Postfix: a b * c d + e / -."
+  },
+  {
+   "t": "check",
+   "q": "How many output orders are possible for the input 1, 2, 3, 4? How many of all orders are impossible?",
+   "a": "C(8, 4)/5 = 70/5 = 14 are possible. There are 4! = 24 orders, so 10 are impossible."
+  },
+  {
+   "t": "check",
+   "q": "Two stacks share an array of size 10. Stack 1 has 4 items. How many items can stack 2 hold at most?",
+   "a": "6. The free space in the middle can be used by either stack, so the limit is only the total of 10."
+  },
+  {
+   "t": "check",
+   "q": "Evaluate the prefix expression - 9 * 2 - 5 1.",
+   "a": "From the right: push 1, push 5. `-`: first popped is the left operand, so 5 - 1 = 4. Push 2. `*`: 2 · 4 = 8. Push 9. `-`: 9 - 8 = 1."
+  }
+ ]
+}

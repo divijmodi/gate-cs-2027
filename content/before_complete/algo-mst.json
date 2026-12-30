@@ -1,0 +1,618 @@
+{
+ "id": "algo-mst",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "The problem"
+  },
+  {
+   "t": "p",
+   "text": "You must connect six villages by cable. You know the cost of each possible link. Every village must be connected, directly or through others, and the total cost must be as small as possible. You would never build a cycle: removing one of its links still leaves everyone connected, and saves money. So the answer is a tree."
+  },
+  {
+   "t": "p",
+   "text": "A **spanning tree** of a connected undirected graph is a set of edges that joins all V vertices with no cycle. It always has exactly **V - 1 edges**. A **minimum spanning tree (MST)** is a spanning tree with the least total weight."
+  },
+  {
+   "t": "graph",
+   "caption": "A weighted graph. The highlighted edges are its MST, with weight 2 + 3 + 4 + 6 + 7 = 22.",
+   "nodes": [
+    {
+     "id": "A",
+     "label": "A",
+     "x": 0,
+     "y": 1
+    },
+    {
+     "id": "B",
+     "label": "B",
+     "x": 1.1,
+     "y": 0
+    },
+    {
+     "id": "C",
+     "label": "C",
+     "x": 1.1,
+     "y": 2
+    },
+    {
+     "id": "D",
+     "label": "D",
+     "x": 2.4,
+     "y": 0
+    },
+    {
+     "id": "E",
+     "label": "E",
+     "x": 2.4,
+     "y": 2
+    },
+    {
+     "id": "F",
+     "label": "F",
+     "x": 3.5,
+     "y": 1
+    }
+   ],
+   "edges": [
+    {
+     "from": "A",
+     "to": "B",
+     "label": "5",
+     "dir": false,
+     "hl": false
+    },
+    {
+     "from": "A",
+     "to": "C",
+     "label": "3",
+     "dir": false,
+     "hl": true
+    },
+    {
+     "from": "B",
+     "to": "C",
+     "label": "4",
+     "dir": false,
+     "hl": true
+    },
+    {
+     "from": "B",
+     "to": "D",
+     "label": "7",
+     "dir": false,
+     "hl": true
+    },
+    {
+     "from": "C",
+     "to": "D",
+     "label": "9",
+     "dir": false,
+     "hl": false
+    },
+    {
+     "from": "C",
+     "to": "E",
+     "label": "11",
+     "dir": false,
+     "hl": false
+    },
+    {
+     "from": "D",
+     "to": "E",
+     "label": "2",
+     "dir": false,
+     "hl": true
+    },
+    {
+     "from": "D",
+     "to": "F",
+     "label": "6",
+     "dir": false,
+     "hl": true
+    },
+    {
+     "from": "E",
+     "to": "F",
+     "label": "8",
+     "dir": false,
+     "hl": false
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Two simple facts help in many questions. Adding any other edge to a spanning tree creates exactly one cycle. Removing a tree edge splits the tree into exactly two parts."
+  },
+  {
+   "t": "h",
+   "text": "The two rules behind everything"
+  },
+  {
+   "t": "p",
+   "text": "A **cut** splits the vertices into two groups. An edge **crosses** the cut if its ends are in different groups."
+  },
+  {
+   "t": "note",
+   "title": "Cut property",
+   "text": "For any cut, a lightest crossing edge is in **some** MST. If it is the only lightest one, it is in **every** MST."
+  },
+  {
+   "t": "p",
+   "text": "**Why:** let e be the lightest edge across a cut and suppose an MST does not use it. Add e. This makes a cycle, and the cycle must cross the cut a second time by another edge f. Remove f. You again have a spanning tree. Its weight is not larger, because e ≤ f. If e is strictly lighter than f, the weight is smaller, so the first tree was not an MST at all."
+  },
+  {
+   "t": "graph",
+   "caption": "The cut {A, B, C} against {D, E, F}. Dashed edges cross it: 7, 9 and 11. The lightest, B–D 7, must be in the MST.",
+   "nodes": [
+    {
+     "id": "A",
+     "label": "A",
+     "x": 0,
+     "y": 1,
+     "hl": true
+    },
+    {
+     "id": "B",
+     "label": "B",
+     "x": 1.1,
+     "y": 0,
+     "hl": true
+    },
+    {
+     "id": "C",
+     "label": "C",
+     "x": 1.1,
+     "y": 2,
+     "hl": true
+    },
+    {
+     "id": "D",
+     "label": "D",
+     "x": 2.4,
+     "y": 0,
+     "hl": false
+    },
+    {
+     "id": "E",
+     "label": "E",
+     "x": 2.4,
+     "y": 2,
+     "hl": false
+    },
+    {
+     "id": "F",
+     "label": "F",
+     "x": 3.5,
+     "y": 1,
+     "hl": false
+    }
+   ],
+   "edges": [
+    {
+     "from": "A",
+     "to": "B",
+     "label": "5",
+     "dir": false,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "A",
+     "to": "C",
+     "label": "3",
+     "dir": false,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "B",
+     "to": "C",
+     "label": "4",
+     "dir": false,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "B",
+     "to": "D",
+     "label": "7",
+     "dir": false,
+     "dash": true,
+     "hl": true
+    },
+    {
+     "from": "C",
+     "to": "D",
+     "label": "9",
+     "dir": false,
+     "dash": true,
+     "hl": false
+    },
+    {
+     "from": "C",
+     "to": "E",
+     "label": "11",
+     "dir": false,
+     "dash": true,
+     "hl": false
+    },
+    {
+     "from": "D",
+     "to": "E",
+     "label": "2",
+     "dir": false,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "D",
+     "to": "F",
+     "label": "6",
+     "dir": false,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "E",
+     "to": "F",
+     "label": "8",
+     "dir": false,
+     "dash": false,
+     "hl": false
+    }
+   ]
+  },
+  {
+   "t": "note",
+   "title": "Cycle property",
+   "text": "If one edge is strictly the heaviest in some cycle, it is in **no** MST."
+  },
+  {
+   "t": "p",
+   "text": "**Why:** suppose a tree uses that edge. Remove it, and the tree splits into two parts. The rest of the cycle joins the two parts, so some lighter edge of the cycle can replace it. The tree gets cheaper. In the picture A–B (5) is the heaviest edge of the cycle A–B–C, so it is out."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "The lightest edge at a vertex v is a lightest edge across the cut {v} against the rest. If it is the only lightest one there, it is in every MST.",
+    "The **heaviest** edge at a vertex can still be in the MST. A **bridge** (an edge whose removal disconnects the graph) is always used, however heavy it is.",
+    "The **lightest** edge of a cycle need not be in any MST. It may be the heaviest edge of another cycle."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Kruskal’s algorithm"
+  },
+  {
+   "t": "p",
+   "text": "Kruskal looks at the whole graph. Sort all edges by weight. Take them one by one, and keep an edge only if it joins two **different components**. If its ends are already connected, it would close a cycle, so skip it. Stop after V - 1 edges."
+  },
+  {
+   "t": "example",
+   "title": "Kruskal, step by step",
+   "problem": "Run Kruskal on the first graph.",
+   "steps": [
+    "D–E (2): keep. Components: {A} {B} {C} {D, E} {F}.",
+    "A–C (3): keep. Components: {A, C} {B} {D, E} {F}.",
+    "B–C (4): keep. Components: {A, B, C} {D, E} {F}.",
+    "A–B (5): skip, both ends are already connected. Components: {A, B, C} {D, E} {F}.",
+    "D–F (6): keep. Components: {A, B, C} {D, E, F}.",
+    "B–D (7): keep. Components: {A, B, C, D, E, F}.",
+    "5 edges are kept, so stop. The edges of weight 8, 9 and 11 are not needed."
+   ],
+   "answer": "MST weight 2 + 3 + 4 + 6 + 7 = 22"
+  },
+  {
+   "t": "p",
+   "text": "**Why it is correct:** when an edge joins component X to another one, no lighter edge leaves X, because it would have been taken earlier. So the edge is lightest across the cut (X, rest), and the cut property makes it safe."
+  },
+  {
+   "t": "p",
+   "text": "To test \"same component?\" quickly, use **union-find**. Each component is a tree of pointers with a leader at the root. `find(x)` follows the pointers to the leader. `union` hangs one leader under the other. Two tricks keep it fast. **Union by rank** puts the shorter tree under the taller one. **Path compression** makes the vertices on the search path point straight to the leader. Together, each operation is almost O(1) on average over a sequence."
+  },
+  {
+   "t": "formula",
+   "text": "Kruskal: O(E log E) = O(E log V)",
+   "where": "Sorting costs the most. The two are equal in order because E ≤ V² in a simple graph, so log E ≤ 2 log V. If the edges are already sorted, the rest is almost linear in E."
+  },
+  {
+   "t": "h",
+   "text": "Prim’s algorithm"
+  },
+  {
+   "t": "p",
+   "text": "Prim grows **one tree** from a start vertex. For each vertex outside the tree, store its **key**: the weight of the lightest edge joining it to the tree. Again and again, add the vertex with the smallest key, and update the keys of its neighbours."
+  },
+  {
+   "t": "example",
+   "title": "Prim from A",
+   "problem": "Run Prim on the first graph, starting at A. Show the keys after each step.",
+   "steps": [
+    "Add A as the start. Keys outside: B 5, C 3, D ∞, E ∞, F ∞.",
+    "Add C by edge A–C. Keys outside: B 4, D 9, E 11, F ∞.",
+    "Add B by edge C–B. Keys outside: D 7, E 11, F ∞.",
+    "Add D by edge B–D. Keys outside: E 2, F 6.",
+    "Add E by edge D–E. Keys outside: F 6.",
+    "Add F by edge D–F. All vertices are in the tree."
+   ],
+   "answer": "Edges in order: A–C, C–B, B–D, D–E, D–F. Weight 3 + 4 + 7 + 2 + 6 = 22"
+  },
+  {
+   "t": "p",
+   "text": "Note how the key of B drops from 5 to 4 when C joins: C offers a cheaper link. Each step takes the lightest edge across the cut (tree, rest), so the cut property proves that Prim is correct too."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Prim with",
+    "Time",
+    "Good for"
+   ],
+   "rows": [
+    [
+     "Adjacency matrix and array of keys",
+     "O(V²)",
+     "dense graphs, E close to V²"
+    ],
+    [
+     "Lists and binary heap",
+     "O((V + E) log V)",
+     "sparse graphs"
+    ],
+    [
+     "Lists and Fibonacci heap",
+     "O(E + V log V)",
+     "best in theory"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "With an array, each of V steps scans V keys. With a binary heap there are V removals and up to E key changes, and each costs O(log V)."
+  },
+  {
+   "t": "note",
+   "title": "Which algorithm made this edge order?",
+   "text": "In Prim, the chosen edges always form **one connected tree**. In Kruskal the weights come in sorted order, and the edges may form several separate trees until late. The order 2, 3, 4, 6, 7 is Kruskal’s. The order 3, 4, 7, 2, 6 is Prim’s from A."
+  },
+  {
+   "t": "h",
+   "text": "One MST or many?"
+  },
+  {
+   "t": "p",
+   "text": "If all weights are **different**, the MST is unique: every tie in the proofs disappears. The opposite is not true. A graph with some equal weights can still have only one MST, for example when the graph is itself a tree."
+  },
+  {
+   "t": "p",
+   "text": "All MSTs of one graph have the **same sorted list of weights**. So Kruskal always uses the same number of edges of each weight, and only the choice among equal edges changes. This gives a counting method."
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "Take the weights in increasing order, one group of equal weights at a time.",
+    "Treat each component formed so far as a single point.",
+    "Count the ways to choose edges of this weight that join as much as possible without a cycle.",
+    "Multiply the counts of all groups."
+   ]
+  },
+  {
+   "t": "example",
+   "title": "Count the MSTs",
+   "problem": "Edges: A–B 1, B–C 1, A–C 1, B–D 2, C–D 2, C–E 3, D–E 3. How many MSTs are there?",
+   "steps": [
+    "Weight 1: a triangle A, B, C. Choose 2 of its 3 edges: 3 ways. Now {A, B, C} is one point.",
+    "Weight 2: B–D and C–D both join D to that point. They are parallel edges between the same two points. Choose 1 of 2: 2 ways.",
+    "Weight 3: C–E and D–E both join E to the big component. Choose 1 of 2: 2 ways.",
+    "3 × 2 × 2 = 12. Each MST weighs 1 + 1 + 2 + 3 = 7."
+   ],
+   "answer": "12"
+  },
+  {
+   "t": "graph",
+   "caption": "The graph of the counting example.",
+   "nodes": [
+    {
+     "id": "A",
+     "label": "A",
+     "x": 0,
+     "y": 0.6
+    },
+    {
+     "id": "B",
+     "label": "B",
+     "x": 1,
+     "y": 0
+    },
+    {
+     "id": "C",
+     "label": "C",
+     "x": 1,
+     "y": 1.2
+    },
+    {
+     "id": "D",
+     "label": "D",
+     "x": 2.1,
+     "y": 0
+    },
+    {
+     "id": "E",
+     "label": "E",
+     "x": 2.1,
+     "y": 1.2
+    }
+   ],
+   "edges": [
+    {
+     "from": "A",
+     "to": "B",
+     "label": "1",
+     "dir": false
+    },
+    {
+     "from": "B",
+     "to": "C",
+     "label": "1",
+     "dir": false
+    },
+    {
+     "from": "A",
+     "to": "C",
+     "label": "1",
+     "dir": false
+    },
+    {
+     "from": "B",
+     "to": "D",
+     "label": "2",
+     "dir": false
+    },
+    {
+     "from": "C",
+     "to": "D",
+     "label": "2",
+     "dir": false
+    },
+    {
+     "from": "C",
+     "to": "E",
+     "label": "3",
+     "dir": false
+    },
+    {
+     "from": "D",
+     "to": "E",
+     "label": "3",
+     "dir": false
+    }
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Is this edge in the MST?"
+  },
+  {
+   "t": "p",
+   "text": "You do not need the whole MST to decide about one edge u–v of weight w."
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "Look only at edges **lighter than w**. If they already connect u and v, the edge is in **no** MST.",
+    "Otherwise look at all other edges with weight **at most w**. If they do not connect u and v, the edge is in **every** MST.",
+    "Otherwise it is in **some** MSTs but not all."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "This is just Kruskal’s test. Step 1 asks if the edge would close a cycle when its turn comes. Step 2 asks if an equal edge could take its place."
+  },
+  {
+   "t": "example",
+   "title": "Range of a weight",
+   "problem": "Edges: P–Q 4, Q–R 6, R–S 3, Q–S 5, P–S 8, P–R x. For which integers x is P–R in every MST, and when is it in none?",
+   "steps": [
+    "Remove P–R. Find the path from P to R whose largest edge is as small as possible.",
+    "P–Q–S–R has edges 4, 5, 3, so its largest is 5. P–Q–R has largest 6. P–S–R has largest 8. The best is 5.",
+    "If x < 5, lighter edges do not connect P and R. The edge is in every MST.",
+    "If x = 5, there is a tie with Q–S. It is in some MSTs.",
+    "If x > 5, P and R are already connected by lighter edges. It is in none."
+   ],
+   "answer": "Every MST for x ≤ 4; some for x = 5; none for x ≥ 6"
+  },
+  {
+   "t": "p",
+   "text": "This shows a useful fact: the path between two vertices **inside an MST** has the smallest possible largest edge. It is called a **bottleneck** path. It is not always the shortest path. In the first graph, the MST path A–C–B–D–F costs 3 + 4 + 7 + 6 = 20, but A–B–D–F costs 5 + 7 + 6 = 18. The distance inside an MST is never **smaller** than the shortest distance in the graph, because every tree path is also a path of the graph."
+  },
+  {
+   "t": "h",
+   "text": "What changes the MST and what does not"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "Adding the same constant to every weight keeps the same MSTs. Every spanning tree has V - 1 edges, so all totals change by the same amount.",
+    "Any strictly increasing change, such as squaring positive weights, also keeps them. Kruskal uses only the **order** of the weights.",
+    "Negative weights cause no problem, for the same reason.",
+    "With different weights in a simple graph with at least 3 vertices, the **smallest and second smallest** edges are always in the MST, because two edges cannot form a cycle. The third smallest may close a triangle."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Counting all spanning trees"
+  },
+  {
+   "t": "p",
+   "text": "Sometimes the question ignores weights and asks for the number of spanning trees. Vertices are treated as labelled."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Graph",
+    "Number of spanning trees",
+    "Example"
+   ],
+   "rows": [
+    [
+     "Complete graph Kₙ",
+     "n^(n-2)",
+     "K₄: 16, K₅: 125"
+    ],
+    [
+     "Complete bipartite graph K(m, n)",
+     "m^(n-1) · n^(m-1)",
+     "K(2, 3): 2² · 3¹ = 12"
+    ],
+    [
+     "Cycle Cₙ",
+     "n (remove any one edge)",
+     "C₅: 5"
+    ],
+    [
+     "A tree",
+     "1",
+     "–"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "For any other small graph, use the **matrix tree theorem**. Write a matrix with the degree of each vertex on the diagonal and -1 for each edge. Delete one row and the same column. The determinant of what is left is the answer. For a square A–B–C–D with the diagonal A–C, delete A. The rows for B, C, D are (2, -1, 0), (-1, 3, -1), (0, -1, 2). The determinant is 2(6 - 1) + 1(-2 - 0) = 8."
+  },
+  {
+   "t": "h",
+   "text": "Check yourself"
+  },
+  {
+   "t": "check",
+   "q": "A connected graph has 10 vertices, and its MST weighs 40. Every weight is increased by 3. What is the new MST weight?",
+   "a": "The same tree is still an MST. It has 9 edges, so the new weight is 40 + 9 × 3 = 67."
+  },
+  {
+   "t": "check",
+   "q": "All edge weights are different. Can the heaviest edge of the whole graph be in the MST?",
+   "a": "Yes, if it is a bridge. If it lies on a cycle, it is the heaviest edge of that cycle and cannot be in the MST."
+  },
+  {
+   "t": "check",
+   "q": "Does an MST contain the shortest path between every two vertices?",
+   "a": "No. Take a triangle with weights 2, 2, 3. The MST uses the two edges of weight 2. The ends of the edge of weight 3 are then at distance 4 in the tree, not 3."
+  },
+  {
+   "t": "check",
+   "q": "An algorithm picks edges with weights 5, 1, 4 in this order. Can it be Kruskal? Can it be Prim?",
+   "a": "It cannot be Kruskal, which picks weights in non-decreasing order. It can be Prim: the start vertex may have 5 as its lightest edge, and lighter edges appear only after the next vertex joins."
+  },
+  {
+   "t": "check",
+   "q": "How many spanning trees does a triangle with one extra pendant edge have?",
+   "a": "The pendant edge is a bridge, so it is always used. The triangle gives 3 choices. Total 3."
+  }
+ ]
+}

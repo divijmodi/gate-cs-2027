@@ -1,0 +1,784 @@
+{
+ "id": "disc-functions",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "1. What a function is"
+  },
+  {
+   "t": "p",
+   "text": "A function is a machine: you put in one thing and get out exactly one thing. The same input always gives the same output. Formally, a **function** f: A → B is a relation from A to B in which **every** a ∈ A has **exactly one** partner f(a) ∈ B."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "A is the **domain**: every element of it must be used.",
+    "B is the **codomain**: the set where answers are allowed to be.",
+    "The **range** (or image of f) is the set of answers that really occur. It is a subset of B, and may be smaller."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Two things break the rule: an input with no output, and an input with two outputs. It is fine if two inputs share an output, and it is fine if some element of B is never used. These two \"fine\" cases lead to the two main properties."
+  },
+  {
+   "t": "note",
+   "title": "Well defined",
+   "text": "When inputs are given as classes or fractions, check that the answer does not depend on how the input is written. \"f(p/q) = p + q\" is not a function on ℚ, because 1/2 = 2/4 but 1 + 2 ≠ 2 + 4."
+  },
+  {
+   "t": "p",
+   "text": "Some names you will meet. The **identity function** sends every x to itself. A **constant function** sends every input to one fixed output. A **preimage** of b is any a with f(a) = b. So in a function every input has exactly one output, but an output can have no preimage, one, or many. **Floor** ⌊x⌋ is the largest integer ≤ x, and **ceiling** ⌈x⌉ is the smallest integer ≥ x: ⌊2.7⌋ = 2, ⌈2.7⌉ = 3, ⌊−2.7⌋ = −3."
+  },
+  {
+   "t": "p",
+   "text": "A function from an n-element set to {0, 1} is the same thing as a subset: 1 means \"in\", 0 means \"out\". It is called the **characteristic function** of the subset. This is why there are 2ⁿ of both."
+  },
+  {
+   "t": "h",
+   "text": "2. One-one, onto, bijective"
+  },
+  {
+   "t": "p",
+   "text": "**One-one (injective)**: different inputs give different outputs. No element of B is hit twice. To prove it, assume f(x) = f(y) and show x = y."
+  },
+  {
+   "t": "p",
+   "text": "**Onto (surjective)**: every element of B is hit at least once. The range equals the codomain. To prove it, take any y in B and find an x with f(x) = y."
+  },
+  {
+   "t": "p",
+   "text": "**Bijective**: both, so every element of B is hit exactly once. The function is a perfect pairing."
+  },
+  {
+   "t": "graph",
+   "gapX": 190,
+   "gapY": 60,
+   "nodes": [
+    {
+     "id": "l1",
+     "label": "1",
+     "x": 0,
+     "y": 0.5
+    },
+    {
+     "id": "l2",
+     "label": "2",
+     "x": 0,
+     "y": 1.5
+    },
+    {
+     "id": "l3",
+     "label": "3",
+     "x": 0,
+     "y": 2.5
+    },
+    {
+     "id": "ra",
+     "label": "a",
+     "x": 1,
+     "y": 0,
+     "hl": false
+    },
+    {
+     "id": "rb",
+     "label": "b",
+     "x": 1,
+     "y": 1,
+     "hl": false
+    },
+    {
+     "id": "rc",
+     "label": "c",
+     "x": 1,
+     "y": 2,
+     "hl": true
+    },
+    {
+     "id": "rd",
+     "label": "d",
+     "x": 1,
+     "y": 3,
+     "hl": false
+    }
+   ],
+   "edges": [
+    {
+     "from": "l1",
+     "to": "rb"
+    },
+    {
+     "from": "l2",
+     "to": "ra"
+    },
+    {
+     "from": "l3",
+     "to": "rd"
+    }
+   ],
+   "caption": "One-one but not onto. No two arrows meet, but c is never hit. This is possible because the right side is larger."
+  },
+  {
+   "t": "graph",
+   "gapX": 190,
+   "gapY": 60,
+   "nodes": [
+    {
+     "id": "l1",
+     "label": "1",
+     "x": 0,
+     "y": 0
+    },
+    {
+     "id": "l2",
+     "label": "2",
+     "x": 0,
+     "y": 1
+    },
+    {
+     "id": "l3",
+     "label": "3",
+     "x": 0,
+     "y": 2
+    },
+    {
+     "id": "l4",
+     "label": "4",
+     "x": 0,
+     "y": 3
+    },
+    {
+     "id": "ra",
+     "label": "a",
+     "x": 1,
+     "y": 0.5,
+     "hl": true
+    },
+    {
+     "id": "rb",
+     "label": "b",
+     "x": 1,
+     "y": 1.5,
+     "hl": false
+    },
+    {
+     "id": "rc",
+     "label": "c",
+     "x": 1,
+     "y": 2.5,
+     "hl": false
+    }
+   ],
+   "edges": [
+    {
+     "from": "l1",
+     "to": "ra"
+    },
+    {
+     "from": "l2",
+     "to": "ra"
+    },
+    {
+     "from": "l3",
+     "to": "rb"
+    },
+    {
+     "from": "l4",
+     "to": "rc"
+    }
+   ],
+   "caption": "Onto but not one-one. Everything on the right is hit, but a is hit twice, by 1 and 2."
+  },
+  {
+   "t": "p",
+   "text": "Count arrows. There is one arrow per element of A. If no two arrows meet, B needs at least |A| elements. If every element of B is hit, A needs at least |B| elements. So for finite sets:"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Type",
+    "Needs"
+   ],
+   "rows": [
+    [
+     "One-one",
+     "|A| ≤ |B|"
+    ],
+    [
+     "Onto",
+     "|A| ≥ |B|"
+    ],
+    [
+     "Bijective",
+     "|A| = |B|"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Now let |A| = |B| = n, finite. If f is one-one, its n arrows hit n different elements, which is all of B, so it is onto. If f is onto, n arrows cover n elements with none to spare, so it is one-one. So **for finite sets of equal size, one-one, onto and bijective mean the same thing**."
+  },
+  {
+   "t": "note",
+   "title": "Not for infinite sets",
+   "text": "Take ℕ = {0, 1, 2, ...}. f(x) = 2x from ℕ to ℕ is one-one but never hits 1. And f(x) = ⌊x/2⌋ from ℕ to ℕ is onto but sends both 0 and 1 to 0. (⌊ ⌋ means round down.)"
+  },
+  {
+   "t": "h",
+   "text": "2a. Using sizes to answer questions"
+  },
+  {
+   "t": "p",
+   "text": "A bijection between two finite sets says only one thing about their sizes: they are equal. So turn \"there is a bijection from X to Y\" into the equation |X| = |Y|, solve it, and then check that sets of those sizes really exist. For a union you know only a range: max(|A|, |B|) ≤ |A ∪ B| ≤ |A| + |B|."
+  },
+  {
+   "t": "example",
+   "title": "Sizes that allow a bijection",
+   "problem": "B has 2 elements and A is a non-empty finite set. For how many values of |A| is there a bijection from the power set P(A) to A × B?",
+   "steps": [
+    "Let |A| = n. Then |P(A)| = 2ⁿ and |A × B| = 2n.",
+    "A bijection exists exactly when 2ⁿ = 2n.",
+    "n = 1: 2 = 2, yes. n = 2: 4 = 4, yes. n = 3: 8 and 6, no.",
+    "From n = 3 on, 2ⁿ doubles each time and stays larger than 2n."
+   ],
+   "answer": "2 values: |A| = 1 and |A| = 2"
+  },
+  {
+   "t": "example",
+   "title": "Check the type carefully",
+   "problem": "Decide the type of (a) f: ℤ → ℤ, f(x) = 3x − 2, (b) g: ℝ → ℝ, g(x) = 3x − 2, (c) k: ℝ → ℝ, k(x) = x², (d) k with domain and codomain [0, ∞).",
+   "steps": [
+    "(a) 3x − 2 = 3y − 2 gives x = y: one-one. Is 0 hit? 3x = 2 has no integer solution. Not onto.",
+    "(b) Same rule, so one-one. For any y take x = (y + 2)/3, a real number. Onto. So bijective.",
+    "(c) k(1) = k(−1) = 1: not one-one. −1 is never hit: not onto.",
+    "(d) For x, y ≥ 0, x² = y² gives x = y: one-one. Any y ≥ 0 is hit by √y: onto. Bijective."
+   ],
+   "answer": "(a) one-one only, (b) bijective, (c) neither, (d) bijective"
+  },
+  {
+   "t": "p",
+   "text": "The same formula gives different answers. The type depends on the domain and codomain, so read those first."
+  },
+  {
+   "t": "h",
+   "text": "3. Counting functions"
+  },
+  {
+   "t": "p",
+   "text": "Let |A| = m and |B| = n. Sit in the chair of each input and choose its output."
+  },
+  {
+   "t": "cells",
+   "rows": [
+    {
+     "label": "input",
+     "cells": [
+      {
+       "v": "a₁",
+       "w": 1.4
+      },
+      {
+       "v": "a₂",
+       "w": 1.4
+      },
+      {
+       "v": "a₃",
+       "w": 1.4
+      }
+     ]
+    },
+    {
+     "label": "any function",
+     "cells": [
+      {
+       "v": "5 choices",
+       "w": 1.4
+      },
+      {
+       "v": "5 choices",
+       "w": 1.4
+      },
+      {
+       "v": "5 choices",
+       "w": 1.4
+      }
+     ]
+    },
+    {
+     "label": "one-one",
+     "cells": [
+      {
+       "v": "5 choices",
+       "w": 1.4,
+       "hl": true
+      },
+      {
+       "v": "4 choices",
+       "w": 1.4,
+       "hl": true
+      },
+      {
+       "v": "3 choices",
+       "w": 1.4,
+       "hl": true
+      }
+     ]
+    }
+   ],
+   "caption": "Functions from a set of m = 3 to a set of n = 5. Without a rule: 5·5·5 = 125. If outputs may not repeat, each choice removes one option: 5·4·3 = 60."
+  },
+  {
+   "t": "formula",
+   "text": "all functions A → B: nᵐ\none-one functions: n(n−1)...(n−m+1) = n!/(n−m)!\nbijections (m = n): n!",
+   "where": "|A| = m, |B| = n. The one-one count is for m ≤ n; if m > n it is 0."
+  },
+  {
+   "t": "note",
+   "title": "Which is the base?",
+   "text": "Codomain to the power of domain: |B|^|A|. From 3 inputs to 5 outputs it is 5³ = 125, not 3⁵ = 243."
+  },
+  {
+   "t": "h",
+   "text": "3a. Onto functions by inclusion-exclusion"
+  },
+  {
+   "t": "p",
+   "text": "Onto is harder, because \"every output is used\" is a condition on all inputs together. So count the bad functions, those that miss something, and subtract."
+  },
+  {
+   "t": "p",
+   "text": "Start from all nᵐ functions. Functions that miss one fixed element of B use only n − 1 outputs, so there are (n−1)ᵐ of them, and there are C(n,1) ways to choose the missed element. Subtracting these removes functions that miss two elements twice, so add back C(n,2)(n−2)ᵐ, and so on with alternating signs."
+  },
+  {
+   "t": "formula",
+   "text": "onto functions = Σ (k = 0 to n) (−1)ᵏ · C(n,k) · (n−k)ᵐ",
+   "where": "|A| = m ≥ 1, |B| = n ≥ 1. If m < n the sum becomes 0, as it must. k is the number of outputs you force to be missed."
+  },
+  {
+   "t": "p",
+   "text": "Two special cases are worth remembering for m ≥ 1. For n = 2: 2ᵐ − 2 (remove the two constant functions). For n = 3: 3ᵐ − 3·2ᵐ + 3."
+  },
+  {
+   "t": "example",
+   "title": "Onto, computed in two ways",
+   "problem": "Five different tasks are assigned to processors so that no processor is idle. Count the assignments for (a) 3 processors, (b) 4 processors.",
+   "steps": [
+    "Each task goes to exactly one processor: a function from 5 tasks to processors. \"None idle\" means onto.",
+    "(a) 3⁵ − 3·2⁵ + 3·1⁵ = 243 − 96 + 3 = 150.",
+    "(b) 4⁵ − 4·3⁵ + 6·2⁵ − 4·1⁵ = 1024 − 972 + 192 − 4 = 240.",
+    "Check (b) directly: with 5 tasks on 4 processors, exactly one processor gets 2 tasks. Choose the pair in C(5,2) = 10 ways, then give the 4 groups to 4 processors in 4! = 24 ways. 10·24 = 240."
+   ],
+   "answer": "(a) 150, (b) 240"
+  },
+  {
+   "t": "p",
+   "text": "The check shows a second view. An onto function first **splits** A into n non-empty groups and then **labels** the groups with the elements of B in n! ways. The number of splits is called a Stirling number of the second kind, S(m,n). So onto functions = n!·S(m,n)."
+  },
+  {
+   "t": "p",
+   "text": "The numbers S(m,n) come from a simple rule: the last element is alone in its group, or it joins one of the n groups of the others. So S(m,n) = S(m−1, n−1) + n·S(m−1, n). Start with S(m,1) = 1 and S(m,m) = 1; for n > m the value is 0."
+  },
+  {
+   "t": "table",
+   "head": [
+    "m",
+    "S(m,1)",
+    "S(m,2)",
+    "S(m,3)",
+    "S(m,4)"
+   ],
+   "rows": [
+    [
+     "3",
+     "1",
+     "3",
+     "1",
+     "0"
+    ],
+    [
+     "4",
+     "1",
+     "7",
+     "6",
+     "1"
+    ],
+    [
+     "5",
+     "1",
+     "15",
+     "25",
+     "10"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Check with the example: 3!·S(5,3) = 6·25 = 150 and 4!·S(5,4) = 24·10 = 240."
+  },
+  {
+   "t": "h",
+   "text": "4. Composition"
+  },
+  {
+   "t": "p",
+   "text": "**f∘g** means f(g(x)): apply g first, then f. The name is written from outside to inside, so the function on the right acts first. If g: A → B and f: B → C, then f∘g: A → C. Composition is associative, but in general f∘g ≠ g∘f. With f(x) = x + 1 and g(x) = 2x: f(g(x)) = 2x + 1, while g(f(x)) = 2x + 2."
+  },
+  {
+   "t": "graph",
+   "gapX": 170,
+   "gapY": 62,
+   "nodes": [
+    {
+     "id": "1",
+     "label": "1",
+     "x": 0,
+     "y": 0.5
+    },
+    {
+     "id": "2",
+     "label": "2",
+     "x": 0,
+     "y": 1.5
+    },
+    {
+     "id": "p",
+     "label": "p",
+     "x": 1,
+     "y": 0
+    },
+    {
+     "id": "q",
+     "label": "q",
+     "x": 1,
+     "y": 1
+    },
+    {
+     "id": "r",
+     "label": "r",
+     "x": 1,
+     "y": 2,
+     "hl": true
+    },
+    {
+     "id": "u",
+     "label": "u",
+     "x": 2,
+     "y": 0.5
+    },
+    {
+     "id": "v",
+     "label": "v",
+     "x": 2,
+     "y": 1.5
+    }
+   ],
+   "edges": [
+    {
+     "from": "1",
+     "to": "p",
+     "label": "g"
+    },
+    {
+     "from": "2",
+     "to": "q",
+     "label": "g"
+    },
+    {
+     "from": "p",
+     "to": "u",
+     "label": "f"
+    },
+    {
+     "from": "q",
+     "to": "v",
+     "label": "f"
+    },
+    {
+     "from": "r",
+     "to": "v",
+     "label": "f"
+    }
+   ],
+   "caption": "g goes from left to middle, f from middle to right. The composition 1 → u, 2 → v is a bijection. But g is not onto (it misses r), and f is not one-one (q and r both go to v)."
+  },
+  {
+   "t": "p",
+   "text": "This one picture tells you what a composition can and cannot prove."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "If f∘g is **one-one**, then g (inner) is one-one. Reason: if g already merged two inputs, f could never separate them again.",
+    "If f∘g is **onto**, then f (outer) is onto. Reason: every final answer comes out of f.",
+    "Nothing else is forced. The picture shows a bijective f∘g where g is not onto and f is not one-one.",
+    "In the other direction all is well: one-one after one-one is one-one, and onto after onto is onto."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "On infinite sets this happens even with one set. Take ℕ, g(x) = 2x and f(x) = ⌊x/2⌋. Then f(g(x)) = x, a perfect bijection. But g is not onto (it misses all odd numbers) and f is not one-one (0 and 1 both go to 0)."
+  },
+  {
+   "t": "note",
+   "title": "Memory line",
+   "text": "**One-one goes inside, onto goes outside.**"
+  },
+  {
+   "t": "h",
+   "text": "5. Inverse functions"
+  },
+  {
+   "t": "p",
+   "text": "Reverse all arrows of f. When is the result a function from B to A? Every element of B must have an arrow (f onto), and only one (f one-one). So **f⁻¹ exists exactly when f is a bijection**."
+  },
+  {
+   "t": "formula",
+   "text": "(f∘g)⁻¹ = g⁻¹∘f⁻¹",
+   "where": "f and g bijections. You put on socks (g), then shoes (f). To undo, take off the shoes first, then the socks."
+  },
+  {
+   "t": "example",
+   "title": "Inverse with remainders",
+   "problem": "f: {0, 1, ..., 6} → {0, 1, ..., 6}, f(x) = (2x + 3) mod 7. Show that f is a bijection and find f⁻¹.",
+   "steps": [
+    "Solve y = 2x + 3 (mod 7) for x. First 2x = y − 3 = y + 4 (mod 7).",
+    "To undo \"times 2\", find a number whose product with 2 leaves remainder 1: 2·4 = 8 = 1 (mod 7).",
+    "Multiply by 4: x = 4(y + 4) (mod 7) = 4y + 16 = 4y + 2 (mod 7).",
+    "Each y gives exactly one x, so f is a bijection.",
+    "Test: f(5) = 13 mod 7 = 6, and f⁻¹(6) = 26 mod 7 = 5. Correct."
+   ],
+   "answer": "f⁻¹(y) = (4y + 2) mod 7"
+  },
+  {
+   "t": "h",
+   "text": "6. Images and inverse images of sets"
+  },
+  {
+   "t": "p",
+   "text": "For X ⊆ A, the **image** f(X) is the set of all f(x) with x ∈ X. For Y ⊆ B, the **inverse image** f⁻¹(Y) is the set of all x ∈ A with f(x) ∈ Y. The inverse image exists for **every** function. It does not need an inverse function."
+  },
+  {
+   "t": "p",
+   "text": "Images respect union: f(X ∪ Y) = f(X) ∪ f(Y). Intersection is the trap. Take f(x) = x², X = {−2}, Y = {2}. Then X ∩ Y = ∅, so f(X ∩ Y) = ∅. But f(X) ∩ f(Y) = {4}. Two different inputs met at the same output."
+  },
+  {
+   "t": "formula",
+   "text": "f(X ∩ Y) ⊆ f(X) ∩ f(Y)",
+   "where": "Always. Equality for all X, Y holds exactly when f is one-one, because then different inputs never meet."
+  },
+  {
+   "t": "p",
+   "text": "Inverse images respect everything: f⁻¹(X ∩ Y) = f⁻¹(X) ∩ f⁻¹(Y), and the same for ∪ and complement. The reason is that each x has only one output, so the question \"is f(x) in Y?\" has one clear answer."
+  },
+  {
+   "t": "h",
+   "text": "7. Counting functions with extra rules"
+  },
+  {
+   "t": "p",
+   "text": "Harder questions add a rule. First ask whether the rule speaks about each input alone. If so, multiply the choices. For f from {1,2,3,4} to itself with f(x) ≠ x for every x, each input has 3 choices, so 3⁴ = 81. If the rule links inputs, look for the shape of the function first."
+  },
+  {
+   "t": "p",
+   "text": "**Functions that keep order.** Let f go from {1, ..., m} to {1, ..., n}. f is **strictly increasing** if x < y gives f(x) < f(y). Then f is fixed as soon as you know which m values it uses, because they must be used in order: C(n, m) functions. f is **non-decreasing** if x < y gives f(x) ≤ f(y). Now values may repeat. You only choose how often each of the n values is used, which is stars and bars (see the counting chapter): C(m+n−1, m)."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Rule for f: 3 elements → 5 elements",
+    "Count"
+   ],
+   "rows": [
+    [
+     "any function",
+     "5³ = 125"
+    ],
+    [
+     "one-one",
+     "5·4·3 = 60"
+    ],
+    [
+     "strictly increasing",
+     "C(5,3) = 10"
+    ],
+    [
+     "non-decreasing",
+     "C(7,3) = 35"
+    ],
+    [
+     "onto",
+     "0, because 3 < 5"
+    ]
+   ]
+  },
+  {
+   "t": "example",
+   "title": "Functions with f(f(x)) = f(x)",
+   "problem": "How many functions f: {1,2,3,4} → {1,2,3,4} satisfy f(f(x)) = f(x) for all x?",
+   "steps": [
+    "Let y = f(x) be any output. The rule says f(y) = y. So every element of the range is a fixed point.",
+    "Choose the range first. Say it has k elements: C(4,k) ways. These k elements map to themselves.",
+    "Each of the other 4 − k elements may map to any of the k range elements: k^(4−k) ways.",
+    "k = 1: 4·1³ = 4. k = 2: 6·2² = 24. k = 3: 4·3¹ = 12. k = 4: 1·4⁰ = 1.",
+    "Add: 4 + 24 + 12 + 1 = 41."
+   ],
+   "answer": "41"
+  },
+  {
+   "t": "graph",
+   "gapX": 110,
+   "gapY": 85,
+   "nodes": [
+    {
+     "id": "1",
+     "label": "1",
+     "x": 0,
+     "y": 0
+    },
+    {
+     "id": "2",
+     "label": "2",
+     "x": 1.5,
+     "y": 0,
+     "hl": true
+    },
+    {
+     "id": "3",
+     "label": "3",
+     "x": 3,
+     "y": 0
+    },
+    {
+     "id": "4",
+     "label": "4",
+     "x": 4.2,
+     "y": 0,
+     "hl": true
+    }
+   ],
+   "edges": [
+    {
+     "from": "1",
+     "to": "2"
+    },
+    {
+     "from": "3",
+     "to": "2"
+    },
+    {
+     "from": "2",
+     "to": "2"
+    },
+    {
+     "from": "4",
+     "to": "4"
+    }
+   ],
+   "caption": "One such function, with range {2, 4}. The range elements have loops, and everything else jumps straight onto a loop."
+  },
+  {
+   "t": "h",
+   "text": "8. Mistakes to avoid"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "Writing mⁿ for the number of functions. The codomain size is the base.",
+    "Using \"one-one means onto\" for infinite sets.",
+    "Thinking f∘g onto makes g onto. Only f must be onto.",
+    "Reading f∘g as \"f first\". It is g first."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Question type",
+    "Shortest safe steps",
+    "When it fails"
+   ],
+   "rows": [
+    [
+     "One-one, onto or bijective?",
+     "Read domain and codomain. One-one: solve f(x) = f(y). Onto: solve f(x) = y for x",
+     "The same formula changes type when the sets change"
+    ],
+    [
+     "What does f∘g force?",
+     "One-one goes to the inner function, onto to the outer. Kill other options with a tiny picture",
+     "On finite sets of equal size more is true"
+    ],
+    [
+     "How many functions?",
+     "Each input chooses: |codomain|^|domain|. One-one: falling product",
+     "Onto: use inclusion-exclusion or n!·S(m,n)"
+    ],
+    [
+     "A bijection is given",
+     "Write \"sizes are equal\" and solve; then check that such sets exist",
+     "Equal size does not mean equal sets. For infinite sets even a proper subset can have the same size"
+    ],
+    [
+     "A rule like f(f(x)) = x",
+     "Find the shape first (fixed points, swaps, loops), then count shapes",
+     "Do not multiply choices when inputs depend on each other"
+    ],
+    [
+     "Images of sets",
+     "∪ is safe. For ∩ of images use only ⊆",
+     "Equality for ∩ needs one-one"
+    ]
+   ]
+  },
+  {
+   "t": "summary",
+   "items": [
+    "A function f: A → B gives every element of A exactly one output in B. The range is the set of outputs that occur.",
+    "One-one: different inputs, different outputs. Onto: every element of B is hit. Bijective: both.",
+    "Finite sets: one-one needs |A| ≤ |B|, onto needs |A| ≥ |B|, bijective needs |A| = |B|.",
+    "If |A| = |B| is finite, one-one, onto and bijective are the same thing. For infinite sets this fails.",
+    "With |A| = m and |B| = n: nᵐ functions, n!/(n−m)! one-one functions, n! bijections when m = n.",
+    "Onto functions: Σ (−1)ᵏ C(n,k)(n−k)ᵐ = n!·S(m,n). For m ≥ 1: with n = 2 it is 2ᵐ − 2, with n = 3 it is 3ᵐ − 3·2ᵐ + 3.",
+    "f∘g means g first, then f. If f∘g is one-one, g is one-one. If f∘g is onto, f is onto. Nothing else is forced.",
+    "f has an inverse function exactly when it is a bijection, and (f∘g)⁻¹ = g⁻¹∘f⁻¹.",
+    "f(X ∪ Y) = f(X) ∪ f(Y), but f(X ∩ Y) is only a subset of f(X) ∩ f(Y). Inverse images respect ∪, ∩ and complement.",
+    "The type of a function depends on its domain and codomain, not only on its formula."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Check yourself"
+  },
+  {
+   "t": "check",
+   "q": "How many functions from a 5-element set to a 3-element set have a range of exactly 2 elements?",
+   "a": "Choose the range: C(3,2) = 3. Onto functions from 5 elements to that pair: 2⁵ − 2 = 30. Total 90."
+  },
+  {
+   "t": "check",
+   "q": "f∘g is a bijection from A to A, and A is finite, with f, g: A → A. Are f and g bijections?",
+   "a": "Yes. g is one-one and f is onto. On a finite set of equal size, each of these already means bijective. On an infinite A it can fail."
+  },
+  {
+   "t": "check",
+   "q": "How many functions f on {1, 2, 3, 4} satisfy f(f(x)) = x for all x?",
+   "a": "f must be its own inverse, so elements are fixed or swapped in pairs. No swap: 1. One swap: C(4,2) = 6. Two swaps: 3. Total 10."
+  },
+  {
+   "t": "check",
+   "q": "Is it always true that X ⊆ f⁻¹(f(X))? When is it equal for all X?",
+   "a": "Yes: if x ∈ X then f(x) ∈ f(X), so x is in the inverse image. It can be larger when an element outside X has the same output as one inside. It is equal for all X exactly when f is one-one."
+  },
+  {
+   "t": "check",
+   "q": "How many functions from {1, 2, 3, 4} to {0, 1} send at least one element to 1?",
+   "a": "All functions: 2⁴ = 16. Only the constant 0 sends nothing to 1. So 15. (These are the non-empty subsets.)"
+  }
+ ]
+}

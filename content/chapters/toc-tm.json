@@ -1,0 +1,713 @@
+{
+ "id": "toc-tm",
+ "blocks": [
+  {
+   "t": "h",
+   "text": "Why we need a stronger machine"
+  },
+  {
+   "t": "p",
+   "text": "A pushdown automaton can use only the top of its stack. It cannot check aⁿbⁿcⁿ. A **Turing machine (TM)** removes this limit: it has a finite control and a **tape** without end, which it may read, write and move over in both directions. This simple machine can do everything that a normal computer program can do. That belief is called the **Church-Turing thesis**. So if no Turing machine can solve a problem, no program can. This chapter is about where that border lies."
+  },
+  {
+   "t": "h",
+   "text": "How a Turing machine works"
+  },
+  {
+   "t": "p",
+   "text": "At the start the input stands on the tape, all other cells are blank (written ␣), and the head is on the first input symbol. In one move the machine reads the cell under the head, writes a symbol there, moves the head one cell left (L) or right (R), and changes state. We write `a / X, R`: if you read a, write X and go right. Entering the **accept** or **reject** state stops the machine at once. If no move is given for the state and the symbol, the next step takes the machine into the reject state."
+  },
+  {
+   "t": "p",
+   "text": "So there are **three** possible results: accept, reject, or **run forever** (loop). The third one is the source of all the difficulties below."
+  },
+  {
+   "t": "p",
+   "text": "Here is a machine for {aⁿbⁿ : n ≥ 1}. Idea: cross off one a (write X), run right to the first b, cross it off (write Y), come back, and repeat. At the end only crossed-off symbols may be left."
+  },
+  {
+   "t": "graph",
+   "nodes": [
+    {
+     "id": "0",
+     "label": "q0",
+     "x": 0,
+     "y": 0,
+     "shape": "circle",
+     "double": false,
+     "start": true,
+     "hl": false
+    },
+    {
+     "id": "1",
+     "label": "q1",
+     "x": 2,
+     "y": 0,
+     "shape": "circle",
+     "double": false,
+     "start": false,
+     "hl": false
+    },
+    {
+     "id": "2",
+     "label": "q2",
+     "x": 3.6,
+     "y": 1.3,
+     "shape": "circle",
+     "double": false,
+     "start": false,
+     "hl": false
+    },
+    {
+     "id": "3",
+     "label": "q3",
+     "x": 1.1,
+     "y": 1.6,
+     "shape": "circle",
+     "double": false,
+     "start": false,
+     "hl": false
+    },
+    {
+     "id": "4",
+     "label": "yes",
+     "x": -0.7,
+     "y": 1.6,
+     "shape": "circle",
+     "double": true,
+     "start": false,
+     "hl": false
+    }
+   ],
+   "edges": [
+    {
+     "from": "0",
+     "to": "1",
+     "label": "a / X, R",
+     "dir": true,
+     "curve": 0,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "1",
+     "to": "1",
+     "label": "a / a, R;  Y / Y, R",
+     "dir": true,
+     "curve": 0,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "1",
+     "to": "2",
+     "label": "b / Y, L",
+     "dir": true,
+     "curve": 0,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "2",
+     "to": "2",
+     "label": "a / a, L;  Y / Y, L",
+     "dir": true,
+     "curve": 0,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "2",
+     "to": "0",
+     "label": "X / X, R",
+     "dir": true,
+     "curve": 0,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "0",
+     "to": "3",
+     "label": "Y / Y, R",
+     "dir": true,
+     "curve": 0,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "3",
+     "to": "3",
+     "label": "Y / Y, R",
+     "dir": true,
+     "curve": 0,
+     "dash": false,
+     "hl": false
+    },
+    {
+     "from": "3",
+     "to": "4",
+     "label": "␣ / ␣, R",
+     "dir": true,
+     "curve": 0,
+     "dash": false,
+     "hl": false
+    }
+   ],
+   "caption": "Turing machine for aⁿbⁿ. A missing move means reject.",
+   "gapY": 110
+  },
+  {
+   "t": "cells",
+   "tight": false,
+   "rows": [
+    {
+     "label": "step 0, q0",
+     "cells": [
+      {
+       "v": "a",
+       "hl": true
+      },
+      {
+       "v": "a",
+       "hl": false
+      },
+      {
+       "v": "b",
+       "hl": false
+      },
+      {
+       "v": "b",
+       "hl": false
+      },
+      {
+       "v": "␣",
+       "hl": false
+      },
+      {
+       "v": "␣",
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "step 3, q2",
+     "cells": [
+      {
+       "v": "X",
+       "hl": false
+      },
+      {
+       "v": "a",
+       "hl": true
+      },
+      {
+       "v": "Y",
+       "hl": false
+      },
+      {
+       "v": "b",
+       "hl": false
+      },
+      {
+       "v": "␣",
+       "hl": false
+      },
+      {
+       "v": "␣",
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "step 5, q0",
+     "cells": [
+      {
+       "v": "X",
+       "hl": false
+      },
+      {
+       "v": "a",
+       "hl": true
+      },
+      {
+       "v": "Y",
+       "hl": false
+      },
+      {
+       "v": "b",
+       "hl": false
+      },
+      {
+       "v": "␣",
+       "hl": false
+      },
+      {
+       "v": "␣",
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "step 8, q2",
+     "cells": [
+      {
+       "v": "X",
+       "hl": false
+      },
+      {
+       "v": "X",
+       "hl": false
+      },
+      {
+       "v": "Y",
+       "hl": true
+      },
+      {
+       "v": "Y",
+       "hl": false
+      },
+      {
+       "v": "␣",
+       "hl": false
+      },
+      {
+       "v": "␣",
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "step 10, q0",
+     "cells": [
+      {
+       "v": "X",
+       "hl": false
+      },
+      {
+       "v": "X",
+       "hl": false
+      },
+      {
+       "v": "Y",
+       "hl": true
+      },
+      {
+       "v": "Y",
+       "hl": false
+      },
+      {
+       "v": "␣",
+       "hl": false
+      },
+      {
+       "v": "␣",
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "step 11, q3",
+     "cells": [
+      {
+       "v": "X",
+       "hl": false
+      },
+      {
+       "v": "X",
+       "hl": false
+      },
+      {
+       "v": "Y",
+       "hl": false
+      },
+      {
+       "v": "Y",
+       "hl": true
+      },
+      {
+       "v": "␣",
+       "hl": false
+      },
+      {
+       "v": "␣",
+       "hl": false
+      }
+     ]
+    },
+    {
+     "label": "step 13, yes",
+     "cells": [
+      {
+       "v": "X",
+       "hl": false
+      },
+      {
+       "v": "X",
+       "hl": false
+      },
+      {
+       "v": "Y",
+       "hl": false
+      },
+      {
+       "v": "Y",
+       "hl": false
+      },
+      {
+       "v": "␣",
+       "hl": false
+      },
+      {
+       "v": "␣",
+       "hl": true
+      }
+     ]
+    }
+   ],
+   "caption": "Tape contents while reading aabb, at the important moments. The head is on the highlighted cell. The machine accepts after 13 steps."
+  },
+  {
+   "t": "p",
+   "text": "The full state of a computation (tape, head position, state) is called a **configuration**."
+  },
+  {
+   "t": "h",
+   "text": "Variants: faster, not stronger"
+  },
+  {
+   "t": "p",
+   "text": "Several tapes, several tracks, a tape without end in both directions, a head that may stay in place, and **nondeterministic** TMs all accept exactly the same languages as the simple TM. The simple TM can imitate each of them. For a nondeterministic TM it tries all choices, level by level. Only the number of steps changes. A PDA with two stacks, or a finite automaton with a queue, is also equal to a TM."
+  },
+  {
+   "t": "p",
+   "text": "Taking power away does matter. A TM that never writes on its tape accepts only regular languages. A nondeterministic TM that stays on the cells of the input is a **linear bounded automaton**. It accepts the context-sensitive languages."
+  },
+  {
+   "t": "h",
+   "text": "Decidable and recursively enumerable"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**M decides L**: M halts on **every** input, accepts all strings in L and rejects all others. Then L is **recursive** (also called decidable).",
+    "**M accepts (recognises) L**: M accepts exactly the strings in L. On other strings it may reject or run forever. Then L is **recursively enumerable, RE** (also called semi-decidable or Turing recognisable)."
+   ]
+  },
+  {
+   "t": "formula",
+   "text": "L is recursive ⇔ L is RE and complement(L) is RE",
+   "where": "Post's theorem. Run both machines in parallel. One of them must accept."
+  },
+  {
+   "t": "p",
+   "text": "So there are exactly these cases: L is recursive; or L is RE and its complement is not; or the complement is RE and L is not; or neither is RE. The sentence \"if L is RE then its complement is not RE\" is true only when L is not recursive."
+  },
+  {
+   "t": "h",
+   "text": "Some problems have no algorithm"
+  },
+  {
+   "t": "p",
+   "text": "**Counting argument.** Every TM can be written down as a finite string ⟨M⟩, called its code. So the TMs can be listed one after another: they are **countable**. The set of all languages is **uncountable**, it cannot be listed. So most languages have no TM at all. In particular, every infinite language has subsets that are not RE."
+  },
+  {
+   "t": "p",
+   "text": "**The halting problem**: given ⟨M⟩ and w, does M halt on w? It is RE: just run M on w and say yes if it stops. But it is **not recursive**. Proof:"
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "Suppose a machine H always answers this question correctly.",
+    "Build a machine D. On input ⟨M⟩, D asks H whether M halts on its own code ⟨M⟩. If H says yes, D runs forever. If H says no, D halts.",
+    "Now give D its own code. If D halts on ⟨D⟩, then H said yes, so D runs forever. If D runs forever, then H said no, so D halts.",
+    "Both cases are impossible. So H does not exist."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "By Post's theorem, the complement of the halting problem is not even RE. The same is true for the **membership problem** of TMs: \"does M accept w?\" is RE, not recursive."
+  },
+  {
+   "t": "h",
+   "text": "Reductions: using one hard problem to prove another"
+  },
+  {
+   "t": "p",
+   "text": "**A ≤ₘ B** (A reduces to B) means: a program that always halts turns each question x of A into a question f(x) of B with the same yes/no answer. So whoever can solve B can solve A."
+  },
+  {
+   "t": "formula",
+   "text": "A ≤ₘ B and A is undecidable ⇒ B is undecidable.     A ≤ₘ B and B is decidable ⇒ A is decidable.",
+   "where": "The same holds with \"not RE\" for undecidable and \"RE\" for decidable."
+  },
+  {
+   "t": "p",
+   "text": "Direction is the usual trap. Hardness goes from A **up** to B, easiness from B **down** to A. \"A ≤ₘ B and B is undecidable\" says nothing about A."
+  },
+  {
+   "t": "example",
+   "title": "Example 1: a reduction",
+   "problem": "Show that \"does M accept the string 0?\" is undecidable for a given TM M.",
+   "steps": [
+    "Start from a known hard problem: does machine N halt on input w?",
+    "From N and w build a new machine M: \"ignore my own input, run N on w, and if it stops, accept\".",
+    "If N halts on w, then M accepts every string, so also 0. If not, M accepts nothing, so not 0.",
+    "So an algorithm for our question would solve the halting problem."
+   ],
+   "answer": "Undecidable. We reduced halting **to** the new question, which is the correct direction."
+  },
+  {
+   "t": "h",
+   "text": "Rice's theorem"
+  },
+  {
+   "t": "formula",
+   "text": "Every non-trivial property of the language L(M) of a Turing machine is undecidable.",
+   "where": "Non-trivial: some RE language has the property and some RE language does not."
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "Is the input an arbitrary TM (not a DFA, a CFG, or a TM that is promised to halt)?",
+    "Is the property only about the language L(M), not about how M works?",
+    "Does at least one RE language have it, and at least one not?"
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Three times yes means undecidable. Examples: \"L(M) is empty\", \"L(M) is regular\", \"L(M) is infinite\", \"L(M) contains 0\". A **trivial** property such as \"L(M) is RE\" is decidable: the answer is always yes. Questions about states, steps or tape cells are outside the theorem, so you must think again for each one. \"Does M have 5 states?\" is decidable by looking. But \"does M, started on w, ever enter state q?\" is undecidable: if it were decidable, you could ask it for the halting states and solve the halting problem."
+  },
+  {
+   "t": "h",
+   "text": "Questions with a step limit are decidable"
+  },
+  {
+   "t": "p",
+   "text": "In k steps the machine reads at most k cells, so it can see only the first k symbols of the input. So for the first k steps, a long input behaves exactly like its first k symbols. It is enough to test all inputs of length at most k, for k steps each. That is a finite job."
+  },
+  {
+   "t": "example",
+   "title": "Example 2: a step limit",
+   "problem": "Decide: \"M halts within 3 steps on every input\" (input alphabet {0, 1}).",
+   "steps": [
+    "In 3 steps M can read at most the first 3 symbols.",
+    "So test all inputs of length 0, 1, 2 and 3: 1 + 2 + 4 + 8 = 15 strings.",
+    "Run M for 3 steps on each. Say yes if it has halted every time."
+   ],
+   "answer": "Decidable. With \"on some input\" the same 15 tests are enough. Without a fixed limit (\"M halts on every input\") the question is undecidable."
+  },
+  {
+   "t": "h",
+   "text": "RE or not: what can be confirmed?"
+  },
+  {
+   "t": "p",
+   "text": "Ask: if the answer is **yes**, will a search find the proof after a finite time? \"L(M) is not empty\": run M on all strings in parallel. In round k, do k steps on each of the first k strings. This is called **dovetailing**. If some string is accepted, you will find it. So the problem is RE. \"L(M) is empty\" would need a check of infinitely many strings, and it is not RE."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Question about a TM",
+    "RE?",
+    "Complement RE?"
+   ],
+   "rows": [
+    [
+     "M accepts w; M halts on w",
+     "yes",
+     "no"
+    ],
+    [
+     "L(M) is not empty; L(M) has at least 5 strings",
+     "yes",
+     "no"
+    ],
+    [
+     "L(M) is empty",
+     "no",
+     "yes"
+    ],
+    [
+     "L(M) = Σ*; L(M1) = L(M2); L(M) is finite",
+     "no",
+     "no"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "All rows are undecidable. If you do not find a search, that alone does not prove \"not RE\". It needs a reduction or Post's theorem."
+  },
+  {
+   "t": "p",
+   "text": "Here is such a reduction for \"L(M) is finite\". Given N and w, let M1 accept x if N on w is **still running** after |x| steps. If N halts on w, L(M1) is finite. If not, M1 accepts everything. So N halts on w ⇔ L(M1) is finite. Now let M2 ignore its input, run N on w, and accept if N stops. Then N does **not** halt on w ⇔ L(M2) = ∅ ⇔ L(M2) is finite. \"N does not halt on w\" is not RE, so by M2 \"finite\" is not RE, and by M1 \"infinite\" is not RE."
+  },
+  {
+   "t": "h",
+   "text": "The decidability table"
+  },
+  {
+   "t": "p",
+   "text": "D = decidable, U = undecidable. The columns say how the language is given: by a DFA, a deterministic PDA, a CFG, a TM that is promised to halt (recursive), or any TM (RE)."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Question",
+    "DFA",
+    "DPDA",
+    "CFG",
+    "Rec.",
+    "RE"
+   ],
+   "rows": [
+    [
+     "w in L?",
+     "D",
+     "D",
+     "D",
+     "D",
+     "U"
+    ],
+    [
+     "L = ∅?",
+     "D",
+     "D",
+     "D",
+     "U",
+     "U"
+    ],
+    [
+     "L finite?",
+     "D",
+     "D",
+     "D",
+     "U",
+     "U"
+    ],
+    [
+     "L = Σ*?",
+     "D",
+     "D",
+     "U",
+     "U",
+     "U"
+    ],
+    [
+     "L1 = L2?",
+     "D",
+     "D",
+     "U",
+     "U",
+     "U"
+    ],
+    [
+     "L1 ⊆ L2?",
+     "D",
+     "U",
+     "U",
+     "U",
+     "U"
+    ],
+    [
+     "L1 ∩ L2 = ∅?",
+     "D",
+     "U",
+     "U",
+     "U",
+     "U"
+    ],
+    [
+     "L regular?",
+     "D",
+     "D",
+     "U",
+     "U",
+     "U"
+    ]
+   ]
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**DFA**: everything is decidable. For the questions about two languages, build the product machine and look for a reachable final state.",
+    "**CFG**: of the questions in the table, only membership (CYK), emptiness (mark the variables that generate a string) and finiteness (look for cycles) are decidable. \"Is this CFG ambiguous?\" is undecidable too.",
+    "**DPDA**: L = Σ* is decidable because the complement is again a DPDA language, and emptiness is decidable. Equality and \"is L regular?\" are decidable too, but these are deep theorems. Subset is undecidable, and so is disjointness, because L1 ⊆ L2 is the same as L1 ∩ complement(L2) = ∅.",
+    "**CFG against a regular language R**: L ∩ R = ∅ and L ⊆ R are decidable, because L ∩ R and L − R are again CFLs and we can test emptiness. R ⊆ L and L = R are undecidable, since R could be Σ*.",
+    "**TM that always halts**: membership is decidable, just run it. Emptiness is not. From any TM N and input w, build a machine that reads k marks, runs N on w for k steps, and accepts if N has stopped by then. This machine always halts. Its language is empty exactly when N never halts on w. So a test for emptiness would solve the halting problem.",
+    "**Linear bounded automaton** (context-sensitive language): membership is decidable, because only finitely many configurations fit on the input cells. Emptiness is undecidable."
+   ]
+  },
+  {
+   "t": "example",
+   "title": "Example 3: decide with the table",
+   "problem": "G is a CFG and R a regular expression. Is it decidable whether G generates at least one string outside R?",
+   "steps": [
+    "\"Some string of L(G) is outside R\" means L(G) − R is not empty.",
+    "L(G) − R = L(G) ∩ complement(R). This is a CFL, and a grammar for it can be built.",
+    "Emptiness of a CFG is decidable."
+   ],
+   "answer": "Decidable. The opposite question, \"is some string of R missing from L(G)?\", is undecidable."
+  },
+  {
+   "t": "h",
+   "text": "How to solve exam questions on this topic"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "**\"Which is undecidable?\"** First look at **what is given** (DFA, CFG, halting TM, any TM). Then use the table. For any TM: a step limit means decidable, a language property means Rice.",
+    "**\"M decides L means…\"** It needs both parts: accept everything in L **and** reject everything outside. \"Accepts all strings in L\" alone is not enough.",
+    "**\"Which statement about RE and recursive languages is true?\"** Use Post's theorem and the closure table. Remember that every CFL is recursive, so its complement is recursive too.",
+    "**\"Subset\" statements**: every language is a subset of Σ*, so subsets of RE or recursive languages can be anything.",
+    "**Reductions**: write \"A ≤ B\" and mark the known one. Known hard on the left, or known easy on the right, gives a result. Otherwise nothing follows.",
+    "The short way fails if the property mixes language and machine, for example \"M accepts w within 100 steps\". Then think directly: can a finite simulation answer it?"
+   ]
+  },
+  {
+   "t": "summary",
+   "items": [
+    "A Turing machine reads and writes on an unlimited tape. It accepts, rejects, or runs forever.",
+    "Multi-tape, nondeterministic and two-way infinite tape TMs accept the same languages as a simple TM.",
+    "L is recursive (decidable) if some TM halts on every input with the right answer. L is RE if some TM accepts exactly L but may loop on other strings.",
+    "L is recursive exactly when L and its complement are both RE.",
+    "The halting problem is RE but not recursive, so its complement is not RE.",
+    "A ≤ₘ B: if A is undecidable, so is B. If B is decidable, so is A. The other directions prove nothing.",
+    "Rice: every non-trivial property of L(M) is undecidable for a given TM. It does not cover steps, states or tape cells.",
+    "A fixed step limit k makes the question decidable: test all inputs of length at most k.",
+    "For a CFG, membership, emptiness and finiteness are decidable. Equality, L = Σ*, subset, disjointness, regularity and ambiguity are not.",
+    "For DFAs everything is decidable. For DPDAs equality and regularity are decidable, but subset and disjointness are not. For an arbitrary TM even membership is undecidable."
+   ]
+  },
+  {
+   "t": "check",
+   "q": "Is \"M, started on the empty tape, ever moves its head more than 10 cells away from the start\" decidable?",
+   "a": "Yes. While the head stays within 10 cells on each side, only finitely many configurations are possible (states × head positions × contents of those cells). Simulate. If the head leaves the area, say yes. If a configuration repeats or M halts, say no."
+  },
+  {
+   "t": "check",
+   "q": "A ≤ₘ Halting. Is A undecidable?",
+   "a": "You cannot conclude that. Every decidable problem also reduces to the halting problem. What you do know: A is RE, because halting is RE."
+  },
+  {
+   "t": "check",
+   "q": "Is \"L(M) contains at least one string of even length\" decidable? Is it RE?",
+   "a": "Undecidable by Rice: Σ* has the property and ∅ does not. It is RE: run M in parallel on all strings of even length until one is accepted."
+  },
+  {
+   "t": "check",
+   "q": "Two DPDAs are given. Can you decide whether they accept the same language? Whether they accept a common string?",
+   "a": "The same language: decidable. A common string (is the intersection empty?): undecidable."
+  },
+  {
+   "t": "check",
+   "q": "L is RE and L ∪ complement(L) = Σ*. Does it follow that L is recursive?",
+   "a": "No. The equation is true for every language. You need the complement itself to be RE."
+  }
+ ]
+}
